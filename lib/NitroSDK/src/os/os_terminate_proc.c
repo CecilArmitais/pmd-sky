@@ -1,19 +1,20 @@
-#include <nitro.h>
+#include <nitro/os/common/system.h>
 
-void WaitForever2(void)
+SDK_WEAK_SYMBOL void OS_Terminate(void)
 {
     while (TRUE) {
         OS_DisableInterrupts();
-        WaitForInterrupt();
+        OS_Halt();
     }
 }
 
-asm void WaitForInterrupt(void)
+#include <nitro/code32.h>
+
+SDK_WEAK_SYMBOL asm void OS_Halt(void)
 {
     mov r0, #0
-    // System Control Coprocessor command: Wait For Interrupt
-    // https://problemkaputt.de/gbatek.htm#armcp15cachecontrol
     mcr p15, 0, r0, c7, c0, 4
-	bx lr
+    bx lr
 }
 
+#include <nitro/codereset.h>

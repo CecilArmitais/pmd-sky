@@ -31,6 +31,7 @@
 .public MI_CpuCopy8
 .public MI_CpuFill8
 .public OS_GetMacAddress
+.public OS_Terminate
 .public ov00_022C329
 .public ov01_0232B380
 .public ov01_0232C0A0
@@ -59,7 +60,6 @@
 .public sub_02046BE8
 .public sub_02046C78
 .public sub_02046D20
-.public WaitForever2
 .public WM_End
 .public WM_EndDataSharing__022C1278
 .public WM_GetAllowedChannel

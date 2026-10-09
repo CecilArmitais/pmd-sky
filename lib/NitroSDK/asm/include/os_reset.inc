@@ -9,6 +9,7 @@
 .public OS_ResetRequestIrqMask
 .public OS_RestoreInterrupts
 .public OS_SetIrqMask
+.public OS_Terminate
 .public OSi_DoResetSystem
 .public OSi_IsInitReset
 .public OSi_TickCounter
@@ -16,4 +17,3 @@
 .public PXI_IsCallbackReady
 .public PXI_SendWordByFifo
 .public PXI_SetFifoRecvCallback
-.public WaitForever2

@@ -26,7 +26,6 @@ extern void LoadFileFromRom(struct iovec* iov, const char* filepath, u32 flags);
 extern void HandleSir0Translation(void*, void*);
 extern s32 GetLanguage();
 extern u8* strcpy(u8*, u8*);
-extern s32 vsprintf(u8* str, const u8* format, va_list ap);
 
 static s16 GetExclusiveItemOffsetEnsureValid(s16 item_id);
 static s16 EnsureValidItem(s16 item_id);

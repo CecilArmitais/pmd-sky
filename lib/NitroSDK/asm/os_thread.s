@@ -482,7 +482,7 @@ _02079740:
 	bl OS_WakeupThread
 	bl OS_EnableScheduler
 	bl sub_02079990
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02079768: .word THREAD_INFO_STRUCT
@@ -881,7 +881,7 @@ OSi_IdleThreadProc: ; 0x02079C04
 	stmdb sp!, {r3, lr}
 	bl OS_EnableInterrupts
 _02079C0C:
-	bl WaitForInterrupt
+	bl OS_Halt
 	b _02079C0C
 	arm_func_end OSi_IdleThreadProc
 

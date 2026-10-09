@@ -423,7 +423,7 @@ Static main
     Object lib/NitroSDK/asm/gx_load3d.o
     Object lib/NitroSDK/src/gxasm.o
     Object lib/NitroSDK/asm/os_irqHandler.o
-    Object lib/NitroSDK/asm/os_irqTable.o
+    Object lib/NitroSDK/src/os/os_irqTable.o
     Object lib/NitroSDK/src/os/os_interrupt.o
     Object lib/NitroSDK/asm/os_spinlock.o
     Object lib/NitroSDK/asm/os_thread.o
@@ -440,8 +440,8 @@ Static main
     Object lib/NitroSDK/src/os/os_protectionRegion.o
     Object lib/NitroSDK/asm/os_exception.o
     Object lib/NitroSDK/src/os/os_timer.o
-    Object lib/NitroSDK/asm/os_tick.o
-    Object lib/NitroSDK/asm/os_alarm.o
+    Object lib/NitroSDK/src/os/os_tick.o
+    Object lib/NitroSDK/src/os/os_alarm.o
     Object lib/NitroSDK/asm/os_valarm.o
 	Object lib/NitroSDK/src/os/os_system.o
 	object lib/NitroSDK/asm/os_reset.o
@@ -460,7 +460,7 @@ Static main
     Object lib/NitroSDK/src/snd/snd_main.o
     Object lib/NitroSDK/asm/snd_command.o
     Object lib/NitroSDK/src/snd/snd_alarm.o
-    Object lib/NitroSDK/asm/snd_work.o
+    Object lib/NitroSDK/src/snd/snd_work.o
     Object lib/NitroSDK/src/snd/snd_util.o
     Object lib/NitroSDK/src/snd/snd_bank.o
     Object lib/NitroSDK/src/pxi_init.o
@@ -493,7 +493,6 @@ Static main
 	Object lib/NitroSDK/src/math/math.o
 	Object lib/NitroSDK/src/math/math_dgt.o
 	Object lib/NitroSDK/src/math/math_crc_1.o
-	Object lib/NitroSDK/asm/math_crc.o
 	Object lib/NitroSDK/src/std/string.o
 	Object lib/NitroSDK/asm/std_string.o
 	Object lib/NitroSDK/src/os/os_printf_1.o

@@ -32,7 +32,7 @@ extern void Card_SetPulledOutCallback(void (*));
 extern void Debug_Init();
 extern void Debug_Print0(u32*, u32, u32);
 extern void InitMemAllocTableVeneer();
-extern void WaitForInterrupt();
+extern void OS_Halt();
 
 void NitroMain(void)
 {
@@ -90,6 +90,6 @@ void NitroMain(void)
   TaskProcBoot();
   OS_DisableScheduler();
   do {
-    WaitForInterrupt();
+    OS_Halt();
   } while( 1 );
 }

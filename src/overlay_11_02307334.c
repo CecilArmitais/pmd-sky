@@ -135,7 +135,6 @@ extern void ov11_02310BDC(void);
 #endif
 
 extern bool8 sub_020564B0(int idx);
-extern s32 vsprintf(u8 *str, const u8 *format, va_list ap);
 extern s8 CreateDialogueBox(s8);
 extern void CloseDialogueBox(s8);
 extern void sub_0203FA64(s16 idx);

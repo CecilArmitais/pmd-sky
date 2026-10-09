@@ -254,7 +254,6 @@ s32 GetActualSellPrice(struct item* item)
 
 extern u8* strcpy(u8*, u8*);
 extern u8* strncpy(u8* dest, u8* src, u32 n);
-extern s32 vsprintf(u8* str, const u8* format, va_list ap);
 extern struct bag_items* BAG_ITEMS_PTR_MIRROR;
 extern s32 sub_0200EB64(s16 a);
 extern void MoneyQuantityToString__02023B30(u8* buf, s32 quantity);

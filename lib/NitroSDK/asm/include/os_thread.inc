@@ -92,6 +92,7 @@
 .public OS_EnableInterrupts
 .public OS_EnableIrqMask
 .public OS_GetProcMode
+.public OS_Halt
 .public OS_InitContext
 .public OS_InitIrqTable
 .public OS_InitLock
@@ -106,6 +107,7 @@
 .public OS_SetIrqFunction
 .public OS_SetIrqStackChecker
 .public OS_SleepThread
+.public OS_Terminate
 .public OS_WakeupThread
 .public OSi_ConsoleTypeCache
 .public OSi_DebuggerHandler
@@ -141,5 +143,3 @@
 .public sub_0206FDE0
 .public SVC_WaitByLoop
 .public THREAD_INFO_STRUCT
-.public WaitForever2
-.public WaitForInterrupt

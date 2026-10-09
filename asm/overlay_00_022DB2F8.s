@@ -1875,7 +1875,7 @@ _022DCB3C:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _022DCB64
-	bl WaitForever2
+	bl OS_Terminate
 _022DCB64:
 	ldr r0, _022DCD78 ; =0x027FFE0C
 	add r1, r4, #0x15
@@ -1885,7 +1885,7 @@ _022DCB64:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _022DCB88
-	bl WaitForever2
+	bl OS_Terminate
 _022DCB88:
 	ldr r0, _022DCD7C ; =0x027FFE10
 	add r1, r4, #0x1a
@@ -5205,7 +5205,7 @@ Dwc_Svl_GetTokenAsync: ; 0x022DF9F4
 	bl OS_IsThreadTerminated
 	cmp r0, #0
 	bne _022DFA4C
-	bl WaitForever2
+	bl OS_Terminate
 _022DFA4C:
 	ldr r0, _022DFC3C ; =ov00_02318BC8
 	ldr r1, _022DFC38 ; =ov00_02326D68
@@ -6824,7 +6824,7 @@ _022E0EDC:
 	bl Dwci_SetError
 	b _022E0F44
 _022E0EEC:
-	bl WaitForever2
+	bl OS_Terminate
 	b _022E0F44
 _022E0EF4:
 	ldr r1, _022E0F6C ; =0xFFFF86D4
@@ -6843,7 +6843,7 @@ _022E0F14:
 	bl Dwci_SetError
 	b _022E0F44
 _022E0F28:
-	bl WaitForever2
+	bl OS_Terminate
 	b _022E0F44
 _022E0F30:
 	ldr r1, _022E0F78 ; =0xFFFF86DF
@@ -6851,7 +6851,7 @@ _022E0F30:
 	bl Dwci_SetError
 	b _022E0F44
 _022E0F40:
-	bl WaitForever2
+	bl OS_Terminate
 _022E0F44:
 	ldr r1, _022E0F64 ; =ov00_02326D84
 	mov r0, r6
@@ -21407,7 +21407,7 @@ _022ED578:
 	bl ReadNvram_Dwc
 	cmp r0, #0
 	bne _022ED59C
-	bl WaitForever2
+	bl OS_Terminate
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _022ED59C:

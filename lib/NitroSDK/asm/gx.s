@@ -30,7 +30,7 @@ _020760C4:
 	mov r6, r0
 	cmp r6, r4
 	bne _020760D8
-	bl WaitForever2
+	bl OS_Terminate
 _020760D8:
 	strh r6, [r5, #2]
 	ldrh r0, [r5, #2]

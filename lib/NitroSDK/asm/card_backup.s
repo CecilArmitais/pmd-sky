@@ -250,7 +250,7 @@ Card_IdentifyBackup: ; 0x02083B3C
 	bl OSi_ReferSymbol
 	cmp r6, #0
 	bne _02083B5C
-	bl WaitForever2
+	bl OS_Terminate
 _02083B5C:
 	bl Card_CheckEnabled
 	bl OS_DisableInterrupts

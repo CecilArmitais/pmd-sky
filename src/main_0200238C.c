@@ -80,7 +80,7 @@ void WaitForever(void)
     OS_DisableScheduler();
 
     while (TRUE) {
-        WaitForInterrupt();
+        OS_Halt();
     }
 }
 
@@ -96,7 +96,7 @@ void sub_02002448(u32 a)
     OS_DisableScheduler();
 
     while (TRUE) {
-        WaitForInterrupt();
+        OS_Halt();
     }
 }
 

@@ -201,7 +201,7 @@ CTRDGi_CallbackForInitModuleInfo: ; 0x02084CF4
 	strh r1, [r0]
 	ldmia sp!, {r3, pc}
 _02084D14:
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02084D1C: .word _022BC04C
@@ -232,7 +232,7 @@ _02084D60:
 	str r1, [r0, #0xc]
 	ldmia sp!, {r3, pc}
 _02084D70:
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02084D78: .word _022BC060
@@ -243,7 +243,7 @@ CTRDG_TerminateForPulledOut: ; 0x02084D7C
 	stmdb sp!, {r3, lr}
 	mov r0, #2
 	bl CTRDGi_SendtoPxi
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r3, pc}
 	arm_func_end CTRDG_TerminateForPulledOut
 

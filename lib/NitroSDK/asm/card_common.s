@@ -37,7 +37,7 @@ Cardi_LockResource: ; 0x02083138
 	ldr r0, [r4, #0x18]
 	cmp r0, r7
 	beq _02083194
-	bl WaitForever2
+	bl OS_Terminate
 	b _02083194
 _02083170:
 	mvn r6, #2
@@ -80,13 +80,13 @@ Cardi_UnlockResource: ; 0x020831BC
 	cmp r0, #0
 	bne _020831F4
 _020831EC:
-	bl WaitForever2
+	bl OS_Terminate
 	b _0208322C
 _020831F4:
 	ldr r0, [r4, #0x18]
 	cmp r0, r6
 	beq _02083204
-	bl WaitForever2
+	bl OS_Terminate
 _02083204:
 	ldr r0, [r4, #0xc]
 	subs r0, r0, #1
@@ -198,7 +198,7 @@ Card_CheckEnabled: ; 0x02083368
 	bl Card_IsEnabled
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r3, pc}
 	arm_func_end Card_CheckEnabled
 

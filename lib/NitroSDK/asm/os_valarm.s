@@ -128,7 +128,7 @@ OS_SetPeriodicVAlarm: ; 0x0207B4B8
 	cmp r0, #0
 	beq _0207B4EC
 _0207B4E8:
-	bl WaitForever2
+	bl OS_Terminate
 _0207B4EC:
 	ldr r0, _0207B540 ; =0x04000006
 	ldrh sb, [r0]

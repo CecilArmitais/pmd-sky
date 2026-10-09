@@ -33,6 +33,7 @@
 .public OS_SetIrqFunction
 .public OS_SleepThread
 .public OS_SpinWait
+.public OS_Terminate
 .public OS_UnlockMutex
 .public OS_WakeupThread
 .public OSi_EnterDmaCallback
@@ -56,4 +57,3 @@
 .public sReserveList
 .public sSndMutex
 .public VolumeTable
-.public WaitForever2

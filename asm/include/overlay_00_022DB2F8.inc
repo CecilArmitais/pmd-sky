@@ -141,6 +141,7 @@
 .public OS_Sleep
 .public OS_SnPrintf
 .public OS_SPrintf
+.public OS_Terminate
 .public OS_UnlockMutex
 .public OS_WakeupThreadDirect
 .public OSi_ThreadInfo
@@ -971,7 +972,6 @@
 .public strtol
 .public strtoul
 .public SVC_WaitByLoop
-.public WaitForever2
 .public Wcm_GetApEssid
 .public Wcm_GetApMacAddress
 .public Wcm_GetLinkLevel

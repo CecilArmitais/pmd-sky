@@ -675,7 +675,7 @@ _02082254:
 	bl PMi_SendSleepStart
 	cmp r0, #0
 	bne _02082254
-	bl WaitForInterrupt
+	bl OS_Halt
 	tst sl, #8
 	beq _02082284
 	ldr r0, _02082320 ; =0x04000214

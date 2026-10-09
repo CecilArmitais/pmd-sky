@@ -15,8 +15,8 @@
 
 #include <nitro/types.h>
 #include <nitro/hw/io_reg.h>
+#include <nitro/os/common/system.h>
 
-typedef u32 OSIrqMask;
 
 typedef void (*OSIrqFunction) (void);
 
@@ -82,6 +82,11 @@ static inline BOOL OS_RestoreIrq (BOOL enable)
     u16 prep = reg_OS_IME;
     reg_OS_IME = (u16)enable;
     return (BOOL)prep;
+}
+
+static inline void OS_SetIrqCheckFlag (OSIrqMask intr)
+{
+    *(vu32 *)HW_INTR_CHECK_BUF |= (u32)intr;
 }
 
 void OS_InitIrqTable(void);

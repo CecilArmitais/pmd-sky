@@ -613,7 +613,7 @@ _0233D158:
 	strb r0, [r4]
 	b _0233D16C
 _0233D168:
-	bl WaitForever2
+	bl OS_Terminate
 _0233D16C:
 	mov r0, #0
 	ldmia sp!, {r4, pc}
@@ -913,7 +913,7 @@ _0233D568:
 	bl ov08_0233E16C
 	b _0233D574
 _0233D570:
-	bl WaitForever2
+	bl OS_Terminate
 _0233D574:
 	mov r0, #0
 _0233D578:
@@ -1703,7 +1703,7 @@ ov08_0233DEC8: ; 0x0233DEC8
 	ldr r0, [r0, #0xc]
 	cmp r0, #7
 	beq _0233DEE0
-	bl WaitForever2
+	bl OS_Terminate
 _0233DEE0:
 	mov r0, #1
 	bl ov08_0233DB60
@@ -1863,7 +1863,7 @@ ov08_0233E0F8: ; 0x0233E0F8
 	ldmneia sp!, {r3, pc}
 	mov r0, #9
 	bl ov08_0233DB60
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r3, pc}
 	arm_func_end ov08_0233E0F8
 
@@ -1936,7 +1936,7 @@ ov08_0233E1D8: ; 0x0233E1D8
 	ldr r0, [r0, #0xc]
 	cmp r0, #1
 	beq _0233E1F0
-	bl WaitForever2
+	bl OS_Terminate
 _0233E1F0:
 	mov r0, #3
 	bl ov08_0233DB60

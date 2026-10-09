@@ -172,7 +172,7 @@ _02081190:
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _020811D8:
-	bl WaitForever2
+	bl OS_Terminate
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0

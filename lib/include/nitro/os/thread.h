@@ -1,10 +1,8 @@
-#ifndef NITRO_OS_THREAD_H_
-#define NITRO_OS_THREAD_H_
+#ifndef NITRO_OS_THREAD_H
+#define NITRO_OS_THREAD_H
 
 #include <nitro/os/context.h>
-#include <nitro/os/common/thread_shared.h>
-
-#define SDK_THREAD_INFINITY
+#include <nitro/os/common/thread.h>
 
 s32 OSi_GetUnusedThreadId(void);
 OSThread *OSi_RemoveLinkFromQueue(OSThreadQueue *queue);
@@ -38,4 +36,4 @@ u32 OS_EnableScheduler(void);
 void OS_SetThreadDestructor(OSThread *thread, OSThreadDestructor dtor);
 void OSi_InsertLinkToQueue(OSThreadQueue *queue, OSThread *thread);
 
-#endif //NITRO_OS_THREAD_H_
+#endif

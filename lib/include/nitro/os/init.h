@@ -7,7 +7,6 @@
 //#include <nitro/os/arena.h>
 //#include <nitro/os/alloc.h>
 //#include <nitro/os/reset.h>
-#include <nitro/os/terminate_proc.h>
 //#include <nitro/os/spinLock.h>
 //#include <nitro/os/context.h>
 //#include <nitro/os/interrupt.h>

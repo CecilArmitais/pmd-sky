@@ -15,8 +15,6 @@ extern "C" {
 
 #define OS_Warning(...) ((void)0)
 #define OS_TWarning(...) ((void)0)
-#define OS_Panic(...) WaitForever2()
-#define OS_TPanic(...) WaitForever2()
 
 #define BIT_MASK(n) ((1 << (n)) - 1)
 #define ALIGN_MASK(a)   ((a) - 1)

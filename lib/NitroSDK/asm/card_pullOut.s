@@ -41,7 +41,7 @@ _020845BC:
 	bl Card_TerminateForPulledOut
 	ldmia sp!, {r3, pc}
 _020845CC:
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _020845D4: .word _022BC040
@@ -102,7 +102,7 @@ _02084660:
 	mov r1, r0
 	bl Cardi_SendtoPxi
 _02084674:
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0208467C: .word 0x027FFFA8

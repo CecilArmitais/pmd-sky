@@ -115,6 +115,7 @@
 .public OS_GetCpsrIrq
 .public OS_GetDTCMAddress
 .public OS_GetLockID
+.public OS_Halt
 .public OS_InitMutex
 .public OS_IsTickAvailable
 .public OS_LockCard
@@ -127,6 +128,7 @@
 .public OS_SetThreadPriority
 .public OS_SleepThread
 .public OS_SpinWait
+.public OS_Terminate
 .public OS_TryLockCartridge
 .public OS_UnlockCard
 .public OS_UnlockCartridgeVeneer
@@ -148,5 +150,3 @@
 .public sDayOfYear
 .public SVC_CpuSet
 .public SVC_WaitByLoop
-.public WaitForever2
-.public WaitForInterrupt

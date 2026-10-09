@@ -1,10 +1,8 @@
 #include "debug.h"
 
-extern s32 vsprintf(u8* str, const u8* format, va_list ap);
 extern u8* strcpy(u8* dest, const u8* src);
 extern u8* strcat(u8* dest, const u8* src);
 extern void WaitForever(void);
-extern s32 sprintf(u8* str, const u8* format, ...);
 
 extern u8 STRING_DEBUG_EMPTY;
 extern u8 STRING_DEBUG_FORMAT_LINE_FILE;

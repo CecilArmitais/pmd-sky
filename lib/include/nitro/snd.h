@@ -9,5 +9,6 @@
 #include <nitro/snd/common/main.h>
 #include <nitro/snd/common/seq.h>
 #include <nitro/snd/common/util.h>
+#include <nitro/snd/common/work.h>
 
 #endif //NITRO_SND_H_

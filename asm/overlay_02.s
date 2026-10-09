@@ -2881,7 +2881,7 @@ _0232BB5C:
 _0232BB60:
 	cmp r0, #0
 	bne _0232BB6C
-	bl WaitForever2
+	bl OS_Terminate
 _0232BB6C:
 	mov r4, #1
 _0232BB70:
@@ -24131,7 +24131,7 @@ _02338744:
 	cmp r0, #0
 	addeq sp, sp, #0x104
 	ldmeqia sp!, {pc}
-	bl WaitForever2
+	bl OS_Terminate
 	add sp, sp, #0x104
 	ldmia sp!, {pc}
 	.align 2, 0
@@ -24319,12 +24319,12 @@ Main_InitGame: ; 0x023389D8
 	bl OS_IsTickAvailable
 	cmp r0, #0
 	bne _02338A10
-	bl WaitForever2
+	bl OS_Terminate
 _02338A10:
 	bl OS_IsAlarmAvailable
 	cmp r0, #0
 	bne _02338A20
-	bl WaitForever2
+	bl OS_Terminate
 _02338A20:
 	mov r0, #0
 	bl GX_VBlankIntr
@@ -24814,7 +24814,7 @@ Dwci_MovlInit: ; 0x02338FA0
 	bl Dwci_MovStartAdmitChild
 	cmp r0, #0
 	bne _0233904C
-	bl WaitForever2
+	bl OS_Terminate
 _0233904C:
 	mov r0, #0
 	ldr r1, _02339088 ; =Move_TaskFramework
@@ -25115,7 +25115,7 @@ Dwci_RakulInit: ; 0x023393E0
 	blx Atermi_ApConfigStart
 	cmp r0, #1
 	beq _0233942C
-	bl WaitForever2
+	bl OS_Terminate
 _0233942C:
 	mov r0, #0xa
 	bl OS_Sleep
@@ -25134,7 +25134,7 @@ Dwci_RakulEnd: ; 0x0233944C
 	blx Atermi_ApConfigEnd
 	cmp r0, #1
 	beq _02339460
-	bl WaitForever2
+	bl OS_Terminate
 _02339460:
 	ldr r0, _0233946C ; =ov02_0235AA94
 	bl Dwci_HeaplFree
@@ -25179,7 +25179,7 @@ _023394D4:
 	blx Atermi_ApConfigGetResult
 	cmp r0, #1
 	beq _023394E8
-	bl WaitForever2
+	bl OS_Terminate
 _023394E8:
 	ldr r0, [sp, #0x20]
 	cmp r0, #0
@@ -25212,7 +25212,7 @@ Dwci_RakulSetResult: ; 0x0233952C
 	blx Atermi_ApConfigGetResult
 	cmp r0, #1
 	beq _02339548
-	bl WaitForever2
+	bl OS_Terminate
 _02339548:
 	add r0, sp, #0
 	bl Dwci_SettinglSetRaku
@@ -42557,7 +42557,7 @@ _023472D8:
 	bl Search_StartScan
 	ldmia sp!, {r3, pc}
 _023472E0:
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023472E8: .word ov02_0235AB44
@@ -44803,7 +44803,7 @@ _02348FE0:
 	bl UsbAc_StartScan
 	ldmia sp!, {r3, pc}
 _02348FE8:
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02348FF0: .word ov02_0235AB58
@@ -45984,7 +45984,7 @@ _02349FC4:
 	bl MB_Init
 	cmp r0, #0
 	beq _0234A030
-	bl WaitForever2
+	bl OS_Terminate
 _0234A030:
 	mov r0, #0x100
 	mov r1, #1
@@ -46019,7 +46019,7 @@ _0234A08C:
 	bl Dwci_Mov_Mbp_RegistFile
 	cmp r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end Dwci_Mov_Mbp_Start
 
@@ -46657,7 +46657,7 @@ _0234A958:
 	bl Dwci_Mov_Mbp_ChangeState
 	ldmia sp!, {r4, r5, r6, pc}
 _0234A964:
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
 _0234A96C: .word ov02_0235AB60
@@ -47753,7 +47753,7 @@ Dwci_Mov_WH_GetMeasureChannel: ; 0x0234B6D0
 	ldr r0, [r0, #0x40]
 	cmp r0, #7
 	beq _0234B6EC
-	bl WaitForever2
+	bl OS_Terminate
 _0234B6EC:
 	mov r0, #1
 	bl Dwci_Mov_WH_ChangeSysState
@@ -47893,7 +47893,7 @@ Dwci_Mov_WH_IndicateHandler: ; 0x0234B8A8
 	ldmneia sp!, {r3, pc}
 	mov r0, #9
 	bl Dwci_Mov_WH_ChangeSysState
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r3, pc}
 	arm_func_end Dwci_Mov_WH_IndicateHandler
 
@@ -47959,7 +47959,7 @@ Dwci_Mov_WH_ParentConnect: ; 0x0234B964
 	mov r4, r2
 	cmp r0, #1
 	beq _0234B990
-	bl WaitForever2
+	bl OS_Terminate
 	movs r0, #0
 _0234B990:
 	ldr r1, _0234BACC ; =ov02_0235AB64
@@ -48226,7 +48226,7 @@ Dwci_Mov_WH_End: ; 0x0234BCE4
 	ldr r0, [r0, #0x40]
 	cmp r0, #1
 	beq _0234BD00
-	bl WaitForever2
+	bl OS_Terminate
 _0234BD00:
 	mov r0, #3
 	bl Dwci_Mov_WH_ChangeSysState
@@ -48783,7 +48783,7 @@ _0234C468:
 	bl Dwci_Mov_WH_Reset
 	ldmia sp!, {r3, pc}
 _0234C470:
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234C478: .word ov02_0235AB6C
@@ -49348,7 +49348,7 @@ Dwci_ArclInit: ; 0x0234CB8C
 	bl FS_OpenFile
 	cmp r0, #0
 	bne _0234CBC8
-	bl WaitForever2
+	bl OS_Terminate
 _0234CBC8:
 	bl OS_GetLockID
 	ldr r2, _0234CD1C ; =ov02_0235AB70
@@ -49377,7 +49377,7 @@ _0234CBC8:
 	bl FS_RegisterArchiveName
 	cmp r0, #0
 	bne _0234CC38
-	bl WaitForever2
+	bl OS_Terminate
 _0234CC38:
 	ldr r0, _0234CD1C ; =ov02_0235AB70
 	ldr r1, _0234CD28 ; =UserProc
@@ -49402,7 +49402,7 @@ _0234CC38:
 	bl FS_LoadArchive
 	cmp r0, #0
 	bne _0234CC98
-	bl WaitForever2
+	bl OS_Terminate
 _0234CC98:
 	ldr r0, _0234CD1C ; =ov02_0235AB70
 	mov r1, #0
@@ -49576,7 +49576,7 @@ Dwci_ArclReadEx: ; 0x0234CE84
 	bl FS_OpenFile
 	cmp r0, #0
 	bne _0234CEC8
-	bl WaitForever2
+	bl OS_Terminate
 _0234CEC8:
 	ldr r1, [sp, #0x2c]
 	ldr r0, [sp, #0x28]
@@ -49807,7 +49807,7 @@ _0234D1D0:
 	add r0, r0, #0x210
 	cmp r5, r0
 	bne _0234D270
-	bl WaitForever2
+	bl OS_Terminate
 	b _0234D270
 _0234D1F0:
 	ldr r1, _0234D284 ; =ov02_0235AB74
@@ -49844,7 +49844,7 @@ _0234D254:
 	add r0, r0, #0x200
 	cmp r5, r0
 	bne _0234D270
-	bl WaitForever2
+	bl OS_Terminate
 _0234D270:
 	mov r0, r6
 	bl OS_EnableIrqMask
@@ -50289,7 +50289,7 @@ Dwci_QuelPushBack: ; 0x0234D7B0
 	mov r7, r0
 	cmp r7, r1
 	bne _0234D7EC
-	bl WaitForever2
+	bl OS_Terminate
 _0234D7EC:
 	ldrb r1, [r5, #3]
 	mov r0, r6
@@ -51461,7 +51461,7 @@ Dwci_HeaplInit: ; 0x0234E704
 	cmp r0, #0
 	str r0, [r1]
 	ldmneia sp!, {r4, pc}
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0234E740: .word ov02_0235AB88
@@ -51496,7 +51496,7 @@ Dwci_HeaplAlloc: ; 0x0234E768
 	bl Nns_FndAllocFromExpHeapEx
 	movs r4, r0
 	bne _0234E7A0
-	bl WaitForever2
+	bl OS_Terminate
 _0234E7A0:
 	mov r0, r5
 	bl OS_EnableIrqMask
@@ -51574,7 +51574,7 @@ Dwci_IptlInit: ; 0x0234E858
 	bl TP_GetUserInfo
 	cmp r0, #0
 	bne _0234E888
-	bl WaitForever2
+	bl OS_Terminate
 _0234E888:
 	add r0, sp, #0
 	bl TP_SetCalibrateParam
@@ -51590,7 +51590,7 @@ _0234E888:
 	bl TP_CheckError
 	cmp r0, #0
 	beq _0234E8C4
-	bl WaitForever2
+	bl OS_Terminate
 _0234E8C4:
 	bl Dwci_IptlRead
 	add sp, sp, #8
@@ -52522,7 +52522,7 @@ _0234F4A0:
 	add r0, r0, #0x18c
 	cmp r5, r0
 	bne _0234F540
-	bl WaitForever2
+	bl OS_Terminate
 	b _0234F540
 _0234F4C0:
 	ldr r1, _0234F558 ; =ov02_0235ABB0
@@ -52559,7 +52559,7 @@ _0234F524:
 	add r0, r0, #0x180
 	cmp r5, r0
 	bne _0234F540
-	bl WaitForever2
+	bl OS_Terminate
 _0234F540:
 	ldrh r1, [r6, #8]
 	mov r0, r7

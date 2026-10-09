@@ -7,7 +7,6 @@
 #define VRAM      0x6000000
 
 extern void FileClose(struct file_stream* file);
-extern s32 sprintf(u8* str, const u8* format, ...);
 extern void LoadFileFromRom(struct iovec* iov, const char* filepath, u32 flags);
 
 #define FREE_AND_SET_NULL(ptr)          \

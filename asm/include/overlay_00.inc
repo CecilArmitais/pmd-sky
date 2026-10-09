@@ -151,6 +151,7 @@
 .public OS_SleepThread
 .public OS_SnPrintf
 .public OS_SpinWait
+.public OS_Terminate
 .public OS_TryLockMutex
 .public OS_UnlockMutex
 .public OS_WakeupThread
@@ -387,4 +388,3 @@
 .public sub_0205B80C
 .public sub_02079990
 .public UnloadOverlay
-.public WaitForever2

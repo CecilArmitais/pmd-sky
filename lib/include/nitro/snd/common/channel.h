@@ -11,7 +11,6 @@
         #include <nitro/hw/ARM7/ioreg_SND.h>
     #endif
 #else
-    #define HW_CPU_CLOCK_ARM7    33513982
 #endif
 
 #ifdef __cplusplus

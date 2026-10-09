@@ -441,7 +441,7 @@ void MI_StopDma (u32 dmaNo)
                 || timing == MI_DMA_TIMING_GXFIFO
                 || timing == MI_DMA_TIMING_V_BLANK || timing == MI_DMA_TIMING_H_BLANK) {
                 // OS_Panic("cannot start auto DMA at the same time.");
-                WaitForever2();
+                OS_Terminate();
             }
         }
     }
@@ -472,7 +472,7 @@ void MIi_CheckDma0SourceAddress (u32 dmaNo, u32 src, u32 size, u32 dir)
         if (addStart == 0x04000000 || addStart >= 0x08000000 ||
             addEnd == 0x04000000 || addEnd >= 0x08000000) {
             // OS_Panic("illegal DMA0 source address.");
-            WaitForever2();
+            OS_Terminate();
         }
     }
 }

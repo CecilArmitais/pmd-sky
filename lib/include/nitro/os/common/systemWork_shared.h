@@ -14,7 +14,7 @@
 #define NITRO_OS_SYSTEMWORK_SHARED_H_
 
 #include <nitro/hw/mmap_shared.h>
-#include <nitro/os/common/thread_shared.h>
+#include <nitro/os/common/thread.h>
 #include <nitro/os/common/spinLock_shared.h>
 
 typedef struct {

@@ -43,7 +43,7 @@ OSi_CommonCallback: ; 0x0207B8D0
 	strh r1, [r0]
 	ldmia sp!, {r3, pc}
 _0207B8F8:
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0207B900: .word OSi_IsInitReset
@@ -76,7 +76,7 @@ OS_ResetSystem: ; 0x0207B930
 	movne r0, #0
 	cmp r0, #0
 	beq _0207B958
-	bl WaitForever2
+	bl OS_Terminate
 _0207B958:
 	bl OS_GetLockID
 	mov r0, r0, lsl #0x10

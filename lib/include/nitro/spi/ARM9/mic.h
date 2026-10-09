@@ -1,7 +1,7 @@
 #ifndef NITRO_SPI_ARM9_MIC_H_
 #define NITRO_SPI_ARM9_MIC_H_
 
-#include <nitro/os/common/armArch.h>
+#include <nitro/hw/common/armArch.h>
 
 typedef enum MICResult {
     MIC_RESULT_SUCCESS = 0,

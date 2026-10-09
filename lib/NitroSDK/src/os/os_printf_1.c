@@ -1,4 +1,5 @@
 #include <nitro.h>
+#include "include/printf.h"
 
 /* static */ void string_put_char (dst_string * p, char c)
 {

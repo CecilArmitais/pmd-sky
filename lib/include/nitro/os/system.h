@@ -1,10 +1,10 @@
-#ifndef NITRO_OS_SYSTEM_H_
-#define NITRO_OS_SYSTEM_H_
+#ifndef NITRO_OS_SYSTEM_H
+#define NITRO_OS_SYSTEM_H
 
 #include <nitro/types.h>
 #include <nitro/hw/io_reg.h>
-#include <nitro/os/common/system_shared.h>
-#include <nitro/os/common/armArch.h>
+#include <nitro/os/common/system.h>
+#include <nitro/hw/common/armArch.h>
 
 #ifdef SDK_ARM9
 #include <nitro/os/ARM9/system.h>
@@ -40,4 +40,4 @@ OSProcMode OS_GetProcMode(void);
 void OS_SpinWait(u32 cycles);
 void OS_WaitVBlankIntr(void);
 
-#endif //NITRO_OS_SYSTEM_H_
+#endif

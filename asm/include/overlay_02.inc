@@ -167,6 +167,7 @@
 .public OS_SnPrintf
 .public OS_SpinWait
 .public OS_SPrintf
+.public OS_Terminate
 .public OS_UnlockMutex
 .public OS_WaitVBlankIntr
 .public OS_WakeupThreadDirect
@@ -236,7 +237,6 @@
 .public TP_RequestAutoSamplingStopAsync
 .public TP_SetCalibrateParam
 .public TP_WaitBusy
-.public WaitForever2
 .public Wcm_CleanupAsync
 .public Wcm_ClearApList
 .public Wcm_ConnectAsync

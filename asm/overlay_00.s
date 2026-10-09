@@ -3372,7 +3372,7 @@ _022BEED4:
 	ldrh r0, [sl, #2]
 	cmp r0, #0x13
 	bne _022BEEF8
-	bl WaitForever2
+	bl OS_Terminate
 _022BEEF8:
 	ldr r1, [r4, #0xc8]
 	cmp r1, #0
@@ -9587,7 +9587,7 @@ _022C43BC:
 	blt _022C4390
 	cmp r7, #0
 	bne _022C43D8
-	bl WaitForever2
+	bl OS_Terminate
 _022C43D8:
 	mov r0, #2
 	str r0, [r5]
@@ -10434,7 +10434,7 @@ _022C4F3C:
 	str r0, [r6, #0xc]
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _022C4F80:
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _022C4F88:
 	ldr ip, [r7, #0x38]
@@ -10473,7 +10473,7 @@ _022C4FFC:
 _022C5000:
 	cmp r2, #1
 	bne _022C500C
-	bl WaitForever2
+	bl OS_Terminate
 _022C500C:
 	ldr r0, [r7, #0x3c]
 	cmp r4, #0
@@ -12078,7 +12078,7 @@ _022C659C:
 	add sp, sp, #0x1c
 	ldmia sp!, {r3, r4, pc}
 _022C65BC:
-	bl WaitForever2
+	bl OS_Terminate
 	add sp, sp, #0x1c
 	ldmia sp!, {r3, r4, pc}
 _022C65C8:
@@ -12688,7 +12688,7 @@ _022C6E44:
 	cmp r0, #0x17
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _022C6E5C:
-	bl WaitForever2
+	bl OS_Terminate
 	add sp, sp, #0x1c
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _022C6E68:
@@ -13236,7 +13236,7 @@ MB_EndToIdle: ; 0x022C759C
 	ldr r0, [r0, #0x320]
 	cmp r0, #0
 	bne _022C75C4
-	bl WaitForever2
+	bl OS_Terminate
 _022C75C4:
 	bl MBi_CommEnd
 	mov r0, r4
@@ -13555,7 +13555,7 @@ MBi_AttachCacheBuffer: ; 0x022C7994
 _022C79B8:
 	cmp r6, r4
 	blo _022C79C4
-	bl WaitForever2
+	bl OS_Terminate
 _022C79C4:
 	ldr r0, [r6, #0xc]
 	cmp r0, #0

@@ -113,12 +113,12 @@ _01FF990C:
 	ldr r8, [r0, #0x10]
 	ldr sb, [r0, #0x18]
 	ldr sl, [r0, #0x1c]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov fp, r0
 	bl DC_StoreAll
 	bl DC_InvalidateAll
 	mov r0, fp
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	bl IC_InvalidateAll
 	bl DC_WaitWriteBufferEmpty
 	add r5, r5, r4

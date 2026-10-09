@@ -13,7 +13,7 @@ OSi_IrqCallback: ; 0x02078978
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r1, #0xc
 	mul r5, r0, r1
-	ldr r2, _020789EC ; =_022B95E4
+	ldr r2, _020789EC ; =OSi_IrqCallbackInfo
 	ldr r3, _020789F0 ; =_020B2B9C
 	mov r4, r0, lsl #1
 	ldr r1, [r2, r5]
@@ -41,7 +41,7 @@ _020789BC:
 	bl OS_DisableIrqMask
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_020789EC: .word _022B95E4
+_020789EC: .word OSi_IrqCallbackInfo
 _020789F0: .word _020B2B9C
 _020789F4: .word _022B95EC
 _020789F8: .word OS_IRQTable

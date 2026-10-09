@@ -78,7 +78,6 @@
 .public Dwci_RankingSessionInitialize
 .public Dwci_RankingSessionProcess
 .public Dwci_RankingSessionShutdown
-.public EnableIrqFlag
 .public FS_CloseFile
 .public FS_FindArchive
 .public FS_InitFile
@@ -89,7 +88,6 @@
 .public G3X_Reset
 .public GetFadeStatus
 .public GetLanguage
-.public GetProcessorMode
 .public GroupOamAttributesBothScreens
 .public GsiMemoryCallbacksSet
 .public HandleFadesVeneer
@@ -125,10 +123,12 @@
 .public OS_CreateAlarm
 .public OS_CreateThread
 .public OS_DestroyThread
+.public OS_DisableInterrupts
 .public OS_DisableScheduler
 .public OS_EnableScheduler
 .public OS_ExitThread
 .public OS_GetMacAddress
+.public OS_GetProcMode
 .public OS_GetThreadPriority
 .public OS_GetTick
 .public OS_InitAlarm
@@ -143,6 +143,7 @@
 .public OS_LockMutex
 .public OS_ReadMessage
 .public OS_ReceiveMessage
+.public OS_RestoreInterrupts
 .public OS_SendMessage
 .public OS_SetAlarm
 .public OS_SetThreadPriority
@@ -327,7 +328,6 @@
 .public Rtc_GetDate
 .public Rtc_GetTime
 .public Rtc_Init
-.public SetIrqFlag
 .public Std_CopyLString
 .public strcmp
 .public strlen

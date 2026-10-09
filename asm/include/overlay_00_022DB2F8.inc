@@ -65,7 +65,6 @@
 .public Dwci_IsReverseBuddyFriendData
 .public Dwci_SetBuddyFriendData
 .public Dwci_SetReverseBuddyFlag
-.public EnableIrqFlag
 .public fclose
 .public fcntl
 .public fread
@@ -124,6 +123,7 @@
 .public NnProcessData
 .public NnThink
 .public OS_CreateThread
+.public OS_DisableInterrupts
 .public OS_GetLowEntropyData
 .public OS_GetMacAddress
 .public OS_GetThreadPriority
@@ -136,6 +136,7 @@
 .public OS_JoinThread
 .public OS_LockMutex
 .public OS_ReceiveMessage
+.public OS_RestoreInterrupts
 .public OS_SendMessage
 .public OS_Sleep
 .public OS_SnPrintf
@@ -933,7 +934,6 @@
 .public ServerBrowserSendNatNegotiateCookieToServerA
 .public ServerBrowserState
 .public ServerBrowserThink
-.public SetIrqFlag
 .public snprintf
 .public SOC_Bind
 .public SOC_Close

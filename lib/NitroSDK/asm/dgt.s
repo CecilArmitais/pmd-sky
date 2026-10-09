@@ -262,8 +262,8 @@ _020808D4:
 _02080A0C: .word _020B2D88
 	arm_func_end DGT_Hash2GetDigest
 
-	arm_func_start Dgt_Hash2CalcHmac
-Dgt_Hash2CalcHmac: ; 0x02080A10
+	arm_func_start DGT_Hash2CalcHmac
+DGT_Hash2CalcHmac: ; 0x02080A10
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0xa0
 	ldr lr, _02080A94 ; =_020AEC5C
@@ -302,7 +302,7 @@ _02080A94: .word _020AEC5C
 _02080A98: .word DGT_Hash2Reset
 _02080A9C: .word DGT_Hash2SetSource
 _02080AA0: .word DGT_Hash2GetDigest
-	arm_func_end Dgt_Hash2CalcHmac
+	arm_func_end DGT_Hash2CalcHmac
 
 	arm_func_start Dgti_CalcHmac
 Dgti_CalcHmac: ; 0x02080AA4

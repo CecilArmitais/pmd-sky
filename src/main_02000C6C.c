@@ -69,7 +69,7 @@ void NitroMain(void)
   }
   old_ime = reg_OS_IME;
   reg_OS_IME = 1;
-  ClearIrqFlag(1,old_ime);
+  OS_EnableInterrupts();
   sub_02008DAC();
   OS_GetMacAddress(macAddr);
   sub_02002228(macAddr[0] * macAddr[1] +

@@ -6,18 +6,18 @@
     arm_func_start PMi_Lock
 PMi_Lock: ; 0x02081A00
 	stmdb sp!, {r3, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _02081A38 ; =_022BB6AC
 	ldr r2, [r1, #0x1c]
 	cmp r2, #0
 	beq _02081A24
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	ldmia sp!, {r3, pc}
 _02081A24:
 	mov r2, #1
 	str r2, [r1, #0x1c]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	ldmia sp!, {r3, pc}
 	.align 2, 0
@@ -33,7 +33,7 @@ PMi_WaitBusy: ; 0x02081A3C
 	cmp r0, #0
 	ldmeqia sp!, {r4, pc}
 _02081A54:
-	bl GetIrqFlag
+	bl OS_GetCpsrIrq
 	cmp r0, #0x80
 	bne _02081A64
 	bl PXIi_HandlerRecvFifoNotEmpty
@@ -586,7 +586,7 @@ PM_GoSleepMode: ; 0x020820E8
 	mov r0, r4
 	ldrh r8, [r1]
 	strh r0, [r1]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	str r0, [sp, #8]
 	ldr r0, _02082314 ; =0x003FFFFF
 	bl OS_DisableIrqMask
@@ -598,7 +598,7 @@ PM_GoSleepMode: ; 0x020820E8
 	orr r0, r0, #0x40000
 	bl OS_SetIrqMask
 	ldr r0, [sp, #8]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r2, _02082310 ; =0x04000208
 	mov r0, #1
 	ldrh r1, [r2]
@@ -704,11 +704,11 @@ _020822B4:
 _020822C4:
 	ldr r0, _02082324 ; =0x00708100
 	bl OS_SpinWait
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r0, [sp, #4]
 	bl OS_SetIrqMask
 	ldr r0, [sp, #8]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r1, _02082310 ; =0x04000208
 	cmp r4, #0
 	ldrh r0, [r1]

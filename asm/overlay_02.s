@@ -4936,7 +4936,7 @@ DisposeCallback: ; 0x0232D508
 	mov r7, r0
 	mov r6, r2
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r5, r0
 	mov r0, r4
 	bl Nns_SndArcSetCurrent
@@ -4952,7 +4952,7 @@ _0232D54C:
 	mov r0, r4
 	bl Nns_SndArcSetCurrent
 	mov r0, r5
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end DisposeCallback
 
@@ -5457,7 +5457,7 @@ RemoveCommandByPlayer: ; 0x0232DBEC
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	mov r7, r1
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	mov r0, r8
 	mov r1, #0
@@ -5483,7 +5483,7 @@ _0232DC44:
 	bne _0232DC14
 _0232DC50:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	arm_func_end RemoveCommandByPlayer
 
@@ -5491,13 +5491,13 @@ _0232DC50:
 FreeCommandBuffer: ; 0x0232DC5C
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	ldr r0, _0232DC84 ; =ov02_023578DC
 	mov r1, r5
 	bl Nns_FndAppendListObject
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0232DC84: .word ov02_023578DC
@@ -10226,11 +10226,11 @@ _023300BA:
 	mvn r0, r0
 	pop {r3, r4, r5, r6, r7, pc}
 _023300C0:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _02330158 ; =ov02_02359320
 	str r5, [r1]
 	str r6, [r1, #0xc]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r1, _02330158 ; =ov02_02359320
 	ldr r0, _0233015C ; =0x00005890
 	ldr r1, [r1]
@@ -10377,12 +10377,12 @@ _023301D8:
 _023301DA:
 	cmp r4, #0
 	bne _02330186
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _023301F4 ; =ov02_02359320
 	mov r2, #0
 	str r2, [r1]
 	str r2, [r1, #0xc]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	add r0, r5, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
@@ -11352,7 +11352,7 @@ Apc_SearchStart__02331128: ; 0x023308FC
 	add r5, r0, #0
 	add r4, r1, #0
 	add r6, r2, #0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	add r7, r0, #0
 	ldr r1, _023309D8 ; =ov02_02359480
 	ldr r0, [sp]
@@ -11440,7 +11440,7 @@ _0233098E:
 	mov r1, #6
 	str r1, [r0, #0x18]
 	add r0, r7, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _023309B4:
@@ -11451,12 +11451,12 @@ _023309B4:
 	mov r1, #6
 	str r1, [r0, #0x18]
 	add r0, r7, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _023309CC:
 	add r0, r7, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
@@ -11470,7 +11470,7 @@ _023309E8: .word ov00_02318160
 	thumb_func_start Apc_SearchEnd__02331218
 Apc_SearchEnd__02331218: ; 0x023309EC
 	push {r4, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	add r4, r0, #0
 	ldr r0, _02330A24 ; =ov02_02359480
 	ldr r0, [r0, #0x18]
@@ -11486,12 +11486,12 @@ Apc_SearchEnd__02331218: ; 0x023309EC
 	mov r1, #4
 	str r1, [r0, #0x18]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r4, pc}
 _02330A1A:
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r4, pc}
 	.align 2, 0
@@ -11501,7 +11501,7 @@ _02330A24: .word ov02_02359480
 	thumb_func_start Apc_Disconnect
 Apc_Disconnect: ; 0x02330A28
 	push {r4, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	add r4, r0, #0
 	ldr r0, _02330A5C ; =ov02_02359480
 	ldr r0, [r0, #0x18]
@@ -11514,12 +11514,12 @@ Apc_Disconnect: ; 0x02330A28
 	mov r1, #4
 	str r1, [r0, #0x18]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r4, pc}
 _02330A50:
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r4, pc}
 	nop
@@ -11529,7 +11529,7 @@ _02330A5C: .word ov02_02359480
 	thumb_func_start Apc_End__0233128C
 Apc_End__0233128C: ; 0x02330A60
 	push {r4, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	add r4, r0, #0
 	ldr r0, _02330AB4 ; =ov02_02359480
 	ldr r0, [r0, #0x18]
@@ -11539,7 +11539,7 @@ Apc_End__0233128C: ; 0x02330A60
 	cmp r0, #3
 	beq _02330A82
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r4, pc}
 _02330A82:
@@ -11547,7 +11547,7 @@ _02330A82:
 	mov r1, #2
 	str r1, [r0, #0x18]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r4, pc}
 _02330A92:
@@ -11558,12 +11558,12 @@ _02330A92:
 	mov r1, #2
 	str r1, [r0, #0x18]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r4, pc}
 _02330AAA:
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r4, pc}
 	.align 2, 0
@@ -11576,7 +11576,7 @@ Apc_Connect__023312E4: ; 0x02330AB8
 	add r7, r0, #0
 	add r5, r1, #0
 	add r6, r2, #0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _02330B38 ; =ov02_02359480
 	add r4, r0, #0
 	str r6, [r1, #0xc]
@@ -11605,7 +11605,7 @@ _02330AE4:
 	mov r1, #8
 	str r1, [r0, #0x18]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _02330B08:
@@ -11623,12 +11623,12 @@ _02330B08:
 	mov r1, #8
 	str r1, [r0, #0x18]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _02330B2E:
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
@@ -11641,7 +11641,7 @@ Apc_Init__02331368: ; 0x02330B3C
 	add r5, r1, #0
 	add r7, r0, #0
 	str r2, [sp]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	add r4, r0, #0
 	add r0, r5, #0
 	ldr r2, _02330BE8 ; =ov02_02359480
@@ -11685,7 +11685,7 @@ Apc_Init__02331368: ; 0x02330B3C
 	cmp r0, #0
 	beq _02330BA8
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 _02330BA8:
@@ -11703,7 +11703,7 @@ _02330BAE:
 	cmp r0, #3
 	beq _02330BCC
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 _02330BCC:
@@ -11711,12 +11711,12 @@ _02330BCC:
 	mov r1, #4
 	str r1, [r0, #0x18]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _02330BDC:
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
@@ -12241,7 +12241,7 @@ Apc_SearchStart__023317D8: ; 0x02330FAC
 	add r5, r0, #0
 	add r4, r1, #0
 	add r6, r2, #0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	add r7, r0, #0
 	ldr r1, _02331080 ; =ov02_023594D0
 	ldr r0, [sp]
@@ -12324,7 +12324,7 @@ _02331036:
 	mov r1, #6
 	str r1, [r0, #0x2c]
 	add r0, r7, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _0233105C:
@@ -12335,12 +12335,12 @@ _0233105C:
 	mov r1, #6
 	str r1, [r0, #0x2c]
 	add r0, r7, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _02331074:
 	add r0, r7, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
@@ -12354,7 +12354,7 @@ _02331090: .word ov00_02318160
 	thumb_func_start Apc_SearchEnd__023318C0
 Apc_SearchEnd__023318C0: ; 0x02331094
 	push {r4, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	add r4, r0, #0
 	ldr r0, _023310C8 ; =ov02_023594D0
 	ldr r0, [r0, #0x2c]
@@ -12367,12 +12367,12 @@ Apc_SearchEnd__023318C0: ; 0x02331094
 	mov r1, #4
 	str r1, [r0, #0x2c]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r4, pc}
 _023310BC:
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r4, pc}
 	nop
@@ -12382,7 +12382,7 @@ _023310C8: .word ov02_023594D0
 	thumb_func_start Apc_End__023318F8
 Apc_End__023318F8: ; 0x023310CC
 	push {r4, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	add r4, r0, #0
 	ldr r0, _02331120 ; =ov02_023594D0
 	ldr r0, [r0, #0x2c]
@@ -12392,7 +12392,7 @@ Apc_End__023318F8: ; 0x023310CC
 	cmp r0, #3
 	beq _023310EE
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r4, pc}
 _023310EE:
@@ -12400,7 +12400,7 @@ _023310EE:
 	mov r1, #2
 	str r1, [r0, #0x2c]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r4, pc}
 _023310FE:
@@ -12411,12 +12411,12 @@ _023310FE:
 	mov r1, #2
 	str r1, [r0, #0x2c]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r4, pc}
 _02331116:
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r4, pc}
 	.align 2, 0
@@ -12429,7 +12429,7 @@ Apc_Connect__02331950: ; 0x02331124
 	add r7, r0, #0
 	add r5, r1, #0
 	add r6, r2, #0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _023311A4 ; =ov02_023594D0
 	add r4, r0, #0
 	str r6, [r1, #0x58]
@@ -12458,7 +12458,7 @@ _02331150:
 	mov r1, #8
 	str r1, [r0, #0x2c]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _02331174:
@@ -12476,12 +12476,12 @@ _02331174:
 	mov r1, #8
 	str r1, [r0, #0x2c]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _0233119A:
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
@@ -12494,7 +12494,7 @@ Apc_Init__023319D4: ; 0x023311A8
 	add r5, r1, #0
 	add r7, r0, #0
 	str r2, [sp]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	add r4, r0, #0
 	add r0, r5, #0
 	ldr r2, _02331254 ; =ov02_023594D0
@@ -12539,7 +12539,7 @@ Apc_Init__023319D4: ; 0x023311A8
 	cmp r0, #0
 	beq _02331216
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 _02331216:
@@ -12557,7 +12557,7 @@ _0233121C:
 	cmp r0, #3
 	beq _0233123A
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 _0233123A:
@@ -12565,12 +12565,12 @@ _0233123A:
 	mov r1, #4
 	str r1, [r0, #0x2c]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _0233124A:
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
@@ -12639,7 +12639,7 @@ _023312C4: .word ov02_023594D0
 	thumb_func_start AtermApc_InitEventBuf
 AtermApc_InitEventBuf: ; 0x023312C8
 	push {r3, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _023312E8 ; =ov02_023594D0
 	mov r2, #0
 	str r2, [r1, #0x68]
@@ -12651,7 +12651,7 @@ _023312DA:
 	stmia r3!, {r1}
 	cmp r2, #4
 	blt _023312DA
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	pop {r3, pc}
 	.align 2, 0
 _023312E8: .word ov02_023594D0
@@ -12661,7 +12661,7 @@ _023312EC: .word ov02_02359554
 	thumb_func_start AtermApc_GetEvent
 AtermApc_GetEvent: ; 0x023312F0
 	push {r3, r4, r5, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _02331320 ; =ov02_023594D0
 	ldr r5, [r1, #0x6c]
 	ldr r2, [r1, #0x68]
@@ -12680,7 +12680,7 @@ _02331304:
 	mov r2, #0
 	str r2, [r1, #0x6c]
 _02331316:
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	add r0, r4, #0
 	pop {r3, r4, r5, pc}
 	nop
@@ -46095,7 +46095,7 @@ Dwci_Mov_Mbp_AcceptChild: ; 0x0234A178
 	mov r0, #1
 	mvn r0, r0, lsl r4
 	mov r5, r0, lsl #0x10
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0234A214 ; =ov02_0235AB60
 	ldr r3, [r1]
 	ldrh r2, [r3, #2]
@@ -46121,7 +46121,7 @@ Dwci_Mov_Mbp_AcceptChild: ; 0x0234A178
 	ldrh r1, [r2, #0xc]
 	and r1, r1, r5, lsr #16
 	strh r1, [r2, #0xc]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	bl MB_DisconnectChild
 	ldmia sp!, {r3, r4, r5, pc}
@@ -46140,7 +46140,7 @@ Dwci_Mov_Mbp_KickChild: ; 0x0234A218
 	mov r0, #1
 	mvn r0, r0, lsl r4
 	mov r5, r0, lsl #0x10
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0234A2EC ; =ov02_0235AB60
 	ldr r3, [r1]
 	ldrh r2, [r3, #2]
@@ -46166,12 +46166,12 @@ Dwci_Mov_Mbp_KickChild: ; 0x0234A218
 	ldrh r1, [r2, #0xc]
 	and r1, r1, r5, lsr #16
 	strh r1, [r2, #0xc]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	bl MB_DisconnectChild
 	ldmia sp!, {r3, r4, r5, pc}
 _0234A2B4:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0234A2EC ; =ov02_0235AB60
 	mov r2, #1
 	ldr r3, [r1]
@@ -46183,7 +46183,7 @@ _0234A2B4:
 	ldrh r1, [r2, #2]
 	and r1, r1, r4
 	strh r1, [r2, #2]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0234A2EC: .word ov02_0235AB60
@@ -46200,7 +46200,7 @@ Dwci_Mov_Mbp_StartDownload: ; 0x0234A2F0
 	mov r0, #1
 	mvn r0, r0, lsl r4
 	mov r5, r0, lsl #0x10
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0234A3C4 ; =ov02_0235AB60
 	ldr r3, [r1]
 	ldrh r2, [r3, #2]
@@ -46226,12 +46226,12 @@ Dwci_Mov_Mbp_StartDownload: ; 0x0234A2F0
 	ldrh r1, [r2, #0xc]
 	and r1, r1, r5, lsr #16
 	strh r1, [r2, #0xc]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	bl MB_DisconnectChild
 	ldmia sp!, {r3, r4, r5, pc}
 _0234A38C:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0234A3C4 ; =ov02_0235AB60
 	mov ip, #1
 	ldr r5, [r1]
@@ -46243,7 +46243,7 @@ _0234A38C:
 	ldrh r1, [r2, #8]
 	orr r1, r1, ip, lsl r4
 	strh r1, [r2, #8]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0234A3C4: .word ov02_0235AB60
@@ -46270,7 +46270,7 @@ _0234A3E0:
 	bne _0234A484
 	mvn r0, r4, lsl r5
 	mov r6, r0, lsl #0x10
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r2, [r7]
 	ldrh r1, [r2, #2]
 	and r1, r1, r6, lsr #16
@@ -46295,7 +46295,7 @@ _0234A3E0:
 	ldrh r1, [r2, #0xc]
 	and r1, r1, r6, lsr #16
 	strh r1, [r2, #0xc]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r5
 	bl MB_DisconnectChild
 	b _0234A48C
@@ -46369,7 +46369,7 @@ _0234A528:
 	bne _0234A5D0
 	mvn r0, r6, lsl r7
 	mov sb, r0, lsl #0x10
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r2, [r4]
 	ldrh r1, [r2, #2]
 	and r1, r1, sb, lsr #16
@@ -46394,7 +46394,7 @@ _0234A528:
 	ldrh r1, [r2, #0xc]
 	and r1, r1, sb, lsr #16
 	strh r1, [r2, #0xc]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r7
 	bl MB_DisconnectChild
 _0234A5D0:
@@ -46472,12 +46472,12 @@ _0234A6A0:
 	ldmneia sp!, {r4, r5, r6, pc}
 	ldr r0, _0234A96C ; =ov02_0235AB60
 	ldr r6, [r0]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldrh r2, [r6, #2]
 	mov r1, #1
 	orr r1, r2, r1, lsl r5
 	strh r1, [r6, #2]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r1, _0234A96C ; =ov02_0235AB60
 	sub r3, r5, #1
 	mov r0, #0x1e
@@ -46508,7 +46508,7 @@ _0234A728:
 	mov r0, #1
 	mvn r0, r0, lsl r5
 	mov r4, r0, lsl #0x10
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0234A96C ; =ov02_0235AB60
 	ldr r3, [r1]
 	ldrh r2, [r3, #2]
@@ -46534,7 +46534,7 @@ _0234A728:
 	ldrh r1, [r2, #0xc]
 	and r1, r1, r4, lsr #16
 	strh r1, [r2, #0xc]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	bl ParentStateCallback_Helper
 	ldmia sp!, {r4, r5, r6, pc}
 _0234A7B4:
@@ -46715,7 +46715,7 @@ Dwci_Mov_Mbp_GetChildState: ; 0x0234A9F0
 	stmdb sp!, {r3, r4, r5, lr}
 	sub sp, sp, #0x10
 	mov r4, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0234AAB4 ; =ov02_0235AB60
 	mov r3, #1
 	ldr r2, [r1]
@@ -46725,7 +46725,7 @@ Dwci_Mov_Mbp_GetChildState: ; 0x0234A9F0
 	mov r5, r0
 	tst r1, r4, lsr #16
 	bne _0234AA34
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	add sp, sp, #0x10
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, pc}
@@ -46735,7 +46735,7 @@ _0234AA34:
 	mov r2, #0xe
 	bl MI_CpuCopy8
 	mov r0, r5
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldrh r0, [sp, #4]
 	tst r0, r4, lsr #16
 	addne sp, sp, #0x10
@@ -49502,14 +49502,14 @@ _0234CDE8:
 	ldr r0, _0234CE28 ; =ov02_0235AB70
 	ldr r0, [r0]
 	ldrh r0, [r0, #0xe4]
-	bl Card_LockRom
+	bl CARD_LockRom
 	mov r0, #0
 	ldmia sp!, {r3, pc}
 _0234CE00:
 	ldr r0, _0234CE28 ; =ov02_0235AB70
 	ldr r0, [r0]
 	ldrh r0, [r0, #0xe4]
-	bl Card_UnlockRom
+	bl CARD_UnlockRom
 	mov r0, #0
 	ldmia sp!, {r3, pc}
 _0234CE18:
@@ -49535,7 +49535,7 @@ CbRead: ; 0x0234CE2C
 	add r1, r2, r0
 	mov r2, lr
 	sub r0, ip, #2
-	bl Cardi_ReadRom
+	bl CARDi_ReadRom
 	mov r0, #6
 	add sp, sp, #0xc
 	ldmia sp!, {pc}
@@ -52155,7 +52155,7 @@ Dwci_ItrlIntr: ; 0x0234EFE8
 	mov r0, #1
 	ldrh r1, [r2]
 	strh r0, [r2]
-	bl ClearIrqFlag
+	bl OS_EnableInterrupts
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234F048: .word 0x04000210
@@ -52741,12 +52741,12 @@ Dwci_RepairVram: ; 0x0234F6C4
 	str r3, [r0]
 	str r3, [r0, #4]
 	str r3, [r0, #8]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	mov r0, #1
 	bl PM_SetLcdPower
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0234F7C0: .word ov02_0235ABB4

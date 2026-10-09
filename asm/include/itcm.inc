@@ -13,8 +13,6 @@
 .public DC_InvalidateAll
 .public DC_StoreAll
 .public DC_WaitWriteBufferEmpty
-.public DTCM_BSS
-.public EnableIrqFlag
 .public G3_MultMtx43
 .public GeomSetTexImageParam
 .public GeomSetVertexCoord16
@@ -24,14 +22,16 @@
 .public MI_CpuCopy8
 .public MI_CpuFill8
 .public MONSTER_DATA_TABLE_PTR
+.public OS_DisableInterrupts
 .public OS_IRQTable
+.public OS_RestoreInterrupts
+.public OSi_IrqThreadQueue
 .public OSi_IsInitReset
 .public OSi_ThreadInfo
 .public ov29_02353530
 .public RENDER_3D
 .public RENDER_3D_FUNCTIONS
 .public Rgb8ToRgb5
-.public SetIrqFlag
 .public sub_0201BD50
 .public sub_0201BD80
 .public sub_0202760C

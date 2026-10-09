@@ -1,12 +1,13 @@
 #pragma once
-.public Card_LockRom
-.public EnableIrqFlag
+.public CARD_LockRom
 .public MI_CpuCopy8
 .public MI_StopDma
 .public MTi_CpuCopy16
+.public OS_DisableInterrupts
 .public OS_GetLockID
 .public OS_GetTickLo
 .public OS_ResetRequestIrqMask
+.public OS_RestoreInterrupts
 .public OS_SetIrqMask
 .public OSi_DoResetSystem
 .public OSi_IsInitReset
@@ -15,5 +16,4 @@
 .public PXI_IsCallbackReady
 .public PXI_SendWordByFifo
 .public PXI_SetFifoRecvCallback
-.public SetIrqFlag
 .public WaitForever2

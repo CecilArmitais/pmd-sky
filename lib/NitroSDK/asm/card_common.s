@@ -29,7 +29,7 @@ Cardi_LockResource: ; 0x02083138
 	ldr r4, _020831B8 ; =_022BB7E0
 	mov r8, r0
 	mov r7, r1
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, [r4, #8]
 	mov r5, r0
 	cmp r1, r8
@@ -59,7 +59,7 @@ _02083194:
 	str r2, [r4, #0xc]
 	mov r2, #0
 	str r2, [r1]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _020831B8: .word _022BB7E0
@@ -71,7 +71,7 @@ Cardi_UnlockResource: ; 0x020831BC
 	ldr r4, _02083244 ; =_022BB7E0
 	mov r7, r0
 	mov r6, r1
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, [r4, #8]
 	mov r5, r0
 	cmp r1, r7
@@ -103,7 +103,7 @@ _0208322C:
 	mov r2, #0
 	mov r0, r5
 	str r2, [r1]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
 _02083244: .word _022BB7E0
@@ -215,7 +215,7 @@ _0208338C: .word _022BB760
 Cardi_WaitAsync: ; 0x02083390
 	stmdb sp!, {r3, r4, r5, lr}
 	ldr r4, _020833D8 ; =_022BB7E0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r5, r0
 	b _020833AC
 _020833A4:
@@ -226,7 +226,7 @@ _020833AC:
 	tst r0, #4
 	bne _020833A4
 	mov r0, r5
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r0, [r4]
 	ldr r0, [r0]
 	cmp r0, #0
@@ -254,7 +254,7 @@ Card_SetThreadPriority: ; 0x020833F8
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r5, _02083430 ; =_022BB7E0
 	mov r7, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r6, [r5, #0x108]
 	mov r4, r0
 	mov r1, r7
@@ -262,15 +262,15 @@ Card_SetThreadPriority: ; 0x020833F8
 	str r7, [r5, #0x108]
 	bl OS_SetThreadPriority
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r6
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
 _02083430: .word _022BB7E0
 	arm_func_end Card_SetThreadPriority
 
-	arm_func_start Card_LockRom
-Card_LockRom: ; 0x02083434
+	arm_func_start CARD_LockRom
+CARD_LockRom: ; 0x02083434
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	mov r1, #1
@@ -278,10 +278,10 @@ Card_LockRom: ; 0x02083434
 	mov r0, r4
 	bl OS_LockCard
 	ldmia sp!, {r4, pc}
-	arm_func_end Card_LockRom
+	arm_func_end CARD_LockRom
 
-	arm_func_start Card_UnlockRom
-Card_UnlockRom: ; 0x02083450
+	arm_func_start CARD_UnlockRom
+CARD_UnlockRom: ; 0x02083450
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	bl OS_UnlockCard
@@ -289,7 +289,7 @@ Card_UnlockRom: ; 0x02083450
 	mov r1, #1
 	bl Cardi_UnlockResource
 	ldmia sp!, {r4, pc}
-	arm_func_end Card_UnlockRom
+	arm_func_end CARD_UnlockRom
 
 	arm_func_start Card_LockBackup
 Card_LockBackup: ; 0x0208346C

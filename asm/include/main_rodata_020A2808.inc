@@ -1556,7 +1556,6 @@
 .public _020A9EA4
 .public _020A9EB8
 .public _020A9ECC
-.public _020AEC1C
 .public _020AF38C
 .public _020AFE44
 .public _020B2D84
@@ -1653,6 +1652,7 @@
 .public DseTrackEvent_WaitSame
 .public DseTrackEvent_WaitUntilFadeout
 .public FSi_CloseFileCommand
+.public fsi_def_digest_key
 .public FSi_FindPathCommand
 .public FSi_GetPathCommand
 .public FSi_OpenFileDirectCommand

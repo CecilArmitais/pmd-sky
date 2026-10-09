@@ -5,17 +5,17 @@
 
     void MIi_DmaSetParams (u32 dmaNo, u32 src, u32 dest, u32 ctrl)
     {
-        OSIntrMode enabled = EnableIrqFlag();
+        OSIntrMode enabled = OS_DisableInterrupts();
         vu32 * p = (vu32 *)((u32)REG_DMA0SAD_ADDR + dmaNo * 12);
         *p = (vu32)src;
         *(p + 1) = (vu32)dest;
         *(p + 2) = (vu32)ctrl;
-        (void)SetIrqFlag(enabled);
+        (void)OS_RestoreInterrupts(enabled);
     }
 
     void MIi_DmaSetParams_Wait (u32 dmaNo, u32 src, u32 dest, u32 ctrl)
     {
-        OSIntrMode enabled = EnableIrqFlag();
+        OSIntrMode enabled = OS_DisableInterrupts();
         vu32 * p = (vu32 *)((u32)REG_DMA0SAD_ADDR + dmaNo * 12);
         *p = (vu32)src;
         *(p + 1) = (vu32)dest;
@@ -34,7 +34,7 @@
             *(p + 2) = (vu32)MIi_DUMMY_CNT;
         }
 
-        (void)SetIrqFlag(enabled);
+        (void)OS_RestoreInterrupts(enabled);
     }
 
     void MIi_DmaSetParams_NoInt (u32 dmaNo, u32 src, u32 dest, u32 ctrl)
@@ -364,7 +364,7 @@ BOOL MI_IsDmaBusy (u32 dmaNo)
 
 void MI_WaitDma (u32 dmaNo)
 {
-    OSIntrMode enabled = EnableIrqFlag();
+    OSIntrMode enabled = OS_DisableInterrupts();
     vu32 * dmaCntp = &((vu32 *)REG_DMA0SAD_ADDR)[dmaNo * 3 + 2];
 
     MIi_ASSERT_DMANO(dmaNo);
@@ -378,12 +378,12 @@ void MI_WaitDma (u32 dmaNo)
         *(p + 2) = (vu32)MIi_DUMMY_CNT;
     }
 
-    (void)SetIrqFlag(enabled);
+    (void)OS_RestoreInterrupts(enabled);
 }
 
 void MI_StopDma (u32 dmaNo)
 {
-    OSIntrMode enabled = EnableIrqFlag();
+    OSIntrMode enabled = OS_DisableInterrupts();
     vu16 * dmaCntp = &((vu16 *)REG_DMA0SAD_ADDR)[dmaNo * 6 + 5];
 
     MIi_ASSERT_DMANO(dmaNo);
@@ -405,7 +405,7 @@ void MI_StopDma (u32 dmaNo)
         *(p + 2) = (vu32)MIi_DUMMY_CNT;
     }
 
-    (void)SetIrqFlag(enabled);
+    (void)OS_RestoreInterrupts(enabled);
 }
 
 #ifdef SDK_ARM9

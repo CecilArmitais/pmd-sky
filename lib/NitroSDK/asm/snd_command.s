@@ -67,7 +67,7 @@ _0207CD40: .word SNDi_SharedWork
 Snd_RecvCommandReply: ; 0x0207CD44
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	tst r5, #1
 	beq _0207CDA0
@@ -79,10 +79,10 @@ Snd_RecvCommandReply: ; 0x0207CD44
 	mov r6, #0x64
 _0207CD74:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r6
 	bl OS_SpinWait
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	bl Sndi_GetFinishedCommandTag
 	ldr r1, [r5, #4]
@@ -96,7 +96,7 @@ _0207CDA0:
 	cmp r1, r0
 	bne _0207CDC4
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, pc}
 _0207CDC4:
@@ -133,7 +133,7 @@ _0207CE08:
 	ldr r2, [r1, #4]
 	add r2, r2, #1
 	str r2, [r1, #4]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r5
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
@@ -187,7 +187,7 @@ _0207CEC4:
 Snd_PushCommand: ; 0x0207CEDC
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0207CF10 ; =sReserveList
 	ldr r2, [r1, #0xc]
 	cmp r2, #0
@@ -196,7 +196,7 @@ Snd_PushCommand: ; 0x0207CEDC
 	str r4, [r1, #0xc]
 	mov r1, #0
 	str r1, [r4]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0207CF10: .word sReserveList
@@ -206,13 +206,13 @@ _0207CF10: .word sReserveList
 Snd_FlushCommand: ; 0x0207CF14
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r4, _0207D0C4 ; =sReserveList
 	mov sb, r0
 	ldr r1, [r4, #8]
 	cmp r1, #0
 	bne _0207CF40
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _0207CF40:
@@ -221,7 +221,7 @@ _0207CF40:
 	blt _0207CF98
 	tst sl, #1
 	bne _0207CF60
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _0207CF60:
@@ -237,7 +237,7 @@ _0207CF64:
 	cmp r0, #0
 	bne _0207CF98
 	mov r0, sb
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _0207CF98:
@@ -254,7 +254,7 @@ _0207CF98:
 	tst sl, #1
 	bne _0207CFD8
 	mov r0, sb
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _0207CFD8:
@@ -267,10 +267,10 @@ _0207CFD8:
 	b _0207D034
 _0207CFF4:
 	mov r0, sb
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r8
 	bl Snd_RecvCommandReply
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov sb, r0
 	mov r0, r7
 	mov r1, r6
@@ -279,7 +279,7 @@ _0207CFF4:
 	cmp r0, #0
 	bne _0207D034
 	mov r0, sb
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _0207D034:
@@ -314,7 +314,7 @@ _0207D058:
 	ldr r2, [r1, #0x20]
 	add r2, r2, #1
 	str r2, [r1, #0x20]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	tst sl, #2
 	beq _0207D0BC
 	bl RequestCommandProc
@@ -363,13 +363,13 @@ _0207D120:
 	arm_func_start Snd_GetCurrentCommandTag
 Snd_GetCurrentCommandTag: ; 0x0207D13C
 	stmdb sp!, {r4, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0207D164 ; =sReserveList
 	ldr r2, [r1, #8]
 	cmp r2, #0
 	ldreq r4, [r1, #4]
 	ldrne r4, [r1, #0x20]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -380,7 +380,7 @@ _0207D164: .word sReserveList
 Snd_IsFinishedCommandTag: ; 0x0207D168
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0207D1B4 ; =sReserveList
 	ldr r1, [r1, #4]
 	cmp r4, r1
@@ -396,7 +396,7 @@ _0207D198:
 	movlo r4, #1
 	movhs r4, #0
 _0207D1A8:
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -406,7 +406,7 @@ _0207D1B4: .word sReserveList
 	arm_func_start Snd_CountFreeCommand
 Snd_CountFreeCommand: ; 0x0207D1B8
 	stmdb sp!, {r4, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0207D1F0 ; =sReserveList
 	mov r4, #0
 	ldr r1, [r1]
@@ -418,7 +418,7 @@ _0207D1D4:
 	cmp r1, #0
 	bne _0207D1D4
 _0207D1E4:
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -428,7 +428,7 @@ _0207D1F0: .word sReserveList
 	arm_func_start Snd_CountReservedCommand
 Snd_CountReservedCommand: ; 0x0207D1F4
 	stmdb sp!, {r4, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0207D22C ; =sReserveList
 	mov r4, #0
 	ldr r1, [r1, #8]
@@ -440,7 +440,7 @@ _0207D210:
 	cmp r1, #0
 	bne _0207D210
 _0207D220:
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -462,12 +462,12 @@ Snd_CountWaitingCommand: ; 0x0207D230
 PxiFifoCallback: ; 0x0207D24C
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r1
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	mov r0, r5
 	bl Sndi_CallAlarmHandler
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end PxiFifoCallback
 
@@ -519,12 +519,12 @@ _0207D2DC:
 	arm_func_start AllocCommand
 AllocCommand: ; 0x0207D2F8
 	stmdb sp!, {r4, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0207D33C ; =sReserveList
 	ldr r4, [r1]
 	cmp r4, #0
 	bne _0207D31C
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	ldmia sp!, {r4, pc}
 _0207D31C:
@@ -533,7 +533,7 @@ _0207D31C:
 	cmp r2, #0
 	moveq r2, #0
 	streq r2, [r1, #0x10]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -547,12 +547,12 @@ IsCommandAvailable: ; 0x0207D340
 	cmp r0, #0
 	moveq r0, #1
 	ldmeqia sp!, {r4, pc}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0207D37C ; =0x04FFF200
 	mov r2, #0x10
 	str r2, [r1]
 	ldr r4, [r1]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	cmp r4, #0
 	movne r0, #1
 	moveq r0, #0

@@ -42,18 +42,18 @@ Rtc_GetDateAsync: ; 0x020826D8
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _02082744 ; =_022BB718
 	ldr r2, [r1, #0xc]
 	cmp r2, #0
 	beq _02082708
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	ldmia sp!, {r4, r5, r6, pc}
 _02082708:
 	mov r2, #1
 	str r2, [r1, #0xc]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r0, _02082744 ; =_022BB718
 	mov r1, #0
 	str r1, [r0, #0x20]
@@ -96,18 +96,18 @@ Rtc_GetTimeAsync: ; 0x02082780
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _020827F0 ; =_022BB718
 	ldr r2, [r1, #0xc]
 	cmp r2, #0
 	beq _020827B0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	ldmia sp!, {r4, r5, r6, pc}
 _020827B0:
 	mov r2, #1
 	str r2, [r1, #0xc]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r0, _020827F0 ; =_022BB718
 	mov r1, #1
 	str r1, [r0, #0x20]
@@ -152,18 +152,18 @@ Rtc_GetDateTimeAsync: ; 0x0208282C
 	mov r6, r1
 	mov r5, r2
 	mov r4, r3
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _020828A4 ; =_022BB718
 	ldr r2, [r1, #0xc]
 	cmp r2, #0
 	beq _02082860
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _02082860:
 	mov r2, #1
 	str r2, [r1, #0xc]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r0, _020828A4 ; =_022BB718
 	mov r1, #2
 	str r1, [r0, #0x20]

@@ -120,7 +120,7 @@ _02083994:
 _020839BC:
 	ldr r6, [sb, #0x38]
 	ldr r5, [sb, #0x3c]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, [sb, #0x114]
 	mov r4, r0
 	bic r0, r1, #0x4c
@@ -134,7 +134,7 @@ _020839BC:
 	bl OS_WakeupThreadDirect
 _020839F4:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	cmp r6, #0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	mov r0, r5
@@ -155,7 +155,7 @@ Cardi_RequestStreamCommand: ; 0x02083A18
 	mov r7, r2
 	mov r6, r3
 	bl OSi_ReferSymbol
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, [r4, #0x114]
 	mov r5, r0
 	tst r1, #4
@@ -174,7 +174,7 @@ _02083A60:
 	str r2, [r4, #0x114]
 	str r6, [r4, #0x38]
 	str r1, [r4, #0x3c]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r3, [sp, #0x28]
 	ldr r2, [sp, #0x2c]
 	ldr r1, [sp, #0x30]
@@ -253,7 +253,7 @@ Card_IdentifyBackup: ; 0x02083B3C
 	bl WaitForever2
 _02083B5C:
 	bl Card_CheckEnabled
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, [r4, #0x114]
 	mov r5, r0
 	tst r1, #4
@@ -272,7 +272,7 @@ _02083B88:
 	str r2, [r4, #0x114]
 	str r1, [r4, #0x38]
 	str r1, [r4, #0x3c]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r6
 	bl Cardi_IdentifyBackupCore
 	ldr r0, _02083C70 ; =OSi_ThreadInfo
@@ -297,7 +297,7 @@ _02083B88:
 	bl Cardi_Request
 	ldr r7, [r4, #0x38]
 	ldr r6, [r4, #0x3c]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r5, r0
 	ldr r1, [r4, #0x114]
 	add r0, r4, #0x10c
@@ -311,7 +311,7 @@ _02083B88:
 	bl OS_WakeupThreadDirect
 _02083C38:
 	mov r0, r5
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	cmp r7, #0
 	beq _02083C50
 	mov r0, r6

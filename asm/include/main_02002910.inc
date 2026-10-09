@@ -6,9 +6,9 @@
 .public _0229B110
 .public _0229B114
 .public Card_LockBackup
-.public Card_LockRom
+.public CARD_LockRom
 .public Card_UnlockBackup
-.public Card_UnlockRom
+.public CARD_UnlockRom
 .public InitMemAllocTable
 .public MemAlloc
 .public OS_GetLockID

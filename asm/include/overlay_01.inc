@@ -40,7 +40,6 @@
 .public DisplayAndSwitchAnimationControlCurrentFrame
 .public DrawChar
 .public DrawTextInWindow
-.public EnableIrqFlag
 .public FemaleToMaleForm
 .public FillOamAttributeInfo
 .public GetAdvancedMenuCurrentOption
@@ -131,6 +130,8 @@
 .public MemsetSimple
 .public MemZero
 .public MTi_CpuCopy32
+.public OS_DisableInterrupts
+.public OS_RestoreInterrupts
 .public ov00_022BCA80
 .public ov00_022BCBAC
 .public ov00_022BCCC8
@@ -273,7 +274,6 @@
 .public SetAdvancedTextBoxState5
 .public SetAnimationForAnimationControl
 .public SetDebugSpecialEpisodeNumber
-.public SetIrqFlag
 .public SetMainTeamName
 .public SetScenarioProgressScriptVar
 .public SetSpriteIdForAnimationControl

@@ -2,8 +2,8 @@
 	.include "dtcm.inc"
 
 	.bss
-	.global DTCM_BSS
-DTCM_BSS:
+	.global OSi_IrqThreadQueue
+OSi_IrqThreadQueue:
 	.space 0x2020
 
 	.section .dtcm,4,1,4

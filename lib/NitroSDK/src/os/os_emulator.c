@@ -23,7 +23,7 @@ BOOL OS_IsRunOnEmulator (void)
     OSIntrMode intr;
 
     if (onEmu == -1) {
-        intr = EnableIrqFlag();
+        intr = OS_DisableInterrupts();
         {
             (*(REGType32v *)REG_CLIPMTX_RESULT_0_ADDR) = 0x2468ace0;
 
@@ -38,7 +38,7 @@ BOOL OS_IsRunOnEmulator (void)
             }
         }
 
-        (void)SetIrqFlag(intr);
+        (void)OS_RestoreInterrupts(intr);
     }
     return (BOOL)onEmu;
 #else
@@ -85,7 +85,7 @@ u32 OSi_GetDeviceType (void)
 
     do {
         s32 ret = OS_LOCK_ERROR;
-        OSIntrMode enabled = EnableIrqFlag();
+        OSIntrMode enabled = OS_DisableInterrupts();
 
         if ((OS_ReadOwnerOfLockCartridge() & OSi_CURPROC_LOCKED_FLAG)
             || ((ret = (s32)OS_TryLockCartridge(lockId)) == OS_LOCK_SUCCESS)) {
@@ -101,7 +101,7 @@ u32 OSi_GetDeviceType (void)
             }
         }
 
-        (void)SetIrqFlag(enabled);
+        (void)OS_RestoreInterrupts(enabled);
     } while (!checked);
 
     return result;

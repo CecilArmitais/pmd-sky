@@ -120,7 +120,7 @@ OS_SetPeriodicVAlarm: ; 0x0207B4B8
 	mov r7, r1
 	mov r6, r2
 	mov r5, r3
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	cmp r8, #0
 	beq _0207B4E8
@@ -149,7 +149,7 @@ _0207B4EC:
 	str r1, [r8, #0x24]
 	bl OSi_InsertVAlarm
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	.align 2, 0
 _0207B540: .word 0x04000006
@@ -180,14 +180,14 @@ _0207B580: .word 0x04000004
 OS_CancelVAlarm: ; 0x0207B584
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r1, #1
 	str r1, [r5, #0x24]
 	ldr r1, [r5]
 	mov r4, r0
 	cmp r1, #0
 	bne _0207B5B0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 _0207B5B0:
 	mov r0, r5
@@ -195,7 +195,7 @@ _0207B5B0:
 	mov r1, #0
 	mov r0, r4
 	str r1, [r5]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end OS_CancelVAlarm
 
@@ -333,7 +333,7 @@ _0207B770:
 OSi_GetVFrame: ; 0x0207B790
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0207B7CC ; =_022B99BC
 	ldr r2, [r1, #4]
 	cmp r4, r2
@@ -342,7 +342,7 @@ OSi_GetVFrame: ; 0x0207B790
 	strlt r2, [r1, #8]
 	ldr r1, _0207B7CC ; =_022B99BC
 	str r4, [r1, #4]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r0, _0207B7CC ; =_022B99BC
 	ldr r0, [r0, #8]
 	ldmia sp!, {r4, pc}

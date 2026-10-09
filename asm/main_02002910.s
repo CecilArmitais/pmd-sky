@@ -643,7 +643,7 @@ _02003054:
 	b _020030B0
 _0200309C:
 	ldrh r0, [r5, #0x28]
-	bl Card_LockRom
+	bl CARD_LockRom
 	b _020030B0
 _020030A8:
 	ldrh r0, [r5, #0x28]
@@ -709,7 +709,7 @@ _02003130:
 	b _02003168
 _02003154:
 	ldrh r0, [r6, #0x28]
-	bl Card_UnlockRom
+	bl CARD_UnlockRom
 	b _02003168
 _02003160:
 	ldrh r0, [r6, #0x28]

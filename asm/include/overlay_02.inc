@@ -6,10 +6,9 @@
 .public _u32_div_f
 .public _ull_mod
 .public atoi
-.public Card_LockRom
-.public Card_UnlockRom
-.public Cardi_ReadRom
-.public ClearIrqFlag
+.public CARD_LockRom
+.public CARD_UnlockRom
+.public CARDi_ReadRom
 .public DC_FlushRange
 .public DC_InvalidateRange
 .public DC_StoreRange
@@ -31,7 +30,6 @@
 .public Dwci_BackuplRead
 .public Dwci_BackuplWritePage
 .public Dwci_BM_GetWiFiInfo
-.public EnableIrqFlag
 .public FS_ChangeDir
 .public FS_CloseFile
 .public FS_Init
@@ -141,7 +139,9 @@
 .public OS_CancelAlarm
 .public OS_CreateAlarm
 .public OS_CreateThread
+.public OS_DisableInterrupts
 .public OS_DisableIrqMask
+.public OS_EnableInterrupts
 .public OS_EnableIrqMask
 .public OS_GetIrqFunction
 .public OS_GetLockID
@@ -158,6 +158,7 @@
 .public OS_ReceiveMessage
 .public OS_ReleaseLockId
 .public OS_ResetRequestIrqMask
+.public OS_RestoreInterrupts
 .public OS_SendMessage
 .public OS_SetAlarm
 .public OS_SetIrqFunction
@@ -184,7 +185,6 @@
 .public PMi_SendLedPatternCommand
 .public Rtc_GetTime
 .public Rtc_Init
-.public SetIrqFlag
 .public Snd_AssignWaveArc
 .public Snd_CalcChannelVolume
 .public Snd_DestroyBank

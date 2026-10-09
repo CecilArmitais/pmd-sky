@@ -1,5 +1,4 @@
 #pragma once
-.public _020AEBF8
 .public _020B2BB0
 .public _022B99EC
 .public _022B9A44
@@ -11,9 +10,9 @@
 .public DC_FlushRange
 .public DC_InvalidateRange
 .public DC_StoreRange
-.public EnableIrqFlag
 .public FifoCtrlInit
 .public FS_InitFile
+.public fsi_default_command
 .public FSi_TranslateCommand
 .public MI_CpuCopy8
 .public MI_SetWramBank
@@ -24,11 +23,13 @@
 .public MIi_DmaSetParams_NoInt
 .public MIi_DmaSetParams_Wait
 .public MIi_DmaSetParams_wait_noInt
+.public OS_DisableInterrupts
 .public OS_EnableIrqMask
 .public OS_InitMutex
 .public OS_IsRunOnEmulator
 .public OS_LockMutex
 .public OS_ResetRequestIrqMask
+.public OS_RestoreInterrupts
 .public OS_SetIrqFunction
 .public OS_SleepThread
 .public OS_SpinWait
@@ -40,7 +41,6 @@
 .public PXI_SendWordByFifo
 .public PXI_SetFifoRecvCallback
 .public sCallbackTable
-.public SetIrqFlag
 .public Snd_AlarmInit
 .public Snd_AllocCommand
 .public SND_CommandInit

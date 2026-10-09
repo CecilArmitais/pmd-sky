@@ -1823,7 +1823,7 @@ _01FF964C: .word ReturnFromInterrupt
 
 	arm_func_start ReturnFromInterrupt
 ReturnFromInterrupt: ; 0x01FF9650
-	ldr ip, _01FF97BC ; =DTCM_BSS
+	ldr ip, _01FF97BC ; =OSi_IrqThreadQueue
 	mov r3, #0
 	ldr ip, [ip]
 	mov r2, #1
@@ -1838,7 +1838,7 @@ _01FF9668:
 	mov ip, r0
 	cmp ip, #0
 	bne _01FF9668
-	ldr ip, _01FF97BC ; =DTCM_BSS
+	ldr ip, _01FF97BC ; =OSi_IrqThreadQueue
 	str r3, [ip]
 	str r3, [ip, #4]
 	ldr ip, _01FF97C0 ; =OSi_ThreadInfo
@@ -1930,7 +1930,7 @@ _01FF9738:
 	stmda sp!, {r0, r1, r2, r3, ip, lr}
 	ldmia sp!, {pc}
 	.align 2, 0
-_01FF97BC: .word DTCM_BSS
+_01FF97BC: .word OSi_IrqThreadQueue
 _01FF97C0: .word OSi_ThreadInfo
 _01FF97C4: .word CP_SaveContext
 _01FF97C8: .word CPi_RestoreContext

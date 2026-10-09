@@ -1,7 +1,7 @@
 #include <nitro.h>
 #include <nitro/os/common/interrupt_shared.h>
 
-asm OSIntrMode ClearIrqFlag()
+asm OSIntrMode OS_EnableInterrupts(void)
 {
 	mrs r0, cpsr
 	bic r1, r0, #HW_PSR_IRQ_DISABLE
@@ -10,7 +10,7 @@ asm OSIntrMode ClearIrqFlag()
 	bx lr
 }
 
-asm OSIntrMode EnableIrqFlag()
+asm OSIntrMode OS_DisableInterrupts(void)
 {
 	mrs r0, cpsr
 	orr r1, r0, #HW_PSR_IRQ_DISABLE
@@ -19,7 +19,7 @@ asm OSIntrMode EnableIrqFlag()
 	bx lr
 }
 
-asm OSIntrMode SetIrqFlag(u8 flag)
+asm OSIntrMode OS_RestoreInterrupts(register OSIntrMode state)
 {
 	mrs r1, cpsr
 	bic r2, r1, #HW_PSR_IRQ_DISABLE
@@ -29,7 +29,7 @@ asm OSIntrMode SetIrqFlag(u8 flag)
 	bx lr
 }
 
-asm OSIntrMode EnableIrqFiqFlags(void)
+asm OSIntrMode OS_DisableInterrupts_IrqAndFiq(void)
 {
 	mrs r0, cpsr
 	orr r1, r0, #HW_PSR_IRQ_DISABLE | HW_PSR_FIQ_DISABLE
@@ -38,7 +38,7 @@ asm OSIntrMode EnableIrqFiqFlags(void)
 	bx lr
 }
 
-asm OSIntrMode SetIrqFiqFlags(u8 flags)
+asm OSIntrMode OS_RestoreInterrupts_IrqAndFiq(register OSIntrMode state)
 {
 	mrs r1, cpsr
 	bic r2, r1, #HW_PSR_IRQ_DISABLE | HW_PSR_FIQ_DISABLE
@@ -48,14 +48,14 @@ asm OSIntrMode SetIrqFiqFlags(u8 flags)
 	bx lr
 }
 
-asm OSIntrMode GetIrqFlag()
+asm OSIntrMode_Irq OS_GetCpsrIrq(void)
 {
 	mrs r0, cpsr
 	and r0, r0, #HW_PSR_IRQ_DISABLE
 	bx lr
 }
 
-asm OSProcMode GetProcessorMode()
+asm OSProcMode OS_GetProcMode(void)
 {
 	mrs r0, cpsr
 	and r0, r0, #HW_PSR_CPU_MODE_MASK

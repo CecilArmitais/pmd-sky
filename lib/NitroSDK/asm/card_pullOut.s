@@ -56,14 +56,14 @@ Card_SetPulledOutCallback: ; 0x020845D8
 _020845E4: .word _022BC040
 	arm_func_end Card_SetPulledOutCallback
 
-	arm_func_start Card_IsPulledOut
-Card_IsPulledOut: ; 0x020845E8
+	arm_func_start CARD_IsPulledOut
+CARD_IsPulledOut: ; 0x020845E8
 	ldr r0, _020845F4 ; =_022BC040
 	ldr r0, [r0]
 	bx lr
 	.align 2, 0
 _020845F4: .word _022BC040
-	arm_func_end Card_IsPulledOut
+	arm_func_end CARD_IsPulledOut
 
 	arm_func_start Card_TerminateForPulledOut
 Card_TerminateForPulledOut: ; 0x020845F8
@@ -124,14 +124,14 @@ Cardi_CheckPulledOutCore: ; 0x02084684
 	cmp r0, r1
 	addeq sp, sp, #4
 	ldmeqia sp!, {r3, r4, pc}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	mov r0, #0xe
 	mov r1, #0x11
 	mov r2, #0
 	bl CARDi_PulledOutCallback
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
 	.align 2, 0

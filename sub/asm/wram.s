@@ -281,7 +281,7 @@ _037F83B8:
 	strh r1, [r3]
 	ldrh r1, [r2]
 	strh r0, [r2]
-	bl ClearIrqFlag
+	bl OS_EnableInterrupts
 	mvn r0, #0
 	bl sub_03802618
 	mov r0, #0xf
@@ -4362,10 +4362,10 @@ OSi_DoUnlockByWord: ; 0x037FBA18
 	bne _037FBA8C
 	cmp r5, #0
 	beq _037FBA48
-	bl EnableIrqFiqFlags
+	bl OS_DisableInterrupts_IrqAndFiq
 	b _037FBA4C
 _037FBA48:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 _037FBA4C:
 	mov r4, r0
 	mov r0, #0
@@ -4380,10 +4380,10 @@ _037FBA68:
 	cmp r5, #0
 	mov r0, r4
 	beq _037FBA84
-	bl SetIrqFiqFlags
+	bl OS_RestoreInterrupts_IrqAndFiq
 	b _037FBA88
 _037FBA84:
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 _037FBA88:
 	mov r0, #0
 _037FBA8C:
@@ -4399,10 +4399,10 @@ OSi_DoTryLockByWord: ; 0x037FBA94
 	mov r8, r1
 	mov r7, r2
 	beq _037FBAB4
-	bl EnableIrqFiqFlags
+	bl OS_DisableInterrupts_IrqAndFiq
 	b _037FBAB8
 _037FBAB4:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 _037FBAB8:
 	mov r5, r0
 	mov r0, sb
@@ -4420,10 +4420,10 @@ _037FBAE4:
 	cmp r6, #0
 	mov r0, r5
 	beq _037FBAF8
-	bl SetIrqFiqFlags
+	bl OS_RestoreInterrupts_IrqAndFiq
 	b _037FBAFC
 _037FBAF8:
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 _037FBAFC:
 	mov r0, r4
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
@@ -4780,7 +4780,7 @@ OSi_RescheduleThread: ; 0x037FBE90
 	ldr r4, _037FBF60 ; =_038076A4
 	cmp r0, #0
 	bne _037FBEC0
-	bl GetProcessorMode
+	bl OS_GetProcMode
 	cmp r0, #0x12
 	bne _037FBECC
 _037FBEC0:
@@ -4906,7 +4906,7 @@ OS_CreateThread: ; 0x037FC054
 	mov r5, r1
 	mov r7, r2
 	mov r6, r3
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _037FC14C ; =_03807680
 	ldr r2, [sp, #0x1c]
 	ldr r3, [r1, #0x20]
@@ -4960,7 +4960,7 @@ OS_CreateThread: ; 0x037FC054
 	mov r1, #0
 	mov r0, r4
 	str r1, [r8, #0x94]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, r5, r6, r7, r8, lr}
 	bx lr
 	.align 2, 0
@@ -4973,7 +4973,7 @@ _037FC158: .word OS_ExitThread
 	arm_func_start OS_ExitThread
 OS_ExitThread: ; 0x037FC15C
 	stmdb sp!, {r3, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r0, _037FC17C ; =_03807680
 	mov r1, #0
 	ldr r0, [r0, #0x28]
@@ -5029,7 +5029,7 @@ OSi_ExitThread: ; 0x037FC1E0
 	mov lr, pc
 	bx r2
 _037FC20C:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 _037FC210:
 	bl OSi_ExitThread_Destroy
 	ldmia sp!, {r3, lr}
@@ -5060,11 +5060,11 @@ _037FC250:
 	str r1, [r4, #0x48]
 	bl OS_WakeupThread
 	bl OS_EnableScheduler
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	bl OSi_RescheduleThread
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	bl sub_037FDE70
 	ldmia sp!, {r4, lr}
 	bx lr
@@ -5076,7 +5076,7 @@ _037FC28C: .word _03807680
 OS_SleepThread: ; 0x037FC290
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _037FC2E0 ; =_03807680
 	mov r4, r0
 	ldr r0, [r1, #8]
@@ -5092,7 +5092,7 @@ _037FC2C4:
 	str r0, [r5, #0x48]
 	bl OSi_RescheduleThread
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, r5, r6, lr}
 	bx lr
 	.align 2, 0
@@ -5103,7 +5103,7 @@ _037FC2E0: .word _03807680
 OS_WakeupThread: ; 0x037FC2E4
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, [r5]
 	mov r4, r0
 	cmp r1, #0
@@ -5136,7 +5136,7 @@ _037FC340:
 	bl OSi_RescheduleThread
 _037FC35C:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, lr}
 	bx lr
 	arm_func_end OS_WakeupThread
@@ -5145,13 +5145,13 @@ _037FC35C:
 OS_WakeupThreadDirect: ; 0x037FC36C
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r1, #1
 	mov r4, r0
 	str r1, [r5, #0x48]
 	bl OSi_RescheduleThread
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, lr}
 	bx lr
 	arm_func_end OS_WakeupThreadDirect
@@ -5181,7 +5181,7 @@ OS_SetThreadPriority: ; 0x037FC3C0
 	ldr r8, [r2, #0x2c]
 	mov r6, r1
 	mov r4, #0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r5, r0
 	b _037FC3EC
 _037FC3E4:
@@ -5196,7 +5196,7 @@ _037FC3EC:
 	cmpne r8, r0
 	bne _037FC418
 	mov r0, r5
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	b _037FC458
 _037FC418:
@@ -5215,7 +5215,7 @@ _037FC418:
 	bl OSi_RescheduleThread
 _037FC44C:
 	mov r0, r5
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 _037FC458:
 	ldmia sp!, {r4, r5, r6, r7, r8, lr}
@@ -5236,7 +5236,7 @@ sub_037FC468: ; 0x037FC468
 	ldr r0, [r0, #8]
 	ldr r0, [r0]
 	str r0, [sp, #4]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _037FC504 ; =0x000082EA
 	mov r2, #0
 	umull ip, r3, r4, r1
@@ -5263,7 +5263,7 @@ _037FC4E0:
 	cmp r0, #0
 	bne _037FC4D8
 	mov r0, r5
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	add sp, sp, #0x34
 	ldmia sp!, {r4, r5, lr}
 	bx lr
@@ -5290,11 +5290,11 @@ _037FC528: .word OS_WakeupThreadDirect
 OS_SetSwitchThreadCallback: ; 0x037FC52C
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _037FC554 ; =_03807680
 	ldr r4, [r1, #0x30]
 	str r5, [r1, #0x30]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	ldmia sp!, {r3, r4, r5, lr}
 	bx lr
@@ -5305,7 +5305,7 @@ _037FC554: .word _03807680
 	arm_func_start OS_DisableScheduler
 OS_DisableScheduler: ; 0x037FC558
 	stmdb sp!, {r4, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r2, _037FC58C ; =_03807680
 	mvn r1, #0
 	ldr r3, [r2, #4]
@@ -5313,7 +5313,7 @@ OS_DisableScheduler: ; 0x037FC558
 	addlo r1, r3, #1
 	strlo r1, [r2, #4]
 	movlo r4, r3
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	ldmia sp!, {r4, lr}
 	bx lr
@@ -5324,7 +5324,7 @@ _037FC58C: .word _03807680
 	arm_func_start OS_EnableScheduler
 OS_EnableScheduler: ; 0x037FC590
 	stmdb sp!, {r4, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _037FC5C4 ; =_03807680
 	mov r4, #0
 	ldr r3, [r1, #4]
@@ -5332,7 +5332,7 @@ OS_EnableScheduler: ; 0x037FC590
 	subne r2, r3, #1
 	strne r2, [r1, #4]
 	movne r4, r3
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	ldmia sp!, {r4, lr}
 	bx lr
@@ -5435,7 +5435,7 @@ OS_SendMessage: ; 0x037FC6D4
 	mov r7, r2
 	mov r6, r0
 	mov r5, r1
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	and r7, r7, #1
 	b _037FC714
@@ -5443,7 +5443,7 @@ _037FC6F4:
 	cmp r7, #0
 	bne _037FC70C
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	b _037FC758
 _037FC70C:
@@ -5465,7 +5465,7 @@ _037FC714:
 	str r1, [r6, #0x1c]
 	bl OS_WakeupThread
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 _037FC758:
 	ldmia sp!, {r3, r4, r5, r6, r7, lr}
@@ -5478,7 +5478,7 @@ OS_ReceiveMessage: ; 0x037FC760
 	mov r7, r2
 	mov r6, r0
 	mov r5, r1
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	and r7, r7, #1
 	b _037FC7A0
@@ -5486,7 +5486,7 @@ _037FC780:
 	cmp r7, #0
 	bne _037FC798
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	b _037FC7F4
 _037FC798:
@@ -5512,7 +5512,7 @@ _037FC7A0:
 	str r1, [r6, #0x1c]
 	bl OS_WakeupThread
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 _037FC7F4:
 	ldmia sp!, {r3, r4, r5, r6, r7, lr}
@@ -5525,7 +5525,7 @@ OS_ReadMessage: ; 0x037FC7FC
 	mov r6, r2
 	mov r7, r0
 	mov r4, r1
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r5, r0
 	and r6, r6, #1
 	b _037FC83C
@@ -5533,7 +5533,7 @@ _037FC81C:
 	cmp r6, #0
 	bne _037FC834
 	mov r0, r5
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	b _037FC868
 _037FC834:
@@ -5549,7 +5549,7 @@ _037FC83C:
 	ldrne r0, [r1, r0, lsl #2]
 	strne r0, [r4]
 	mov r0, r5
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 _037FC868:
 	ldmia sp!, {r3, r4, r5, r6, r7, lr}
@@ -5570,7 +5570,7 @@ sub_037FC870: ; 0x037FC870
 OS_LockMutex: ; 0x037FC888
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _037FC908 ; =_038076A4
 	mov r4, r0
 	ldr r7, [r1, #4]
@@ -5600,7 +5600,7 @@ _037FC8D0:
 	b _037FC8A4
 _037FC8F8:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, r6, r7, lr}
 	bx lr
 	.align 2, 0
@@ -5611,7 +5611,7 @@ _037FC908: .word _038076A4
 OS_UnlockMutex: ; 0x037FC90C
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _037FC968 ; =_038076A4
 	mov r4, r0
 	ldr r0, [r1, #4]
@@ -5630,7 +5630,7 @@ OS_UnlockMutex: ; 0x037FC90C
 	bl OS_WakeupThread
 _037FC958:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, lr}
 	bx lr
 	.align 2, 0
@@ -5909,13 +5909,13 @@ OS_AllocFromHeap: ; 0x037FCC74
 	mov r4, r0
 	mov r5, r1
 	mov r7, r2
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _037FCD80 ; =_03807800
 	mov r6, r0
 	ldr r1, [r1, r4, lsl #2]
 	cmp r1, #0
 	bne _037FCCA8
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	b _037FCD78
 _037FCCA8:
@@ -5941,7 +5941,7 @@ _037FCCE8:
 	cmp r5, #0
 	bne _037FCD00
 	mov r0, r6
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	b _037FCD78
 _037FCD00:
@@ -5975,7 +5975,7 @@ _037FCD54:
 	strne r5, [r1]
 	mov r0, r6
 	str r5, [r4, #8]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	add r0, r5, #0x20
 _037FCD78:
 	ldmia sp!, {r3, r4, r5, r6, r7, lr}
@@ -5990,7 +5990,7 @@ OS_FreeToHeap: ; 0x037FCD84
 	mov r7, r0
 	mov r6, r1
 	mov r5, r2
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _037FCDEC ; =_03807800
 	mov r4, r0
 	ldr r0, [r1, r7, lsl #2]
@@ -6009,7 +6009,7 @@ OS_FreeToHeap: ; 0x037FCD84
 	bl DLInsert
 	str r0, [r7, #4]
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, r6, r7, lr}
 	bx lr
 	.align 2, 0
@@ -6021,12 +6021,12 @@ OS_SetCurrentHeap: ; 0x037FCDF0
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r4, r0
 	mov r5, r1
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _037FCE20 ; =_03807800
 	ldr r1, [r1, r4, lsl #2]
 	ldr r4, [r1]
 	str r5, [r1]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	ldmia sp!, {r3, r4, r5, lr}
 	bx lr
@@ -6041,7 +6041,7 @@ OS_InitAlloc: ; 0x037FCE24
 	mov r5, r1
 	mov r4, r2
 	mov r6, r3
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r2, _037FCEC8 ; =_03807800
 	mov r1, #0xc
 	str r5, [r2, r7, lsl #2]
@@ -6075,7 +6075,7 @@ _037FCE88:
 	bic r1, r1, #0x1f
 	str r1, [r5, #8]
 	str r2, [r5, #0xc]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r0, [r5, #8]
 	ldmia sp!, {r3, r4, r5, r6, r7, lr}
 	bx lr
@@ -6089,7 +6089,7 @@ OS_CreateHeap: ; 0x037FCECC
 	mov r4, r0
 	mov r6, r1
 	mov r5, r2
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r2, _037FCF68 ; =_03807800
 	add r1, r6, #0x1f
 	ldr lr, [r2, r4, lsl #2]
@@ -6115,7 +6115,7 @@ _037FCF04:
 	str r1, [r6, #8]
 	str r6, [r3, #4]
 	str r2, [r3, #8]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	b _037FCF60
 _037FCF4C:
@@ -6123,7 +6123,7 @@ _037FCF4C:
 _037FCF50:
 	cmp r4, r7
 	blt _037FCF04
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mvn r0, #0
 _037FCF60:
 	ldmia sp!, {r3, r4, r5, r6, r7, lr}
@@ -6140,7 +6140,7 @@ OS_CheckHeap: ; 0x037FCF6C
 	mov r7, r1
 	mov r5, r4
 	sub r6, r4, #1
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _037FD108 ; =_03807800
 	mvn r2, #0
 	ldr r1, [r1, r8, lsl #2]
@@ -6239,7 +6239,7 @@ _037FD0E8:
 	cmp r4, r2
 	moveq r6, r5
 _037FD0F8:
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r6
 	ldmia sp!, {r4, r5, r6, r7, r8, lr}
 	bx lr
@@ -6341,7 +6341,7 @@ _037FD218: .word OSi_CountUpTick
 GetCurrentPlaybackTime: ; 0x037FD21C
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr lr, _037FD2B4 ; =0x04000100
 	ldr r1, _037FD2B8 ; =_03807828
 	ldrh r3, [lr]
@@ -6367,7 +6367,7 @@ GetCurrentPlaybackTime: ; 0x037FD21C
 	str r2, [sp, #4]
 	str r1, [sp, #8]
 _037FD288:
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r2, [sp, #4]
 	ldr r1, [sp, #8]
 	ldrh r0, [sp]
@@ -6564,7 +6564,7 @@ OS_SetAlarm: ; 0x037FD4DC
 _037FD500:
 	bl sub_037FDE70
 _037FD504:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r1, #0
 	str r1, [r6, #0x1c]
 	str r1, [r6, #0x20]
@@ -6579,7 +6579,7 @@ _037FD504:
 	mov r1, r3
 	bl OSi_InsertAlarm
 	mov r0, r7
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, r6, r7, lr}
 	bx lr
 	arm_func_end OS_SetAlarm
@@ -6599,7 +6599,7 @@ OS_SetPeriodicAlarm: ; 0x037FD54C
 _037FD574:
 	bl sub_037FDE70
 _037FD578:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	str r6, [r4, #0x1c]
 	str r5, [r4, #0x20]
 	str r8, [r4, #0x24]
@@ -6614,7 +6614,7 @@ _037FD578:
 	str r3, [r4, #4]
 	bl OSi_InsertAlarm
 	mov r0, r5
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, r5, r6, r7, r8, lr}
 	bx lr
 	arm_func_end OS_SetPeriodicAlarm
@@ -6623,12 +6623,12 @@ _037FD578:
 OS_CancelAlarm: ; 0x037FD5C0
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, [r5]
 	mov r4, r0
 	cmp r1, #0
 	bne _037FD5E4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	b _037FD63C
 _037FD5E4:
 	ldr r0, [r5, #0x18]
@@ -6653,7 +6653,7 @@ _037FD624:
 	str r1, [r5, #0x1c]
 	mov r0, r4
 	str r1, [r5, #0x20]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 _037FD63C:
 	ldmia sp!, {r3, r4, r5, lr}
 	bx lr
@@ -6859,7 +6859,7 @@ OS_SetVAlarm: ; 0x037FD898
 	mov r7, r1
 	mov r6, r2
 	mov r5, r3
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	cmp r8, #0
 	beq _037FD8C8
@@ -6888,7 +6888,7 @@ _037FD8CC:
 	str r1, [r8, #0x24]
 	bl OSi_InsertVAlarm
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
 	bx lr
 	.align 2, 0
@@ -6902,7 +6902,7 @@ OS_SetPeriodicVAlarm: ; 0x037FD928
 	mov r7, r1
 	mov r6, r2
 	mov r5, r3
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	cmp r8, #0
 	beq _037FD958
@@ -6931,7 +6931,7 @@ _037FD95C:
 	str r1, [r8, #0x24]
 	bl OSi_InsertVAlarm
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
 	bx lr
 	.align 2, 0
@@ -6984,14 +6984,14 @@ _037FDA28:
 OS_CancelVAlarm: ; 0x037FDA38
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r1, #1
 	str r1, [r5, #0x24]
 	ldr r1, [r5]
 	mov r4, r0
 	cmp r1, #0
 	bne _037FDA64
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	b _037FDA7C
 _037FDA64:
 	mov r0, r5
@@ -6999,7 +6999,7 @@ _037FDA64:
 	mov r1, #0
 	mov r0, r4
 	str r1, [r5]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 _037FDA7C:
 	ldmia sp!, {r3, r4, r5, lr}
 	bx lr
@@ -7009,7 +7009,7 @@ _037FDA7C:
 OS_CancelVAlarms: ; 0x037FDA84
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r5, r0
 	cmp r7, #0
 	bne _037FDAA0
@@ -7036,7 +7036,7 @@ _037FDADC:
 	cmp r0, #0
 	bne _037FDABC
 	mov r0, r5
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, r6, r7, lr}
 	bx lr
 	.align 2, 0
@@ -7170,7 +7170,7 @@ _037FDCA4: .word _03807844
 OSi_GetVFrame: ; 0x037FDCA8
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _037FDCE8 ; =_03807844
 	ldr r2, [r1, #4]
 	cmp r4, r2
@@ -7179,7 +7179,7 @@ OSi_GetVFrame: ; 0x037FDCA8
 	strlt r2, [r1, #8]
 	ldr r1, _037FDCE8 ; =_03807844
 	str r4, [r1, #4]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r0, _037FDCE8 ; =_03807844
 	ldr r0, [r0, #8]
 	ldmia sp!, {r4, lr}
@@ -7188,59 +7188,59 @@ OSi_GetVFrame: ; 0x037FDCA8
 _037FDCE8: .word _03807844
 	arm_func_end OSi_GetVFrame
 
-	arm_func_start ClearIrqFlag
-ClearIrqFlag: ; 0x037FDCEC
+	arm_func_start OS_EnableInterrupts
+OS_EnableInterrupts: ; 0x037FDCEC
 	mrs r0, cpsr
 	bic r1, r0, #0x80
 	msr cpsr_c, r1
 	and r0, r0, #0x80
 	bx lr
-	arm_func_end ClearIrqFlag
+	arm_func_end OS_EnableInterrupts
 
-	arm_func_start EnableIrqFlag
-EnableIrqFlag: ; 0x037FDD00
+	arm_func_start OS_DisableInterrupts
+OS_DisableInterrupts: ; 0x037FDD00
 	mrs r0, cpsr
 	orr r1, r0, #0x80
 	msr cpsr_c, r1
 	and r0, r0, #0x80
 	bx lr
-	arm_func_end EnableIrqFlag
+	arm_func_end OS_DisableInterrupts
 
-	arm_func_start SetIrqFlag
-SetIrqFlag: ; 0x037FDD14
+	arm_func_start OS_RestoreInterrupts
+OS_RestoreInterrupts: ; 0x037FDD14
 	mrs r1, cpsr
 	bic r2, r1, #0x80
 	orr r2, r2, r0
 	msr cpsr_c, r2
 	and r0, r1, #0x80
 	bx lr
-	arm_func_end SetIrqFlag
+	arm_func_end OS_RestoreInterrupts
 
-	arm_func_start EnableIrqFiqFlags
-EnableIrqFiqFlags: ; 0x037FDD2C
+	arm_func_start OS_DisableInterrupts_IrqAndFiq
+OS_DisableInterrupts_IrqAndFiq: ; 0x037FDD2C
 	mrs r0, cpsr
 	orr r1, r0, #0xc0
 	msr cpsr_c, r1
 	and r0, r0, #0xc0
 	bx lr
-	arm_func_end EnableIrqFiqFlags
+	arm_func_end OS_DisableInterrupts_IrqAndFiq
 
-	arm_func_start SetIrqFiqFlags
-SetIrqFiqFlags: ; 0x037FDD40
+	arm_func_start OS_RestoreInterrupts_IrqAndFiq
+OS_RestoreInterrupts_IrqAndFiq: ; 0x037FDD40
 	mrs r1, cpsr
 	bic r2, r1, #0xc0
 	orr r2, r2, r0
 	msr cpsr_c, r2
 	and r0, r1, #0xc0
 	bx lr
-	arm_func_end SetIrqFiqFlags
+	arm_func_end OS_RestoreInterrupts_IrqAndFiq
 
-	arm_func_start GetProcessorMode
-GetProcessorMode: ; 0x037FDD58
+	arm_func_start OS_GetProcMode
+OS_GetProcMode: ; 0x037FDD58
 	mrs r0, cpsr
 	and r0, r0, #0x1f
 	bx lr
-	arm_func_end GetProcessorMode
+	arm_func_end OS_GetProcMode
 
 	arm_func_start sub_037FDD64
 sub_037FDD64: ; 0x037FDD64
@@ -7343,7 +7343,7 @@ sub_037FDE70: ; 0x037FDE70
 	mov r0, #0
 	bl CTRDG_VibPulseEdgeUpdate
 _037FDE7C:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	bl sub_037F8478
 	b _037FDE7C
 	arm_func_end sub_037FDE70
@@ -7352,7 +7352,7 @@ _037FDE7C:
 MI_WaitDma: ; 0x037FDE88
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	add r1, r4, r4, lsl #1
 	add r1, r1, #2
 	mov r1, r1, lsl #2
@@ -7375,7 +7375,7 @@ _037FDEA8:
 	str r3, [r2, #4]
 	str r1, [r2, #8]
 _037FDEE4:
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, lr}
 	bx lr
 	.align 2, 0
@@ -7386,7 +7386,7 @@ _037FDEF0: .word 0x81400001
 MI_StopDma: ; 0x037FDEF4
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r1, #6
 	mul r1, r4, r1
 	add r1, r1, #5
@@ -7413,7 +7413,7 @@ MI_StopDma: ; 0x037FDEF4
 	str r3, [r2, #4]
 	str r1, [r2, #8]
 _037FDF64:
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, lr}
 	bx lr
 	.align 2, 0
@@ -7736,7 +7736,7 @@ _037FE2BC: .word PXI_InitFifo
 	arm_func_start PXI_InitFifo
 PXI_InitFifo: ; 0x037FE2C0
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _037FE380 ; =_0380785C
 	mov r4, r0
 	ldrh r0, [r1]
@@ -7784,7 +7784,7 @@ _037FE368:
 	bge _037FE344
 _037FE370:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, r5, r6, r7, r8, lr}
 	bx lr
 	.align 2, 0
@@ -7802,7 +7802,7 @@ PXI_SetFifoRecvCallback: ; 0x037FE39C
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r4, r0
 	mov r5, r1
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _037FE3E4 ; =_03807860
 	ldr r3, _037FE3E8 ; =0x027FFC00
 	str r5, [r1, r4, lsl #2]
@@ -7814,7 +7814,7 @@ PXI_SetFifoRecvCallback: ; 0x037FE39C
 	mvneq r1, r1, lsl r4
 	andeq r1, r2, r1
 	str r1, [r3, #0x38c]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, lr}
 	bx lr
 	.align 2, 0
@@ -7866,17 +7866,17 @@ PXIi_SetToFifo: ; 0x037FE448
 	orrne r1, r1, #0xc000
 	strneh r1, [r2]
 	bne _037FE49C
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r2, _037FE4A4 ; =0x04000184
 	ldrh r1, [r2]
 	tst r1, #2
 	beq _037FE490
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mvn r0, #1
 	b _037FE49C
 _037FE490:
 	str r4, [r2, #4]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 _037FE49C:
 	ldmia sp!, {r4, lr}
@@ -7904,17 +7904,17 @@ _037FE4CC:
 	orrne r0, r0, #0xc000
 	strneh r0, [sb]
 	bne _037FE514
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldrh r1, [sb]
 	tst r1, #0x100
 	beq _037FE504
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r1, r8
 	b _037FE514
 _037FE504:
 	ldr r6, [r7]
 	str r6, [sp]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r1, r5
 _037FE514:
 	cmp r1, r8
@@ -12593,7 +12593,7 @@ _038020E8:
 	ldr r7, [sp, #0x2c]
 	ldr r6, [sp, #0x28]
 	ldr r5, [sp, #0x24]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r8, r0
 	mov r2, #0
 	b _03802124
@@ -12646,7 +12646,7 @@ _03802190:
 	bne _03802178
 _038021A0:
 	mov r0, r8
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	bl SND_UpdateSharedWork
 	b _03802574
 _038021B0:
@@ -12654,7 +12654,7 @@ _038021B0:
 	ldr r7, [sp, #0x2c]
 	ldr r6, [sp, #0x28]
 	ldr r5, [sp, #0x24]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov fp, r0
 	mov r8, #0
 	b _038021E8
@@ -12696,7 +12696,7 @@ _0380222C:
 	movne r0, #0
 	strneb r0, [sl]
 	mov r0, fp
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	bl SND_UpdateSharedWork
 	b _03802574
 _03802254:
@@ -12961,7 +12961,7 @@ _038025C8: .word _03808FF0
 PxiFifoCallback: ; 0x038025CC
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r1
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	cmp r5, #0x2000000
 	blo _038025F8
@@ -12976,7 +12976,7 @@ _038025F8:
 	bl sub_037FEFC8
 _03802604:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, lr}
 	bx lr
 	.align 2, 0
@@ -13048,7 +13048,7 @@ CARD_SetThreadPriority: ; 0x038026E0
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r5, _0380271C ; =_03809060
 	mov r7, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r6, [r5, #0xf0]
 	mov r4, r0
 	mov r1, r7
@@ -13056,7 +13056,7 @@ CARD_SetThreadPriority: ; 0x038026E0
 	str r7, [r5, #0xf0]
 	bl OS_SetThreadPriority
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r6
 	ldmia sp!, {r3, r4, r5, r6, r7, lr}
 	bx lr
@@ -13777,7 +13777,7 @@ CARDi_ReadEnd: ; 0x03802FFC
 	str r1, [r0]
 	ldr r7, [r4, #0x3c]
 	ldr r6, [r4, #0x40]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, [r4, #0xfc]
 	mov r5, r0
 	bic r0, r1, #0x4c
@@ -13791,7 +13791,7 @@ CARDi_ReadEnd: ; 0x03802FFC
 	bl OS_WakeupThreadDirect
 _03803048:
 	mov r0, r5
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	cmp r7, #0
 	beq _03803064
 	mov r0, r6
@@ -13871,7 +13871,7 @@ CARDi_WaitTask: ; 0x03803114
 	mov r7, r0
 	mov r6, r1
 	mov r5, r2
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	b _03803138
 _03803130:
@@ -13887,7 +13887,7 @@ _03803138:
 	str r1, [r7, #0xfc]
 	str r6, [r7, #0x3c]
 	str r5, [r7, #0x40]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, r6, r7, lr}
 	bx lr
 	arm_func_end CARDi_WaitTask
@@ -13998,7 +13998,7 @@ CARDi_TaskThread: ; 0x038032B8
 	ldr r4, _038034E8 ; =_03809060
 _038032C0:
 	mov r5, #0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r6, r0
 	add r8, r4, #0x48
 	mov r7, r5
@@ -14028,7 +14028,7 @@ _03803318:
 	b _038032D4
 _03803328:
 	mov r0, r6
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	cmp r5, #0
 	beq _038034D4
 	ldr r0, [r4]
@@ -14135,7 +14135,7 @@ _03803480:
 	bl PXI_SendWordByFifo
 	cmp r0, #0
 	blt _03803480
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, [r4, #0xfc]
 	mov r5, r0
 	bic r0, r1, #0x4c
@@ -14149,7 +14149,7 @@ _03803480:
 	bl OS_WakeupThreadDirect
 _038034C8:
 	mov r0, r5
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	b _038032C0
 _038034D4:
 	ldr r1, [r4, #0x44]
@@ -14207,12 +14207,12 @@ CARDi_CallbackForPulledOut: ; 0x03803544
 	bl MI_StopDma
 	mov r0, #0
 	bl CTRDG_VibPulseEdgeUpdate
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	bl SND_BeginSleep
 	bl WVR_Shutdown
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	bl sub_037FDE70
 	b _038035A0
 _0380359C:
@@ -14648,11 +14648,11 @@ SPI_Lock: ; 0x0380398C
 	ldr r4, _038039E4 ; =_038098D0
 	mov r6, r0
 _0380399C:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, [r4, #4]
 	cmp r1, #0
 	beq _038039BC
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r5
 	bl OS_SleepThread
 	b _0380399C
@@ -14663,7 +14663,7 @@ _038039BC:
 	mov r2, #4
 	str r2, [r1, #8]
 	str r6, [r1, #0x49c]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, r5, r6, lr}
 	bx lr
 	.align 2, 0
@@ -14683,14 +14683,14 @@ SPI_Unlock: ; 0x038039E8
 	ldreq r1, [r1, #0x49c]
 	cmpeq r1, r0
 	bne _03803A38
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _03803A40 ; =_038098D0
 	mov r2, #5
 	str r2, [r1, #8]
 	mov r2, #0
 	str r2, [r1, #4]
 	str r2, [r1, #0x49c]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r0, _03803A44 ; =_03809D64
 	bl OS_WakeupThread
 _03803A38:
@@ -14818,7 +14818,7 @@ sub_03803B7C: ; 0x03803B7C
 	mov r4, r1
 	movhi r0, #0
 	bhi _03803C3C
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r3, _03803C48 ; =_038098D0
 	add r2, sp, #0x18
 	ldr ip, [r3, #0x490]
@@ -14853,7 +14853,7 @@ _03803C04:
 	add r2, r4, #1
 	and r2, r2, #0xf
 	str r2, [r1, #0x490]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r1, _03803C4C ; =_03809BE0
 	mov r0, #0x18
 	mla r1, r4, r0, r1
@@ -15208,14 +15208,14 @@ _0380407C:
 	cmp r0, #2
 	bne _03804314
 _03804094:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	mov r0, #0
 	bl sub_03803B0C
 	cmp r0, #0
 	bne _038040CC
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r0, [sl, #4]
 	mov r1, #4
 	mov r0, r0, lsl #0x10
@@ -15226,7 +15226,7 @@ _038040CC:
 	mov r0, #0
 	bl sub_03803B28
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r1, _03804320 ; =_03809D70
 	add r0, sp, #8
 	ldr r1, [r1, #0x28]
@@ -15949,14 +15949,14 @@ _03804A98: .word _03809E4C
 PM_ExecuteProcess: ; 0x03804A9C
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r4, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r5, r0
 	mov r0, #3
 	bl sub_03803B0C
 	cmp r0, #0
 	bne _03804ADC
 	mov r0, r5
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r0, [r4, #4]
 	mov r1, #4
 	mov r0, r0, lsl #0x10
@@ -15967,7 +15967,7 @@ _03804ADC:
 	mov r0, #3
 	bl sub_03803B28
 	mov r0, r5
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r1, [r4, #4]
 	sub r0, r1, #0x61
 	cmp r0, #5
@@ -16318,7 +16318,7 @@ PMi_DoSleep: ; 0x03804F1C
 	mov r8, #0
 	ldrh sb, [r0]
 	strh r8, [r0]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	mvn r0, #0xfe000000
 	bl ClearIeFlag
@@ -16387,7 +16387,7 @@ _03805014:
 	bl OS_EnableIrqMask
 _0380502C:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r2, _038050D8 ; =0x04000208
 	mov r0, #1
 	ldrh r1, [r2]
@@ -16419,11 +16419,11 @@ _0380502C:
 	mov r0, #0x62
 	str r1, [r3, #0x20]
 	bl PMi_SendPxiCommand
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r0, r5
 	bl OS_SetIrqMask
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r1, _038050D8 ; =0x04000208
 	ldrh r0, [r1]
 	strh sb, [r1]
@@ -16829,7 +16829,7 @@ _038055E4:
 	bl SPIi_ReturnResult
 	b _03805658
 _0380560C:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r3, _0380566C ; =0x0400010E
 	ldr r1, _03805664 ; =_0380B1FC
 	ldrh r2, [r3]
@@ -16840,7 +16840,7 @@ _0380560C:
 	ldrh r1, [r1, #0x36]
 	orr r1, r1, #0xc0
 	strh r1, [r3]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	mov r1, #0
 	bl SPIi_ReturnResult
@@ -16921,14 +16921,14 @@ MIC_ExecuteProcess: ; 0x03805714
 	beq _03805884
 	b _03805920
 _0380573C:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r5, r0
 	mov r0, #2
 	bl sub_03803B0C
 	cmp r0, #0
 	bne _03805774
 	mov r0, r5
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r0, [r4, #4]
 	mov r1, #4
 	mov r0, r0, lsl #0x10
@@ -16939,7 +16939,7 @@ _03805774:
 	mov r0, #2
 	bl sub_03803B28
 	mov r0, r5
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r0, [r4, #8]
 	and r0, r0, #1
 	cmp r0, #1
@@ -16976,7 +16976,7 @@ _038057EC:
 	mov r1, #0
 	strh r1, [r0, #0x3a]
 	strh r1, [r0, #0x38]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r5, r0
 	mov r0, #0x40
 	bl OS_EnableIrqMask
@@ -16992,7 +16992,7 @@ _038057EC:
 	ldrh r1, [r1, #0x36]
 	orr r1, r1, #0xc0
 	strh r1, [r2, #2]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r0, [r4, #4]
 	mov r1, #0
 	mov r0, r0, lsl #0x10
@@ -17018,14 +17018,14 @@ _03805884:
 	ldrh r0, [r1]
 	bic r0, r0, #0x80
 	strh r0, [r1]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	mov r0, #0x40
 	mov r1, #0
 	bl MIC_SetIrqFunction
 	bl MIC_DisableMultipleInterrupt
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r0, _0380592C ; =_0380B1FC
 	mov r1, #0
 	ldr r0, [r0, #0x20]
@@ -17431,11 +17431,11 @@ MIC_EnableMultipleInterrupt: ; 0x03805DC0
 	mov r1, #0x40
 	str r1, [r0, #8]
 	str r2, [r0, #0xc]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r2, _03805E18 ; =sub_03805E64
 	ldr r1, _03805E14 ; =0x0380FFFC
 	str r2, [r1]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 _03805E0C:
 	ldmia sp!, {r3, lr}
 	bx lr
@@ -17453,12 +17453,12 @@ MIC_DisableMultipleInterrupt: ; 0x03805E20
 	ldr r1, [r1]
 	cmp r1, r0
 	bne _03805E50
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _03805E60 ; =_0380B24C
 	ldr r2, _03805E58 ; =0x0380FFFC
 	ldr r1, [r1, #0xc]
 	str r1, [r2]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 _03805E50:
 	ldmia sp!, {r3, lr}
 	bx lr
@@ -17742,7 +17742,7 @@ CTRDG_IsExisting: ; 0x03806130
 	cmp r0, #0
 	bne _03806194
 	ldr r0, [sp, #0xc]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	b _0380623C
 _03806194:
@@ -17852,7 +17852,7 @@ CTRDGi_LockByProcessor: ; 0x038062D0
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r4, r1
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	str r0, [r4, #4]
 	ldr r0, _0380631C ; =0x027FFFE8
 	bl sub_037FBBF4
@@ -17885,7 +17885,7 @@ CTRDGi_UnlockByProcessor: ; 0x03806320
 	bl sub_037FBB78
 _03806338:
 	ldr r0, [r4, #4]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, lr}
 	bx lr
 	arm_func_end CTRDGi_UnlockByProcessor
@@ -18131,7 +18131,7 @@ _0380664C:
 	ldrne r0, [r5, #0x3c]
 	cmpne r0, #0
 	bne _038066F0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r4, _0380682C ; =_0380B264
 	mov sb, r0
 	ldr r0, [r4, #4]
@@ -18171,7 +18171,7 @@ _038066DC:
 	ldr r0, _0380683C ; =_0380B294
 	bl OS_CancelAlarm
 	mov r0, sb
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	b _03806824
 _038066F0:
 	cmp r5, #0

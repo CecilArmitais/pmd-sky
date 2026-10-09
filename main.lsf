@@ -424,7 +424,7 @@ Static main
     Object lib/NitroSDK/src/gxasm.o
     Object lib/NitroSDK/asm/os_irqHandler.o
     Object lib/NitroSDK/asm/os_irqTable.o
-    Object lib/NitroSDK/asm/os_interrupt.o
+    Object lib/NitroSDK/src/os/os_interrupt.o
     Object lib/NitroSDK/asm/os_spinlock.o
     Object lib/NitroSDK/asm/os_thread.o
     Object lib/NitroSDK/src/os/os_context.o
@@ -465,16 +465,14 @@ Static main
     Object lib/NitroSDK/src/snd/snd_bank.o
     Object lib/NitroSDK/src/pxi_init.o
     Object lib/NitroSDK/asm/pxi_fifo.o
-    Object lib/NitroSDK/asm/fs_command.o
-    Object lib/NitroSDK/asm/fs_command_default.o
+    Object lib/NitroSDK/src/fs/fs_command.o
+    Object lib/NitroSDK/src/fs/fs_command_default.o
     Object lib/NitroSDK/src/fs/fs_command_default_1.o
-	Object lib/NitroSDK/asm/fs_archive.o
-	Object lib/NitroSDK/src/fs/fs_file_1.o
-	Object lib/NitroSDK/asm/fs_file.o
-	Object lib/NitroSDK/src/fs/fs_file_2.o
-	Object lib/NitroSDK/asm/fs_file_3.o
-	Object lib/NitroSDK/asm/fs_rom.o
-	Object lib/NitroSDK/asm/fs_overlay.o
+	Object lib/NitroSDK/src/fs/fs_archive.o
+	Object lib/NitroSDK/src/fs/fs_file.o
+	Object lib/NitroSDK/src/fs/fs_rom.o
+	Object lib/NitroSDK/src/fs/fs_overlay.o
+	Object asm/main_bss_022BB670.o
 	Object lib/NitroSDK/asm/md5.o
 	Object lib/NitroSDK/asm/dgt.o
 	Object lib/NitroSDK/src/cp_context.o
@@ -494,6 +492,7 @@ Static main
 	Object lib/NitroSDK/asm/ctrdg_task.o
 	Object lib/NitroSDK/src/math/math.o
 	Object lib/NitroSDK/src/math/math_dgt.o
+	Object lib/NitroSDK/src/math/math_crc_1.o
 	Object lib/NitroSDK/asm/math_crc.o
 	Object lib/NitroSDK/src/std/string.o
 	Object lib/NitroSDK/asm/std_string.o

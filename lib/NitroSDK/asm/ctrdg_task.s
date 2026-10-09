@@ -8,7 +8,7 @@ Ctrdgi_InitTaskThread: ; 0x02084DA4
 	stmdb sp!, {r3, r4, r5, lr}
 	sub sp, sp, #8
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _02084E20 ; =_022BC228
 	mov r4, r0
 	ldr r0, [r1]
@@ -34,7 +34,7 @@ Ctrdgi_InitTaskThread: ; 0x02084DA4
 	bl OS_WakeupThreadDirect
 _02084E10:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
@@ -70,7 +70,7 @@ _02084E68:
 	mov r1, r5
 	mov r2, fp
 	bl MI_CpuFill8
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, [r8, #0xc0]
 	mov r7, r0
 	cmp r1, #0
@@ -91,7 +91,7 @@ _02084EA0:
 	ldr r1, [lr]
 	mov r0, r7
 	str r1, [ip]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r1, [sp]
 	cmp r1, #0
 	beq _02084EE0
@@ -99,7 +99,7 @@ _02084EA0:
 	blx r1
 	str r0, [sp, #8]
 _02084EE0:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r2, [sp, #4]
 	ldr r1, _02084F30 ; =_022BC228
 	mov r7, r0
@@ -115,7 +115,7 @@ _02084F04:
 	beq _02084F24
 	mov r0, r7
 	str sb, [r8, #0xc0]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	b _02084E68
 _02084F24:
 	bl OS_ExitThread

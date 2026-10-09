@@ -3,7 +3,7 @@
 void WaitForever2(void)
 {
     while (TRUE) {
-        EnableIrqFlag();
+        OS_DisableInterrupts();
         WaitForInterrupt();
     }
 }

@@ -14,7 +14,6 @@
 .public _022B95A0
 .public _022B95A2
 .public _022B95A4
-.public _022B95E4
 .public _022B95E8
 .public _022B95EC
 .public _022B9614
@@ -33,14 +32,10 @@
 .public _s32_div_f
 .public _secure
 .public CARD_Init
-.public ClearIrqFlag
 .public CP_SaveContext
 .public CPi_RestoreContext
 .public CTRDG_Init
 .public DseMem_Free
-.public DTCM_BSS
-.public EnableIrqFiqFlags
-.public EnableIrqFlag
 .public FX_AtanIdxTable_
 .public FX_Div
 .public G2_GetBG0CharPtr
@@ -55,7 +50,6 @@
 .public G2S_GetBG1CharPtr
 .public G2S_GetBG1ScrPtr
 .public GetGameMode
-.public GetProcessorMode
 .public gGXState
 .public GX_ResetBankForBGExtPltt
 .public GX_ResetBankForOBJExtPltt
@@ -87,8 +81,14 @@
 .public MTi_CpuCopy32
 .public MTX_LookAt
 .public MTX_OrthoW
+.public OS_DisableInterrupts
+.public OS_DisableInterrupts_IrqAndFiq
+.public OS_EnableInterrupts
+.public OS_GetProcMode
 .public OS_InitReset
 .public OS_IRQTable
+.public OS_RestoreInterrupts
+.public OS_RestoreInterrupts_IrqAndFiq
 .public OS_SleepThread
 .public OSi_ConsoleTypeCache
 .public OSi_DebuggerHandler
@@ -96,6 +96,8 @@
 .public OSi_ExContext
 .public OSi_Initialized
 .public OSi_InitVramExclusive
+.public OSi_IrqCallbackInfo
+.public OSi_IrqThreadQueue
 .public OSi_IsThreadInitialized
 .public OSi_ThreadInfo
 .public OSi_TimerReserved
@@ -109,8 +111,6 @@
 .public SDK_SECTION_ARENA_DTCM_START
 .public SDK_SECTION_ARENA_EX_START
 .public SDK_SECTION_ARENA_ITCM_START
-.public SetIrqFiqFlags
-.public SetIrqFlag
 .public sIsDispOn
 .public sSubBGExtPltt
 .public STD_TVSNPrintf

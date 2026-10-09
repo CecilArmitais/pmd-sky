@@ -8,7 +8,7 @@ OS_WaitIrq: ; 0x02078900
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r5, r0
 	mov r4, r1
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	cmp r5, #0
 	beq _02078930
 	ldr r1, _0207896C ; =OS_IRQTable
@@ -18,14 +18,14 @@ OS_WaitIrq: ; 0x02078900
 	and r2, r3, r2
 	str r2, [r1, #0xff8]
 _02078930:
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r1, _0207896C ; =OS_IRQTable
 	add r0, r1, #0x3000
 	ldr r0, [r0, #0xff8]
 	tst r4, r0
 	ldmneia sp!, {r4, r5, r6, pc}
 	add r0, r1, #0x3f8
-	ldr r5, _02078970 ; =DTCM_BSS
+	ldr r5, _02078970 ; =OSi_IrqThreadQueue
 	add r6, r0, #0x3c00
 _02078954:
 	mov r0, r5
@@ -36,6 +36,6 @@ _02078954:
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
 _0207896C: .word OS_IRQTable
-_02078970: .word DTCM_BSS
+_02078970: .word OSi_IrqThreadQueue
 	arm_func_end OS_WaitIrq
 

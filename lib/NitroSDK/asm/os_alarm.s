@@ -180,7 +180,7 @@ OS_SetAlarm: ; 0x0207B17C
 _0207B1A0:
 	bl WaitForever2
 _0207B1A4:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r1, #0
 	str r1, [r6, #0x1c]
 	str r1, [r6, #0x20]
@@ -195,7 +195,7 @@ _0207B1A4:
 	mov r1, r3
 	bl OS_InsertAlarm
 	mov r0, r7
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end OS_SetAlarm
 
@@ -203,12 +203,12 @@ _0207B1A4:
 OS_CancelAlarm: ; 0x0207B1E8
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, [r5]
 	mov r4, r0
 	cmp r1, #0
 	bne _0207B20C
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 _0207B20C:
 	ldr r0, [r5, #0x18]
@@ -235,7 +235,7 @@ _0207B250:
 	str r1, [r5, #0x1c]
 	mov r0, r4
 	str r1, [r5, #0x20]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0207B26C: .word OSi_UseAlarm

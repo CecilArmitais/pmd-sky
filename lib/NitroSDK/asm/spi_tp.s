@@ -270,7 +270,7 @@ TP_SetCalibrateParam: ; 0x020812F8
 	strh r1, [r0, #0x34]
 	ldmia sp!, {r4, pc}
 _02081314:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldrsh r2, [r4, #4]
 	cmp r2, #0
 	beq _02081378
@@ -335,7 +335,7 @@ _020813EC:
 	str r2, [r1, #0x2c]
 	str r2, [r1, #0x30]
 _02081400:
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r0, _02081414 ; =_022BB670
 	mov r1, #1
 	strh r1, [r0, #0x34]
@@ -349,7 +349,7 @@ _0208141C: .word 0x040002A0
 	arm_func_start TP_RequestSamplingAsync
 TP_RequestSamplingAsync: ; 0x02081420
 	stmdb sp!, {r4, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	mov r0, #6
 	mov r1, #0x3000000
@@ -361,7 +361,7 @@ TP_RequestSamplingAsync: ; 0x02081420
 	cmp r0, #0
 	bne _02081488
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r0, _020814B0 ; =_022BB670
 	ldrh r1, [r0, #0x38]
 	orr r1, r1, #1
@@ -383,7 +383,7 @@ _02081488:
 	ldrh r2, [r1, #0x38]
 	bic r2, r2, #1
 	strh r2, [r1, #0x38]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _020814B0: .word _022BB670
@@ -446,7 +446,7 @@ _0208154C:
 	cmp lr, r3
 	blo _0208154C
 _02081564:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	and r1, r5, #0xff
 	orr r1, r1, #0x100
 	mov r5, r0
@@ -469,7 +469,7 @@ _020815B0:
 	tst r0, #0xff
 	bne _020815F0
 	mov r0, r5
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r0, _02081618 ; =_022BB670
 	ldrh r1, [r0, #0x38]
 	orr r1, r1, #2
@@ -491,7 +491,7 @@ _020815F0:
 	ldrh r2, [r1, #0x38]
 	bic r2, r2, #2
 	strh r2, [r1, #0x38]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _02081618: .word _022BB670
@@ -500,7 +500,7 @@ _02081618: .word _022BB670
 	arm_func_start TP_RequestAutoSamplingStopAsync
 TP_RequestAutoSamplingStopAsync: ; 0x0208161C
 	stmdb sp!, {r4, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	ldr r1, _020816AC ; =0x03000200
 	mov r0, #6
@@ -512,7 +512,7 @@ TP_RequestAutoSamplingStopAsync: ; 0x0208161C
 	cmp r0, #0
 	bne _02081684
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r0, _020816B0 ; =_022BB670
 	ldrh r1, [r0, #0x38]
 	orr r1, r1, #4
@@ -534,7 +534,7 @@ _02081684:
 	ldrh r2, [r1, #0x38]
 	bic r2, r2, #4
 	strh r2, [r1, #0x38]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _020816AC: .word 0x03000200
@@ -580,7 +580,7 @@ TP_CalcCalibrateParam: ; 0x020816C4
 	cmpne r8, r3
 	moveq r0, #1
 	ldmeqia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldrh lr, [sp, #0x2c]
 	ldrh ip, [sp, #0x34]
 	ldr r3, _020818A8 ; =0x04000280
@@ -621,7 +621,7 @@ _02081780:
 	cmp r2, r1
 	bge _020817DC
 _020817D0:
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _020817DC:
@@ -640,7 +640,7 @@ _020817DC:
 	cmp r2, r1
 	bge _02081820
 _02081814:
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _02081820:
@@ -653,7 +653,7 @@ _0208182C:
 	bne _0208182C
 	ldr r1, _020818AC ; =0x040002A0
 	ldr r7, [r1]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	cmp r7, #0x8000
 	bge _0208185C
 	mov r1, #0x8000

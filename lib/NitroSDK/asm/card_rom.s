@@ -132,7 +132,7 @@ CARDi_OnReadCard: ; 0x02083DCC
 	str r1, [r0]
 	ldr r5, [r4, #0x38]
 	ldr r6, [r4, #0x3c]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, [r4, #0x114]
 	mov r7, r0
 	bic r0, r1, #0x4c
@@ -146,7 +146,7 @@ CARDi_OnReadCard: ; 0x02083DCC
 	bl OS_WakeupThreadDirect
 _02083E74:
 	mov r0, r7
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	cmp r5, #0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r6
@@ -220,7 +220,7 @@ _02083F44:
 	cmp r6, #0
 	str r0, [fp, #4]
 	beq _0208400C
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, [r4, #0x118]
 	mov r7, r0
 	cmp r5, r1
@@ -262,7 +262,7 @@ _02083FE4:
 	mov r0, #0x80000
 	bl OS_EnableIrqMask
 	mov r0, r7
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	bl CARDi_SetCardDma
 _0208400C:
 	mov r0, r6
@@ -395,7 +395,7 @@ _02084198:
 	str r1, [r0]
 	ldr r5, [r4, #0x38]
 	ldr r6, [r4, #0x3c]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, [r4, #0x114]
 	mov r7, r0
 	bic r0, r1, #0x4c
@@ -409,7 +409,7 @@ _02084198:
 	bl OS_WakeupThreadDirect
 _020841E8:
 	mov r0, r7
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	cmp r5, #0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r6
@@ -420,8 +420,8 @@ _02084204: .word _022BBE20
 _02084208: .word _022BB7E0
 	arm_func_end Cardi_ReadRomSyncCore
 
-	arm_func_start Cardi_ReadRom
-Cardi_ReadRom: ; 0x0208420C
+	arm_func_start CARDi_ReadRom
+CARDi_ReadRom: ; 0x0208420C
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov sl, r0
 	mov sb, r1
@@ -430,7 +430,7 @@ Cardi_ReadRom: ; 0x0208420C
 	ldr r4, _020842F0 ; =_022BBE20
 	ldr r5, _020842F4 ; =_022BB7E0
 	bl Card_CheckEnabled
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r6, r0
 	b _02084240
 _02084238:
@@ -448,7 +448,7 @@ _02084240:
 	str r3, [r5, #0x114]
 	str r2, [r5, #0x38]
 	str r1, [r5, #0x3c]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r0, _020842F8 ; =_022BBE00
 	str sl, [r5, #0x28]
 	ldr r0, [r0]
@@ -490,7 +490,7 @@ _020842F4: .word _022BB7E0
 _020842F8: .word _022BBE00
 _020842FC: .word Cardi_ReadRomSyncCore
 _02084300: .word OSi_ThreadInfo
-	arm_func_end Cardi_ReadRom
+	arm_func_end CARDi_ReadRom
 
 	arm_func_start CARD_Init
 CARD_Init: ; 0x02084304

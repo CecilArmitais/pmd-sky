@@ -6,7 +6,7 @@
 	arm_func_start PXI_InitFifo
 PXI_InitFifo: ; 0x0207D9B0
 	stmdb sp!, {r3, r4, r5, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0207DA94 ; =FifoCtrlInit
 	mov r4, r0
 	ldrh r0, [r1]
@@ -66,7 +66,7 @@ _0207DA80:
 	b _0207DA30
 _0207DA88:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0207DA94: .word FifoCtrlInit
@@ -83,7 +83,7 @@ PXI_SetFifoRecvCallback: ; 0x0207DAB0
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r4, r0
 	mov r5, r1
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0207DAF4 ; =_022BB568
 	ldr r3, _0207DAF8 ; =0x027FFC00
 	str r5, [r1, r4, lsl #2]
@@ -95,7 +95,7 @@ PXI_SetFifoRecvCallback: ; 0x0207DAB0
 	ldreq r2, [r3, #0x388]
 	andeq r1, r2, r1
 	str r1, [r3, #0x388]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0207DAF4: .word _022BB568
@@ -139,18 +139,18 @@ PXI_SendWordByFifo: ; 0x0207DB20
 	strh r1, [r3]
 	ldmia sp!, {r3, pc}
 _0207DB70:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r2, _0207DBA4 ; =0x04000184
 	ldrh r1, [r2]
 	tst r1, #2
 	beq _0207DB90
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mvn r0, #1
 	ldmia sp!, {r3, pc}
 _0207DB90:
 	ldr r1, [sp]
 	str r1, [r2, #4]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	ldmia sp!, {r3, pc}
 	.align 2, 0
@@ -178,17 +178,17 @@ _0207DBCC:
 	strh r0, [sb]
 	b _0207DC18
 _0207DBEC:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldrh r1, [sb]
 	tst r1, #0x100
 	beq _0207DC08
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r1, r8
 	b _0207DC18
 _0207DC08:
 	ldr r6, [r7]
 	str r6, [sp]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r1, r5
 _0207DC18:
 	cmp r1, r8
@@ -221,16 +221,16 @@ _0207DC58:
 	strh r0, [sb]
 	b _0207DBCC
 _0207DC88:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldrh r1, [sb]
 	tst r1, #2
 	beq _0207DCA0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	b _0207DBCC
 _0207DCA0:
 	mov r1, r6
 	str r1, [sb, #4]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	b _0207DBCC
 _0207DCB0:
 	add sp, sp, #4

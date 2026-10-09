@@ -29,17 +29,17 @@ typedef union {
 #else
     static inline void MIi_DmaSetParams (u32 dmaNo, u32 src, u32 dest, u32 ctrl)
     {
-        OSIntrMode enabled = EnableIrqFlag();
+        OSIntrMode enabled = OS_DisableInterrupts();
         vu32 * p = (vu32 *)((u32)REG_DMA0SAD_ADDR + dmaNo * 12);
         *p = (vu32)src;
         *(p + 1) = (vu32)dest;
         *(p + 2) = (vu32)ctrl;
-        (void)SetIrqFlag(enabled);
+        (void)OS_RestoreInterrupts(enabled);
     }
 
     static inline void MIi_DmaSetParams_Wait (u32 dmaNo, u32 src, u32 dest, u32 ctrl)
     {
-        OSIntrMode enabled = EnableIrqFlag();
+        OSIntrMode enabled = OS_DisableInterrupts();
         vu32 * p = (vu32 *)((u32)REG_DMA0SAD_ADDR + dmaNo * 12);
         *p = (vu32)src;
         *(p + 1) = (vu32)dest;
@@ -49,7 +49,7 @@ typedef union {
             u32 dummy = reg_MI_DMA0SAD;
         }
 
-        (void)SetIrqFlag(enabled);
+        (void)OS_RestoreInterrupts(enabled);
     }
 
     static inline void MIi_DmaSetParams_NoInt (u32 dmaNo, u32 src, u32 dest, u32 ctrl)
@@ -75,46 +75,46 @@ typedef union {
 
 static inline void MIi_DmaSetParams_src32 (u32 dmaNo, u32 data, u32 dest, u32 ctrl)
 {
-    OSIntrMode enabled = EnableIrqFlag();
+    OSIntrMode enabled = OS_DisableInterrupts();
 
     MIiDmaClearSrc * srcp = (MIiDmaClearSrc *) ((u32)MIi_DMA_CLEAR_DATA_BUF + dmaNo * 4);
     srcp->b32 = data;
     MIi_DmaSetParams_NoInt(dmaNo, (u32)srcp, dest, ctrl);
 
-    (void)SetIrqFlag(enabled);
+    (void)OS_RestoreInterrupts(enabled);
 }
 
 static inline void MIi_DmaSetParams_src16 (u32 dmaNo, u16 data, u32 dest, u32 ctrl)
 {
-    OSIntrMode enabled = EnableIrqFlag();
+    OSIntrMode enabled = OS_DisableInterrupts();
 
     MIiDmaClearSrc * srcp = (MIiDmaClearSrc *) ((u32)MIi_DMA_CLEAR_DATA_BUF + dmaNo * 4);
     srcp->b16 = data;
     MIi_DmaSetParams_NoInt(dmaNo, (u32)srcp, dest, ctrl);
 
-    (void)SetIrqFlag(enabled);
+    (void)OS_RestoreInterrupts(enabled);
 }
 
 static inline void MIi_DmaSetParams_wait_src32 (u32 dmaNo, u32 data, u32 dest, u32 ctrl)
 {
-    OSIntrMode enabled = EnableIrqFlag();
+    OSIntrMode enabled = OS_DisableInterrupts();
 
     MIiDmaClearSrc * srcp = (MIiDmaClearSrc *) ((u32)MIi_DMA_CLEAR_DATA_BUF + dmaNo * 4);
     srcp->b32 = data;
     MIi_DmaSetParams_wait_noInt(dmaNo, (u32)srcp, dest, ctrl);
 
-    (void)SetIrqFlag(enabled);
+    (void)OS_RestoreInterrupts(enabled);
 }
 
 static inline void MIi_DmaSetParams_wait_src16 (u32 dmaNo, u16 data, u32 dest, u32 ctrl)
 {
-    OSIntrMode enabled = EnableIrqFlag();
+    OSIntrMode enabled = OS_DisableInterrupts();
 
     MIiDmaClearSrc * srcp = (MIiDmaClearSrc *) ((u32)MIi_DMA_CLEAR_DATA_BUF + dmaNo * 4);
     srcp->b16 = data;
     MIi_DmaSetParams_wait_noInt(dmaNo, (u32)srcp, dest, ctrl);
 
-    (void)SetIrqFlag(enabled);
+    (void)OS_RestoreInterrupts(enabled);
 }
 
 extern void OSi_EnterDmaCallback(u32 dmaNo, MIDmaCallback callback, void * arg);

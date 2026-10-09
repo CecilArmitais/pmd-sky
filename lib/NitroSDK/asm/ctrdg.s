@@ -173,7 +173,7 @@ CTRDGi_LockByProcessor: ; 0x02084934
 	mov r6, r1
 	mov r4, #1
 _02084948:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	str r0, [r6, #4]
 	mov r0, r5
 	bl OS_ReadOwnerOfLockWord
@@ -185,7 +185,7 @@ _02084948:
 	cmp r0, #0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, [r6, #4]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	blx SVC_WaitByLoop
 	b _02084948
@@ -205,7 +205,7 @@ CTRDGi_UnlockByProcessor: ; 0x02084990
 	bl OS_UnlockCartridgeVeneer
 _020849A8:
 	ldr r0, [r4, #4]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, pc}
 	arm_func_end CTRDGi_UnlockByProcessor
 
@@ -238,7 +238,7 @@ _020849E0:
 Ctrdg_Enable: ; 0x02084A04
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _02084A48 ; =_022BC048
 	mov r4, r0
 	str r5, [r1]
@@ -252,7 +252,7 @@ Ctrdg_Enable: ; 0x02084A04
 	bl OS_SetDPermissionsForProtectionRegion
 _02084A3C:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _02084A48: .word _022BC048

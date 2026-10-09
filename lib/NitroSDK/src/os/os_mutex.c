@@ -17,7 +17,7 @@ void OS_LockMutex(OSMutex *mtx) {
     OSIntrMode enable;
     OSThread *currentThread;
 
-    enable = EnableIrqFlag();
+    enable = OS_DisableInterrupts();
     currentThread = OS_GetCurrentThread();
     while (1) {
         if (mtx->thread == NULL) {
@@ -34,21 +34,21 @@ void OS_LockMutex(OSMutex *mtx) {
             currentThread->mutex = NULL;
         }
     }
-    SetIrqFlag(enable);
+    OS_RestoreInterrupts(enable);
 }
 
 void OS_UnlockMutex(OSMutex *mtx) {
     OSIntrMode enable;
     OSThread *currentThread;
 
-    enable = EnableIrqFlag();
+    enable = OS_DisableInterrupts();
     currentThread = OS_GetCurrentThread();
     if (mtx->thread == currentThread && --mtx->count == 0) {
         OSi_DequeueItem(currentThread, mtx);
         mtx->thread = NULL;
         OS_WakeupThread(&mtx->queue);
     }
-    SetIrqFlag(enable);
+    OS_RestoreInterrupts(enable);
 }
 
 void OSi_UnlockAllMutex(OSThread *thread) {
@@ -65,7 +65,7 @@ BOOL OS_TryLockMutex(OSMutex *mtx) {
     OSThread *currentThread;
     BOOL success;
 
-    enable = EnableIrqFlag();
+    enable = OS_DisableInterrupts();
     currentThread = OS_GetCurrentThread();
     if (mtx->thread == NULL) {
         mtx->thread = currentThread;
@@ -78,7 +78,7 @@ BOOL OS_TryLockMutex(OSMutex *mtx) {
     } else {
         success = FALSE;
     }
-    SetIrqFlag(enable);
+    OS_RestoreInterrupts(enable);
     return success;
 }
 

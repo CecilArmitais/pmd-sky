@@ -353,13 +353,13 @@ OS_AllocFromHeap: ; 0x0207A7EC
 	mov r4, r0
 	mov r5, r1
 	mov r7, r2
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0207A8F0 ; =_022B98CC
 	mov r6, r0
 	ldr r1, [r1, r4, lsl #2]
 	cmp r1, #0
 	bne _0207A820
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _0207A820:
@@ -385,7 +385,7 @@ _0207A864:
 	cmp r5, #0
 	bne _0207A87C
 	mov r0, r6
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _0207A87C:
@@ -417,7 +417,7 @@ _0207A8D0:
 	bl sub_0207A700
 	str r0, [r4, #8]
 	mov r0, r6
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	add r0, r5, #0x20
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
@@ -430,7 +430,7 @@ OS_FreeToHeap: ; 0x0207A8F4
 	mov r7, r0
 	mov r6, r1
 	mov r5, r2
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0207A958 ; =_022B98CC
 	mov r4, r0
 	ldr r0, [r1, r7, lsl #2]
@@ -449,7 +449,7 @@ OS_FreeToHeap: ; 0x0207A8F4
 	bl DLInsert
 	str r0, [r7, #4]
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
 _0207A958: .word _022B98CC
@@ -460,12 +460,12 @@ OS_SetCurrentHeap: ; 0x0207A95C
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r4, r0
 	mov r5, r1
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0207A988 ; =_022B98CC
 	ldr r1, [r1, r4, lsl #2]
 	ldr r4, [r1]
 	str r5, [r1]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
@@ -479,7 +479,7 @@ OS_InitAlloc: ; 0x0207A98C
 	mov r5, r1
 	mov r4, r2
 	mov r6, r3
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r2, _0207AA30 ; =_022B98CC
 	mov r1, #0xc
 	str r5, [r2, r7, lsl #2]
@@ -514,7 +514,7 @@ _0207AA00:
 	bic r1, r1, #0x1f
 	str r1, [r5, #8]
 	str r2, [r5, #0xc]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r0, [r5, #8]
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
@@ -527,7 +527,7 @@ OS_CreateHeap: ; 0x0207AA34
 	mov r4, r0
 	mov r6, r1
 	mov r5, r2
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r2, _0207AAC8 ; =_022B98CC
 	add r1, r6, #0x1f
 	ldr r2, [r2, r4, lsl #2]
@@ -551,7 +551,7 @@ _0207AA70:
 	str r1, [r6, #8]
 	str r6, [r3, #4]
 	str r2, [r3, #8]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	ldmia sp!, {r4, r5, r6, pc}
 _0207AAAC:
@@ -560,7 +560,7 @@ _0207AAAC:
 	add r3, r3, #0xc
 	blt _0207AA70
 _0207AABC:
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mvn r0, #0
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0

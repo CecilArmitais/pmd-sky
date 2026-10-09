@@ -13,11 +13,11 @@ BOOL OS_SendMessage(OSMessageQueue *mq, OSMessage msg, s32 flags) {
     OSIntrMode enabled;
     s32 lastIndex;
 
-    enabled = EnableIrqFlag();
+    enabled = OS_DisableInterrupts();
 
     while (mq->msgCount <= mq->usedCount) {
         if (!(flags & OS_MESSAGE_BLOCK)) {
-            SetIrqFlag(enabled);
+            OS_RestoreInterrupts(enabled);
             return FALSE;
         }
         OS_SleepThread(&mq->queueSend);
@@ -26,18 +26,18 @@ BOOL OS_SendMessage(OSMessageQueue *mq, OSMessage msg, s32 flags) {
     mq->msgArray[lastIndex] = msg;
     mq->usedCount++;
     OS_WakeupThread(&mq->queueReceive);
-    SetIrqFlag(enabled);
+    OS_RestoreInterrupts(enabled);
     return TRUE;
 }
 
 BOOL OS_ReceiveMessage(OSMessageQueue *mq, OSMessage *msg, s32 flags) {
     OSIntrMode enabled;
 
-    enabled = EnableIrqFlag();
+    enabled = OS_DisableInterrupts();
 
     while (mq->usedCount == 0) {
         if (!(flags & OS_MESSAGE_BLOCK)) {
-            SetIrqFlag(enabled);
+            OS_RestoreInterrupts(enabled);
             return FALSE;
         }
         OS_SleepThread(&mq->queueReceive);
@@ -48,18 +48,18 @@ BOOL OS_ReceiveMessage(OSMessageQueue *mq, OSMessage *msg, s32 flags) {
     mq->firstIndex = (mq->firstIndex + 1) % mq->msgCount;
     mq->usedCount--;
     OS_WakeupThread(&mq->queueSend);
-    SetIrqFlag(enabled);
+    OS_RestoreInterrupts(enabled);
     return TRUE;
 }
 
 BOOL OS_JamMessage(OSMessageQueue *mq, OSMessage msg, s32 flags) {
     OSIntrMode enabled;
 
-    enabled = EnableIrqFlag();
+    enabled = OS_DisableInterrupts();
 
     while (mq->msgCount <= mq->usedCount) {
         if (!(flags & OS_MESSAGE_BLOCK)) {
-            SetIrqFlag(enabled);
+            OS_RestoreInterrupts(enabled);
             return FALSE;
         }
         OS_SleepThread(&mq->queueSend);
@@ -68,18 +68,18 @@ BOOL OS_JamMessage(OSMessageQueue *mq, OSMessage msg, s32 flags) {
     mq->msgArray[mq->firstIndex] = msg;
     mq->usedCount++;
     OS_WakeupThread(&mq->queueReceive);
-    SetIrqFlag(enabled);
+    OS_RestoreInterrupts(enabled);
     return TRUE;
 }
 
 BOOL OS_ReadMessage(OSMessageQueue *mq, OSMessage *msg, s32 flags) {
     OSIntrMode enabled;
 
-    enabled = EnableIrqFlag();
+    enabled = OS_DisableInterrupts();
 
     while (mq->usedCount == 0) {
         if (!(flags & OS_MESSAGE_BLOCK)) {
-            SetIrqFlag(enabled);
+            OS_RestoreInterrupts(enabled);
             return FALSE;
         }
         OS_SleepThread(&mq->queueReceive);
@@ -87,6 +87,6 @@ BOOL OS_ReadMessage(OSMessageQueue *mq, OSMessage *msg, s32 flags) {
     if (msg != NULL) {
         *msg = mq->msgArray[mq->firstIndex];
     }
-    SetIrqFlag(enabled);
+    OS_RestoreInterrupts(enabled);
     return TRUE;
 }

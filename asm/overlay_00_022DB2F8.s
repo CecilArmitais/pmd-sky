@@ -1952,7 +1952,7 @@ _022DCBB8:
 	str r3, [sp, #0x10]
 	ldr r3, [sp, #0x28]
 	bl OS_SnPrintf
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r6, r0
 	bl Wcm_GetApMacAddress
 	mov r7, r0
@@ -1961,7 +1961,7 @@ _022DCBB8:
 	cmp r7, #0
 	bne _022DCCBC
 	mov r0, r6
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	add sp, sp, #0x8c
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, pc}
@@ -1999,7 +1999,7 @@ _022DCD04:
 	cmp r5, #0
 	bne _022DCD44
 	mov r0, r6
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	add sp, sp, #0x8c
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, pc}
@@ -2011,7 +2011,7 @@ _022DCD44:
 	add r0, r4, #0x72
 	bl Dwc_AC_GetApSpotInfo
 	mov r0, r6
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	add sp, sp, #0x8c
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, pc}
@@ -6610,7 +6610,7 @@ _022E0C44:
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, r6, pc}
 _022E0C58:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r6, r0
 	bl Wcm_GetApMacAddress
 	mov r5, r0
@@ -6619,7 +6619,7 @@ _022E0C58:
 	cmp r5, #0
 	bne _022E0C8C
 	mov r0, r6
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	add sp, sp, #0xc
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, r6, pc}
@@ -6641,7 +6641,7 @@ _022E0C8C:
 	cmp r5, #0
 	bne _022E0CE0
 	mov r0, r6
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	add sp, sp, #0xc
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, r6, pc}
@@ -6652,7 +6652,7 @@ _022E0CE0:
 	bl MI_CpuCopy8
 _022E0CF0:
 	mov r0, r6
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	add r0, sp, #2
 	bl Dwc_AC_GetApSpotInfo
 	cmp r0, #0

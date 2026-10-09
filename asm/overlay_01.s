@@ -664,7 +664,7 @@ _02329D28: .word ov01_0233C240
 ov01_02329D2C: ; 0x02329D2C
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldrh r1, [r4, #2]
 	mov r4, r0
 	cmp r1, #0
@@ -697,7 +697,7 @@ _02329D90:
 	str r1, [r0, #0x7c]
 _02329D9C:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02329DA8: .word ov01_0233C240
@@ -707,7 +707,7 @@ _02329DA8: .word ov01_0233C240
 ov01_02329DAC: ; 0x02329DAC
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldrh r1, [r4, #2]
 	mov r4, r0
 	cmp r1, #0
@@ -754,7 +754,7 @@ _02329E44:
 	str r1, [r0, #0x7c]
 _02329E50:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02329E5C: .word ov01_0233C240
@@ -765,7 +765,7 @@ _02329E60: .word ov01_0233C0C0
 ov01_02329E64: ; 0x02329E64
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldrh r1, [r4, #2]
 	mov r4, r0
 	cmp r1, #0
@@ -857,7 +857,7 @@ _02329FA8:
 	str r1, [r0, #0x7c]
 _02329FB4:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02329FC0: .word ov01_0233C240
@@ -868,7 +868,7 @@ _02329FC4: .word ov01_0233C0C0
 ov01_02329FC8: ; 0x02329FC8
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldrh r1, [r4, #2]
 	mov r4, r0
 	cmp r1, #0
@@ -901,7 +901,7 @@ _0232A02C:
 	str r1, [r0, #0x7c]
 _0232A038:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0232A044: .word ov01_0233C240
@@ -911,14 +911,14 @@ _0232A044: .word ov01_0233C240
 ov01_0232A048: ; 0x0232A048
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldrh r1, [r4, #2]
 	cmp r1, #8
 	ldreq r1, _0232A074 ; =ov01_0233C240
 	moveq r2, #2
 	streq r2, [r1, #0x78]
 	streq r2, [r1, #0x7c]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0232A074: .word ov01_0233C240
@@ -928,7 +928,7 @@ _0232A074: .word ov01_0233C240
 sub_0232A078: ; 0x0232A078
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldrh r1, [r5, #2]
 	mov r4, r0
 	cmp r1, #0
@@ -1001,7 +1001,7 @@ _0232A174:
 	str r1, [r0, #0x7c]
 _0232A180:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0232A18C: .word ov01_0233C240
@@ -1012,7 +1012,7 @@ _0232A190: .word ov01_0233C0C0
 ov01_0232A194: ; 0x0232A194
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldrh r1, [r5, #2]
 	mov r4, r0
 	cmp r1, #0
@@ -1057,7 +1057,7 @@ _0232A218:
 	bl ov01_0232AB88
 _0232A234:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0232A240: .word ov01_0233C240
@@ -1069,7 +1069,7 @@ _0232A248: .word ov01_0233C0C0
 ov01_0232A24C: ; 0x0232A24C
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldrh r1, [r5, #2]
 	mov r4, r0
 	cmp r1, #0
@@ -1152,7 +1152,7 @@ _0232A35C:
 	bl ov01_0232AB88
 _0232A36C:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0232A378: .word ov01_0233C240
@@ -1163,7 +1163,7 @@ _0232A37C: .word ov01_0233C0C0
 ov01_0232A380: ; 0x0232A380
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldrh r1, [r5, #2]
 	mov r4, r0
 	cmp r1, #0
@@ -1273,7 +1273,7 @@ _0232A508:
 	bl ov01_0232AB88
 _0232A518:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0232A524: .word ov01_0233C240
@@ -1284,7 +1284,7 @@ _0232A528: .word ov01_0233C0C0
 ov01_0232A52C: ; 0x0232A52C
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldrh r1, [r4, #2]
 	mov r4, r0
 	cmp r1, #0
@@ -1330,7 +1330,7 @@ _0232A5C0:
 	bl ov01_0232AB88
 _0232A5D0:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0232A5DC: .word ov01_0233C240
@@ -1340,7 +1340,7 @@ _0232A5DC: .word ov01_0233C240
 ov01_0232A5E0: ; 0x0232A5E0
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldrh r1, [r5, #2]
 	mov r4, r0
 	cmp r1, #0
@@ -1439,7 +1439,7 @@ _0232A738:
 	bl ov01_0232AB88
 _0232A73C:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0232A748: .word ov01_0233C240
@@ -1451,7 +1451,7 @@ ov01_0232A750: ; 0x0232A750
 	stmdb sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	mov r6, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldrh r1, [r6, #2]
 	mov r4, r0
 	cmp r1, #0
@@ -1542,7 +1542,7 @@ _0232A87C:
 	bl ov01_0232AB88
 _0232A8A4:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, r5, r6, pc}
 	.align 2, 0
@@ -1567,7 +1567,7 @@ _0232A8D8: .word ov01_0232A8DC
 ov01_0232A8DC: ; 0x0232A8DC
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldrh r1, [r5, #2]
 	mov r4, r0
 	cmp r1, #0
@@ -1586,7 +1586,7 @@ _0232A914:
 	bl ov01_0232AB88
 _0232A924:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0232A930: .word ov01_0233C240
@@ -1596,7 +1596,7 @@ _0232A930: .word ov01_0233C240
 ov01_0232A934: ; 0x0232A934
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0232A970 ; =ov01_0233C240
 	mov r2, #1
 	str r2, [r1, #0x74]
@@ -1608,7 +1608,7 @@ ov01_0232A934: ; 0x0232A934
 	blx r1
 _0232A964:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0232A970: .word ov01_0233C240
@@ -1618,7 +1618,7 @@ _0232A970: .word ov01_0233C240
 ov01_0232A974: ; 0x0232A974
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldrh r1, [r5, #2]
 	mov r4, r0
 	cmp r1, #0
@@ -1691,7 +1691,7 @@ _0232AA60:
 	blx r3
 _0232AA7C:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0232AA88: .word ov01_0233C240

@@ -11,7 +11,6 @@
 .public ClearIeFlag
 .public DeleteHeapBuf
 .public DeleteTask
-.public EnableIrqFlag
 .public EXIi_SetBitRcnt0L
 .public GetCurrentPlaybackTime
 .public LowestIdleTask
@@ -23,6 +22,7 @@
 .public OS_CancelAlarm
 .public OS_CancelVAlarm
 .public OS_CreateThread
+.public OS_DisableInterrupts
 .public OS_DisableScheduler
 .public OS_EnableIrqMask
 .public OS_EnableScheduler
@@ -32,6 +32,7 @@
 .public OS_InitVAlarm
 .public OS_LockMutex
 .public OS_ReceiveMessage
+.public OS_RestoreInterrupts
 .public OS_SendMessage
 .public OS_SetAlarm
 .public OS_SetIrqFunction
@@ -46,7 +47,6 @@
 .public RequestCmdTask
 .public SDK_SUBPRIV_ARENA_LO
 .public SendMessageToWmDirect
-.public SetIrqFlag
 .public SetParentTbttTxqTask
 .public SND_BeginSleep
 .public SPI_Lock

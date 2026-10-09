@@ -51,4 +51,47 @@ static inline OSIrqMask OS_GetRequestIrqMask(void) {
     return reg_OS_IF;
 }
 
+#define OS_IME_DISABLE      (0UL << REG_OS_IME_IME_SHIFT)
+#define OS_IME_ENABLE       (1UL << REG_OS_IME_IME_SHIFT)
+
+#define OSi_IRQCALLBACK_NO_DMA0     0
+#define OSi_IRQCALLBACK_NO_DMA1     1
+#define OSi_IRQCALLBACK_NO_DMA2     2
+#define OSi_IRQCALLBACK_NO_DMA3     3
+#define OSi_IRQCALLBACK_NO_TIMER0   4
+#define OSi_IRQCALLBACK_NO_TIMER1   5
+#define OSi_IRQCALLBACK_NO_TIMER2   6
+#define OSi_IRQCALLBACK_NO_TIMER3   7
+
+static inline BOOL OS_EnableIrq (void)
+{
+    u16 prep = reg_OS_IME;
+    reg_OS_IME = OS_IME_ENABLE;
+    return (BOOL)prep;
+}
+
+static inline BOOL OS_DisableIrq (void)
+{
+    u16 prep = reg_OS_IME;
+    reg_OS_IME = OS_IME_DISABLE;
+    return (BOOL)prep;
+}
+
+static inline BOOL OS_RestoreIrq (BOOL enable)
+{
+    u16 prep = reg_OS_IME;
+    reg_OS_IME = (u16)enable;
+    return (BOOL)prep;
+}
+
+void OS_InitIrqTable(void);
+void OS_SetIrqFunction(OSIrqMask intrBit, OSIrqFunction function);
+OSIrqFunction OS_GetIrqFunction(OSIrqMask intrBit);
+void OSi_EnterTimerCallback(u32 timerNo, void (*callback)(void *), void * arg);
+OSIrqMask OS_SetIrqMask(OSIrqMask intr);
+OSIrqMask OS_EnableIrqMask(OSIrqMask intr);
+OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
+OSIrqMask OS_ResetRequestIrqMask(OSIrqMask intr);
+void OS_SetIrqStackChecker(void);
+
 #endif //NITRO_OS_INTERRUPT_SHARED_H

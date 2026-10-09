@@ -27,7 +27,7 @@ CARDi_TaskThread: ; 0x020843B4
 	ldr r5, _02084400 ; =_022BB7E0
 	mov r4, #0
 _020843C0:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, [r5, #0x114]
 	mov r6, r0
 	tst r1, #8
@@ -40,7 +40,7 @@ _020843D4:
 	beq _020843D4
 _020843E8:
 	mov r0, r6
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r1, [r5, #0x40]
 	mov r0, r5
 	blx r1
@@ -115,7 +115,7 @@ _020844D0:
 	cmp r0, #0
 	blt _020844D0
 _020844E8:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, [sl, #0x114]
 	mov r8, r0
 	tst r1, #0x20
@@ -128,7 +128,7 @@ _020844FC:
 	bne _020844FC
 _02084510:
 	mov r0, r8
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r0, [sl]
 	mov r1, #0x60
 	bl DC_InvalidateRange

@@ -83,7 +83,7 @@ _0207AE40: .word OSi_CountUpTick
 OS_GetTick: ; 0x0207AE44
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr lr, _0207AED8 ; =0x04000100
 	ldr r2, _0207AEDC ; =0x0000FFFF
 	ldrh ip, [lr]
@@ -109,7 +109,7 @@ OS_GetTick: ; 0x0207AE44
 	str r2, [sp, #4]
 	str r1, [sp, #8]
 _0207AEB0:
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r2, [sp, #4]
 	ldr r1, [sp, #8]
 	ldrh r0, [sp]
@@ -139,7 +139,7 @@ OS_SetTick: ; 0x0207AEF4
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r5, r0
 	mov r4, r1
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r3, r5, lsr #0x10
 	mov ip, #1
 	rsb r1, ip, #0x10000
@@ -159,7 +159,7 @@ OS_SetTick: ; 0x0207AEF4
 	strh r1, [r3, #-2]
 	mov r1, #0xc1
 	strh r1, [r3]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
 _0207AF58: .word 0x04000214

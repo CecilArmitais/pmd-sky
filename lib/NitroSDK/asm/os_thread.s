@@ -183,7 +183,7 @@ OSi_RescheduleThread: ; 0x02079340
 	ldr r4, _02079404 ; =OSi_ThreadInfo
 	cmp r0, #0
 	bne _02079370
-	bl GetProcessorMode
+	bl OS_GetProcMode
 	cmp r0, #0x12
 	bne _0207937C
 _02079370:
@@ -336,7 +336,7 @@ OS_CreateThread: ; 0x02079560
 	mov r5, r1
 	mov r7, r2
 	mov r6, r3
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	bl IncrementThreadCount
 	ldr r2, [sp, #0x1c]
@@ -389,7 +389,7 @@ OS_CreateThread: ; 0x02079560
 	mov r1, #0
 	mov r0, r4
 	str r1, [r8, #0xb0]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _02079650: .word 0xFDDB597D
@@ -400,7 +400,7 @@ _02079658: .word OS_ExitThread
 	arm_func_start OS_ExitThread
 OS_ExitThread: ; 0x0207965C
 	stmdb sp!, {r3, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r0, _02079678 ; =THREAD_INFO_STRUCT
 	mov r1, #0
 	ldr r0, [r0, #0x28]
@@ -451,7 +451,7 @@ OSi_ExitThread: ; 0x020796D8
 	mov r1, #0
 	str r1, [r3, #0xb4]
 	blx r2
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 _02079704:
 	bl OSi_ExitThread_Destroy
 	ldmia sp!, {r3, pc}
@@ -492,7 +492,7 @@ _02079768: .word THREAD_INFO_STRUCT
 OS_DestroyThread: ; 0x0207976C
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _020797E4 ; =THREAD_INFO_STRUCT
 	mov r4, r0
 	ldr r0, [r1, #0x28]
@@ -519,7 +519,7 @@ _020797B8:
 	bl OS_WakeupThread
 	bl OS_EnableScheduler
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	bl sub_02079990
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
@@ -540,7 +540,7 @@ OSi_CancelThreadAlarmForSleep: ; 0x020797E8
 OS_JoinThread: ; 0x02079800
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, [r5, #0x64]
 	mov r4, r0
 	cmp r1, #2
@@ -549,7 +549,7 @@ OS_JoinThread: ; 0x02079800
 	bl OS_SleepThread
 _02079824:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end OS_JoinThread
 
@@ -567,7 +567,7 @@ OS_SleepThreadDirect: ; 0x02079844
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r5, r1
 	mov r6, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	cmp r5, #0
 	beq _02079870
@@ -580,7 +580,7 @@ _02079870:
 	str r0, [r6, #0x64]
 	bl OSi_RescheduleThread
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, r5, r6, pc}
 	arm_func_end OS_SleepThreadDirect
 
@@ -588,7 +588,7 @@ _02079870:
 OS_SleepThread: ; 0x02079888
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _020798D4 ; =THREAD_INFO_STRUCT
 	mov r4, r0
 	ldr r0, [r1, #8]
@@ -604,7 +604,7 @@ _020798BC:
 	str r0, [r5, #0x64]
 	bl OSi_RescheduleThread
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
 _020798D4: .word THREAD_INFO_STRUCT
@@ -614,7 +614,7 @@ _020798D4: .word THREAD_INFO_STRUCT
 OS_WakeupThread: ; 0x020798D8
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, [r7]
 	mov r6, r0
 	cmp r1, #0
@@ -639,7 +639,7 @@ _02079924:
 	bl OSi_RescheduleThread
 _02079934:
 	mov r0, r6
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end OS_WakeupThread
 
@@ -647,13 +647,13 @@ _02079934:
 OS_WakeupThreadDirect: ; 0x02079940
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r1, #1
 	mov r4, r0
 	str r1, [r5, #0x64]
 	bl OSi_RescheduleThread
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end OS_WakeupThreadDirect
 
@@ -677,11 +677,11 @@ _0207998C: .word THREAD_INFO_STRUCT
 	arm_func_start sub_02079990
 sub_02079990: ; 0x02079990
 	stmdb sp!, {r4, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	bl OSi_RescheduleThread
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, pc}
 	arm_func_end sub_02079990
 
@@ -693,7 +693,7 @@ OS_YieldThread: ; 0x020799AC
 	mov r5, r4
 	mov r6, r4
 	ldr r8, [r0, #0x28]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _02079A60 ; =THREAD_INFO_STRUCT
 	mov r7, r0
 	ldr r1, [r1, #0x2c]
@@ -719,7 +719,7 @@ _02079A0C:
 	bne _02079A28
 _02079A1C:
 	mov r0, r7
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 _02079A28:
 	cmp r4, #0
@@ -735,7 +735,7 @@ _02079A44:
 	str r8, [r5, #0x68]
 	bl OSi_RescheduleThread
 	mov r0, r7
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _02079A60: .word THREAD_INFO_STRUCT
@@ -749,7 +749,7 @@ OS_SetThreadPriority: ; 0x02079A64
 	mov r6, r1
 	ldr r8, [r2, #0x2c]
 	mov r4, #0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r5, r0
 	b _02079A90
 _02079A88:
@@ -764,7 +764,7 @@ _02079A90:
 	cmpne r8, r0
 	bne _02079ABC
 	mov r0, r5
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 _02079ABC:
@@ -785,7 +785,7 @@ _02079AE4:
 	bl OSi_RescheduleThread
 _02079AF4:
 	mov r0, r5
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
@@ -810,7 +810,7 @@ OS_Sleep: ; 0x02079B14
 	ldr r0, [r0, #8]
 	ldr r0, [r0]
 	str r0, [sp, #4]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _02079BB4 ; =0x000082EA
 	mov r2, #0
 	umull r5, r3, r4, r1
@@ -839,7 +839,7 @@ _02079B8C:
 	bne _02079B8C
 _02079BA0:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	add sp, sp, #0x34
 	ldmia sp!, {r4, r5, pc}
 	.align 2, 0
@@ -865,11 +865,11 @@ _02079BD8: .word OS_WakeupThreadDirect
 OS_SetSwitchThreadCallback: ; 0x02079BDC
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _02079C00 ; =THREAD_INFO_STRUCT
 	ldr r4, [r1, #0x30]
 	str r5, [r1, #0x30]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
@@ -879,7 +879,7 @@ _02079C00: .word THREAD_INFO_STRUCT
 	arm_func_start OSi_IdleThreadProc
 OSi_IdleThreadProc: ; 0x02079C04
 	stmdb sp!, {r3, lr}
-	bl ClearIrqFlag
+	bl OS_EnableInterrupts
 _02079C0C:
 	bl WaitForInterrupt
 	b _02079C0C
@@ -888,7 +888,7 @@ _02079C0C:
 	arm_func_start OS_DisableScheduler
 OS_DisableScheduler: ; 0x02079C14
 	stmdb sp!, {r4, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r2, _02079C44 ; =THREAD_INFO_STRUCT
 	mvn r1, #0
 	ldr r3, [r2, #4]
@@ -896,7 +896,7 @@ OS_DisableScheduler: ; 0x02079C14
 	addlo r1, r3, #1
 	movlo r4, r3
 	strlo r1, [r2, #4]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -906,7 +906,7 @@ _02079C44: .word THREAD_INFO_STRUCT
 	arm_func_start OS_EnableScheduler
 OS_EnableScheduler: ; 0x02079C48
 	stmdb sp!, {r4, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _02079C78 ; =THREAD_INFO_STRUCT
 	mov r4, #0
 	ldr r3, [r1, #4]
@@ -914,7 +914,7 @@ OS_EnableScheduler: ; 0x02079C48
 	subne r2, r3, #1
 	movne r4, r3
 	strne r2, [r1, #4]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	ldmia sp!, {r4, pc}
 	.align 2, 0

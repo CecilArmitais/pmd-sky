@@ -20,7 +20,7 @@ void OSi_InitVramExclusive(void) {
 void OSi_UnlockVram(u16 bank, u16 lockId) {
     u32 workMap;
     s32 zeroBits;
-    OSIntrMode enabled = EnableIrqFlag();
+    OSIntrMode enabled = OS_DisableInterrupts();
 
     workMap = bank & OSi_vramExclusive & 0x1FF;
     while (TRUE) {
@@ -34,6 +34,6 @@ void OSi_UnlockVram(u16 bank, u16 lockId) {
             OSi_vramExclusive &= ~(1 << zeroBits);
         }
     }
-    SetIrqFlag(enabled);
+    OS_RestoreInterrupts(enabled);
 }
 

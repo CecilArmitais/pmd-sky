@@ -3623,7 +3623,7 @@ sub_02007EDC: ; 0x02007EDC
 	stmdb sp!, {r4, lr}
 	ldr r0, _02007F08 ; =_020AF368
 	bl sub_02002CB4
-	bl Card_IsPulledOut
+	bl CARD_IsPulledOut
 	and r4, r0, #0xff
 	ldr r0, _02007F08 ; =_020AF368
 	bl sub_02002E98

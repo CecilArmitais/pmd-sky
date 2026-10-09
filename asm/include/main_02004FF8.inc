@@ -39,7 +39,7 @@
 .public _fmul
 .public _s32_div_f
 .public abs
-.public Card_IsPulledOut
+.public CARD_IsPulledOut
 .public CardPullOutWithStatus
 .public DC_FlushAll
 .public Debug_Print

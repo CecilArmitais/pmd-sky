@@ -81,7 +81,7 @@ _0207B958:
 	bl OS_GetLockID
 	mov r0, r0, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl Card_LockRom
+	bl CARD_LockRom
 	ldr r0, _0207B9C4 ; =0x00000000
 	bl MI_StopDma
 	ldr r0, _0207B9C8 ; =0x00000001

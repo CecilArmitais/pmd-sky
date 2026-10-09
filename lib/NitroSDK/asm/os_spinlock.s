@@ -106,10 +106,10 @@ OSi_DoUnlockByWord: ; 0x02078E50
 	ldmneia sp!, {r3, r4, r5, r6, r7, pc}
 	cmp r5, #0
 	beq _02078E80
-	bl EnableIrqFiqFlags
+	bl OS_DisableInterrupts_IrqAndFiq
 	b _02078E84
 _02078E80:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 _02078E84:
 	mov r4, r0
 	mov r0, #0
@@ -123,10 +123,10 @@ _02078E9C:
 	cmp r5, #0
 	mov r0, r4
 	beq _02078EB8
-	bl SetIrqFiqFlags
+	bl OS_RestoreInterrupts_IrqAndFiq
 	b _02078EBC
 _02078EB8:
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 _02078EBC:
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
@@ -149,10 +149,10 @@ OSi_DoTryLockByWord: ; 0x02078ED4
 	mov r8, r1
 	mov r7, r2
 	beq _02078EF4
-	bl EnableIrqFiqFlags
+	bl OS_DisableInterrupts_IrqAndFiq
 	b _02078EF8
 _02078EF4:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 _02078EF8:
 	mov r5, r0
 	mov r0, sb
@@ -169,10 +169,10 @@ _02078F20:
 	cmp r6, #0
 	mov r0, r5
 	beq _02078F34
-	bl SetIrqFiqFlags
+	bl OS_RestoreInterrupts_IrqAndFiq
 	b _02078F38
 _02078F34:
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 _02078F38:
 	mov r0, r4
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}

@@ -1,7 +1,5 @@
 #pragma once
-.public _022BB5E8
-.public _022BB5F8
-.public EnableIrqFlag
+.public arc_list
 .public FS_CloseFile
 .public FS_InitFile
 .public FS_OpenFileDirect
@@ -9,8 +7,10 @@
 .public FSi_InitRom
 .public FSi_ReleaseCommand
 .public FSi_TranslateCommand
+.public is_init
 .public MI_CpuCopy8
 .public MI_CpuFill8
+.public OS_DisableInterrupts
+.public OS_RestoreInterrupts
 .public OS_SleepThread
 .public OS_WakeupThread
-.public SetIrqFlag

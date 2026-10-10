@@ -79,9 +79,9 @@
 .public MI_Init
 .public MI_SwapWord
 .public MI_WaitDma
-.public MTi_CpuClear32
-.public MTi_CpuCopy16
-.public MTi_CpuCopy32
+.public MIi_CpuClear32
+.public MIi_CpuCopy16
+.public MIi_CpuCopy32
 .public MTX_LookAt
 .public MTX_OrthoW
 .public OS_CancelAlarm

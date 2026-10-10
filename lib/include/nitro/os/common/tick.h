@@ -7,7 +7,7 @@ extern "C" {
 
 #include <nitro/misc.h>
 #include <nitro/types.h>
-#include <nitro/hw/consts_shared.h>
+#include <nitro/ioreg.h>
 
 typedef u64 OSTick;
 

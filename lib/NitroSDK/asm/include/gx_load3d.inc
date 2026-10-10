@@ -12,8 +12,8 @@
 .public MI_DmaFill32
 .public MI_DmaFill32Async
 .public MI_WaitDma
-.public MTi_CpuCopy16
-.public MTi_CpuCopy32
+.public MIi_CpuCopy16
+.public MIi_CpuCopy32
 .public PM_Init
 .public PXI_Init
 .public sClrImg

@@ -131,8 +131,8 @@
 .public MemLocateSet
 .public MemLocateUnset
 .public MemZero
-.public MTi_CpuClear32
-.public MTi_CpuCopy32
+.public MIi_CpuClear32
+.public MIi_CpuCopy32
 .public PointsToZero
 .public ResumeBgm
 .public SND_Init

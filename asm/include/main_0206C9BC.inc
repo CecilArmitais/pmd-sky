@@ -59,7 +59,7 @@
 .public FS_ReadFileAsync
 .public FS_SeekFile
 .public FS_WaitAsync
-.public MTi_CpuClearFast
+.public MIi_CpuClearFast
 .public OS_CreateThread
 .public OS_GetTickLo
 .public OS_JoinThread

@@ -2,7 +2,7 @@
 #define NITRO_CARD_ROM_H_
 
 #include <nitro/types.h>
-#include <nitro/hw/mmap.h>
+#include <nitro/memorymap.h>
 #include <nitro/mi/dma.h>
 #include <nitro/mi/exMemory.h>
 

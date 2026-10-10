@@ -73,7 +73,7 @@ _0206CA5C:
 	mov r1, r4
 	mov r2, lr
 	strh ip, [r5]
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	mov r0, r4
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
@@ -165,7 +165,7 @@ _0206CB9C:
 	mov r1, r4
 	mov r2, r6
 	strh ip, [r3]
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	mov r0, r4
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	.align 2, 0
@@ -4036,7 +4036,7 @@ sub_0206FE5C: ; 0x0206FE5C
 	ldr r1, [r5, #0xc]
 	ldr r2, [r5]
 	mov r0, #0
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	ldr r0, [r5, #0xc]
 	ldr r1, [r5]
 	bl DC_FlushRange

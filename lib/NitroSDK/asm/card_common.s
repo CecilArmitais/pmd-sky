@@ -122,7 +122,7 @@ CARDi_InitCommon: ; 0x02083248
 	str r0, [r4, #0xc]
 	str r0, [r4, #0x18]
 	str r1, [r4]
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	ldr r0, _02083340 ; =_022BB780
 	mov r1, #0x60
 	bl DC_FlushRange

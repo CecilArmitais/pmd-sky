@@ -438,7 +438,7 @@ _02329A34:
 	sub r2, r2, r1
 	beq _02329A58
 	mov r0, #0
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 _02329A58:
 	ldr r2, [sp, #8]
 	ldr r1, _02329AFC ; =0x00005544
@@ -765,7 +765,7 @@ FrmHeap_AllocFromHead: ; 0x02329E4C
 	beq _02329E9C
 	mov r1, r3
 	mov r0, #0
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 _02329E9C:
 	mov r0, r5
 	str r6, [r4]
@@ -792,7 +792,7 @@ FrmHeap_AllocFromTail: ; 0x02329EA8
 	beq _02329EF4
 	mov r1, r5
 	mov r0, #0
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 _02329EF4:
 	mov r0, r5
 	str r5, [r4, #4]
@@ -1264,7 +1264,7 @@ ClearChar: ; 0x0232A474
 	ldr r2, [sp, #0x18]
 	mov r1, ip
 	mov r2, r2, lsl #3
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	ldmia sp!, {r3, r4, r5, pc}
 _0232A4A4:
 	ldr r4, [sp, #0x18]
@@ -1766,7 +1766,7 @@ ClearContinuous: ; 0x0232AB94
 	mov r0, r1
 	mul r2, lr, r2
 	ldr r1, [r3]
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	ldmia sp!, {r3, pc}
 	arm_func_end ClearContinuous
 
@@ -1798,7 +1798,7 @@ _0232AC3C:
 	mov r0, r6
 	mov r1, sb
 	mov r2, r4
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	ldr r0, [r7, #8]
 	add r8, r8, #1
 	cmp r8, r0
@@ -4104,11 +4104,11 @@ Nnsi_SndCaptureEndSleep: ; 0x0232CA3C
 	mov r0, #0
 	ldr r2, [r4, #0x14]
 	str r0, [r4, #0x1c]
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	ldr r1, [r4, #0x10]
 	ldr r2, [r4, #0x14]
 	mov r0, #0
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	ldr r0, [r4, #0xc]
 	ldr r1, [r4, #0x14]
 	bl DC_FlushRange
@@ -4138,7 +4138,7 @@ Nns_SndArcInitOnMemory: ; 0x0232CAC0
 	mov r0, r4
 	mov r1, r5
 	mov r2, #0x30
-	bl MTi_CpuCopy32
+	bl MIi_CpuCopy32
 	ldr r0, [r5, #0x18]
 	mov r3, #0
 	cmp r0, #0
@@ -10086,14 +10086,14 @@ Set_Wlla_Bss_Info: ; 0x0232FFB8
 	add r0, r5, #0
 	add r0, #0xc
 	mov r2, #0x20
-	bl MTi_CpuCopy16
+	bl MIi_CpuCopy16
 	ldrh r0, [r5, #0x36]
 	add r1, r4, #0
 	add r1, #0x30
 	str r0, [r4, #0x24]
 	add r0, r5, #4
 	mov r2, #6
-	bl MTi_CpuCopy16
+	bl MIi_CpuCopy16
 	mov r1, #0
 	ldr r2, _02330040 ; =ov02_02352FD8
 	add r0, r1, #0
@@ -10159,7 +10159,7 @@ Get_Wlla_Ssid_Param: ; 0x02330044
 	mov r0, #0
 	add r1, #0xc
 	mov r2, #0x20
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	ldr r0, [r5]
 	add r1, r4, #0
 	strh r0, [r4, #0xa]
@@ -11332,7 +11332,7 @@ _023308D4:
 	blx Wcm_PointApList
 	add r1, r5, #0
 	mov r2, #0xc0
-	bl MTi_CpuCopy32
+	bl MIi_CpuCopy32
 	add r4, r4, #1
 	add r5, #0xc0
 	cmp r4, r6
@@ -11597,7 +11597,7 @@ _02330AE4:
 	add r0, r7, #0
 	ldr r1, [r1, #0x20]
 	mov r2, #0xc0
-	bl MTi_CpuCopy32
+	bl MIi_CpuCopy32
 	bl Apci_MoveIdleState__0233107C
 	cmp r0, #1
 	bne _02330B08
@@ -12221,7 +12221,7 @@ _02330F84:
 	blx Wcm_PointApList
 	add r1, r5, #0
 	mov r2, #0xc0
-	bl MTi_CpuCopy32
+	bl MIi_CpuCopy32
 	add r4, r4, #1
 	add r5, #0xc0
 	cmp r4, r6
@@ -12450,7 +12450,7 @@ _02331150:
 	add r0, r7, #0
 	ldr r1, [r1, #0x4c]
 	mov r2, #0xc0
-	bl MTi_CpuCopy32
+	bl MIi_CpuCopy32
 	bl Apci_MoveIdleState__0233172C
 	cmp r0, #1
 	bne _02331174
@@ -20209,7 +20209,7 @@ Dwci_HLlLoad: ; 0x02335268
 	mov r4, r0
 	ldr r1, [r1]
 	mov r2, #0xc0
-	bl MTi_CpuCopy32Fast
+	bl MIi_CpuCopyFast
 	mov r0, r4
 	bl Dwci_ArclRelease
 	mov r0, #1
@@ -24080,7 +24080,7 @@ Dwci_AosslInit: ; 0x023386D8
 	mov r0, #0
 	mov r2, #0x104
 	strb r0, [r3]
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	mov r3, #0x50
 	mov r2, #0xc
 	ldr r0, _023387DC ; =ov02_023528FC
@@ -24995,7 +24995,7 @@ _0233924C:
 	bl Dwci_GetChildInfo
 	add r1, r4, #0x1c000
 	mov r2, #0x16
-	bl MTi_CpuCopy16
+	bl MIi_CpuCopy16
 	ldr r0, _023393D8 ; =ov02_0235AA90
 	ldr r0, [r0]
 	add r0, r0, #0x1e000
@@ -28680,12 +28680,12 @@ Dwci_SceneOptMovUser: ; 0x0233BF6C
 	mov r0, #0
 	add r1, sp, #0x10
 	mov r2, #0x16
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	ldrb r2, [r5, #1]
 	add r0, r5, #2
 	add r1, sp, #0x10
 	mov r2, r2, lsl #1
-	bl MTi_CpuCopy16
+	bl MIi_CpuCopy16
 	mov r0, #0x1c
 	str r0, [sp]
 	mov r0, #2
@@ -40024,7 +40024,7 @@ SceneSetTest_InitAc: ; 0x023453DC
 	ldr r0, _02345470 ; =ov02_02352D54
 	add r1, sp, #4
 	mov r2, #0xc
-	bl MTi_CpuCopy32
+	bl MIi_CpuCopy32
 	add r1, sp, #0
 	mov r0, #0
 	bl Dwci_GetParam2
@@ -41175,12 +41175,12 @@ Dwci_SceneSetUsbReady1: ; 0x02346174
 	add r1, sp, #0
 	mov r0, #0
 	mov r2, #0x16
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	ldrh r2, [sp, #0x30]
 	add r0, sp, #0x1a
 	add r1, sp, #0
 	mov r2, r2, lsl #1
-	bl MTi_CpuCopy16
+	bl MIi_CpuCopy16
 	add r0, sp, #0
 	mov r1, #0x28
 	bl Dwci_CmnlMsgNameDraw
@@ -41642,7 +41642,7 @@ Dwci_ScreenlInit: ; 0x02346750
 	add r1, ip, #4
 	mov r2, #0x600
 	str ip, [r3]
-	bl MTi_CpuCopy32Fast
+	bl MIi_CpuCopyFast
 	ldr r1, _023467AC ; =Screen_TaskLoad
 	mov r0, #1
 	mov r2, #0
@@ -41702,7 +41702,7 @@ _02346820:
 	mov r0, r8
 	mov r1, r4
 	mov r2, r6
-	bl MTi_CpuCopy16
+	bl MIi_CpuCopy16
 	add r5, r5, #1
 	cmp r5, r7
 	add r8, r8, #0x40
@@ -41766,7 +41766,7 @@ Screen_TaskCopyPltt: ; 0x023468DC
 	mov r4, r0
 	mov r2, #0x20
 	ldmib r1, {r0, r1}
-	bl MTi_CpuCopy16
+	bl MIi_CpuCopy16
 	mov r1, r4
 	mov r0, #1
 	bl Dwci_TsklDelete
@@ -41799,7 +41799,7 @@ Screen_TaskSetPltt: ; 0x02346934
 	ldr r0, [r1, #4]
 	mov r1, #0x5000000
 	mov r2, #0x200
-	bl MTi_CpuCopy16
+	bl MIi_CpuCopy16
 	mov r1, r4
 	mov r0, #1
 	bl Dwci_TsklDelete
@@ -42388,7 +42388,7 @@ Dwci_SearchlBegin: ; 0x02347090
 	ldr r1, [r1]
 	mov r2, #0x348
 	add r1, r1, #0x1300
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	ldr r0, _02347150 ; =ov02_0235AB44
 	ldr r1, _02347154 ; =Search_Callback
 	ldr r0, [r0]
@@ -43408,7 +43408,7 @@ Dwci_SettinglEraseAll: ; 0x02347D68
 	mov r0, #0
 	ldr r1, [r1]
 	mov r2, #0x400
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	ldr r0, _02347E14 ; =ov02_0235AB48
 	mov r3, #0
 	mov r2, #0xff
@@ -50157,7 +50157,7 @@ Dwci_CeinlSet: ; 0x0234D618
 	mov r0, #0
 	mov r2, #8
 	add sb, r6, r3
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	cmp r4, #0
 	mov sl, #0
 	addle sp, sp, #8
@@ -50169,11 +50169,11 @@ _0234D66C:
 	mov r0, sb
 	mov r1, r8
 	mov r2, r7
-	bl MTi_CpuCopy16
+	bl MIi_CpuCopy16
 	mov r0, r8
 	mov r1, r5
 	mov r2, r6
-	bl MTi_CpuCopy32
+	bl MIi_CpuCopy32
 	add sl, sl, #1
 	cmp sl, r4
 	add sb, sb, #6
@@ -50897,14 +50897,14 @@ Dwci_FntlDeleteBg: ; 0x0234DFC8
 	mov r1, r0
 	mov r0, #0
 	mov r2, #0x6000
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	b _0234E01C
 _0234E008:
 	bl G2_GetBG0CharPtr
 	mov r1, r0
 	mov r0, #0
 	mov r2, #0x3000
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 _0234E01C:
 	add r0, r4, #0x28
 	bl Dwci_HeaplFree
@@ -52289,7 +52289,7 @@ Dwci_ObjlInit: ; 0x0234F190
 	mov r0, #0x200
 	mov r2, #0x800
 	str r1, [r3]
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	mov r5, #0
 	ldr r7, _0234F224 ; =ov02_0235ABAC
 	mov r6, r5
@@ -52762,28 +52762,28 @@ Sub_ClearVram: ; 0x0234F7CC
 	mov r0, #0
 	mov r1, #0x6800000
 	mov r2, #0x40000
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	ldr r1, _0234F844 ; =0x06880000
 	mov r0, #0
 	mov r2, #0x24000
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	bl GX_DisableBankForLCDC
 	mov r0, #0x200
 	mov r1, #0x7000000
 	mov r2, #0x400
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	mov r0, #0
 	mov r1, #0x5000000
 	mov r2, #0x400
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	mov r0, #0x200
 	ldr r1, _0234F848 ; =0x07000400
 	mov r2, #0x400
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	mov r0, #0
 	ldr r1, _0234F84C ; =0x05000400
 	mov r2, #0x400
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234F840: .word 0x000001F3

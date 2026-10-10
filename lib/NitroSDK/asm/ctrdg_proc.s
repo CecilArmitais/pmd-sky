@@ -151,7 +151,7 @@ _02084C60:
 	ldr r0, _02084CEC ; =0xFFFF0020
 	ldr r1, _02084CF0 ; =_022BC084
 	mov r2, #0x9c
-	bl MTi_CpuCopy32
+	bl MIi_CpuCopy32
 	bl DC_FlushAll
 	ldr r0, _02084CDC ; =_022BC080
 	add r0, r0, #0xfe000000

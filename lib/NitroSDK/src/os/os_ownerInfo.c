@@ -13,8 +13,8 @@ void GetDsFirmwareUserSettings(OSOwnerInfo *info) {
     info->birthday.day = src->ncd.owner.birthday.day;
     info->nickNameLength = src->ncd.owner.nickname.length;
     info->commentLength = src->ncd.owner.comment.length;
-    MTi_CpuCopy16(src->ncd.owner.nickname.str, info->nickName, 20);
-    MTi_CpuCopy16(src->ncd.owner.comment.str, info->comment, 52);
+    MIi_CpuCopy16(src->ncd.owner.nickname.str, info->nickName, 20);
+    MIi_CpuCopy16(src->ncd.owner.comment.str, info->comment, 52);
     info->nickName[10] = 0;
     info->comment[26] = 0;
 }

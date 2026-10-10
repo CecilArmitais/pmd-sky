@@ -48,7 +48,7 @@
 
 #include <nitro/code32.h>
 
-asm void MTi_CpuClear16 (register u16 data, register void * destp, register u32 size)
+asm void MIi_CpuClear16 (register u16 data, register void * destp, register u32 size)
 {
     mov r3, #0
 @00:
@@ -72,7 +72,7 @@ asm void MTi_CpuClear16 (register u16 data, register void * destp, register u32 
     bx lr
 }
 
-asm void MTi_CpuCopy16 (register const void * srcp, register void * destp, register u32 size)
+asm void MIi_CpuCopy16 (register const void * srcp, register void * destp, register u32 size)
 {
     mov r12, #0
 @10:
@@ -116,7 +116,7 @@ asm void MTi_CpuCopy16 (register const void * srcp, register void * destp, regis
     bx lr
 }
 
-// asm void MTi_CpuSend16 (register const void * srcp, register volatile void * destp, register u32 size)
+// asm void MIi_CpuSend16 (register const void * srcp, register volatile void * destp, register u32 size)
 // {
 //     mov r12, #0
 // @11:
@@ -153,7 +153,7 @@ asm void MTi_CpuCopy16 (register const void * srcp, register void * destp, regis
 //     bx lr
 // }
 
-asm void MTi_CpuClear32 (register u32 data, register void * destp, register u32 size)
+asm void MIi_CpuClear32 (register u32 data, register void * destp, register u32 size)
 {
     add r12, r1, r2
 @20:
@@ -171,7 +171,7 @@ asm void MTi_CpuClear32 (register u32 data, register void * destp, register u32 
     bx lr
 }
 
-asm void MTi_CpuCopy32 (register const void * srcp, register void * destp, register u32 size)
+asm void MIi_CpuCopy32 (register const void * srcp, register void * destp, register u32 size)
 {
     add r12, r1, r2
 @30:
@@ -195,7 +195,7 @@ asm void MTi_CpuCopy32 (register const void * srcp, register void * destp, regis
     bx lr
 }
 
-// asm void MTi_CpuSend32 (register const void * srcp, volatile void * destp, u32 size)
+// asm void MIi_CpuSend32 (register const void * srcp, volatile void * destp, u32 size)
 // {
 //     add r12, r0, r2
 // @31:
@@ -219,7 +219,7 @@ asm void MTi_CpuCopy32 (register const void * srcp, register void * destp, regis
 //     bx lr
 // }
 
-asm void MTi_CpuClearFast (register u32 data, register void * destp, register u32 size)
+asm void MIi_CpuClearFast (register u32 data, register void * destp, register u32 size)
 {
     stmfd sp !, {r4 - r9}
     add r9, r1, r2
@@ -260,7 +260,7 @@ asm void MTi_CpuClearFast (register u32 data, register void * destp, register u3
     bx lr
 }
 
-asm void MTi_CpuCopy32Fast (register const void * srcp, register void * destp, register u32 size)
+asm void MIi_CpuCopyFast (register const void * srcp, register void * destp, register u32 size)
 {
     stmfd sp !, {r4 - r10}
     add r10, r1, r2

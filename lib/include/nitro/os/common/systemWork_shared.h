@@ -13,7 +13,7 @@
 #ifndef NITRO_OS_SYSTEMWORK_SHARED_H_
 #define NITRO_OS_SYSTEMWORK_SHARED_H_
 
-#include <nitro/hw/mmap_shared.h>
+#include <nitro/hw/common/mmap_shared.h>
 #include <nitro/os/common/thread.h>
 #include <nitro/os/common/spinLock_shared.h>
 

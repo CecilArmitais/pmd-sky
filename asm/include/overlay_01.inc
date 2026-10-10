@@ -129,7 +129,7 @@
 .public MemFree
 .public MemsetSimple
 .public MemZero
-.public MTi_CpuCopy32
+.public MIi_CpuCopy32
 .public OS_DisableInterrupts
 .public OS_RestoreInterrupts
 .public ov00_022BCA80

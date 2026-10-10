@@ -3,8 +3,7 @@
 
 #include <nitro/hw/consts_shared.h>
 #include <nitro/hw/common/armArch.h>
-#include <nitro/hw/mmap.h>
-#include <nitro/hw/io_reg.h>
+#include <nitro/memorymap.h>
 #include <nitro/os/systemWork.h>
 
 #define OSi_CONSOLE_NOT_DETECT     0xffffffff

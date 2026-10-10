@@ -13,9 +13,8 @@
 #ifndef NITRO_HW_CONSTS_SHARED_H_
 #define NITRO_HW_CONSTS_SHARED_H_
 
-#include <nitro/hw/mmap_shared.h>
+#include <nitro/memorymap.h>
 #include <nitro/hw/common/armArch.h>
-#include <nitro/hw/common/io_reg.h>
 
 //Shared Consts
 

@@ -2,7 +2,7 @@
 #define NITRO_OS_INTERRUPT_H_
 
 #include <nitro/types.h>
-#include <nitro/hw/io_reg.h>
+#include <nitro/ioreg.h>
 #include <nitro/os/common/interrupt_shared.h>
 
 #ifdef SDK_ARM9

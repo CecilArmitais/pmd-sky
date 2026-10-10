@@ -2,7 +2,8 @@
 #define NITRO_GX_GX_H_
 
 #include <nitro/gx/gxcommon.h>
-#include <nitro/hw/ARM9/io_reg.h>
+#include <nitro/hw/ARM9/ioreg_GX.h>
+#include <nitro/hw/ARM9/ioreg_GXS.h>
 
 #if !(defined(SDK_WIN32) || defined(SDK_FROM_TOOL))
     #include <nitro/mi.h>

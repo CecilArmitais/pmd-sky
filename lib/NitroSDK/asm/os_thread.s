@@ -372,7 +372,7 @@ OS_CreateThread: ; 0x02079560
 	add r1, r5, #4
 	mov r0, #0
 	sub r2, r2, #8
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	mov r1, #0
 	str r1, [r8, #0x84]
 	str r1, [r8, #0x88]
@@ -385,7 +385,7 @@ OS_CreateThread: ; 0x02079560
 	add r1, r8, #0xa4
 	mov r2, #0xc
 	str r0, [r8, #0x7c]
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	mov r1, #0
 	mov r0, r4
 	str r1, [r8, #0xb0]

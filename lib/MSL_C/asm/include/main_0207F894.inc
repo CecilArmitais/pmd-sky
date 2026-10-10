@@ -70,10 +70,10 @@
 .public MI_DmaCopy16
 .public MI_StopDma
 .public MIi_CardDmaCopy32
+.public MIi_CpuClear32
+.public MIi_CpuClearFast
+.public MIi_CpuCopy32
 .public MIi_UncompressBackward
-.public MTi_CpuClear32
-.public MTi_CpuClearFast
-.public MTi_CpuCopy32
 .public OS_CreateThread
 .public OS_DisableInterrupts
 .public OS_DisableIrqMask

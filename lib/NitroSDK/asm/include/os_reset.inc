@@ -2,7 +2,7 @@
 .public CARD_LockRom
 .public MI_CpuCopy8
 .public MI_StopDma
-.public MTi_CpuCopy16
+.public MIi_CpuCopy16
 .public OS_DisableInterrupts
 .public OS_GetLockID
 .public OS_GetTickLo

@@ -2,7 +2,7 @@
 #define NITRO_G3X_H_
 
 #include <nitro/gx/gxcommon.h>
-#include <nitro/hw/ARM9/io_reg.h>
+#include <nitro/hw/ARM9/ioreg_G3X.h>
 
 #ifdef __cplusplus
 extern "C" {

@@ -1,7 +1,7 @@
 #pragma once
 .public CopyColorToPaletteDataRgba
-.public MTi_CpuClear32
-.public MTi_CpuCopy32
+.public MIi_CpuClear32
+.public MIi_CpuCopy32
 .public MarkPaletteDataAsNeedingUpdate
 .public MemAlloc
 .public MemFree

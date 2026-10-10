@@ -2,7 +2,7 @@
 #define NITRO_MB_MB_H_
 
 #include <nitro/types.h>
-#include <nitro/hw/mmap.h>
+#include <nitro/memorymap.h>
 
 #define MB_TYPE_MULTIBOOT 2
 

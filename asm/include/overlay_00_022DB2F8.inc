@@ -113,10 +113,10 @@
 .public memset
 .public MI_CpuCopy8
 .public MI_CpuFill8
-.public MTi_CpuClear16
-.public MTi_CpuClear32
-.public MTi_CpuCopy16
-.public MTi_CpuCopy32
+.public MIi_CpuClear16
+.public MIi_CpuClear32
+.public MIi_CpuCopy16
+.public MIi_CpuCopy32
 .public NnBeginNegotiationWithSocket
 .public NnCancel
 .public NnFreeNegotiateList

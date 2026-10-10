@@ -3,7 +3,7 @@
 extern u32 OSi_vramExclusive;
 extern u16 OSi_vramLockId[9];
 
-asm u32 OsCountZeroBits(u32 bitmap) {
+static asm u32 OsCountZeroBits(u32 bitmap) {
     clz r0, r0
     bx lr
 }

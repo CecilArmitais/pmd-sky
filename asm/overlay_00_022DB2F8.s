@@ -7882,7 +7882,7 @@ _022E1D44:
 	mov r0, #0
 	add r1, r1, #0x2e
 	mov r2, #0x34
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	mov r0, r4
 	bl Dwci_WStrLen
 	cmp r0, #0x19
@@ -7897,7 +7897,7 @@ _022E1D98:
 	ldr r1, [r1]
 	mov r2, r5, lsl #1
 	add r1, r1, #0x2e
-	bl MTi_CpuCopy16
+	bl MIi_CpuCopy16
 _022E1DB0:
 	ldr r0, _022E1E04 ; =ov00_02326DA0
 	mov r1, #0
@@ -8203,11 +8203,11 @@ Dwci_ClearGT2ConnectionList: ; 0x022E2154
 	ldr r1, _022E217C ; =ov00_02326DA8
 	mov r0, #0
 	mov r2, #0x80
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	ldr r1, _022E2180 ; =ov00_02326E28
 	mov r0, #0
 	mov r2, #0x100
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022E217C: .word ov00_02326DA8
@@ -12739,7 +12739,7 @@ Dwci_GT2UnrecognizedMessageCallback: ; 0x022E5F0C
 	add r1, sp, #0
 	mov r0, #0
 	mov r2, #8
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	mov r1, r6, asr #8
 	mov r0, r6, lsl #8
 	mov r2, #2
@@ -13910,7 +13910,7 @@ Dwci_ResetMatchParam: ; 0x022E6E68
 	add r1, r0, #0x3cc
 	mov r0, #0
 	mov r2, #0x98
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	cmp r4, #2
 	bne _022E6FD4
 	bl Dwci_GetMatchCnt
@@ -13990,32 +13990,32 @@ _022E6FD4:
 	add r1, r0, #0x24
 	mov r0, #0
 	mov r2, #0x80
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	bl Dwci_GetMatchCnt
 	add r1, r0, #0xa4
 	mov r0, #0
 	mov r2, #0x40
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	bl Dwci_GetMatchCnt
 	add r1, r0, #0xf4
 	mov r0, #0
 	mov r2, #0x80
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	bl Dwci_GetMatchCnt
 	add r1, r0, #0x194
 	mov r0, #0
 	mov r2, #0xc
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	bl Dwci_GetMatchCnt
 	add r1, r0, #0x210
 	mov r0, #0
 	mov r2, #0x80
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	bl Dwci_GetMatchCnt
 	add r1, r0, #0x290
 	mov r0, #0
 	mov r2, #0x40
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	bl Dwci_GetMatchCnt
 	add r0, r0, #0x2d0
 	mov r1, #0
@@ -14025,7 +14025,7 @@ _022E6FD4:
 	add r1, r0, #0x348
 	mov r0, #0
 	mov r2, #0x84
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	cmp r4, #1
 	bne _022E7184
 	bl Dwci_GetMatchCnt
@@ -14671,7 +14671,7 @@ _022E79EC:
 	mov r0, sb
 	add r1, r1, #0x3d4
 	mov r2, r8, lsl #2
-	bl MTi_CpuCopy32
+	bl MIi_CpuCopy32
 _022E7A5C:
 	mov r0, r4
 	add sp, sp, #0x220
@@ -14698,7 +14698,7 @@ Dwci_SendSbMsgCommand: ; 0x022E7A70
 	add r1, sp, #0x18
 	mov r0, r3
 	mov r2, r5, lsl #2
-	bl MTi_CpuCopy32
+	bl MIi_CpuCopy32
 _022E7AB0:
 	ldr r2, _022E7B84 ; =ov00_0231A2A4
 	mov r0, r5, lsl #2
@@ -16249,7 +16249,7 @@ Dwci_MakeBackupServerData: ; 0x022E90B8
 	add r0, r5, #4
 	add r1, r1, #0x350
 	mov r2, r2, lsl #2
-	bl MTi_CpuCopy32
+	bl MIi_CpuCopy32
 _022E90F0:
 	bl Dwci_GetMatchCnt
 	sub r1, r4, #1
@@ -18457,7 +18457,7 @@ _022EAF88:
 	ldr r1, _022EAFAC ; =ov00_02326F88
 	ldr r2, _022EAFB0 ; =0x00000738
 	mov r0, #0
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
 _022EAFAC: .word ov00_02326F88
@@ -22377,7 +22377,7 @@ _022EE274:
 	add r1, r8, #0x300
 	mov r0, #0
 	mov r2, #0x100
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 _022EE290:
 	mov r4, #0
 	mov r5, r4
@@ -22499,7 +22499,7 @@ Init_Dwc: ; 0x022EE420
 	mov r1, r7
 	mov r0, #0
 	mov r2, #0x400
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	mov r2, #0
 	mov r1, #0xff
 _022EE444:
@@ -22537,7 +22537,7 @@ InitPage_Dwc: ; 0x022EE4A0
 	add r1, r5, r4, lsl #8
 	mov r0, #0
 	mov r2, #0x100
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	add r0, r5, r4, lsl #8
 	mov r1, #0xff
 	strb r1, [r0, #0xe7]

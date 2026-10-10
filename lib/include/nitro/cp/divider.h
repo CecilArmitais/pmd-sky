@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 
-#include <nitro/hw/io_reg.h>
+#include <nitro/ioreg.h>
 
 #define CP_DIV_32_32BIT_MODE    (0UL << REG_CP_DIVCNT_MODE_SHIFT)
 #define CP_DIV_64_32BIT_MODE    (1UL << REG_CP_DIVCNT_MODE_SHIFT)

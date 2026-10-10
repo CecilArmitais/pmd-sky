@@ -14,7 +14,8 @@
 #define NITRO_OS_INTERRUPT_SHARED_H
 
 #include <nitro/types.h>
-#include <nitro/hw/io_reg.h>
+#include <nitro/ioreg.h>
+#include <nitro/memorymap.h>
 #include <nitro/os/common/system.h>
 
 

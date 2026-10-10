@@ -423,7 +423,7 @@ _020858D0:
 	mov r7, sl
 	mov fp, sl
 	str r3, [sp, #8]
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	ldrsb r0, [r8, #1]!
 	cmp r0, #0x5e
 	moveq r0, sl

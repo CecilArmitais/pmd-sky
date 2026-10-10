@@ -2,7 +2,7 @@
 #define NITRO_OS_SYSTEM_H
 
 #include <nitro/types.h>
-#include <nitro/hw/io_reg.h>
+#include <nitro/ioreg.h>
 #include <nitro/os/common/system.h>
 #include <nitro/hw/common/armArch.h>
 

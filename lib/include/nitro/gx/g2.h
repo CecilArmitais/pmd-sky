@@ -2,7 +2,9 @@
 #define NITRO_G2_H_
 
 #include <nitro/gx/gxcommon.h>
-#include <nitro/hw/common/io_reg.h>
+#include <nitro/hw/ARM9/ioreg_G2.h>
+#include <nitro/hw/ARM9/ioreg_G2S.h>
+#include <nitro/hw/ARM9/ioreg_GX.h>
 //#include <nitro/hw/ARM9/ioreg_G2S.h>
 //#include <nitro/hw/ARM9/ioreg_GX.h>
 

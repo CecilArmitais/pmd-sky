@@ -30,7 +30,7 @@
 .public Memcpy32
 .public MemcpySimple
 .public MI_StopDma
-.public MTi_CpuClearFast
+.public MIi_CpuClearFast
 .public sub_02005D30
 .public sub_02005E10
 .public sub_0200A2CC

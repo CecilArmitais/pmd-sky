@@ -41171,7 +41171,7 @@ Dwci_SceneSetUsbReady1: ; 0x02346174
 	mov r0, #2
 	bl Dwci_CmnlStep
 	add r0, sp, #0x16
-	bl GetDsFirmwareUserSettings
+	bl OS_GetOwnerInfo
 	add r1, sp, #0
 	mov r0, #0
 	mov r2, #0x16
@@ -44617,7 +44617,7 @@ _02348D3C:
 	add r1, r1, #0x1300
 	strh r0, [r1, #0x7c]
 	add r0, sp, #0
-	bl GetDsFirmwareUserSettings
+	bl OS_GetOwnerInfo
 	ldr r1, _02348E1C ; =ov02_0235AB58
 	ldr r0, _02348E28 ; =ov02_02352E04
 	ldr r1, [r1]
@@ -45928,7 +45928,7 @@ Dwci_Mov_Mbp_Init: ; 0x02349F3C
 	mov r5, r0
 	add r0, sp, #0x28
 	mov r4, r1
-	bl GetDsFirmwareUserSettings
+	bl OS_GetOwnerInfo
 	ldrb r2, [sp, #0x12]
 	ldrb r1, [sp, #0x29]
 	ldrh r3, [sp, #0x42]
@@ -49468,7 +49468,7 @@ Dwci_ArclEnd: ; 0x0234CD3C
 	ldr r0, _0234CDC0 ; =ov02_0235AB70
 	ldr r0, [r0]
 	ldrh r0, [r0, #0xe4]
-	bl OS_ReleaseLockId
+	bl OS_ReleaseLockID
 	ldr r0, _0234CDC0 ; =ov02_0235AB70
 	mov r2, #0
 	ldr r1, [r0]

@@ -156,7 +156,6 @@
 .public GetActiveTeamMember
 .public GetActorMatchingStorageId
 .public GetCurrentBagCapacity
-.public GetDsFirmwareUserSettingsVeneer
 .public GetExecuteSpecialEpisodeType
 .public GetGameMode
 .public GetIqSkillStringId
@@ -188,6 +187,7 @@
 .public NewRender3dRectangle
 .public NewRender3dTexture
 .public NewRender3dTiling
+.public OS_GetOwnerInfoVeneer
 .public PlanCopyTextureToTextureVram
 .public PlaySeByIdVolumeWrapper
 .public Render3dProcessQueue

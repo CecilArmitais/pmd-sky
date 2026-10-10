@@ -1,5 +1,5 @@
 #include <nitro.h>
-#include <nitro/os/common/interrupt_shared.h>
+#include <nitro/os/common/interrupt.h>
 
 asm OSIntrMode OS_EnableInterrupts(void)
 {
@@ -71,11 +71,10 @@ asm void OS_SpinWait(u32 cycles) // OS_SpinWait
 }
 
 void SVC_WaitByLoop(s32);
-void OS_WaitIrq(BOOL, s32);
 
 void OS_WaitVBlankIntr(void) // OS_WaitVBlankIntr
 {
     SVC_WaitByLoop(1);
-    OS_WaitIrq(TRUE, OS_IE_VBLANK);
+    OS_WaitIrq(TRUE, OS_IE_V_BLANK);
 }
 

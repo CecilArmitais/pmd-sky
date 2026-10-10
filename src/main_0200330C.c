@@ -4,10 +4,6 @@
 #include "main_0200238C.h"
 #include <debug.h>
 
-struct unk_0229B220 {
-    u8 field_0x0[0x28];
-};
-
 struct unk_020AEFDC {
     OSMutex field_0x0;
     struct unk_020027E8 *field_0x18;
@@ -34,7 +30,7 @@ struct unk_02006C1C {
     s32 field_0x20;
 };
 
-extern struct unk_0229B220 _0229B220;
+extern OSVAlarm _0229B220;
 extern struct unk_020AEFB4 _020AEFB4;
 extern struct unk_020AEFB4 _020AEFC8;
 extern struct unk_020AEFDC _020AEFDC;
@@ -46,12 +42,7 @@ extern struct unk_020027E8 _020AF154;
 extern u8 _0229B248[0x4000];
 extern u8 _0229F248[0x4000];
 extern u8 _020924D8[];
-extern u32 OS_IRQTable[];
 
-void OS_InitVAlarm(void);
-void OS_CreateVAlarm(struct unk_0229B220 *alarm);
-void OS_SetPeriodicVAlarm(struct unk_0229B220 *alarm, s32 tick, s32 delay,
-                          void (*handler)(void *), void *arg);
 void OS_SetIrqFunction(u32 mask, void (*func)(void));
 u32 OS_EnableIrqMask(u32 mask);
 u32 PM_SetLcdPower(u32 sw);

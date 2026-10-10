@@ -70,7 +70,6 @@
 .public fread
 .public fseek
 .public ftell
-.public GetDsFirmwareUserSettings
 .public Gt2Accept
 .public Gt2AddressToString
 .public Gt2CloseAllConnectionsHard
@@ -126,6 +125,7 @@
 .public OS_DisableInterrupts
 .public OS_GetLowEntropyData
 .public OS_GetMacAddress
+.public OS_GetOwnerInfo
 .public OS_GetThreadPriority
 .public OS_GetTick
 .public OS_InitMessageQueue

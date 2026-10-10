@@ -3,7 +3,7 @@
 
 #include <nitro/misc.h>
 #include <nitro/types.h>
-#include <nitro/os/thread.h>
+#include <nitro/os/common/thread.h>
 
 #ifdef __cplusplus
 extern "C" {

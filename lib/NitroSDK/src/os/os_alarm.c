@@ -1,5 +1,5 @@
 #include <nitro.h>
-#include <nitro/os/interrupt.h>
+#include <nitro/os/common/interrupt.h>
 #include <nitro/os/common/alarm.h>
 
 #define OSi_ALARM_TIMERCONTROL  (REG_OS_TM0CNT_H_E_MASK | REG_OS_TM0CNT_H_I_MASK | OS_TIMER_PRESCALER_64)
@@ -13,6 +13,8 @@ struct osi_alarm_globals {
 };
 
 extern struct osi_alarm_globals OSi_UseAlarm;
+
+extern void OSi_SetTimerReserved(int timerNum);
 
 static void OSi_SetTimer(OSAlarm * alarm);
 static void OSi_InsertAlarm(OSAlarm * alarm, OSTick fire);

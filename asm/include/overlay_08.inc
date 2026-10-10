@@ -10,7 +10,6 @@
 .public FS_CloseFile
 .public FS_InitFile
 .public FS_OpenFile
-.public GetDsFirmwareUserSettings
 .public GetLanguage
 .public GetPressedButtons
 .public InitPreprocessorArgs
@@ -31,6 +30,7 @@
 .public MI_CpuCopy8
 .public MI_CpuFill8
 .public OS_GetMacAddress
+.public OS_GetOwnerInfo
 .public OS_Terminate
 .public ov00_022C329
 .public ov01_0232B380

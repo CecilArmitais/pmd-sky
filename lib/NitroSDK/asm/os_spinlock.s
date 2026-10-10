@@ -322,8 +322,8 @@ _0207908C: .word 0x027FFFB0
 _02079090: .word 0xFFFFFFFD
 	arm_func_end OS_GetLockID
 
-	arm_func_start OS_ReleaseLockId
-OS_ReleaseLockId: ; 0x02079094
+	arm_func_start OS_ReleaseLockID
+OS_ReleaseLockID: ; 0x02079094
 	ldr r3, _020790D8 ; =0x027FFFB0
 	cmp r0, #0x60
 	bpl _020790A4
@@ -349,7 +349,7 @@ _020790C0:
 	bx lr
 	.align 2, 0
 _020790D8: .word 0x027FFFB0
-	arm_func_end OS_ReleaseLockId
+	arm_func_end OS_ReleaseLockID
 
 	arm_func_start OS_SPrintf
 OS_SPrintf: ; 0x020790DC

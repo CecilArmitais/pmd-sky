@@ -1059,13 +1059,13 @@ _02004F6C: .word 0x00000020
 _02004F70: .word 0x00000021
 	arm_func_end UnloadOverlay
 
-	arm_func_start GetDsFirmwareUserSettingsVeneer
-GetDsFirmwareUserSettingsVeneer: ; 0x02004F74
-	ldr ip, _02004F7C ; =GetDsFirmwareUserSettings
+	arm_func_start OS_GetOwnerInfoVeneer
+OS_GetOwnerInfoVeneer: ; 0x02004F74
+	ldr ip, _02004F7C ; =OS_GetOwnerInfo
 	bx ip
 	.align 2, 0
-_02004F7C: .word GetDsFirmwareUserSettings
-	arm_func_end GetDsFirmwareUserSettingsVeneer
+_02004F7C: .word OS_GetOwnerInfo
+	arm_func_end OS_GetOwnerInfoVeneer
 
 	arm_func_start sub_02004F80
 sub_02004F80: ; 0x02004F80

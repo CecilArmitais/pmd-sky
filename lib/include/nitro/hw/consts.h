@@ -4,7 +4,7 @@
 #include <nitro/hw/consts_shared.h>
 #include <nitro/hw/common/armArch.h>
 #include <nitro/memorymap.h>
-#include <nitro/os/systemWork.h>
+#include <nitro/os/common/systemWork.h>
 
 #define OSi_CONSOLE_NOT_DETECT     0xffffffff
 
@@ -15,7 +15,5 @@
 
 #define OSi_TCM_REGION_BASE_MASK   0xfffff000
 
-#define OS_IE_V_BLANK              (1UL << 0)
-#define OS_IE_H_BLANK              (1UL << 1)
 
 #endif //NITRO_HW_CONSTS_H_

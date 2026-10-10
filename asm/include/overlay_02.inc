@@ -54,7 +54,6 @@
 .public G2S_GetBG0ScrPtr
 .public G2x_ChangeBlendBrightness_
 .public G2x_SetBlendBrightness_
-.public GetDsFirmwareUserSettings
 .public GetLanguage
 .public GX_DisableBankForARM7
 .public GX_DisableBankForBG
@@ -146,6 +145,7 @@
 .public OS_GetIrqFunction
 .public OS_GetLockID
 .public OS_GetMacAddress
+.public OS_GetOwnerInfo
 .public OS_GetTick
 .public OS_InitMessageQueue
 .public OS_IRQTable
@@ -156,7 +156,7 @@
 .public OS_JoinThread
 .public OS_LockMutex
 .public OS_ReceiveMessage
-.public OS_ReleaseLockId
+.public OS_ReleaseLockID
 .public OS_ResetRequestIrqMask
 .public OS_RestoreInterrupts
 .public OS_SendMessage

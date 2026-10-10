@@ -2,6 +2,8 @@
 #define NITRO_H_
 
 #include <nitro/types.h>
+#include <nitro/memorymap.h>
+#include <nitro/hw/common/lcd.h>
 #include <nitro/os.h>
 #include <nitro/cp.h>
 #include <nitro/pxi.h>

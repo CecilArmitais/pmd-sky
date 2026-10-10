@@ -65,7 +65,7 @@
 .public MemZero
 .public OS_GetLockID
 .public OS_GetMacAddress
-.public OS_ReleaseLockId
+.public OS_ReleaseLockID
 .public RandInt
 .public ReadItemsFromSave
 .public ReadMonsterInfoFromSave

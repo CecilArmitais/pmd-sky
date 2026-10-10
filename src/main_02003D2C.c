@@ -41,7 +41,6 @@ void CardBackupError(void)
 }
 
 
-void OS_WaitIrq(BOOL clear, s32 irq);
 struct unk_020027E8 *sub_02002580(void);
 void sub_020029B8(void *a);
 void sub_020081C8(void);

@@ -4,7 +4,7 @@
 #include <nitro/card/rom.h>
 #include <nitro/card/pullOut.h>
 #include <nitro/mb/mb.h>
-#include <nitro/os/spinLock.h>
+#include <nitro/os/common/spinLock.h>
 #include "include/util.h"
 #include "include/rom.h"
 

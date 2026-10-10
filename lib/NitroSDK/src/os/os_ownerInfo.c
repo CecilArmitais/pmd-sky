@@ -4,11 +4,10 @@ void OS_GetMacAddress(u8 *macAddr) {
     MI_CpuCopy8(OS_GetSystemWork()->nvramUserInfo + ((sizeof(NVRAMConfig) + 3) & ~3), macAddr, 6);
 }
 
-//void OS_GetOwnerInfo(OSOwnerInfo *info) {
-void GetDsFirmwareUserSettings(OSOwnerInfo *info) {
+void OS_GetOwnerInfo(OSOwnerInfo *info) {
     NVRAMConfig *src = (NVRAMConfig *)OS_GetSystemWork()->nvramUserInfo;
     info->language = src->ncd.option.language;
-    info->favoriteColor = src->ncd.owner.favouriteColour;
+    info->favoriteColor = src->ncd.owner.favoriteColor;
     info->birthday.month = src->ncd.owner.birthday.month;
     info->birthday.day = src->ncd.owner.birthday.day;
     info->nickNameLength = src->ncd.owner.nickname.length;

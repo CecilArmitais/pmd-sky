@@ -2011,7 +2011,7 @@ sub_0204A5D0: ; 0x0204A5D0
 	bl Card_UnlockBackup
 	mov r0, r4, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl OS_ReleaseLockId
+	bl OS_ReleaseLockID
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0204A61C: .word 0x00001101
@@ -2075,7 +2075,7 @@ _0204A670:
 	bl Card_UnlockBackup
 	mov r0, r5, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl OS_ReleaseLockId
+	bl OS_ReleaseLockID
 	cmp sl, #0
 	bne _0204A714
 	mov r0, #0
@@ -2158,7 +2158,7 @@ _0204A78C:
 	bl Card_UnlockBackup
 	mov r0, r6, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl OS_ReleaseLockId
+	bl OS_ReleaseLockID
 	b _0204A8C8
 _0204A820:
 	ldr r0, [sp, #0x14]
@@ -2197,7 +2197,7 @@ _0204A84C:
 	bl Card_UnlockBackup
 	mov r0, r6, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl OS_ReleaseLockId
+	bl OS_ReleaseLockID
 	cmp sl, #0
 	bne _0204A8C8
 	mov r0, #0
@@ -2265,7 +2265,7 @@ _0204A918:
 	bl Card_UnlockBackup
 	mov r0, r5, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl OS_ReleaseLockId
+	bl OS_ReleaseLockID
 	cmp sl, #0
 	movne r0, #0
 	bne _0204A9C0
@@ -2330,7 +2330,7 @@ _0204AA00:
 	bl Card_UnlockBackup
 	mov r0, r5, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl OS_ReleaseLockId
+	bl OS_ReleaseLockID
 	mov r0, #4
 	b _0204AB10
 _0204AA8C:
@@ -2357,7 +2357,7 @@ _0204AA8C:
 	bl Card_UnlockBackup
 	mov r0, r5, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl OS_ReleaseLockId
+	bl OS_ReleaseLockID
 	cmp sl, #0
 	movne r0, #0
 	bne _0204AB10

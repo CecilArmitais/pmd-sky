@@ -1,5 +1,5 @@
 #include <nitro.h>
-#include <nitro/os/interrupt.h>
+#include <nitro/os/common/interrupt.h>
 #include <nitro/os/common/tick.h>
 
 #define OSi_TICK_TIMERCONTROL  (REG_OS_TM0CNT_H_E_MASK | REG_OS_TM0CNT_H_I_MASK | OS_TIMER_PRESCALER_64)
@@ -14,6 +14,8 @@ struct osi_tick_globals {
 };
 
 extern struct osi_tick_globals OSi_UseTick;
+
+extern void OSi_SetTimerReserved(int timerNum);
 
 void OSi_CountUpTick(void);
 

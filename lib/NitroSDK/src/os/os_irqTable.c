@@ -1,5 +1,5 @@
 #include <nitro.h>
-#include <nitro/os/interrupt.h>
+#include <nitro/os/common/interrupt.h>
 
 void OS_IrqDummy(void);
 void OSi_IrqCallback(int index);

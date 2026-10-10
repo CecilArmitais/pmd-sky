@@ -1,6 +1,6 @@
 #include <nitro.h>
-#include <nitro/os/interrupt.h>
-#include <nitro/os/thread.h>
+#include <nitro/os/common/interrupt.h>
+#include <nitro/os/common/thread.h>
 
 extern OSThreadQueue OSi_IrqThreadQueue;
 

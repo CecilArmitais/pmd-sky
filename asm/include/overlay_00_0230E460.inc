@@ -282,7 +282,7 @@
 .public SocketShutDown_Gsi
 .public SocketStartUp_Ghi
 .public srand
-.public Std_TsScanf
+.public STD_TSScanf
 .public strcasecmp
 .public strchr
 .public strcmp

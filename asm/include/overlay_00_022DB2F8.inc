@@ -956,10 +956,10 @@
 .public Socl_Resolve
 .public sprintf
 .public srand
-.public Std_CompareNString
-.public Std_CompareString__020852CC
-.public Std_GetStringLength
-.public Std_TsScanf
+.public STD_CompareNString
+.public STD_CompareString
+.public STD_GetStringLength
+.public STD_TSScanf
 .public strcat
 .public strchr
 .public strcmp

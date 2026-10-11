@@ -5,16 +5,17 @@
 extern "C" {
 #endif
 
-//#include <nitro.h>
+#include <nitro.h>
 
-//#ifdef SDK_ARM9
+#ifdef SDK_ARM9
+    #ifdef SDK_TS
         #define MIi_DMA_CLEAR_DATA_BUF    REG_DMA0_CLR_DATA_ADDR
-    //#else
-    //    #define MIi_DMA_CLEAR_DATA_BUF    HW_DMA_CLEAR_DATA_BUF
-    //#endif
-//#else
-//    #define MIi_DMA_CLEAR_DATA_BUF     HW_PRV_WRAM_DMA_CLEAR_DATA_BUF
-//#endif
+    #else
+        #define MIi_DMA_CLEAR_DATA_BUF    HW_DMA_CLEAR_DATA_BUF
+    #endif
+#else
+    #define MIi_DMA_CLEAR_DATA_BUF     HW_PRV_WRAM_DMA_CLEAR_DATA_BUF
+#endif
 
 typedef union {
     u32 b32;
@@ -23,8 +24,8 @@ typedef union {
 
 #ifdef SDK_ARM9
     void MIi_DmaSetParams(u32 dmaNo, u32 src, u32 dest, u32 ctrl);
-    void MIi_DmaSetParams_Wait(u32 dmaNo, u32 src, u32 dest, u32 ctrl);
-    void MIi_DmaSetParams_NoInt(u32 dmaNo, u32 src, u32 dest, u32 ctrl);
+    void MIi_DmaSetParams_wait(u32 dmaNo, u32 src, u32 dest, u32 ctrl);
+    void MIi_DmaSetParams_noInt(u32 dmaNo, u32 src, u32 dest, u32 ctrl);
     void MIi_DmaSetParams_wait_noInt(u32 dmaNo, u32 src, u32 dest, u32 ctrl);
 #else
     static inline void MIi_DmaSetParams (u32 dmaNo, u32 src, u32 dest, u32 ctrl)
@@ -37,7 +38,7 @@ typedef union {
         (void)OS_RestoreInterrupts(enabled);
     }
 
-    static inline void MIi_DmaSetParams_Wait (u32 dmaNo, u32 src, u32 dest, u32 ctrl)
+    static inline void MIi_DmaSetParams_wait (u32 dmaNo, u32 src, u32 dest, u32 ctrl)
     {
         OSIntrMode enabled = OS_DisableInterrupts();
         vu32 * p = (vu32 *)((u32)REG_DMA0SAD_ADDR + dmaNo * 12);
@@ -52,7 +53,7 @@ typedef union {
         (void)OS_RestoreInterrupts(enabled);
     }
 
-    static inline void MIi_DmaSetParams_NoInt (u32 dmaNo, u32 src, u32 dest, u32 ctrl)
+    static inline void MIi_DmaSetParams_noInt (u32 dmaNo, u32 src, u32 dest, u32 ctrl)
     {
         vu32 * p = (vu32 *)((u32)REG_DMA0SAD_ADDR + dmaNo * 12);
         *p = (vu32)src;
@@ -79,7 +80,7 @@ static inline void MIi_DmaSetParams_src32 (u32 dmaNo, u32 data, u32 dest, u32 ct
 
     MIiDmaClearSrc * srcp = (MIiDmaClearSrc *) ((u32)MIi_DMA_CLEAR_DATA_BUF + dmaNo * 4);
     srcp->b32 = data;
-    MIi_DmaSetParams_NoInt(dmaNo, (u32)srcp, dest, ctrl);
+    MIi_DmaSetParams_noInt(dmaNo, (u32)srcp, dest, ctrl);
 
     (void)OS_RestoreInterrupts(enabled);
 }
@@ -90,7 +91,7 @@ static inline void MIi_DmaSetParams_src16 (u32 dmaNo, u16 data, u32 dest, u32 ct
 
     MIiDmaClearSrc * srcp = (MIiDmaClearSrc *) ((u32)MIi_DMA_CLEAR_DATA_BUF + dmaNo * 4);
     srcp->b16 = data;
-    MIi_DmaSetParams_NoInt(dmaNo, (u32)srcp, dest, ctrl);
+    MIi_DmaSetParams_noInt(dmaNo, (u32)srcp, dest, ctrl);
 
     (void)OS_RestoreInterrupts(enabled);
 }
@@ -172,7 +173,7 @@ static inline void MIi_CallCallback (MIDmaCallback callback, void * arg)
 #endif
 
 #ifdef SDK_ARM9
-    void MIi_CheckAnotherAutoDma(u32 dmaNo, u32 dmaType);
+    void MIi_CheckAnotherAutoDMA(u32 dmaNo, u32 dmaType);
 #endif
 
 void MIi_CheckDma0SourceAddress(u32 dmaNo, u32 src, u32 size, u32 dir);

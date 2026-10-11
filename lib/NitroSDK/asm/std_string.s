@@ -45,8 +45,8 @@ _020853A8:
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end Stdi_FillBitset
 
-	arm_func_start Std_TvsScanf
-Std_TvsScanf: ; 0x020853DC
+	arm_func_start STD_TVSScanf
+STD_TVSScanf: ; 0x020853DC
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x34
 	mov r8, r1
@@ -569,5 +569,5 @@ _02085AD4:
 	ldr r0, [sp, #4]
 	add sp, sp, #0x34
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	arm_func_end Std_TvsScanf
+	arm_func_end STD_TVSScanf
 

@@ -43,24 +43,24 @@ Snd_StartPreparedSeq: ; 0x0207C824
 
 	arm_func_start SND_SetPlayerVolume
 SND_SetPlayerVolume: ; 0x0207C844
-	ldr ip, _0207C858 ; =Sndi_SetPlayerParam
+	ldr ip, _0207C858 ; =SNDi_SetPlayerParam
 	mov r2, r1
 	mov r1, #6
 	mov r3, #2
 	bx ip
 	.align 2, 0
-_0207C858: .word Sndi_SetPlayerParam
+_0207C858: .word SNDi_SetPlayerParam
 	arm_func_end SND_SetPlayerVolume
 
 	arm_func_start SND_SetPlayerChannelPriority
 SND_SetPlayerChannelPriority: ; 0x0207C85C
-	ldr ip, _0207C870 ; =Sndi_SetPlayerParam
+	ldr ip, _0207C870 ; =SNDi_SetPlayerParam
 	mov r2, r1
 	mov r1, #4
 	mov r3, #1
 	bx ip
 	.align 2, 0
-_0207C870: .word Sndi_SetPlayerParam
+_0207C870: .word SNDi_SetPlayerParam
 	arm_func_end SND_SetPlayerChannelPriority
 
 	arm_func_start SND_SetTrackPitch
@@ -70,7 +70,7 @@ SND_SetTrackPitch: ; 0x0207C874
 	mov ip, #2
 	mov r2, #0xc
 	str ip, [sp]
-	bl Sndi_SetTrackParam
+	bl SNDi_SetTrackParam
 	ldmia sp!, {r3, pc}
 	arm_func_end SND_SetTrackPitch
 
@@ -329,8 +329,8 @@ Snd_SetOutputSelector: ; 0x0207CB54
 	ldmia sp!, {r3, pc}
 	arm_func_end Snd_SetOutputSelector
 
-	arm_func_start Sndi_SetPlayerParam
-Sndi_SetPlayerParam: ; 0x0207CB7C
+	arm_func_start SNDi_SetPlayerParam
+SNDi_SetPlayerParam: ; 0x0207CB7C
 	stmdb sp!, {r3, lr}
 	mov lr, r1
 	mov ip, r2
@@ -341,10 +341,10 @@ Sndi_SetPlayerParam: ; 0x0207CB7C
 	mov r0, #6
 	bl PushCommand_impl
 	ldmia sp!, {r3, pc}
-	arm_func_end Sndi_SetPlayerParam
+	arm_func_end SNDi_SetPlayerParam
 
-	arm_func_start Sndi_SetTrackParam
-Sndi_SetTrackParam: ; 0x0207CBA4
+	arm_func_start SNDi_SetTrackParam
+SNDi_SetTrackParam: ; 0x0207CBA4
 	stmdb sp!, {r3, lr}
 	ldr ip, [sp, #8]
 	mov lr, r2
@@ -355,7 +355,7 @@ Sndi_SetTrackParam: ; 0x0207CBA4
 	mov r0, #7
 	bl PushCommand_impl
 	ldmia sp!, {r3, pc}
-	arm_func_end Sndi_SetTrackParam
+	arm_func_end SNDi_SetTrackParam
 
 	arm_func_start PushCommand_impl
 PushCommand_impl: ; 0x0207CBCC

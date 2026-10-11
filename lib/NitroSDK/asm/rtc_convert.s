@@ -48,15 +48,15 @@ _02082FBC: .word sDayOfYear
 _02082FC0: .word 0x0000016D
 	arm_func_end Rtc_ConvertDateToDay
 
-	arm_func_start Rtci_ConvertTimeToSecond
-Rtci_ConvertTimeToSecond: ; 0x02082FC4
+	arm_func_start RTCi_ConvertTimeToSecond
+RTCi_ConvertTimeToSecond: ; 0x02082FC4
 	mov r1, #0x3c
 	ldmia r0, {r2, r3}
 	mla r3, r2, r1, r3
 	ldr r0, [r0, #8]
 	mla r0, r3, r1, r0
 	bx lr
-	arm_func_end Rtci_ConvertTimeToSecond
+	arm_func_end RTCi_ConvertTimeToSecond
 
 	arm_func_start Rtc_ConvertDateTimeToSecond
 Rtc_ConvertDateTimeToSecond: ; 0x02082FDC
@@ -69,7 +69,7 @@ Rtc_ConvertDateTimeToSecond: ; 0x02082FDC
 	moveq r1, r0
 	ldmeqia sp!, {r3, r4, r5, pc}
 	mov r0, r5
-	bl Rtci_ConvertTimeToSecond
+	bl RTCi_ConvertTimeToSecond
 	mvn r2, #0
 	cmp r0, r2
 	moveq r1, r2

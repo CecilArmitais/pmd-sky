@@ -17,11 +17,11 @@
 .public MI_CpuCopy8
 .public MI_SetWramBank
 .public MI_StopDma
-.public MIi_CheckAnotherAutoDma
+.public MIi_CheckAnotherAutoDMA
 .public MIi_CheckDma0SourceAddress
 .public MIi_DmaSetParams
-.public MIi_DmaSetParams_NoInt
-.public MIi_DmaSetParams_Wait
+.public MIi_DmaSetParams_noInt
+.public MIi_DmaSetParams_wait
 .public MIi_DmaSetParams_wait_noInt
 .public OS_DisableInterrupts
 .public OS_EnableIrqMask

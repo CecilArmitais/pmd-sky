@@ -12,7 +12,7 @@ void MIi_CardDmaCopy32 (u32 dmaNo, const void * src, void * dest, u32 size)
     (void)size;
 
 #ifdef SDK_ARM9
-    MIi_CheckAnotherAutoDma(dmaNo, MIi_DMA_TIMING_ANY);
+    MIi_CheckAnotherAutoDMA(dmaNo, MIi_DMA_TIMING_ANY);
 #endif
 
     MIi_CheckDma0SourceAddress(dmaNo, (u32)src, size, MI_DMA_SRC_FIX);

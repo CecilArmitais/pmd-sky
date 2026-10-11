@@ -5768,7 +5768,7 @@ handle_public_address: ; 0x02313200
 	ldr r1, _023132AC ; =ov00_0231CD8C
 	add r2, sp, #4
 	add r3, sp, #0
-	bl Std_TsScanf
+	bl STD_TSScanf
 	ldr r0, [sp, #4]
 	ldr lr, [sp]
 	mov r2, r0, lsr #0x18
@@ -6705,7 +6705,7 @@ _02313F0C:
 	ldr r1, _02314154 ; =ov00_0231CDB0
 	add r2, sp, #8
 	sub r0, r4, #0xf
-	bl Std_TsScanf
+	bl STD_TSScanf
 	ldr r0, [sp, #8]
 	strb r0, [r8, #0x110]
 	ldr r0, [r8, #0xa8]

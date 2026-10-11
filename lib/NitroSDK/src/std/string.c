@@ -1,7 +1,7 @@
 #include <nitro.h>
 
 #ifndef SDK_FINALROM
-    char * Std_CopyString (char * destp, const char * srcp)
+    char * STD_CopyString (char * destp, const char * srcp)
     {
         char * retval = destp;
 
@@ -16,7 +16,7 @@
         return retval;
     }
 
-    int Std_CopyLStringZeroFill (char * destp, const char * srcp, int n)
+    int STD_CopyLStringZeroFill (char * destp, const char * srcp, int n)
     {
         int i;
         const char * s = srcp;
@@ -32,11 +32,11 @@
 
         destp[i] = '\0';
 
-        return Std_GetStringLength(srcp);
+        return STD_GetStringLength(srcp);
     }
 #endif
 
-int Std_CopyLString (char * destp, const char * srcp, int siz)
+int STD_CopyLString (char * destp, const char * srcp, int siz)
 {
     int i;
     const char * s = srcp;
@@ -56,11 +56,11 @@ int Std_CopyLString (char * destp, const char * srcp, int siz)
         destp[i] = '\0';
     }
 
-    return Std_GetStringLength(srcp);
+    return STD_GetStringLength(srcp);
 }
 
 #ifndef SDK_FINALROM
-    char * Std_SearchString (const char * srcp, const char * str)
+    char * STD_SearchString (const char * srcp, const char * str)
     {
         int i;
         int n;
@@ -82,7 +82,7 @@ int Std_CopyLString (char * destp, const char * srcp, int siz)
     }
 #endif
 
-int Std_GetStringLength (const char * str)
+int STD_GetStringLength (const char * str)
 {
     int n = 0;
     while (str[n]) {
@@ -92,15 +92,15 @@ int Std_GetStringLength (const char * str)
 }
 
 #ifndef SDK_FINALROM
-    char * Std_ConcatenateString (char * str1, const char * str2)
+    char * STD_ConcatenateString (char * str1, const char * str2)
     {
-        int n = Std_GetStringLength(str1);
-        (void)Std_CopyString(&str1[n], str2);
+        int n = STD_GetStringLength(str1);
+        (void)STD_CopyString(&str1[n], str2);
         return str1;
     }
 #endif
 
-int Std_CompareString__020852CC (const char * str1, const char * str2)
+int STD_CompareString (const char * str1, const char * str2)
 {
     while (*str1 == *str2 && *str1) {
         str1++;
@@ -110,7 +110,7 @@ int Std_CompareString__020852CC (const char * str1, const char * str2)
     return (*str1 - *str2);
 }
 
-int Std_CompareNString (const char * str1, const char * str2, int len)
+int STD_CompareNString (const char * str1, const char * str2, int len)
 {
     if (len) {
         int i;
@@ -127,18 +127,18 @@ int Std_CompareNString (const char * str1, const char * str2, int len)
 }
 
 #ifndef SDK_FINALROM
-    int Std_CompareLString (const char * str1, const char * str2)
+    int STD_CompareLString (const char * str1, const char * str2)
     {
-        return Std_CompareNString(str1, str2, Std_GetStringLength(str2));
+        return STD_CompareNString(str1, str2, STD_GetStringLength(str2));
     }
 #endif
 
-SDK_WEAK_SYMBOL int Std_TsScanf (const char * src, const char * fmt, ...)
+SDK_WEAK_SYMBOL int STD_TSScanf (const char * src, const char * fmt, ...)
 {
     int ret;
     va_list va;
     va_start(va, fmt);
-    ret = Std_TvsScanf(src, fmt, va);
+    ret = STD_TVSScanf(src, fmt, va);
     va_end(va);
     return ret;
 }

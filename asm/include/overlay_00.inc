@@ -329,7 +329,7 @@
 .public Rtc_GetDate
 .public Rtc_GetTime
 .public Rtc_Init
-.public Std_CopyLString
+.public STD_CopyLString
 .public strcmp
 .public strlen
 .public strncmp

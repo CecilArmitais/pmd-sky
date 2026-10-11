@@ -25836,18 +25836,18 @@ _022F1114:
 
 	arm_func_start Dwci_Ndi_Strlen
 Dwci_Ndi_Strlen: ; 0x022F114C
-	ldr ip, _022F1154 ; =Std_GetStringLength
+	ldr ip, _022F1154 ; =STD_GetStringLength
 	bx ip
 	.align 2, 0
-_022F1154: .word Std_GetStringLength
+_022F1154: .word STD_GetStringLength
 	arm_func_end Dwci_Ndi_Strlen
 
 	arm_func_start Dwci_Ndi_Strncmp
 Dwci_Ndi_Strncmp: ; 0x022F1158
-	ldr ip, _022F1160 ; =Std_CompareNString
+	ldr ip, _022F1160 ; =STD_CompareNString
 	bx ip
 	.align 2, 0
-_022F1160: .word Std_CompareNString
+_022F1160: .word STD_CompareNString
 	arm_func_end Dwci_Ndi_Strncmp
 
 	arm_func_start Dwci_Ndi_Memclr
@@ -27926,10 +27926,10 @@ Nhttpi_SocCancel: ; 0x022F2B98
 
 	arm_func_start Nhttpi_Strcmp
 Nhttpi_Strcmp: ; 0x022F2BB4
-	ldr ip, _022F2BBC ; =Std_CompareString__020852CC
+	ldr ip, _022F2BBC ; =STD_CompareString
 	bx ip
 	.align 2, 0
-_022F2BBC: .word Std_CompareString__020852CC
+_022F2BBC: .word STD_CompareString
 	arm_func_end Nhttpi_Strcmp
 
 	arm_func_start Nhttpi_Strnicmp
@@ -27969,10 +27969,10 @@ _022F2C20:
 
 	arm_func_start Nhttpi_Strlen
 Nhttpi_Strlen: ; 0x022F2C28
-	ldr ip, _022F2C30 ; =Std_GetStringLength
+	ldr ip, _022F2C30 ; =STD_GetStringLength
 	bx ip
 	.align 2, 0
-_022F2C30: .word Std_GetStringLength
+_022F2C30: .word STD_GetStringLength
 	arm_func_end Nhttpi_Strlen
 
 	arm_func_start Nhttpi_Memclr
@@ -41386,7 +41386,7 @@ GhiParseStatus: ; 0x022FE350
 	ldr r1, _022FE444 ; =ov00_0231ABA0
 	add r2, sp, #0x14
 	add r3, sp, #0x10
-	bl Std_TsScanf
+	bl STD_TSScanf
 	cmp r0, #3
 	bne _022FE3A4
 	ldr r6, [sp, #0x14]
@@ -41626,7 +41626,7 @@ GhiParseChunkSize: ; 0x022FE6B4
 	ldr r1, _022FE6D8 ; =ov00_0231ABB0
 	add r2, sp, #0
 	add r0, r0, #0x138
-	bl Std_TsScanf
+	bl STD_TSScanf
 	cmp r0, #1
 	mvnne r0, #0
 	ldreq r0, [sp]
@@ -56391,7 +56391,7 @@ GpiHandleTransferMessage: ; 0x0230B6A4
 	add r2, sp, #4
 	add r3, sp, #8
 	str ip, [sp]
-	bl Std_TsScanf
+	bl STD_TSScanf
 	cmp r0, #3
 	addne sp, sp, #0x50
 	ldmneia sp!, {r3, r4, r5, pc}

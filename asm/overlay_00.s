@@ -22815,7 +22815,7 @@ Soc_GetHostByName: ; 0x022CF3D4
 	ldr r0, _022CF47C ; =ov00_023269BC
 	ldr r2, _022CF480 ; =0x00000101
 	mov r1, r5
-	bl Std_CopyLString
+	bl STD_CopyLString
 	mov r3, r4, lsr #0x18
 	mov r2, r4, lsr #8
 	mov ip, r4, lsl #8

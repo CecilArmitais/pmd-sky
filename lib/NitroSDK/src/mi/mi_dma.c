@@ -13,7 +13,7 @@
         (void)OS_RestoreInterrupts(enabled);
     }
 
-    void MIi_DmaSetParams_Wait (u32 dmaNo, u32 src, u32 dest, u32 ctrl)
+    void MIi_DmaSetParams_wait (u32 dmaNo, u32 src, u32 dest, u32 ctrl)
     {
         OSIntrMode enabled = OS_DisableInterrupts();
         vu32 * p = (vu32 *)((u32)REG_DMA0SAD_ADDR + dmaNo * 12);
@@ -37,7 +37,7 @@
         (void)OS_RestoreInterrupts(enabled);
     }
 
-    void MIi_DmaSetParams_NoInt (u32 dmaNo, u32 src, u32 dest, u32 ctrl)
+    void MIi_DmaSetParams_noInt (u32 dmaNo, u32 src, u32 dest, u32 ctrl)
     {
         vu32 * p = (vu32 *)((u32)REG_DMA0SAD_ADDR + dmaNo * 12);
         *p = (vu32)src;
@@ -114,7 +114,7 @@ void MI_DmaCopy32 (u32 dmaNo, const void * src, void * dest, u32 size)
     }
 
     MIi_Wait_BeforeDMA(dmaCntp, dmaNo);
-    MIi_DmaSetParams_Wait(dmaNo, (u32)src, (u32)dest, MI_CNT_COPY32(size));
+    MIi_DmaSetParams_wait(dmaNo, (u32)src, (u32)dest, MI_CNT_COPY32(size));
     MIi_Wait_AfterDMA(dmaCntp);
 }
 
@@ -179,7 +179,7 @@ void MI_DmaCopy16 (u32 dmaNo, const void * src, void * dest, u32 size)
     MIi_CheckDma0SourceAddress(dmaNo, (u32)src, size, MI_DMA_SRC_INC);
 
     MIi_Wait_BeforeDMA(dmaCntp, dmaNo);
-    MIi_DmaSetParams_Wait(dmaNo, (u32)src, (u32)dest, MI_CNT_COPY16(size));
+    MIi_DmaSetParams_wait(dmaNo, (u32)src, (u32)dest, MI_CNT_COPY16(size));
     MIi_Wait_AfterDMA(dmaCntp);
 }
 
@@ -409,7 +409,7 @@ void MI_StopDma (u32 dmaNo)
 }
 
 #ifdef SDK_ARM9
-    void MIi_CheckAnotherAutoDma (u32 dmaNo, u32 dmaType)
+    void MIi_CheckAnotherAutoDMA (u32 dmaNo, u32 dmaType)
     {
         int n;
         u32 dmaCnt;

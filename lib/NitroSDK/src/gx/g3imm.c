@@ -1,4 +1,5 @@
 #include <nitro.h>
+#include <nitro/gx/gxasm.h>
 
 void G3_LoadMtx44 (const MtxFx44 *m)
 {

@@ -7,7 +7,7 @@
 
 extern const u8 VolumeTable[SND_VOLUME_TABLE_SIZE];
 
-u16 Snd_CalcChannelVolume (int dB)
+u16 SND_CalcChannelVolume (int dB)
 {
     SNDChannelDataShift shift;
     u8 volume;

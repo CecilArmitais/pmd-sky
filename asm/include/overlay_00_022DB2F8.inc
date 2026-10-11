@@ -96,7 +96,7 @@
 .public MATH_CalcCRC16
 .public MATH_CalcCRC32
 .public MATH_CalcCRC8
-.public Math_CalcSha1
+.public MATH_CalcSHA1
 .public MATHi_CRC16InitTableRev
 .public MATHi_CRC32InitTableRev
 .public MATHi_CRC8InitTable

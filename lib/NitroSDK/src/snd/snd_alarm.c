@@ -24,7 +24,7 @@
 #endif
 
 #ifdef SDK_ARM9
-    void Snd_AlarmInit (void)
+    void SND_AlarmInit (void)
     {
         int alarmNo;
 
@@ -127,7 +127,7 @@
 #endif
 
 #ifdef SDK_ARM9
-    void Sndi_IncAlarmId (int alarmNo)
+    void SNDi_IncAlarmId (int alarmNo)
     {
         AlarmCallbackInfo * info;
 
@@ -137,7 +137,7 @@
         info->id++;
     }
 
-    u8 Sndi_SetAlarmHandler (int alarmNo, SNDAlarmHandler handler, void * arg)
+    u8 SNDi_SetAlarmHandler (int alarmNo, SNDAlarmHandler handler, void * arg)
     {
         AlarmCallbackInfo * info;
 
@@ -152,7 +152,7 @@
         return info->id;
     }
 
-    void Sndi_CallAlarmHandler (int msg)
+    void SNDi_CallAlarmHandler (int msg)
     {
         AlarmCallbackInfo * info;
         int alarmNo = msg & 0xff;

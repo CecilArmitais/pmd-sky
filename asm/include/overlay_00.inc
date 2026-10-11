@@ -97,7 +97,7 @@
 .public InitWfcSettingsOverlay
 .public LoadOverlay
 .public MATH_CalcCRC16
-.public Math_CountPopulation
+.public MATH_CountPopulation
 .public MATHi_CRC16InitTableRev
 .public MATHi_CRC16UpdateRev
 .public MD5_Digest

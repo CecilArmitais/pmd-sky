@@ -1,4 +1,5 @@
 #include <nitro.h>
+#include <nitro/gx/gxstate.h>
 
 //GX_State gGXState;
 extern GX_State gGXState;

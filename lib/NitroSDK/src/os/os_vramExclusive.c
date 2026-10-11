@@ -1,7 +1,7 @@
 #include <nitro.h>
 
-extern u32 OSi_vramExclusive;
-extern u16 OSi_vramLockId[9];
+static u16 OSi_vramLockId[OS_VRAM_BANK_KINDS];
+static u32 OSi_vramExclusive;
 
 static asm u32 OsCountZeroBits(u32 bitmap) {
     clz r0, r0

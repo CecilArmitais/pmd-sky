@@ -133,39 +133,39 @@ typedef struct SNDExChannel {
 } SNDExChannel;
 
 #ifdef SDK_ARM7
-    void Snd_ExChannelInit(void);
-    void Snd_ExChannelMain(BOOL doPeriodicProc);
-    void Snd_UpdateExChannel(void);
+    void SND_ExChannelInit(void);
+    void SND_ExChannelMain(BOOL doPeriodicProc);
+    void SND_UpdateExChannel(void);
 
-    struct SNDExChannel * Snd_AllocExChannel(u32 chBitMask,
+    struct SNDExChannel * SND_AllocExChannel(u32 chBitMask,
                                             int prio,
                                             BOOL strongRequest,
                                             SNDExChannelCallback callback, void * callbackData);
 
-    void Snd_FreeExChannel(struct SNDExChannel * ch_p);
-    BOOL Snd_StartExChannelPcm(SNDExChannel * ch_p, const struct SNDWaveParam * wave, const void * data, s32 length);
-    BOOL Snd_StartExChannelPsg(struct SNDExChannel * ch_p, SNDDuty duty, s32 length);
-    BOOL Snd_StartExChannelNoise(struct SNDExChannel * ch_p, s32 length);
-    void Snd_ReleaseExChannel(struct SNDExChannel * ch_p);
-    BOOL Snd_IsExChannelActive(struct SNDExChannel * ch_p);
-    void Snd_InvalidateWave(const void * start, const void * end);
+    void SND_FreeExChannel(struct SNDExChannel * ch_p);
+    BOOL SND_StartExChannelPcm(SNDExChannel * ch_p, const struct SNDWaveParam * wave, const void * data, s32 length);
+    BOOL SND_StartExChannelPsg(struct SNDExChannel * ch_p, SNDDuty duty, s32 length);
+    BOOL SND_StartExChannelNoise(struct SNDExChannel * ch_p, s32 length);
+    void SND_ReleaseExChannel(struct SNDExChannel * ch_p);
+    BOOL SND_IsExChannelActive(struct SNDExChannel * ch_p);
+    void SND_InvalidateWave(const void * start, const void * end);
 
-    s32 Snd_UpdateExChannelEnvelope(SNDExChannel * ch_p, BOOL doPeriodicProc);
+    s32 SND_UpdateExChannelEnvelope(SNDExChannel * ch_p, BOOL doPeriodicProc);
 
-    void Snd_SetExChannelAttack(struct SNDExChannel * ch_p, int attack);
-    void Snd_SetExChannelDecay(struct SNDExChannel * ch_p, int decay);
-    void Snd_SetExChannelSustain(struct SNDExChannel * ch_p, int sustain);
-    void Snd_SetExChannelRelease(struct SNDExChannel * ch_p, int release);
+    void SND_SetExChannelAttack(struct SNDExChannel * ch_p, int attack);
+    void SND_SetExChannelDecay(struct SNDExChannel * ch_p, int decay);
+    void SND_SetExChannelSustain(struct SNDExChannel * ch_p, int sustain);
+    void SND_SetExChannelRelease(struct SNDExChannel * ch_p, int release);
 
-    void Snd_InitLfoParam(SNDLfoParam * lfo);
-    void Snd_StartLfo(SNDLfo * lfo);
-    void Snd_UpdateLfo(SNDLfo * lfo);
-    s32 Snd_GetLfoValue(SNDLfo * lfo);
+    void SND_InitLfoParam(SNDLfoParam * lfo);
+    void SND_StartLfo(SNDLfo * lfo);
+    void SND_UpdateLfo(SNDLfo * lfo);
+    s32 SND_GetLfoValue(SNDLfo * lfo);
 
-    void Snd_LockChannel(u32 chBitMask, u32 flags);
-    void Snd_UnlockChannel(u32 chBitMask, u32 flags);
-    void Snd_StopUnlockedChannel(u32 chBitMask, u32 flags);
-    u32 Snd_GetLockedChannel(u32 flags);
+    void SND_LockChannel(u32 chBitMask, u32 flags);
+    void SND_UnlockChannel(u32 chBitMask, u32 flags);
+    void SND_StopUnlockedChannel(u32 chBitMask, u32 flags);
+    u32 SND_GetLockedChannel(u32 flags);
 #endif
 
 #ifdef __cplusplus

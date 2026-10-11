@@ -12,7 +12,7 @@ static BOOL RtcSendPxiCommand(u32 command);
 //     return RtcSendPxiCommand(RTC_PXI_COMMAND_SET_HOUR_FORMAT);
 // }
 
-BOOL Rtci_ReadRawDateTimeAsync (void)
+BOOL RTCi_ReadRawDateTimeAsync (void)
 {
     return RtcSendPxiCommand(RTC_PXI_COMMAND_READ_DATETIME);
 }
@@ -22,7 +22,7 @@ BOOL Rtci_ReadRawDateTimeAsync (void)
 //     return RtcSendPxiCommand(RTC_PXI_COMMAND_WRITE_DATETIME);
 // }
 
-BOOL Rtci_ReadRawDateAsync (void)
+BOOL RTCi_ReadRawDateAsync (void)
 {
     return RtcSendPxiCommand(RTC_PXI_COMMAND_READ_DATE);
 }
@@ -32,7 +32,7 @@ BOOL Rtci_ReadRawDateAsync (void)
 //     return RtcSendPxiCommand(RTC_PXI_COMMAND_WRITE_DATE);
 // }
 
-BOOL Rtci_ReadRawTimeAsync (void)
+BOOL RTCi_ReadRawTimeAsync (void)
 {
     return RtcSendPxiCommand(RTC_PXI_COMMAND_READ_TIME);
 }
@@ -87,7 +87,7 @@ BOOL Rtci_ReadRawTimeAsync (void)
 //     return RtcSendPxiCommand(RTC_PXI_COMMAND_READ_STATUS2);
 // }
 
-BOOL Rtci_WriteRawStatus2Async (void)
+BOOL RTCi_WriteRawStatus2Async (void)
 {
     return RtcSendPxiCommand(RTC_PXI_COMMAND_WRITE_STATUS2);
 }

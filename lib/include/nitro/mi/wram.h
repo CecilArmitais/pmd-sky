@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 
-//#include <nitro/ioreg.h>
+#include <nitro/ioreg.h>
 
 #ifdef SDK_ARM9
     typedef enum {
@@ -26,6 +26,8 @@ extern "C" {
 #ifdef SDK_ARM9
     void MI_SetWramBank(MIWram cnt);
 #endif
+
+MIWram MI_GetWramBank(void);
 
 #ifdef __cplusplus
 }

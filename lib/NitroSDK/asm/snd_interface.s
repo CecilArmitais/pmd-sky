@@ -116,7 +116,7 @@ _0207C900:
 	tst r5, #1
 	beq _0207C910
 	mov r0, r4
-	bl Sndi_IncAlarmId
+	bl SNDi_IncAlarmId
 _0207C910:
 	add r4, r4, #1
 	mov r5, r5, lsr #1
@@ -164,7 +164,7 @@ Snd_SetupAlarm: ; 0x0207C984
 	ldr r2, [sp, #0x18]
 	mov r6, r0
 	mov r1, r3
-	bl Sndi_SetAlarmHandler
+	bl SNDi_SetAlarmHandler
 	str r0, [sp]
 	mov r1, r6
 	mov r2, r5

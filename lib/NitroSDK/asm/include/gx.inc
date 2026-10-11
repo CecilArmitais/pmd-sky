@@ -77,7 +77,6 @@
 .public OSi_IrqThreadQueue
 .public OSi_IsThreadInitialized
 .public OSi_ThreadInfo
-.public OSi_TimerReserved
 .public OSi_UnlockVram
 .public OSi_UseAlarm
 .public OSi_UseTick

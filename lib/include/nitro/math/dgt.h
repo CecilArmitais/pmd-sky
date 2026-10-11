@@ -60,7 +60,7 @@ static inline void MATH_SHA1GetDigest (MATHSHA1Context * context, void * digest)
 }
 
 void MATH_CalcMD5(void * digest, const void * data, u32 dataLength);
-void Math_CalcSha1(void * digest, const void * data, u32 dataLength);
+void MATH_CalcSHA1(void * digest, const void * data, u32 dataLength);
 
 static inline void MATH_CalcHMACMD5 (void * digest, const void * data, u32 dataLength, const void * key, u32 keyLength)
 {

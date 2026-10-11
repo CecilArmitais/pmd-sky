@@ -4,10 +4,6 @@ extern vu64 OSi_TickCounter;
 
 extern u16 OS_GetTickLo(void);
 
-static inline s32 GX_GetVCount(){
-    return reg_GX_VCOUNT;
-}
-
 void OS_GetLowEntropyData (u32 buffer[OS_LOW_ENTROPY_DATA_SIZE / sizeof(u32)]) {
     const OSSystemWork *work = OS_GetSystemWork();
     const u8 *macAddress = (u8 *)((u32)(work->nvramUserInfo) + ((sizeof(NVRAMConfig) + 3) & ~0x00000003));

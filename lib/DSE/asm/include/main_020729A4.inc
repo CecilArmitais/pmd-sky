@@ -17,7 +17,7 @@
 .public DseSwd_GetNextSplitInRange
 .public DseUtil_GetRandomNumber
 .public ReadWaviEntry
-.public Snd_GetChannelStatus
+.public SND_GetChannelStatus
 .public Snd_SetChannelPan
 .public Snd_SetChannelTimer
 .public Snd_SetChannelVolume

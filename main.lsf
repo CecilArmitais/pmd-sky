@@ -223,6 +223,10 @@ Static main
 	Object asm/main_bss_020B3380.o
 	Object src/options.o
 	Object asm/main_bss_022AB0AC.o
+	Object lib/NitroSDK/src/os/os_timer.o (.bss)
+	Object asm/main_bss_022B99A0.o
+	Object lib/NitroSDK/src/os/os_vramExclusive.o (.bss)
+	Object asm/main_bss_022B99EC.o
 	Object src/game_mode.o
 	Object src/script_variable.o
 	Object asm/main_rodata_0209CECC.o
@@ -439,14 +443,14 @@ Static main
     Object lib/NitroSDK/src/os/os_protectionUnit.o
     Object lib/NitroSDK/src/os/os_protectionRegion.o
     Object lib/NitroSDK/asm/os_exception.o
-    Object lib/NitroSDK/src/os/os_timer.o
+    Object lib/NitroSDK/src/os/os_timer.o (.text)
     Object lib/NitroSDK/src/os/os_tick.o
     Object lib/NitroSDK/src/os/os_alarm.o
     Object lib/NitroSDK/asm/os_valarm.o
 	Object lib/NitroSDK/src/os/os_system.o
 	object lib/NitroSDK/asm/os_reset.o
 	object lib/NitroSDK/src/os/os_ownerInfo.o
-	Object lib/NitroSDK/src/os/os_vramExclusive.o
+	Object lib/NitroSDK/src/os/os_vramExclusive.o (.text)
 	Object lib/NitroSDK/src/os/os_entropy.o
 	Object lib/NitroSDK/src/os/os_terminate_proc.o
 	Object lib/NitroSDK/src/mi/mi_wram.o

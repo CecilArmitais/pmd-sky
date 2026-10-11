@@ -2232,7 +2232,7 @@ _02074578: .word _022B8330
 DseVoice_Cleanup: ; 0x0207457C
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r6, _02074610 ; =_022B7A6C
-	bl Snd_GetChannelStatus
+	bl SND_GetChannelStatus
 	ldr r4, _02074614 ; =_022B7A30
 	mov r0, r0, lsl #0x10
 	ldrh r2, [r4, #0x30]

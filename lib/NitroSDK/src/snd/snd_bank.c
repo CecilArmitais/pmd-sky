@@ -8,7 +8,7 @@
 
 static const SNDWaveData * GetWaveData(const SNDBankData * bank, int waveArcNo, int waveIndex);
 
-void Snd_AssignWaveArc (SNDBankData * bank, int index, SNDWaveArc * waveArc)
+void SND_AssignWaveArc (SNDBankData * bank, int index, SNDWaveArc * waveArc)
 {
     SNDWaveArcLink * next;
     SNDWaveArcLink * prev;
@@ -21,11 +21,11 @@ void Snd_AssignWaveArc (SNDBankData * bank, int index, SNDWaveArc * waveArc)
 #endif
     SDK_MINMAX_ASSERT(index, 0, SND_BANK_TO_WAVEARC_MAX - 1);
 
-    Sndi_LockMutex();
+    SNDi_LockMutex();
 
     if (bank->waveArcLink[index].waveArc != NULL) {
         if (waveArc == bank->waveArcLink[index].waveArc) {
-            Sndi_UnlockMutex();
+            SNDi_UnlockMutex();
             return;
         }
 
@@ -56,7 +56,7 @@ void Snd_AssignWaveArc (SNDBankData * bank, int index, SNDWaveArc * waveArc)
     bank->waveArcLink[index].next = next;
     bank->waveArcLink[index].waveArc = waveArc;
 
-    Sndi_UnlockMutex();
+    SNDi_UnlockMutex();
 
 #ifdef SDK_ARM9
     DC_StoreRange(bank, sizeof(SNDBankData));
@@ -64,7 +64,7 @@ void Snd_AssignWaveArc (SNDBankData * bank, int index, SNDWaveArc * waveArc)
 #endif
 }
 
-void Snd_DestroyBank (SNDBankData * bank)
+void SND_DestroyBank (SNDBankData * bank)
 {
     SNDWaveArc * waveArc;
     SNDWaveArcLink * prev;
@@ -75,7 +75,7 @@ void Snd_DestroyBank (SNDBankData * bank)
     SDK_ASSERTMSG(((u32)bank & 0x1f) == 0, "bank address must be aligned 32 bytes boundary.");
 #endif
 
-    Sndi_LockMutex();
+    SNDi_LockMutex();
 
     for (i = 0; i < SND_BANK_TO_WAVEARC_MAX; i++) {
         waveArc = bank->waveArcLink[i].waveArc;
@@ -104,10 +104,10 @@ void Snd_DestroyBank (SNDBankData * bank)
         }
     }
 
-    Sndi_UnlockMutex();
+    SNDi_UnlockMutex();
 }
 
-void Snd_DestroyWaveArc (SNDWaveArc * waveArc)
+void SND_DestroyWaveArc (SNDWaveArc * waveArc)
 {
     SNDWaveArcLink * link;
     SNDWaveArcLink * next;
@@ -117,7 +117,7 @@ void Snd_DestroyWaveArc (SNDWaveArc * waveArc)
     SDK_ASSERTMSG(((u32)waveArc & 0x1f) == 0, "waveArc address must be aligned 32 bytes boundary.");
 #endif
 
-    Sndi_LockMutex();
+    SNDi_LockMutex();
 
     link = waveArc->topLink;
     while (link != NULL) {
@@ -132,7 +132,7 @@ void Snd_DestroyWaveArc (SNDWaveArc * waveArc)
         link = next;
     }
 
-    Sndi_UnlockMutex();
+    SNDi_UnlockMutex();
 }
 
 // BOOL Snd_ReadInstData (const SNDBankData * bank, int prgNo, int key, SNDInstData * inst)
@@ -297,7 +297,7 @@ void Snd_DestroyWaveArc (SNDWaveArc * waveArc)
 //     return TRUE;
 // }
 
-SNDInstPos Snd_GetFirstInstDataPos (const SNDBankData * bank)
+SNDInstPos SND_GetFirstInstDataPos (const SNDBankData * bank)
 {
     SNDInstPos pos;
 
@@ -311,7 +311,7 @@ SNDInstPos Snd_GetFirstInstDataPos (const SNDBankData * bank)
     return pos;
 }
 
-BOOL Snd_GetNextInstData (const SNDBankData * bank, SNDInstData * inst, SNDInstPos * pos)
+BOOL SND_GetNextInstData (const SNDBankData * bank, SNDInstData * inst, SNDInstPos * pos)
 {
     SDK_NULL_ASSERT(bank);
     SDK_NULL_ASSERT(inst);
@@ -364,19 +364,19 @@ BOOL Snd_GetNextInstData (const SNDBankData * bank, SNDInstData * inst, SNDInstP
     return FALSE;
 }
 
-u32 Snd_GetWaveDataCount (const struct SNDWaveArc * waveArc)
+u32 SND_GetWaveDataCount (const struct SNDWaveArc * waveArc)
 {
     SDK_NULL_ASSERT(waveArc);
     return waveArc->waveCount;
 }
 
-void Snd_SetWaveDataAddress (SNDWaveArc * waveArc, int index, const SNDWaveData * address)
+void SND_SetWaveDataAddress (SNDWaveArc * waveArc, int index, const SNDWaveData * address)
 {
     SDK_NULL_ASSERT(waveArc);
     SDK_MINMAX_ASSERT(index, 0, waveArc->waveCount);
     SDK_ASSERT(address == NULL || address >= (void *)HW_MAIN_MEM);
 
-    Sndi_LockMutex();
+    SNDi_LockMutex();
 
     waveArc->waveOffset[index] = (u32)address;
 
@@ -384,10 +384,10 @@ void Snd_SetWaveDataAddress (SNDWaveArc * waveArc, int index, const SNDWaveData 
     DC_StoreRange(&waveArc->waveOffset[index], sizeof(u32));
 #endif
 
-    Sndi_UnlockMutex();
+    SNDi_UnlockMutex();
 }
 
-const SNDWaveData * Snd_GetWaveDataAddress (const SNDWaveArc * waveArc, int index)
+const SNDWaveData * SND_GetWaveDataAddress (const SNDWaveArc * waveArc, int index)
 {
     const SNDWaveData * wave;
     u32 offset;
@@ -395,7 +395,7 @@ const SNDWaveData * Snd_GetWaveDataAddress (const SNDWaveArc * waveArc, int inde
     SDK_NULL_ASSERT(waveArc);
     SDK_MINMAX_ASSERT(index, 0, waveArc->waveCount);
 
-    Sndi_LockMutex();
+    SNDi_LockMutex();
 
     offset = waveArc->waveOffset[index];
 
@@ -408,14 +408,14 @@ const SNDWaveData * Snd_GetWaveDataAddress (const SNDWaveArc * waveArc, int inde
         wave = NULL;
     }
 
-    Sndi_UnlockMutex();
+    SNDi_UnlockMutex();
 
     return wave;
 }
 
 #ifdef SDK_ARM7
 
-BOOL Snd_NoteOn (SNDExChannel * ch_p, int key, int velocity, s32 length, const SNDBankData * bank, const SNDInstData * inst)
+BOOL SND_NoteOn (SNDExChannel * ch_p, int key, int velocity, s32 length, const SNDBankData * bank, const SNDInstData * inst)
 {
     const SNDWaveData * wave_data;
     int release;
@@ -492,6 +492,6 @@ BOOL Snd_NoteOn (SNDExChannel * ch_p, int key, int velocity, s32 length, const S
         if (waveIndex >= arc->waveCount)
             return NULL;
 
-        return Snd_GetWaveDataAddress(arc, waveIndex);
+        return SND_GetWaveDataAddress(arc, waveIndex);
     }
 #endif

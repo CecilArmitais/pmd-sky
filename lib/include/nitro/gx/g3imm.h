@@ -3,7 +3,7 @@
 
 #include <nitro/hw/ARM9/mmap_global.h>
 #include <nitro/gx/g3.h>
-//#include <nitro/fx/fx_const.h>
+#include <nitro/fx/fx_const.h>
 
 #ifdef __cplusplus
 extern "C" {

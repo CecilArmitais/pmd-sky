@@ -3357,7 +3357,7 @@ _0232C0E8: .word ov02_02356D44
 	arm_func_start Nnsi_SndPlayerMain
 Nnsi_SndPlayerMain: ; 0x0232C0EC
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
-	bl Snd_GetPlayerStatus
+	bl SND_GetPlayerStatus
 	mov fp, r0
 	ldr r0, _0232C244 ; =ov02_023568F8
 	mov r1, #0
@@ -3875,7 +3875,7 @@ _0232C760:
 	add r0, r4, r5, lsl #3
 	ldr r0, [r0, #4]
 	add r0, r1, r0
-	bl Snd_CalcChannelVolume
+	bl SND_CalcChannelVolume
 	mov r2, r0
 	mov r0, r8, lsl r5
 	and r1, r2, #0xff
@@ -4686,7 +4686,7 @@ _0232D1B8:
 	beq _0232D1D4
 	mov r0, r6
 	mov r1, r7
-	bl Snd_AssignWaveArc
+	bl SND_AssignWaveArc
 _0232D1D4:
 	add r7, r7, #1
 	cmp r7, #4
@@ -4968,7 +4968,7 @@ BankDisposeCallback: ; 0x0232D560
 	add r1, r5, r4
 	bl SND_InvalidateBankData
 	mov r0, r5
-	bl Snd_DestroyBank
+	bl SND_DestroyBank
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end BankDisposeCallback
 
@@ -4984,7 +4984,7 @@ WaveArcDisposeCallback: ; 0x0232D590
 	add r1, r5, r4
 	bl SND_InvalidateWaveData
 	mov r0, r5
-	bl Snd_DestroyWaveArc
+	bl SND_DestroyWaveArc
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end WaveArcDisposeCallback
 
@@ -4996,7 +4996,7 @@ WaveArcTableDisposeCallback: ; 0x0232D5C0
 	mov r2, r3
 	bl DisposeCallback
 	mov r0, r4
-	bl Snd_DestroyWaveArc
+	bl SND_DestroyWaveArc
 	ldmia sp!, {r4, pc}
 	arm_func_end WaveArcTableDisposeCallback
 
@@ -5009,13 +5009,13 @@ SingleWaveDisposeCallback: ; 0x0232D5E0
 	mov r6, r1
 	mov r0, r5
 	mov r1, r4
-	bl Snd_GetWaveDataAddress
+	bl SND_GetWaveDataAddress
 	cmp r7, r0
 	bne _0232D618
 	mov r0, r5
 	mov r1, r4
 	mov r2, #0
-	bl Snd_SetWaveDataAddress
+	bl SND_SetWaveDataAddress
 _0232D618:
 	mov r0, r7
 	add r1, r7, r6
@@ -5030,12 +5030,12 @@ LoadSingleWave: ; 0x0232D628
 	mov r7, r1
 	mov r6, r2
 	mov r5, r3
-	bl Snd_GetWaveDataAddress
+	bl SND_GetWaveDataAddress
 	cmp r0, #0
 	movne r0, #1
 	ldmneia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	mov r0, r8
-	bl Snd_GetWaveDataCount
+	bl SND_GetWaveDataCount
 	ldr r1, [r8, #0x38]
 	sub r0, r0, #1
 	add r1, r1, r7
@@ -5071,7 +5071,7 @@ LoadSingleWave: ; 0x0232D628
 	mov r0, r8
 	mov r1, r7
 	mov r2, r5
-	bl Snd_SetWaveDataAddress
+	bl SND_SetWaveDataAddress
 	mov r0, #1
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	.align 2, 0
@@ -5088,7 +5088,7 @@ LoadSingleWaves: ; 0x0232D6F0
 	mov r6, r2
 	mov r5, r3
 	ldr r4, [sp, #0x40]
-	bl Snd_GetFirstInstDataPos
+	bl SND_GetFirstInstDataPos
 	ldr r1, [sp]
 	ldr r0, [sp, #4]
 	str r1, [sp, #8]
@@ -5100,7 +5100,7 @@ LoadSingleWaves: ; 0x0232D6F0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, pc}
 	add r1, sp, #0x10
 	mov r0, r7
-	bl Snd_GetNextInstData
+	bl SND_GetNextInstData
 	cmp r0, #0
 	beq _0232D7A4
 	add sl, sp, #0x10
@@ -5124,7 +5124,7 @@ _0232D78C:
 	mov r0, r7
 	mov r1, sl
 	mov r2, sb
-	bl Snd_GetNextInstData
+	bl SND_GetNextInstData
 	cmp r0, #0
 	bne _0232D754
 _0232D7A4:

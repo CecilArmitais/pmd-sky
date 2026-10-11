@@ -1,6 +1,6 @@
 #include <nitro.h>
 
-u32 Snd_GetPlayerStatus (void)
+u32 SND_GetPlayerStatus (void)
 {
     DC_InvalidateRange((void *)&SNDi_SharedWork->playerStatus,
                        sizeof(SNDi_SharedWork->playerStatus));
@@ -8,7 +8,7 @@ u32 Snd_GetPlayerStatus (void)
     return SNDi_SharedWork->playerStatus;
 }
 
-u32 Snd_GetChannelStatus (void)
+u32 SND_GetChannelStatus (void)
 {
     DC_InvalidateRange((void *)&SNDi_SharedWork->channelStatus,
                        sizeof(SNDi_SharedWork->channelStatus));
@@ -16,7 +16,7 @@ u32 Snd_GetChannelStatus (void)
     return SNDi_SharedWork->channelStatus;
 }
 
-u32 Sndi_GetFinishedCommandTag (void)
+u32 SNDi_GetFinishedCommandTag (void)
 {
     DC_InvalidateRange((void *)&SNDi_SharedWork->finishCommandTag,
                        sizeof(SNDi_SharedWork->finishCommandTag));
@@ -24,7 +24,7 @@ u32 Sndi_GetFinishedCommandTag (void)
     return SNDi_SharedWork->finishCommandTag;
 }
 
-void Sndi_InitSharedWork (SNDSharedWork * work)
+void SNDi_InitSharedWork (SNDSharedWork * work)
 {
     int playerNo, variableNo;
 

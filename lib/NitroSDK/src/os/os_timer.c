@@ -1,7 +1,6 @@
 #include <nitro.h>
 
-//static u16 OSi_TimerReserved = 0;
-extern u16 OSi_TimerReserved;
+static u16 OSi_TimerReserved = 0;
 
 void OSi_SetTimerReserved(int timerNum);
 

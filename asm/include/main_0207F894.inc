@@ -143,10 +143,10 @@
 .public PXI_SetFifoRecvCallback
 .public PXIi_HandlerRecvFifoNotEmpty
 .public Rtc_GetDayOfWeek
-.public Rtci_ReadRawDateAsync
-.public Rtci_ReadRawDateTimeAsync
-.public Rtci_ReadRawTimeAsync
-.public Rtci_WriteRawStatus2Async
+.public RTCi_ReadRawDateAsync
+.public RTCi_ReadRawDateTimeAsync
+.public RTCi_ReadRawTimeAsync
+.public RTCi_WriteRawStatus2Async
 .public sDayOfYear
 .public SVC_CpuSet
 .public SVC_WaitByLoop

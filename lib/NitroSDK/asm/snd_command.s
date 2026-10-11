@@ -40,7 +40,7 @@ _0207CCA8:
 	ldr r1, _0207CD40 ; =SNDi_SharedWork
 	str r3, [r2, #4]
 	str r0, [r1]
-	bl Sndi_InitSharedWork
+	bl SNDi_InitSharedWork
 	mov r0, #1
 	bl Snd_AllocCommand
 	cmp r0, #0
@@ -71,7 +71,7 @@ Snd_RecvCommandReply: ; 0x0207CD44
 	mov r4, r0
 	tst r5, #1
 	beq _0207CDA0
-	bl Sndi_GetFinishedCommandTag
+	bl SNDi_GetFinishedCommandTag
 	ldr r5, _0207CE4C ; =sReserveList
 	ldr r1, [r5, #4]
 	cmp r1, r0
@@ -84,13 +84,13 @@ _0207CD74:
 	bl OS_SpinWait
 	bl OS_DisableInterrupts
 	mov r4, r0
-	bl Sndi_GetFinishedCommandTag
+	bl SNDi_GetFinishedCommandTag
 	ldr r1, [r5, #4]
 	cmp r1, r0
 	beq _0207CD74
 	b _0207CDC4
 _0207CDA0:
-	bl Sndi_GetFinishedCommandTag
+	bl SNDi_GetFinishedCommandTag
 	ldr r1, _0207CE4C ; =sReserveList
 	ldr r1, [r1, #4]
 	cmp r1, r0
@@ -465,7 +465,7 @@ PxiFifoCallback: ; 0x0207D24C
 	bl OS_DisableInterrupts
 	mov r4, r0
 	mov r0, r5
-	bl Sndi_CallAlarmHandler
+	bl SNDi_CallAlarmHandler
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}

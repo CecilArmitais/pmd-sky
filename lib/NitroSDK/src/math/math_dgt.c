@@ -9,7 +9,7 @@
 // 	MATH_MD5GetHash(&context, digest);
 // }
 
-void Math_CalcSha1 (void *digest, const void *data, u32 dataLength)
+void MATH_CalcSHA1 (void *digest, const void *data, u32 dataLength)
 {
 	MATHSHA1Context context;
 

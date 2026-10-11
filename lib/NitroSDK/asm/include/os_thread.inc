@@ -121,7 +121,6 @@
 .public OSi_IsThreadInitialized
 .public OSi_RemoveMutexLinkFromQueue
 .public OSi_ThreadInfo
-.public OSi_TimerReserved
 .public OSi_UnlockAllMutex
 .public OSi_UseAlarm
 .public OSi_UseTick

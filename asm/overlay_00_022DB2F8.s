@@ -23182,7 +23182,7 @@ _022EED60:
 	add r0, sp, #0x11
 	mov r1, r7
 	add r2, r2, #0x28
-	bl Math_CalcSha1
+	bl MATH_CalcSHA1
 	mov r1, r7
 	mov r0, #7
 	mov r2, #0
@@ -23291,7 +23291,7 @@ _022EEEDC:
 	add r1, sp, #0x11
 	mov r0, r4
 	mov r2, #0x34
-	bl Math_CalcSha1
+	bl MATH_CalcSHA1
 	mov r0, #0
 	ldr r2, _022EF0B0 ; =ov00_0231A2C4
 	mov r1, r0

@@ -8,7 +8,7 @@ extern void OS_InitMutex(OSMutex *);
 extern void OS_LockMutex(OSMutex *);
 extern void OS_UnlockMutex(OSMutex *);
 extern void SND_CommandInit(void);
-extern void Snd_AlarmInit(void);
+extern void SND_AlarmInit(void);
 
 
 void SND_Init (void)
@@ -21,15 +21,15 @@ void SND_Init (void)
 
     OS_InitMutex(&sSndMutex);
     SND_CommandInit();
-    Snd_AlarmInit();
+    SND_AlarmInit();
 }
 
-void Sndi_LockMutex (void)
+void SNDi_LockMutex (void)
 {
     OS_LockMutex(&sSndMutex);
 }
 
-void Sndi_UnlockMutex (void)
+void SNDi_UnlockMutex (void)
 {
     OS_UnlockMutex(&sSndMutex);
 }

@@ -61,7 +61,7 @@ _02082708:
 	str r6, [r0, #0x14]
 	str r5, [r0, #0x10]
 	str r4, [r0, #0x1c]
-	bl Rtci_ReadRawDateAsync
+	bl RTCi_ReadRawDateAsync
 	cmp r0, #0
 	movne r0, #0
 	moveq r0, #3
@@ -116,7 +116,7 @@ _020827B0:
 	str r6, [r0, #0x14]
 	str r5, [r0, #0x10]
 	str r4, [r0, #0x1c]
-	bl Rtci_ReadRawTimeAsync
+	bl RTCi_ReadRawTimeAsync
 	cmp r0, #0
 	movne r0, #0
 	moveq r0, #3
@@ -173,7 +173,7 @@ _02082860:
 	str r6, [r0, #0x18]
 	str r5, [r0, #0x10]
 	str r4, [r0, #0x1c]
-	bl Rtci_ReadRawDateTimeAsync
+	bl RTCi_ReadRawDateTimeAsync
 	cmp r0, #0
 	movne r0, #0
 	moveq r0, #3
@@ -441,7 +441,7 @@ _02082C1C:
 	bic r0, r0, #0xf
 	orr r0, r0, #4
 	strh r0, [r2]
-	bl Rtci_WriteRawStatus2Async
+	bl RTCi_WriteRawStatus2Async
 	cmp r0, #0
 	bne _02082DD8
 	ldr r0, _02082E20 ; =_022BB718
@@ -458,7 +458,7 @@ _02082C88:
 	ldrh r0, [r2]
 	bic r0, r0, #0xf
 	strh r0, [r2]
-	bl Rtci_WriteRawStatus2Async
+	bl RTCi_WriteRawStatus2Async
 	cmp r0, #0
 	bne _02082DD8
 	ldr r0, _02082E20 ; =_022BB718
@@ -487,7 +487,7 @@ _02082CD0:
 	ldrh r0, [r2]
 	orr r0, r0, #0x40
 	strh r0, [r2]
-	bl Rtci_WriteRawStatus2Async
+	bl RTCi_WriteRawStatus2Async
 	cmp r0, #0
 	bne _02082DD8
 	ldr r0, _02082E20 ; =_022BB718
@@ -504,7 +504,7 @@ _02082D34:
 	ldrh r0, [r2]
 	bic r0, r0, #0x40
 	strh r0, [r2]
-	bl Rtci_WriteRawStatus2Async
+	bl RTCi_WriteRawStatus2Async
 	cmp r0, #0
 	bne _02082DD8
 	ldr r0, _02082E20 ; =_022BB718

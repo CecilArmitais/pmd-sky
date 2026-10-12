@@ -83,7 +83,7 @@ void LoadTblTalk(void)
     FileRom_InitDataTransfer();
     FileRom_Veneer_FileInit(&_022A7A0C);
     FileRom_HandleOpen(&_022A7A0C,&_0209AAD8);
-    FileRom_HandleSeek(&_022A7A0C,0x33c,0);
+    FileRom_HandleSeek(&_022A7A0C,0x33c,FS_SEEK_SET);
     FileRom_HandleRead(&_022A7A0C,&_022A7A08,2);
     FileRom_StopDataTransfer();
 }

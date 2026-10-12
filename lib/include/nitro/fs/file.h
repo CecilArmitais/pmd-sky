@@ -5,6 +5,7 @@
 #include <nitro/types.h>
 #include <nitro/mi.h>
 #include <nitro/fs/archive.h>
+#include <nitro/card.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -275,6 +276,11 @@ static inline u32 FS_GetFileImageBottom (const FSFile * p_file)
 
 BOOL FS_CreateFileFromRom(FSFile * p_file, u32 offset, u32 size);
 BOOL FS_CreateFileFromMemory(FSFile * p_file, void * buf, u32 size);
+
+static inline void FS_CreateReadServerThread (u32 priority)
+{
+	(void)CARD_SetThreadPriority(priority);
+}
 
 #ifdef __cplusplus
 }

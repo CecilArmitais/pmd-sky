@@ -1,5 +1,7 @@
 #include <nitro.h>
 
+#include <nitro/mi/mi_dma.h>
+
 #ifdef SDK_ARM9
     #include <nitro/itcm_begin.h>
 

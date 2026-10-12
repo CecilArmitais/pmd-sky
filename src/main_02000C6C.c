@@ -19,7 +19,6 @@ extern void sub_020082F4(u32*);
 extern void sub_0204A5D0();
 extern void FX_Init();
 extern void OS_InitTick();
-extern void FS_Init(u32);
 extern void sub_02008DAC();
 extern void Card_SetThreadPriority(u32);
 extern void Card_SetPulledOutCallback(void (*));

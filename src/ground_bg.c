@@ -42,7 +42,7 @@ void LoadBackgroundAttributes(struct bg_list_entry* entry, int bgId)
     FileRom_InitDataTransfer();
     FileRom_Veneer_FileInit(&file);
     FileRom_HandleOpen(&file, ov11_02320C44);
-    FileRom_HandleSeek(&file, FILE_BG_LIST_ENTRY_SIZE * bgId, 0);
+    FileRom_HandleSeek(&file, FILE_BG_LIST_ENTRY_SIZE * bgId, FS_SEEK_SET);
 
     FileRom_HandleRead(&file, entry->bpl.name, BG_NAME_LEN);
     entry->bpl.name[BG_NAME_LEN] = '\0';

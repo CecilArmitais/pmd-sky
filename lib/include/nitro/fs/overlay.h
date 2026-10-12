@@ -4,8 +4,6 @@
 #include <nitro/misc.h>
 #include <nitro/types.h>
 #include <nitro/mi.h>
-#include <nitro/mi/exMemory.h>
-#include <nitro/card/rom.h>
 
 #ifdef __cplusplus
 extern "C" {

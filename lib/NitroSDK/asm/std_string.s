@@ -4,8 +4,8 @@
 	.text
 
 
-	arm_func_start Stdi_IsSpace
-Stdi_IsSpace: ; 0x02085360
+	arm_func_start STDi_IsSpace
+STDi_IsSpace: ; 0x02085360
 	sub r3, r0, #9
 	cmp r3, #0x17
 	mov r0, #0
@@ -17,10 +17,10 @@ Stdi_IsSpace: ; 0x02085360
 	bx lr
 	.align 2, 0
 _02085384: .word 0x0080001F
-	arm_func_end Stdi_IsSpace
+	arm_func_end STDi_IsSpace
 
-	arm_func_start Stdi_FillBitset
-Stdi_FillBitset: ; 0x02085388
+	arm_func_start STDi_FillBitset
+STDi_FillBitset: ; 0x02085388
 	stmdb sp!, {r3, r4, r5, lr}
 	cmp r1, r2
 	ldmhsia sp!, {r3, r4, r5, pc}
@@ -43,7 +43,7 @@ _020853A8:
 	str r3, [r0, lr, lsl #2]
 	blo _020853A8
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end Stdi_FillBitset
+	arm_func_end STDi_FillBitset
 
 	arm_func_start STD_TVSScanf
 STD_TVSScanf: ; 0x020853DC
@@ -61,26 +61,26 @@ STD_TVSScanf: ; 0x020853DC
 	beq _02085AD4
 _0208540C:
 	mov r0, r4
-	bl Stdi_IsSpace
+	bl STDi_IsSpace
 	cmp r0, #0
 	beq _02085460
 	ldrsb r0, [r8]
-	bl Stdi_IsSpace
+	bl STDi_IsSpace
 	cmp r0, #0
 	beq _0208543C
 _0208542C:
 	ldrsb r0, [r8, #1]!
-	bl Stdi_IsSpace
+	bl STDi_IsSpace
 	cmp r0, #0
 	bne _0208542C
 _0208543C:
 	ldrsb r0, [sb]
-	bl Stdi_IsSpace
+	bl STDi_IsSpace
 	cmp r0, #0
 	beq _02085AC8
 _0208544C:
 	ldrsb r0, [sb, #1]!
-	bl Stdi_IsSpace
+	bl STDi_IsSpace
 	cmp r0, #0
 	bne _0208544C
 	b _02085AC8
@@ -224,13 +224,13 @@ _0208562C:
 	ldrsb r7, [sb]
 	add r8, r8, #1
 	mov r0, r7
-	bl Stdi_IsSpace
+	bl STDi_IsSpace
 	cmp r0, #0
 	beq _02085658
 _02085644:
 	ldrsb r7, [sb, #1]!
 	mov r0, r7
-	bl Stdi_IsSpace
+	bl STDi_IsSpace
 	cmp r0, #0
 	bne _02085644
 _02085658:
@@ -363,13 +363,13 @@ _0208580C:
 	cmp r6, #0
 	mvneq r6, #0x80000000
 	mov r0, r5
-	bl Stdi_IsSpace
+	bl STDi_IsSpace
 	cmp r0, #0
 	beq _02085858
 _02085830:
 	ldrsb r5, [sb, #1]!
 	mov r0, r5
-	bl Stdi_IsSpace
+	bl STDi_IsSpace
 	cmp r0, #0
 	bne _02085830
 	b _02085858
@@ -382,7 +382,7 @@ _02085858:
 	cmp r5, #0
 	beq _02085878
 	mov r0, r5
-	bl Stdi_IsSpace
+	bl STDi_IsSpace
 	cmp r0, #0
 	bne _02085878
 	cmp r6, #0
@@ -507,7 +507,7 @@ _02085A18:
 	mov r1, r7
 	add r2, r2, #1
 	mov r0, r4
-	bl Stdi_FillBitset
+	bl STDi_FillBitset
 _02085A28:
 	mov fp, #0
 	mov r7, fp

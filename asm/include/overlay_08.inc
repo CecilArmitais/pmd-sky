@@ -61,9 +61,9 @@
 .public sub_02046C78
 .public sub_02046D20
 .public WM_End
-.public WM_EndDataSharing__022C1278
+.public WM_EndDataSharing
 .public WM_GetAllowedChannel
-.public WM_InitializeEx
+.public WM_Initialize
 .public WM_MeasureChannel
 .public WM_Reset
 .public WM_SetIndCallback

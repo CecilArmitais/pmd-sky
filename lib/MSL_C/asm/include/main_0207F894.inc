@@ -98,7 +98,7 @@
 .public OS_Terminate
 .public OS_TryLockCartridge
 .public OS_UnlockCard
-.public OS_UnlockCartridgeVeneer
+.public OS_UnLockCartridge
 .public OS_WakeupThread
 .public OS_WakeupThreadDirect
 .public OSi_ReferSymbol

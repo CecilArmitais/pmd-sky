@@ -2371,7 +2371,7 @@ sub_02006ED4: ; 0x02006ED4
 DebugPrintSystemClock: ; 0x02006EF8
 	stmdb sp!, {r3, r4, lr}
 	sub sp, sp, #0x3c
-	bl Rtc_Init
+	bl RTC_Init
 	add r0, sp, #0x20
 	bl GetSystemClock
 	add r0, sp, #0x20

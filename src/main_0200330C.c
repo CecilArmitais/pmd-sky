@@ -45,7 +45,6 @@ extern u8 _020924D8[];
 
 void OS_SetIrqFunction(u32 mask, void (*func)(void));
 u32 OS_EnableIrqMask(u32 mask);
-u32 PM_SetLcdPower(u32 sw);
 
 bool8 GetHeldButtons(s32 index, u16 *out);
 void GetReleasedStylus(struct unk_02006C1C *out);
@@ -249,12 +248,12 @@ void TaskProcBoot(void)
                     _020AEF7C.field_0xb = 0;
                     PM_GoSleepMode(0xC, 0, 0);
                 } else if (_020AEF7C.field_0x14 == 0) {
-                    if (PM_SetLcdPower(0)) {
+                    if (PM_SetLCDPower(PM_LCD_POWER_OFF)) {
                         _020AEF7C.field_0x14 = 1;
                     }
                 }
             } else if (_020AEF7C.field_0x14 != 0) {
-                if (PM_SetLcdPower(1)) {
+                if (PM_SetLCDPower(PM_LCD_POWER_ON)) {
                     _020AEF7C.field_0x14 = 0;
                 }
             }

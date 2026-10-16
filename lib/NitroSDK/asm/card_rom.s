@@ -126,7 +126,7 @@ CARDi_OnReadCard: ; 0x02083DCC
 	bl OS_ResetRequestIrqMask
 	ldr r4, _02083E98 ; =_022BB7E0
 	bl CARDi_ReadRomIDCore
-	bl Cardi_CheckPulledOutCore
+	bl CARDi_CheckPulledOutCore
 	ldr r0, [r4]
 	mov r1, #0
 	str r1, [r0]
@@ -159,8 +159,8 @@ _02083E90:
 _02083E98: .word _022BB7E0
 	arm_func_end CARDi_OnReadCard
 
-	arm_func_start Cardi_TryReadCardDma
-Cardi_TryReadCardDma: ; 0x02083E9C
+	arm_func_start CARDi_TryReadCardDma
+CARDi_TryReadCardDma: ; 0x02083E9C
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r4, _02084014 ; =_022BB7E0
 	mov r6, #0
@@ -273,7 +273,7 @@ _02084018: .word CopyAndInterleave
 _0208401C: .word 0x000001FF
 _02084020: .word _020B2ED0
 _02084024: .word CARDi_OnReadCard
-	arm_func_end Cardi_TryReadCardDma
+	arm_func_end CARDi_TryReadCardDma
 
 	arm_func_start CARDi_ReadCard
 CARDi_ReadCard: ; 0x02084028
@@ -375,8 +375,8 @@ _0208416C: .word 0x040001A4
 _02084170: .word 0x04100010
 	arm_func_end CARDi_ReadRomIDCore
 
-	arm_func_start Cardi_ReadRomSyncCore
-Cardi_ReadRomSyncCore: ; 0x02084174
+	arm_func_start CARDi_ReadRomSyncCore
+CARDi_ReadRomSyncCore: ; 0x02084174
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r4, _02084204 ; =_022BBE20
 	mov r0, r4
@@ -389,7 +389,7 @@ Cardi_ReadRomSyncCore: ; 0x02084174
 _02084198:
 	ldr r4, _02084208 ; =_022BB7E0
 	bl CARDi_ReadRomIDCore
-	bl Cardi_CheckPulledOutCore
+	bl CARDi_CheckPulledOutCore
 	ldr r0, [r4]
 	mov r1, #0
 	str r1, [r0]
@@ -418,7 +418,7 @@ _020841E8:
 	.align 2, 0
 _02084204: .word _022BBE20
 _02084208: .word _022BB7E0
-	arm_func_end Cardi_ReadRomSyncCore
+	arm_func_end CARDi_ReadRomSyncCore
 
 	arm_func_start CARDi_ReadRom
 CARDi_ReadRom: ; 0x0208420C
@@ -429,7 +429,7 @@ CARDi_ReadRom: ; 0x0208420C
 	mov r7, r3
 	ldr r4, _020842F0 ; =_022BBE20
 	ldr r5, _020842F4 ; =_022BB7E0
-	bl Card_CheckEnabled
+	bl CARD_CheckEnabled
 	bl OS_DisableInterrupts
 	mov r6, r0
 	b _02084240
@@ -462,7 +462,7 @@ _02084240:
 	bl MI_StopDma
 _0208429C:
 	mov r0, r4
-	bl Cardi_TryReadCardDma
+	bl CARDi_TryReadCardDma
 	cmp r0, #0
 	beq _020842C0
 	ldr r0, [sp, #0x28]
@@ -474,21 +474,21 @@ _020842C0:
 	ldr r0, [sp, #0x28]
 	cmp r0, #0
 	beq _020842D8
-	ldr r0, _020842FC ; =Cardi_ReadRomSyncCore
-	bl Cardi_SetTask
+	ldr r0, _020842FC ; =CARDi_ReadRomSyncCore
+	bl CARDi_SetTask
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
 _020842D8:
 	ldr r1, _02084300 ; =OSi_ThreadInfo
 	mov r0, r5
 	ldr r1, [r1, #4]
 	str r1, [r5, #0x104]
-	bl Cardi_ReadRomSyncCore
+	bl CARDi_ReadRomSyncCore
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
 	.align 2, 0
 _020842F0: .word _022BBE20
 _020842F4: .word _022BB7E0
 _020842F8: .word _022BBE00
-_020842FC: .word Cardi_ReadRomSyncCore
+_020842FC: .word CARDi_ReadRomSyncCore
 _02084300: .word OSi_ThreadInfo
 	arm_func_end CARDi_ReadRom
 
@@ -524,10 +524,10 @@ _02084364: .word _022BBE00
 
 	arm_func_start Card_WaitRomAsync
 Card_WaitRomAsync: ; 0x02084368
-	ldr ip, _02084370 ; =Cardi_WaitAsync
+	ldr ip, _02084370 ; =CARDi_WaitAsync
 	bx ip
 	.align 2, 0
-_02084370: .word Cardi_WaitAsync
+_02084370: .word CARDi_WaitAsync
 	arm_func_end Card_WaitRomAsync
 
 	arm_func_start CARDi_GetRomAccessor

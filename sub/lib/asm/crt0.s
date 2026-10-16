@@ -65,9 +65,9 @@ _023800C0:
 	str r0, [r1], #4
 _023800C4:
 	blo _023800B4
-	bl sub_0238018C
+	bl detect_main_memory_size
 	ldr r1, _02380108 ; =0x0380FFFC
-	ldr r0, _0238010C ; =HardwareInterrupt
+	ldr r0, _0238010C ; =OS_IrqHandler
 	str r0, [r1]
 	ldr r1, _02380110 ; =NitroSpMain
 	ldr lr, _02380114 ; =0xFFFF0000
@@ -83,7 +83,7 @@ _023800FC: .word 0x027FFA80
 _02380100: .word 0x023FE904
 _02380104: .word _start_ModuleParams
 _02380108: .word 0x0380FFFC
-_0238010C: .word HardwareInterrupt
+_0238010C: .word OS_IrqHandler
 _02380110: .word NitroSpMain
 _02380114: .word 0xFFFF0000
 	arm_func_end _start
@@ -136,8 +136,8 @@ _start_AutoloadDoneCallback: ; 0x02380188
 	bx lr
 	arm_func_end _start_AutoloadDoneCallback
 
-	arm_func_start sub_0238018C
-sub_0238018C: ; 0x0238018C
+	arm_func_start detect_main_memory_size
+detect_main_memory_size: ; 0x0238018C
 	mov r0, #1
 	mov r1, #0
 	ldr r2, _023801CC ; =0x027FFFFA
@@ -160,7 +160,7 @@ _023801C4:
 	bx lr
 	.align 2, 0
 _023801CC: .word 0x027FFFFA
-	arm_func_end sub_0238018C
+	arm_func_end detect_main_memory_size
 _start_ModuleParams:
 	.word SDK_AUTOLOAD_LIST
 	.word SDK_AUTOLOAD_LIST_END

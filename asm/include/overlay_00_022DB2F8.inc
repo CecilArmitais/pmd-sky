@@ -139,7 +139,7 @@
 .public OS_RestoreInterrupts
 .public OS_SendMessage
 .public OS_Sleep
-.public OS_SnPrintf
+.public OS_SNPrintf
 .public OS_SPrintf
 .public OS_Terminate
 .public OS_UnlockMutex
@@ -915,11 +915,11 @@
 .public qr2_think
 .public rand
 .public rewind
-.public Rtc_ConvertDateTimeToSecond
-.public Rtc_GetDate
+.public RTC_ConvertDateTimeToSecond
+.public RTC_GetDate
 .public Rtc_GetDateTime
-.public Rtc_GetTime
-.public Rtc_Init
+.public RTC_GetTime
+.public RTC_Init
 .public SbServerGetIntValueA
 .public SbServerGetPrivateInetAddress
 .public SbServerGetPrivateQueryPort

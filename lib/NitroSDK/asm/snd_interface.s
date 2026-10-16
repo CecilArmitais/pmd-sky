@@ -3,8 +3,8 @@
 
 	.text
 
-    arm_func_start Snd_StopSeq
-Snd_StopSeq: ; 0x0207C7DC
+    arm_func_start SND_StopSeq
+SND_StopSeq: ; 0x0207C7DC
 	stmdb sp!, {r3, lr}
 	mov r2, #0
 	mov r1, r0
@@ -13,10 +13,10 @@ Snd_StopSeq: ; 0x0207C7DC
 	str r2, [sp]
 	bl PushCommand_impl
 	ldmia sp!, {r3, pc}
-	arm_func_end Snd_StopSeq
+	arm_func_end SND_StopSeq
 
-	arm_func_start Snd_PrepareSeq
-Snd_PrepareSeq: ; 0x0207C7FC
+	arm_func_start SND_PrepareSeq
+SND_PrepareSeq: ; 0x0207C7FC
 	stmdb sp!, {r3, lr}
 	mov lr, r1
 	mov ip, r2
@@ -27,10 +27,10 @@ Snd_PrepareSeq: ; 0x0207C7FC
 	mov r0, #2
 	bl PushCommand_impl
 	ldmia sp!, {r3, pc}
-	arm_func_end Snd_PrepareSeq
+	arm_func_end SND_PrepareSeq
 
-	arm_func_start Snd_StartPreparedSeq
-Snd_StartPreparedSeq: ; 0x0207C824
+	arm_func_start SND_StartPreparedSeq
+SND_StartPreparedSeq: ; 0x0207C824
 	stmdb sp!, {r3, lr}
 	mov r2, #0
 	mov r1, r0
@@ -39,7 +39,7 @@ Snd_StartPreparedSeq: ; 0x0207C824
 	str r2, [sp]
 	bl PushCommand_impl
 	ldmia sp!, {r3, pc}
-	arm_func_end Snd_StartPreparedSeq
+	arm_func_end SND_StartPreparedSeq
 
 	arm_func_start SND_SetPlayerVolume
 SND_SetPlayerVolume: ; 0x0207C844
@@ -74,8 +74,8 @@ SND_SetTrackPitch: ; 0x0207C874
 	ldmia sp!, {r3, pc}
 	arm_func_end SND_SetTrackPitch
 
-	arm_func_start Snd_SetTrackAllocatableChannel
-Snd_SetTrackAllocatableChannel: ; 0x0207C890
+	arm_func_start SND_SetTrackAllocatableChannel
+SND_SetTrackAllocatableChannel: ; 0x0207C890
 	stmdb sp!, {r3, lr}
 	mov lr, r1
 	mov r3, r2
@@ -86,10 +86,10 @@ Snd_SetTrackAllocatableChannel: ; 0x0207C890
 	str ip, [sp]
 	bl PushCommand_impl
 	ldmia sp!, {r3, pc}
-	arm_func_end Snd_SetTrackAllocatableChannel
+	arm_func_end SND_SetTrackAllocatableChannel
 
-	arm_func_start Snd_StartTimer
-Snd_StartTimer: ; 0x0207C8B8
+	arm_func_start SND_StartTimer
+SND_StartTimer: ; 0x0207C8B8
 	stmdb sp!, {r3, lr}
 	mov lr, r1
 	mov ip, r2
@@ -100,10 +100,10 @@ Snd_StartTimer: ; 0x0207C8B8
 	mov r0, #0xc
 	bl PushCommand_impl
 	ldmia sp!, {r3, pc}
-	arm_func_end Snd_StartTimer
+	arm_func_end SND_StartTimer
 
-	arm_func_start Snd_StopTimer
-Snd_StopTimer: ; 0x0207C8E0
+	arm_func_start SND_StopTimer
+SND_StopTimer: ; 0x0207C8E0
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r7, r2
 	mov sb, r0
@@ -133,10 +133,10 @@ _0207C928:
 	str r6, [sp]
 	bl PushCommand_impl
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
-	arm_func_end Snd_StopTimer
+	arm_func_end SND_StopTimer
 
-	arm_func_start Snd_SetupCapture
-Snd_SetupCapture: ; 0x0207C944
+	arm_func_start SND_SetupCapture
+SND_SetupCapture: ; 0x0207C944
 	stmdb sp!, {r3, lr}
 	mov r1, r1, lsl #0x1e
 	orr r0, r1, r0, lsl #31
@@ -153,10 +153,10 @@ Snd_SetupCapture: ; 0x0207C944
 	str lr, [sp]
 	bl PushCommand_impl
 	ldmia sp!, {r3, pc}
-	arm_func_end Snd_SetupCapture
+	arm_func_end SND_SetupCapture
 
-	arm_func_start Snd_SetupAlarm
-Snd_SetupAlarm: ; 0x0207C984
+	arm_func_start SND_SetupAlarm
+SND_SetupAlarm: ; 0x0207C984
 	stmdb sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	mov r4, r2
@@ -173,10 +173,10 @@ Snd_SetupAlarm: ; 0x0207C984
 	bl PushCommand_impl
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, r5, r6, pc}
-	arm_func_end Snd_SetupAlarm
+	arm_func_end SND_SetupAlarm
 
-	arm_func_start Snd_LockChannel
-Snd_LockChannel: ; 0x0207C9C4
+	arm_func_start SND_LockChannel
+SND_LockChannel: ; 0x0207C9C4
 	stmdb sp!, {r3, lr}
 	mov r2, r1
 	mov r3, #0
@@ -185,10 +185,10 @@ Snd_LockChannel: ; 0x0207C9C4
 	str r3, [sp]
 	bl PushCommand_impl
 	ldmia sp!, {r3, pc}
-	arm_func_end Snd_LockChannel
+	arm_func_end SND_LockChannel
 
-	arm_func_start Snd_UnlockChannel
-Snd_UnlockChannel: ; 0x0207C9E4
+	arm_func_start SND_UnlockChannel
+SND_UnlockChannel: ; 0x0207C9E4
 	stmdb sp!, {r3, lr}
 	mov r2, r1
 	mov r3, #0
@@ -197,10 +197,10 @@ Snd_UnlockChannel: ; 0x0207C9E4
 	str r3, [sp]
 	bl PushCommand_impl
 	ldmia sp!, {r3, pc}
-	arm_func_end Snd_UnlockChannel
+	arm_func_end SND_UnlockChannel
 
-	arm_func_start Snd_SetChannelTimer
-Snd_SetChannelTimer: ; 0x0207CA04
+	arm_func_start SND_SetChannelTimer
+SND_SetChannelTimer: ; 0x0207CA04
 	stmdb sp!, {r3, lr}
 	mov r2, r1
 	mov r3, #0
@@ -209,10 +209,10 @@ Snd_SetChannelTimer: ; 0x0207CA04
 	str r3, [sp]
 	bl PushCommand_impl
 	ldmia sp!, {r3, pc}
-	arm_func_end Snd_SetChannelTimer
+	arm_func_end SND_SetChannelTimer
 
-	arm_func_start Snd_SetChannelVolume
-Snd_SetChannelVolume: ; 0x0207CA24
+	arm_func_start SND_SetChannelVolume
+SND_SetChannelVolume: ; 0x0207CA24
 	stmdb sp!, {r3, lr}
 	mov lr, r1
 	mov r3, r2
@@ -223,10 +223,10 @@ Snd_SetChannelVolume: ; 0x0207CA24
 	str ip, [sp]
 	bl PushCommand_impl
 	ldmia sp!, {r3, pc}
-	arm_func_end Snd_SetChannelVolume
+	arm_func_end SND_SetChannelVolume
 
-	arm_func_start Snd_SetChannelPan
-Snd_SetChannelPan: ; 0x0207CA4C
+	arm_func_start SND_SetChannelPan
+SND_SetChannelPan: ; 0x0207CA4C
 	stmdb sp!, {r3, lr}
 	mov r2, r1
 	mov r3, #0
@@ -235,10 +235,10 @@ Snd_SetChannelPan: ; 0x0207CA4C
 	str r3, [sp]
 	bl PushCommand_impl
 	ldmia sp!, {r3, pc}
-	arm_func_end Snd_SetChannelPan
+	arm_func_end SND_SetChannelPan
 
-	arm_func_start Snd_SetupChannelPcm
-Snd_SetupChannelPcm: ; 0x0207CA6C
+	arm_func_start SND_SetupChannelPcm
+SND_SetupChannelPcm: ; 0x0207CA6C
 	stmdb sp!, {r3, r4, r5, lr}
 	ldr ip, [sp, #0x1c]
 	mov r1, r1, lsl #0x18
@@ -258,10 +258,10 @@ Snd_SetupChannelPcm: ; 0x0207CA6C
 	str r4, [sp]
 	bl PushCommand_impl
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end Snd_SetupChannelPcm
+	arm_func_end SND_SetupChannelPcm
 
-	arm_func_start Snd_SetupChannelPsg
-Snd_SetupChannelPsg: ; 0x0207CAB8
+	arm_func_start SND_SetupChannelPsg
+SND_SetupChannelPsg: ; 0x0207CAB8
 	stmdb sp!, {r3, lr}
 	ldr lr, [sp, #8]
 	ldr ip, [sp, #0xc]
@@ -272,10 +272,10 @@ Snd_SetupChannelPsg: ; 0x0207CAB8
 	mov r0, #0xf
 	bl PushCommand_impl
 	ldmia sp!, {r3, pc}
-	arm_func_end Snd_SetupChannelPsg
+	arm_func_end SND_SetupChannelPsg
 
-	arm_func_start Snd_SetupChannelNoise
-Snd_SetupChannelNoise: ; 0x0207CAE0
+	arm_func_start SND_SetupChannelNoise
+SND_SetupChannelNoise: ; 0x0207CAE0
 	stmdb sp!, {r3, r4, lr}
 	sub sp, sp, #4
 	ldr ip, [sp, #0x10]
@@ -289,7 +289,7 @@ Snd_SetupChannelNoise: ; 0x0207CAE0
 	bl PushCommand_impl
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
-	arm_func_end Snd_SetupChannelNoise
+	arm_func_end SND_SetupChannelNoise
 
 	arm_func_start SND_InvalidateBankData
 SND_InvalidateBankData: ; 0x0207CB14
@@ -315,8 +315,8 @@ SND_InvalidateWaveData: ; 0x0207CB34
 	ldmia sp!, {r3, pc}
 	arm_func_end SND_InvalidateWaveData
 
-	arm_func_start Snd_SetOutputSelector
-Snd_SetOutputSelector: ; 0x0207CB54
+	arm_func_start SND_SetOutputSelector
+SND_SetOutputSelector: ; 0x0207CB54
 	stmdb sp!, {r3, lr}
 	mov lr, r1
 	mov ip, r2
@@ -327,7 +327,7 @@ Snd_SetOutputSelector: ; 0x0207CB54
 	mov r0, #0x19
 	bl PushCommand_impl
 	ldmia sp!, {r3, pc}
-	arm_func_end Snd_SetOutputSelector
+	arm_func_end SND_SetOutputSelector
 
 	arm_func_start SNDi_SetPlayerParam
 SNDi_SetPlayerParam: ; 0x0207CB7C
@@ -365,7 +365,7 @@ PushCommand_impl: ; 0x0207CBCC
 	mov r6, r1
 	mov r5, r2
 	mov r4, r3
-	bl Snd_AllocCommand
+	bl SND_AllocCommand
 	cmp r0, #0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
 	str r7, [r0, #4]
@@ -374,7 +374,7 @@ PushCommand_impl: ; 0x0207CBCC
 	ldr r1, [sp, #0x18]
 	str r4, [r0, #0x10]
 	str r1, [r0, #0x14]
-	bl Snd_PushCommand
+	bl SND_PushCommand
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end PushCommand_impl
 

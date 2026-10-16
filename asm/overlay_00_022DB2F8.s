@@ -148,7 +148,7 @@ Dwc_FriendKeyToString: ; 0x022DB498
 	mov r3, r1
 	ldr r2, _022DB4B4 ; =ov00_02318B8C
 	mov r1, #0xd
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022DB4B4: .word ov00_02318B8C
@@ -223,7 +223,7 @@ Dwci_Acc_LoginIdToUserName: ; 0x022DB528
 	mov r0, r5
 	mov r1, #0x15
 	add r3, sp, #0x29
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	add sp, sp, #0x40
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
@@ -1856,7 +1856,7 @@ Dwc_Auth_GetCalInfoFromWiFiInfo: ; 0x022DCAE0
 	ldr r2, _022DCD70 ; =ov00_02318CF8
 	mov r0, r4
 	str r5, [sp]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	b _022DCB3C
 _022DCB24:
 	ldr r3, [r6, #8]
@@ -1864,13 +1864,13 @@ _022DCB24:
 	ldr r2, _022DCD70 ; =ov00_02318CF8
 	mov r0, r4
 	str r5, [sp]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 _022DCB3C:
 	ldrh r3, [r6, #0x10]
 	ldr r2, _022DCD74 ; =ov00_02318D00
 	add r0, r4, #0xe
 	mov r1, #7
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldr r0, _022DCD78 ; =0x027FFE0C
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -1918,7 +1918,7 @@ _022DCBB8:
 	strhsb r0, [sp, #0x38]
 	ldrb r3, [sp, #0x38]
 	add r0, r4, #0x2c
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	add r0, sp, #0x3c
 	add r1, r4, #0x7e
 	mov r2, #0x14
@@ -1929,7 +1929,7 @@ _022DCBB8:
 	str r1, [sp]
 	ldrb r3, [sp, #0x3a]
 	mov r1, #5
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	add r0, sp, #0x28
 	add r1, sp, #0x1c
 	bl Rtc_GetDateTime
@@ -1951,7 +1951,7 @@ _022DCBB8:
 	ldr r3, [sp, #0x24]
 	str r3, [sp, #0x10]
 	ldr r3, [sp, #0x28]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	bl OS_DisableInterrupts
 	mov r6, r0
 	bl Wcm_GetApMacAddress
@@ -1990,7 +1990,7 @@ _022DCD04:
 	ldr r2, _022DCD8C ; =ov00_02318D38
 	add r0, r4, #0x6f
 	mov r1, #0xe
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	add r0, sp, #0x14
 	bl Wcm_GetApEssid
 	mov r5, r0
@@ -2039,7 +2039,7 @@ Dwc_Auth_SetCalInfoToHttp: ; 0x022DCD90
 	mov r1, #0x21
 	mov r3, #3
 	str ip, [sp]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	add r0, sp, #4
 	bl strlen
 	mov r3, r0
@@ -2204,7 +2204,7 @@ _022DD034:
 	mov r1, #0x21
 	mov r3, #3
 	str ip, [sp]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldr r1, _022DD0D4 ; =ov00_02318DDC
 	add r2, sp, #4
 	mov r0, r6
@@ -2344,7 +2344,7 @@ Dwc_Http_FinishHeader: ; 0x022DD1F8
 	ldr r2, _022DD288 ; =ov00_02318E74
 	add r0, sp, #0
 	mov r1, #7
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldr r1, _022DD28C ; =ov00_02318E78
 	add r2, sp, #0
 	mov r0, r4
@@ -2891,7 +2891,7 @@ Dwci_Http_WriteBasicHeader: ; 0x022DD944
 	ldr r0, [r5, #4]
 	ldr r1, [r5, #0xc]
 	ldr r3, [r3, #0x128]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldr r1, [r5, #4]
 	add r0, r1, r0
 	str r0, [r5, #4]
@@ -2952,7 +2952,7 @@ _022DDA7C:
 	mov r3, r7
 	mov r0, sb
 	add r1, r4, #1
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	strb r8, [sb, r0]
 	ldr r1, [r5, #4]
 	mov r0, #0
@@ -3013,7 +3013,7 @@ Dwc_Http_Add_PostBase64Item: ; 0x022DDAE0
 _022DDB90:
 	mov r2, r7
 	mov r3, sb
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldr r2, [r6, #4]
 	mov r1, fp
 	add r2, r2, r0
@@ -3064,7 +3064,7 @@ Dwc_Http_Add_Body: ; 0x022DDBEC
 _022DDC44:
 	ldr r2, _022DDC70 ; =ov00_02318F5C
 	mov r3, r6
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	cmp r0, r4
 	movne r0, #1
 	ldmneia sp!, {r3, r4, r5, r6, r7, pc}
@@ -5000,7 +5000,7 @@ Dwc_Auth_SetNasTimeDiff: ; 0x022DF6F4
 	bne _022DF8F4
 	add r0, sp, #0x2c
 	add r1, sp, #0x20
-	bl Rtc_ConvertDateTimeToSecond
+	bl RTC_ConvertDateTimeToSecond
 	mov r4, r0
 	mov r5, r1
 	mvn r0, #0
@@ -5087,7 +5087,7 @@ _022DF810:
 	beq _022DF8F4
 	add r0, sp, #0x2c
 	add r1, sp, #0x20
-	bl Rtc_ConvertDateTimeToSecond
+	bl RTC_ConvertDateTimeToSecond
 	mvn r2, #0
 	cmp r1, r2
 	cmpeq r0, r2
@@ -6925,7 +6925,7 @@ _022E1024:
 	add r0, sp, #0x1a0
 	add r3, r5, #0x50
 	mov r1, #0x100
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldr r0, _022E1160 ; =ov00_02326D84
 	ldr r4, [r0]
 	add r0, r4, #0x91
@@ -7208,7 +7208,7 @@ Dwc_SetCommonKeyValueString: ; 0x022E13D0
 	ldr r2, _022E1404 ; =ov00_0231A184
 	mov r0, r4
 	mov r1, #0x1000
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	mov r0, r4
 	bl strlen
 	add sp, sp, #0xc
@@ -11341,7 +11341,7 @@ _022E4AF4:
 	and r3, r1, #0xff
 	ldr r2, _022E4C04 ; =ov00_0231A1B0
 	mov r1, #5
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldr r8, [sb, #4]
 	bl Dwci_GetUserData
 	ldr r1, [r4, #0xc]
@@ -13005,7 +13005,7 @@ _022E62F8:
 	ldr r2, _022E64C0 ; =ov00_0231A1C0
 	add r0, sp, #0x10
 	mov r1, #0xc
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	bl Dwci_GetMatchCnt
 	mov r4, r0
 	bl Dwci_GetMatchCnt
@@ -13751,7 +13751,7 @@ Dwci_GpSetServerStatus: ; 0x022E6D08
 	add r0, sp, #0x20
 	add r3, r1, #1
 	mov r1, #0xc
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldr r0, _022E6DCC ; =ov00_0231A200
 	add r1, sp, #0x20
 	add r2, sp, #0
@@ -13763,7 +13763,7 @@ Dwci_GpSetServerStatus: ; 0x022E6D08
 	mov r1, #0xc
 	add r3, r2, #1
 	ldr r2, _022E6DC8 ; =ov00_0231A1C0
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldr r0, _022E6DD0 ; =ov00_0231A204
 	add r1, sp, #0x20
 	add r2, sp, #0
@@ -13773,7 +13773,7 @@ Dwci_GpSetServerStatus: ; 0x022E6D08
 	add r0, sp, #0x20
 	mov r1, #0xc
 	mov r3, #3
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldr r0, _022E6DD4 ; =ov00_0231A1CC
 	add r1, sp, #0x20
 	add r2, sp, #0
@@ -14202,7 +14202,7 @@ _022E7360:
 	add r0, r0, r1
 	ldr r2, _022E748C ; =ov00_0231A234
 	rsb r1, r1, #0x100
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	b _022E73EC
 _022E73C4:
 	bl Dwci_GetMatchCnt
@@ -14213,7 +14213,7 @@ _022E73CC:
 	add r0, sp, #0xad
 	mov r1, #0x100
 	str r4, [sp]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	bl Dwci_GetMatchCnt
 	str r4, [r0, #0x204]
 _022E73EC:
@@ -14287,7 +14287,7 @@ Dwci_GetDefaultMatchFilter: ; 0x022E749C
 	ldr r3, _022E7500 ; =ov00_0231A228
 	mov r1, #0x100
 	str ip, [sp, #0x20]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	add sp, sp, #0x24
 	ldmia sp!, {pc}
 	.align 2, 0
@@ -14598,7 +14598,7 @@ _022E7928:
 	ldr r2, _022E7A68 ; =ov00_0231A1C0
 	add r0, sp, #0x20
 	mov r1, #0x200
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	mov r6, r0
 	cmp r8, #1
 	mov r7, #1
@@ -14610,7 +14610,7 @@ _022E7960:
 	ldr r2, _022E7A6C ; =ov00_0231A2A0
 	mov r0, r5
 	mov r1, #0x10
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	mov r4, r0
 	add r0, r6, r4
 	add r0, r0, #1
@@ -14774,7 +14774,7 @@ Dwci_SendGpBuddyMsgCommand: ; 0x022E7B88
 	add r0, sp, #8
 	mov r1, #0x200
 	str r4, [sp, #4]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	mov r4, r0
 	add r2, sp, #8
 	add r1, sp, #9
@@ -19608,7 +19608,7 @@ _022EBE58:
 	ldr r2, _022EC138 ; =ov00_0231A1C0
 	add r0, sp, #0x10
 	mov r1, #0xc
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	bl Dwci_GetMatchCnt
 	mov r4, r0
 	bl Dwci_GetMatchCnt
@@ -22656,22 +22656,22 @@ Dwci_Auth_GetNewWiFiInfo: ; 0x022EE650
 	sub sp, sp, #0x24
 	mov sl, r0
 	bl Dwci_BM_GetWiFiInfo
-	bl Rtc_Init
+	bl RTC_Init
 	add r0, sp, #0x14
-	bl Rtc_GetDate
+	bl RTC_GetDate
 	cmp r0, #0
 	addne sp, sp, #0x24
 	movne r0, #0
 	ldmneia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	add r0, sp, #8
-	bl Rtc_GetTime
+	bl RTC_GetTime
 	cmp r0, #0
 	addne sp, sp, #0x24
 	movne r0, #0
 	ldmneia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	add r0, sp, #0x14
 	add r1, sp, #8
-	bl Rtc_ConvertDateTimeToSecond
+	bl RTC_ConvertDateTimeToSecond
 	mov r4, r0
 	mov r0, #0
 	subs r2, r4, r0
@@ -22840,22 +22840,22 @@ Dwci_Auth_RemakeWiFiID: ; 0x022EE8C0
 	strb r1, [r2, #4]
 	strb r1, [r2, #5]
 	bl Dwci_BM_GetWiFiInfo
-	bl Rtc_Init
+	bl RTC_Init
 	add r0, sp, #0x14
-	bl Rtc_GetDate
+	bl RTC_GetDate
 	cmp r0, #0
 	addne sp, sp, #0x24
 	movne r0, #0
 	ldmneia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	add r0, sp, #8
-	bl Rtc_GetTime
+	bl RTC_GetTime
 	cmp r0, #0
 	addne sp, sp, #0x24
 	movne r0, #0
 	ldmneia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	add r0, sp, #0x14
 	add r1, sp, #8
-	bl Rtc_ConvertDateTimeToSecond
+	bl RTC_ConvertDateTimeToSecond
 	mov r4, r0
 	mov r0, #0
 	subs r2, r4, r0
@@ -24591,7 +24591,7 @@ Dwci_Ndi_GetUserAgent: ; 0x022F0064
 	mov r1, #0x21
 	mov r3, #3
 	str ip, [sp]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022F0084: .word ov00_0231A534

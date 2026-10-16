@@ -6,7 +6,7 @@
     arm_func_start SND_CommandInit
 SND_CommandInit: ; 0x0207CC70
 	stmdb sp!, {r4, lr}
-	bl InitPxi
+	bl InitPXI
 	ldr lr, _0207CD2C ; =_022B9D00
 	ldr r0, _0207CD30 ; =sReserveList
 	mov r4, #0
@@ -42,7 +42,7 @@ _0207CCA8:
 	str r0, [r1]
 	bl SNDi_InitSharedWork
 	mov r0, #1
-	bl Snd_AllocCommand
+	bl SND_AllocCommand
 	cmp r0, #0
 	ldmeqia sp!, {r4, pc}
 	mov r2, #0x1d
@@ -50,9 +50,9 @@ _0207CCA8:
 	str r2, [r0, #4]
 	ldr r1, [r1]
 	str r1, [r0, #8]
-	bl Snd_PushCommand
+	bl SND_PushCommand
 	mov r0, #1
-	bl Snd_FlushCommand
+	bl SND_FlushCommand
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0207CD2C: .word _022B9D00
@@ -63,8 +63,8 @@ _0207CD3C: .word _022B9A80
 _0207CD40: .word SNDi_SharedWork
 	arm_func_end SND_CommandInit
 
-	arm_func_start Snd_RecvCommandReply
-Snd_RecvCommandReply: ; 0x0207CD44
+	arm_func_start SND_RecvCommandReply
+SND_RecvCommandReply: ; 0x0207CD44
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r5, r0
 	bl OS_DisableInterrupts
@@ -139,10 +139,10 @@ _0207CE08:
 	.align 2, 0
 _0207CE4C: .word sReserveList
 _0207CE50: .word _022B9A44
-	arm_func_end Snd_RecvCommandReply
+	arm_func_end SND_RecvCommandReply
 
-	arm_func_start Snd_AllocCommand
-Snd_AllocCommand: ; 0x0207CE54
+	arm_func_start SND_AllocCommand
+SND_AllocCommand: ; 0x0207CE54
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	bl IsCommandAvailable
@@ -155,13 +155,13 @@ Snd_AllocCommand: ; 0x0207CE54
 	tst r4, #1
 	moveq r0, #0
 	ldmeqia sp!, {r4, pc}
-	bl Snd_CountWaitingCommand
+	bl SND_CountWaitingCommand
 	cmp r0, #0
 	ble _0207CEB4
 	mov r4, #0
 _0207CE94:
 	mov r0, r4
-	bl Snd_RecvCommandReply
+	bl SND_RecvCommandReply
 	cmp r0, #0
 	bne _0207CE94
 	bl AllocCommand
@@ -170,21 +170,21 @@ _0207CE94:
 	ldmia sp!, {r4, pc}
 _0207CEB4:
 	mov r0, #1
-	bl Snd_FlushCommand
+	bl SND_FlushCommand
 _0207CEBC:
 	bl RequestCommandProc
 	mov r4, #1
 _0207CEC4:
 	mov r0, r4
-	bl Snd_RecvCommandReply
+	bl SND_RecvCommandReply
 	bl AllocCommand
 	cmp r0, #0
 	beq _0207CEC4
 	ldmia sp!, {r4, pc}
-	arm_func_end Snd_AllocCommand
+	arm_func_end SND_AllocCommand
 
-	arm_func_start Snd_PushCommand
-Snd_PushCommand: ; 0x0207CEDC
+	arm_func_start SND_PushCommand
+SND_PushCommand: ; 0x0207CEDC
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	bl OS_DisableInterrupts
@@ -200,10 +200,10 @@ Snd_PushCommand: ; 0x0207CEDC
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0207CF10: .word sReserveList
-	arm_func_end Snd_PushCommand
+	arm_func_end SND_PushCommand
 
-	arm_func_start Snd_FlushCommand
-Snd_FlushCommand: ; 0x0207CF14
+	arm_func_start SND_FlushCommand
+SND_FlushCommand: ; 0x0207CF14
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	bl OS_DisableInterrupts
@@ -228,7 +228,7 @@ _0207CF60:
 	mov r5, #1
 _0207CF64:
 	mov r0, r5
-	bl Snd_RecvCommandReply
+	bl SND_RecvCommandReply
 	ldr r0, [r4, #0x1c]
 	cmp r0, #8
 	bge _0207CF64
@@ -269,7 +269,7 @@ _0207CFF4:
 	mov r0, sb
 	bl OS_RestoreInterrupts
 	mov r0, r8
-	bl Snd_RecvCommandReply
+	bl SND_RecvCommandReply
 	bl OS_DisableInterrupts
 	mov sb, r0
 	mov r0, r7
@@ -325,43 +325,43 @@ _0207D0BC:
 _0207D0C4: .word sReserveList
 _0207D0C8: .word _022B9D00
 _0207D0CC: .word _022B9A44
-	arm_func_end Snd_FlushCommand
+	arm_func_end SND_FlushCommand
 
-	arm_func_start Snd_WaitForCommandProc
-Snd_WaitForCommandProc: ; 0x0207D0D0
+	arm_func_start SND_WaitForCommandProc
+SND_WaitForCommandProc: ; 0x0207D0D0
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl Snd_IsFinishedCommandTag
+	bl SND_IsFinishedCommandTag
 	cmp r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
 	mov r4, #0
 _0207D0E8:
 	mov r0, r4
-	bl Snd_RecvCommandReply
+	bl SND_RecvCommandReply
 	cmp r0, #0
 	bne _0207D0E8
 	mov r0, r5
-	bl Snd_IsFinishedCommandTag
+	bl SND_IsFinishedCommandTag
 	cmp r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
 	bl RequestCommandProc
 	mov r0, r5
-	bl Snd_IsFinishedCommandTag
+	bl SND_IsFinishedCommandTag
 	cmp r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
 	mov r4, #1
 _0207D120:
 	mov r0, r4
-	bl Snd_RecvCommandReply
+	bl SND_RecvCommandReply
 	mov r0, r5
-	bl Snd_IsFinishedCommandTag
+	bl SND_IsFinishedCommandTag
 	cmp r0, #0
 	beq _0207D120
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end Snd_WaitForCommandProc
+	arm_func_end SND_WaitForCommandProc
 
-	arm_func_start Snd_GetCurrentCommandTag
-Snd_GetCurrentCommandTag: ; 0x0207D13C
+	arm_func_start SND_GetCurrentCommandTag
+SND_GetCurrentCommandTag: ; 0x0207D13C
 	stmdb sp!, {r4, lr}
 	bl OS_DisableInterrupts
 	ldr r1, _0207D164 ; =sReserveList
@@ -374,10 +374,10 @@ Snd_GetCurrentCommandTag: ; 0x0207D13C
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0207D164: .word sReserveList
-	arm_func_end Snd_GetCurrentCommandTag
+	arm_func_end SND_GetCurrentCommandTag
 
-	arm_func_start Snd_IsFinishedCommandTag
-Snd_IsFinishedCommandTag: ; 0x0207D168
+	arm_func_start SND_IsFinishedCommandTag
+SND_IsFinishedCommandTag: ; 0x0207D168
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	bl OS_DisableInterrupts
@@ -401,10 +401,10 @@ _0207D1A8:
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0207D1B4: .word sReserveList
-	arm_func_end Snd_IsFinishedCommandTag
+	arm_func_end SND_IsFinishedCommandTag
 
-	arm_func_start Snd_CountFreeCommand
-Snd_CountFreeCommand: ; 0x0207D1B8
+	arm_func_start SND_CountFreeCommand
+SND_CountFreeCommand: ; 0x0207D1B8
 	stmdb sp!, {r4, lr}
 	bl OS_DisableInterrupts
 	ldr r1, _0207D1F0 ; =sReserveList
@@ -423,10 +423,10 @@ _0207D1E4:
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0207D1F0: .word sReserveList
-	arm_func_end Snd_CountFreeCommand
+	arm_func_end SND_CountFreeCommand
 
-	arm_func_start Snd_CountReservedCommand
-Snd_CountReservedCommand: ; 0x0207D1F4
+	arm_func_start SND_CountReservedCommand
+SND_CountReservedCommand: ; 0x0207D1F4
 	stmdb sp!, {r4, lr}
 	bl OS_DisableInterrupts
 	ldr r1, _0207D22C ; =sReserveList
@@ -445,18 +445,18 @@ _0207D220:
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0207D22C: .word sReserveList
-	arm_func_end Snd_CountReservedCommand
+	arm_func_end SND_CountReservedCommand
 
-	arm_func_start Snd_CountWaitingCommand
-Snd_CountWaitingCommand: ; 0x0207D230
+	arm_func_start SND_CountWaitingCommand
+SND_CountWaitingCommand: ; 0x0207D230
 	stmdb sp!, {r4, lr}
-	bl Snd_CountFreeCommand
+	bl SND_CountFreeCommand
 	mov r4, r0
-	bl Snd_CountReservedCommand
+	bl SND_CountReservedCommand
 	rsb r1, r4, #0x100
 	sub r0, r1, r0
 	ldmia sp!, {r4, pc}
-	arm_func_end Snd_CountWaitingCommand
+	arm_func_end SND_CountWaitingCommand
 
 	arm_func_start PxiFifoCallback
 PxiFifoCallback: ; 0x0207D24C
@@ -471,8 +471,8 @@ PxiFifoCallback: ; 0x0207D24C
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end PxiFifoCallback
 
-	arm_func_start InitPxi
-InitPxi: ; 0x0207D270
+	arm_func_start InitPXI
+InitPXI: ; 0x0207D270
 	stmdb sp!, {r4, r5, r6, lr}
 	ldr r1, _0207D2CC ; =PxiFifoCallback
 	mov r0, #7
@@ -499,7 +499,7 @@ _0207D2AC:
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
 _0207D2CC: .word PxiFifoCallback
-	arm_func_end InitPxi
+	arm_func_end InitPXI
 
 	arm_func_start RequestCommandProc
 RequestCommandProc: ; 0x0207D2D0

@@ -1828,7 +1828,7 @@ ov08_0233DFF8: ; 0x0233DFF8
 	ldr r0, _0233E0F0 ; =ov08_0234BA20
 	ldr r1, _0233E0F4 ; =ov08_0233E118
 	mov r2, #2
-	bl WM_InitializeEx
+	bl WM_Initialize
 	cmp r0, #2
 	moveq r0, #1
 	beq _0233E0BC
@@ -1903,7 +1903,7 @@ ov08_0233E16C: ; 0x0233E16C
 	cmp r0, #5
 	bne _0233E194
 	ldr r0, _0233E1D0 ; =ov08_0234B200
-	bl WM_EndDataSharing__022C1278
+	bl WM_EndDataSharing
 	cmp r0, #0
 	beq _0233E194
 	bl ov08_0233DBE0

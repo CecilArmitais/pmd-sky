@@ -3,8 +3,8 @@
 
 	.text
 
-    arm_func_start Ctrdgi_InitTaskThread
-Ctrdgi_InitTaskThread: ; 0x02084DA4
+    arm_func_start CTRDGi_InitTaskThread
+CTRDGi_InitTaskThread: ; 0x02084DA4
 	stmdb sp!, {r3, r4, r5, lr}
 	sub sp, sp, #8
 	mov r5, r0
@@ -16,13 +16,13 @@ Ctrdgi_InitTaskThread: ; 0x02084DA4
 	bne _02084E10
 	add r0, r5, #0xc4
 	str r5, [r1]
-	bl Ctrdgi_InitTaskInfo
+	bl CTRDGi_InitTaskInfo
 	ldr r0, _02084E24 ; =_022BC22C
-	bl Ctrdgi_InitTaskInfo
+	bl CTRDGi_InitTaskInfo
 	mov r0, #0
 	str r0, [r5, #0xc0]
 	mov r2, #0x400
-	ldr r1, _02084E28 ; =Ctrdgi_TaskThread
+	ldr r1, _02084E28 ; =CTRDGi_TaskThread
 	ldr r3, _02084E2C ; =_022BC650
 	mov r0, r5
 	str r2, [sp]
@@ -40,22 +40,22 @@ _02084E10:
 	.align 2, 0
 _02084E20: .word _022BC228
 _02084E24: .word _022BC22C
-_02084E28: .word Ctrdgi_TaskThread
+_02084E28: .word CTRDGi_TaskThread
 _02084E2C: .word _022BC650
-	arm_func_end Ctrdgi_InitTaskThread
+	arm_func_end CTRDGi_InitTaskThread
 
-	arm_func_start Ctrdgi_InitTaskInfo
-Ctrdgi_InitTaskInfo: ; 0x02084E30
+	arm_func_start CTRDGi_InitTaskInfo
+CTRDGi_InitTaskInfo: ; 0x02084E30
 	ldr ip, _02084E40 ; =MI_CpuFill8
 	mov r1, #0
 	mov r2, #0x24
 	bx ip
 	.align 2, 0
 _02084E40: .word MI_CpuFill8
-	arm_func_end Ctrdgi_InitTaskInfo
+	arm_func_end CTRDGi_InitTaskInfo
 
-	arm_func_start Ctrdgi_TaskThread
-Ctrdgi_TaskThread: ; 0x02084E44
+	arm_func_start CTRDGi_TaskThread
+CTRDGi_TaskThread: ; 0x02084E44
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x24
 	mov r4, #0
@@ -123,5 +123,5 @@ _02084F24:
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
 _02084F30: .word _022BC228
-	arm_func_end Ctrdgi_TaskThread
+	arm_func_end CTRDGi_TaskThread
 

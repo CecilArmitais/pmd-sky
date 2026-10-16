@@ -647,7 +647,7 @@ _0200309C:
 	b _020030B0
 _020030A8:
 	ldrh r0, [r5, #0x28]
-	bl Card_LockBackup
+	bl CARD_LockBackup
 _020030B0:
 	add r6, r6, #1
 	add r5, r5, #0x2c
@@ -713,7 +713,7 @@ _02003154:
 	b _02003168
 _02003160:
 	ldrh r0, [r6, #0x28]
-	bl Card_UnlockBackup
+	bl CARD_UnlockBackup
 _02003168:
 	bl InterruptMasterDisable
 	ldrh r0, [r5]

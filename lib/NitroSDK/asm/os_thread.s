@@ -3,8 +3,8 @@
 
 	.text
 
-    arm_func_start IncrementThreadCount
-IncrementThreadCount: ; 0x02079150
+    arm_func_start OSi_GetUnusedThreadId
+OSi_GetUnusedThreadId: ; 0x02079150
 	ldr r1, _02079164 ; =THREAD_INFO_STRUCT
 	ldr r0, [r1, #0x20]
 	add r0, r0, #1
@@ -12,7 +12,7 @@ IncrementThreadCount: ; 0x02079150
 	bx lr
 	.align 2, 0
 _02079164: .word THREAD_INFO_STRUCT
-	arm_func_end IncrementThreadCount
+	arm_func_end OSi_GetUnusedThreadId
 
 	arm_func_start OSi_InsertLinkToQueue
 OSi_InsertLinkToQueue: ; 0x02079168
@@ -115,8 +115,8 @@ _02079290:
 	bx lr
 	arm_func_end OSi_RemoveMutexLinkFromQueue
 
-	arm_func_start InsertThreadIntoList
-InsertThreadIntoList: ; 0x02079298
+	arm_func_start OSi_InsertThreadToList
+OSi_InsertThreadToList: ; 0x02079298
 	stmdb sp!, {r3, lr}
 	ldr r1, _020792F4 ; =THREAD_INFO_STRUCT
 	mov ip, #0
@@ -145,7 +145,7 @@ _020792D0:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _020792F4: .word THREAD_INFO_STRUCT
-	arm_func_end InsertThreadIntoList
+	arm_func_end OSi_InsertThreadToList
 
 	arm_func_start OSi_RemoveThreadFromList
 OSi_RemoveThreadFromList: ; 0x020792F8
@@ -338,7 +338,7 @@ OS_CreateThread: ; 0x02079560
 	mov r6, r3
 	bl OS_DisableInterrupts
 	mov r4, r0
-	bl IncrementThreadCount
+	bl OSi_GetUnusedThreadId
 	ldr r2, [sp, #0x1c]
 	mov r1, #0
 	str r2, [r8, #0x70]
@@ -346,7 +346,7 @@ OS_CreateThread: ; 0x02079560
 	str r1, [r8, #0x64]
 	mov r0, r8
 	str r1, [r8, #0x74]
-	bl InsertThreadIntoList
+	bl OSi_InsertThreadToList
 	ldr r0, [sp, #0x18]
 	mov r1, r5
 	str r6, [r8, #0x94]
@@ -481,7 +481,7 @@ _02079740:
 	str r1, [r4, #0x64]
 	bl OS_WakeupThread
 	bl OS_EnableScheduler
-	bl sub_02079990
+	bl OS_RescheduleThread
 	bl OS_Terminate
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -520,7 +520,7 @@ _020797B8:
 	bl OS_EnableScheduler
 	mov r0, r4
 	bl OS_RestoreInterrupts
-	bl sub_02079990
+	bl OS_RescheduleThread
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _020797E4: .word THREAD_INFO_STRUCT
@@ -674,8 +674,8 @@ _02079978:
 _0207998C: .word THREAD_INFO_STRUCT
 	arm_func_end OS_SelectThread
 
-	arm_func_start sub_02079990
-sub_02079990: ; 0x02079990
+	arm_func_start OS_RescheduleThread
+OS_RescheduleThread: ; 0x02079990
 	stmdb sp!, {r4, lr}
 	bl OS_DisableInterrupts
 	mov r4, r0
@@ -683,7 +683,7 @@ sub_02079990: ; 0x02079990
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, pc}
-	arm_func_end sub_02079990
+	arm_func_end OS_RescheduleThread
 
 	arm_func_start OS_YieldThread
 OS_YieldThread: ; 0x020799AC
@@ -781,7 +781,7 @@ _02079ABC:
 _02079AE4:
 	mov r0, r7
 	str r6, [r7, #0x70]
-	bl InsertThreadIntoList
+	bl OSi_InsertThreadToList
 	bl OSi_RescheduleThread
 _02079AF4:
 	mov r0, r5

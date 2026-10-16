@@ -3110,7 +3110,7 @@ WM_Finish: ; 0x022BEB74
 _022BEB9C:
 	mov r0, #1
 	mov r1, #0
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	ldmneia sp!, {r4, pc}
 	bl WmClearFifoRecvFlag
@@ -3294,8 +3294,8 @@ WMi_CheckIdle: ; 0x022BED9C
 _022BEDE0: .word ov00_0231E340
 	arm_func_end WMi_CheckIdle
 
-	arm_func_start WMi_CheckState
-WMi_CheckState: ; 0x022BEDE4
+	arm_func_start WMi_CheckStateEx
+WMi_CheckStateEx: ; 0x022BEDE4
 	stmdb sp!, {r0, r1, r2, r3}
 	stmdb sp!, {r3, lr}
 	bl WMi_CheckInitialized
@@ -3335,7 +3335,7 @@ _022BEE4C:
 	bx lr
 	.align 2, 0
 _022BEE74: .word ov00_0231E340
-	arm_func_end WMi_CheckState
+	arm_func_end WMi_CheckStateEx
 
 	arm_func_start WmReceiveFifo
 WmReceiveFifo: ; 0x022BEE78
@@ -3619,8 +3619,8 @@ WMi_GetStatusAddress: ; 0x022BF240
 _022BF260: .word ov00_0231E340
 	arm_func_end WMi_GetStatusAddress
 
-	arm_func_start WM_GetAid
-WM_GetAid: ; 0x022BF264
+	arm_func_start WM_GetAID
+WM_GetAID: ; 0x022BF264
 	stmdb sp!, {r4, lr}
 	bl OS_DisableInterrupts
 	ldr r1, _022BF290 ; =ov00_0231E340
@@ -3634,10 +3634,10 @@ WM_GetAid: ; 0x022BF264
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _022BF290: .word ov00_0231E340
-	arm_func_end WM_GetAid
+	arm_func_end WM_GetAID
 
-	arm_func_start WM_GetConnectedAids
-WM_GetConnectedAids: ; 0x022BF294
+	arm_func_start WM_GetConnectedAIDs
+WM_GetConnectedAIDs: ; 0x022BF294
 	stmdb sp!, {r4, lr}
 	bl OS_DisableInterrupts
 	ldr r1, _022BF2C0 ; =ov00_0231E340
@@ -3651,7 +3651,7 @@ WM_GetConnectedAids: ; 0x022BF294
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _022BF2C0: .word ov00_0231E340
-	arm_func_end WM_GetConnectedAids
+	arm_func_end WM_GetConnectedAIDs
 
 	arm_func_start WM_SetIndCallback
 WM_SetIndCallback: ; 0x022BF2C4
@@ -3721,9 +3721,9 @@ _022BF398:
 	str r4, [r0, #0x10c]
 	cmp r5, #0
 	beq _022BF3C8
-	bl WM_GetConnectedAids
+	bl WM_GetConnectedAIDs
 	strh r0, [sp, #0x22]
-	bl WM_GetAid
+	bl WM_GetAID
 	strh r0, [sp, #0x20]
 	add r0, sp, #0
 	blx r5
@@ -3760,15 +3760,15 @@ WM_ReadStatus: ; 0x022BF3E0
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end WM_ReadStatus
 
-	arm_func_start WM_GetMpSendBufferSize
-WM_GetMpSendBufferSize: ; 0x022BF42C
+	arm_func_start WM_GetMPSendBufferSize
+WM_GetMPSendBufferSize: ; 0x022BF42C
 	stmdb sp!, {r4, lr}
 	bl WMi_GetSystemWork
 	mov r4, r0
 	mov r0, #2
 	mov r1, #7
 	mov r2, #8
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	movne r0, #0
 	ldmneia sp!, {r4, pc}
@@ -3789,17 +3789,17 @@ WM_GetMpSendBufferSize: ; 0x022BF42C
 	add r0, r0, #0x1f
 	bic r0, r0, #0x1f
 	ldmia sp!, {r4, pc}
-	arm_func_end WM_GetMpSendBufferSize
+	arm_func_end WM_GetMPSendBufferSize
 
-	arm_func_start WM_GetMpReceiveBufferSize
-WM_GetMpReceiveBufferSize: ; 0x022BF498
+	arm_func_start WM_GetMPReceiveBufferSize
+WM_GetMPReceiveBufferSize: ; 0x022BF498
 	stmdb sp!, {r3, r4, r5, lr}
 	bl WMi_GetSystemWork
 	mov r4, r0
 	mov r0, #2
 	mov r1, #7
 	mov r2, #8
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	movne r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
@@ -3842,10 +3842,10 @@ WM_GetMpReceiveBufferSize: ; 0x022BF498
 	bic r0, r0, #0x1f
 	mov r0, r0, lsl #1
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end WM_GetMpReceiveBufferSize
+	arm_func_end WM_GetMPReceiveBufferSize
 
-	arm_func_start WM_ReadMpData
-WM_ReadMpData: ; 0x022BF55C
+	arm_func_start WM_ReadMPData
+WM_ReadMPData: ; 0x022BF55C
 	stmdb sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x3c
 	mov r5, r0
@@ -3906,7 +3906,7 @@ _022BF5FC:
 	mov r0, #0
 	add sp, sp, #0x3c
 	ldmia sp!, {r3, r4, r5, r6, pc}
-	arm_func_end WM_ReadMpData
+	arm_func_end WM_ReadMPData
 
 	arm_func_start WM_GetAllowedChannel
 WM_GetAllowedChannel: ; 0x022BF640
@@ -4156,9 +4156,9 @@ WM_GetNextTgid: ; 0x022BF96C
 	ldr r0, [r0]
 	cmp r0, #0x10000
 	bne _022BF9B4
-	bl Rtc_Init
+	bl RTC_Init
 	add r0, sp, #0
-	bl Rtc_GetTime
+	bl RTC_GetTime
 	cmp r0, #0
 	bne _022BF9B4
 	ldr r2, [sp, #8]
@@ -4200,7 +4200,7 @@ WMi_EnableEx: ; 0x022BF9F0
 	mov r4, r1
 	mov r0, #1
 	mov r1, #0
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	addne sp, sp, #8
 	ldmneia sp!, {r3, r4, r5, pc}
@@ -4227,7 +4227,7 @@ WM_Disable: ; 0x022BFA54
 	mov r4, r0
 	mov r0, #1
 	mov r1, r0
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	ldmneia sp!, {r4, pc}
 	mov r1, r4
@@ -4247,7 +4247,7 @@ WM_PowerOn: ; 0x022BFA94
 	mov r4, r0
 	mov r0, #1
 	mov r1, r0
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	ldmneia sp!, {r4, pc}
 	mov r1, r4
@@ -4267,7 +4267,7 @@ WM_PowerOff: ; 0x022BFAD4
 	mov r4, r0
 	mov r0, #1
 	mov r1, #2
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	ldmneia sp!, {r4, pc}
 	mov r1, r4
@@ -4281,14 +4281,14 @@ WM_PowerOff: ; 0x022BFAD4
 	ldmia sp!, {r4, pc}
 	arm_func_end WM_PowerOff
 
-	arm_func_start WM_InitializeEx
-WM_InitializeEx: ; 0x022BFB14
+	arm_func_start WM_Initialize
+WM_Initialize: ; 0x022BFB14
 	ldr ip, _022BFB20 ; =WMi_InitializeEx
 	mov r3, #0
 	bx ip
 	.align 2, 0
 _022BFB20: .word WMi_InitializeEx
-	arm_func_end WM_InitializeEx
+	arm_func_end WM_Initialize
 
 	arm_func_start WM_InitializeForListening
 WM_InitializeForListening: ; 0x022BFB24
@@ -4353,7 +4353,7 @@ WM_End: ; 0x022BFBD4
 	mov r4, r0
 	mov r0, #1
 	mov r1, #2
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	ldmneia sp!, {r4, pc}
 	mov r1, r4
@@ -4374,7 +4374,7 @@ WM_SetParentParameter: ; 0x022BFC14
 	mov r4, r1
 	mov r0, #1
 	mov r1, #2
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
 	cmp r4, #0
@@ -4465,7 +4465,7 @@ WMi_StartParentEx: ; 0x022BFD40
 	mov r4, r1
 	mov r0, #1
 	mov r1, #2
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
 	bl WMi_GetSystemWork
@@ -4500,7 +4500,7 @@ WM_EndParent: ; 0x022BFDAC
 	mov r4, r0
 	mov r0, #1
 	mov r1, #7
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	ldmneia sp!, {r4, pc}
 	mov r1, r4
@@ -4524,7 +4524,7 @@ WM_StartScan: ; 0x022BFDEC
 	mov r2, r0
 	mov r1, #2
 	mov r3, #5
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	addne sp, sp, #0x10
 	ldmneia sp!, {r3, r4, r5, pc}
@@ -4589,7 +4589,7 @@ WM_StartScanEx: ; 0x022BFED8
 	mov r2, r0
 	mov r1, #2
 	mov r3, #5
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	addne sp, sp, #0x3c
 	ldmneia sp!, {r4, r5, pc}
@@ -4674,7 +4674,7 @@ WM_EndScan: ; 0x022C0028
 	mov r4, r0
 	mov r0, #1
 	mov r1, #5
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	ldmneia sp!, {r4, pc}
 	mov r1, r4
@@ -4698,7 +4698,7 @@ WM_StartConnectEx: ; 0x022C0068
 	mov r1, #2
 	mov r5, r2
 	mov r4, r3
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	addne sp, sp, #0x28
 	ldmneia sp!, {r3, r4, r5, r6, r7, pc}
@@ -4761,7 +4761,7 @@ WM_Disconnect: ; 0x022C0134
 	mov r2, #9
 	mov r3, #8
 	str ip, [sp, #4]
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	addne sp, sp, #8
 	ldmneia sp!, {r4, r5, r6, pc}
@@ -4824,7 +4824,7 @@ WMi_StartMP: ; 0x022C021C
 	mov r0, #2
 	mov r1, #7
 	mov r2, #8
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	addne sp, sp, #0x40
 	ldmneia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
@@ -4865,12 +4865,12 @@ WMi_StartMP: ; 0x022C021C
 	ldrh r0, [r4, #0x9c]
 	cmp r0, #0
 	bne _022C0314
-	bl WM_GetMpReceiveBufferSize
+	bl WM_GetMPReceiveBufferSize
 	cmp r6, r0
 	addlt sp, sp, #0x40
 	movlt r0, #6
 	ldmltia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
-	bl WM_GetMpSendBufferSize
+	bl WM_GetMPSendBufferSize
 	cmp sb, r0
 	addlt sp, sp, #0x40
 	movlt r0, #6
@@ -4908,8 +4908,8 @@ _022C0314:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	arm_func_end WMi_StartMP
 
-	arm_func_start WM_StartMpEx
-WM_StartMpEx: ; 0x022C038C
+	arm_func_start WM_StartMPEx
+WM_StartMPEx: ; 0x022C038C
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x18
 	mov r7, r1
@@ -4952,7 +4952,7 @@ WM_StartMpEx: ; 0x022C038C
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _022C042C: .word 0x00001E03
-	arm_func_end WM_StartMpEx
+	arm_func_end WM_StartMPEx
 
 	arm_func_start WM_StartMP
 WM_StartMP: ; 0x022C0430
@@ -4984,8 +4984,8 @@ WM_StartMP: ; 0x022C0430
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end WM_StartMP
 
-	arm_func_start WM_SetMpDataToPortEx
-WM_SetMpDataToPortEx: ; 0x022C0498
+	arm_func_start WM_SetMPDataToPortEx
+WM_SetMPDataToPortEx: ; 0x022C0498
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x14
 	mov sb, r0
@@ -4998,7 +4998,7 @@ WM_SetMpDataToPortEx: ; 0x022C0498
 	mov r0, #2
 	mov r1, #9
 	mov r2, #0xa
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	addne sp, sp, #0x14
 	ldmneia sp!, {r4, r5, r6, r7, r8, sb, pc}
@@ -5063,7 +5063,7 @@ _022C0518:
 	moveq r0, #2
 	add sp, sp, #0x14
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, pc}
-	arm_func_end WM_SetMpDataToPortEx
+	arm_func_end WM_SetMPDataToPortEx
 
 	arm_func_start WM_EndMP
 WM_EndMP: ; 0x022C05C8
@@ -5074,7 +5074,7 @@ WM_EndMP: ; 0x022C05C8
 	mov r0, #2
 	mov r1, #9
 	mov r2, #0xa
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
 	ldr r0, [r4, #4]
@@ -5097,8 +5097,8 @@ WM_EndMP: ; 0x022C05C8
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end WM_EndMP
 
-	arm_func_start WM_StartDcf
-WM_StartDcf: ; 0x022C0638
+	arm_func_start WM_StartDCF
+WM_StartDCF: ; 0x022C0638
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -5107,7 +5107,7 @@ WM_StartDcf: ; 0x022C0638
 	mov r4, r0
 	mov r0, #1
 	mov r1, #8
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	ldmneia sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, [r4, #4]
@@ -5139,10 +5139,10 @@ WM_StartDcf: ; 0x022C0638
 	cmp r0, #0
 	moveq r0, #2
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end WM_StartDcf
+	arm_func_end WM_StartDCF
 
-	arm_func_start WM_SetDcfData
-WM_SetDcfData: ; 0x022C06D8
+	arm_func_start WM_SetDCFData
+WM_SetDCFData: ; 0x022C06D8
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x10
 	mov r7, r0
@@ -5153,7 +5153,7 @@ WM_SetDcfData: ; 0x022C06D8
 	mov r8, r0
 	mov r0, #1
 	mov r1, #0xb
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	addne sp, sp, #0x10
 	ldmneia sp!, {r4, r5, r6, r7, r8, pc}
@@ -5195,17 +5195,17 @@ WM_SetDcfData: ; 0x022C06D8
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _022C07A0: .word 0x000005E4
-	arm_func_end WM_SetDcfData
+	arm_func_end WM_SetDCFData
 
-	arm_func_start WM_EndDcf
-WM_EndDcf: ; 0x022C07A4
+	arm_func_start WM_EndDCF
+WM_EndDCF: ; 0x022C07A4
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	bl WMi_GetSystemWork
 	mov r4, r0
 	mov r0, #1
 	mov r1, #0xb
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
 	ldr r0, [r4, #4]
@@ -5226,7 +5226,7 @@ WM_EndDcf: ; 0x022C07A4
 	cmp r0, #0
 	moveq r0, #2
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end WM_EndDcf
+	arm_func_end WM_EndDCF
 
 	arm_func_start WM_StartDataSharing
 WM_StartDataSharing: ; 0x022C0810
@@ -5240,7 +5240,7 @@ WM_StartDataSharing: ; 0x022C0810
 	mov r2, #0xa
 	mov r5, r3
 	mov r8, #1
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	addne sp, sp, #0xc
 	ldmneia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -5256,10 +5256,10 @@ WM_StartDataSharing: ; 0x022C0810
 	addeq sp, sp, #0xc
 	moveq r0, #6
 	ldmeqia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	bl WM_GetAid
+	bl WM_GetAID
 	movs r4, r0
 	bne _022C088C
-	bl WM_GetConnectedAids
+	bl WM_GetConnectedAIDs
 	mov r8, r0
 _022C088C:
 	mov r1, sl
@@ -5341,7 +5341,7 @@ _022C0980:
 	ldrh r3, [r4, #0x16]
 	stmib sp, {r3, r6}
 	ldrh r3, [r4, #0x14]
-	bl WM_SetMpDataToPortEx
+	bl WM_SetMPDataToPortEx
 	cmp r0, #7
 	bne _022C09E8
 	add r0, sl, sb, lsl #1
@@ -5391,8 +5391,8 @@ _022C0A5C: .word 0x0000FFFF
 _022C0A60: .word WmDataSharingReceiveCallback_Child
 	arm_func_end WM_StartDataSharing
 
-	arm_func_start WM_EndDataSharing__022C1278
-WM_EndDataSharing__022C1278: ; 0x022C0A64
+	arm_func_start WM_EndDataSharing
+WM_EndDataSharing: ; 0x022C0A64
 	stmdb sp!, {r4, lr}
 	movs r4, r0
 	moveq r0, #6
@@ -5411,7 +5411,7 @@ WM_EndDataSharing__022C1278: ; 0x022C0A64
 	strh r0, [r1, #0xe]
 	strh r0, [r1, #0x1c]
 	ldmia sp!, {r4, pc}
-	arm_func_end WM_EndDataSharing__022C1278
+	arm_func_end WM_EndDataSharing
 
 	arm_func_start WM_StepDataSharing
 WM_StepDataSharing: ; 0x022C0AAC
@@ -5423,7 +5423,7 @@ WM_StepDataSharing: ; 0x022C0AAC
 	mov r0, #2
 	mov r1, #9
 	mov r2, #0xa
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	addne sp, sp, #0xc
 	ldmneia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -5439,10 +5439,10 @@ WM_StepDataSharing: ; 0x022C0AAC
 	addeq sp, sp, #0xc
 	moveq r0, #6
 	ldmeqia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	bl WM_GetAid
+	bl WM_GetAID
 	movs r5, r0
 	bne _022C0B20
-	bl WM_GetConnectedAids
+	bl WM_GetConnectedAIDs
 	mov r4, r0
 _022C0B20:
 	add r0, sl, #0x800
@@ -5481,7 +5481,7 @@ _022C0B20:
 	ldrh r3, [ip, #0x14]
 	mov r1, sl
 	add r2, sl, r6, lsl #9
-	bl WM_SetMpDataToPortEx
+	bl WM_SetMPDataToPortEx
 	cmp r0, #7
 	bne _022C0BE4
 	add r0, sl, r6, lsl #1
@@ -5616,7 +5616,7 @@ _022C0D64:
 	str r5, [sp, #4]
 	str r4, [sp, #8]
 	ldrh r3, [r3, #0x10]
-	bl WM_SetMpDataToPortEx
+	bl WM_SetMPDataToPortEx
 	add r1, sl, #0x800
 	ldrh r2, [r1, #0xa]
 	cmp r0, #2
@@ -5655,7 +5655,7 @@ WmDataSharingSetDataCallback: ; 0x022C0DF4
 	ldr r0, [r5, #0x20]
 	cmp r4, r0
 	ldmneia sp!, {r3, r4, r5, pc}
-	bl WM_GetAid
+	bl WM_GetAID
 	ldrh r1, [r5, #2]
 	cmp r1, #0
 	bne _022C0E80
@@ -5814,7 +5814,7 @@ _022C1058:
 	ldr r7, [r8, #0xc]
 	ldrh r5, [r8, #0x10]
 	ldrh r6, [r7]
-	bl WM_GetAid
+	bl WM_GetAID
 	add r1, r4, #0x800
 	ldrh r1, [r1, #0x14]
 	cmp r5, r1
@@ -5924,7 +5924,7 @@ WmDataSharingSendDataSet: ; 0x022C11B8
 	ldrh r1, [sl, r1]
 	cmp r1, #0
 	bne _022C12F8
-	bl WM_GetConnectedAids
+	bl WM_GetConnectedAIDs
 	add r1, sl, #0x800
 	ldrh r6, [r1, #8]
 	ldrh r1, [r1, #0x18]
@@ -5969,7 +5969,7 @@ WmDataSharingSendDataSet: ; 0x022C11B8
 	str r5, [sp, #4]
 	str r4, [sp, #8]
 	ldrh r3, [r3, #0x14]
-	bl WM_SetMpDataToPortEx
+	bl WM_SetMPDataToPortEx
 	cmp r0, #7
 	bne _022C12D4
 	add r0, sl, r6, lsl #1
@@ -6056,14 +6056,14 @@ WM_StartKeySharing: ; 0x022C1390
 
 	arm_func_start WM_EndDataSharing__022C1BC0
 WM_EndDataSharing__022C1BC0: ; 0x022C13AC
-	ldr ip, _022C13B4 ; =WM_EndDataSharing__022C1278
+	ldr ip, _022C13B4 ; =WM_EndDataSharing
 	bx ip
 	.align 2, 0
-_022C13B4: .word WM_EndDataSharing__022C1278
+_022C13B4: .word WM_EndDataSharing
 	arm_func_end WM_EndDataSharing__022C1BC0
 
-	arm_func_start WM_SetWepKey
-WM_SetWepKey: ; 0x022C13B8
+	arm_func_start WM_SetWEPKey
+WM_SetWEPKey: ; 0x022C13B8
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -6094,10 +6094,10 @@ _022C1400:
 	cmp r0, #0
 	moveq r0, #2
 	ldmia sp!, {r4, r5, r6, pc}
-	arm_func_end WM_SetWepKey
+	arm_func_end WM_SetWEPKey
 
-	arm_func_start WM_SetWepKeyEx
-WM_SetWepKeyEx: ; 0x022C142C
+	arm_func_start WM_SetWEPKeyEx
+WM_SetWEPKeyEx: ; 0x022C142C
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -6130,7 +6130,7 @@ _022C1478:
 	cmp r0, #0
 	moveq r0, #2
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end WM_SetWepKeyEx
+	arm_func_end WM_SetWEPKeyEx
 
 	arm_func_start WM_SetGameInfo
 WM_SetGameInfo: ; 0x022C14A8
@@ -6143,7 +6143,7 @@ WM_SetGameInfo: ; 0x022C14A8
 	mov r1, #7
 	mov r2, #9
 	mov r4, r3
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	addne sp, sp, #0xc
 	ldmneia sp!, {r4, r5, r6, r7, pc}
@@ -6246,7 +6246,7 @@ WM_MeasureChannel: ; 0x022C1610
 	bl WMi_GetSystemWork
 	mov r0, #1
 	mov r1, #2
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	addne sp, sp, #0xc
 	ldmneia sp!, {r4, r5, r6, r7, pc}
@@ -6277,7 +6277,7 @@ WM_SetEntry: ; 0x022C1688
 	mov r0, #2
 	mov r1, #7
 	mov r2, #9
-	bl WMi_CheckState
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
 	mov r1, r5
@@ -6292,8 +6292,8 @@ WM_SetEntry: ; 0x022C1688
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end WM_SetEntry
 
-	arm_func_start Wbti_InitBitmap
-Wbti_InitBitmap: ; 0x022C16D4
+	arm_func_start WBTi_InitBitmap
+WBTi_InitBitmap: ; 0x022C16D4
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r6, r1
 	ldr r1, [sp, #0x1c]
@@ -6311,16 +6311,16 @@ Wbti_InitBitmap: ; 0x022C16D4
 	mov r0, r7
 	mov r1, r5
 	str r4, [r6, #0x10]
-	bl Wbt_GetBitmapLength
+	bl WBT_GetBitmapLength
 	mov r2, r0
 	mov r0, r4
 	mov r1, #0
 	bl MI_CpuFill8
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end Wbti_InitBitmap
+	arm_func_end WBTi_InitBitmap
 
-	arm_func_start Wbti_MergeBitmapIndex
-Wbti_MergeBitmapIndex: ; 0x022C1730
+	arm_func_start WBTi_MergeBitmapIndex
+WBTi_MergeBitmapIndex: ; 0x022C1730
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	ldr r0, [r7, #0x10]
@@ -6348,10 +6348,10 @@ Wbti_MergeBitmapIndex: ; 0x022C1730
 	add r1, r1, #1
 	str r1, [r7, #8]
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end Wbti_MergeBitmapIndex
+	arm_func_end WBTi_MergeBitmapIndex
 
-	arm_func_start Wbti_FindBitmapIndex
-Wbti_FindBitmapIndex: ; 0x022C179C
+	arm_func_start WBTi_FindBitmapIndex
+WBTi_FindBitmapIndex: ; 0x022C179C
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r1, [r0, #0x14]
 	ldr r6, [r0, #0xc]
@@ -6389,10 +6389,10 @@ _022C180C:
 _022C1818:
 	mov r0, r5
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end Wbti_FindBitmapIndex
+	arm_func_end WBTi_FindBitmapIndex
 
-	arm_func_start Wbti_GetPacketBuffer
-Wbti_GetPacketBuffer: ; 0x022C1820
+	arm_func_start WBTi_GetPacketBuffer
+WBTi_GetPacketBuffer: ; 0x022C1820
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r4, [r6, #0x2f4]
@@ -6438,10 +6438,10 @@ _022C18A0:
 	.align 2, 0
 _022C18B8: .word ov00_0231EE60
 _022C18BC: .word ov00_0231EE60
-	arm_func_end Wbti_GetPacketBuffer
+	arm_func_end WBTi_GetPacketBuffer
 
-	arm_func_start Wbti_SwitchNextCommand
-Wbti_SwitchNextCommand: ; 0x022C18C0
+	arm_func_start WBTi_SwitchNextCommand
+WBTi_SwitchNextCommand: ; 0x022C18C0
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #8
 	mov r8, r0
@@ -6496,7 +6496,7 @@ _022C195C:
 	str r2, [sp, #4]
 	ldr r2, [r7, #0x18]
 	ldr r3, [r3, #0x5c]
-	bl Wbti_InitBitmap
+	bl WBTi_InitBitmap
 	str sl, [r6, #0x14]
 _022C1994:
 	add r5, r5, #1
@@ -6511,10 +6511,10 @@ _022C19AC:
 _022C19B4:
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
-	arm_func_end Wbti_SwitchNextCommand
+	arm_func_end WBTi_SwitchNextCommand
 
-	arm_func_start Wbti_NotifySystemCallback
-Wbti_NotifySystemCallback: ; 0x022C19BC
+	arm_func_start WBTi_NotifySystemCallback
+WBTi_NotifySystemCallback: ; 0x022C19BC
 	stmdb sp!, {r3, r4, r5, lr}
 	mov ip, r0
 	add lr, ip, #0xac
@@ -6562,10 +6562,10 @@ _022C1A54:
 	add r0, ip, #0x10
 	blx r1
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end Wbti_NotifySystemCallback
+	arm_func_end WBTi_NotifySystemCallback
 
-	arm_func_start Wbti_TryCreateResponse
-Wbti_TryCreateResponse: ; 0x022C1A6C
+	arm_func_start WBTi_TryCreateResponse
+WBTi_TryCreateResponse: ; 0x022C1A6C
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x10
 	mov sl, r0
@@ -6591,7 +6591,7 @@ Wbti_TryCreateResponse: ; 0x022C1A6C
 	strb r2, [sb, #1]
 	strb r1, [sb, #2]
 	strb r4, [sb, #3]
-	bl Wbt_GetRegisteredCount
+	bl WBT_GetRegisteredCount
 	mov r0, r0, lsl #0x10
 	mov r0, r0, lsr #0x10
 	strb r0, [sb, #4]
@@ -6716,7 +6716,7 @@ _022C1C74:
 	mov r0, sl
 	mov r1, r5
 	mov r2, r7
-	bl Wbti_GetPacketBuffer
+	bl WBTi_GetPacketBuffer
 	str r0, [sp, #4]
 	mov r0, #1
 	str r0, [sp]
@@ -6734,7 +6734,7 @@ _022C1CB4:
 	mov r0, sl
 	mov r2, fp
 	mov r1, #0xd
-	bl Wbti_NotifySystemCallback
+	bl WBTi_NotifySystemCallback
 	ldr r0, [sl, #0x2c]
 	cmp r0, #0
 	beq _022C1D0C
@@ -6802,7 +6802,7 @@ _022C1DC8:
 	mov r1, r5
 	mov r2, r6
 	ldrsh r7, [r3, #0xf2]
-	bl Wbti_GetPacketBuffer
+	bl WBTi_GetPacketBuffer
 	ldr r1, [sp, #0x3c]
 	cmp r1, #0
 	cmpeq r0, #0
@@ -6867,10 +6867,10 @@ _022C1EC0:
 	.align 2, 0
 _022C1ECC: .word 0x0000FFFE
 _022C1ED0: .word 0x0000FFFF
-	arm_func_end Wbti_TryCreateResponse
+	arm_func_end WBTi_TryCreateResponse
 
-	arm_func_start Wbti_CheckRequest
-Wbti_CheckRequest: ; 0x022C1ED4
+	arm_func_start WBTi_CheckRequest
+WBTi_CheckRequest: ; 0x022C1ED4
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r2, [r0]
 	mov r5, r1
@@ -6928,7 +6928,7 @@ _022C1F94:
 	tst r0, fp, lsl r8
 	beq _022C2064
 	mov r0, sb
-	bl Wbti_FindBitmapIndex
+	bl WBTi_FindBitmapIndex
 	cmp r0, r6
 	bne _022C1FFC
 	ldrb r1, [r4, #0xc]
@@ -7002,10 +7002,10 @@ _022C2078:
 _022C20B4:
 	mov r0, r1
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	arm_func_end Wbti_CheckRequest
+	arm_func_end WBTi_CheckRequest
 
-	arm_func_start Wbti_CheckBlockResponse
-Wbti_CheckBlockResponse: ; 0x022C20BC
+	arm_func_start WBTi_CheckBlockResponse
+WBTi_CheckBlockResponse: ; 0x022C20BC
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
 	mov sl, r0
@@ -7052,7 +7052,7 @@ _022C2118:
 	mov r1, r7
 	mov r2, sb
 	mov r3, r8
-	bl Wbti_TryCreateResponse
+	bl WBTi_TryCreateResponse
 _022C2174:
 	cmp r0, #0
 	strne r7, [sl, #0x2fc]
@@ -7102,7 +7102,7 @@ _022C21D4:
 	mov r2, sb
 	mov r3, r8
 	str fp, [sp, #4]
-	bl Wbti_TryCreateResponse
+	bl WBTi_TryCreateResponse
 _022C222C:
 	cmp r0, #0
 	strne r7, [sl, #0x2fc]
@@ -7112,10 +7112,10 @@ _022C2234:
 	bne _022C21D4
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	arm_func_end Wbti_CheckBlockResponse
+	arm_func_end WBTi_CheckBlockResponse
 
-	arm_func_start Wbt_CallPacketSendHook
-Wbt_CallPacketSendHook: ; 0x022C2248
+	arm_func_start WBT_CallPacketSendHook
+WBT_CallPacketSendHook: ; 0x022C2248
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x14
 	mov sl, r0
@@ -7188,7 +7188,7 @@ _022C2328:
 	mov r1, r7
 	mov r2, sb
 	mov r3, r8
-	bl Wbti_TryCreateResponse
+	bl WBTi_TryCreateResponse
 _022C2358:
 	add r6, r6, #1
 _022C235C:
@@ -7214,23 +7214,23 @@ _022C2384:
 	mov r0, sl
 	beq _022C23C8
 	mov r2, r8
-	bl Wbti_CheckRequest
+	bl WBTi_CheckRequest
 	cmp r0, #0
 	bne _022C23E8
 	mov r0, sl
 	mov r1, sb
 	mov r2, r8
-	bl Wbti_CheckBlockResponse
+	bl WBTi_CheckBlockResponse
 	b _022C23E8
 _022C23C8:
 	mov r2, r8
-	bl Wbti_CheckBlockResponse
+	bl WBTi_CheckBlockResponse
 	cmp r0, #0
 	bne _022C23E8
 	mov r0, sl
 	mov r1, sb
 	mov r2, r8
-	bl Wbti_CheckRequest
+	bl WBTi_CheckRequest
 _022C23E8:
 	cmp r0, #0
 	addne sp, sp, #0x14
@@ -7256,10 +7256,10 @@ _022C23E8:
 	.align 2, 0
 _022C243C: .word ov00_0231804C
 _022C2440: .word 0x0000FFFE
-	arm_func_end Wbt_CallPacketSendHook
+	arm_func_end WBT_CallPacketSendHook
 
-	arm_func_start Wbti_NotifyCompletionCallback
-Wbti_NotifyCompletionCallback: ; 0x022C2444
+	arm_func_start WBTi_NotifyCompletionCallback
+WBTi_NotifyCompletionCallback: ; 0x022C2444
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r5, r0
 	mov r3, #0x24
@@ -7315,12 +7315,12 @@ _022C24F8:
 	add r3, r3, #0xa4
 	bpl _022C24F8
 	mov r0, r5
-	bl Wbti_SwitchNextCommand
+	bl WBTi_SwitchNextCommand
 	ldmia sp!, {r4, r5, r6, pc}
-	arm_func_end Wbti_NotifyCompletionCallback
+	arm_func_end WBTi_NotifyCompletionCallback
 
-	arm_func_start Wbt_CallPacketRecvHook
-Wbt_CallPacketRecvHook: ; 0x022C251C
+	arm_func_start WBT_CallPacketRecvHook
+WBT_CallPacketRecvHook: ; 0x022C251C
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov r4, r1
 	mov r1, #0x24
@@ -7495,7 +7495,7 @@ _022C27B0:
 	mov r0, r5
 	mov r1, r8
 	mov r2, r4
-	bl Wbti_NotifyCompletionCallback
+	bl WBTi_NotifyCompletionCallback
 	b _022C2914
 _022C27C4:
 	cmp r8, #0xb
@@ -7506,7 +7506,7 @@ _022C27C4:
 	mov r0, r5
 	mov r1, r8
 	mov r2, r4
-	bl Wbti_NotifyCompletionCallback
+	bl WBTi_NotifyCompletionCallback
 	b _022C2914
 _022C27EC:
 	cmp r8, #5
@@ -7545,7 +7545,7 @@ _022C27EC:
 	mov r2, r4
 	mov r1, #0xf
 	mov r3, #6
-	bl Wbti_NotifySystemCallback
+	bl WBTi_NotifySystemCallback
 	b _022C2914
 _022C2884:
 	add r0, r5, #0x200
@@ -7553,7 +7553,7 @@ _022C2884:
 	mov r0, sb
 	mov r1, r7
 	add r3, ip, #0xc
-	bl Wbti_MergeBitmapIndex
+	bl WBTi_MergeBitmapIndex
 	cmp r0, #0
 	strne r7, [sb, #0x14]
 	b _022C2914
@@ -7579,13 +7579,13 @@ _022C28A8:
 	movne r1, #7
 	mov r0, r5
 	mov r2, r4
-	bl Wbti_NotifyCompletionCallback
+	bl WBTi_NotifyCompletionCallback
 	b _022C2914
 _022C2904:
 	mov r2, r4
 	mov r1, #0xf
 	mov r3, #3
-	bl Wbti_NotifySystemCallback
+	bl WBTi_NotifySystemCallback
 _022C2914:
 	ldr r0, [r5, #0x30c]
 	tst r0, r6, lsl r4
@@ -7596,15 +7596,15 @@ _022C2914:
 	mov r1, r8
 	mov r2, r4
 	mov r3, #0
-	bl Wbti_NotifySystemCallback
+	bl WBTi_NotifySystemCallback
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
 	.align 2, 0
 _022C2940: .word ov00_02318064
 _022C2944: .word ov00_02318060
-	arm_func_end Wbt_CallPacketRecvHook
+	arm_func_end WBT_CallPacketRecvHook
 
-	arm_func_start Wbt_InitContext
-Wbt_InitContext: ; 0x022C2948
+	arm_func_start WBT_InitContext
+WBT_InitContext: ; 0x022C2948
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r2
@@ -7629,12 +7629,12 @@ Wbt_InitContext: ; 0x022C2948
 	bl MI_CpuFill8
 	mov r0, r5
 	mov r1, r4
-	bl Wbt_ResetContext
+	bl WBT_ResetContext
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end Wbt_InitContext
+	arm_func_end WBT_InitContext
 
-	arm_func_start Wbt_ResetContext
-Wbt_ResetContext: ; 0x022C29B0
+	arm_func_start WBT_ResetContext
+WBT_ResetContext: ; 0x022C29B0
 	mvn r2, #0
 	str r2, [r0, #0x2ec]
 	add r2, r0, #0x200
@@ -7667,10 +7667,10 @@ _022C2A0C:
 	add r0, r0, #0x24
 	blt _022C2A0C
 	bx lr
-	arm_func_end Wbt_ResetContext
+	arm_func_end WBT_ResetContext
 
-	arm_func_start Wbt_PostCommand
-Wbt_PostCommand: ; 0x022C2A24
+	arm_func_start WBT_PostCommand
+WBT_PostCommand: ; 0x022C2A24
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	mov r7, r1
 	mov r8, r0
@@ -7699,15 +7699,15 @@ _022C2A68:
 	cmp r0, r7
 	bne _022C2A90
 	mov r0, r8
-	bl Wbti_SwitchNextCommand
+	bl WBTi_SwitchNextCommand
 _022C2A90:
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end Wbt_PostCommand
+	arm_func_end WBT_PostCommand
 
-	arm_func_start Wbt_CancelCommand
-Wbt_CancelCommand: ; 0x022C2A9C
+	arm_func_start WBT_CancelCommand
+WBT_CancelCommand: ; 0x022C2A9C
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	mov sb, r1
@@ -7779,16 +7779,16 @@ _022C2B88:
 	add r2, r2, #0xa4
 	bpl _022C2B88
 	mov r0, sl
-	bl Wbti_SwitchNextCommand
+	bl WBTi_SwitchNextCommand
 _022C2BA8:
 	ldr r0, [sp]
 	bl OS_RestoreInterrupts
 	mov r0, sb
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	arm_func_end Wbt_CancelCommand
+	arm_func_end WBT_CancelCommand
 
-	arm_func_start Wbt_GetBitmapLength
-Wbt_GetBitmapLength: ; 0x022C2BB8
+	arm_func_start WBT_GetBitmapLength
+WBT_GetBitmapLength: ; 0x022C2BB8
 	stmdb sp!, {r3, lr}
 	add r0, r0, #0x200
 	ldrsh r2, [r0, #0xf0]
@@ -7800,10 +7800,10 @@ Wbt_GetBitmapLength: ; 0x022C2BB8
 	bic r0, r0, #0x1f
 	mov r0, r0, lsl #2
 	ldmia sp!, {r3, pc}
-	arm_func_end Wbt_GetBitmapLength
+	arm_func_end WBT_GetBitmapLength
 
-	arm_func_start Wbt_RegisterBlockInfo
-Wbt_RegisterBlockInfo: ; 0x022C2BE4
+	arm_func_start WBT_RegisterBlockInfo
+WBT_RegisterBlockInfo: ; 0x022C2BE4
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	mov r4, r1
@@ -7848,10 +7848,10 @@ _022C2C5C:
 	strh r1, [r4, #0x32]
 	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end Wbt_RegisterBlockInfo
+	arm_func_end WBT_RegisterBlockInfo
 
-	arm_func_start Wbt_UnregisterBlockInfo
-Wbt_UnregisterBlockInfo: ; 0x022C2C84
+	arm_func_start WBT_UnregisterBlockInfo
+WBT_UnregisterBlockInfo: ; 0x022C2C84
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -7878,10 +7878,10 @@ _022C2CD4:
 	bl OS_RestoreInterrupts
 	mov r0, r4
 	ldmia sp!, {r4, r5, r6, pc}
-	arm_func_end Wbt_UnregisterBlockInfo
+	arm_func_end WBT_UnregisterBlockInfo
 
-	arm_func_start Wbt_GetRegisteredCount
-Wbt_GetRegisteredCount: ; 0x022C2CE0
+	arm_func_start WBT_GetRegisteredCount
+WBT_GetRegisteredCount: ; 0x022C2CE0
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, #0
@@ -7898,10 +7898,10 @@ _022C2D0C:
 	bl OS_RestoreInterrupts
 	mov r0, r4
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end Wbt_GetRegisteredCount
+	arm_func_end WBT_GetRegisteredCount
 
-	arm_func_start Wbt_PrintBtList
-Wbt_PrintBtList: ; 0x022C2D18
+	arm_func_start WBT_PrintBTList
+WBT_PrintBTList: ; 0x022C2D18
 	ldr r0, _022C2D38 ; =ov00_0231EE88
 	ldr r0, [r0, #0x440]
 	cmp r0, #0
@@ -7913,10 +7913,10 @@ _022C2D28:
 	bx lr
 	.align 2, 0
 _022C2D38: .word ov00_0231EE88
-	arm_func_end Wbt_PrintBtList
+	arm_func_end WBT_PrintBTList
 
-	arm_func_start Wbt_AidbitmapToAid
-Wbt_AidbitmapToAid: ; 0x022C2D3C
+	arm_func_start WBT_AidbitmapToAid
+WBT_AidbitmapToAid: ; 0x022C2D3C
 	cmp r0, #0
 	mvneq r0, #0
 	bxeq lr
@@ -7926,10 +7926,10 @@ Wbt_AidbitmapToAid: ; 0x022C2D3C
 	clz r0, r0
 	rsb r0, r0, #0x20
 	bx lr
-	arm_func_end Wbt_AidbitmapToAid
+	arm_func_end WBT_AidbitmapToAid
 
-	arm_func_start Wbt_InitParent
-Wbt_InitParent: ; 0x022C2D60
+	arm_func_start WBT_InitParent
+WBT_InitParent: ; 0x022C2D60
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -7945,7 +7945,7 @@ Wbt_InitParent: ; 0x022C2D60
 	ldr r0, _022C2E10 ; =ov00_0231EFD4
 	mov r2, r1
 	str ip, [r3]
-	bl Wbt_InitContext
+	bl WBT_InitContext
 	ldr r3, _022C2E0C ; =ov00_0231EE88
 	ldr r0, _022C2E14 ; =ov00_0231EE8C
 	mov r1, #0
@@ -7980,10 +7980,10 @@ _022C2E0C: .word ov00_0231EE88
 _022C2E10: .word ov00_0231EFD4
 _022C2E14: .word ov00_0231EE8C
 _022C2E18: .word ov00_0231F288
-	arm_func_end Wbt_InitParent
+	arm_func_end WBT_InitParent
 
-	arm_func_start Wbt_InitChild
-Wbt_InitChild: ; 0x022C2E1C
+	arm_func_start WBT_InitChild
+WBT_InitChild: ; 0x022C2E1C
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	bl OS_DisableInterrupts
@@ -7997,7 +7997,7 @@ Wbt_InitChild: ; 0x022C2E1C
 	ldr r0, _022C2EA4 ; =ov00_0231EFD4
 	mov r2, r1
 	str ip, [r3]
-	bl Wbt_InitContext
+	bl WBT_InitContext
 	ldr r3, _022C2EA0 ; =ov00_0231EE88
 	ldr r0, _022C2EA8 ; =ov00_0231EE8C
 	mov r1, #0
@@ -8023,10 +8023,10 @@ _022C2E94:
 _022C2EA0: .word ov00_0231EE88
 _022C2EA4: .word ov00_0231EFD4
 _022C2EA8: .word ov00_0231EE8C
-	arm_func_end Wbt_InitChild
+	arm_func_end WBT_InitChild
 
-	arm_func_start Wbt_End
-Wbt_End: ; 0x022C2EAC
+	arm_func_start WBT_End
+WBT_End: ; 0x022C2EAC
 	stmdb sp!, {r4, lr}
 	bl OS_DisableInterrupts
 	ldr r2, _022C2EE8 ; =ov00_0231EE88
@@ -8038,7 +8038,7 @@ Wbt_End: ; 0x022C2EAC
 	str r1, [r2]
 	ldr r0, _022C2EEC ; =ov00_0231EFD4
 	str r1, [r2, #0x16c]
-	bl Wbt_ResetContext
+	bl WBT_ResetContext
 _022C2EDC:
 	mov r0, r4
 	bl OS_RestoreInterrupts
@@ -8046,10 +8046,10 @@ _022C2EDC:
 	.align 2, 0
 _022C2EE8: .word ov00_0231EE88
 _022C2EEC: .word ov00_0231EFD4
-	arm_func_end Wbt_End
+	arm_func_end WBT_End
 
-	arm_func_start Wbt_SetOwnAid
-Wbt_SetOwnAid: ; 0x022C2EF0
+	arm_func_start WBT_SetOwnAid
+WBT_SetOwnAid: ; 0x022C2EF0
 	ldr r3, _022C2F1C ; =ov00_0231EFD4
 	mvn r1, #0
 	ldr r2, [r3, #0x2ec]
@@ -8063,11 +8063,11 @@ Wbt_SetOwnAid: ; 0x022C2EF0
 	bx lr
 	.align 2, 0
 _022C2F1C: .word ov00_0231EFD4
-	arm_func_end Wbt_SetOwnAid
+	arm_func_end WBT_SetOwnAid
 
-	arm_func_start Wbt_MpParentSendHook
-Wbt_MpParentSendHook: ; 0x022C2F20
-	ldr ip, _022C2F3C ; =Wbt_CallPacketSendHook
+	arm_func_start WBT_MpParentSendHook
+WBT_MpParentSendHook: ; 0x022C2F20
+	ldr ip, _022C2F3C ; =WBT_CallPacketSendHook
 	mov r3, r0
 	mov r2, r1
 	mov r1, r3
@@ -8075,13 +8075,13 @@ Wbt_MpParentSendHook: ; 0x022C2F20
 	mov r3, #1
 	bx ip
 	.align 2, 0
-_022C2F3C: .word Wbt_CallPacketSendHook
+_022C2F3C: .word WBT_CallPacketSendHook
 _022C2F40: .word ov00_0231EFD4
-	arm_func_end Wbt_MpParentSendHook
+	arm_func_end WBT_MpParentSendHook
 
-	arm_func_start Wbt_MpChildSendHook
-Wbt_MpChildSendHook: ; 0x022C2F44
-	ldr ip, _022C2F60 ; =Wbt_CallPacketSendHook
+	arm_func_start WBT_MpChildSendHook
+WBT_MpChildSendHook: ; 0x022C2F44
+	ldr ip, _022C2F60 ; =WBT_CallPacketSendHook
 	mov r3, r0
 	mov r2, r1
 	mov r1, r3
@@ -8089,39 +8089,39 @@ Wbt_MpChildSendHook: ; 0x022C2F44
 	mov r3, #0
 	bx ip
 	.align 2, 0
-_022C2F60: .word Wbt_CallPacketSendHook
+_022C2F60: .word WBT_CallPacketSendHook
 _022C2F64: .word ov00_0231EFD4
-	arm_func_end Wbt_MpChildSendHook
+	arm_func_end WBT_MpChildSendHook
 
-	arm_func_start Wbt_MpParentRecvHook
-Wbt_MpParentRecvHook: ; 0x022C2F68
+	arm_func_start WBT_MpParentRecvHook
+WBT_MpParentRecvHook: ; 0x022C2F68
 	stmdb sp!, {r3, lr}
 	mov ip, r0
 	mov r3, r1
 	mov r1, r2
 	ldr r0, _022C2F88 ; =ov00_0231EFD4
 	mov r2, ip
-	bl Wbt_CallPacketRecvHook
+	bl WBT_CallPacketRecvHook
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022C2F88: .word ov00_0231EFD4
-	arm_func_end Wbt_MpParentRecvHook
+	arm_func_end WBT_MpParentRecvHook
 
-	arm_func_start Wbt_MpChildRecvHook
-Wbt_MpChildRecvHook: ; 0x022C2F8C
-	ldr ip, _022C2FA4 ; =Wbt_CallPacketRecvHook
+	arm_func_start WBT_MpChildRecvHook
+WBT_MpChildRecvHook: ; 0x022C2F8C
+	ldr ip, _022C2FA4 ; =WBT_CallPacketRecvHook
 	mov r2, r0
 	mov r3, r1
 	ldr r0, _022C2FA8 ; =ov00_0231EFD4
 	mov r1, #0
 	bx ip
 	.align 2, 0
-_022C2FA4: .word Wbt_CallPacketRecvHook
+_022C2FA4: .word WBT_CallPacketRecvHook
 _022C2FA8: .word ov00_0231EFD4
-	arm_func_end Wbt_MpChildRecvHook
+	arm_func_end WBT_MpChildRecvHook
 
-	arm_func_start Wbt_RegisterBlock
-Wbt_RegisterBlock: ; 0x022C2FAC
+	arm_func_start WBT_RegisterBlock
+WBT_RegisterBlock: ; 0x022C2FAC
 	stmdb sp!, {r3, r4, r5, lr}
 	sub sp, sp, #8
 	mov r5, r0
@@ -8134,27 +8134,27 @@ Wbt_RegisterBlock: ; 0x022C2FAC
 	mov r2, r4
 	mov r3, lr
 	str ip, [sp, #4]
-	bl Wbt_RegisterBlockInfo
+	bl WBT_RegisterBlockInfo
 	mov r0, #1
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _022C2FEC: .word ov00_0231EFD4
-	arm_func_end Wbt_RegisterBlock
+	arm_func_end WBT_RegisterBlock
 
-	arm_func_start Wbt_UnregisterBlock
-Wbt_UnregisterBlock: ; 0x022C2FF0
-	ldr ip, _022C3000 ; =Wbt_UnregisterBlockInfo
+	arm_func_start WBT_UnregisterBlock
+WBT_UnregisterBlock: ; 0x022C2FF0
+	ldr ip, _022C3000 ; =WBT_UnregisterBlockInfo
 	mov r1, r0
 	ldr r0, _022C3004 ; =ov00_0231EFD4
 	bx ip
 	.align 2, 0
-_022C3000: .word Wbt_UnregisterBlockInfo
+_022C3000: .word WBT_UnregisterBlockInfo
 _022C3004: .word ov00_0231EFD4
-	arm_func_end Wbt_UnregisterBlock
+	arm_func_end WBT_UnregisterBlock
 
-	arm_func_start Wbt_RequestSync
-Wbt_RequestSync: ; 0x022C3008
+	arm_func_start WBT_RequestSync
+WBT_RequestSync: ; 0x022C3008
 	stmdb sp!, {r4, lr}
 	ldr r3, _022C3064 ; =ov00_0231EE88
 	mov r2, r0
@@ -8174,7 +8174,7 @@ _022C3030:
 	mov r1, r4
 	mov r3, #0
 	str ip, [r4, #4]
-	bl Wbt_PostCommand
+	bl WBT_PostCommand
 _022C3054:
 	cmp r4, #0
 	movne r0, #1
@@ -8183,10 +8183,10 @@ _022C3054:
 	.align 2, 0
 _022C3064: .word ov00_0231EE88
 _022C3068: .word ov00_0231EFD4
-	arm_func_end Wbt_RequestSync
+	arm_func_end WBT_RequestSync
 
-	arm_func_start Wbt_GetBlockInfo
-Wbt_GetBlockInfo: ; 0x022C306C
+	arm_func_start WBT_GetBlockInfo
+WBT_GetBlockInfo: ; 0x022C306C
 	stmdb sp!, {r3, r4, r5, lr}
 	ldr lr, _022C3104 ; =ov00_0231EE88
 	mov ip, r0
@@ -8222,7 +8222,7 @@ _022C30B8:
 	mov r2, ip
 	mov r3, #0
 	str lr, [r4, #4]
-	bl Wbt_PostCommand
+	bl WBT_PostCommand
 _022C30F4:
 	cmp r4, #0
 	movne r0, #1
@@ -8232,10 +8232,10 @@ _022C30F4:
 _022C3104: .word ov00_0231EE88
 _022C3108: .word ov00_0231F2E4
 _022C310C: .word ov00_0231EFD4
-	arm_func_end Wbt_GetBlockInfo
+	arm_func_end WBT_GetBlockInfo
 
-	arm_func_start Wbt_GetBlock
-Wbt_GetBlock: ; 0x022C3110
+	arm_func_start WBT_GetBlock
+WBT_GetBlock: ; 0x022C3110
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r5, _022C31CC ; =ov00_0231EE88
 	mov lr, r0
@@ -8279,7 +8279,7 @@ _022C313C:
 	ldr r0, _022C31D0 ; =ov00_0231EFD4
 	mov r1, r4
 	mov r3, #0
-	bl Wbt_PostCommand
+	bl WBT_PostCommand
 _022C31BC:
 	cmp r4, #0
 	movne r0, #1
@@ -8288,10 +8288,10 @@ _022C31BC:
 	.align 2, 0
 _022C31CC: .word ov00_0231EE88
 _022C31D0: .word ov00_0231EFD4
-	arm_func_end Wbt_GetBlock
+	arm_func_end WBT_GetBlock
 
-	arm_func_start Wbt_PutUserData
-Wbt_PutUserData: ; 0x022C31D4
+	arm_func_start WBT_PutUserData
+WBT_PutUserData: ; 0x022C31D4
 	stmdb sp!, {r3, r4, r5, lr}
 	ldr ip, _022C3244 ; =ov00_0231EE88
 	mov r5, r0
@@ -8316,7 +8316,7 @@ _022C31FC:
 	mov r2, r5
 	mov r3, #0
 	str ip, [r4, #4]
-	bl Wbt_PostCommand
+	bl WBT_PostCommand
 _022C3234:
 	cmp r4, #0
 	movne r0, #1
@@ -8325,14 +8325,14 @@ _022C3234:
 	.align 2, 0
 _022C3244: .word ov00_0231EE88
 _022C3248: .word ov00_0231EFD4
-	arm_func_end Wbt_PutUserData
+	arm_func_end WBT_PutUserData
 
 	arm_func_start Wbt_CancelCurrentCommand
 Wbt_CancelCurrentCommand: ; 0x022C324C
 	stmdb sp!, {r3, lr}
 	mov r1, r0
 	ldr r0, _022C326C ; =ov00_0231EFD4
-	bl Wbt_CancelCommand
+	bl WBT_CancelCommand
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -9152,7 +9152,7 @@ _022C3D7C:
 	mla r0, r4, r0, r2
 	add r0, r0, #0x1d00
 	ldrh r0, [r0, #0x4a]
-	bl MBi_Calc_NextSendBlock
+	bl MBi_calc_nextsendblock
 	ldr r2, _022C3E88 ; =ov00_0232502C
 	ldr r1, _022C3E8C ; =0x000005D4
 	ldr r3, [r2]
@@ -9243,7 +9243,7 @@ _022C3EAC:
 _022C3EF0:
 	mov r0, r4
 	mov r1, r6
-	bl WM_ReadMpData
+	bl WM_ReadMPData
 	cmp r0, #0
 	ldrneh r1, [r0]
 	cmpne r1, r5
@@ -9274,7 +9274,7 @@ MBi_CommParentSendMsg: ; 0x022C3F40
 	ldr r1, [r2]
 	strb r0, [sp]
 	add r0, sp, #0
-	bl MBi_MakeParentSendBuffer__022C86C8
+	bl MBi_MakeParentSendBuffer
 	ldr r0, _022C3F7C ; =ov00_0232502C
 	mov r1, r4
 	ldr r2, [r0]
@@ -9286,8 +9286,8 @@ MBi_CommParentSendMsg: ; 0x022C3F40
 _022C3F7C: .word ov00_0232502C
 	arm_func_end MBi_CommParentSendMsg
 
-	arm_func_start MBi_CommParentSendDlFileInfo
-MBi_CommParentSendDlFileInfo: ; 0x022C3F80
+	arm_func_start MBi_CommParentSendDLFileInfo
+MBi_CommParentSendDLFileInfo: ; 0x022C3F80
 	stmdb sp!, {r3, r4, r5, lr}
 	sub sp, sp, #0x18
 	mov r5, #0
@@ -9375,7 +9375,7 @@ _022C40A0:
 	add r0, sp, #0
 	strb r2, [sp]
 	strh r4, [sp, #2]
-	bl MBi_MakeParentSendBuffer__022C86C8
+	bl MBi_MakeParentSendBuffer
 	movs r1, r0
 	beq _022C40F0
 	ldr r0, _022C410C ; =ov00_0232502C
@@ -9398,7 +9398,7 @@ _022C40F0:
 _022C410C: .word ov00_0232502C
 _022C4110: .word ov00_02318814
 _022C4114: .word 0x000005D4
-	arm_func_end MBi_CommParentSendDlFileInfo
+	arm_func_end MBi_CommParentSendDLFileInfo
 
 	arm_func_start MBi_ReloadCache
 MBi_ReloadCache: ; 0x022C4118
@@ -9489,7 +9489,7 @@ _022C4248:
 	addeq sp, sp, #0x18
 	moveq r0, #0x15
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
-	bl MBi_Calc_SendBlock
+	bl MBi_calc_sendblock
 	ldr r0, _022C444C ; =ov00_0232502C
 	ldr r2, _022C4450 ; =0x000005D4
 	ldr r6, [r0]
@@ -9506,7 +9506,7 @@ _022C4248:
 	ldrh r2, [r2, #0x48]
 	add r1, r1, r5
 	add r3, r3, r5
-	bl MBi_Get_BlockInfo
+	bl MBi_get_blockinfo
 	cmp r0, #0
 	addeq sp, sp, #0x18
 	moveq r0, #0x15
@@ -9525,7 +9525,7 @@ _022C4248:
 	add r2, r2, #0x1d00
 	ldrh r2, [r2, #0x48]
 	strh r2, [sp, #4]
-	bl MBi_MakeParentSendBuffer__022C86C8
+	bl MBi_MakeParentSendBuffer
 	ldr r1, _022C444C ; =ov00_0232502C
 	ldr r4, _022C4450 ; =0x000005D4
 	ldr r5, [r1]
@@ -9547,7 +9547,7 @@ _022C4248:
 	mov r2, r0
 	mov r0, r5
 	mov r1, r4
-	bl MBi_MakeParentSendBuffer__022C8210
+	bl MBi_ReadFromCache
 	cmp r0, #0
 	bne _022C4418
 	ldr r0, _022C444C ; =ov00_0232502C
@@ -9723,7 +9723,7 @@ _022C4598:
 	ldrh r0, [sp, #2]
 	cmp r0, #0
 	beq _022C45AC
-	bl MBi_CommParentSendDlFileInfo
+	bl MBi_CommParentSendDLFileInfo
 	b _022C45B0
 _022C45AC:
 	bl MBi_CommParentSendBlock
@@ -9741,8 +9741,8 @@ _022C45D0: .word ov00_0232502C
 _022C45D4: .word 0x0000FFFF
 	arm_func_end MBi_CommParentSendData
 
-	arm_func_start MBi_Calc_SendBlock
-MBi_Calc_SendBlock: ; 0x022C45D8
+	arm_func_start MBi_calc_sendblock
+MBi_calc_sendblock: ; 0x022C45D8
 	ldr r1, _022C4648 ; =ov00_0231F564
 	mov r2, #1
 	ldr r1, [r1]
@@ -9776,15 +9776,15 @@ _022C463C:
 _022C4648: .word ov00_0231F564
 _022C464C: .word ov00_0232502C
 _022C4650: .word 0x000005D4
-	arm_func_end MBi_Calc_SendBlock
+	arm_func_end MBi_calc_sendblock
 
-	arm_func_start MBi_Calc_NextSendBlock
-MBi_Calc_NextSendBlock: ; 0x022C4654
+	arm_func_start MBi_calc_nextsendblock
+MBi_calc_nextsendblock: ; 0x022C4654
 	cmp r1, r0
 	movls r1, r0
 	mov r0, r1
 	bx lr
-	arm_func_end MBi_Calc_NextSendBlock
+	arm_func_end MBi_calc_nextsendblock
 
 	arm_func_start IsChildAidValid
 IsChildAidValid: ; 0x022C4664
@@ -10568,8 +10568,8 @@ _022C50D0:
 _022C514C: .word ov00_0232502C
 	arm_func_end MBi_MakeBlockInfoTable
 
-	arm_func_start MBi_Get_BlockInfo
-MBi_Get_BlockInfo: ; 0x022C5150
+	arm_func_start MBi_get_blockinfo
+MBi_get_blockinfo: ; 0x022C5150
 	stmdb sp!, {r3, r4, r5, lr}
 	ldrh r4, [r1, #0x12]
 	cmp r2, r4
@@ -10618,7 +10618,7 @@ _022C5188:
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _022C5200: .word ov00_0232502C
-	arm_func_end MBi_Get_BlockInfo
+	arm_func_end MBi_get_blockinfo
 
 	arm_func_start MBi_IsAbleToRecv
 MBi_IsAbleToRecv: ; 0x022C5204
@@ -10754,8 +10754,8 @@ MBi_BlockHeaderEnd: ; 0x022C537C
 	ldmia sp!, {r4, r5, r6, pc}
 	arm_func_end MBi_BlockHeaderEnd
 
-	arm_func_start MBi_Calc_Cksum
-MBi_Calc_Cksum: ; 0x022C53B4
+	arm_func_start MBi_calc_cksum
+MBi_calc_cksum: ; 0x022C53B4
 	mov r3, r1, asr #1
 	cmp r3, #0
 	mov r2, #0
@@ -10778,7 +10778,7 @@ _022C53D8:
 	bx lr
 	.align 2, 0
 _022C53FC: .word 0x0000FFFF
-	arm_func_end MBi_Calc_Cksum
+	arm_func_end MBi_calc_cksum
 
 	arm_func_start MBi_MakeGameInfo
 MBi_MakeGameInfo: ; 0x022C5400
@@ -10827,7 +10827,7 @@ _022C54A0:
 	ldrb r0, [r5, #0x18]
 	strb r0, [r6, #0x236]
 	ldr r0, [r5, #4]
-	bl Mystrlen_MB
+	bl mystrlen
 	mov r2, r0, lsl #0x11
 	ldr r0, [r5, #4]
 	add r1, r6, #0x238
@@ -10925,8 +10925,8 @@ _022C55C0:
 _022C55FC: .word 0x0000014A
 	arm_func_end MB_UpdateGameInfoMember
 
-	arm_func_start Mystrlen_MB
-Mystrlen_MB: ; 0x022C5600
+	arm_func_start mystrlen
+mystrlen: ; 0x022C5600
 	ldrh r1, [r0], #2
 	mov r2, #0
 	cmp r1, #0
@@ -10939,7 +10939,7 @@ _022C5610:
 _022C5620:
 	mov r0, r2
 	bx lr
-	arm_func_end Mystrlen_MB
+	arm_func_end mystrlen
 
 	arm_func_start MB_AddGameInfo
 MB_AddGameInfo: ; 0x022C5628
@@ -11179,7 +11179,7 @@ _022C5894:
 	strb ip, [r2, #0x29]
 	strb lr, [r2, #0x47]
 	strh r3, [r2, #0x48]
-	bl MBi_Calc_Cksum
+	bl MBi_calc_cksum
 	ldr r1, _022C5990 ; =ov00_0231F580
 	strh r0, [r1, #0x48]
 	ldrb r0, [r1, #0x27]
@@ -11355,7 +11355,7 @@ _022C5B84:
 	ldr r0, _022C5C34 ; =ov00_0231F5C8
 	mov r1, #0x68
 	strh r3, [r2, #0x48]
-	bl MBi_Calc_Cksum
+	bl MBi_calc_cksum
 	ldr r2, _022C5C28 ; =ov00_0231F580
 	strh r0, [r2, #0x48]
 	ldr r1, [r2, #0x1c]
@@ -11399,8 +11399,8 @@ _022C5C34: .word ov00_0231F5C8
 _022C5C38: .word ov00_0231F5C0
 	arm_func_end MBi_SendVolatBeacon
 
-	arm_func_start ChangeScanChannel
-ChangeScanChannel: ; 0x022C5C3C
+	arm_func_start changeScanChannel
+changeScanChannel: ; 0x022C5C3C
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r4, r0
 	bl WM_GetAllowedChannel
@@ -11431,7 +11431,7 @@ _022C5C68:
 _022C5CA4:
 	mov r0, #1
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end ChangeScanChannel
+	arm_func_end changeScanChannel
 
 	arm_func_start MBi_IsSendEnabled
 MBi_IsSendEnabled: ; 0x022C5CAC
@@ -11745,7 +11745,7 @@ _022C6024:
 	ldr r1, [ip, #0x504]
 	ldr r0, _022C65EC ; =MBi_ParentCallback
 	add r3, ip, #0x40
-	bl WM_StartMpEx
+	bl WM_StartMPEx
 	mov r1, r0
 	mov r0, #0xe
 	bl MBi_CheckWmErrcode
@@ -12389,7 +12389,7 @@ _022C69EC:
 	cmp r0, #0
 	beq _022C6A2C
 	ldr r0, _022C6E8C ; =ov00_02325040
-	bl ChangeScanChannel
+	bl changeScanChannel
 	cmp r0, #0
 	bne _022C6A2C
 	bl MBi_CommEnd
@@ -12415,7 +12415,7 @@ _022C6A4C:
 	cmp r0, #0
 	beq _022C6A8C
 	ldr r0, _022C6E8C ; =ov00_02325040
-	bl ChangeScanChannel
+	bl changeScanChannel
 	cmp r0, #0
 	bne _022C6A8C
 	bl MBi_CommEnd
@@ -12534,7 +12534,7 @@ _022C6B9C:
 	ldr r1, [r4, #0x504]
 	ldr r0, _022C6E88 ; =MBi_ChildCallback
 	add r3, r4, #0x40
-	bl WM_StartMpEx
+	bl WM_StartMPEx
 	mov r1, r0
 	mov r0, #0xe
 	bl MBi_CheckWmErrcode
@@ -12981,7 +12981,7 @@ _022C7244:
 	ldrh r2, [r4]
 	ldmib r4, {r0, r1}
 	ldr r1, [r1, #0x508]
-	bl WM_InitializeEx
+	bl WM_Initialize
 	cmp r0, #4
 	beq _022C7244
 	cmp r0, #2
@@ -13045,7 +13045,7 @@ MBi_StartParentCore: ; 0x022C72BC
 	ldr r0, [r1, #8]
 	add r0, r0, #0x500
 	ldrh r0, [r0, #2]
-	bl MBi_SetChildMpMaxSize
+	bl MBi_SetChildMPMaxSize
 	ldr r0, _022C748C ; =ov00_02325020
 	ldr r0, [r0, #0xc]
 	add r0, r0, #0x138
@@ -13361,8 +13361,8 @@ MBi_SetMaxScanTime: ; 0x022C7764
 _022C7770: .word ov00_02325020
 	arm_func_end MBi_SetMaxScanTime
 
-	arm_func_start MBi_SetMpData
-MBi_SetMpData: ; 0x022C7774
+	arm_func_start MBi_SetMPData
+MBi_SetMPData: ; 0x022C7774
 	stmdb sp!, {r3, r4, lr}
 	sub sp, sp, #0xc
 	ldrh r4, [sp, #0x18]
@@ -13374,7 +13374,7 @@ MBi_SetMpData: ; 0x022C7774
 	mov r4, #3
 	mov r1, #0
 	str r4, [sp, #8]
-	bl WM_SetMpDataToPortEx
+	bl WM_SetMPDataToPortEx
 	mov r4, r0
 	mov r1, r4
 	mov r0, #0xf
@@ -13382,7 +13382,7 @@ MBi_SetMpData: ; 0x022C7774
 	mov r0, r4
 	add sp, sp, #0xc
 	ldmia sp!, {r3, r4, pc}
-	arm_func_end MBi_SetMpData
+	arm_func_end MBi_SetMPData
 
 	arm_func_start MBi_SendMP
 MBi_SendMP: ; 0x022C77C0
@@ -13416,7 +13416,7 @@ _022C7814:
 	str r4, [sp]
 	ldr r0, [r5, #0x508]
 	mov r3, r3, lsr #0x10
-	bl MBi_SetMpData
+	bl MBi_SetMPData
 	cmp r0, #2
 	bne _022C7850
 	ldr r1, _022C7898 ; =ov00_02325020
@@ -13431,7 +13431,7 @@ _022C785C:
 	ldr r0, _022C789C ; =MBi_ChildCallback
 	mov r3, #0
 	str r4, [sp]
-	bl MBi_SetMpData
+	bl MBi_SetMPData
 	cmp r0, #2
 	bne _022C7884
 	ldr r1, _022C7898 ; =ov00_02325020
@@ -13575,8 +13575,8 @@ _022C79F0:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	arm_func_end MBi_AttachCacheBuffer
 
-	arm_func_start MBi_MakeParentSendBuffer__022C8210
-MBi_MakeParentSendBuffer__022C8210: ; 0x022C79FC
+	arm_func_start MBi_ReadFromCache
+MBi_ReadFromCache: ; 0x022C79FC
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov sb, r0
 	mov r8, r1
@@ -13618,7 +13618,7 @@ _022C7A84:
 	bl OS_RestoreInterrupts
 	mov r0, r4
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
-	arm_func_end MBi_MakeParentSendBuffer__022C8210
+	arm_func_end MBi_ReadFromCache
 
 	arm_func_start MBi_TaskThread
 MBi_TaskThread: ; 0x022C7A94
@@ -13901,8 +13901,8 @@ _022C7E10:
 _022C7E1C: .word ov00_02325060
 	arm_func_end MBi_EndTaskThread
 
-	arm_func_start MBi_SetChildMpMaxSize
-MBi_SetChildMpMaxSize: ; 0x022C7E20
+	arm_func_start MBi_SetChildMPMaxSize
+MBi_SetChildMPMaxSize: ; 0x022C7E20
 	stmdb sp!, {r3, lr}
 	ldr r2, _022C7E4C ; =ov00_02325064
 	sub r1, r0, #2
@@ -13916,7 +13916,7 @@ MBi_SetChildMpMaxSize: ; 0x022C7E20
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022C7E4C: .word ov00_02325064
-	arm_func_end MBi_SetChildMpMaxSize
+	arm_func_end MBi_SetChildMPMaxSize
 
 	arm_func_start MBi_SetParentPieceBuffer
 MBi_SetParentPieceBuffer: ; 0x022C7E50
@@ -13953,8 +13953,8 @@ MBi_ClearParentPieceBuffer: ; 0x022C7E70
 _022C7EB0: .word ov00_02325064
 	arm_func_end MBi_ClearParentPieceBuffer
 
-	arm_func_start MBi_MakeParentSendBuffer__022C86C8
-MBi_MakeParentSendBuffer__022C86C8: ; 0x022C7EB4
+	arm_func_start MBi_MakeParentSendBuffer
+MBi_MakeParentSendBuffer: ; 0x022C7EB4
 	ldrb r2, [r0]
 	mov r3, r1
 	add r3, r3, #1
@@ -13992,7 +13992,7 @@ _022C7F28:
 _022C7F30:
 	mov r0, r3
 	bx lr
-	arm_func_end MBi_MakeParentSendBuffer__022C86C8
+	arm_func_end MBi_MakeParentSendBuffer
 
 	arm_func_start MBi_SetRecvBufferFromChild
 MBi_SetRecvBufferFromChild: ; 0x022C7F38
@@ -22120,7 +22120,7 @@ _022CEBB0:
 	bne _022CEB84
 _022CEBC8:
 	bl OS_EnableScheduler
-	bl sub_02079990
+	bl OS_RescheduleThread
 	mov r0, r8
 	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
@@ -23179,7 +23179,7 @@ Soc_InetNtoP: ; 0x022CF874
 	ldrb r3, [sp, #0xc]
 	str r3, [sp, #8]
 	ldrb r3, [sp, #0xf]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	mov r0, r4
 	add sp, sp, #0x14
 	ldmia sp!, {r3, r4, pc}
@@ -23542,12 +23542,12 @@ date2sec: ; 0x022CFD74
 	stmdb sp!, {lr}
 	sub sp, sp, #0x1c
 	add r0, sp, #0xc
-	bl Rtc_GetDate
+	bl RTC_GetDate
 	add r0, sp, #0
-	bl Rtc_GetTime
+	bl RTC_GetTime
 	add r0, sp, #0xc
 	add r1, sp, #0
-	bl Rtc_ConvertDateTimeToSecond
+	bl RTC_ConvertDateTimeToSecond
 	ldr r1, _022CFDA8 ; =0x386D4380
 	add r0, r0, r1
 	add sp, sp, #0x1c
@@ -24361,7 +24361,7 @@ rcv_certificate: ; 0x022D07F8
 	add r0, sp, #8
 	str r1, [sl, #0x45c]
 	add r8, r4, r2, lsl #8
-	bl Rtc_GetDate
+	bl RTC_GetDate
 	mov r6, #0
 	ldr r1, [sp, #8]
 	ldr r0, [sp, #0xc]
@@ -29861,7 +29861,7 @@ _022D5380:
 	b _022D5418
 _022D53AC:
 	ldr r0, _022D542C ; =WcmWmcbEndDcf
-	bl WM_EndDcf
+	bl WM_EndDCF
 	cmp r0, #2
 	beq _022D53D0
 	cmp r0, #3
@@ -30700,7 +30700,7 @@ _022D5E68:
 	ldrb r1, [r2, #0x250]
 	ldrb r2, [r2, #0x251]
 	add r3, r3, #0x2200
-	bl WM_SetWepKeyEx
+	bl WM_SetWEPKeyEx
 	mov r2, r0
 	b _022D5EE0
 _022D5E90:
@@ -31146,7 +31146,7 @@ _022D6488:
 	ldr r0, _022D65A8 ; =WcmWmcbStartDcf
 	add r1, r1, #0x1500
 	mov r2, #0x620
-	bl WM_StartDcf
+	bl WM_StartDCF
 	cmp r0, #2
 	ldmeqia sp!, {r4, pc}
 	cmp r0, #3
@@ -32072,7 +32072,7 @@ Wcmi_CpsifSendNullPacket: ; 0x022D70D0
 	add r1, r1, #0x2000
 	add r2, r4, #0xf00
 	mov r3, #0
-	bl WM_SetDcfData
+	bl WM_SetDCFData
 	cmp r0, #2
 	ldmeqia sp!, {r4, pc}
 	ldr r0, _022D7138 ; =ov00_02326C5C
@@ -32210,7 +32210,7 @@ _022D72C8:
 	mov r1, r4
 	add r2, r7, #0xf00
 	mov r3, r3, lsr #0x10
-	bl WM_SetDcfData
+	bl WM_SetDCFData
 	cmp r0, #8
 	addls pc, pc, r0, lsl #2
 	b _022D7318

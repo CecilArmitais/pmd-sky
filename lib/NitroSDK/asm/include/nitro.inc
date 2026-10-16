@@ -43,9 +43,9 @@
 .public PXI_SetFifoRecvCallback
 .public sCallbackTable
 .public SND_AlarmInit
-.public Snd_AllocCommand
+.public SND_AllocCommand
 .public SND_CommandInit
-.public Snd_PushCommand
+.public SND_PushCommand
 .public SNDi_CallAlarmHandler
 .public SNDi_GetFinishedCommandTag
 .public SNDi_IncAlarmId

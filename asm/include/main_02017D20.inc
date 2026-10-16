@@ -136,8 +136,8 @@
 .public PointsToZero
 .public ResumeBgm
 .public SND_Init
-.public Snd_LockChannel
-.public Snd_UnlockChannel
+.public SND_LockChannel
+.public SND_UnlockChannel
 .public sprintf
 .public sub_02002778
 .public sub_020027E8

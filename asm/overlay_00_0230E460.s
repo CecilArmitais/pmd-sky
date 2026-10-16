@@ -4281,7 +4281,7 @@ ResolveServer_NN: ; 0x02311DF8
 	ldr r3, _02311E34 ; =ov00_02328804
 	add r0, sp, #4
 	mov r1, #0x40
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	add r0, sp, #4
 _02311E24:
 	bl NameToIp_NN

@@ -8,7 +8,7 @@ NitroSpMain: ; 0x037F8000
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x210
 	bl OS_Init
-	bl sub_037FBF64
+	bl OS_InitThread
 	add r2, sp, #4
 	mov r0, #0x20
 	mov r1, #2
@@ -210,7 +210,7 @@ _037F82C8:
 	add r0, sp, #8
 	add r1, r4, #0x74
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	add r2, sp, #2
 	mov r0, #0x3c
 	mov r1, #2
@@ -218,7 +218,7 @@ _037F82C8:
 	ldrh r0, [sp, #2]
 	mov r0, r0, lsl #0xf
 	mov r0, r0, lsr #0x10
-	bl sub_038073D4
+	bl WMSP_GetAllowedChannel
 	strh r0, [r4, #0x7a]
 	bl sub_037FE2B4
 	mov r0, #8
@@ -237,7 +237,7 @@ _037F82C8:
 	sub r2, r0, r4
 	mov r0, r4
 	mov r1, #0
-	bl sub_037FE070
+	bl MI_CpuFill8
 	mov r1, r4
 	mov r0, #8
 	bl sub_037FCB90
@@ -266,7 +266,7 @@ _037F8394:
 _037F83B8:
 	mov r0, #6
 	bl SND_Init
-	bl sub_037FE5C0
+	bl PAD_InitXYButton
 	ldr r1, _037F8464 ; =VBlankIntr
 	mov r0, #1
 	bl OS_SetIrqFunction
@@ -287,7 +287,7 @@ _037F83B8:
 	mov r0, #0xf
 	bl CARD_SetThreadPriority
 	mov r0, #0xc
-	bl sub_027F5CC4
+	bl RTC_Init
 	mov r0, r4
 	bl WVR_Begin
 	mov r0, #2
@@ -295,7 +295,7 @@ _037F83B8:
 	mov r4, #0
 _037F842C:
 	bl sub_037F8478
-	bl sub_037FDDB4
+	bl OS_IsResetOccurred
 	cmp r0, #0
 	beq _037F8448
 	mov r0, r4
@@ -303,7 +303,7 @@ _037F842C:
 	bl OS_ResetSystem
 _037F8448:
 	bl CTRDG_CheckPullOut_Polling
-	bl sub_038036BC
+	bl CARD_CheckPullOut_Polling
 	b _037F842C
 	.align 2, 0
 _037F8454: .word 0x0000FFFF
@@ -356,7 +356,7 @@ VBlankIntr: ; 0x037F84BC
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _037F84D4
-	bl sub_038050FC
+	bl PM_SelfBlinkProc
 _037F84D4:
 	ldmia sp!, {r3, lr}
 	bx lr
@@ -388,7 +388,7 @@ _037F8508:
 	bl ExecuteMessage
 _037F852C:
 	mov r0, r4
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	ldrh r1, [r8, #0x10]
 	strh r1, [r8, #0x12]
 	mov r1, r1, lsl #1
@@ -428,7 +428,7 @@ AddTask: ; 0x037F8598
 	ldr r0, _037F864C ; =0x01000010
 	mov r6, r1
 	add r5, r4, #0xbc
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	add r2, r5, r6, lsl #3
 	ldrh r1, [r2, #2]
 	mov ip, r6, lsl #3
@@ -479,7 +479,7 @@ DeleteTask: ; 0x037F8650
 	mov r5, r0
 	ldr r0, _037F86C0 ; =0x01000010
 	ldr r4, [r1]
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	mov lr, r5, lsl #1
 	ldrh r5, [r4, lr]
 	ldr r2, _037F86C4 ; =0x0000FFFF
@@ -554,7 +554,7 @@ NewHeapBuf: ; 0x037F873C
 	mov r5, r0
 	mov r0, #0x1000000
 	mov r4, r1
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	ldrh r1, [r5, #8]
 	cmp r1, #0
 	mvneq r1, #0
@@ -597,7 +597,7 @@ DeleteHeapBuf: ; 0x037F87AC
 	movne r0, #2
 	bne _037F8860
 	mov r0, #0x1000000
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	ldrh r1, [r5, #8]
 	sub r1, r1, #1
 	strh r1, [r5, #8]
@@ -738,7 +738,7 @@ MoveHeapBuf: ; 0x037F8988
 	movne r0, #1
 	bne _037F89E8
 	mov r0, #0x1000000
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	mov r5, r0
 	mov r0, r4
 	mov r1, r6
@@ -775,7 +775,7 @@ AddHeapBuf: ; 0x037F89F4
 	movne r0, #2
 	bne _037F8A74
 	mov r0, #0x1000000
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	ldrh r1, [r5, #8]
 	cmp r1, #0
 	mvneq r1, #0
@@ -1050,8 +1050,8 @@ _037F8DD4:
 _037F8DDC: .word 0x0380FFF4
 	arm_func_end SendMessageToWmDirect
 
-	arm_func_start sub_037F8DE0
-sub_037F8DE0: ; 0x037F8DE0
+	arm_func_start WStart
+WStart: ; 0x037F8DE0
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #8
 	ldr r0, _037F914C ; =0x0380FFF4
@@ -1300,7 +1300,7 @@ _037F9188: .word 0x00000581
 _037F918C: .word 0x00000181
 _037F9190: .word 0x048080E0
 _037F9194: .word 0x04808048
-	arm_func_end sub_037F8DE0
+	arm_func_end WStart
 
 	arm_func_start WStop
 WStop: ; 0x037F9198
@@ -1389,7 +1389,7 @@ _037F92A8:
 _037F92B8:
 	ldr r1, _037F92D8 ; =WIntervalTimer
 	mov r0, #0x64
-	bl sub_027EA9BC
+	bl SetupPeriodicTimeOut
 _037F92C4:
 	strh r5, [r4, #8]
 _037F92C8:
@@ -2474,7 +2474,7 @@ _037FA1B0:
 	mov r0, r0, lsl #0x10
 	ldr r1, _037FA218 ; =MacBugTxMp
 	mov r0, r0, lsr #0x10
-	bl sub_027EAB5C
+	bl SetupUsTimeOut
 	ldr r0, _037FA210 ; =0x0380FFF4
 	ldr r0, [r0]
 	add r0, r0, #0x400
@@ -2803,7 +2803,7 @@ _037FA65C: .word 0x0380FFF4
 MacBugTxMp: ; 0x037FA660
 	stmdb sp!, {r4, lr}
 	mov r0, #0x1000000
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	ldr r2, _037FA6C0 ; =0x04808210
 	mov r1, #0x1000
 	ldrh r3, [r2]
@@ -3152,7 +3152,7 @@ _037FAB08:
 	cmp r0, #0x80
 	bne _037FAC30
 	mov r0, r8
-	bl sub_027F2840
+	bl RxBeaconFrame
 	b _037FAC30
 _037FAB20:
 	ldrh r0, [r8, #0x14]
@@ -3733,8 +3733,8 @@ _037FB31C:
 _037FB328: .word 0x0480819C
 	arm_func_end WaitLoop_Rxpe
 
-	arm_func_start sub_037FB32C
-sub_037FB32C: ; 0x037FB32C
+	arm_func_start WaitLoop_Waitus
+WaitLoop_Waitus: ; 0x037FB32C
 	stmdb sp!, {r3, r4, r5, lr}
 	sub sp, sp, #8
 	ldr r2, _037FB3AC ; =0x000082EA
@@ -3771,7 +3771,7 @@ _037FB394:
 	.align 2, 0
 _037FB3AC: .word 0x000082EA
 _037FB3B0: .word 0x0380FFF4
-	arm_func_end sub_037FB32C
+	arm_func_end WaitLoop_Waitus
 
 	arm_func_start WaitLoop_ClrAid
 WaitLoop_ClrAid: ; 0x037FB3B4
@@ -3847,8 +3847,8 @@ _037FB474:
 _037FB484: .word 0x04808180
 	arm_func_end WaitLoop_RfAccess
 
-	arm_func_start HardwareInterrupt
-HardwareInterrupt: ; 0x037FB488
+	arm_func_start OS_IrqHandler
+OS_IrqHandler: ; 0x037FB488
 	stmdb sp!, {lr}
 	mov ip, #0x4000000
 	add ip, ip, #0x210
@@ -3879,15 +3879,15 @@ _037FB4D4:
 	str r2, [ip, #4]
 	ldr r1, _037FB4EC ; =_038074F4
 	ldr r0, [r1, r0, lsl #2]
-	ldr lr, _037FB4F0 ; =ReturnFromInterrupt
+	ldr lr, _037FB4F0 ; =OS_IrqHandler_ThreadSwitch
 	bx r0
 	.align 2, 0
 _037FB4EC: .word _038074F4
-_037FB4F0: .word ReturnFromInterrupt
-	arm_func_end HardwareInterrupt
+_037FB4F0: .word OS_IrqHandler_ThreadSwitch
+	arm_func_end OS_IrqHandler
 
-	arm_func_start ReturnFromInterrupt
-ReturnFromInterrupt: ; 0x037FB4F4
+	arm_func_start OS_IrqHandler_ThreadSwitch
+OS_IrqHandler_ThreadSwitch: ; 0x037FB4F4
 	ldr ip, _037FB630 ; =_03807608
 	mov r3, #0
 	ldr ip, [ip]
@@ -3985,15 +3985,15 @@ _037FB5DC:
 	.align 2, 0
 _037FB630: .word _03807608
 _037FB634: .word _038076A4
-	arm_func_end ReturnFromInterrupt
+	arm_func_end OS_IrqHandler_ThreadSwitch
 
 	arm_func_start sub_037FB638
 sub_037FB638: ; 0x037FB638
 	bx lr
 	arm_func_end sub_037FB638
 
-	arm_func_start AudioInterrupt
-AudioInterrupt: ; 0x037FB63C
+	arm_func_start OSi_IrqCallback
+OSi_IrqCallback: ; 0x037FB63C
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r1, #0xc
 	mul r5, r0, r1
@@ -4022,7 +4022,7 @@ _037FB684:
 	cmp r0, #0
 	bne _037FB6AC
 	mov r0, r4
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 _037FB6AC:
 	ldmia sp!, {r3, r4, r5, lr}
 	bx lr
@@ -4032,78 +4032,78 @@ _037FB6B8: .word _038074E0
 _037FB6BC: .word _03807618
 _037FB6C0: .word 0x0380FFF8
 _037FB6C4: .word _03807614
-	arm_func_end AudioInterrupt
+	arm_func_end OSi_IrqCallback
 
 	arm_func_start sub_037FB6C8
 sub_037FB6C8: ; 0x037FB6C8
-	ldr ip, _037FB6D4 ; =AudioInterrupt
+	ldr ip, _037FB6D4 ; =OSi_IrqCallback
 	mov r0, #0
 	bx ip
 	.align 2, 0
-_037FB6D4: .word AudioInterrupt
+_037FB6D4: .word OSi_IrqCallback
 	arm_func_end sub_037FB6C8
 
 	arm_func_start sub_037FB6D8
 sub_037FB6D8: ; 0x037FB6D8
-	ldr ip, _037FB6E4 ; =AudioInterrupt
+	ldr ip, _037FB6E4 ; =OSi_IrqCallback
 	mov r0, #1
 	bx ip
 	.align 2, 0
-_037FB6E4: .word AudioInterrupt
+_037FB6E4: .word OSi_IrqCallback
 	arm_func_end sub_037FB6D8
 
 	arm_func_start sub_037FB6E8
 sub_037FB6E8: ; 0x037FB6E8
-	ldr ip, _037FB6F4 ; =AudioInterrupt
+	ldr ip, _037FB6F4 ; =OSi_IrqCallback
 	mov r0, #2
 	bx ip
 	.align 2, 0
-_037FB6F4: .word AudioInterrupt
+_037FB6F4: .word OSi_IrqCallback
 	arm_func_end sub_037FB6E8
 
 	arm_func_start sub_037FB6F8
 sub_037FB6F8: ; 0x037FB6F8
-	ldr ip, _037FB704 ; =AudioInterrupt
+	ldr ip, _037FB704 ; =OSi_IrqCallback
 	mov r0, #3
 	bx ip
 	.align 2, 0
-_037FB704: .word AudioInterrupt
+_037FB704: .word OSi_IrqCallback
 	arm_func_end sub_037FB6F8
 
 	arm_func_start sub_037FB708
 sub_037FB708: ; 0x037FB708
-	ldr ip, _037FB714 ; =AudioInterrupt
+	ldr ip, _037FB714 ; =OSi_IrqCallback
 	mov r0, #4
 	bx ip
 	.align 2, 0
-_037FB714: .word AudioInterrupt
+_037FB714: .word OSi_IrqCallback
 	arm_func_end sub_037FB708
 
 	arm_func_start sub_037FB718
 sub_037FB718: ; 0x037FB718
-	ldr ip, _037FB724 ; =AudioInterrupt
+	ldr ip, _037FB724 ; =OSi_IrqCallback
 	mov r0, #5
 	bx ip
 	.align 2, 0
-_037FB724: .word AudioInterrupt
+_037FB724: .word OSi_IrqCallback
 	arm_func_end sub_037FB718
 
 	arm_func_start sub_037FB728
 sub_037FB728: ; 0x037FB728
-	ldr ip, _037FB734 ; =AudioInterrupt
+	ldr ip, _037FB734 ; =OSi_IrqCallback
 	mov r0, #6
 	bx ip
 	.align 2, 0
-_037FB734: .word AudioInterrupt
+_037FB734: .word OSi_IrqCallback
 	arm_func_end sub_037FB728
 
 	arm_func_start sub_037FB738
 sub_037FB738: ; 0x037FB738
-	ldr ip, _037FB744 ; =AudioInterrupt
+	ldr ip, _037FB744 ; =OSi_IrqCallback
 	mov r0, #7
 	bx ip
 	.align 2, 0
-_037FB744: .word AudioInterrupt
+_037FB744: .word OSi_IrqCallback
 	arm_func_end sub_037FB738
 
 	arm_func_start OSi_IrqVBlank
@@ -4223,7 +4223,7 @@ _037FB8A0: .word _03807644
 OS_SetIrqMask: ; 0x037FB8A4
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl ClearImeFlag
+	bl OS_DisableIrq
 	ldr r1, _037FB8D4 ; =0x04000210
 	ldr r3, [r1]
 	sub r2, r1, #8
@@ -4237,8 +4237,8 @@ OS_SetIrqMask: ; 0x037FB8A4
 _037FB8D4: .word 0x04000210
 	arm_func_end OS_SetIrqMask
 
-	arm_func_start ClearImeFlag
-ClearImeFlag: ; 0x037FB8D8
+	arm_func_start OS_DisableIrq
+OS_DisableIrq: ; 0x037FB8D8
 	ldr r2, _037FB8EC ; =0x04000208
 	mov r1, #0
 	ldrh r0, [r2]
@@ -4246,13 +4246,13 @@ ClearImeFlag: ; 0x037FB8D8
 	bx lr
 	.align 2, 0
 _037FB8EC: .word 0x04000208
-	arm_func_end ClearImeFlag
+	arm_func_end OS_DisableIrq
 
 	arm_func_start OS_EnableIrqMask
 OS_EnableIrqMask: ; 0x037FB8F0
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl ClearImeFlag
+	bl OS_DisableIrq
 	ldr ip, _037FB924 ; =0x04000210
 	ldr r3, [ip]
 	sub r2, ip, #8
@@ -4267,11 +4267,11 @@ OS_EnableIrqMask: ; 0x037FB8F0
 _037FB924: .word 0x04000210
 	arm_func_end OS_EnableIrqMask
 
-	arm_func_start ClearIeFlag
-ClearIeFlag: ; 0x037FB928
+	arm_func_start OS_DisableIrqMask
+OS_DisableIrqMask: ; 0x037FB928
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl ClearImeFlag
+	bl OS_DisableIrq
 	ldr ip, _037FB960 ; =0x04000210
 	mvn r1, r4
 	ldr r3, [ip]
@@ -4285,13 +4285,13 @@ ClearIeFlag: ; 0x037FB928
 	bx lr
 	.align 2, 0
 _037FB960: .word 0x04000210
-	arm_func_end ClearIeFlag
+	arm_func_end OS_DisableIrqMask
 
 	arm_func_start OS_ResetRequestIrqMask
 OS_ResetRequestIrqMask: ; 0x037FB964
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl ClearImeFlag
+	bl OS_DisableIrq
 	ldr r1, _037FB994 ; =0x04000214
 	ldr r3, [r1]
 	sub r2, r1, #0xc
@@ -4543,8 +4543,8 @@ sub_037FBBF4: ; 0x037FBBF4
 	bx lr
 	arm_func_end sub_037FBBF4
 
-	arm_func_start sub_037FBBFC
-sub_037FBBFC: ; 0x037FBBFC
+	arm_func_start OS_GetLockID
+OS_GetLockID: ; 0x037FBBFC
 	ldr r3, _037FBC9C ; =0x027FFFB8
 	ldr r1, [r3]
 	mov r2, #0
@@ -4597,10 +4597,10 @@ _037FBC80:
 	.align 2, 0
 _037FBC9C: .word 0x027FFFB8
 _037FBCA0: .word 0xFFFFFFFD
-	arm_func_end sub_037FBBFC
+	arm_func_end OS_GetLockID
 
-	arm_func_start sub_037FBCA4
-sub_037FBCA4: ; 0x037FBCA4
+	arm_func_start OS_ReleaseLockID
+OS_ReleaseLockID: ; 0x037FBCA4
 	ldr r3, _037FBCE8 ; =0x027FFFB8
 	cmp r0, #0xa0
 	bpl _037FBCB4
@@ -4626,7 +4626,7 @@ _037FBCD0:
 	bx lr
 	.align 2, 0
 _037FBCE8: .word 0x027FFFB8
-	arm_func_end sub_037FBCA4
+	arm_func_end OS_ReleaseLockID
 
 	arm_func_start OSi_InsertLinkToQueue
 OSi_InsertLinkToQueue: ; 0x037FBCEC
@@ -4833,8 +4833,8 @@ _037FBF5C: .word _03807680
 _037FBF60: .word _038076A4
 	arm_func_end OSi_RescheduleThread
 
-	arm_func_start sub_037FBF64
-sub_037FBF64: ; 0x037FBF64
+	arm_func_start OS_InitThread
+OS_InitThread: ; 0x037FBF64
 	stmdb sp!, {r3, lr}
 	ldr r0, _037FC028 ; =_03807680
 	ldr r1, [r0, #0xc]
@@ -4897,7 +4897,7 @@ _037FC044: .word 0xD73BFDF7
 _037FC048: .word 0xFBDD37BB
 _037FC04C: .word _038076A4
 _037FC050: .word 0x027FFFA4
-	arm_func_end sub_037FBF64
+	arm_func_end OS_InitThread
 
 	arm_func_start OS_CreateThread
 OS_CreateThread: ; 0x037FC054
@@ -4937,7 +4937,7 @@ OS_CreateThread: ; 0x037FC054
 	str ip, [r8, #0x84]
 	mov r0, r8
 	str ip, [r8, #0x80]
-	bl sub_037FC5C8
+	bl OS_InitContext
 	ldr r2, _037FC158 ; =OS_ExitThread
 	str r7, [r8, #4]
 	str r2, [r8, #0x3c]
@@ -4994,7 +4994,7 @@ OSi_ExitThread_ArgSpecified: ; 0x037FC180
 	cmp r2, #0
 	beq _037FC1C8
 	ldr r1, _037FC1DC ; =OSi_ExitThread
-	bl sub_037FC5C8
+	bl OS_InitContext
 	str r4, [r5, #4]
 	ldr r1, [r5]
 	mov r0, r5
@@ -5225,8 +5225,8 @@ _037FC460: .word _03807680
 _037FC464: .word _038076B4
 	arm_func_end OS_SetThreadPriority
 
-	arm_func_start sub_037FC468
-sub_037FC468: ; 0x037FC468
+	arm_func_start OS_Sleep
+OS_Sleep: ; 0x037FC468
 	stmdb sp!, {r4, r5, lr}
 	sub sp, sp, #0x34
 	mov r4, r0
@@ -5271,7 +5271,7 @@ _037FC4E0:
 _037FC500: .word _03807680
 _037FC504: .word 0x000082EA
 _037FC508: .word OSi_SleepAlarmCallback
-	arm_func_end sub_037FC468
+	arm_func_end OS_Sleep
 
 	arm_func_start OSi_SleepAlarmCallback
 OSi_SleepAlarmCallback: ; 0x037FC50C
@@ -5340,8 +5340,8 @@ OS_EnableScheduler: ; 0x037FC590
 _037FC5C4: .word _03807680
 	arm_func_end OS_EnableScheduler
 
-	arm_func_start sub_037FC5C8
-sub_037FC5C8: ; 0x037FC5C8
+	arm_func_start OS_InitContext
+OS_InitContext: ; 0x037FC5C8
 	add r1, r1, #4
 	str r1, [r0, #0x40]
 	str r2, [r0, #0x44]
@@ -5381,7 +5381,7 @@ _037FC608:
 	str r1, [r0, #0x34]
 	str r1, [r0, #0x3c]
 	bx lr
-	arm_func_end sub_037FC5C8
+	arm_func_end OS_InitContext
 
 	arm_func_start OS_SaveContext
 OS_SaveContext: ; 0x037FC64C
@@ -5692,7 +5692,7 @@ OS_Init: ; 0x037FC9EC
 	bl OS_InitIrqTable
 	bl OS_InitTick
 	bl OS_InitAlarm
-	bl sub_037FBF64
+	bl OS_InitThread
 	bl OS_InitReset
 	bl CTRDG_Init
 	ldmia sp!, {r3, lr}
@@ -5724,7 +5724,7 @@ _037FCA54: .word _038077FC
 OS_InitArenaHiAndLo: ; 0x037FCA58
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl sub_037FCABC
+	bl OS_GetInitArenaHi
 	mov r1, r4, lsl #2
 	add r1, r1, #0x2700000
 	add r1, r1, #0xff000
@@ -5757,8 +5757,8 @@ sub_037FCAA8: ; 0x037FCAA8
 	bx lr
 	arm_func_end sub_037FCAA8
 
-	arm_func_start sub_037FCABC
-sub_037FCABC: ; 0x037FCABC
+	arm_func_start OS_GetInitArenaHi
+OS_GetInitArenaHi: ; 0x037FCABC
 	cmp r0, #1
 	beq _037FCAD8
 	cmp r0, #7
@@ -5795,7 +5795,7 @@ _037FCB28: .word 0x00000400
 _037FCB2C: .word 0x0380FF80
 _037FCB30: .word SDK_WRAM_ARENA_LO
 _037FCB34: .word 0x00000400
-	arm_func_end sub_037FCABC
+	arm_func_end OS_GetInitArenaHi
 
 	arm_func_start OS_GetInitArenaLo
 OS_GetInitArenaLo: ; 0x037FCB38
@@ -6296,14 +6296,14 @@ _037FD19C: .word 0x04000102
 _037FD1A0: .word OSi_CountUpTick
 	arm_func_end OS_InitTick
 
-	arm_func_start sub_037FD1A4
-sub_037FD1A4: ; 0x037FD1A4
+	arm_func_start OS_IsTickAvailable
+OS_IsTickAvailable: ; 0x037FD1A4
 	ldr r0, _037FD1B0 ; =_03807828
 	ldrh r0, [r0]
 	bx lr
 	.align 2, 0
 _037FD1B0: .word _03807828
-	arm_func_end sub_037FD1A4
+	arm_func_end OS_IsTickAvailable
 
 	arm_func_start OSi_CountUpTick
 OSi_CountUpTick: ; 0x037FD1B4
@@ -6337,8 +6337,8 @@ _037FD214: .word OSi_EnterTimerCallback
 _037FD218: .word OSi_CountUpTick
 	arm_func_end OSi_CountUpTick
 
-	arm_func_start GetCurrentPlaybackTime
-GetCurrentPlaybackTime: ; 0x037FD21C
+	arm_func_start OS_GetTick
+OS_GetTick: ; 0x037FD21C
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	bl OS_DisableInterrupts
@@ -6382,13 +6382,13 @@ _037FD288:
 _037FD2B4: .word 0x04000100
 _037FD2B8: .word _03807828
 _037FD2BC: .word 0x0000FFFF
-	arm_func_end GetCurrentPlaybackTime
+	arm_func_end OS_GetTick
 
 	arm_func_start OSi_SetTimer
 OSi_SetTimer: ; 0x037FD2C0
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r4, r0
-	bl GetCurrentPlaybackTime
+	bl OS_GetTick
 	ldr r3, _037FD33C ; =0x04000106
 	mov r2, #0
 	strh r2, [r3]
@@ -6396,7 +6396,7 @@ OSi_SetTimer: ; 0x037FD2C0
 	ldr r3, [r4, #0x10]
 	subs r5, ip, r0
 	sbc r4, r3, r1
-	ldr r1, _037FD340 ; =sub_037FD648
+	ldr r1, _037FD340 ; =OSi_AlarmHandler
 	mov r0, #1
 	bl OSi_EnterTimerCallback
 	subs r0, r5, #0
@@ -6420,7 +6420,7 @@ _037FD31C:
 	bx lr
 	.align 2, 0
 _037FD33C: .word 0x04000106
-_037FD340: .word sub_037FD648
+_037FD340: .word OSi_AlarmHandler
 _037FD344: .word 0x0000FFFE
 _037FD348: .word 0x04000104
 	arm_func_end OSi_SetTimer
@@ -6440,7 +6440,7 @@ OS_InitAlarm: ; 0x037FD34C
 	str r2, [r1, #4]
 	mov r0, #0x10
 	str r2, [r1, #8]
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 _037FD384:
 	ldmia sp!, {r3, lr}
 	bx lr
@@ -6476,7 +6476,7 @@ OSi_InsertAlarm: ; 0x037FD3B0
 	mov r6, r2
 	cmpeq r3, #0
 	beq _037FD424
-	bl GetCurrentPlaybackTime
+	bl OS_GetTick
 	ldr r6, [r8, #0x28]
 	ldr r7, [r8, #0x24]
 	cmp r6, r1
@@ -6572,7 +6572,7 @@ _037FD504:
 	ldr r1, [sp, #0x18]
 	mov r7, r0
 	str r1, [r6, #4]
-	bl GetCurrentPlaybackTime
+	bl OS_GetTick
 	adds r3, r5, r0
 	adc r2, r4, r1
 	mov r0, r6
@@ -6661,13 +6661,13 @@ _037FD63C:
 _037FD644: .word _03807838
 	arm_func_end OS_CancelAlarm
 
-	arm_func_start sub_037FD648
-sub_037FD648: ; 0x037FD648
+	arm_func_start OSi_AlarmHandler
+OSi_AlarmHandler: ; 0x037FD648
 	stmdb sp!, {r0, lr}
 	bl OSi_ArrangeTimer
 	ldmia sp!, {r0, lr}
 	bx lr
-	arm_func_end sub_037FD648
+	arm_func_end OSi_AlarmHandler
 
 	arm_func_start OSi_ArrangeTimer
 OSi_ArrangeTimer: ; 0x037FD658
@@ -6676,12 +6676,12 @@ OSi_ArrangeTimer: ; 0x037FD658
 	mov r2, #0
 	mov r0, #0x10
 	strh r2, [r1]
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	ldr r1, _037FD744 ; =0x0380FFF8
 	ldr r0, [r1]
 	orr r0, r0, #0x10
 	str r0, [r1]
-	bl GetCurrentPlaybackTime
+	bl OS_GetTick
 	ldr r2, _037FD748 ; =_03807838
 	ldr r4, [r2, #4]
 	cmp r4, #0
@@ -6752,7 +6752,7 @@ OS_InitVAlarm: ; 0x037FD74C
 	str r2, [r1, #0xc]
 	mov r0, #4
 	str r2, [r1, #0x10]
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	ldr r0, _037FD794 ; =_03807844
 	mov r1, #0
 	str r1, [r0, #8]
@@ -6843,14 +6843,14 @@ OSi_DetachVAlarm: ; 0x037FD84C
 _037FD880: .word _03807844
 	arm_func_end OSi_DetachVAlarm
 
-	arm_func_start sub_037FD884
-sub_037FD884: ; 0x037FD884
+	arm_func_start OS_CreateVAlarm
+OS_CreateVAlarm: ; 0x037FD884
 	mov r1, #0
 	str r1, [r0]
 	str r1, [r0, #8]
 	str r1, [r0, #0x20]
 	bx lr
-	arm_func_end sub_037FD884
+	arm_func_end OS_CreateVAlarm
 
 	arm_func_start OS_SetVAlarm
 OS_SetVAlarm: ; 0x037FD898
@@ -7047,7 +7047,7 @@ _037FDAF4: .word _03807844
 OSi_VAlarmHandler: ; 0x037FDAF8
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov r0, #4
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	ldr r2, _037FDC98 ; =0x04000004
 	ldr r1, _037FDC9C ; =0x0380FFF8
 	ldrh r0, [r2]
@@ -7114,7 +7114,7 @@ _037FDBD4:
 	cmpeq r0, sb
 	bne _037FDC90
 	mov r0, #4
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	ldrh r1, [r7]
 	mov r0, #4
 	bic r1, r1, #0x20
@@ -7273,14 +7273,14 @@ _037FDDAC: .word _03807858
 _037FDDB0: .word OSi_CommonCallback
 	arm_func_end OS_InitReset
 
-	arm_func_start sub_037FDDB4
-sub_037FDDB4: ; 0x037FDDB4
+	arm_func_start OS_IsResetOccurred
+OS_IsResetOccurred: ; 0x037FDDB4
 	ldr r0, _037FDDC0 ; =_03807858
 	ldrh r0, [r0, #2]
 	bx lr
 	.align 2, 0
 _037FDDC0: .word _03807858
-	arm_func_end sub_037FDDB4
+	arm_func_end OS_IsResetOccurred
 
 	arm_func_start OSi_CommonCallback
 OSi_CommonCallback: ; 0x037FDDC4
@@ -7439,8 +7439,8 @@ _037FDF94:
 	bx lr
 	arm_func_end sub_037FDF74
 
-	arm_func_start sub_037FDF9C
-sub_037FDF9C: ; 0x037FDF9C
+	arm_func_start MIi_CpuCopy16
+MIi_CpuCopy16: ; 0x037FDF9C
 	mov ip, #0
 _037FDFA0:
 	cmp ip, r2
@@ -7461,7 +7461,7 @@ _037FDFC4:
 _037FDFC8:
 	blt _037FDFA0
 	bx lr
-	arm_func_end sub_037FDF9C
+	arm_func_end MIi_CpuCopy16
 
 	arm_func_start sub_037FDFD0
 sub_037FDFD0: ; 0x037FDFD0
@@ -7496,8 +7496,8 @@ _037FE00C:
 	bx lr
 	arm_func_end sub_037FDFEC
 
-	arm_func_start sub_037FE014
-sub_037FE014: ; 0x037FE014
+	arm_func_start MIi_CpuClearFast
+MIi_CpuClearFast: ; 0x037FE014
 	stmdb sp!, {r4, r5, r6, r7, r8, sb}
 	add sb, r1, r2
 	mov ip, r2, lsr #5
@@ -7527,10 +7527,10 @@ _037FE064:
 	blt _037FE054
 	ldmia sp!, {r4, r5, r6, r7, r8, sb}
 	bx lr
-	arm_func_end sub_037FE014
+	arm_func_end MIi_CpuClearFast
 
-	arm_func_start sub_037FE070
-sub_037FE070: ; 0x037FE070
+	arm_func_start MI_CpuFill8
+MI_CpuFill8: ; 0x037FE070
 	cmp r2, #0
 	beq _037FE07C
 	b _037FE080
@@ -7590,10 +7590,10 @@ _037FE114:
 	orr r1, r1, r3
 	strh r1, [r0]
 	bx lr
-	arm_func_end sub_037FE070
+	arm_func_end MI_CpuFill8
 
-	arm_func_start sub_037FE12C
-sub_037FE12C: ; 0x037FE12C
+	arm_func_start MI_CpuCopy8
+MI_CpuCopy8: ; 0x037FE12C
 	cmp r2, #0
 	beq _037FE138
 	b _037FE13C
@@ -7717,7 +7717,7 @@ _037FE290:
 	orr r0, r2, r0
 	strh r0, [r1]
 	bx lr
-	arm_func_end sub_037FE12C
+	arm_func_end MI_CpuCopy8
 
 	arm_func_start sub_037FE2AC
 sub_037FE2AC: ; 0x037FE2AC
@@ -7976,11 +7976,11 @@ sub_037FE5A8: ; 0x037FE5A8
 _037FE5BC: .word EXIi_SetBitRcnt0L
 	arm_func_end sub_037FE5A8
 
-	arm_func_start sub_037FE5C0
-sub_037FE5C0: ; 0x037FE5C0
+	arm_func_start PAD_InitXYButton
+PAD_InitXYButton: ; 0x037FE5C0
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
-	bl sub_037FD1A4
+	bl OS_IsTickAvailable
 	cmp r0, #0
 	beq _037FE5E0
 	bl sub_037FD390
@@ -7997,7 +7997,7 @@ _037FE5E8:
 	bne _037FE640
 	ldr r0, _037FE650 ; =_038078E4
 	bl sub_037FD3A0
-	bl GetCurrentPlaybackTime
+	bl OS_GetTick
 	ldr r2, _037FE654 ; =PADi_XYButton_Callback
 	ldr r3, _037FE658 ; =0x0000082E
 	str r2, [sp, #4]
@@ -8021,7 +8021,7 @@ _037FE64C: .word _038078E0
 _037FE650: .word _038078E4
 _037FE654: .word PADi_XYButton_Callback
 _037FE658: .word 0x0000082E
-	arm_func_end sub_037FE5C0
+	arm_func_end PAD_InitXYButton
 
 	arm_func_start PADi_XYButton_Callback
 PADi_XYButton_Callback: ; 0x037FE65C
@@ -8378,15 +8378,15 @@ _037FEAB8: .word _03807924
 _037FEABC: .word 0x0000FFF5
 	arm_func_end SND_SetChannelVolume
 
-	arm_func_start sub_037FEAC0
-sub_037FEAC0: ; 0x037FEAC0
+	arm_func_start SND_SetChannelTimer
+SND_SetChannelTimer: ; 0x037FEAC0
 	mov r0, r0, lsl #4
 	add r0, r0, #0x4000000
 	rsb r1, r1, #0x10000
 	add r0, r0, #0x400
 	strh r1, [r0, #8]
 	bx lr
-	arm_func_end sub_037FEAC0
+	arm_func_end SND_SetChannelTimer
 
 	arm_func_start SND_SetChannelPan
 SND_SetChannelPan: ; 0x037FEAD8
@@ -8424,8 +8424,8 @@ _037FEB48: .word 0x0000FFF5
 _037FEB4C: .word _03807924
 	arm_func_end SND_SetChannelPan
 
-	arm_func_start sub_037FEB50
-sub_037FEB50: ; 0x037FEB50
+	arm_func_start SND_IsChannelActive
+SND_IsChannelActive: ; 0x037FEB50
 	mov r0, r0, lsl #4
 	add r0, r0, #0x4000000
 	ldrb r0, [r0, #0x403]
@@ -8433,7 +8433,7 @@ sub_037FEB50: ; 0x037FEB50
 	movne r0, #1
 	moveq r0, #0
 	bx lr
-	arm_func_end sub_037FEB50
+	arm_func_end SND_IsChannelActive
 
 	arm_func_start SND_SetMasterPan
 SND_SetMasterPan: ; 0x037FEB6C
@@ -8468,13 +8468,13 @@ _037FEBC8: .word _03807558
 _037FEBCC: .word _03807914
 	arm_func_end SND_SetMasterPan
 
-	arm_func_start sub_037FEBD0
-sub_037FEBD0: ; 0x037FEBD0
+	arm_func_start SND_GetChannelControl
+SND_GetChannelControl: ; 0x037FEBD0
 	mov r0, r0, lsl #4
 	add r0, r0, #0x4000000
 	ldr r0, [r0, #0x400]
 	bx lr
-	arm_func_end sub_037FEBD0
+	arm_func_end SND_GetChannelControl
 
 	arm_func_start SNDi_SetSurroundDecay
 SNDi_SetSurroundDecay: ; 0x037FEBE0
@@ -8766,7 +8766,7 @@ _037FEF60: .word _03807E48
 SND_StartIntervalTimer: ; 0x037FEF64
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
-	bl GetCurrentPlaybackTime
+	bl OS_GetTick
 	ldr r3, _037FEFA8 ; =sub_037FEFEC
 	adds ip, r0, #0x10000
 	str r3, [sp, #4]
@@ -8852,7 +8852,7 @@ SndThread: ; 0x037FF008
 	bl SND_SetOutputSelector
 	mov r0, #0x7f
 	bl sub_037FE7BC
-	bl GetCurrentPlaybackTime
+	bl OS_GetTick
 	ldr r2, _037FF0F4 ; =sub_037FEFEC
 	adds r4, r0, #0x10000
 	str r2, [sp, #4]
@@ -8888,7 +8888,7 @@ _037FF0C4:
 	mov r0, sb
 	bl SND_SeqMain
 	mov r0, sb
-	bl sub_037FF3AC
+	bl SND_ExChannelMain
 	bl SND_UpdateSharedWork
 	bl SND_CalcRandom
 	b _037FF098
@@ -9048,7 +9048,7 @@ _037FF2E4:
 	beq _037FF2F8
 	ldrh r1, [r8, #0x26]
 	mov r0, sb
-	bl sub_037FEAC0
+	bl SND_SetChannelTimer
 _037FF2F8:
 	ldrb r0, [r8, #3]
 	mov r0, r0, lsl #0x18
@@ -9102,8 +9102,8 @@ _037FF390:
 _037FF3A8: .word _03807E70
 	arm_func_end SND_UpdateExChannel
 
-	arm_func_start sub_037FF3AC
-sub_037FF3AC: ; 0x037FF3AC
+	arm_func_start SND_ExChannelMain
+SND_ExChannelMain: ; 0x037FF3AC
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov fp, #0x8000
 	mov sl, r0
@@ -9137,7 +9137,7 @@ _037FF3C0:
 	b _037FF474
 _037FF424:
 	mov r0, r5
-	bl sub_037FEB50
+	bl SND_IsChannelActive
 	cmp r0, #0
 	bne _037FF474
 	ldr r3, [r4, #0x48]
@@ -9361,7 +9361,7 @@ _037FF750: .word _03807E70
 _037FF754: .word _03806FDC
 _037FF758: .word 0xFFFFFD2D
 _037FF75C: .word 0x0000FFFC
-	arm_func_end sub_037FF3AC
+	arm_func_end SND_ExChannelMain
 
 	arm_func_start SND_StartExChannelPcm
 SND_StartExChannelPcm: ; 0x037FF760
@@ -9495,8 +9495,8 @@ SND_SetExChannelAttack: ; 0x037FF8D4
 _037FF8F0: .word _038071F0
 	arm_func_end SND_SetExChannelAttack
 
-	arm_func_start sub_037FF8F4
-sub_037FF8F4: ; 0x037FF8F4
+	arm_func_start SND_SetExChannelDecay
+SND_SetExChannelDecay: ; 0x037FF8F4
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	mov r0, r1
@@ -9504,16 +9504,16 @@ sub_037FF8F4: ; 0x037FF8F4
 	strh r0, [r4, #0x1e]
 	ldmia sp!, {r4, lr}
 	bx lr
-	arm_func_end sub_037FF8F4
+	arm_func_end SND_SetExChannelDecay
 
-	arm_func_start sub_037FF910
-sub_037FF910: ; 0x037FF910
+	arm_func_start SND_SetExChannelSustain
+SND_SetExChannelSustain: ; 0x037FF910
 	strb r1, [r0, #0x1d]
 	bx lr
-	arm_func_end sub_037FF910
+	arm_func_end SND_SetExChannelSustain
 
-	arm_func_start sub_037FF918
-sub_037FF918: ; 0x037FF918
+	arm_func_start SND_SetExChannelRelease
+SND_SetExChannelRelease: ; 0x037FF918
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	mov r0, r1
@@ -9521,22 +9521,22 @@ sub_037FF918: ; 0x037FF918
 	strh r0, [r4, #0x20]
 	ldmia sp!, {r4, lr}
 	bx lr
-	arm_func_end sub_037FF918
+	arm_func_end SND_SetExChannelRelease
 
-	arm_func_start sub_037FF934
-sub_037FF934: ; 0x037FF934
+	arm_func_start SND_ReleaseExChannel
+SND_ReleaseExChannel: ; 0x037FF934
 	mov r1, #3
 	strb r1, [r0, #2]
 	bx lr
-	arm_func_end sub_037FF934
+	arm_func_end SND_ReleaseExChannel
 
-	arm_func_start sub_037FF940
-sub_037FF940: ; 0x037FF940
+	arm_func_start SND_IsExChannelActive
+SND_IsExChannelActive: ; 0x037FF940
 	ldrb r0, [r0, #3]
 	mov r0, r0, lsl #0x1f
 	mov r0, r0, lsr #0x1f
 	bx lr
-	arm_func_end sub_037FF940
+	arm_func_end SND_IsExChannelActive
 
 	arm_func_start SND_AllocExChannel
 SND_AllocExChannel: ; 0x037FF950
@@ -9665,14 +9665,14 @@ _037FFB14: .word _03807E70
 _037FFB18: .word 0x0000FFFF
 	arm_func_end SND_AllocExChannel
 
-	arm_func_start sub_037FFB1C
-sub_037FFB1C: ; 0x037FFB1C
+	arm_func_start SND_FreeExChannel
+SND_FreeExChannel: ; 0x037FFB1C
 	cmp r0, #0
 	movne r1, #0
 	strne r1, [r0, #0x48]
 	strne r1, [r0, #0x4c]
 	bx lr
-	arm_func_end sub_037FFB1C
+	arm_func_end SND_FreeExChannel
 
 	arm_func_start SND_StopUnlockedChannel
 SND_StopUnlockedChannel: ; 0x037FFB30
@@ -9706,7 +9706,7 @@ _037FFB8C:
 	bl SND_StopChannel
 	strb r5, [r8, #0x22]
 	mov r0, r8
-	bl sub_037FFB1C
+	bl SND_FreeExChannel
 	ldrb r0, [r8, #3]
 	bic r1, r0, #0xf8
 	and r0, r1, #0xff
@@ -9762,7 +9762,7 @@ _037FFC44:
 	bl SND_StopChannel
 	strb fp, [r6, #0x22]
 	mov r0, r6
-	bl sub_037FFB1C
+	bl SND_FreeExChannel
 	ldrb r0, [r6, #3]
 	bic r0, r0, #0xf8
 	strb r0, [r6, #3]
@@ -9813,8 +9813,8 @@ SND_UnlockChannel: ; 0x037FFCC0
 _037FFCF4: .word _03807E48
 	arm_func_end SND_UnlockChannel
 
-	arm_func_start sub_037FFCF8
-sub_037FFCF8: ; 0x037FFCF8
+	arm_func_start SND_GetLockedChannel
+SND_GetLockedChannel: ; 0x037FFCF8
 	tst r0, #1
 	ldrne r0, _037FFD10 ; =_03807E48
 	ldrne r0, [r0]
@@ -9823,7 +9823,7 @@ sub_037FFCF8: ; 0x037FFCF8
 	bx lr
 	.align 2, 0
 _037FFD10: .word _03807E48
-	arm_func_end sub_037FFCF8
+	arm_func_end SND_GetLockedChannel
 
 	arm_func_start SND_InvalidateWave
 SND_InvalidateWave: ; 0x037FFD14
@@ -10089,7 +10089,7 @@ _03800048:
 	beq _03800068
 	mov r1, r4
 	mov r2, r7
-	bl sub_03800B98
+	bl UpdateTrackChannel
 _03800068:
 	add r8, r8, #1
 	cmp r8, #0x10
@@ -10183,7 +10183,7 @@ _03800194:
 	ldr r0, _0380028C ; =_038085F0
 	add r6, r0, r4, lsl #6
 	mov r0, r6
-	bl sub_038008F0
+	bl InitTrack
 	str r8, [r6, #0x24]
 	add r0, r8, r7
 	str r0, [r6, #0x28]
@@ -10215,7 +10215,7 @@ _03800210:
 	movs r6, r0
 	bmi _03800248
 	add r0, r4, r6, lsl #6
-	bl sub_038008F0
+	bl InitTrack
 	add r0, r5, r7
 	strb r6, [r0, #8]
 _03800234:
@@ -10774,8 +10774,8 @@ _038008E4:
 	bx lr
 	arm_func_end ReadArg
 
-	arm_func_start sub_038008F0
-sub_038008F0: ; 0x038008F0
+	arm_func_start InitTrack
+InitTrack: ; 0x038008F0
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	mov r0, #0
@@ -10832,15 +10832,15 @@ sub_038008F0: ; 0x038008F0
 	str r0, [r4, #0x3c]
 	ldmia sp!, {r4, lr}
 	bx lr
-	arm_func_end sub_038008F0
+	arm_func_end InitTrack
 
-	arm_func_start sub_038009D0
-sub_038009D0: ; 0x038009D0
+	arm_func_start StartTrack
+StartTrack: ; 0x038009D0
 	str r1, [r0, #0x24]
 	add r1, r1, r2
 	str r1, [r0, #0x28]
 	bx lr
-	arm_func_end sub_038009D0
+	arm_func_end StartTrack
 
 	arm_func_start ReleaseTrackChannelAll
 ReleaseTrackChannelAll: ; 0x038009E0
@@ -10848,25 +10848,25 @@ ReleaseTrackChannelAll: ; 0x038009E0
 	mov r7, r2
 	mov r4, r0
 	mov r2, #0
-	bl sub_03800B98
+	bl UpdateTrackChannel
 	ldr r5, [r4, #0x3c]
 	and r6, r7, #0xff
 	mov r4, #1
 	b _03800A38
 _03800A04:
 	mov r0, r5
-	bl sub_037FF940
+	bl SND_IsExChannelActive
 	cmp r0, #0
 	beq _03800A34
 	cmp r7, #0
 	blt _03800A28
 	mov r0, r5
 	mov r1, r6
-	bl sub_037FF918
+	bl SND_SetExChannelRelease
 _03800A28:
 	mov r0, r5
 	strb r4, [r5, #0x22]
-	bl sub_037FF934
+	bl SND_ReleaseExChannel
 _03800A34:
 	ldr r5, [r5, #0x50]
 _03800A38:
@@ -10884,7 +10884,7 @@ FreeTrackChannelAll: ; 0x03800A48
 	b _03800A64
 _03800A58:
 	mov r0, r4
-	bl sub_037FFB1C
+	bl SND_FreeExChannel
 	ldr r4, [r4, #0x50]
 _03800A64:
 	cmp r4, #0
@@ -10958,8 +10958,8 @@ _03800B0C:
 	bx lr
 	arm_func_end FinishPlayer
 
-	arm_func_start sub_03800B38
-sub_03800B38: ; 0x03800B38
+	arm_func_start ChannelCallback
+ChannelCallback: ; 0x03800B38
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r2
@@ -10967,7 +10967,7 @@ sub_03800B38: ; 0x03800B38
 	bne _03800B58
 	mov r1, #0
 	strb r1, [r5, #0x22]
-	bl sub_037FFB1C
+	bl SND_FreeExChannel
 _03800B58:
 	ldr r1, [r4, #0x3c]
 	cmp r1, r5
@@ -10988,10 +10988,10 @@ _03800B84:
 _03800B90:
 	ldmia sp!, {r3, r4, r5, lr}
 	bx lr
-	arm_func_end sub_03800B38
+	arm_func_end ChannelCallback
 
-	arm_func_start sub_03800B98
-sub_03800B98: ; 0x03800B98
+	arm_func_start UpdateTrackChannel
+UpdateTrackChannel: ; 0x03800B98
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	ldrb r0, [sl, #7]
@@ -11073,7 +11073,7 @@ _03800C7C:
 	beq _03800CD8
 	mov r0, r8
 	strb fp, [r8, #0x22]
-	bl sub_037FF934
+	bl SND_ReleaseExChannel
 _03800CD8:
 	ldr r8, [r8, #0x50]
 _03800CDC:
@@ -11083,7 +11083,7 @@ _03800CDC:
 	bx lr
 	.align 2, 0
 _03800CEC: .word _03806FDC
-	arm_func_end sub_03800B98
+	arm_func_end UpdateTrackChannel
 
 	arm_func_start PlayerSeqMain
 PlayerSeqMain: ; 0x03800CF0
@@ -11243,7 +11243,7 @@ _03800F1C:
 	mov r1, #0xc000
 _03800F20:
 	ldrh r0, [r8, #0x1e]
-	ldr r3, _03801838 ; =sub_03800B38
+	ldr r3, _03801838 ; =ChannelCallback
 	str r8, [sp]
 	ldrb r2, [r8]
 	and r0, r1, r0
@@ -11277,7 +11277,7 @@ _03800F74:
 	mov r0, #0
 	strb r0, [r6, #0x22]
 	mov r0, r6
-	bl sub_037FFB1C
+	bl SND_FreeExChannel
 	b _0380108C
 _03800FB0:
 	ldr r0, [r8, #0x3c]
@@ -11294,19 +11294,19 @@ _03800FD0:
 	cmp r1, #0xff
 	beq _03800FE4
 	mov r0, r6
-	bl sub_037FF8F4
+	bl SND_SetExChannelDecay
 _03800FE4:
 	ldrb r1, [r8, #0x10]
 	cmp r1, #0xff
 	beq _03800FF8
 	mov r0, r6
-	bl sub_037FF910
+	bl SND_SetExChannelSustain
 _03800FF8:
 	ldrb r1, [r8, #0x11]
 	cmp r1, #0xff
 	beq _0380100C
 	mov r0, r6
-	bl sub_037FF918
+	bl SND_SetExChannelRelease
 _0380100C:
 	ldrsh r0, [r8, #0x16]
 	strh r0, [r6, #0x32]
@@ -11433,7 +11433,7 @@ _03801174:
 	mov r0, r4
 	mov r2, sb
 	ldr r1, [r8, #0x24]
-	bl sub_038009D0
+	bl StartTrack
 	b _038017D0
 _038011D4:
 	mov r0, r8
@@ -11901,7 +11901,7 @@ _0380180C:
 	bx lr
 	.align 2, 0
 _03801834: .word 0x0000FFFF
-_03801838: .word sub_03800B38
+_03801838: .word ChannelCallback
 _0380183C: .word _03807E50
 	arm_func_end PlayerSeqMain
 
@@ -12209,13 +12209,13 @@ _03801BEC:
 	bl SND_SetExChannelAttack
 	ldrb r1, [r5, #8]
 	mov r0, sb
-	bl sub_037FF8F4
+	bl SND_SetExChannelDecay
 	ldrb r1, [r5, #9]
 	mov r0, sb
-	bl sub_037FF910
+	bl SND_SetExChannelSustain
 	mov r0, sb
 	mov r1, r4
-	bl sub_037FF918
+	bl SND_SetExChannelRelease
 	ldrb r1, [r5, #0xb]
 	mov r0, #1
 	sub r1, r1, #0x40
@@ -12238,8 +12238,8 @@ SND_SetPlayerLocalVariable: ; 0x03801C50
 _03801C6C: .word _03807E6C
 	arm_func_end SND_SetPlayerLocalVariable
 
-	arm_func_start sub_03801C70
-sub_03801C70: ; 0x03801C70
+	arm_func_start SND_SetPlayerGlobalVariable
+SND_SetPlayerGlobalVariable: ; 0x03801C70
 	ldr r2, _03801C88 ; =_03807E6C
 	ldr r2, [r2]
 	add r0, r2, r0, lsl #1
@@ -12248,7 +12248,7 @@ sub_03801C70: ; 0x03801C70
 	bx lr
 	.align 2, 0
 _03801C88: .word _03807E6C
-	arm_func_end sub_03801C70
+	arm_func_end SND_SetPlayerGlobalVariable
 
 	arm_func_start SND_UpdateSharedWork
 SND_UpdateSharedWork: ; 0x03801C8C
@@ -12263,7 +12263,7 @@ SND_UpdateSharedWork: ; 0x03801C8C
 	mov r6, #1
 _03801CB0:
 	mov r0, r7
-	bl sub_037FEB50
+	bl SND_IsChannelActive
 	cmp r0, #0
 	orrne r0, r4, r6, lsl r7
 	movne r0, r0, lsl #0x10
@@ -12375,7 +12375,7 @@ _03801DDC:
 	bl OS_SetAlarm
 	b _03801E4C
 _03801E24:
-	bl GetCurrentPlaybackTime
+	bl OS_GetTick
 	ldr r2, _03801E64 ; =AlarmHandler
 	adds r0, r5, r0
 	stmib sp, {r2, sb}
@@ -12587,7 +12587,7 @@ _038020D0:
 	ldr r1, [sp, #0x28]
 	mov r1, r1, lsl #0x10
 	mov r1, r1, asr #0x10
-	bl sub_03801C70
+	bl SND_SetPlayerGlobalVariable
 	b _03802574
 _038020E8:
 	ldr r7, [sp, #0x2c]
@@ -12739,7 +12739,7 @@ _038022D4:
 	beq _038022E8
 	mov r0, r7
 	mov r1, r6
-	bl sub_037FEAC0
+	bl SND_SetChannelTimer
 _038022E8:
 	add r7, r7, #1
 	mov r5, r5, lsr #1
@@ -12918,7 +12918,7 @@ _03802520:
 	mov r6, #0
 _03802544:
 	mov r0, r6
-	bl sub_037FEBD0
+	bl SND_GetChannelControl
 	add r1, r5, r6, lsl #2
 	add r1, r1, #0x1000
 	str r0, [r1, #0x180]
@@ -12926,7 +12926,7 @@ _03802544:
 	cmp r6, #0x10
 	blt _03802544
 	mov r0, #0
-	bl sub_037FFCF8
+	bl SND_GetLockedChannel
 	add r1, r5, #0x1000
 	str r0, [r1, #0x1c4]
 _03802574:
@@ -13081,7 +13081,7 @@ CARDi_CommandEnd: ; 0x0380272C
 	beq _038027C4
 	cmp r5, #0
 	beq _0380274C
-	bl sub_037FC468
+	bl OS_Sleep
 _0380274C:
 	cmp r4, #0
 	beq _038027A0
@@ -13095,7 +13095,7 @@ _03802768:
 	movlt r8, r7
 	movge r8, r6
 	mov r0, r8
-	bl sub_037FC468
+	bl OS_Sleep
 	sub r7, r7, r8
 _03802780:
 	bl CARDi_CommandReadStatus
@@ -14251,7 +14251,7 @@ _038035EC: .word 0x027FFE1F
 CARD_CompareCardID: ; 0x038035F0
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, #1
-	bl sub_037FBBFC
+	bl OS_GetLockID
 	mov r4, r0
 	mvn r0, #2
 	cmp r4, r0
@@ -14279,7 +14279,7 @@ CARD_CompareCardID: ; 0x038035F0
 _0380365C:
 	mov r0, r4, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl sub_037FBCA4
+	bl OS_ReleaseLockID
 _03803668:
 	ldr r1, _0380368C ; =_038098C0
 	cmp r5, #0
@@ -14310,8 +14310,8 @@ _038036B4: .word 0x04000214
 _038036B8: .word _038098C0
 	arm_func_end CARD_IsCardIreqLo
 
-	arm_func_start sub_038036BC
-sub_038036BC: ; 0x038036BC
+	arm_func_start CARD_CheckPullOut_Polling
+CARD_CheckPullOut_Polling: ; 0x038036BC
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r0, _038037A8 ; =_038098C0
 	ldr r0, [r0, #4]
@@ -14379,7 +14379,7 @@ _038037A0:
 _038037A8: .word _038098C0
 _038037AC: .word 0x027FFC40
 _038037B0: .word _03807564
-	arm_func_end sub_038036BC
+	arm_func_end CARD_CheckPullOut_Polling
 
 	thumb_func_start sub_038037B4
 sub_038037B4: ; 0x038037B4
@@ -14609,7 +14609,7 @@ _03803910:
 	mla r0, sb, r5, r8
 	mov r1, r7
 	mov r2, r6
-	bl sub_037FE070
+	bl MI_CpuFill8
 	add sb, sb, #1
 	cmp sb, #0x10
 	blt _03803910
@@ -14621,7 +14621,7 @@ _03803910:
 	mov r0, #0x200
 	str r0, [sp]
 	ldr r0, _03803984 ; =_038098DC
-	ldr r1, _03803988 ; =sub_03803C7C
+	ldr r1, _03803988 ; =SpiCommonThread
 	ldr r3, _03803978 ; =_03809B80
 	str r4, [sp, #4]
 	bl OS_CreateThread
@@ -14638,7 +14638,7 @@ _03803978: .word _03809B80
 _0380397C: .word _03809BA0
 _03803980: .word _03809BE0
 _03803984: .word _038098DC
-_03803988: .word sub_03803C7C
+_03803988: .word SpiCommonThread
 	arm_func_end SPI_Init
 
 	arm_func_start SPI_Lock
@@ -14764,8 +14764,8 @@ _03803AEC:
 	bx lr
 	arm_func_end SPIi_ReturnResult
 
-	arm_func_start sub_03803B0C
-sub_03803B0C: ; 0x03803B0C
+	arm_func_start SPIi_CheckException
+SPIi_CheckException: ; 0x03803B0C
 	ldr r0, _03803B24 ; =_038098D0
 	ldr r0, [r0, #4]
 	cmp r0, #0
@@ -14774,10 +14774,10 @@ sub_03803B0C: ; 0x03803B0C
 	bx lr
 	.align 2, 0
 _03803B24: .word _038098D0
-	arm_func_end sub_03803B0C
+	arm_func_end SPIi_CheckException
 
-	arm_func_start sub_03803B28
-sub_03803B28: ; 0x03803B28
+	arm_func_start SPIi_GetException
+SPIi_GetException: ; 0x03803B28
 	ldr r1, _03803B3C ; =_038098D0
 	mov r2, #1
 	str r2, [r1, #4]
@@ -14785,7 +14785,7 @@ sub_03803B28: ; 0x03803B28
 	bx lr
 	.align 2, 0
 _03803B3C: .word _038098D0
-	arm_func_end sub_03803B28
+	arm_func_end SPIi_GetException
 
 	arm_func_start SPIi_ReleaseException
 SPIi_ReleaseException: ; 0x03803B40
@@ -14808,8 +14808,8 @@ _03803B74: .word _038098D0
 _03803B78: .word _03809D64
 	arm_func_end SPIi_ReleaseException
 
-	arm_func_start sub_03803B7C
-sub_03803B7C: ; 0x03803B7C
+	arm_func_start SPIi_SetEntry
+SPIi_SetEntry: ; 0x03803B7C
 	stmdb sp!, {r0, r1, r2, r3}
 	stmdb sp!, {r4, r5, r6, lr}
 	ldrh r2, [sp, #0x18]
@@ -14870,10 +14870,10 @@ _03803C4C: .word _03809BE0
 _03803C50: .word _03809BE4
 _03803C54: .word _038098D4
 _03803C58: .word _03809B80
-	arm_func_end sub_03803B7C
+	arm_func_end SPIi_SetEntry
 
-	arm_func_start sub_03803C5C
-sub_03803C5C: ; 0x03803C5C
+	arm_func_start SPIi_CheckEntry
+SPIi_CheckEntry: ; 0x03803C5C
 	stmdb sp!, {r3, lr}
 	ldr r0, _03803C78 ; =_03809B80
 	add r1, sp, #0
@@ -14883,10 +14883,10 @@ sub_03803C5C: ; 0x03803C5C
 	bx lr
 	.align 2, 0
 _03803C78: .word _03809B80
-	arm_func_end sub_03803C5C
+	arm_func_end SPIi_CheckEntry
 
-	arm_func_start sub_03803C7C
-sub_03803C7C: ; 0x03803C7C
+	arm_func_start SpiCommonThread
+SpiCommonThread: ; 0x03803C7C
 	stmdb sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	ldr r6, _03803CE4 ; =_03809B80
@@ -14908,7 +14908,7 @@ _03803CB4: ; jump table
 	b _03803CCC ; case 2
 	b _03803CD4 ; case 3
 _03803CC4:
-	bl sub_03804048
+	bl TP_ExecuteProcess
 	b _03803C90
 _03803CCC:
 	bl MIC_ExecuteProcess
@@ -14921,7 +14921,7 @@ _03803CDC:
 	b _03803C90
 	.align 2, 0
 _03803CE4: .word _03809B80
-	arm_func_end sub_03803C7C
+	arm_func_end SpiCommonThread
 
 	arm_func_start SpiPxiCallback
 SpiPxiCallback: ; 0x03803CE8
@@ -14988,7 +14988,7 @@ _03803D98:
 _03803DA8:
 	mul r6, r8, r4
 	add r0, r7, r6
-	bl sub_037FD884
+	bl OS_CreateVAlarm
 	mov r1, r5
 	add r0, r7, r6
 	bl OS_SetVAlarmTag
@@ -15098,7 +15098,7 @@ _03803F10:
 	mov r0, #0
 	mov r1, r4
 	mov r2, r0
-	bl sub_03803B7C
+	bl SPIi_SetEntry
 	cmp r0, #0
 	bne _03804030
 	mov r0, r4
@@ -15139,7 +15139,7 @@ _03803F9C:
 	mov r0, #0
 	mov r2, #2
 	str ip, [sp]
-	bl sub_03803B7C
+	bl SPIi_SetEntry
 	cmp r0, #0
 	ldrne r0, _03804040 ; =_03809D70
 	movne r1, #1
@@ -15161,7 +15161,7 @@ _03803FF0:
 	mov r0, #0
 	mov r1, r4
 	mov r2, r0
-	bl sub_03803B7C
+	bl SPIi_SetEntry
 	cmp r0, #0
 	ldrne r0, _03804040 ; =_03809D70
 	movne r1, #3
@@ -15185,8 +15185,8 @@ _03804040: .word _03809D70
 _03804044: .word 0x00000107
 	arm_func_end TP_AnalyzeCommand
 
-	arm_func_start sub_03804048
-sub_03804048: ; 0x03804048
+	arm_func_start TP_ExecuteProcess
+TP_ExecuteProcess: ; 0x03804048
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	mov sl, r0
@@ -15211,7 +15211,7 @@ _03804094:
 	bl OS_DisableInterrupts
 	mov r4, r0
 	mov r0, #0
-	bl sub_03803B0C
+	bl SPIi_CheckException
 	cmp r0, #0
 	bne _038040CC
 	mov r0, r4
@@ -15224,7 +15224,7 @@ _03804094:
 	b _03804314
 _038040CC:
 	mov r0, #0
-	bl sub_03803B28
+	bl SPIi_GetException
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	ldr r1, _03804320 ; =_03809D70
@@ -15392,7 +15392,7 @@ _0380432C: .word _03809D74
 _03804330: .word _03809DA0
 _03804334: .word TpVAlarmHandler
 _03804338: .word 0x54505641
-	arm_func_end sub_03804048
+	arm_func_end TP_ExecuteProcess
 
 	arm_func_start TpVAlarmHandler
 TpVAlarmHandler: ; 0x0380433C
@@ -15403,7 +15403,7 @@ TpVAlarmHandler: ; 0x0380433C
 	mov r0, #0
 	mov r1, #0x10
 	mov r2, #1
-	bl sub_03803B7C
+	bl SPIi_SetEntry
 	cmp r0, #0
 	bne _03804394
 	ldr r0, [sp]
@@ -15870,7 +15870,7 @@ _03804980:
 	mov r0, #3
 	mov r2, #2
 	str ip, [sp]
-	bl sub_03803B7C
+	bl SPIi_SetEntry
 	cmp r0, #0
 	bne _03804A88
 	mov r0, r4
@@ -15884,7 +15884,7 @@ _038049B4:
 	mov r0, #3
 	mov r2, #2
 	str ip, [sp]
-	bl sub_03803B7C
+	bl SPIi_SetEntry
 	cmp r0, #0
 	bne _03804A88
 	mov r0, r4
@@ -15897,7 +15897,7 @@ _038049E8:
 	mov r3, r0, lsr #0x10
 	mov r0, #3
 	mov r2, #1
-	bl sub_03803B7C
+	bl SPIi_SetEntry
 	cmp r0, #0
 	bne _03804A88
 	mov r0, r4
@@ -15911,7 +15911,7 @@ _03804A18:
 	orr r3, r0, r2, lsr #8
 	mov r0, #3
 	mov r2, #1
-	bl sub_03803B7C
+	bl SPIi_SetEntry
 	cmp r0, #0
 	bne _03804A88
 	mov r0, r4
@@ -15952,7 +15952,7 @@ PM_ExecuteProcess: ; 0x03804A9C
 	bl OS_DisableInterrupts
 	mov r5, r0
 	mov r0, #3
-	bl sub_03803B0C
+	bl SPIi_CheckException
 	cmp r0, #0
 	bne _03804ADC
 	mov r0, r5
@@ -15965,7 +15965,7 @@ PM_ExecuteProcess: ; 0x03804A9C
 	b _03804C00
 _03804ADC:
 	mov r0, #3
-	bl sub_03803B28
+	bl SPIi_GetException
 	mov r0, r5
 	bl OS_RestoreInterrupts
 	ldr r1, [r4, #4]
@@ -16321,7 +16321,7 @@ PMi_DoSleep: ; 0x03804F1C
 	bl OS_DisableInterrupts
 	mov r4, r0
 	mvn r0, #0xfe000000
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	mov r5, r0
 	mov r0, r8
 	bl PMi_GetRegister
@@ -16446,8 +16446,8 @@ sub_038050F0: ; 0x038050F0
 _038050F8: .word sub_038037D6 + 1
 	arm_func_end sub_038050F0
 
-	arm_func_start sub_038050FC
-sub_038050FC: ; 0x038050FC
+	arm_func_start PM_SelfBlinkProc
+PM_SelfBlinkProc: ; 0x038050FC
 	stmdb sp!, {r4, r5, r6, lr}
 	ldr r1, _03805210 ; =_03809E80
 	ldr r3, [r1, #4]
@@ -16457,7 +16457,7 @@ sub_038050FC: ; 0x038050FC
 	mov r3, r2
 	mov r0, #3
 	mov r1, #0x66
-	bl sub_03803B7C
+	bl SPIi_SetEntry
 	cmp r0, #0
 	beq _03805208
 	mov r0, #1
@@ -16473,7 +16473,7 @@ _03805138:
 	mov r0, #3
 	mov r1, #0x66
 	mov r2, #1
-	bl sub_03803B7C
+	bl SPIi_SetEntry
 	b _03805208
 _03805164:
 	sub r2, r3, #4
@@ -16516,7 +16516,7 @@ _03805164:
 	mov r0, #3
 	mov r1, #0x66
 	mov r2, #1
-	bl sub_03803B7C
+	bl SPIi_SetEntry
 _03805208:
 	ldmia sp!, {r4, r5, r6, lr}
 	bx lr
@@ -16524,7 +16524,7 @@ _03805208:
 _03805210: .word _03809E80
 _03805214: .word _0380756C
 _03805218: .word _03807570
-	arm_func_end sub_038050FC
+	arm_func_end PM_SelfBlinkProc
 
 	arm_func_start sub_0380521C
 sub_0380521C: ; 0x0380521C
@@ -16556,7 +16556,7 @@ WVR_Begin: ; 0x03805248
 	ldr r0, _03805288 ; =_03809E98
 	mov r2, #0xa4
 	stmib r3, {r1, r4}
-	bl sub_037FE070
+	bl MI_CpuFill8
 	mov r0, r4
 	bl WvrBegin
 	ldr r0, _03805284 ; =_03809E88
@@ -16697,7 +16697,7 @@ _03805424:
 	and r3, r2, #0xff
 	mov r0, #2
 	mov r2, #1
-	bl sub_03803B7C
+	bl SPIi_SetEntry
 	cmp r0, #0
 	bne _0380544C
 	mov r0, r4
@@ -16765,7 +16765,7 @@ _03805508:
 	and ip, r0, #7
 	mov r0, #2
 	strh ip, [r3, #0x26]
-	bl sub_03803B7C
+	bl SPIi_SetEntry
 	cmp r0, #0
 	bne _03805544
 	mov r0, r4
@@ -16793,7 +16793,7 @@ _03805580:
 	mov r1, r4
 	mov r0, #2
 	mov r2, #0
-	bl sub_03803B7C
+	bl SPIi_SetEntry
 	cmp r0, #0
 	bne _038055A8
 	mov r0, r4
@@ -16924,7 +16924,7 @@ _0380573C:
 	bl OS_DisableInterrupts
 	mov r5, r0
 	mov r0, #2
-	bl sub_03803B0C
+	bl SPIi_CheckException
 	cmp r0, #0
 	bne _03805774
 	mov r0, r5
@@ -16937,7 +16937,7 @@ _0380573C:
 	b _03805920
 _03805774:
 	mov r0, #2
-	bl sub_03803B28
+	bl SPIi_GetException
 	mov r0, r5
 	bl OS_RestoreInterrupts
 	ldr r0, [r4, #8]
@@ -17066,7 +17066,7 @@ _03805938: .word 0x0400010E
 	arm_func_start MIC_TimerHandler
 MIC_TimerHandler: ; 0x0380593C
 	stmdb sp!, {r3, lr}
-	bl sub_03805970
+	bl MicTimerHandler
 	ldr r3, _03805968 ; =0x0380FFF8
 	ldr r0, _0380596C ; =0x04000214
 	ldr r2, [r3]
@@ -17081,8 +17081,8 @@ _03805968: .word 0x0380FFF8
 _0380596C: .word 0x04000214
 	arm_func_end MIC_TimerHandler
 
-	arm_func_start sub_03805970
-sub_03805970: ; 0x03805970
+	arm_func_start MicTimerHandler
+MicTimerHandler: ; 0x03805970
 	stmdb sp!, {r4, r5, r6, r7, lr}
 	ldr r4, _03805B00 ; =_0380B1FC
 	ldrh r5, [r4, #0x26]
@@ -17099,11 +17099,11 @@ _03805994:
 _0380599C:
 	ldr r7, _03805B04 ; =0x0000FFFF
 _038059A0:
-	bl sub_03803C5C
+	bl SPIi_CheckEntry
 	cmp r0, #0
 	bne _03805A0C
 	mov r0, #2
-	bl sub_03803B0C
+	bl SPIi_CheckException
 	cmp r0, #0
 	beq _03805A0C
 	and r0, r5, #1
@@ -17187,7 +17187,7 @@ _03805AB8:
 	mov r0, #2
 	mov r1, #0x42
 	mov r2, #0
-	bl sub_03803B7C
+	bl SPIi_SetEntry
 	cmp r0, #0
 	bne _03805AE0
 	mov r0, #0x51
@@ -17209,7 +17209,7 @@ _03805B00: .word _0380B1FC
 _03805B04: .word 0x0000FFFF
 _03805B08: .word 0x027FFC00
 _03805B0C: .word 0x0400010E
-	arm_func_end sub_03805970
+	arm_func_end MicTimerHandler
 
 	arm_func_start sub_03805B10
 sub_03805B10: ; 0x03805B10
@@ -17641,7 +17641,7 @@ _03806038:
 	beq _03806060
 	b _03806064
 _03806060:
-	ldr r0, _03806094 ; =ReturnFromInterrupt
+	ldr r0, _03806094 ; =OS_IrqHandler_ThreadSwitch
 _03806064:
 	beq _0380606C
 	b _03806070
@@ -17661,7 +17661,7 @@ _03806088: .word _0380B24C
 _0380608C: .word _03807210
 _03806090: .word _038074F4
 	arm_func_end sub_03805FD0
-_03806094: .word ReturnFromInterrupt
+_03806094: .word OS_IrqHandler_ThreadSwitch
 
 	arm_func_start CTRDGi_InitCommon
 CTRDGi_InitCommon: ; 0x03806098
@@ -17672,7 +17672,7 @@ CTRDGi_InitCommon: ; 0x03806098
 	add r0, sp, #0
 	str r3, [sp]
 	bl sub_038060D4
-	bl sub_037FBBFC
+	bl OS_GetLockID
 	ldr r1, _038060D0 ; =_0380B25C
 	strh r0, [r1, #6]
 	ldmia sp!, {r3, lr}
@@ -17926,7 +17926,7 @@ CTRDG_Init: ; 0x03806388
 	mov r1, #1
 	str r1, [r0, #0x14]
 	bl CTRDGi_InitCommon
-	bl sub_037FBBFC
+	bl OS_GetLockID
 	mvn r1, #2
 	cmp r0, r1
 	beq _03806408
@@ -17998,7 +17998,7 @@ _03806484:
 	mov r0, r0, lsl #5
 	add r5, r0, #0x2000000
 	mov r6, #1
-	bl sub_037FBBFC
+	bl OS_GetLockID
 	mov r0, r0, lsl #0x10
 	mov r7, r0, lsr #0x10
 	mov r0, r7
@@ -18036,7 +18036,7 @@ _03806534:
 	mov r0, r7
 	bl sub_037FBB78
 	mov r0, r7
-	bl sub_037FBCA4
+	bl OS_ReleaseLockID
 	ldr r2, _03806598 ; =0x027FFC30
 	and r0, r6, #0xff
 	ldrb r1, [r2, #5]
@@ -18324,7 +18324,7 @@ _038068E0:
 	b _03806918
 _03806910:
 	mov r0, r7
-	bl sub_037FC468
+	bl OS_Sleep
 _03806918:
 	mov r0, r6
 	mov r1, r5
@@ -18974,8 +18974,8 @@ _038073CC: .word 0x027FFF96
 _038073D0: .word _027F8878
 	arm_func_end WMSP_GetBuffer4Callback2Wm9
 
-	arm_func_start sub_038073D4
-sub_038073D4: ; 0x038073D4
+	arm_func_start WMSP_GetAllowedChannel
+WMSP_GetAllowedChannel: ; 0x038073D4
 	stmdb sp!, {r4, r5, r6, lr}
 	ldr r1, _038074DC ; =0x00001FFF
 	and r0, r0, r1
@@ -19055,7 +19055,7 @@ _038074D4:
 	bx lr
 	.align 2, 0
 _038074DC: .word 0x00001FFF
-	arm_func_end sub_038073D4
+	arm_func_end WMSP_GetAllowedChannel
 _038074E0:
 	.byte 0x08, 0x00, 0x09, 0x00, 0x0A, 0x00, 0x0B, 0x00
 	.byte 0x03, 0x00, 0x04, 0x00, 0x05, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00, 0x00

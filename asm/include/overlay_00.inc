@@ -143,13 +143,14 @@
 .public OS_LockMutex
 .public OS_ReadMessage
 .public OS_ReceiveMessage
+.public OS_RescheduleThread
 .public OS_RestoreInterrupts
 .public OS_SendMessage
 .public OS_SetAlarm
 .public OS_SetThreadPriority
 .public OS_Sleep
 .public OS_SleepThread
-.public OS_SnPrintf
+.public OS_SNPrintf
 .public OS_SpinWait
 .public OS_Terminate
 .public OS_TryLockMutex
@@ -325,10 +326,10 @@
 .public PXI_SendWordByFifo
 .public PXI_SetFifoRecvCallback
 .public RandInt
-.public Rtc_ConvertDateTimeToSecond
-.public Rtc_GetDate
-.public Rtc_GetTime
-.public Rtc_Init
+.public RTC_ConvertDateTimeToSecond
+.public RTC_GetDate
+.public RTC_GetTime
+.public RTC_Init
 .public STD_CopyLString
 .public strcmp
 .public strlen
@@ -386,5 +387,4 @@
 .public sub_020590DC
 .public sub_0205B77C
 .public sub_0205B80C
-.public sub_02079990
 .public UnloadOverlay

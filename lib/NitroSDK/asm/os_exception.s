@@ -90,7 +90,7 @@ _0207AC14: .word _secure
 OSi_GetAndDisplayContext: ; 0x0207AC18
 	stmdb sp!, {r0, lr}
 	bl OSi_SetExContext
-	bl OSi_DisplayExContent
+	bl OSi_DisplayExContext
 	ldmia sp!, {r0, lr}
 	bx lr
 	arm_func_end OSi_GetAndDisplayContext
@@ -136,8 +136,8 @@ OSi_SetExContext: ; 0x0207AC2C
 _0207ACB8: .word OSi_ExContext
 	arm_func_end OSi_SetExContext
 
-	arm_func_start OSi_DisplayExContent
-OSi_DisplayExContent: ; 0x0207ACBC
+	arm_func_start OSi_DisplayExContext
+OSi_DisplayExContext: ; 0x0207ACBC
 	stmdb sp!, {r3, lr}
 	ldr r0, _0207AD20 ; =OSi_DebuggerHandler
 	ldr r0, [r0, #8]
@@ -171,5 +171,5 @@ _0207AD28: .word OSi_ExContext
 _0207AD2C: .word _022B98F4
 _0207AD30: .word _022B98F8
 _0207AD34: .word OSi_DisplayExContext_Helper
-	arm_func_end OSi_DisplayExContent
+	arm_func_end OSi_DisplayExContext
 

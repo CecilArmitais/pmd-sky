@@ -3,8 +3,8 @@
 
 	.text
 
-    arm_func_start Cardi_RequestStreamCommandCore
-Cardi_RequestStreamCommandCore: ; 0x02083828
+    arm_func_start CARDi_RequestStreamCommandCore
+CARDi_RequestStreamCommandCore: ; 0x02083828
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sb, r0
 	ldr r7, [sb, #0x2c]
@@ -15,7 +15,7 @@ Cardi_RequestStreamCommandCore: ; 0x02083828
 	bl OSi_ReferSymbol
 	cmp r7, #0xb
 	bne _0208385C
-	bl Card_GetBackupSectorSize
+	bl CARD_GetBackupSectorSize
 	mov r5, r0
 	b _0208386C
 _0208385C:
@@ -87,7 +87,7 @@ _02083940:
 	mov r0, sb
 	mov r1, r7
 	mov r2, sl
-	bl Cardi_Request
+	bl CARDi_Request
 	cmp r0, #0
 	beq _020839BC
 	cmp r4, #2
@@ -95,7 +95,7 @@ _02083940:
 	mov r0, sb
 	mov r1, fp
 	mov r2, #1
-	bl Cardi_Request
+	bl CARDi_Request
 	cmp r0, #0
 	beq _020839BC
 	b _02083994
@@ -143,10 +143,10 @@ _020839F4:
 	.align 2, 0
 _02083A10: .word _02000BC4
 _02083A14: .word _022BB7E0
-	arm_func_end Cardi_RequestStreamCommandCore
+	arm_func_end CARDi_RequestStreamCommandCore
 
-	arm_func_start Cardi_RequestStreamCommand
-Cardi_RequestStreamCommand: ; 0x02083A18
+	arm_func_start CARDi_RequestStreamCommand
+CARDi_RequestStreamCommand: ; 0x02083A18
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov sb, r0
 	ldr r4, _02083AF0 ; =_022BB7E0
@@ -187,8 +187,8 @@ _02083A60:
 	str r1, [r4, #0x34]
 	cmp r0, #0
 	beq _02083AC0
-	ldr r0, _02083AF8 ; =Cardi_RequestStreamCommandCore
-	bl Cardi_SetTask
+	ldr r0, _02083AF8 ; =CARDi_RequestStreamCommandCore
+	bl CARDi_SetTask
 	mov r0, #1
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 _02083AC0:
@@ -197,7 +197,7 @@ _02083AC0:
 	ldr r2, [r0, #4]
 	mov r0, r4
 	str r2, [r1, #0x104]
-	bl Cardi_RequestStreamCommandCore
+	bl CARDi_RequestStreamCommandCore
 	ldr r0, [r4]
 	ldr r0, [r0]
 	cmp r0, #0
@@ -207,9 +207,9 @@ _02083AC0:
 	.align 2, 0
 _02083AF0: .word _022BB7E0
 _02083AF4: .word _02000BC4
-_02083AF8: .word Cardi_RequestStreamCommandCore
+_02083AF8: .word CARDi_RequestStreamCommandCore
 _02083AFC: .word OSi_ThreadInfo
-	arm_func_end Cardi_RequestStreamCommand
+	arm_func_end CARDi_RequestStreamCommand
 
 	arm_func_start Card_GetCurrentBackupType
 Card_GetCurrentBackupType: ; 0x02083B00
@@ -221,28 +221,28 @@ Card_GetCurrentBackupType: ; 0x02083B00
 _02083B10: .word _022BB7E0
 	arm_func_end Card_GetCurrentBackupType
 
-	arm_func_start Card_GetBackupTotalSize
-Card_GetBackupTotalSize: ; 0x02083B14
+	arm_func_start CARD_GetBackupTotalSize
+CARD_GetBackupTotalSize: ; 0x02083B14
 	ldr r0, _02083B24 ; =_022BB7E0
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
 	bx lr
 	.align 2, 0
 _02083B24: .word _022BB7E0
-	arm_func_end Card_GetBackupTotalSize
+	arm_func_end CARD_GetBackupTotalSize
 
-	arm_func_start Card_GetBackupSectorSize
-Card_GetBackupSectorSize: ; 0x02083B28
+	arm_func_start CARD_GetBackupSectorSize
+CARD_GetBackupSectorSize: ; 0x02083B28
 	ldr r0, _02083B38 ; =_022BB7E0
 	ldr r0, [r0]
 	ldr r0, [r0, #0x1c]
 	bx lr
 	.align 2, 0
 _02083B38: .word _022BB7E0
-	arm_func_end Card_GetBackupSectorSize
+	arm_func_end CARD_GetBackupSectorSize
 
-	arm_func_start Card_IdentifyBackup
-Card_IdentifyBackup: ; 0x02083B3C
+	arm_func_start CARD_IdentifyBackup
+CARD_IdentifyBackup: ; 0x02083B3C
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r6, r0
 	ldr r0, _02083C68 ; =_02000BC4
@@ -252,7 +252,7 @@ Card_IdentifyBackup: ; 0x02083B3C
 	bne _02083B5C
 	bl OS_Terminate
 _02083B5C:
-	bl Card_CheckEnabled
+	bl CARD_CheckEnabled
 	bl OS_DisableInterrupts
 	ldr r1, [r4, #0x114]
 	mov r5, r0
@@ -282,7 +282,7 @@ _02083B88:
 	str r2, [r1, #0x104]
 	mov r1, #2
 	mov r2, #1
-	bl Cardi_Request
+	bl CARDi_Request
 	ldr r0, [r4]
 	mov r1, #0
 	str r1, [r0, #0xc]
@@ -294,7 +294,7 @@ _02083B88:
 	mov r0, r4
 	str r2, [r1, #0x14]
 	mov r1, #6
-	bl Cardi_Request
+	bl CARDi_Request
 	ldr r7, [r4, #0x38]
 	ldr r6, [r4, #0x3c]
 	bl OS_DisableInterrupts
@@ -327,21 +327,21 @@ _02083C50:
 _02083C68: .word _02000BC4
 _02083C6C: .word _022BB7E0
 _02083C70: .word OSi_ThreadInfo
-	arm_func_end Card_IdentifyBackup
+	arm_func_end CARD_IdentifyBackup
 
 	arm_func_start Card_WaitBackupAsync
 Card_WaitBackupAsync: ; 0x02083C74
-	ldr ip, _02083C7C ; =Cardi_WaitAsync
+	ldr ip, _02083C7C ; =CARDi_WaitAsync
 	bx ip
 	.align 2, 0
-_02083C7C: .word Cardi_WaitAsync
+_02083C7C: .word CARDi_WaitAsync
 	arm_func_end Card_WaitBackupAsync
 
 	arm_func_start Card_TryWaitBackupAsync
 Card_TryWaitBackupAsync: ; 0x02083C80
-	ldr ip, _02083C88 ; =Cardi_TryWaitAsync
+	ldr ip, _02083C88 ; =CARDi_TryWaitAsync
 	bx ip
 	.align 2, 0
-_02083C88: .word Cardi_TryWaitAsync
+_02083C88: .word CARDi_TryWaitAsync
 	arm_func_end Card_TryWaitBackupAsync
 

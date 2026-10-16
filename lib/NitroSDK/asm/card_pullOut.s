@@ -38,7 +38,7 @@ CARDi_PulledOutCallback: ; 0x02084584
 _020845BC:
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
-	bl Card_TerminateForPulledOut
+	bl CARD_TerminateForPulledOut
 	ldmia sp!, {r3, pc}
 _020845CC:
 	bl OS_Terminate
@@ -47,14 +47,14 @@ _020845CC:
 _020845D4: .word _022BC040
 	arm_func_end CARDi_PulledOutCallback
 
-	arm_func_start Card_SetPulledOutCallback
-Card_SetPulledOutCallback: ; 0x020845D8
+	arm_func_start CARD_SetPulledOutCallback
+CARD_SetPulledOutCallback: ; 0x020845D8
 	ldr r1, _020845E4 ; =_022BC040
 	str r0, [r1, #4]
 	bx lr
 	.align 2, 0
 _020845E4: .word _022BC040
-	arm_func_end Card_SetPulledOutCallback
+	arm_func_end CARD_SetPulledOutCallback
 
 	arm_func_start CARD_IsPulledOut
 CARD_IsPulledOut: ; 0x020845E8
@@ -65,8 +65,8 @@ CARD_IsPulledOut: ; 0x020845E8
 _020845F4: .word _022BC040
 	arm_func_end CARD_IsPulledOut
 
-	arm_func_start Card_TerminateForPulledOut
-Card_TerminateForPulledOut: ; 0x020845F8
+	arm_func_start CARD_TerminateForPulledOut
+CARD_TerminateForPulledOut: ; 0x020845F8
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r0, #0
 	mov r5, #1
@@ -100,17 +100,17 @@ _02084660:
 	beq _02084674
 	mov r0, #1
 	mov r1, r0
-	bl Cardi_SendtoPxi
+	bl CARDi_SendtoPxi
 _02084674:
 	bl OS_Terminate
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0208467C: .word 0x027FFFA8
 _02084680: .word 0x000A3A47
-	arm_func_end Card_TerminateForPulledOut
+	arm_func_end CARD_TerminateForPulledOut
 
-	arm_func_start Cardi_CheckPulledOutCore
-Cardi_CheckPulledOutCore: ; 0x02084684
+	arm_func_start CARDi_CheckPulledOutCore
+CARDi_CheckPulledOutCore: ; 0x02084684
 	stmdb sp!, {r3, r4, lr}
 	sub sp, sp, #4
 	ldr r2, _020846E0 ; =0x027FFC10
@@ -136,10 +136,10 @@ Cardi_CheckPulledOutCore: ; 0x02084684
 	ldmia sp!, {r3, r4, pc}
 	.align 2, 0
 _020846E0: .word 0x027FFC10
-	arm_func_end Cardi_CheckPulledOutCore
+	arm_func_end CARDi_CheckPulledOutCore
 
-	arm_func_start Cardi_SendtoPxi
-Cardi_SendtoPxi: ; 0x020846E4
+	arm_func_start CARDi_SendtoPxi
+CARDi_SendtoPxi: ; 0x020846E4
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -161,5 +161,5 @@ _02084710:
 	cmp r0, #0
 	bne _02084710
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end Cardi_SendtoPxi
+	arm_func_end CARDi_SendtoPxi
 

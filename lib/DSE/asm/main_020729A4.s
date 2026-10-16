@@ -2145,12 +2145,12 @@ _02074414:
 	mov r2, r0
 	mov r3, r0
 	str lr, [ip, #0xd08]
-	bl Snd_StartTimer
+	bl SND_StartTimer
 	ldr r0, _02074488 ; =0x0000FFFF
 	mov r3, #0
 	mov r1, r0
 	mov r2, r0
-	bl Snd_StopTimer
+	bl SND_StopTimer
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0207447C: .word _022B7A30
@@ -2649,7 +2649,7 @@ _02074AD0:
 	str r0, [sp, #0x14]
 	ldrh r0, [r7, #8]
 	ldr r2, [r7, #0x30]
-	bl Snd_SetupChannelPcm
+	bl SND_SetupChannelPcm
 	b _02074B50
 _02074B0C:
 	ldr r0, [r7, #0x13c]
@@ -2660,7 +2660,7 @@ _02074B0C:
 	ldrh r0, [r7, #8]
 	ldrb r1, [r7, #0x25]
 	ldr r2, [r7, #0x140]
-	bl Snd_SetupChannelPsg
+	bl SND_SetupChannelPsg
 	b _02074B50
 _02074B34:
 	ldr r0, [r7, #0x144]
@@ -2669,7 +2669,7 @@ _02074B34:
 	ldrh r0, [r7, #8]
 	ldr r1, [r7, #0x140]
 	ldr r3, [r7, #0x13c]
-	bl Snd_SetupChannelNoise
+	bl SND_SetupChannelNoise
 _02074B50:
 	mov r0, r7
 	bl DseVoice_FlagForActivation
@@ -2685,20 +2685,20 @@ _02074B70:
 	beq _02074B84
 	ldrh r0, [r7, #0xa]
 	ldr r1, [r7, #0x13c]
-	bl Snd_SetChannelTimer
+	bl SND_SetChannelTimer
 _02074B84:
 	tst sb, #0x20
 	beq _02074B9C
 	ldrh r0, [r7, #0xa]
 	ldr r1, [r7, #0x140]
 	mov r2, #0
-	bl Snd_SetChannelVolume
+	bl SND_SetChannelVolume
 _02074B9C:
 	tst sb, #0x40
 	beq _02074BB0
 	ldrh r0, [r7, #0xa]
 	ldr r1, [r7, #0x144]
-	bl Snd_SetChannelPan
+	bl SND_SetChannelPan
 _02074BB0:
 	strh r5, [r7, #6]
 _02074BB4:
@@ -2718,7 +2718,7 @@ _02074BC8:
 	orrs r3, r2, r3
 	beq _02074C0C
 	mov r3, #0
-	bl Snd_StartTimer
+	bl SND_StartTimer
 	ldr r1, _02074C6C ; =DRIVER_WORK
 	mov r2, #0
 	strb r2, [r1, #0x738]
@@ -2738,7 +2738,7 @@ _02074C0C:
 	addeq sp, sp, #0x18
 	ldmeqia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	mov r3, #0
-	bl Snd_StopTimer
+	bl SND_StopTimer
 	ldr r1, _02074C6C ; =DRIVER_WORK
 	mov r2, #0
 	strb r2, [r1, #0x739]

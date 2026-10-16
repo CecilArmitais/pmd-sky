@@ -208,7 +208,7 @@ _02081C64:
 	mov r1, #2
 	mov r3, #1
 	str r0, [ip, #8]
-	bl PMi_SetLcdPower
+	bl PMi_SetLCDPower
 	and r0, r5, #0xff
 	orr r0, r0, #0x6100
 	orr r0, r0, #0x2000000
@@ -345,8 +345,8 @@ PMi_WriteRegister: ; 0x02081E18
 _02081E3C: .word PMi_DummyCallback
 	arm_func_end PMi_WriteRegister
 
-	arm_func_start PMi_SetLedAsync
-PMi_SetLedAsync: ; 0x02081E40
+	arm_func_start PMi_SetLEDAsync
+PMi_SetLEDAsync: ; 0x02081E40
 	stmdb sp!, {r3, lr}
 	cmp r0, #1
 	beq _02081E60
@@ -374,14 +374,14 @@ _02081E7C:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02081E90: .word 0x0000FFFF
-	arm_func_end PMi_SetLedAsync
+	arm_func_end PMi_SetLEDAsync
 
-	arm_func_start PMi_SetLed
-PMi_SetLed: ; 0x02081E94
+	arm_func_start PMi_SetLED
+PMi_SetLED: ; 0x02081E94
 	stmdb sp!, {r3, lr}
 	ldr r1, _02081EB8 ; =_02081A7C
 	add r2, sp, #0
-	bl PMi_SetLedAsync
+	bl PMi_SetLEDAsync
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl PMi_WaitBusy
@@ -389,7 +389,7 @@ PMi_SetLed: ; 0x02081E94
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02081EB8: .word PMi_DummyCallback
-	arm_func_end PMi_SetLed
+	arm_func_end PMi_SetLED
 
 	arm_func_start PM_SetBackLightAsync
 PM_SetBackLightAsync: ; 0x02081EBC
@@ -453,7 +453,7 @@ PM_ForceToPowerOffAsync: ; 0x02081F60
 	ldr r0, _02082008 ; =0x00996A00
 	mov r6, r1
 	bl OS_SpinWait
-	bl PM_GetLcdPower
+	bl PM_GetLCDPower
 	cmp r0, #1
 	beq _02081FF0
 	add r0, sp, #4
@@ -474,7 +474,7 @@ _02081FA8:
 	bl PM_SetBackLight
 _02081FC0:
 	mov r0, #1
-	bl PM_SetLcdPower
+	bl PM_SetLCDPower
 	cmp r0, #0
 	bne _02081FF0
 	ldr r5, _02082008 ; =0x00996A00
@@ -483,7 +483,7 @@ _02081FD8:
 	mov r0, r5
 	bl OS_SpinWait
 	mov r0, r4
-	bl PM_SetLcdPower
+	bl PM_SetLCDPower
 	cmp r0, #0
 	beq _02081FD8
 _02081FF0:
@@ -516,7 +516,7 @@ _02082030: .word PMi_DummyCallback
 PMi_SetAmp: ; 0x02082034
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl PM_GetLcdPower
+	bl PM_GetLCDPower
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqia sp!, {r4, pc}
@@ -612,7 +612,7 @@ PM_GoSleepMode: ; 0x020820E8
 _02082178:
 	tst sl, #0x10
 	beq _0208218C
-	bl Ctrdg_IsExisting
+	bl CTRDG_IsExisting
 	cmp r0, #0
 	biceq sl, sl, #0x10
 _0208218C:
@@ -620,7 +620,7 @@ _0208218C:
 	add r0, r1, #0x1000
 	ldr r5, [r1]
 	ldr r6, [r0]
-	bl PM_GetLcdPower
+	bl PM_GetLCDPower
 	str r0, [sp]
 	add r0, sp, #0x14
 	add r1, sp, #0x10
@@ -692,10 +692,10 @@ _02082284:
 	mov r1, r0
 	mov r2, r0
 	mov r3, r0
-	bl PMi_SetLcdPower
+	bl PMi_SetLCDPower
 	b _020822B4
 _020822B0:
-	bl PMi_SetLed
+	bl PMi_SetLED
 _020822B4:
 	mov r0, #0x4000000
 	str r5, [r0]
@@ -731,8 +731,8 @@ _02082320: .word 0x04000214
 _02082324: .word 0x00708100
 	arm_func_end PM_GoSleepMode
 
-	arm_func_start PMi_SetLcdPower
-PMi_SetLcdPower: ; 0x02082328
+	arm_func_start PMi_SetLCDPower
+PMi_SetLCDPower: ; 0x02082328
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r1
 	mov r4, r3
@@ -756,13 +756,13 @@ _0208236C:
 	cmp r4, #0
 	beq _02082388
 	mov r0, r5
-	bl PMi_SetLed
+	bl PMi_SetLED
 	b _02082398
 _02082388:
 	mov r1, #0
 	mov r0, r5
 	mov r2, r1
-	bl PMi_SetLedAsync
+	bl PMi_SetLEDAsync
 _02082398:
 	ldr r2, _0208241C ; =0x04000304
 	ldr r0, _02082418 ; =_022BB6AC
@@ -788,13 +788,13 @@ _020823B8:
 	cmp r4, #0
 	beq _020823FC
 	mov r0, r5
-	bl PMi_SetLed
+	bl PMi_SetLED
 	b _0208240C
 _020823FC:
 	mov r1, #0
 	mov r0, r5
 	mov r2, r1
-	bl PMi_SetLedAsync
+	bl PMi_SetLEDAsync
 _0208240C:
 	mov r0, #1
 	ldmia sp!, {r3, r4, r5, pc}
@@ -802,11 +802,11 @@ _0208240C:
 _02082414: .word 0x027FFC3C
 _02082418: .word _022BB6AC
 _0208241C: .word 0x04000304
-	arm_func_end PMi_SetLcdPower
+	arm_func_end PMi_SetLCDPower
 
-	arm_func_start PM_SetLcdPower
-PM_SetLcdPower: ; 0x02082420
-	ldr ip, _0208243C ; =PMi_SetLcdPower
+	arm_func_start PM_SetLCDPower
+PM_SetLCDPower: ; 0x02082420
+	ldr ip, _0208243C ; =PMi_SetLCDPower
 	mov r1, #0
 	cmp r0, #1
 	movne r0, #0
@@ -814,11 +814,11 @@ PM_SetLcdPower: ; 0x02082420
 	mov r3, #1
 	bx ip
 	.align 2, 0
-_0208243C: .word PMi_SetLcdPower
-	arm_func_end PM_SetLcdPower
+_0208243C: .word PMi_SetLCDPower
+	arm_func_end PM_SetLCDPower
 
-	arm_func_start PM_GetLcdPower
-PM_GetLcdPower: ; 0x02082440
+	arm_func_start PM_GetLCDPower
+PM_GetLCDPower: ; 0x02082440
 	ldr r0, _02082458 ; =0x04000304
 	ldrh r0, [r0]
 	tst r0, #1
@@ -827,10 +827,10 @@ PM_GetLcdPower: ; 0x02082440
 	bx lr
 	.align 2, 0
 _02082458: .word 0x04000304
-	arm_func_end PM_GetLcdPower
+	arm_func_end PM_GetLCDPower
 
-	arm_func_start PMi_SendLedPatternCommandAsync
-PMi_SendLedPatternCommandAsync: ; 0x0208245C
+	arm_func_start PMi_SendLEDPatternCommandAsync
+PMi_SendLEDPatternCommandAsync: ; 0x0208245C
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -850,14 +850,14 @@ PMi_SendLedPatternCommandAsync: ; 0x0208245C
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
 _020824A0: .word _022BB6AC
-	arm_func_end PMi_SendLedPatternCommandAsync
+	arm_func_end PMi_SendLEDPatternCommandAsync
 
-	arm_func_start PMi_SendLedPatternCommand
-PMi_SendLedPatternCommand: ; 0x020824A4
+	arm_func_start PMi_SendLEDPatternCommand
+PMi_SendLEDPatternCommand: ; 0x020824A4
 	stmdb sp!, {r3, lr}
 	ldr r1, _020824C8 ; =_02081A7C
 	add r2, sp, #0
-	bl PMi_SendLedPatternCommandAsync
+	bl PMi_SendLEDPatternCommandAsync
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl PMi_WaitBusy
@@ -865,10 +865,10 @@ PMi_SendLedPatternCommand: ; 0x020824A4
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _020824C8: .word PMi_DummyCallback
-	arm_func_end PMi_SendLedPatternCommand
+	arm_func_end PMi_SendLEDPatternCommand
 
-	arm_func_start PM_GetLedPatternAsync
-PM_GetLedPatternAsync: ; 0x020824CC
+	arm_func_start PM_GetLEDPatternAsync
+PM_GetLEDPatternAsync: ; 0x020824CC
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -888,14 +888,14 @@ PM_GetLedPatternAsync: ; 0x020824CC
 	.align 2, 0
 _0208250C: .word _022BB6AC
 _02082510: .word 0x03006700
-	arm_func_end PM_GetLedPatternAsync
+	arm_func_end PM_GetLEDPatternAsync
 
-	arm_func_start PM_GetLedPattern
-PM_GetLedPattern: ; 0x02082514
+	arm_func_start PM_GetLEDPattern
+PM_GetLEDPattern: ; 0x02082514
 	stmdb sp!, {r3, lr}
 	ldr r1, _02082538 ; =_02081A7C
 	add r2, sp, #0
-	bl PM_GetLedPatternAsync
+	bl PM_GetLEDPatternAsync
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl PMi_WaitBusy
@@ -903,7 +903,7 @@ PM_GetLedPattern: ; 0x02082514
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02082538: .word PMi_DummyCallback
-	arm_func_end PM_GetLedPattern
+	arm_func_end PM_GetLEDPattern
 
 	arm_func_start PMi_PrependList
 PMi_PrependList: ; 0x0208253C

@@ -24,6 +24,6 @@ void sub_02002448(u32 a);
 s32 sub_020024A0(void);
 void sub_020024B0(void);
 void sub_020024C0(void);
-s32 sub_020024D4(void);
+BOOL sub_020024D4(void);
 
 #endif

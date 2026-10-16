@@ -65,7 +65,7 @@
 .public MI_IsDmaBusy
 .public RandInt
 .public Rtc_GetDateTime
-.public Rtc_Init
+.public RTC_Init
 .public sprintf
 .public sqrtf
 .public strcat

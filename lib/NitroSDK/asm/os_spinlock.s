@@ -191,13 +191,13 @@ _02078F58: .word 0x027FFFE8
 _02078F5C: .word OSi_FreeCartridgeBus
 	arm_func_end OS_UnlockCartridge
 
-	arm_func_start OS_UnlockCartridgeVeneer
-OS_UnlockCartridgeVeneer: ; 0x02078F60
+	arm_func_start OS_UnLockCartridge
+OS_UnLockCartridge: ; 0x02078F60
 	ldr r1, _02078F68 ; =OS_UnlockCartridge
 	bx r1
 	.align 2, 0
 _02078F68: .word OS_UnlockCartridge
-	arm_func_end OS_UnlockCartridgeVeneer
+	arm_func_end OS_UnLockCartridge
 
 	arm_func_start OS_TryLockCartridge
 OS_TryLockCartridge: ; 0x02078F6C
@@ -376,8 +376,8 @@ OS_VSPrintf: ; 0x02079104
 _02079118: .word OS_VSNPrintf
 	arm_func_end OS_VSPrintf
 
-	arm_func_start OS_SnPrintf
-OS_SnPrintf: ; 0x0207911C
+	arm_func_start OS_SNPrintf
+OS_SNPrintf: ; 0x0207911C
 	stmdb sp!, {r0, r1, r2, r3}
 	stmdb sp!, {r3, lr}
 	add r3, sp, #0x10
@@ -388,7 +388,7 @@ OS_SnPrintf: ; 0x0207911C
 	ldmia sp!, {r3, lr}
 	add sp, sp, #0x10
 	bx lr
-	arm_func_end OS_SnPrintf
+	arm_func_end OS_SNPrintf
 
 	arm_func_start OS_VSNPrintf
 OS_VSNPrintf: ; 0x02079144

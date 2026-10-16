@@ -4,10 +4,6 @@ extern void OS_ResetSystem(u32 a);
 
 extern void CardPullOut(void);
 
-extern s32 sub_020024D4(void);
-
-extern void Card_SetPulledOutCallback(s32 (*cb)(void));
-
 extern const u8 _02092464[];
 
 extern void Debug_Print0(const u8* fmt, ...);
@@ -107,15 +103,15 @@ s32 sub_020024A0(void)
 
 void sub_020024B0(void)
 {
-    Card_SetPulledOutCallback(NULL);
+    CARD_SetPulledOutCallback(NULL);
 }
 
 void sub_020024C0(void)
 {
-    Card_SetPulledOutCallback(sub_020024D4);
+    CARD_SetPulledOutCallback(sub_020024D4);
 }
 
-s32 sub_020024D4(void)
+BOOL sub_020024D4(void)
 {
     CardPullOut();
     return 0;

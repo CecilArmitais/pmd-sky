@@ -64,7 +64,7 @@
 .public memmove
 .public memset
 .public msleep_gsi
-.public OS_SnPrintf
+.public OS_SNPrintf
 .public OS_SPrintf
 .public ov00_02317FC0
 .public ov00_02317FD4

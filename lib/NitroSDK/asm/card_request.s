@@ -49,8 +49,8 @@ _020843E8:
 _02084400: .word _022BB7E0
 	arm_func_end CARDi_TaskThread
 
-	arm_func_start Cardi_Request
-Cardi_Request: ; 0x02084404
+	arm_func_start CARDi_Request
+CARDi_Request: ; 0x02084404
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	ldr r0, [sl, #0x114]
@@ -81,7 +81,7 @@ _02084468:
 	mov r0, sl
 	mov r1, #0
 	mov r2, #1
-	bl Cardi_Request
+	bl CARDi_Request
 _02084478:
 	ldr r0, [sl]
 	mov r1, #0x60
@@ -146,5 +146,5 @@ _02084548:
 	moveq r0, #1
 	movne r0, #0
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	arm_func_end Cardi_Request
+	arm_func_end CARDi_Request
 

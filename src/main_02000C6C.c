@@ -1,12 +1,12 @@
 #include "main_02000C6C.h"
 #include <nitro.h>
 #include "main_0200224C.h"
+#include "main_0200238C.h"
 #include "main_0200330C.h"
 
 extern u32 _02092448;
 extern u32 _02092460;
 
-extern void sub_020024D4();
 extern void sub_020024E4();
 extern void sub_020028AC();
 extern void sub_0200294C();
@@ -20,8 +20,6 @@ extern void sub_0204A5D0();
 extern void FX_Init();
 extern void OS_InitTick();
 extern void sub_02008DAC();
-extern void Card_SetThreadPriority(u32);
-extern void Card_SetPulledOutCallback(void (*));
 extern void Debug_Init();
 extern void Debug_Print0(u32*, u32, u32);
 extern void InitMemAllocTableVeneer();
@@ -41,8 +39,8 @@ void NitroMain(void)
   u8 macAddr[6];
 
   OS_Init();
-  Card_SetThreadPriority(0x12);
-  Card_SetPulledOutCallback(sub_020024D4);
+  CARD_SetThreadPriority(0x12);
+  CARD_SetPulledOutCallback(sub_020024D4);
   OS_InitTick();
   FX_Init();
   FS_Init(0xffffffff);

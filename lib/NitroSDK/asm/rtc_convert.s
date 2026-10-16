@@ -3,8 +3,8 @@
 
 	.text
 
-    arm_func_start Rtc_ConvertDateToDay
-Rtc_ConvertDateToDay: ; 0x02082F30
+    arm_func_start RTC_ConvertDateToDay
+RTC_ConvertDateToDay: ; 0x02082F30
 	ldr r3, [r0]
 	cmp r3, #0x64
 	bhs _02082F80
@@ -46,7 +46,7 @@ _02082FA8:
 	.align 2, 0
 _02082FBC: .word sDayOfYear
 _02082FC0: .word 0x0000016D
-	arm_func_end Rtc_ConvertDateToDay
+	arm_func_end RTC_ConvertDateToDay
 
 	arm_func_start RTCi_ConvertTimeToSecond
 RTCi_ConvertTimeToSecond: ; 0x02082FC4
@@ -58,11 +58,11 @@ RTCi_ConvertTimeToSecond: ; 0x02082FC4
 	bx lr
 	arm_func_end RTCi_ConvertTimeToSecond
 
-	arm_func_start Rtc_ConvertDateTimeToSecond
-Rtc_ConvertDateTimeToSecond: ; 0x02082FDC
+	arm_func_start RTC_ConvertDateTimeToSecond
+RTC_ConvertDateTimeToSecond: ; 0x02082FDC
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r1
-	bl Rtc_ConvertDateToDay
+	bl RTC_ConvertDateToDay
 	mov r4, r0
 	mvn r0, #0
 	cmp r4, r0
@@ -87,10 +87,10 @@ _02083034:
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0208303C: .word 0x00015180
-	arm_func_end Rtc_ConvertDateTimeToSecond
+	arm_func_end RTC_ConvertDateTimeToSecond
 
-	arm_func_start Rtc_GetDayOfWeek
-Rtc_GetDayOfWeek: ; 0x02083040
+	arm_func_start RTC_GetDayOfWeek
+RTC_GetDayOfWeek: ; 0x02083040
 	stmdb sp!, {r4, r5, r6, lr}
 	ldr r1, [r0, #4]
 	ldr r2, [r0]
@@ -139,5 +139,5 @@ Rtc_GetDayOfWeek: ; 0x02083040
 _020830F0: .word 0x51EB851F
 _020830F4: .word 0x66666667
 _020830F8: .word 0x92492493
-	arm_func_end Rtc_GetDayOfWeek
+	arm_func_end RTC_GetDayOfWeek
 

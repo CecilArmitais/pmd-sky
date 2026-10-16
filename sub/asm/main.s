@@ -59,7 +59,7 @@ WM_sp_init: ; 0x027E0000
 	ldr r1, [r4, #4]
 	ldr r0, _027E01B4 ; =_0380B364
 	str r1, [sp, #4]
-	ldr r1, _027E01B8 ; =sub_027E0898
+	ldr r1, _027E01B8 ; =WMSP_IndicateThread
 	ldr r3, _027E01B0 ; =_027F8DA0
 	mov r2, #0
 	bl OS_CreateThread
@@ -118,7 +118,7 @@ _027E01A8: .word _027F7900
 _027E01AC: .word _027F7920
 _027E01B0: .word _027F8DA0
 _027E01B4: .word _0380B364
-_027E01B8: .word sub_027E0898
+_027E01B8: .word WMSP_IndicateThread
 _027E01BC: .word _0380B2C0
 _027E01C0: .word WMSP_RequestThread
 _027E01C4: .word _027F89A0
@@ -272,7 +272,7 @@ _027E03A4:
 	add r3, r3, #1
 	add r1, r2, #0x10
 	bic r2, r3, #1
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 _027E03C8:
 	ldmia sp!, {r3, lr}
 	bx lr
@@ -288,7 +288,7 @@ WMSP_SetAllParams: ; 0x027E03D0
 	add r0, r4, #0xe0
 	add r1, r5, #0x10
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	mov r0, #7
 	strh r0, [r5, #0x16]
 	add r0, r4, #0x100
@@ -317,7 +317,7 @@ _027E0444:
 	add r1, r5, #0x24
 	strh r2, [r5, #0x22]
 	mov r2, #0x50
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	mov r0, #1
 _027E0468:
 	strh r0, [r5, #0x9e]
@@ -661,8 +661,8 @@ WMSP_SetChildSize: ; 0x027E086C
 _027E0894: .word _027F8878
 	arm_func_end WMSP_SetChildSize
 
-	arm_func_start sub_027E0898
-sub_027E0898: ; 0x027E0898
+	arm_func_start WMSP_IndicateThread
+WMSP_IndicateThread: ; 0x027E0898
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x20
 _027E08A0:
@@ -748,7 +748,7 @@ _027E09B4:
 	add r1, sp, #0x14
 	add r0, sb, #0x10
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	mov r6, #0
 	mov r5, r6
 	add r4, r8, #0x100
@@ -800,7 +800,7 @@ _027E09E4:
 	add r0, r0, r2
 	mov r2, #6
 	str r1, [r3, #0x73c]
-	bl sub_037FE070
+	bl MI_CpuFill8
 	mov r0, r7
 	bl OS_RestoreInterrupts
 	b _027E0ABC
@@ -828,7 +828,7 @@ _027E0ABC:
 	strh r6, [r4, #0x10]
 	add r1, r4, #0xa
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	ldrh r1, [r8, #0x30]
 	mov r0, r4
 	strh r1, [r4, #0x2c]
@@ -875,7 +875,7 @@ _027E0B80:
 	strh r1, [r0, #0x96]
 	add r0, r8, #0x19c
 	mov r2, #0x50
-	bl sub_037FE070
+	bl MI_CpuFill8
 	bl WMSP_ResetSizeVars
 	mov r0, #0
 	strh r0, [r8, #0xc2]
@@ -900,7 +900,7 @@ _027E0B80:
 	add r0, r0, #0x100
 	add r1, r4, #0x10
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	ldrh r1, [r8, #0x30]
 	mov r0, r4
 	strh r1, [r4, #0x16]
@@ -930,7 +930,7 @@ _027E0C40:
 	add r1, r4, #4
 	mov r2, #6
 	str r3, [r4]
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	ldr r0, _027E16FC ; =_027F7900
 	mov r1, r4
 	mov r2, #0
@@ -961,7 +961,7 @@ _027E0CCC:
 	mov r4, r0
 	and r0, r1, r2
 	strh r0, [r8, #0x86]
-	bl GetCurrentPlaybackTime
+	bl OS_GetTick
 	orr r2, r0, #1
 	add r0, r8, r5, lsl #3
 	add r3, r8, #0x128
@@ -972,7 +972,7 @@ _027E0CCC:
 	mov r2, #6
 	mla r1, r0, r2, r3
 	add r0, sb, #0x10
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	mov r0, #1
@@ -991,12 +991,12 @@ _027E0CCC:
 	add r0, sb, #0x10
 	add r1, r4, #0xa
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	strh r5, [r4, #0x10]
 	add r0, sb, #0x22
 	add r1, r4, #0x14
 	mov r2, #0x18
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	ldrh r1, [r8, #0x30]
 	mov r0, r4
 	strh r1, [r4, #0x2c]
@@ -1119,7 +1119,7 @@ _027E0EF0:
 	add r0, sb, #0x3c
 	add r1, r4, #0xc
 	bic r2, r2, #1
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 _027E0F58:
 	mov r0, r4
 	bl WMSP_ReturnResult2Wm9
@@ -1152,15 +1152,15 @@ _027E0F64:
 	add r2, r1, #0x2d
 	mov r1, r4
 	bic r2, r2, #1
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	add r0, sb, #0x28
 	add r1, r4, #0x18
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	add r0, sb, #0x2e
 	add r1, r4, #0x1e
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	bl WMSP_GetBuffer4Callback2Wm9
 	mov r1, #0x11
 	strh r1, [r0]
@@ -1198,7 +1198,7 @@ _027E101C:
 	movlo r2, r0
 	mov r1, r4
 	add r0, sb, #0x10
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	bl OS_DisableInterrupts
 	ldrh r1, [r8, #0x84]
 	mov fp, r0
@@ -1313,11 +1313,11 @@ _027E1230:
 	add r0, sb, #0x28
 	add r1, r4, #0x18
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	add r0, sb, #0x2e
 	add r1, r4, #0x1e
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	ldrh r0, [r4, #6]
 	cmp r0, #2
 	blo _027E12C0
@@ -1364,7 +1364,7 @@ _027E12EC:
 	cmp r0, #0
 	cmpeq r1, #0
 	beq _027E19CC
-	bl GetCurrentPlaybackTime
+	bl OS_GetTick
 	orr r0, r0, #1
 	str r0, [r8, #0x738]
 	orr r0, r1, #0
@@ -1403,7 +1403,7 @@ _027E1354:
 	movlo r2, r0
 	mov r1, r4
 	add r0, sb, #0x10
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	ldr r0, _027E16F4 ; =_027F8878
 	ldrh r1, [r4]
 	ldr r7, [r0, #0x550]
@@ -1430,7 +1430,7 @@ _027E13E0:
 	blt _027E13C4
 	strh r5, [r7, #0xbe]
 _027E13F0:
-	bl GetCurrentPlaybackTime
+	bl OS_GetTick
 	orr r0, r0, #1
 	str r0, [sp, #8]
 	ldr r0, _027E1718 ; =0x00008001
@@ -1589,7 +1589,7 @@ _027E1588:
 	ldr r1, [r8, #0x48]
 	ldr r2, [r8, #0x4c]
 	ldr r0, _027E1720 ; =_0380B434
-	ldr r3, _027E1724 ; =sub_027E1AD4
+	ldr r3, _027E1724 ; =WmspMPParentIntervalAlarmCallback
 	bl OS_SetAlarm
 	b _027E19CC
 _027E1664:
@@ -1645,7 +1645,7 @@ _027E1714: .word WmspMaMultiPollAckAlarmCallback
 _027E1718: .word 0x00008001
 _027E171C: .word 0x0000FFFF
 _027E1720: .word _0380B434
-_027E1724: .word sub_027E1AD4
+_027E1724: .word WmspMPParentIntervalAlarmCallback
 _027E1728: .word 0x048080F8
 _027E172C:
 	ldr r0, _027E170C ; =_0380B408
@@ -1718,11 +1718,11 @@ _027E1800:
 	add r1, r7, #0x10
 	strh r2, [r7, #0xe]
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	add r0, sb, #0x2e
 	add r1, r7, #0x16
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	ldrh r0, [sb, #0x3a]
 	strh r0, [r7, #0x1c]
 	ldrh r0, [sb, #0x3c]
@@ -1748,7 +1748,7 @@ _027E1860:
 	ldr r1, [r8, #0x50]
 	ldr r2, [r8, #0x54]
 	ldr r0, _027E1720 ; =_0380B434
-	ldr r3, _027E19FC ; =sub_027E1C00
+	ldr r3, _027E19FC ; =WmspMPChildIntervalAlarmCallback
 	bl OS_SetAlarm
 	b _027E19CC
 _027E18B4:
@@ -1843,10 +1843,10 @@ _027E19F0:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	bx lr
 	.align 2, 0
-_027E19FC: .word sub_027E1C00
+_027E19FC: .word WmspMPChildIntervalAlarmCallback
 _027E1A00: .word 0x00008003
 _027E1A04: .word 0x00007FFE
-	arm_func_end sub_027E0898
+	arm_func_end WMSP_IndicateThread
 
 	arm_func_start WmspFreeBufOfWL
 WmspFreeBufOfWL: ; 0x027E1A08
@@ -1915,15 +1915,15 @@ _027E1ACC: .word _027F8878
 _027E1AD0: .word _027F7900
 	arm_func_end WMSP_RequestResumeMP
 
-	arm_func_start sub_027E1AD4
-sub_027E1AD4: ; 0x027E1AD4
+	arm_func_start WmspMPParentIntervalAlarmCallback
+WmspMPParentIntervalAlarmCallback: ; 0x027E1AD4
 	ldr ip, _027E1AE4 ; =WmspKickMPParent
 	mov r0, r0, lsl #0x10
 	mov r0, r0, lsr #0x10
 	bx ip
 	.align 2, 0
 _027E1AE4: .word WmspKickMPParent
-	arm_func_end sub_027E1AD4
+	arm_func_end WmspMPParentIntervalAlarmCallback
 
 	arm_func_start WmspKickMPParent
 WmspKickMPParent: ; 0x027E1AE8
@@ -2008,13 +2008,13 @@ _027E1BF8: .word 0x00000185
 _027E1BFC: .word _027F78A0
 	arm_func_end WmspMaMultiPollAckAlarmCallback
 
-	arm_func_start sub_027E1C00
-sub_027E1C00: ; 0x027E1C00
+	arm_func_start WmspMPChildIntervalAlarmCallback
+WmspMPChildIntervalAlarmCallback: ; 0x027E1C00
 	ldr ip, _027E1C08 ; =WmspKickMPChild
 	bx ip
 	.align 2, 0
 _027E1C08: .word WmspKickMPChild
-	arm_func_end sub_027E1C00
+	arm_func_end WmspMPChildIntervalAlarmCallback
 
 	arm_func_start WmspKickMPChild
 WmspKickMPChild: ; 0x027E1C0C
@@ -2202,18 +2202,18 @@ WMSP_WL_MlmeScan: ; 0x027E1E1C
 	mov r2, #6
 	mov r6, r3
 	strh r5, [r4, #0xe]
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	ldr r0, [sp, #0x18]
 	add r1, r4, #0x18
 	mov r2, #0x20
 	strh r6, [r4, #0x16]
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	ldrh r2, [sp, #0x1c]
 	ldr r0, [sp, #0x20]
 	add r1, r4, #0x3a
 	strh r2, [r4, #0x38]
 	mov r2, #0x10
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	ldrh r1, [sp, #0x24]
 	mov r0, r7, lsr #1
 	strh r1, [r4, #0x4a]
@@ -2252,7 +2252,7 @@ WMSP_WL_MlmeJoin: ; 0x027E1ED4
 	strh r3, [r4, #0x12]
 	add r1, r4, #0x14
 	mov r2, #0x44
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	ldrh r1, [r4, #0xe]
 	ldrh r0, [r4, #0xc]
 	add r5, r4, r1, lsl #1
@@ -2286,7 +2286,7 @@ WMSP_WL_MlmeAuthenticate: ; 0x027E1F4C
 	add r1, r4, #0x10
 	mov r2, #6
 	mov r5, r3
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	strh r6, [r4, #0x16]
 	strh r5, [r4, #0x18]
 	ldrh r1, [r4, #0xe]
@@ -2321,7 +2321,7 @@ WMSP_WL_MlmeDeAuthenticate: ; 0x027E1FCC
 	strh r3, [r4, #0xe]
 	add r1, r4, #0x10
 	mov r2, #6
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	strh r5, [r4, #0x16]
 	ldrh r1, [r4, #0xe]
 	ldrh r0, [r4, #0xc]
@@ -2355,7 +2355,7 @@ WMSP_WL_MlmeAssociate: ; 0x027E2044
 	strh r1, [r4, #0xe]
 	add r1, r4, #0x10
 	mov r5, r3
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	strh r6, [r4, #0x16]
 	strh r5, [r4, #0x18]
 	ldrh r1, [r4, #0xe]
@@ -2395,7 +2395,7 @@ WMSP_WL_MlmeStart: ; 0x027E20C0
 	add r1, r4, #0x12
 	mov r2, #0x20
 	mov r5, r3
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	ldrh r1, [sp, #0x10]
 	strh r5, [r4, #0x32]
 	ldrh r0, [sp, #0x14]
@@ -2409,7 +2409,7 @@ WMSP_WL_MlmeStart: ; 0x027E20C0
 	ldr r0, [sp, #0x24]
 	strh r2, [r4, #0x3c]
 	add r1, r4, #0x3e
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	ldrh r1, [r4, #0xe]
 	ldrh r0, [r4, #0xc]
 	add r5, r4, r1, lsl #1
@@ -2445,7 +2445,7 @@ WMSP_WL_MlmeMeasureChannel: ; 0x027E2180
 	strh r3, [r4, #0x16]
 	add r1, r4, #0x18
 	mov r2, #0x10
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	ldrh r1, [r4, #0xe]
 	ldrh r0, [r4, #0xc]
 	add r5, r4, r1, lsl #1
@@ -2478,7 +2478,7 @@ WMSP_WL_MaData: ; 0x027E2200
 	strh r1, [r4, #0xe]
 	add r1, r4, #0x10
 	mov r2, #0x30
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	mov r0, #0
 	strh r0, [r5, #2]
 	strh r0, [r5, #4]
@@ -2705,7 +2705,7 @@ WMSP_WL_ParamSetSsidMask: ; 0x027E2510
 	strh r1, [r4, #0xe]
 	add r1, r4, #0x10
 	mov r2, #0x20
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	ldrh r1, [r4, #0xe]
 	ldrh r0, [r4, #0xc]
 	add r5, r4, r1, lsl #1
@@ -2914,7 +2914,7 @@ WMSP_WL_ParamSetGameInfo: ; 0x027E27B8
 	strh r1, [r4, #0x10]
 	mov r2, r1
 	add r1, r4, #0x12
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	ldrh r1, [r4, #0xe]
 	ldrh r0, [r4, #0xc]
 	add r5, r4, r1, lsl #1
@@ -3116,7 +3116,7 @@ WMSP_Initialize: ; 0x027E29F0
 	ldr r1, [r0, #0xc]
 	str r1, [r4, #8]
 	ldr r0, [r0, #0x10]
-	bl sub_027E7E48
+	bl WMSPi_CommonInit
 	add r0, sp, #2
 	add r1, sp, #0
 	bl WMSPi_CommonWlIdle
@@ -3236,7 +3236,7 @@ _027E2BB8:
 	add r0, r8, #0x128
 	mov r1, #0
 	mov r2, #0x5a
-	bl sub_037FE070
+	bl MI_CpuFill8
 	add r0, sp, #0x10
 	bl sub_027E2924
 	ldrh r1, [r0, #4]
@@ -3293,7 +3293,7 @@ _027E2C68:
 	add r1, sp, #0xa
 	add r0, r0, #0x100
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	mov r6, #0
 	add r5, sp, #0xa
 	mov r4, #3
@@ -3326,7 +3326,7 @@ _027E2CEC:
 	add r0, sp, #4
 	mov r1, #0xff
 	mov r2, #6
-	bl sub_037FE070
+	bl MI_CpuFill8
 	add r1, sp, #4
 	add r0, sp, #0x10
 	mov r2, #3
@@ -3509,7 +3509,7 @@ WMSP_SetParentParam: ; 0x027E2F50
 	ldr r4, [r1, #0x550]
 	mov r2, #0x40
 	add r1, r4, #0xe8
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	add r0, r4, #0x100
 	ldrh r1, [r0, #0x1a]
 	ldrh r0, [r0, #0xf4]
@@ -3781,7 +3781,7 @@ _027E331C:
 	mov r2, #6
 	mla r0, r1, r2, r0
 	add r1, sp, #0
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	mov sb, #0
 	add r6, sp, #8
 	add r5, sp, #0
@@ -3861,7 +3861,7 @@ _027E3448:
 	strh r1, [r0, #0x96]
 	add r0, sl, #0x19c
 	mov r2, #0x50
-	bl sub_037FE070
+	bl MI_CpuFill8
 	bl WMSP_ResetSizeVars
 	bl WMSP_GetBuffer4Callback2Wm9
 	mov r1, #9
@@ -3926,7 +3926,7 @@ _027E351C:
 	ldrh r6, [r0, #8]
 	add r0, r0, #0xa
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	ldrh r1, [sp, #0x10]
 	ldr r0, _027E3824 ; =0x0000FFFF
 	cmp r1, r0
@@ -4018,7 +4018,7 @@ _027E366C:
 	mov r1, #0
 	mov r2, #0xf
 	strb r5, [sp, #0x16]
-	bl sub_037FE070
+	bl MI_CpuFill8
 	add r1, sp, #0x26
 	str r1, [sp]
 	mov r1, #1
@@ -4064,7 +4064,7 @@ _027E3720:
 	ldr r1, [r7, #0x184]
 	add r0, r4, #0xa
 	mov r2, r2, lsl #1
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	mov r0, #0xa
 	strh r0, [r6]
 	mov r0, #0
@@ -4080,17 +4080,17 @@ _027E3720:
 	bl WMSP_GetLinkLevel
 	strh r0, [r6, #0x12]
 	mov r0, r7
-	bl sub_027E3844
+	bl WMSP_AddRssiToRandomPool
 	ldrh r1, [r4, #0x14]
 	add r0, r4, #0xe
 	strh r1, [r6, #0x14]
 	add r1, r6, #0xa
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	add r0, r4, #0x16
 	add r1, r6, #0x16
 	mov r2, #0x20
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	ldrh r0, [r4, #0x46]
 	strh r0, [r6, #0x36]
 	cmp r0, #0x80
@@ -4114,7 +4114,7 @@ _027E37E4:
 	add r2, r1, #1
 	add r1, r6, #0x38
 	bic r2, r2, #1
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 _027E380C:
 	mov r0, r6
 	bl WMSP_ReturnResult2Wm9
@@ -4138,8 +4138,8 @@ sub_027E3830: ; 0x027E3830
 	bx lr
 	arm_func_end sub_027E3830
 
-	arm_func_start sub_027E3844
-sub_027E3844: ; 0x027E3844
+	arm_func_start WMSP_AddRssiToRandomPool
+WMSP_AddRssiToRandomPool: ; 0x027E3844
 	ldr r2, _027E385C ; =0x027FFF98
 	ldrh r1, [r2]
 	eor r0, r0, r1, lsl #1
@@ -4148,7 +4148,7 @@ sub_027E3844: ; 0x027E3844
 	bx lr
 	.align 2, 0
 _027E385C: .word 0x027FFF98
-	arm_func_end sub_027E3844
+	arm_func_end WMSP_AddRssiToRandomPool
 
 	arm_func_start WMSP_StartScanEx
 WMSP_StartScanEx: ; 0x027E3860
@@ -4183,7 +4183,7 @@ _027E38B0:
 	add r0, sb, #0xc
 	str r3, [sp, #0x10]
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	ldrh r5, [sb, #0x12]
 	ldrh fp, [sb, #0x36]
 	cmp r5, #2
@@ -4206,7 +4206,7 @@ _027E3914:
 	add r0, sb, #0x16
 	mov r2, #0x20
 	ldrh r4, [sb, #0x14]
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	ldrh r1, [sp, #0x18]
 	ldr r0, _027E3D64 ; =0x0000FFFF
 	ldrh r7, [sb, #8]
@@ -4335,13 +4335,13 @@ _027E3AE8:
 	add r0, sp, #0x2e
 	mov r1, #0xff
 	mov r2, #0x20
-	bl sub_037FE070
+	bl MI_CpuFill8
 	cmp fp, #0x20
 	bhi _027E3B18
 	add r0, sp, #0x2e
 	mov r2, fp
 	mov r1, #0
-	bl sub_037FE070
+	bl MI_CpuFill8
 _027E3B18:
 	add r1, sp, #0x2e
 	add r0, sp, #0x70
@@ -4360,7 +4360,7 @@ _027E3B40:
 	mov r1, r6
 	mov r2, #0x10
 	strh r3, [r8]
-	bl sub_037FE070
+	bl MI_CpuFill8
 	mov r3, #1
 	add r1, sp, #0x1e
 	mov r2, r3
@@ -4430,7 +4430,7 @@ _027E3C48:
 	mov fp, r1, lsr #0x10
 	mov r1, sb
 	mov r2, fp
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	cmp r4, #0
 	beq _027E3CD0
 	ldrh r2, [sb, #0xa]
@@ -4460,7 +4460,7 @@ _027E3CB4:
 	add r1, sb, #0xc
 	mov r2, #0x20
 	strh r4, [sb, #0xa]
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 _027E3CD0:
 	add r0, r6, r7, lsl #2
 	str sb, [r0, #0x10]
@@ -4472,7 +4472,7 @@ _027E3CD0:
 	add r1, r6, r7, lsl #1
 	strh r0, [r1, #0x50]
 	ldr r0, [sp, #0x14]
-	bl sub_027E3844
+	bl WMSP_AddRssiToRandomPool
 	add sb, sb, fp
 	tst sb, #2
 	addne r0, sb, #2
@@ -4640,7 +4640,7 @@ _027E3F1C:
 	ldr r0, [r6, #4]
 	add r1, r5, #0x10
 	mov r2, #0xc0
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	ldrh r0, [r5, #0x4c]
 	cmp r0, #0x10
 	blo _027E3F68
@@ -4788,7 +4788,7 @@ _027E4140:
 	add r1, sp, #0xc
 	add r0, r5, #0x10
 	mov r2, #0x40
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	ldrh r0, [r7, #0xe6]
 	cmp r0, #2
 	bne _027E419C
@@ -4806,7 +4806,7 @@ _027E4140:
 	mov r2, #0x18
 	strh ip, [sp, #0x1c]
 	strh r3, [sp, #0x1e]
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 _027E419C:
 	add r2, sp, #0xc
 	mov r0, r4
@@ -4826,12 +4826,12 @@ _027E41D0:
 	add r0, r0, #8
 	add r1, r1, #0x100
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	add r0, r7, #0x8a
 	add r1, sp, #6
 	add r0, r0, #0x100
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	ldrh r2, [r6, #0x26]
 	add r1, sp, #6
 	mov r0, r4
@@ -4864,7 +4864,7 @@ _027E4260:
 	add r1, sp, #0
 	add r0, r0, #0x100
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	add r1, sp, #0
 	mov r0, r4
 	mov r2, #1
@@ -4931,7 +4931,7 @@ _027E42F8:
 	mov r4, r0
 	cmpeq r2, #0
 	beq _027E4388
-	bl GetCurrentPlaybackTime
+	bl OS_GetTick
 	orr r0, r0, #1
 	str r0, [r7, #0x738]
 	orr r0, r1, #0
@@ -4976,7 +4976,7 @@ _027E4388:
 	add r0, r1, #0x100
 	add r1, r4, #0x10
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	ldrh r1, [r7, #0x30]
 	mov r0, r4
 	strh r1, [r4, #0x16]
@@ -5146,7 +5146,7 @@ _027E4654:
 	add r1, sp, #0x1a
 	add r0, r0, #0x100
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	mov sb, #0
 	add r6, sp, #0x1a
 	mov r4, #3
@@ -5256,7 +5256,7 @@ _027E47C8:
 	add r0, r7, #0x19c
 	mov r2, #0x50
 	strh r1, [r3, #0x96]
-	bl sub_037FE070
+	bl MI_CpuFill8
 	bl WMSP_ResetSizeVars
 	cmp sl, #1
 	bne _027E4858
@@ -5276,7 +5276,7 @@ _027E47C8:
 	add r0, sp, #0x1a
 	strh r1, [r4, #0xa]
 	add r1, r4, #0x10
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	ldrh r1, [r7, #0x30]
 	mov r0, r4
 	strh r1, [r4, #0x16]
@@ -5319,7 +5319,7 @@ _027E4884:
 	ldr r0, [sp, #0x10]
 	add r0, r1, r0
 	add r1, sp, #0x14
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	mov r4, #0
 	b _027E4948
 _027E48E0:
@@ -5383,7 +5383,7 @@ _027E4950:
 	str r1, [r2, #0x738]
 	str r1, [r2, #0x73c]
 	mov r2, #6
-	bl sub_037FE070
+	bl MI_CpuFill8
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	cmp sl, #1
@@ -5403,7 +5403,7 @@ _027E4950:
 	mov r2, #6
 	strh r0, [r4, #0x10]
 	add r0, sp, #0x14
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	ldrh r1, [r7, #0x30]
 	mov r0, r4
 	strh r1, [r4, #0x2c]
@@ -5469,7 +5469,7 @@ WMSP_IndicateDisconnectionFromMyself: ; 0x027E4A88
 	strh r0, [r4, #0x12]
 	strh r7, [r4, #0x10]
 	mov r0, r6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	ldrh r0, [r5, #0x30]
 	strh r0, [r4, #0x2c]
 	ldrh r0, [r5, #0x32]
@@ -5486,7 +5486,7 @@ _027E4AF8:
 	mov r0, r6
 	strh r1, [r4, #0xa]
 	add r1, r4, #0x10
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	ldrh r0, [r5, #0x30]
 	strh r0, [r4, #0x16]
 	ldrh r0, [r5, #0x32]
@@ -5619,7 +5619,7 @@ _027E4CD4:
 	str r0, [sp]
 	add r0, sl, #0x14
 	mov r1, #0
-	bl sub_027E841C
+	bl WMSP_SetMPParameterCore
 	ldr r0, _027E4F5C ; =_027F8878
 	ldr r7, [sl, #0x30]
 	ldr sb, [r0, #0x550]
@@ -5712,7 +5712,7 @@ _027E4DC8:
 	rsb r0, r1, #0x10000
 	strh r0, [r8, #0xbe]
 	strh r1, [r8, #0xc0]
-	bl GetCurrentPlaybackTime
+	bl OS_GetTick
 	orr r1, r1, #0
 	orr r2, r0, #1
 	mov r3, #0
@@ -6022,7 +6022,7 @@ WMSP_SetDCFData: ; 0x027E5280
 	add r0, r5, #4
 	add r1, r4, #0xa2
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	ldr r0, [r5, #0xc]
 	add r1, sp, #0
 	str r0, [r4, #0xa8]
@@ -6046,11 +6046,11 @@ WMSP_SetDCFData: ; 0x027E5280
 	add r0, r5, #4
 	mov r2, #6
 	strb r3, [sp, #0xe]
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	add r1, sp, #0x1e
 	add r0, r4, #0xe0
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	ldr r2, [r5, #0xc]
 	add r0, sp, #0x30
 	add r1, sp, #0
@@ -6169,12 +6169,12 @@ _027E548C:
 	bne _027E54AC
 	ldr r0, [r0, #8]
 	add r1, r3, #0x19c
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	b _027E54B8
 _027E54AC:
 	add r0, r3, #0x19c
 	mov r1, #0
-	bl sub_037FE070
+	bl MI_CpuFill8
 _027E54B8:
 	bl WMSP_GetBuffer4Callback2Wm9
 	mov r1, #0x14
@@ -6225,12 +6225,12 @@ _027E553C:
 	bne _027E555C
 	ldr r0, [r5, #8]
 	add r1, r4, #0x19c
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	b _027E5568
 _027E555C:
 	add r0, r4, #0x19c
 	mov r1, #0
-	bl sub_037FE070
+	bl MI_CpuFill8
 _027E5568:
 	ldr r1, [r5, #0xc]
 	add r0, sp, #0
@@ -6390,8 +6390,8 @@ WMSP_StopTestMode: ; 0x027E5760
 	bx lr
 	arm_func_end WMSP_StopTestMode
 
-	arm_func_start sub_027E5784
-sub_027E5784: ; 0x027E5784
+	arm_func_start WMSP_SetLifeTime
+WMSP_SetLifeTime: ; 0x027E5784
 	stmdb sp!, {r4, r5, r6, lr}
 	sub sp, sp, #0x200
 	ldmib r0, {r1, r2, r3}
@@ -6449,7 +6449,7 @@ _027E584C:
 	str r0, [r4, #0x7b8]
 	str r0, [r4, #0x7bc]
 _027E5858:
-	bl GetCurrentPlaybackTime
+	bl OS_GetTick
 	orr r1, r1, #0
 	orr r2, r0, #1
 	mov r3, #0
@@ -6474,7 +6474,7 @@ _027E5898:
 _027E58A4: .word _027F8878
 _027E58A8: .word 0x0000FFFF
 _027E58AC: .word 0x000082EA
-	arm_func_end sub_027E5784
+	arm_func_end WMSP_SetLifeTime
 
 	arm_func_start WMSP_MeasureChannel
 WMSP_MeasureChannel: ; 0x027E58B0
@@ -6546,7 +6546,7 @@ _027E5990:
 	add r0, sp, #4
 	mov r1, #0
 	mov r2, #0x10
-	bl sub_037FE070
+	bl MI_CpuFill8
 	strb r5, [sp, #4]
 	add r0, sp, #4
 	str r0, [sp]
@@ -6674,7 +6674,7 @@ _027E5B3C:
 	add r1, r4, #8
 	mov r2, #0xb4
 	strh r3, [r4, #2]
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	mov r0, r4
 	bl WMSP_ReturnResult2Wm9
 _027E5B6C:
@@ -6685,11 +6685,11 @@ _027E5B6C:
 
 	arm_func_start sub_027E5B78
 sub_027E5B78: ; 0x027E5B78
-	ldr ip, _027E5B84 ; =sub_037FD884
+	ldr ip, _027E5B84 ; =OS_CreateVAlarm
 	ldr r0, _027E5B88 ; =_0380B460
 	bx ip
 	.align 2, 0
-_027E5B84: .word sub_037FD884
+_027E5B84: .word OS_CreateVAlarm
 _027E5B88: .word _0380B460
 	arm_func_end sub_027E5B78
 
@@ -6934,7 +6934,7 @@ WmspChildVAlarmMP: ; 0x027E5E74
 	cmp r0, #0
 	cmpeq r1, #0
 	beq _027E5F68
-	bl GetCurrentPlaybackTime
+	bl OS_GetTick
 	ldr r3, [r4, #0x73c]
 	ldr ip, [r4, #0x738]
 	cmp r3, #0
@@ -7237,8 +7237,8 @@ _027E62D8: .word _027F8878
 _027E62DC: .word 0x0000FFFF
 	arm_func_end WMSP_VAlarmSetMPData
 
-	arm_func_start sub_027E62E0
-sub_027E62E0: ; 0x027E62E0
+	arm_func_start WMSP_KickNextMP_Parent
+WMSP_KickNextMP_Parent: ; 0x027E62E0
 	stmdb sp!, {r3, lr}
 	ldr r1, _027E6310 ; =_027F8878
 	ldr r1, [r1, #0x550]
@@ -7254,7 +7254,7 @@ _027E6308:
 	bx lr
 	.align 2, 0
 _027E6310: .word _027F8878
-	arm_func_end sub_027E62E0
+	arm_func_end WMSP_KickNextMP_Parent
 
 	arm_func_start WMSP_KickNextMP_Child
 WMSP_KickNextMP_Child: ; 0x027E6314
@@ -7534,7 +7534,7 @@ _027E660C:
 	ldrh r2, [r4, #0xe]
 	mov r1, r7
 	subeq sb, sb, #2
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	ldrh r1, [r4, #0xe]
 	ldr r0, [sp, #4]
 	add r6, r6, r1
@@ -7907,7 +7907,7 @@ _027E6B88:
 	ldrh r2, [r4, #0xe]
 	mov r1, r6
 	subeq sb, sb, #2
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	ldrh r1, [r4, #0xe]
 	ldr r0, [sp, #0x20]
 	add fp, fp, r1
@@ -8363,7 +8363,7 @@ WMSP_ResumeMaMP: ; 0x027E72C8
 	cmp r1, r0
 	bge _027E7334
 	mov r0, #2
-	bl sub_037FC468
+	bl OS_Sleep
 	bl WMSP_RequestResumeMP
 	b _027E73A0
 _027E7334:
@@ -9081,7 +9081,7 @@ WMSP_AutoDeAuth: ; 0x027E7D4C
 	add r1, sp, #0
 	add r0, r0, #4
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	mov r8, #0
 	add r7, sp, #8
 	add r6, sp, #0
@@ -9125,8 +9125,8 @@ _027E7DE8:
 	bx lr
 	arm_func_end WMSP_AutoDeAuth
 
-	arm_func_start sub_027E7DF8
-sub_027E7DF8: ; 0x027E7DF8
+	arm_func_start WMSP_Enable
+WMSP_Enable: ; 0x027E7DF8
 	stmdb sp!, {r3, lr}
 	ldr r3, [r0, #4]
 	ldr r1, _027E7E44 ; =_027F8878
@@ -9137,7 +9137,7 @@ sub_027E7DF8: ; 0x027E7DF8
 	ldr r1, [r0, #0xc]
 	str r1, [r3, #8]
 	ldr r0, [r0, #0x10]
-	bl sub_027E7E48
+	bl WMSPi_CommonInit
 	bl WMSP_GetBuffer4Callback2Wm9
 	mov r1, #3
 	strh r1, [r0]
@@ -9148,10 +9148,10 @@ sub_027E7DF8: ; 0x027E7DF8
 	bx lr
 	.align 2, 0
 _027E7E44: .word _027F8878
-	arm_func_end sub_027E7DF8
+	arm_func_end WMSP_Enable
 
-	arm_func_start sub_027E7E48
-sub_027E7E48: ; 0x027E7E48
+	arm_func_start WMSPi_CommonInit
+WMSPi_CommonInit: ; 0x027E7E48
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r1, _027E7FE8 ; =_027F8878
 	mov r8, r0
@@ -9207,7 +9207,7 @@ _027E7E88:
 	strh lr, [r3, #0xcc]
 	str r1, [r7, #0x198]
 	strh r1, [ip, #0x96]
-	bl sub_037FE070
+	bl MI_CpuFill8
 	bl WMSP_ResetSizeVars
 	mov r0, #0x104
 	strh r0, [r7, #0x40]
@@ -9264,7 +9264,7 @@ _027E7FD8:
 _027E7FE8: .word _027F8878
 _027E7FEC: .word 0x0000020B
 _027E7FF0: .word 0x0000FFFF
-	arm_func_end sub_027E7E48
+	arm_func_end WMSPi_CommonInit
 
 	arm_func_start WMSP_Disable
 WMSP_Disable: ; 0x027E7FF4
@@ -9405,7 +9405,7 @@ _027E81BC:
 	mov r1, r2, lsl #0xf
 	strh r2, [r0, #0xf4]
 	mov r0, r1, lsr #0x10
-	bl sub_038073D4
+	bl WMSP_GetAllowedChannel
 	add r1, r5, #0x100
 	strh r0, [r1, #0xf6]
 	ldr r1, _027E8300 ; =0x0000FFFF
@@ -9438,7 +9438,7 @@ _027E8244:
 	add r0, r4, #6
 	add r1, r5, #0x20
 	mov r2, #8
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	ldrh r1, [r4, #0xe]
 	add r0, sp, #0
 	strh r1, [r5, #0x28]
@@ -9462,7 +9462,7 @@ _027E82A0:
 	add r0, r0, #6
 	add r1, r5, #0xe0
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	add r0, sp, #0
 	mov r1, #1
 	bl WMSP_WL_ParamSetBeaconSendRecvInd
@@ -9550,7 +9550,7 @@ WMSP_SetMPParameter: ; 0x027E83C0
 	mov r6, r0
 	add r1, sp, #0
 	add r0, r6, #4
-	bl sub_027E841C
+	bl WMSP_SetMPParameterCore
 	mov r5, r0
 	bl WMSP_GetBuffer4Callback2Wm9
 	mov r4, r0
@@ -9562,7 +9562,7 @@ WMSP_SetMPParameter: ; 0x027E83C0
 	add r1, r4, #8
 	mov r2, #0x1c
 	str r3, [r4, #4]
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	mov r0, r4
 	bl WMSP_ReturnResult2Wm9
 	add sp, sp, #0x1c
@@ -9570,8 +9570,8 @@ WMSP_SetMPParameter: ; 0x027E83C0
 	bx lr
 	arm_func_end WMSP_SetMPParameter
 
-	arm_func_start sub_027E841C
-sub_027E841C: ; 0x027E841C
+	arm_func_start WMSP_SetMPParameterCore
+WMSP_SetMPParameterCore: ; 0x027E841C
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
 	ldr r2, _027E872C ; =_027F8878
 	mov r4, r0
@@ -9789,7 +9789,7 @@ _027E8730: .word 0x00003FFF
 _027E8734: .word 0x00002710
 _027E8738: .word 0x000082EA
 _027E873C: .word 0x00000106
-	arm_func_end sub_027E841C
+	arm_func_end WMSP_SetMPParameterCore
 
 	arm_func_start WMSP_SetBeaconPeriod
 WMSP_SetBeaconPeriod: ; 0x027E8740
@@ -9886,7 +9886,7 @@ _027E8864:
 	add r0, r5, #0x8a
 	add r0, r0, #0x100
 	add r1, r5, #0xa2
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	add r1, sp, #0x30
 	str r1, [r5, #0xa8]
 	mov r0, #0
@@ -9909,11 +9909,11 @@ _027E8864:
 	add r0, r0, #0x100
 	mov r2, #6
 	strb r3, [sp, #0xe]
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	add r1, sp, #0x1e
 	add r0, r5, #0xe0
 	mov r2, #6
-	bl sub_037FE12C
+	bl MI_CpuCopy8
 	add r0, sp, #0x30
 	str r0, [sp, #0x2c]
 	add r1, sp, #0
@@ -10003,8 +10003,8 @@ WL_InitDriver: ; 0x027E89E0
 	ldr r2, _027E8BA4 ; =0x00000694
 	mov r0, #0
 	str r1, [r3]
-	bl sub_037FE014
-	bl sub_037FBBFC
+	bl MIi_CpuClearFast
+	bl OS_GetLockID
 	ldr r2, _027E8BA0 ; =0x0380FFF4
 	ldr r1, [r2]
 	str r0, [r1, #0x314]
@@ -10516,19 +10516,19 @@ WSetWepKey: ; 0x027E90A8
 	ldr r1, _027E90F8 ; =0x04805F80
 	mov r2, #0x14
 	mov r4, r0
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	ldr r1, _027E90FC ; =0x04805FA0
 	add r0, r4, #0x14
 	mov r2, #0x14
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	ldr r1, _027E9100 ; =0x04805FC0
 	add r0, r4, #0x28
 	mov r2, #0x14
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	ldr r1, _027E9104 ; =0x04805FE0
 	add r0, r4, #0x3c
 	mov r2, #0x14
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	mov r0, #0
 	ldmia sp!, {r4, lr}
 	bx lr
@@ -10949,7 +10949,7 @@ _027E962C:
 	b _027E9654
 _027E9638:
 	mov r0, r7
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r1, r0
 	add r0, sb, r5
 	bl WL_WriteByte
@@ -10983,7 +10983,7 @@ _027E9678:
 	b _027E96C8
 _027E96B0:
 	add r0, r4, r5
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r1, r0
 	add r0, r6, r5
 	bl WL_WriteByte
@@ -11456,15 +11456,15 @@ _027E9CD8: .word 0x0380FFF4
 _027E9CDC: .word 0x0480803C
 	arm_func_end WSetPowerState
 
-	arm_func_start sub_027E9CE0
-sub_027E9CE0: ; 0x027E9CE0
+	arm_func_start WSetForcePowerState
+WSetForcePowerState: ; 0x027E9CE0
 	ldr r1, _027E9CF0 ; =0x04808040
 	strh r0, [r1]
 	mov r0, #0
 	bx lr
 	.align 2, 0
 _027E9CF0: .word 0x04808040
-	arm_func_end sub_027E9CE0
+	arm_func_end WSetForcePowerState
 
 	arm_func_start WShutdown
 WShutdown: ; 0x027E9CF4
@@ -11514,7 +11514,7 @@ WWakeUp: ; 0x027E9D7C
 	ldr r1, _027E9E18 ; =sub_027EA99C
 	mov r0, #0x1f40
 	strh r3, [r2]
-	bl sub_037FB32C
+	bl WaitLoop_Waitus
 	ldr r1, _027E9E1C ; =0x04808168
 	mov r2, #0
 	ldr r0, _027E9E20 ; =0x0380FFF4
@@ -11541,7 +11541,7 @@ _027E9DC8:
 	bl BBP_Write
 	ldr r0, _027E9E2C ; =0x00009C40
 	ldr r1, _027E9E18 ; =sub_027EA99C
-	bl sub_037FB32C
+	bl WaitLoop_Waitus
 	bl InitRF
 	b _027E9E0C
 _027E9E08:
@@ -11645,7 +11645,7 @@ WInitGameInfo: ; 0x027E9F10
 	mov r0, r1
 	ldr r1, [r4, #0x9c]
 	add r2, r5, #1
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	strh r5, [r4, #0xa0]
 	mov r0, #0
 _027E9F48:
@@ -11680,7 +11680,7 @@ WSetGameInfo: ; 0x027E9F54
 	b _027E9FC8
 _027E9FA8:
 	mov r0, r8
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r1, r0
 	mov r0, r6
 	bl WL_WriteByte
@@ -11695,7 +11695,7 @@ _027E9FD4:
 	ldr r1, [r5, #0x9c]
 	mov r0, r8
 	add r2, r4, #1
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 _027E9FE4:
 	strh r4, [r5, #0xa0]
 	mov r0, #1
@@ -12020,15 +12020,15 @@ _027EA408:
 	b _027EA45C
 _027EA418:
 	mov r0, r6
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r4, r0
 	mov r0, r8
 	add r6, r6, #1
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov sl, r0
 	mov r0, r5
 	add r8, r8, #1
-	bl sub_027EAD50
+	bl WL_ReadByte
 	orr r1, sl, r4
 	orr r0, r0, r4
 	cmp r1, r0
@@ -12085,7 +12085,7 @@ WElement2RateSet: ; 0x027EA4C4
 	strh r1, [sb]
 	add r0, r4, #1
 	strh r1, [sb, #2]
-	bl sub_027EAD50
+	bl WL_ReadByte
 	add r6, r4, #2
 	ldr r5, _027EA574 ; =_027F73B4
 	mov r8, r0
@@ -12094,7 +12094,7 @@ WElement2RateSet: ; 0x027EA4C4
 	b _027EA564
 _027EA4FC:
 	add r0, r6, r7
-	bl sub_027EAD50
+	bl WL_ReadByte
 	and r1, r0, #0x7f
 	sub r1, r1, #1
 	cmp r1, #0x78
@@ -12467,16 +12467,16 @@ sub_027EA99C: ; 0x027EA99C
 
 	arm_func_start sub_027EA9A8
 sub_027EA9A8: ; 0x027EA9A8
-	ldr ip, _027EA9B4 ; =sub_037FB32C
+	ldr ip, _027EA9B4 ; =WaitLoop_Waitus
 	ldr r1, _027EA9B8 ; =sub_027EA99C
 	bx ip
 	.align 2, 0
-_027EA9B4: .word sub_037FB32C
+_027EA9B4: .word WaitLoop_Waitus
 _027EA9B8: .word sub_027EA99C
 	arm_func_end sub_027EA9A8
 
-	arm_func_start sub_027EA9BC
-sub_027EA9BC: ; 0x027EA9BC
+	arm_func_start SetupPeriodicTimeOut
+SetupPeriodicTimeOut: ; 0x027EA9BC
 	stmdb sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #0xc
 	ldr r2, _027EAA44 ; =0x0380FFF4
@@ -12494,7 +12494,7 @@ sub_027EA9BC: ; 0x027EA9BC
 	mla r2, r5, r0, r2
 	mov r6, r3, lsr #6
 	orr r6, r6, r2, lsl #26
-	bl GetCurrentPlaybackTime
+	bl OS_GetTick
 	adds r0, r6, r0
 	adc r2, r1, #0
 	mov r1, r0
@@ -12514,7 +12514,7 @@ sub_027EA9BC: ; 0x027EA9BC
 	.align 2, 0
 _027EAA44: .word 0x0380FFF4
 _027EAA48: .word 0x000082EA
-	arm_func_end sub_027EA9BC
+	arm_func_end SetupPeriodicTimeOut
 
 	arm_func_start ClearPeriodicTimeOut
 ClearPeriodicTimeOut: ; 0x027EAA4C
@@ -12568,8 +12568,8 @@ _027EAAE0:
 _027EAAE8: .word 0x0380FFF4
 	arm_func_end WIntervalTimer
 
-	arm_func_start sub_027EAAEC
-sub_027EAAEC: ; 0x027EAAEC
+	arm_func_start SetupTimeOut
+SetupTimeOut: ; 0x027EAAEC
 	stmdb sp!, {r3, r4, r5, lr}
 	ldr r2, _027EAB54 ; =0x0380FFF4
 	mov r5, r0
@@ -12599,10 +12599,10 @@ sub_027EAAEC: ; 0x027EAAEC
 	.align 2, 0
 _027EAB54: .word 0x0380FFF4
 _027EAB58: .word 0x000082EA
-	arm_func_end sub_027EAAEC
+	arm_func_end SetupTimeOut
 
-	arm_func_start sub_027EAB5C
-sub_027EAB5C: ; 0x027EAB5C
+	arm_func_start SetupUsTimeOut
+SetupUsTimeOut: ; 0x027EAB5C
 	stmdb sp!, {r3, r4, r5, lr}
 	ldr r2, _027EABD8 ; =0x0380FFF4
 	mov r5, r0
@@ -12637,7 +12637,7 @@ sub_027EAB5C: ; 0x027EAB5C
 	.align 2, 0
 _027EABD8: .word 0x0380FFF4
 _027EABDC: .word 0x000082EA
-	arm_func_end sub_027EAB5C
+	arm_func_end SetupUsTimeOut
 
 	arm_func_start ClearTimeOut
 ClearTimeOut: ; 0x027EABE0
@@ -12669,7 +12669,7 @@ DMA_Read: ; 0x027EAC00
 	mov r0, r5
 	mov r1, r6
 	mov r2, r4
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	cmp r7, #0
 	beq _027EAC6C
 	ldr r0, _027EAC78 ; =0x0380FFF4
@@ -12680,7 +12680,7 @@ DMA_Read: ; 0x027EAC00
 	ldrh r0, [r0, #0xde]
 	add r1, r6, r4
 	sub r0, r3, r0
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 _027EAC6C:
 	ldmia sp!, {r3, r4, r5, r6, r7, lr}
 	bx lr
@@ -12691,7 +12691,7 @@ _027EAC78: .word 0x0380FFF4
 
 	arm_func_start DMA_Write
 DMA_Write: ; 0x027EAC7C
-	ldr ip, _027EAC98 ; =sub_037FDF9C
+	ldr ip, _027EAC98 ; =MIi_CpuCopy16
 	mov r3, r0
 	add r2, r2, #1
 	mov r0, r1
@@ -12699,7 +12699,7 @@ DMA_Write: ; 0x027EAC7C
 	bic r2, r2, #1
 	bx ip
 	.align 2, 0
-_027EAC98: .word sub_037FDF9C
+_027EAC98: .word MIi_CpuCopy16
 	arm_func_end DMA_Write
 
 	arm_func_start DMA_WriteHeaderData
@@ -12711,14 +12711,14 @@ DMA_WriteHeaderData: ; 0x027EAC9C
 	mov r4, r3
 	mov r1, r6
 	mov r2, #0x24
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	cmp r4, #0
 	beq _027EACD8
 	add r2, r4, #1
 	mov r0, r5
 	add r1, r6, #0x24
 	bic r2, r2, #1
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 _027EACD8:
 	ldmia sp!, {r4, r5, r6, lr}
 	bx lr
@@ -12733,14 +12733,14 @@ DMA_WepWriteHeaderData: ; 0x027EACE0
 	mov r4, r3
 	mov r1, r6
 	mov r2, #0x24
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	cmp r4, #0
 	beq _027EAD1C
 	add r2, r4, #1
 	mov r0, r5
 	add r1, r6, #0x28
 	bic r2, r2, #1
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 _027EAD1C:
 	ldmia sp!, {r4, r5, r6, lr}
 	bx lr
@@ -12761,8 +12761,8 @@ WL_WriteByte: ; 0x027EAD24
 	bx lr
 	arm_func_end WL_WriteByte
 
-	arm_func_start sub_027EAD50
-sub_027EAD50: ; 0x027EAD50
+	arm_func_start WL_ReadByte
+WL_ReadByte: ; 0x027EAD50
 	tst r0, #1
 	ldrneh r0, [r0, #-1]
 	movne r0, r0, asr #8
@@ -12770,7 +12770,7 @@ sub_027EAD50: ; 0x027EAD50
 	and r0, r0, #0xff
 	and r0, r0, #0xff
 	bx lr
-	arm_func_end sub_027EAD50
+	arm_func_end WL_ReadByte
 
 	arm_func_start RND_init
 RND_init: ; 0x027EAD6C
@@ -12790,8 +12790,8 @@ _027EAD98: .word 0x0380FFF4
 _027EAD9C: .word 0x0000FFF8
 	arm_func_end RND_init
 
-	arm_func_start sub_027EADA0
-sub_027EADA0: ; 0x027EADA0
+	arm_func_start RND_seed
+RND_seed: ; 0x027EADA0
 	ldr r1, _027EADB4 ; =0x0380FFF4
 	ldr r1, [r1]
 	add r1, r1, #0x500
@@ -12799,7 +12799,7 @@ sub_027EADA0: ; 0x027EADA0
 	bx lr
 	.align 2, 0
 _027EADB4: .word 0x0380FFF4
-	arm_func_end sub_027EADA0
+	arm_func_end RND_seed
 
 	arm_func_start RND_rand
 RND_rand: ; 0x027EADB8
@@ -13020,7 +13020,7 @@ SetFatalErr: ; 0x027EB06C
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	mov r0, #0x1000000
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	ldr r1, _027EB0AC ; =0x0380FFF4
 	ldr r1, [r1]
 	add r1, r1, #0x300
@@ -13056,7 +13056,7 @@ SendFatalErrMsgTask: ; 0x027EB0B0
 	strh r1, [r5, #0xc]
 	strh r0, [r5, #0xe]
 	mov r0, #0x1000000
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	ldrh r2, [r4, #0xb0]
 	mov r1, #0
 	strh r2, [r5, #0x10]
@@ -13669,7 +13669,7 @@ _027EB8DC: .word WlIntr
 ReleaseIntr: ; 0x027EB8E0
 	stmdb sp!, {r3, lr}
 	mov r0, #0x1000000
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	mov r0, #0x1000000
 	mov r1, #0
 	bl OS_SetIrqFunction
@@ -13834,7 +13834,7 @@ CAM_AddBcFrame: ; 0x027EBAE8
 	mov r0, #0x1000000
 	add r4, r2, #0x1ac
 	mov r6, r1
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	ldrh r1, [r4, #8]
 	mov r5, r0
 	cmp r1, #0
@@ -13864,7 +13864,7 @@ CAM_IncFrameCount: ; 0x027EBB44
 	ldr r2, [r0, #0x31c]
 	mov r0, #0x1000000
 	mla r6, r5, r1, r2
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	ldr r1, _027EBBD0 ; =0x0380FFF4
 	mov r4, r0
 	ldr r0, [r1]
@@ -13906,7 +13906,7 @@ CAM_DecFrameCount: ; 0x027EBBD4
 	ldr r2, [r0, #0x31c]
 	mov r0, #0x1000000
 	mla r6, r5, r1, r2
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	ldr r1, _027EBC40 ; =0x0380FFF4
 	mov r4, r0
 	ldr r0, [r1]
@@ -13936,7 +13936,7 @@ CAM_SetStaState: ; 0x027EBC44
 	mov r6, r0
 	mov r0, #0x1000000
 	mov r5, r1
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	ldr r3, _027EBD28 ; =0x0380FFF4
 	mov r4, r0
 	cmp r5, #0x40
@@ -14147,7 +14147,7 @@ CAM_AllocateAID: ; 0x027EBEB0
 	mov r0, #0x1000000
 	add r1, r1, #0x12c
 	add r4, r1, #0x400
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	mov r6, r0
 	mov r5, #1
 	mov r1, #2
@@ -14369,12 +14369,12 @@ CAM_SetTIMElementBitmap: ; 0x027EC10C
 	ldr r1, _027EC1C4 ; =0x0480425C
 	mov r0, #0x1000000
 	add r6, r2, r1
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	mov r4, r0
 	cmp r5, #0
 	bne _027EC17C
 	add r0, r6, #4
-	bl sub_027EAD50
+	bl WL_ReadByte
 	orr r1, r0, #1
 	add r0, r6, #4
 	and r1, r1, #0xff
@@ -14387,7 +14387,7 @@ _027EC17C:
 	add r0, r6, #5
 	add r6, r0, r5, lsr #3
 	mov r0, r6
-	bl sub_027EAD50
+	bl WL_ReadByte
 	and r1, r5, #7
 	mov r2, #1
 	orr r1, r0, r2, lsl r1
@@ -14419,12 +14419,12 @@ CAM_ClrTIMElementBitmap: ; 0x027EC1C8
 	add r1, r1, #0x300
 	ldrh r1, [r1, #0xd8]
 	add r6, r1, r2
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	mov r4, r0
 	cmp r5, #0
 	bne _027EC224
 	add r0, r6, #4
-	bl sub_027EAD50
+	bl WL_ReadByte
 	and r1, r0, #0xfe
 	add r0, r6, #4
 	and r1, r1, #0xff
@@ -14437,7 +14437,7 @@ _027EC224:
 	add r0, r6, #5
 	add r6, r0, r5, lsr #3
 	mov r0, r6
-	bl sub_027EAD50
+	bl WL_ReadByte
 	and r1, r5, #7
 	mov r2, #1
 	mvn r1, r2, lsl r1
@@ -14526,7 +14526,7 @@ _027EC2A8:
 	mov r1, #1
 	beq _027EC38C
 	strh r1, [r0]
-	bl sub_027F107C
+	bl TxManCtrlFrame
 	add sb, sb, #1
 	b _027EC408
 _027EC38C:
@@ -14545,7 +14545,7 @@ _027EC398:
 	beq _027EC3D0
 	mov r1, #1
 	strh r1, [r0]
-	bl sub_027F107C
+	bl TxManCtrlFrame
 	add sb, sb, #1
 	b _027EC408
 _027EC3D0:
@@ -14851,11 +14851,11 @@ MLME_PwrMgtReqCmd: ; 0x027EC740
 	cmp r0, #1
 	bne _027EC7A8
 	ldr r0, _027EC7E4 ; =0x00008001
-	bl sub_027E9CE0
+	bl WSetForcePowerState
 	b _027EC7B0
 _027EC7A8:
 	mov r0, #0
-	bl sub_027E9CE0
+	bl WSetForcePowerState
 _027EC7B0:
 	ldr r0, _027EC7E8 ; =0x0380FFF4
 	ldrh r1, [r4, #0x14]
@@ -14865,7 +14865,7 @@ _027EC7B0:
 	b _027EC7D8
 _027EC7C8:
 	mov r0, #0x8000
-	bl sub_027E9CE0
+	bl WSetForcePowerState
 	mov r0, #2
 	bl WSetPowerState
 _027EC7D8:
@@ -14915,7 +14915,7 @@ MLME_ScanReqCmd: ; 0x027EC7EC
 	movhi r0, #5
 	bhi _027EC920
 	add r0, r6, #0x3a
-	bl sub_027EAD50
+	bl WL_ReadByte
 	cmp r0, #0
 	moveq r0, #5
 	beq _027EC920
@@ -14935,7 +14935,7 @@ MLME_ScanReqCmd: ; 0x027EC7EC
 	b _027EC8E4
 _027EC8C0:
 	add r0, r7, r8
-	bl sub_027EAD50
+	bl WL_ReadByte
 	cmp r0, #0
 	beq _027EC8EC
 	bl CheckEnableChannel
@@ -15220,7 +15220,7 @@ _027ECCCC:
 	add r0, r7, #0x10
 	bl DeleteTxFrameByAdrs
 	mov r0, r4
-	bl sub_027F107C
+	bl TxManCtrlFrame
 _027ECCDC:
 	mov r0, #0x80
 _027ECCE0:
@@ -15410,7 +15410,7 @@ _027ECF70:
 	add r0, r7, #0x10
 	bl DeleteTxFrameByAdrs
 	mov r0, r4
-	bl sub_027F107C
+	bl TxManCtrlFrame
 _027ECF80:
 	mov r0, #0x80
 _027ECF84:
@@ -15521,7 +15521,7 @@ _027ED0D0:
 	bl WInitGameInfo
 	mov r0, #0
 	strh r0, [r4, #0xa4]
-	bl sub_037F8DE0
+	bl WStart
 	mov r0, #0
 _027ED11C:
 	ldmia sp!, {r4, r5, r6, lr}
@@ -15569,7 +15569,7 @@ MLME_MeasChanReqCmd: ; 0x027ED130
 	b _027ED1D8
 _027ED1B4:
 	add r0, r7, r8
-	bl sub_027EAD50
+	bl WL_ReadByte
 	cmp r0, #0
 	beq _027ED1E0
 	bl CheckEnableChannel
@@ -15658,7 +15658,7 @@ _027ED2D8:
 	ldrh r0, [r4, #6]
 	add r1, r1, #0x3a
 	add r0, r1, r0
-	bl sub_027EAD50
+	bl WL_ReadByte
 	movs r5, r0
 	moveq r0, #0x15
 	streqh r0, [r4]
@@ -15686,7 +15686,7 @@ _027ED33C:
 	mov r0, r5
 	bne _027ED35C
 	bl WSetChannel
-	bl sub_037F8DE0
+	bl WStart
 	b _027ED360
 _027ED35C:
 	bl WSetChannel
@@ -15712,11 +15712,11 @@ _027ED368:
 	mov r6, #1
 	b _027ED3E0
 _027ED3AC:
-	bl sub_027F107C
+	bl TxManCtrlFrame
 _027ED3B0:
 	ldrh r0, [r4, #0xc]
 	ldr r1, _027ED400 ; =MLME_ScanTimeOut
-	bl sub_027EAAEC
+	bl SetupTimeOut
 	b _027ED3E0
 _027ED3C0:
 	strh r6, [r4]
@@ -15787,7 +15787,7 @@ MLME_JoinTask: ; 0x027ED468
 	beq _027ED4C4
 	b _027ED4F8
 _027ED498:
-	bl sub_037F8DE0
+	bl WStart
 	mov r0, #0
 	strh r0, [r4, #4]
 	strh r0, [r4, #6]
@@ -15796,7 +15796,7 @@ _027ED498:
 	ldr r0, [r4, #0x18]
 	ldr r1, _027ED504 ; =MLME_JoinTimeOut
 	ldrh r0, [r0, #0x10]
-	bl sub_027EAAEC
+	bl SetupTimeOut
 	b _027ED4F8
 _027ED4C4:
 	ldrh r1, [r4, #4]
@@ -15882,11 +15882,11 @@ _027ED5B4:
 	strh r1, [r0, #0x30]
 	mov r1, #0x31
 	strh r1, [r4]
-	bl sub_027F107C
+	bl TxManCtrlFrame
 	ldr r0, [r4, #0x18]
 	ldr r1, _027ED624 ; =MLME_AuthTimeOut
 	ldrh r0, [r0, #0x18]
-	bl sub_027EAAEC
+	bl SetupTimeOut
 	b _027ED618
 _027ED5F0:
 	mov r0, #1
@@ -15960,11 +15960,11 @@ _027ED698:
 _027ED6D0:
 	mov r1, #0x51
 	strh r1, [r4]
-	bl sub_027F107C
+	bl TxManCtrlFrame
 	ldr r0, [r4, #0x18]
 	ldr r1, _027ED724 ; =MLME_AssTimeOut
 	ldrh r0, [r0, #0x18]
-	bl sub_027EAAEC
+	bl SetupTimeOut
 	b _027ED718
 _027ED6F0:
 	mov r0, #1
@@ -16037,11 +16037,11 @@ _027ED794:
 _027ED7CC:
 	mov r1, #0x61
 	strh r1, [r4]
-	bl sub_027F107C
+	bl TxManCtrlFrame
 	ldr r0, [r4, #0x18]
 	ldr r1, _027ED818 ; =MLME_ReAssTimeOut
 	ldrh r0, [r0, #0x18]
-	bl sub_027EAAEC
+	bl SetupTimeOut
 	b _027ED80C
 _027ED7EC:
 	mov r0, #1
@@ -16125,7 +16125,7 @@ _027ED8DC:
 	ldrh r0, [r5, #0x14]
 	add r1, r1, #0x18
 	add r0, r1, r0
-	bl sub_027EAD50
+	bl WL_ReadByte
 	movs r4, r0
 	beq _027ED910
 	ldrh r0, [r5, #0x14]
@@ -16151,12 +16151,12 @@ _027ED91C:
 	mov r0, r0, lsr #0x10
 	bne _027ED974
 	bl WSetChannel
-	bl sub_037F8DE0
+	bl WStart
 	ldr r1, _027EDABC ; =0x04808040
 	mov r0, #0x8000
 	ldrh r1, [r1]
 	strh r1, [r5, #0xc]
-	bl sub_027E9CE0
+	bl WSetForcePowerState
 	b _027ED978
 _027ED974:
 	bl WSetChannel
@@ -16166,7 +16166,7 @@ _027ED978:
 	ldr r0, [r5, #0x18]
 	ldr r1, _027EDAC0 ; =MLME_MeasChanTimeOut
 	ldrh r0, [r0, #0x16]
-	bl sub_027EAAEC
+	bl SetupTimeOut
 _027ED990:
 	ldr r1, [r5, #4]
 	ldr r0, _027EDAC4 ; =0x0480819C
@@ -16183,7 +16183,7 @@ _027ED9B8:
 	ldrh r0, [r5, #0x14]
 	add r1, r1, #0x18
 	add r0, r1, r0
-	bl sub_027EAD50
+	bl WL_ReadByte
 	ldr r1, [r5, #4]
 	mov r4, r0
 	cmp r1, #0
@@ -16221,7 +16221,7 @@ _027EDA24:
 	mov r0, #0x35
 	bl BBP_Write
 	ldrh r0, [r5, #0xc]
-	bl sub_027E9CE0
+	bl WSetForcePowerState
 	ldrh r2, [r5, #0x16]
 	ldr r1, [r5, #0x1c]
 	mov r0, #0
@@ -16417,7 +16417,7 @@ _027EDC9C:
 	add r0, r6, #1
 	and r1, r5, r1
 	strh r1, [r4, #0x16]
-	bl sub_027EAD50
+	bl WL_ReadByte
 	add r7, r6, #2
 	strh r0, [r4, #0x18]
 	mov r5, #0
@@ -16427,7 +16427,7 @@ _027EDCE0:
 	cmp r5, #0x20
 	bhs _027EDD0C
 	add r0, r7, r5
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r1, r0
 	add r0, r6, r5
 	bl WL_WriteByte
@@ -16489,7 +16489,7 @@ _027EDD94:
 	bl sub_027EA0E0
 	strh r6, [r4, #0x16]
 	add r0, r5, #1
-	bl sub_027EAD50
+	bl WL_ReadByte
 	add r6, r5, #2
 	strh r0, [r4, #0x18]
 	mov r7, #0
@@ -16499,7 +16499,7 @@ _027EDDD0:
 	cmp r7, #0x20
 	bhs _027EDDFC
 	add r0, r6, r7
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r1, r0
 	add r0, r5, r7
 	bl WL_WriteByte
@@ -16690,7 +16690,7 @@ _027EDFD4:
 	b _027EE070
 _027EE050:
 	mov r0, r6
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r1, r0
 	mov r0, r7
 	bl WL_WriteByte
@@ -16705,7 +16705,7 @@ _027EE070:
 _027EE080:
 	add r1, r5, #0x3c
 	add r2, r2, #1
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 _027EE08C:
 	ldr r0, _027EE0AC ; =0x0380FFF4
 	mov r1, r5
@@ -16822,8 +16822,8 @@ _027EE1F4:
 _027EE200: .word 0x0380FFF4
 	arm_func_end PARAMSET_MacAdrsReqCmd
 
-	arm_func_start sub_027EE204
-sub_027EE204: ; 0x027EE204
+	arm_func_start PARAMSET_RetryReqCmd
+PARAMSET_RetryReqCmd: ; 0x027EE204
 	mov r2, #1
 	strh r2, [r1, #2]
 	ldr ip, _027EE218 ; =WSetRetryLimit
@@ -16831,7 +16831,7 @@ sub_027EE204: ; 0x027EE204
 	bx ip
 	.align 2, 0
 _027EE218: .word WSetRetryLimit
-	arm_func_end sub_027EE204
+	arm_func_end PARAMSET_RetryReqCmd
 
 	arm_func_start PARAMSET_EnableChannelReqCmd
 PARAMSET_EnableChannelReqCmd: ; 0x027EE21C
@@ -16882,8 +16882,8 @@ _027EE2A0:
 _027EE2A8: .word 0x0380FFF4
 	arm_func_end PARAMSET_ModeReqCmd
 
-	arm_func_start sub_027EE2AC
-sub_027EE2AC: ; 0x027EE2AC
+	arm_func_start PARAMSET_RateReqCmd
+PARAMSET_RateReqCmd: ; 0x027EE2AC
 	mov r2, #1
 	strh r2, [r1, #2]
 	ldr ip, _027EE2C0 ; =WSetRate
@@ -16891,10 +16891,10 @@ sub_027EE2AC: ; 0x027EE2AC
 	bx ip
 	.align 2, 0
 _027EE2C0: .word WSetRate
-	arm_func_end sub_027EE2AC
+	arm_func_end PARAMSET_RateReqCmd
 
-	arm_func_start sub_027EE2C4
-sub_027EE2C4: ; 0x027EE2C4
+	arm_func_start PARAMSET_WepModeReqCmd
+PARAMSET_WepModeReqCmd: ; 0x027EE2C4
 	mov r2, #1
 	strh r2, [r1, #2]
 	ldr ip, _027EE2D8 ; =WSetWepMode
@@ -16902,10 +16902,10 @@ sub_027EE2C4: ; 0x027EE2C4
 	bx ip
 	.align 2, 0
 _027EE2D8: .word WSetWepMode
-	arm_func_end sub_027EE2C4
+	arm_func_end PARAMSET_WepModeReqCmd
 
-	arm_func_start sub_027EE2DC
-sub_027EE2DC: ; 0x027EE2DC
+	arm_func_start PARAMSET_WepKeyIdReqCmd
+PARAMSET_WepKeyIdReqCmd: ; 0x027EE2DC
 	mov r2, #1
 	strh r2, [r1, #2]
 	ldr ip, _027EE2F0 ; =WSetWepKeyId
@@ -16913,10 +16913,10 @@ sub_027EE2DC: ; 0x027EE2DC
 	bx ip
 	.align 2, 0
 _027EE2F0: .word WSetWepKeyId
-	arm_func_end sub_027EE2DC
+	arm_func_end PARAMSET_WepKeyIdReqCmd
 
-	arm_func_start sub_027EE2F4
-sub_027EE2F4: ; 0x027EE2F4
+	arm_func_start PARAMSET_WepKeyReqCmd
+PARAMSET_WepKeyReqCmd: ; 0x027EE2F4
 	ldr ip, _027EE308 ; =WSetWepKey
 	mov r2, #1
 	add r0, r0, #0x10
@@ -16924,7 +16924,7 @@ sub_027EE2F4: ; 0x027EE2F4
 	bx ip
 	.align 2, 0
 _027EE308: .word WSetWepKey
-	arm_func_end sub_027EE2F4
+	arm_func_end PARAMSET_WepKeyReqCmd
 
 	arm_func_start PARAMSET_BeaconTypeReqCmd
 PARAMSET_BeaconTypeReqCmd: ; 0x027EE30C
@@ -16948,8 +16948,8 @@ _027EE33C:
 _027EE348: .word 0x0380FFF4
 	arm_func_end PARAMSET_BeaconTypeReqCmd
 
-	arm_func_start sub_027EE34C
-sub_027EE34C: ; 0x027EE34C
+	arm_func_start PARAMSET_ResBcSsidReqCmd
+PARAMSET_ResBcSsidReqCmd: ; 0x027EE34C
 	mov r2, #1
 	strh r2, [r1, #2]
 	ldr ip, _027EE360 ; =WSetBcSsidResponse
@@ -16957,10 +16957,10 @@ sub_027EE34C: ; 0x027EE34C
 	bx ip
 	.align 2, 0
 _027EE360: .word WSetBcSsidResponse
-	arm_func_end sub_027EE34C
+	arm_func_end PARAMSET_ResBcSsidReqCmd
 
-	arm_func_start sub_027EE364
-sub_027EE364: ; 0x027EE364
+	arm_func_start PARAMSET_BeaconLostThReqCmd
+PARAMSET_BeaconLostThReqCmd: ; 0x027EE364
 	mov r2, #1
 	strh r2, [r1, #2]
 	ldr ip, _027EE378 ; =WSetBeaconLostThreshold
@@ -16968,10 +16968,10 @@ sub_027EE364: ; 0x027EE364
 	bx ip
 	.align 2, 0
 _027EE378: .word WSetBeaconLostThreshold
-	arm_func_end sub_027EE364
+	arm_func_end PARAMSET_BeaconLostThReqCmd
 
-	arm_func_start sub_027EE37C
-sub_027EE37C: ; 0x027EE37C
+	arm_func_start PARAMSET_ActiveZoneReqCmd
+PARAMSET_ActiveZoneReqCmd: ; 0x027EE37C
 	mov r2, #1
 	strh r2, [r1, #2]
 	ldr ip, _027EE394 ; =WSetActiveZoneTime
@@ -16980,10 +16980,10 @@ sub_027EE37C: ; 0x027EE37C
 	bx ip
 	.align 2, 0
 _027EE394: .word WSetActiveZoneTime
-	arm_func_end sub_027EE37C
+	arm_func_end PARAMSET_ActiveZoneReqCmd
 
-	arm_func_start sub_027EE398
-sub_027EE398: ; 0x027EE398
+	arm_func_start PARAMSET_SSIDMaskReqCmd
+PARAMSET_SSIDMaskReqCmd: ; 0x027EE398
 	ldr ip, _027EE3AC ; =WSetSsidMask
 	mov r2, #1
 	add r0, r0, #0x10
@@ -16991,10 +16991,10 @@ sub_027EE398: ; 0x027EE398
 	bx ip
 	.align 2, 0
 _027EE3AC: .word WSetSsidMask
-	arm_func_end sub_027EE398
+	arm_func_end PARAMSET_SSIDMaskReqCmd
 
-	arm_func_start sub_027EE3B0
-sub_027EE3B0: ; 0x027EE3B0
+	arm_func_start PARAMSET_PreambleTypeReqCmd
+PARAMSET_PreambleTypeReqCmd: ; 0x027EE3B0
 	mov r2, #1
 	strh r2, [r1, #2]
 	ldr ip, _027EE3C4 ; =WSetPreambleType
@@ -17002,10 +17002,10 @@ sub_027EE3B0: ; 0x027EE3B0
 	bx ip
 	.align 2, 0
 _027EE3C4: .word WSetPreambleType
-	arm_func_end sub_027EE3B0
+	arm_func_end PARAMSET_PreambleTypeReqCmd
 
-	arm_func_start sub_027EE3C8
-sub_027EE3C8: ; 0x027EE3C8
+	arm_func_start PARAMSET_AuthAlgoReqCmd
+PARAMSET_AuthAlgoReqCmd: ; 0x027EE3C8
 	mov r2, #1
 	strh r2, [r1, #2]
 	ldr ip, _027EE3DC ; =WSetAuthAlgo
@@ -17013,7 +17013,7 @@ sub_027EE3C8: ; 0x027EE3C8
 	bx ip
 	.align 2, 0
 _027EE3DC: .word WSetAuthAlgo
-	arm_func_end sub_027EE3C8
+	arm_func_end PARAMSET_AuthAlgoReqCmd
 
 	arm_func_start PARAMSET_CCAModeEDThReqCmd
 PARAMSET_CCAModeEDThReqCmd: ; 0x027EE3E0
@@ -17146,8 +17146,8 @@ PARAMSET_MaxConnReqCmd: ; 0x027EE534
 _027EE588: .word 0x0380FFF4
 	arm_func_end PARAMSET_MaxConnReqCmd
 
-	arm_func_start sub_027EE58C
-sub_027EE58C: ; 0x027EE58C
+	arm_func_start PARAMSET_MainAntennaReqCmd
+PARAMSET_MainAntennaReqCmd: ; 0x027EE58C
 	stmdb sp!, {r3, lr}
 	ldr r2, _027EE5C8 ; =0x0380FFF4
 	mov r3, #1
@@ -17166,7 +17166,7 @@ _027EE5BC:
 	bx lr
 	.align 2, 0
 _027EE5C8: .word 0x0380FFF4
-	arm_func_end sub_027EE58C
+	arm_func_end PARAMSET_MainAntennaReqCmd
 
 	arm_func_start PARAMSET_DiversityReqCmd
 PARAMSET_DiversityReqCmd: ; 0x027EE5CC
@@ -17190,8 +17190,8 @@ _027EE600:
 _027EE608: .word 0x0380FFF4
 	arm_func_end PARAMSET_DiversityReqCmd
 
-	arm_func_start sub_027EE60C
-sub_027EE60C: ; 0x027EE60C
+	arm_func_start PARAMSET_BcnSendRecvIndReqCmd
+PARAMSET_BcnSendRecvIndReqCmd: ; 0x027EE60C
 	stmdb sp!, {r3, lr}
 	ldr r2, _027EE648 ; =0x0380FFF4
 	mov r3, #1
@@ -17210,10 +17210,10 @@ _027EE63C:
 	bx lr
 	.align 2, 0
 _027EE648: .word 0x0380FFF4
-	arm_func_end sub_027EE60C
+	arm_func_end PARAMSET_BcnSendRecvIndReqCmd
 
-	arm_func_start sub_027EE64C
-sub_027EE64C: ; 0x027EE64C
+	arm_func_start PARAMSET_NullKeyModeReqCmd
+PARAMSET_NullKeyModeReqCmd: ; 0x027EE64C
 	stmdb sp!, {r3, lr}
 	ldr r2, _027EE688 ; =0x0380FFF4
 	mov r3, #1
@@ -17232,10 +17232,10 @@ _027EE67C:
 	bx lr
 	.align 2, 0
 _027EE688: .word 0x0380FFF4
-	arm_func_end sub_027EE64C
+	arm_func_end PARAMSET_NullKeyModeReqCmd
 
-	arm_func_start sub_027EE68C
-sub_027EE68C: ; 0x027EE68C
+	arm_func_start PARAMSET_BSSIDReqCmd
+PARAMSET_BSSIDReqCmd: ; 0x027EE68C
 	ldr ip, _027EE6A0 ; =WSetBssid
 	mov r2, #1
 	add r0, r0, #0x10
@@ -17243,7 +17243,7 @@ sub_027EE68C: ; 0x027EE68C
 	bx ip
 	.align 2, 0
 _027EE6A0: .word WSetBssid
-	arm_func_end sub_027EE68C
+	arm_func_end PARAMSET_BSSIDReqCmd
 
 	arm_func_start PARAMSET_SSIDReqCmd
 PARAMSET_SSIDReqCmd: ; 0x027EE6A4
@@ -17258,8 +17258,8 @@ PARAMSET_SSIDReqCmd: ; 0x027EE6A4
 _027EE6C0: .word WSetSsid
 	arm_func_end PARAMSET_SSIDReqCmd
 
-	arm_func_start sub_027EE6C4
-sub_027EE6C4: ; 0x027EE6C4
+	arm_func_start PARAMSET_BeaconPeriodReqCmd
+PARAMSET_BeaconPeriodReqCmd: ; 0x027EE6C4
 	stmdb sp!, {r3, lr}
 	ldr r2, _027EE6FC ; =0x0380FFF4
 	mov r3, #1
@@ -17277,10 +17277,10 @@ _027EE6F4:
 	bx lr
 	.align 2, 0
 _027EE6FC: .word 0x0380FFF4
-	arm_func_end sub_027EE6C4
+	arm_func_end PARAMSET_BeaconPeriodReqCmd
 
-	arm_func_start sub_027EE700
-sub_027EE700: ; 0x027EE700
+	arm_func_start PARAMSET_DTIMPeriodReqCmd
+PARAMSET_DTIMPeriodReqCmd: ; 0x027EE700
 	stmdb sp!, {r3, lr}
 	ldr r2, _027EE738 ; =0x0380FFF4
 	mov r3, #1
@@ -17298,7 +17298,7 @@ _027EE730:
 	bx lr
 	.align 2, 0
 _027EE738: .word 0x0380FFF4
-	arm_func_end sub_027EE700
+	arm_func_end PARAMSET_DTIMPeriodReqCmd
 
 	arm_func_start PARAMSET_ListenIntervalReqCmd
 PARAMSET_ListenIntervalReqCmd: ; 0x027EE73C
@@ -17417,7 +17417,7 @@ PARAMGET_AllReqCmd: ; 0x027EE7E0
 	strh r3, [r4, #0x20]
 	ldr r0, [r0]
 	add r0, r0, #0x384
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	ldr r2, _027EE914 ; =0x0380FFF4
 	mov r0, #0
 	ldr r1, [r2]
@@ -17909,7 +17909,7 @@ PARAMGET_GameInfoReqCmd: ; 0x027EEE00
 	b _027EEE94
 _027EEE74:
 	mov r0, r5
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r1, r0
 	mov r0, r6
 	bl WL_WriteByte
@@ -17924,7 +17924,7 @@ _027EEE94:
 _027EEEA4:
 	add r1, r4, #8
 	add r2, r2, #1
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 _027EEEB0:
 	ldrh r1, [r4, #6]
 	mov r0, #0
@@ -18070,7 +18070,7 @@ DEV_GetVerInfoReqCmd: ; 0x027EF03C
 	add r1, r4, #6
 	mov r2, #8
 	strh r3, [r4, #2]
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	ldr r1, _027EF0D4 ; =0x04808000
 	ldr r0, _027EF0D8 ; =0x0380FFF4
 	ldrh r1, [r1]
@@ -18264,7 +18264,7 @@ _027EF2FC:
 	ldr r0, _027EF48C ; =0x0380FFF4
 	ldr r0, [r0]
 	add r4, r0, #0x344
-	bl sub_037F8DE0
+	bl WStart
 	bl WStop
 	mov r0, #6
 	bl BBP_Read
@@ -18449,9 +18449,9 @@ DEV_TestRxReqCmd: ; 0x027EF53C
 	bl WSetChannel
 	mov r0, #0
 	strh r0, [r4, #0xc]
-	bl sub_037F8DE0
+	bl WStart
 	mov r0, #0x8000
-	bl sub_027E9CE0
+	bl WSetForcePowerState
 	mov r0, #0x11
 	strh r0, [r4, #8]
 	b _027EF5DC
@@ -18459,7 +18459,7 @@ _027EF5B4:
 	cmp r2, #0x11
 	bne _027EF5CC
 	mov r0, #0
-	bl sub_027E9CE0
+	bl WSetForcePowerState
 	bl WStop
 	b _027EF5D4
 _027EF5CC:
@@ -18688,7 +18688,7 @@ _027EF8B0:
 	strh r0, [r2, #2]
 _027EF8E0:
 	mov r0, #0x1000000
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	mov r2, #2
 	ldr r1, _027EF958 ; =0x00003FFF
 	strh r2, [fp, r8]
@@ -19134,7 +19134,7 @@ TxqPri: ; 0x027EFEF4
 	add r4, r2, #0x344
 	beq _027F00FC
 	mov r0, #0x1000000
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	ldrh r1, [r6]
 	str r0, [sp]
 	cmp r1, #0
@@ -19997,7 +19997,7 @@ ClearTxKeyData: ; 0x027F0B00
 	ldr r1, [r1]
 	add r1, r1, #0x2c
 	add r4, r1, #0x400
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	ldr r1, _027F0B6C ; =0x0380FFF4
 	mov r5, r0
 	ldr r0, [r1]
@@ -20032,7 +20032,7 @@ ClearTxMp: ; 0x027F0B74
 	ldr r1, [r1]
 	add r1, r1, #0x2c
 	add r4, r1, #0x400
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	ldr r1, _027F0BC4 ; =0x048080B4
 	mov r2, #2
 	strh r2, [r1]
@@ -20059,7 +20059,7 @@ ClearTxData: ; 0x027F0BC8
 	ldr r1, [r1]
 	add r1, r1, #0x2c
 	add r4, r1, #0x400
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	ldr r1, _027F0C68 ; =0x0380FFF4
 	mov r5, r0
 	ldr r0, [r1]
@@ -20145,7 +20145,7 @@ ResetTxqPri: ; 0x027F0CD4
 	add r5, r0, #0x400
 	mov r0, #0x1000000
 	add r6, r5, r4
-	bl ClearIeFlag
+	bl OS_DisableIrqMask
 	ldr r1, _027F0D58 ; =_027F7870
 	mov r2, r7, lsl #1
 	ldrh r2, [r1, r2]
@@ -20412,15 +20412,15 @@ _027F1070:
 _027F1078: .word 0x0380FFF4
 	arm_func_end MessageDeleteTx
 
-	arm_func_start sub_027F107C
-sub_027F107C: ; 0x027F107C
+	arm_func_start TxManCtrlFrame
+TxManCtrlFrame: ; 0x027F107C
 	stmdb sp!, {r3, lr}
 	bl SetManCtrlFrame
 	mov r0, #1
 	bl TxqPri
 	ldmia sp!, {r3, lr}
 	bx lr
-	arm_func_end sub_027F107C
+	arm_func_end TxManCtrlFrame
 
 	arm_func_start SetManCtrlFrame
 SetManCtrlFrame: ; 0x027F1094
@@ -20587,7 +20587,7 @@ MakeBeaconFrame: ; 0x027F1204
 	b _027F12E0
 _027F12C4:
 	add r0, r4, r7
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r1, r0
 	mov r0, sb
 	bl WL_WriteByte
@@ -20710,7 +20710,7 @@ _027F1464:
 	b _027F14B8
 _027F1498:
 	mov r0, r4
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r1, r0
 	mov r0, sb
 	bl WL_WriteByte
@@ -20733,7 +20733,7 @@ _027F14B8:
 	b _027F1508
 _027F14EC:
 	mov r0, r5
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r1, r0
 	add r0, r5, #1
 	bl WL_WriteByte
@@ -21061,10 +21061,10 @@ _027F18E0:
 	add r8, r1, r0
 	beq _027F19C4
 	add r0, r6, #1
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov sb, r0
 	mov r0, r6
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r1, r0
 	mov r0, r8
 	bl WL_WriteByte
@@ -21079,7 +21079,7 @@ _027F18E0:
 	b _027F19B8
 _027F199C:
 	add r0, r5, r7
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r1, r0
 	mov r0, r8
 	bl WL_WriteByte
@@ -21164,10 +21164,10 @@ _027F1A54:
 	add r7, r1, r0
 	beq _027F1B24
 	add r0, r5, #1
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r8, r0
 	mov r0, r5
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r1, r0
 	mov r0, r7
 	bl WL_WriteByte
@@ -21180,7 +21180,7 @@ _027F1A54:
 	b _027F1B18
 _027F1AFC:
 	add r0, r5, r6
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r1, r0
 	mov r0, r7
 	bl WL_WriteByte
@@ -21365,7 +21365,7 @@ _027F1C30:
 	b _027F1DB8
 _027F1D98:
 	mov r0, r8
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r1, r0
 	add r0, r5, sl
 	bl WL_WriteByte
@@ -21603,7 +21603,7 @@ SetSSIDElement: ; 0x027F205C
 	b _027F20B8
 _027F209C:
 	add r0, r4, r7
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r1, r0
 	add r0, r8, r5
 	bl WL_WriteByte
@@ -21759,7 +21759,7 @@ _027F2290:
 _027F22B0:
 	cmp r0, #0
 	beq _027F23AC
-	bl sub_027F107C
+	bl TxManCtrlFrame
 	b _027F23AC
 _027F22C0:
 	ldrh r1, [r5, #0x24]
@@ -22022,7 +22022,7 @@ _027F263C:
 	beq _027F2760
 	mov r1, #2
 	strh r1, [r0]
-	bl sub_027F107C
+	bl TxManCtrlFrame
 	b _027F2760
 _027F2678:
 	cmp r6, #0
@@ -22084,7 +22084,7 @@ _027F2710:
 	add r0, r7, #0x2c
 	add r1, r6, #8
 	add r2, r2, #1
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 _027F2760:
 	ldmia sp!, {r3, r4, r5, r6, r7, lr}
 	bx lr
@@ -22153,8 +22153,8 @@ _027F2838: .word 0x00000185
 _027F283C: .word 0x04808094
 	arm_func_end RxMpAckFrame
 
-	arm_func_start sub_027F2840
-sub_027F2840: ; 0x027F2840
+	arm_func_start RxBeaconFrame
+RxBeaconFrame: ; 0x027F2840
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x44
 	ldr r1, _027F2E68 ; =0x0380FFF4
@@ -22211,10 +22211,10 @@ sub_027F2840: ; 0x027F2840
 	tst r0, #0x8000
 	beq _027F293C
 	add r0, sb, #6
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov fp, r0
 	add r0, sb, #7
-	bl sub_027EAD50
+	bl WL_ReadByte
 	ldr r1, _027F2E6C ; =0x0480810C
 	add r0, fp, r0, lsl #8
 	strh r0, [r1]
@@ -22231,7 +22231,7 @@ _027F293C:
 	bne _027F2E44
 	add r1, sp, #0x18
 	mov r0, sl
-	bl sub_027F31F0
+	bl RxProbeResFrame
 	b _027F2E44
 _027F2974:
 	ldrh r0, [sp, #0x22]
@@ -22276,10 +22276,10 @@ _027F29F0:
 	cmp sb, #0
 	beq _027F2A68
 	add r0, sb, #6
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov fp, r0
 	add r0, sb, #7
-	bl sub_027EAD50
+	bl WL_ReadByte
 	add r0, fp, r0, lsl #8
 	mov r0, r0, lsl #0x10
 	mov r0, r0, lsr #0x10
@@ -22287,11 +22287,11 @@ _027F29F0:
 	bl WSetActiveZoneTime
 	ldr r0, [sp, #0x40]
 	add r0, r0, #8
-	bl sub_027EAD50
+	bl WL_ReadByte
 	ldr r1, [sp, #0x40]
 	mov sb, r0
 	add r0, r1, #9
-	bl sub_027EAD50
+	bl WL_ReadByte
 	add r1, sb, r0, lsl #8
 	ldr r0, _027F2E70 ; =0x0380FFF0
 	strh r1, [r0]
@@ -22306,11 +22306,11 @@ _027F2A68:
 _027F2A80:
 	ldr r0, [sp, #0x3c]
 	add r0, r0, #3
-	bl sub_027EAD50
+	bl WL_ReadByte
 	bl WSetDTIMPeriod
 	ldr r0, [sp, #0x3c]
 	add r0, r0, #2
-	bl sub_027EAD50
+	bl WL_ReadByte
 	strh r0, [r4, #0x76]
 	ldrh r0, [sl, #0x34]
 	bl WSetBeaconPeriod
@@ -22348,10 +22348,10 @@ _027F2B14:
 	cmp sb, #0
 	beq _027F2BCC
 	add r0, sb, #6
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r5, r0
 	add r0, sb, #7
-	bl sub_027EAD50
+	bl WL_ReadByte
 	add r0, r5, r0, lsl #8
 	mov r0, r0, lsl #0x10
 	mov r0, r0, lsr #0x10
@@ -22359,17 +22359,17 @@ _027F2B14:
 	bl WSetActiveZoneTime
 	ldr r0, [sp, #0x40]
 	add r0, r0, #8
-	bl sub_027EAD50
+	bl WL_ReadByte
 	ldr r1, [sp, #0x40]
 	mov r5, r0
 	add r0, r1, #9
-	bl sub_027EAD50
+	bl WL_ReadByte
 	ldr r1, _027F2E70 ; =0x0380FFF0
 	add r0, r5, r0, lsl #8
 	strh r0, [r1]
 	ldr r0, [sp, #0x40]
 	add r0, r0, #1
-	bl sub_027EAD50
+	bl WL_ReadByte
 	sub r0, r0, #8
 	strh r0, [r4, #0xa0]
 	ldrh r2, [r4, #0xa0]
@@ -22381,14 +22381,14 @@ _027F2B14:
 	beq _027F2BB8
 	add r0, r0, #9
 	add r2, r2, #2
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	mov r0, #1
 	strh r0, [r4, #0xa2]
 	b _027F2BCC
 _027F2BB8:
 	add r0, r0, #0xa
 	add r2, r2, #1
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	mov r0, #0
 	strh r0, [r4, #0xa2]
 _027F2BCC:
@@ -22495,7 +22495,7 @@ _027F2D34:
 	cmp r0, #1
 	bne _027F2E2C
 	add r0, r1, #2
-	bl sub_027EAD50
+	bl WL_ReadByte
 	ldrh r1, [r4, #0x76]
 	cmp r1, r0
 	strneh r0, [r4, #0x76]
@@ -22505,7 +22505,7 @@ _027F2D34:
 	bne _027F2D98
 	ldr r0, [sp, #0x3c]
 	add r0, r0, #4
-	bl sub_027EAD50
+	bl WL_ReadByte
 	tst r0, #1
 	ldrneh r0, [r4, #0x8e]
 	orrne r0, r0, #1
@@ -22513,12 +22513,12 @@ _027F2D34:
 _027F2D98:
 	ldr r0, [sp, #0x3c]
 	add r0, r0, #4
-	bl sub_027EAD50
+	bl WL_ReadByte
 	ldr r1, [sp, #0x3c]
 	and r8, r0, #0xfe
 	add r0, r1, #1
 	mov r5, r8, lsl #3
-	bl sub_027EAD50
+	bl WL_ReadByte
 	ldrh r1, [r4, #0x6a]
 	add r0, r8, r0
 	cmp r1, r8, lsl #3
@@ -22530,7 +22530,7 @@ _027F2D98:
 	sub r5, r1, r5
 	add r0, r0, #5
 	add r0, r0, r5, lsr #3
-	bl sub_027EAD50
+	bl WL_ReadByte
 	and r1, r5, #7
 	mov r2, #1
 	tst r0, r2, lsl r1
@@ -22577,7 +22577,7 @@ _027F2E7C: .word 0x04808038
 _027F2E80: .word 0x048080F6
 _027F2E84: .word 0x048080F8
 _027F2E88: .word 0x04808134
-	arm_func_end sub_027F2840
+	arm_func_end RxBeaconFrame
 
 	arm_func_start RxDisAssFrame
 RxDisAssFrame: ; 0x027F2E8C
@@ -22622,7 +22622,7 @@ _027F2F10:
 _027F2F18:
 	cmp r0, #0
 	beq _027F2F60
-	bl sub_027F107C
+	bl TxManCtrlFrame
 	b _027F2F60
 _027F2F28:
 	ldrh r0, [r1, #8]
@@ -22685,7 +22685,7 @@ _027F2FD0:
 	bl MakeDeAuthFrame
 	cmp r0, #0
 	beq _027F3128
-	bl sub_027F107C
+	bl TxManCtrlFrame
 	b _027F3128
 _027F3004:
 	mov r0, r6
@@ -22766,7 +22766,7 @@ _027F3110:
 	bl MakeAssResFrame
 	cmp r0, #0
 	beq _027F3128
-	bl sub_027F107C
+	bl TxManCtrlFrame
 _027F3128:
 	add sp, sp, #0x2c
 	ldmia sp!, {r4, r5, r6, r7, lr}
@@ -22819,7 +22819,7 @@ _027F3174:
 	bl MakeProbeResFrame
 	cmp r0, #0
 	beq _027F31E0
-	bl sub_027F107C
+	bl TxManCtrlFrame
 _027F31E0:
 	add sp, sp, #0x2c
 	ldmia sp!, {r3, r4, lr}
@@ -22828,8 +22828,8 @@ _027F31E0:
 _027F31EC: .word 0x0380FFF4
 	arm_func_end RxProbeReqFrame
 
-	arm_func_start sub_027F31F0
-sub_027F31F0: ; 0x027F31F0
+	arm_func_start RxProbeResFrame
+RxProbeResFrame: ; 0x027F31F0
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x30
 	ldr r2, _027F35B8 ; =0x0380FFF4
@@ -22914,7 +22914,7 @@ _027F3318:
 	ldreqh r0, [sl, #0x1a]
 	beq _027F333C
 	add r0, r0, #1
-	bl sub_027EAD50
+	bl WL_ReadByte
 	sub r0, r0, #8
 	strh r0, [r6, #0x3c]
 	ldrh r0, [r6, #0x3c]
@@ -22953,7 +22953,7 @@ _027F33B4:
 	ldr r0, [sl, #0x28]
 	add r0, r0, #0xa
 	add r0, r0, r7
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r1, r0
 	add r0, r8, r7
 	bl WL_WriteByte
@@ -22975,10 +22975,10 @@ _027F33E4:
 	b _027F347C
 _027F3408:
 	mov r0, r7
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov sb, r0
 	add r0, r7, #1
-	bl sub_027EAD50
+	bl WL_ReadByte
 	cmp sb, #6
 	bls _027F3474
 	ldr r1, [sl, #0x28]
@@ -22990,7 +22990,7 @@ _027F3408:
 	b _027F3460
 _027F3440:
 	mov r0, r7
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r1, r0
 	mov r0, fp
 	bl WL_WriteByte
@@ -23015,7 +23015,7 @@ _027F3488:
 	cmp r0, #0
 	beq _027F34DC
 	add r0, r0, #1
-	bl sub_027EAD50
+	bl WL_ReadByte
 	strh r0, [r6, #0xa]
 	mov r7, #0
 	add r8, r6, #0xc
@@ -23024,7 +23024,7 @@ _027F34AC:
 	ldr r0, [sl, #0x1c]
 	add r0, r0, #2
 	add r0, r0, r7
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r1, r0
 	add r0, r8, r7
 	bl WL_WriteByte
@@ -23057,14 +23057,14 @@ _027F3504:
 	cmp r0, #0
 	beq _027F3534
 	add r0, r0, #3
-	bl sub_027EAD50
+	bl WL_ReadByte
 	strh r0, [r6, #0x38]
 _027F3534:
 	ldr r0, [sl, #0x24]
 	cmp r0, #0
 	beq _027F354C
 	add r0, r0, #3
-	bl sub_027EAD50
+	bl WL_ReadByte
 	strh r0, [r6, #0x34]
 _027F354C:
 	ldrh r1, [r5, #2]
@@ -23099,7 +23099,7 @@ _027F35AC:
 	.align 2, 0
 _027F35B8: .word 0x0380FFF4
 _027F35BC: .word _027F74B4
-	arm_func_end sub_027F31F0
+	arm_func_end RxProbeResFrame
 
 	arm_func_start RxAuthFrame
 RxAuthFrame: ; 0x027F35C0
@@ -23284,13 +23284,13 @@ _027F3804:
 	movs sb, r0, lsr #0x10
 	moveq sb, #1
 	mov r0, sb
-	bl sub_027EADA0
+	bl RND_seed
 	mov r0, r8
 	mov r1, sb
 	bl CAM_SetAuthSeed
 	add r0, r4, #0x33
 	add sb, r4, #0x34
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov fp, r0
 	mov r8, #0
 	b _027F38AC
@@ -23302,7 +23302,7 @@ _027F38AC:
 	cmp r8, fp
 	blo _027F38A0
 	mov r0, r4
-	bl sub_027F107C
+	bl TxManCtrlFrame
 	b _027F3B08
 _027F38C0:
 	cmp r0, #3
@@ -23322,10 +23322,10 @@ _027F38E8:
 _027F38F4:
 	ldrh r0, [sl, #2]
 	bl CAM_GetAuthSeed
-	bl sub_027EADA0
+	bl RND_seed
 	add r0, sl, #0x33
 	add r7, sl, #0x34
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r4, r0
 	mov r5, #0
 	b _027F3930
@@ -23408,7 +23408,7 @@ _027F3A28:
 	mov r1, #0x33
 	add r0, sl, #0x33
 	strh r1, [sb]
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r1, r0
 	add r0, sl, #0x1e
 	mov r2, #1
@@ -23422,7 +23422,7 @@ _027F3A28:
 	ldrh r2, [sl, #6]
 	add r1, r4, #0x2c
 	add r2, r2, #1
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	ldrh r1, [sl, #0x2c]
 	mov r0, #3
 	strh r1, [r4, #0x2c]
@@ -23430,7 +23430,7 @@ _027F3A28:
 	mov r1, #0
 	mov r0, r4
 	strh r1, [r4, #0x30]
-	bl sub_027F107C
+	bl TxManCtrlFrame
 	b _027F3B08
 _027F3A94:
 	cmp r0, #4
@@ -23479,7 +23479,7 @@ _027F3B08:
 	strh r1, [r0, #0x2c]
 	strh r6, [r0, #0x2e]
 	strh r7, [r0, #0x30]
-	bl sub_027F107C
+	bl TxManCtrlFrame
 _027F3B44:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	bx lr
@@ -23563,11 +23563,11 @@ ElementChecker: ; 0x027F3C10
 	b _027F3EA4
 _027F3C50:
 	mov r0, r5
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r8, r0
 	add r0, r5, #1
 	add r5, r5, #2
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r7, r0
 	cmp r8, #6
 	addls pc, pc, r8, lsl #2
@@ -23646,7 +23646,7 @@ _027F3D70:
 	mov r0, r5
 	orr r1, r1, #2
 	strh r1, [sb, #0xc]
-	bl sub_027EAD50
+	bl WL_ReadByte
 	strh r0, [sb, #0x12]
 	ldr r0, [sl]
 	ldrh r1, [sb, #0x12]
@@ -23681,19 +23681,19 @@ _027F3DFC:
 	cmp r7, #8
 	blo _027F3E44
 	mov r0, r5
-	bl sub_027EAD50
+	bl WL_ReadByte
 	cmp r0, #0
 	bne _027F3E44
 	add r0, r5, #1
-	bl sub_027EAD50
+	bl WL_ReadByte
 	cmp r0, #9
 	bne _027F3E44
 	add r0, r5, #2
-	bl sub_027EAD50
+	bl WL_ReadByte
 	cmp r0, #0xbf
 	bne _027F3E44
 	add r0, r5, #3
-	bl sub_027EAD50
+	bl WL_ReadByte
 	cmp r0, #0
 	beq _027F3E64
 _027F3E44:
@@ -23886,7 +23886,7 @@ _027F40B4: ; jump table
 	b _027F42B8 ; case 12
 _027F40E8:
 	add r0, r6, #0x10
-	bl sub_027F2840
+	bl RxBeaconFrame
 	b _027F45AC
 _027F40F4:
 	add r0, r6, #0x10
@@ -23923,7 +23923,7 @@ _027F4100:
 	bl MakeDeAuthFrame
 	cmp r0, #0
 	beq _027F45AC
-	bl sub_027F107C
+	bl TxManCtrlFrame
 	b _027F45AC
 _027F4180:
 	mov r0, r7
@@ -23994,7 +23994,7 @@ _027F4268:
 	bl MakeReAssResFrame
 	cmp r0, #0
 	beq _027F45AC
-	bl sub_027F107C
+	bl TxManCtrlFrame
 	b _027F45AC
 _027F4284:
 	add r0, r6, #0x10
@@ -24003,7 +24003,7 @@ _027F4284:
 _027F4290:
 	add r0, r6, #0x10
 	mov r1, #0
-	bl sub_027F31F0
+	bl RxProbeResFrame
 	b _027F45AC
 _027F42A0:
 	add r0, r6, #0x10
@@ -24066,7 +24066,7 @@ _027F433C: ; jump table
 	b _027F45A4 ; case 12
 _027F4370:
 	add r0, r6, #0x10
-	bl sub_027F2840
+	bl RxBeaconFrame
 	b _027F45AC
 _027F437C:
 	ldr r0, _027F45DC ; =0x0380FFF4
@@ -24205,7 +24205,7 @@ _027F4558:
 _027F457C:
 	add r0, r6, #0x10
 	mov r1, #0
-	bl sub_027F31F0
+	bl RxProbeResFrame
 	b _027F45AC
 _027F458C:
 	add r0, r6, #0x10
@@ -24347,7 +24347,7 @@ _027F46CC:
 	mov r2, r6
 	add r0, r0, r3
 	add r1, r1, r3
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	ldrh r1, [r4, #0x20]
 	mov r0, r7, lsl #0x10
 	add r1, r1, r6
@@ -24387,7 +24387,7 @@ _027F47D0:
 	add r0, sp, #8
 	add r1, r6, #4
 	mov r2, #0x10
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	mov r0, #5
 	strh r0, [r8, r7]
 	mov r0, r6
@@ -24396,7 +24396,7 @@ _027F47D0:
 	add r0, r5, #0x18
 	add r1, r4, #0x18
 	add r2, r2, #0xc
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	ldr r0, _027F4B00 ; =0x0380FFF4
 	ldr r0, [r0]
 	ldr r0, [r0, #0x30c]
@@ -24509,7 +24509,7 @@ _027F49CC:
 	add r1, r2, r1
 	add r0, r3, r0
 	add r2, r6, #1
-	bl sub_037FDF9C
+	bl MIi_CpuCopy16
 	strh sl, [r7, #0x10]
 	ldrh r1, [r5, #0x18]
 	add r0, r8, sb
@@ -24635,7 +24635,7 @@ UpdateApList: ; 0x027F4B7C
 	add r0, sb, #1
 	mov sl, r1
 	add r4, r2, #0x23c
-	bl sub_027EAD50
+	bl WL_ReadByte
 	cmp r0, #0x20
 	bhi _027F4CB4
 	mov r6, #4
@@ -24691,7 +24691,7 @@ _027F4C1C:
 	add r1, sl, #0x24
 	bl sub_027EA0E0
 	add r0, sb, #1
-	bl sub_027EAD50
+	bl WL_ReadByte
 	strh r0, [r6, #0xc]
 	mov r7, #0
 	add r5, sb, #2
@@ -24699,7 +24699,7 @@ _027F4C1C:
 	b _027F4C98
 _027F4C80:
 	add r0, r5, r7
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r1, r0
 	add r0, r4, r7
 	bl WL_WriteByte
@@ -24780,7 +24780,7 @@ _027F4D60:
 	b _027F4D90
 _027F4D6C:
 	mov r0, r7
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r1, r5, lsl #0x10
 	and r0, r0, #0xff
 	mov r1, r1, lsr #0x10
@@ -24846,7 +24846,7 @@ FLASH_Read: ; 0x027F4E10
 	b _027F4E5C
 _027F4E3C:
 	mov r0, r4
-	bl sub_027EAD50
+	bl WL_ReadByte
 	mov r1, r0
 	mov r0, r5
 	add r4, r4, #1
@@ -25081,7 +25081,7 @@ _027F513C:
 	mov r0, #1
 	mov r2, #3
 	str ip, [sp, #4]
-	bl sub_03803B7C
+	bl SPIi_SetEntry
 	cmp r0, #0
 	bne _027F5168
 	mov r0, r4
@@ -25103,7 +25103,7 @@ NVRAM_ExecuteProcess: ; 0x027F517C
 	bl OS_DisableInterrupts
 	mov r5, r0
 	mov r0, #1
-	bl sub_03803B0C
+	bl SPIi_CheckException
 	cmp r0, #0
 	bne _027F51BC
 	mov r0, r5
@@ -25116,7 +25116,7 @@ NVRAM_ExecuteProcess: ; 0x027F517C
 	b _027F5448
 _027F51BC:
 	mov r0, #1
-	bl sub_03803B28
+	bl SPIi_GetException
 	mov r0, r5
 	bl OS_RestoreInterrupts
 	ldr r0, [r4, #4]
@@ -25989,8 +25989,8 @@ _027F5CBC: .word 0x040001C0
 _027F5CC0: .word 0x040001C2
 	arm_func_end NVRAM_SoftwareReset
 
-	arm_func_start sub_027F5CC4
-sub_027F5CC4: ; 0x027F5CC4
+	arm_func_start RTC_Init
+RTC_Init: ; 0x027F5CC4
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0xc
 	ldr r1, _027F5F00 ; =_027F8E28
@@ -26113,7 +26113,7 @@ _027F5E58:
 	mov r0, #0x100
 	stmia sp, {r0, r8}
 	ldr r0, _027F5F14 ; =_027F8E5C
-	ldr r1, _027F5F18 ; =sub_027F60A8
+	ldr r1, _027F5F18 ; =RtcThread
 	ldr r3, _027F5F1C ; =_027F9000
 	mov r2, #0
 	bl OS_CreateThread
@@ -26147,10 +26147,10 @@ _027F5F08: .word RtcPxiCallback
 _027F5F0C: .word _027F8E2C
 _027F5F10: .word _027F8E4C
 _027F5F14: .word _027F8E5C
-_027F5F18: .word sub_027F60A8
+_027F5F18: .word RtcThread
 _027F5F1C: .word _027F9000
 _027F5F20: .word RtcAlarmIntr
-	arm_func_end sub_027F5CC4
+	arm_func_end RTC_Init
 
 	arm_func_start RtcPxiCallback
 RtcPxiCallback: ; 0x027F5F24
@@ -26213,7 +26213,7 @@ _027F5FF0:
 	beq _027F6010
 	mov r0, r4
 	mov r1, #3
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F6054
 _027F6010:
 	ldr r3, _027F6060 ; =_027F8F28
@@ -26228,12 +26228,12 @@ _027F6010:
 	bne _027F6054
 	mov r0, r4
 	mov r1, #4
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F6054
 _027F6048:
 	mov r0, r4
 	mov r1, #1
-	bl sub_027F6068
+	bl RtcReturnResult
 _027F6054:
 	ldmia sp!, {r4, lr}
 	bx lr
@@ -26243,8 +26243,8 @@ _027F6060: .word _027F8F28
 _027F6064: .word _027F8E2C
 	arm_func_end RtcPxiCallback
 
-	arm_func_start sub_027F6068
-sub_027F6068: ; 0x027F6068
+	arm_func_start RtcReturnResult
+RtcReturnResult: ; 0x027F6068
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r0, r0, lsl #8
 	and r0, r0, #0x7f00
@@ -26262,10 +26262,10 @@ _027F6088:
 	blt _027F6088
 	ldmia sp!, {r4, r5, r6, lr}
 	bx lr
-	arm_func_end sub_027F6068
+	arm_func_end RtcReturnResult
 
-	arm_func_start sub_027F60A8
-sub_027F60A8: ; 0x027F60A8
+	arm_func_start RtcThread
+RtcThread: ; 0x027F60A8
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr sb, _027F651C ; =0x027FFDE8
 	mov r8, #0
@@ -26333,7 +26333,7 @@ _027F6198:
 	mov r0, #0
 	mov r1, r0
 	str r0, [r4, #0x1d8]
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F61B0:
 	ldrh r0, [sb]
@@ -26344,7 +26344,7 @@ _027F61B0:
 	str r0, [r4, #0x1d8]
 	mov r0, #1
 	mov r1, #0
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F61D8:
 	mov r0, sb
@@ -26353,7 +26353,7 @@ _027F61D8:
 	str r0, [r4, #0x1d8]
 	mov r0, #0x10
 	mov r1, #0
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F61F8:
 	mov r0, sb
@@ -26362,7 +26362,7 @@ _027F61F8:
 	str r0, [r4, #0x1d8]
 	mov r0, #0x11
 	mov r1, #0
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F6218:
 	add r0, sb, #4
@@ -26371,7 +26371,7 @@ _027F6218:
 	str r0, [r4, #0x1d8]
 	mov r0, #0x12
 	mov r1, #0
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F6238:
 	add r0, sb, #4
@@ -26381,14 +26381,14 @@ _027F6238:
 	mov r0, #0x13
 	mov r1, #2
 	str r8, [r4, #0x1d8]
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F625C:
 	mov r0, #0
 	str r0, [r4, #0x1d8]
 	mov r0, #0x13
 	mov r1, #0
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F6274:
 	add r0, sb, #4
@@ -26398,14 +26398,14 @@ _027F6274:
 	mov r0, #0x14
 	mov r1, #2
 	str r7, [r4, #0x1d8]
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F6298:
 	mov r0, #0
 	str r0, [r4, #0x1d8]
 	mov r0, #0x14
 	mov r1, #0
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F62B0:
 	add r0, sb, #4
@@ -26415,14 +26415,14 @@ _027F62B0:
 	mov r0, #0x15
 	mov r1, #2
 	str r6, [r4, #0x1d8]
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F62D4:
 	mov r0, #0
 	str r0, [r4, #0x1d8]
 	mov r0, #0x15
 	mov r1, #0
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F62EC:
 	mov r0, sb
@@ -26431,7 +26431,7 @@ _027F62EC:
 	str r0, [r4, #0x1d8]
 	mov r0, #0x16
 	mov r1, #0
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F630C:
 	add r0, sb, #2
@@ -26440,7 +26440,7 @@ _027F630C:
 	str r0, [r4, #0x1d8]
 	mov r0, #0x17
 	mov r1, #0
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F632C:
 	add r0, sb, #4
@@ -26449,7 +26449,7 @@ _027F632C:
 	str r0, [r4, #0x1d8]
 	mov r0, #0x18
 	mov r1, #0
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F634C:
 	add r0, sb, #4
@@ -26458,7 +26458,7 @@ _027F634C:
 	str r0, [r4, #0x1d8]
 	mov r0, #0x19
 	mov r1, #0
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F636C:
 	mov r0, sb
@@ -26467,7 +26467,7 @@ _027F636C:
 	str r0, [r4, #0x1d8]
 	mov r0, #0x20
 	mov r1, #0
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F638C:
 	add r0, sb, #4
@@ -26478,7 +26478,7 @@ _027F638C:
 	str r0, [r4, #0x1d8]
 	mov r0, #0x21
 	mov r1, #0
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F63B4:
 	add r0, sb, #4
@@ -26487,7 +26487,7 @@ _027F63B4:
 	str r0, [r4, #0x1d8]
 	mov r0, #0x22
 	mov r1, #0
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F63D4:
 	add r0, sb, #4
@@ -26497,14 +26497,14 @@ _027F63D4:
 	mov r0, #0x23
 	mov r1, #2
 	str r5, [r4, #0x1d8]
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F63F8:
 	mov r0, #0
 	str r0, [r4, #0x1d8]
 	mov r0, #0x23
 	mov r1, #0
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F6410:
 	add r0, sb, #4
@@ -26514,14 +26514,14 @@ _027F6410:
 	mov r0, #0x24
 	mov r1, #2
 	str sl, [r4, #0x1d8]
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F6434:
 	mov r0, #0
 	str r0, [r4, #0x1d8]
 	mov r0, #0x24
 	mov r1, #0
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F644C:
 	add r0, sb, #4
@@ -26531,14 +26531,14 @@ _027F644C:
 	mov r0, #0x25
 	mov r1, #2
 	str fp, [r4, #0x1d8]
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F6470:
 	mov r0, #0
 	str r0, [r4, #0x1d8]
 	mov r0, #0x25
 	mov r1, #0
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F6488:
 	mov r0, sb
@@ -26547,7 +26547,7 @@ _027F6488:
 	str r0, [r4, #0x1d8]
 	mov r0, #0x26
 	mov r1, #0
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F64A8:
 	add r0, sb, #2
@@ -26556,7 +26556,7 @@ _027F64A8:
 	str r0, [r4, #0x1d8]
 	mov r0, #0x27
 	mov r1, #0
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F64C8:
 	add r0, sb, #4
@@ -26565,7 +26565,7 @@ _027F64C8:
 	str r0, [r4, #0x1d8]
 	mov r0, #0x28
 	mov r1, #0
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F64E8:
 	add r0, sb, #4
@@ -26574,20 +26574,20 @@ _027F64E8:
 	str r0, [r4, #0x1d8]
 	mov r0, #0x29
 	mov r1, #0
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 _027F6508:
 	mov r1, #0
 	str r1, [r4, #0x1d8]
 	mov r1, #1
-	bl sub_027F6068
+	bl RtcReturnResult
 	b _027F60CC
 	.align 2, 0
 _027F651C: .word 0x027FFDE8
 _027F6520: .word _027F8E28
 _027F6524: .word _027F8E2C
 _027F6528: .word _027F8F28
-	arm_func_end sub_027F60A8
+	arm_func_end RtcThread
 
 	arm_func_start RtcAlarmIntr
 RtcAlarmIntr: ; 0x027F652C
@@ -26624,7 +26624,7 @@ _027F6558:
 	bl RTC_WriteStatus2
 	mov r1, r4
 	mov r0, #0x30
-	bl sub_027F6068
+	bl RtcReturnResult
 _027F65B0:
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, lr}
@@ -26679,10 +26679,10 @@ RTC_Reset: ; 0x027F662C
 	bl RTCi_GpioStart
 	mov r0, #6
 	mov r1, #0
-	bl sub_027F6F84
+	bl RTCi_GpioSendCommand
 	add r0, sp, #0
 	mov r1, #1
-	bl sub_027F7004
+	bl RTCi_GpioSendData
 	bl RTCi_GpioEnd
 	ldmia sp!, {r3, lr}
 	bx lr
@@ -26717,10 +26717,10 @@ RTC_SetHourFormat: ; 0x027F6670
 	bl RTCi_GpioStart
 	mov r0, #6
 	mov r1, #0
-	bl sub_027F6F84
+	bl RTCi_GpioSendCommand
 	add r0, sp, #0
 	mov r1, #1
-	bl sub_027F7004
+	bl RTCi_GpioSendData
 	bl RTCi_GpioEnd
 	mov r0, #0x86
 	mov r1, #0x10
@@ -26738,10 +26738,10 @@ _027F671C:
 	bl RTCi_GpioStart
 	mov r0, #6
 	mov r1, #0x10
-	bl sub_027F6F84
+	bl RTCi_GpioSendCommand
 	add r0, sp, #4
 	mov r1, #3
-	bl sub_027F7004
+	bl RTCi_GpioSendData
 	bl RTCi_GpioEnd
 	mov r0, #0x86
 	mov r1, #0x50
@@ -26759,10 +26759,10 @@ _027F6768:
 	bl RTCi_GpioStart
 	mov r0, #6
 	mov r1, #0x50
-	bl sub_027F6F84
+	bl RTCi_GpioSendCommand
 	add r0, sp, #4
 	mov r1, #3
-	bl sub_027F7004
+	bl RTCi_GpioSendData
 	bl RTCi_GpioEnd
 _027F6788:
 	add sp, sp, #8
@@ -26794,10 +26794,10 @@ RTC_WriteDateTime: ; 0x027F67C0
 	bl RTCi_GpioStart
 	mov r0, #6
 	mov r1, #0x20
-	bl sub_027F6F84
+	bl RTCi_GpioSendCommand
 	mov r0, r4
 	mov r1, #7
-	bl sub_027F7004
+	bl RTCi_GpioSendData
 	bl RTCi_GpioEnd
 	ldmia sp!, {r4, lr}
 	bx lr
@@ -26842,10 +26842,10 @@ RTC_WriteTime: ; 0x027F6850
 	bl RTCi_GpioStart
 	mov r0, #6
 	mov r1, #0x60
-	bl sub_027F6F84
+	bl RTCi_GpioSendCommand
 	mov r0, r4
 	mov r1, #3
-	bl sub_027F7004
+	bl RTCi_GpioSendData
 	bl RTCi_GpioEnd
 	ldmia sp!, {r4, lr}
 	bx lr
@@ -26904,10 +26904,10 @@ RTC_WritePulse: ; 0x027F68F0
 	bl RTCi_GpioStart
 	mov r0, #6
 	mov r1, #0x10
-	bl sub_027F6F84
+	bl RTCi_GpioSendCommand
 	mov r0, r4
 	mov r1, #1
-	bl sub_027F7004
+	bl RTCi_GpioSendData
 	bl RTCi_GpioEnd
 	mov r0, #1
 _027F6958:
@@ -26967,10 +26967,10 @@ RTC_WriteAlarm1: ; 0x027F69C8
 	bl RTCi_GpioStart
 	mov r0, #6
 	mov r1, #0x10
-	bl sub_027F6F84
+	bl RTCi_GpioSendCommand
 	mov r0, r4
 	mov r1, #3
-	bl sub_027F7004
+	bl RTCi_GpioSendData
 	bl RTCi_GpioEnd
 	mov r0, #1
 _027F6A2C:
@@ -27028,10 +27028,10 @@ RTC_WriteAlarm2: ; 0x027F6A98
 	bl RTCi_GpioStart
 	mov r0, #6
 	mov r1, #0x50
-	bl sub_027F6F84
+	bl RTCi_GpioSendCommand
 	mov r0, r4
 	mov r1, #3
-	bl sub_027F7004
+	bl RTCi_GpioSendData
 	bl RTCi_GpioEnd
 	mov r0, #1
 _027F6AF8:
@@ -27064,10 +27064,10 @@ RTC_WriteStatus1: ; 0x027F6B30
 	bl RTCi_GpioStart
 	mov r0, #6
 	mov r1, #0
-	bl sub_027F6F84
+	bl RTCi_GpioSendCommand
 	mov r0, r4
 	mov r1, #1
-	bl sub_027F7004
+	bl RTCi_GpioSendData
 	bl RTCi_GpioEnd
 	ldmia sp!, {r4, lr}
 	bx lr
@@ -27097,10 +27097,10 @@ RTC_WriteStatus2: ; 0x027F6B94
 	bl RTCi_GpioStart
 	mov r0, #6
 	mov r1, #0x40
-	bl sub_027F6F84
+	bl RTCi_GpioSendCommand
 	mov r0, r4
 	mov r1, #1
-	bl sub_027F7004
+	bl RTCi_GpioSendData
 	bl RTCi_GpioEnd
 	ldmia sp!, {r4, lr}
 	bx lr
@@ -27130,10 +27130,10 @@ RTC_WriteAdjust: ; 0x027F6BF8
 	bl RTCi_GpioStart
 	mov r0, #6
 	mov r1, #0x30
-	bl sub_027F6F84
+	bl RTCi_GpioSendCommand
 	mov r0, r4
 	mov r1, #1
-	bl sub_027F7004
+	bl RTCi_GpioSendData
 	bl RTCi_GpioEnd
 	ldmia sp!, {r4, lr}
 	bx lr
@@ -27163,10 +27163,10 @@ RTC_WriteFree: ; 0x027F6C5C
 	bl RTCi_GpioStart
 	mov r0, #6
 	mov r1, #0x70
-	bl sub_027F6F84
+	bl RTCi_GpioSendCommand
 	mov r0, r4
 	mov r1, #1
-	bl sub_027F7004
+	bl RTCi_GpioSendData
 	bl RTCi_GpioEnd
 	ldmia sp!, {r4, lr}
 	bx lr
@@ -27336,19 +27336,19 @@ RtcGpioTransfer: ; 0x027F6EB4
 	bl RTCi_GpioStart
 	mov r0, r7
 	mov r1, r6
-	bl sub_027F6F84
+	bl RTCi_GpioSendCommand
 	cmp r7, #6
 	beq _027F6EF8
 	cmp r7, #0x86
 	bne _027F6F04
 	mov r0, r5
 	mov r1, r4
-	bl sub_027F70BC
+	bl RTCi_GpioReceiveData
 	b _027F6F04
 _027F6EF8:
 	mov r0, r5
 	mov r1, r4
-	bl sub_027F7004
+	bl RTCi_GpioSendData
 _027F6F04:
 	bl RTCi_GpioEnd
 	ldmia sp!, {r3, r4, r5, r6, r7, lr}
@@ -27396,8 +27396,8 @@ _027F6F78:
 	bx lr
 	arm_func_end RTCi_GpioEnd
 
-	arm_func_start sub_027F6F84
-sub_027F6F84: ; 0x027F6F84
+	arm_func_start RTCi_GpioSendCommand
+RTCi_GpioSendCommand: ; 0x027F6F84
 	mov ip, #0x4000000
 	add ip, ip, #0x138
 	orr r1, r0, r1
@@ -27437,10 +27437,10 @@ _027F6FEC:
 	cmp r2, #8
 	bne _027F6FA0
 	bx lr
-	arm_func_end sub_027F6F84
+	arm_func_end RTCi_GpioSendCommand
 
-	arm_func_start sub_027F7004
-sub_027F7004: ; 0x027F7004
+	arm_func_start RTCi_GpioSendData
+RTCi_GpioSendData: ; 0x027F7004
 	mov ip, #0x4000000
 	add ip, ip, #0x138
 _027F700C:
@@ -27501,10 +27501,10 @@ _027F7094:
 	subs r1, r1, #1
 	bne _027F700C
 	bx lr
-	arm_func_end sub_027F7004
+	arm_func_end RTCi_GpioSendData
 
-	arm_func_start sub_027F70BC
-sub_027F70BC: ; 0x027F70BC
+	arm_func_start RTCi_GpioReceiveData
+RTCi_GpioReceiveData: ; 0x027F70BC
 	mov ip, #0x4000000
 	add ip, ip, #0x138
 _027F70C4:
@@ -27565,7 +27565,7 @@ _027F7174:
 	subs r1, r1, #1
 	bne _027F70C4
 	bx lr
-	arm_func_end sub_027F70BC
+	arm_func_end RTCi_GpioReceiveData
 	; 0x027F7184
 
 	.rodata
@@ -27574,7 +27574,7 @@ _027F7184:
 	.word WMSP_Initialize
 	.word WMSP_Reset
 	.word WMSP_End
-	.word sub_027E7DF8
+	.word WMSP_Enable
 	.word WMSP_Disable
 	.word WMSP_PowerOn
 	.word WMSP_PowerOff
@@ -27600,7 +27600,7 @@ _027F7184:
 	.word WMSP_StartTestMode
 	.word WMSP_StopTestMode
 	.word WMSP_VAlarmSetMPData
-	.word sub_027E5784
+	.word WMSP_SetLifeTime
 	.word WMSP_MeasureChannel
 	.word WMSP_InitWirelessCounter
 	.word WMSP_GetWirelessCounter
@@ -27614,7 +27614,7 @@ _027F7184:
 	.word WMSP_SetPowerSaveMode
 	.word WMSP_StartTestRxMode
 	.word WMSP_StopTestRxMode
-	.word sub_027E62E0
+	.word WMSP_KickNextMP_Parent
 	.word WMSP_KickNextMP_Child
 	.word sub_027E633C
 	.global _027F723C
@@ -27764,13 +27764,13 @@ _027F75E8:
 	.global _027F7618
 _027F7618:
 	.byte 0x03, 0x00, 0x01, 0x00
-	.word sub_027EE68C
+	.word PARAMSET_BSSIDReqCmd
 	.byte 0x11, 0x00, 0x01, 0x00
 	.word PARAMSET_SSIDReqCmd
 	.byte 0x01, 0x00, 0x01, 0x00
-	.word sub_027EE6C4
+	.word PARAMSET_BeaconPeriodReqCmd
 	.byte 0x01, 0x00, 0x01, 0x00
-	.word sub_027EE700
+	.word PARAMSET_DTIMPeriodReqCmd
 	.byte 0x01, 0x00, 0x01, 0x00
 	.word PARAMSET_ListenIntervalReqCmd
 	.byte 0x00, 0x00, 0x01, 0x00
@@ -27878,33 +27878,33 @@ _027F77B0:
 	.byte 0x03, 0x00, 0x01, 0x00
 	.word PARAMSET_MacAdrsReqCmd
 	.byte 0x01, 0x00, 0x01, 0x00
-	.word sub_027EE204
+	.word PARAMSET_RetryReqCmd
 	.byte 0x01, 0x00, 0x01, 0x00
 	.word PARAMSET_EnableChannelReqCmd
 	.byte 0x01, 0x00, 0x01, 0x00
 	.word PARAMSET_ModeReqCmd
 	.byte 0x01, 0x00, 0x01, 0x00
-	.word sub_027EE2AC
+	.word PARAMSET_RateReqCmd
 	.byte 0x01, 0x00, 0x01, 0x00
-	.word sub_027EE2C4
+	.word PARAMSET_WepModeReqCmd
 	.byte 0x01, 0x00, 0x01, 0x00
-	.word sub_027EE2DC
+	.word PARAMSET_WepKeyIdReqCmd
 	.byte 0x28, 0x00, 0x01, 0x00
-	.word sub_027EE2F4
+	.word PARAMSET_WepKeyReqCmd
 	.byte 0x01, 0x00, 0x01, 0x00
 	.word PARAMSET_BeaconTypeReqCmd
 	.byte 0x01, 0x00, 0x01, 0x00
-	.word sub_027EE34C
+	.word PARAMSET_ResBcSsidReqCmd
 	.byte 0x01, 0x00, 0x01, 0x00
-	.word sub_027EE364
+	.word PARAMSET_BeaconLostThReqCmd
 	.byte 0x01, 0x00, 0x01, 0x00
-	.word sub_027EE37C
+	.word PARAMSET_ActiveZoneReqCmd
 	.byte 0x10, 0x00, 0x01, 0x00
-	.word sub_027EE398
+	.word PARAMSET_SSIDMaskReqCmd
 	.byte 0x01, 0x00, 0x01, 0x00
-	.word sub_027EE3B0
+	.word PARAMSET_PreambleTypeReqCmd
 	.byte 0x01, 0x00, 0x01, 0x00
-	.word sub_027EE3C8
+	.word PARAMSET_AuthAlgoReqCmd
 	.byte 0x03, 0x00, 0x01, 0x00
 	.word PARAMSET_CCAModeEDThReqCmd
 	.byte 0x03, 0x00, 0x01, 0x00
@@ -27912,13 +27912,13 @@ _027F77B0:
 	.byte 0x01, 0x00, 0x01, 0x00
 	.word PARAMSET_MaxConnReqCmd
 	.byte 0x01, 0x00, 0x01, 0x00
-	.word sub_027EE58C
+	.word PARAMSET_MainAntennaReqCmd
 	.byte 0x02, 0x00, 0x01, 0x00
 	.word PARAMSET_DiversityReqCmd
 	.byte 0x01, 0x00, 0x01, 0x00
-	.word sub_027EE60C
+	.word PARAMSET_BcnSendRecvIndReqCmd
 	.byte 0x01, 0x00, 0x01, 0x00
-	.word sub_027EE64C
+	.word PARAMSET_NullKeyModeReqCmd
 	.global _027F7868
 _027F7868:
 	.byte 0x32, 0x2E, 0x38, 0x33, 0x2E, 0x30, 0x30, 0x00

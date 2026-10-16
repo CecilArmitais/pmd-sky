@@ -3,8 +3,8 @@
 
 	.text
 
-    arm_func_start Cardi_SetTask
-Cardi_SetTask: ; 0x020830FC
+    arm_func_start CARDi_SetTask
+CARDi_SetTask: ; 0x020830FC
 	stmdb sp!, {r3, r4, r5, lr}
 	ldr r4, _02083134 ; =_022BB7E0
 	mov r5, r0
@@ -21,10 +21,10 @@ Cardi_SetTask: ; 0x020830FC
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _02083134: .word _022BB7E0
-	arm_func_end Cardi_SetTask
+	arm_func_end CARDi_SetTask
 
-	arm_func_start Cardi_LockResource
-Cardi_LockResource: ; 0x02083138
+	arm_func_start CARDi_LockResource
+CARDi_LockResource: ; 0x02083138
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r4, _020831B8 ; =_022BB7E0
 	mov r8, r0
@@ -63,10 +63,10 @@ _02083194:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _020831B8: .word _022BB7E0
-	arm_func_end Cardi_LockResource
+	arm_func_end CARDi_LockResource
 
-	arm_func_start Cardi_UnlockResource
-Cardi_UnlockResource: ; 0x020831BC
+	arm_func_start CARDi_UnlockResource
+CARDi_UnlockResource: ; 0x020831BC
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r4, _02083244 ; =_022BB7E0
 	mov r7, r0
@@ -107,7 +107,7 @@ _0208322C:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
 _02083244: .word _022BB7E0
-	arm_func_end Cardi_UnlockResource
+	arm_func_end CARDi_UnlockResource
 
 	arm_func_start CARDi_InitCommon
 CARDi_InitCommon: ; 0x02083248
@@ -183,24 +183,24 @@ _02083350: .word _022BBE00
 _02083354: .word CARDi_OnFifoRecv
 	arm_func_end CARDi_InitCommon
 
-	arm_func_start Card_IsEnabled
-Card_IsEnabled: ; 0x02083358
+	arm_func_start CARD_IsEnabled
+CARD_IsEnabled: ; 0x02083358
 	ldr r0, _02083364 ; =_022BB760
 	ldr r0, [r0]
 	bx lr
 	.align 2, 0
 _02083364: .word _022BB760
-	arm_func_end Card_IsEnabled
+	arm_func_end CARD_IsEnabled
 
-	arm_func_start Card_CheckEnabled
-Card_CheckEnabled: ; 0x02083368
+	arm_func_start CARD_CheckEnabled
+CARD_CheckEnabled: ; 0x02083368
 	stmdb sp!, {r3, lr}
-	bl Card_IsEnabled
+	bl CARD_IsEnabled
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl OS_Terminate
 	ldmia sp!, {r3, pc}
-	arm_func_end Card_CheckEnabled
+	arm_func_end CARD_CheckEnabled
 
 	arm_func_start CARD_Enable
 CARD_Enable: ; 0x02083380
@@ -211,8 +211,8 @@ CARD_Enable: ; 0x02083380
 _0208338C: .word _022BB760
 	arm_func_end CARD_Enable
 
-	arm_func_start Cardi_WaitAsync
-Cardi_WaitAsync: ; 0x02083390
+	arm_func_start CARDi_WaitAsync
+CARDi_WaitAsync: ; 0x02083390
 	stmdb sp!, {r3, r4, r5, lr}
 	ldr r4, _020833D8 ; =_022BB7E0
 	bl OS_DisableInterrupts
@@ -235,10 +235,10 @@ _020833AC:
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _020833D8: .word _022BB7E0
-	arm_func_end Cardi_WaitAsync
+	arm_func_end CARDi_WaitAsync
 
-	arm_func_start Cardi_TryWaitAsync
-Cardi_TryWaitAsync: ; 0x020833DC
+	arm_func_start CARDi_TryWaitAsync
+CARDi_TryWaitAsync: ; 0x020833DC
 	ldr r0, _020833F4 ; =_022BB7E0
 	ldr r0, [r0, #0x114]
 	tst r0, #4
@@ -247,10 +247,10 @@ Cardi_TryWaitAsync: ; 0x020833DC
 	bx lr
 	.align 2, 0
 _020833F4: .word _022BB7E0
-	arm_func_end Cardi_TryWaitAsync
+	arm_func_end CARDi_TryWaitAsync
 
-	arm_func_start Card_SetThreadPriority
-Card_SetThreadPriority: ; 0x020833F8
+	arm_func_start CARD_SetThreadPriority
+CARD_SetThreadPriority: ; 0x020833F8
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r5, _02083430 ; =_022BB7E0
 	mov r7, r0
@@ -267,14 +267,14 @@ Card_SetThreadPriority: ; 0x020833F8
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
 _02083430: .word _022BB7E0
-	arm_func_end Card_SetThreadPriority
+	arm_func_end CARD_SetThreadPriority
 
 	arm_func_start CARD_LockRom
 CARD_LockRom: ; 0x02083434
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	mov r1, #1
-	bl Cardi_LockResource
+	bl CARDi_LockResource
 	mov r0, r4
 	bl OS_LockCard
 	ldmia sp!, {r4, pc}
@@ -287,21 +287,21 @@ CARD_UnlockRom: ; 0x02083450
 	bl OS_UnlockCard
 	mov r0, r4
 	mov r1, #1
-	bl Cardi_UnlockResource
+	bl CARDi_UnlockResource
 	ldmia sp!, {r4, pc}
 	arm_func_end CARD_UnlockRom
 
-	arm_func_start Card_LockBackup
-Card_LockBackup: ; 0x0208346C
-	ldr ip, _02083478 ; =Cardi_LockResource
+	arm_func_start CARD_LockBackup
+CARD_LockBackup: ; 0x0208346C
+	ldr ip, _02083478 ; =CARDi_LockResource
 	mov r1, #2
 	bx ip
 	.align 2, 0
-_02083478: .word Cardi_LockResource
-	arm_func_end Card_LockBackup
+_02083478: .word CARDi_LockResource
+	arm_func_end CARD_LockBackup
 
-	arm_func_start Card_UnlockBackup
-Card_UnlockBackup: ; 0x0208347C
+	arm_func_start CARD_UnlockBackup
+CARD_UnlockBackup: ; 0x0208347C
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	bl Card_TryWaitBackupAsync
@@ -311,7 +311,7 @@ Card_UnlockBackup: ; 0x0208347C
 _02083494:
 	mov r0, r4
 	mov r1, #2
-	bl Cardi_UnlockResource
+	bl CARDi_UnlockResource
 	ldmia sp!, {r4, pc}
-	arm_func_end Card_UnlockBackup
+	arm_func_end CARD_UnlockBackup
 

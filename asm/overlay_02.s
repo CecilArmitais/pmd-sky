@@ -3060,14 +3060,14 @@ Nns_SndMain: ; 0x0232BDA0
 	mov r4, #0
 _0232BDA8:
 	mov r0, r4
-	bl Snd_RecvCommandReply
+	bl SND_RecvCommandReply
 	cmp r0, #0
 	bne _0232BDA8
 	bl Nnsi_SndPlayerMain
 	bl Nnsi_SndCaptureMain
 	bl Nnsi_SndArcStrmMain
 	mov r0, #0
-	bl Snd_FlushCommand
+	bl SND_FlushCommand
 	ldmia sp!, {r4, pc}
 	arm_func_end Nns_SndMain
 
@@ -3079,13 +3079,13 @@ BeginSleep: ; 0x0232BDD0
 	mov r1, r0
 	mov r2, r0
 	mov r3, r0
-	bl Snd_StopTimer
-	bl Snd_GetCurrentCommandTag
+	bl SND_StopTimer
+	bl SND_GetCurrentCommandTag
 	mov r4, r0
 	mov r0, #1
-	bl Snd_FlushCommand
+	bl SND_FlushCommand
 	mov r0, r4
-	bl Snd_WaitForCommandProc
+	bl SND_WaitForCommandProc
 	ldmia sp!, {r4, pc}
 	arm_func_end BeginSleep
 
@@ -3103,7 +3103,7 @@ Nns_SndUnlockChannel: ; 0x0232BE14
 	movs r4, r0
 	ldmeqia sp!, {r4, pc}
 	mov r1, #0
-	bl Snd_UnlockChannel
+	bl SND_UnlockChannel
 	ldr r0, _0232BE40 ; =ov02_023568E0
 	mvn r1, r4
 	ldr r2, [r0, #8]
@@ -3376,7 +3376,7 @@ _0232C118:
 	cmp r1, #0
 	bne _0232C148
 	ldr r0, [r6, #0x30]
-	bl Snd_IsFinishedCommandTag
+	bl SND_IsFinishedCommandTag
 	cmp r0, #0
 	movne r0, #1
 	strneb r0, [r6, #0x2d]
@@ -3441,7 +3441,7 @@ _0232C218:
 	cmp r0, #0
 	beq _0232C234
 	ldrb r0, [r6, #0x3c]
-	bl Snd_StartPreparedSeq
+	bl SND_StartPreparedSeq
 	mov r0, #0
 	strb r0, [r6, #0x2f]
 _0232C234:
@@ -3514,17 +3514,17 @@ Nnsi_SndPlayerStartSeq: ; 0x0232C2F4
 	mov r5, r0
 	ldrb r0, [r5, #0x3c]
 	ldr r4, [r5, #4]
-	bl Snd_PrepareSeq
+	bl SND_PrepareSeq
 	ldr r2, [r4, #0x1c]
 	cmp r2, #0
 	beq _0232C320
 	ldrb r0, [r5, #0x3c]
 	ldr r1, _0232C340 ; =0x0000FFFF
-	bl Snd_SetTrackAllocatableChannel
+	bl SND_SetTrackAllocatableChannel
 _0232C320:
 	mov r0, r5
 	bl InitPlayer
-	bl Snd_GetCurrentCommandTag
+	bl SND_GetCurrentCommandTag
 	str r0, [r5, #0x30]
 	mov r0, #1
 	strb r0, [r5, #0x2f]
@@ -3672,7 +3672,7 @@ ForceStopSeq: ; 0x0232C4D0
 	bl SND_SetPlayerVolume
 _0232C4F0:
 	ldrb r0, [r4, #0x3c]
-	bl Snd_StopSeq
+	bl SND_StopSeq
 	mov r0, r4
 	bl ShutdownPlayer__0232CD9C
 	ldmia sp!, {r4, pc}
@@ -3831,7 +3831,7 @@ Nns_SndStrmStart: ; 0x0232C6CC
 	mov r2, r2, lsl r0
 	ldr r0, [r4, #0x44]
 	mov r3, r1
-	bl Snd_StartTimer
+	bl SND_StartTimer
 	ldr r0, [r4, #0x24]
 	mov r0, r0, lsl #0x1e
 	movs r0, r0, asr #0x1f
@@ -3880,7 +3880,7 @@ _0232C760:
 	mov r0, r8, lsl r5
 	and r1, r2, #0xff
 	mov r2, r2, asr #8
-	bl Snd_SetChannelVolume
+	bl SND_SetChannelVolume
 	ldr r0, [r7, #0x48]
 	add r6, r6, #1
 	cmp r6, r0
@@ -3904,7 +3904,7 @@ ForceStopStrm: ; 0x0232C7A8
 	mov r2, r2, lsl r0
 	ldr r0, [r4, #0x44]
 	mov r3, r1
-	bl Snd_StopTimer
+	bl SND_StopTimer
 	add r0, r4, #8
 	bl PM_DeletePreSleepCallback
 	add r0, r4, #0x14
@@ -3912,12 +3912,12 @@ ForceStopStrm: ; 0x0232C7A8
 	ldr r0, [r4, #0x24]
 	bic r0, r0, #2
 	str r0, [r4, #0x24]
-	bl Snd_GetCurrentCommandTag
+	bl SND_GetCurrentCommandTag
 	mov r5, r0
 	mov r0, #1
-	bl Snd_FlushCommand
+	bl SND_FlushCommand
 	mov r0, r5
-	bl Snd_WaitForCommandProc
+	bl SND_WaitForCommandProc
 _0232C810:
 	mov r0, r4
 	bl ShutdownStrm
@@ -3984,7 +3984,7 @@ _0232C8B4:
 	ldr r0, [r4, #0x24]
 	mov r1, r5
 	mov r2, #0
-	bl Snd_SetChannelVolume
+	bl SND_SetChannelVolume
 	str r5, [r4, #0x50]
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
@@ -4011,15 +4011,15 @@ Nnsi_SndCaptureStop: ; 0x0232C8EC
 	ldr r0, [r4, #0x24]
 	ldr r1, [r4, #0x28]
 	moveq r2, #0
-	bl Snd_StopTimer
+	bl SND_StopTimer
 	cmp r7, #0
 	beq _0232C974
-	bl Snd_GetCurrentCommandTag
+	bl SND_GetCurrentCommandTag
 	mov r5, r0
 	mov r0, #1
-	bl Snd_FlushCommand
+	bl SND_FlushCommand
 	mov r0, r5
-	bl Snd_WaitForCommandProc
+	bl SND_WaitForCommandProc
 	ldr r6, _0232C9D8 ; =ov02_0235729C
 	mov r5, #0
 _0232C95C:
@@ -4052,7 +4052,7 @@ _0232C9A4:
 	mov r1, r0
 	mov r2, r0
 	mov r3, r0
-	bl Snd_SetOutputSelector
+	bl SND_SetOutputSelector
 _0232C9C4:
 	mov r0, #0
 	str r0, [r4]
@@ -4079,13 +4079,13 @@ Nnsi_SndCaptureBeginSleep: ; 0x0232C9DC
 	ldr r1, [r3, #0x28]
 	movlt r2, #0
 	mov r3, #0
-	bl Snd_StopTimer
-	bl Snd_GetCurrentCommandTag
+	bl SND_StopTimer
+	bl SND_GetCurrentCommandTag
 	mov r4, r0
 	mov r0, #1
-	bl Snd_FlushCommand
+	bl SND_FlushCommand
 	mov r0, r4
-	bl Snd_WaitForCommandProc
+	bl SND_WaitForCommandProc
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0232CA34: .word ov02_02357294
@@ -4123,7 +4123,7 @@ Nnsi_SndCaptureEndSleep: ; 0x0232CA3C
 	ldr r0, [r4, #0x24]
 	ldr r1, [r4, #0x28]
 	movlt r2, #0
-	bl Snd_StartTimer
+	bl SND_StartTimer
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0232CAB8: .word ov02_02357294
@@ -4602,12 +4602,12 @@ NewSection: ; 0x0232D060
 	arm_func_start EraseSync
 EraseSync: ; 0x0232D09C
 	stmdb sp!, {r4, lr}
-	bl Snd_GetCurrentCommandTag
+	bl SND_GetCurrentCommandTag
 	mov r4, r0
 	mov r0, #1
-	bl Snd_FlushCommand
+	bl SND_FlushCommand
 	mov r0, r4
-	bl Snd_WaitForCommandProc
+	bl SND_WaitForCommandProc
 	ldmia sp!, {r4, pc}
 	arm_func_end EraseSync
 
@@ -10014,7 +10014,7 @@ Aoss_Rand: ; 0x0232FF34
 	mov r2, #0xc
 	bl Aoss_Memset
 	add r0, sp, #0
-	bl Rtc_GetTime
+	bl RTC_GetTime
 	cmp r0, #0
 	bne _0232FF66
 	ldr r0, [sp]
@@ -24332,7 +24332,7 @@ _02338A20:
 	mvn r0, #0
 	bl FS_Init
 	bl TP_Init
-	bl Rtc_Init
+	bl RTC_Init
 	bl GX_DispOff
 	ldr r1, _02338A98 ; =0x04001000
 	ldr r0, [r1]
@@ -26517,7 +26517,7 @@ SceneOptInfo_DrawInfo: ; 0x0233A508
 	ldrb r3, [sp, #0x19]
 	str r3, [sp, #0x10]
 	ldrb r3, [sp, #0x14]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	add r0, sp, #0x2e
 	add r1, sp, #0x1a
 	mov r2, #0x14
@@ -26590,7 +26590,7 @@ _0233A614:
 	add r0, sp, #0x1a
 	mov r1, #0x14
 	str r4, [sp, #8]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	add r0, sp, #0x2e
 	add r1, sp, #0x1a
 	mov r2, #0x14
@@ -26600,7 +26600,7 @@ _0233A698:
 	ldr r2, _0233A708 ; =ov02_023537D4
 	add r0, sp, #0x1a
 	mov r1, #0x14
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	add r0, sp, #0x2e
 	add r1, sp, #0x1a
 	mov r2, #0x14
@@ -33576,7 +33576,7 @@ _0233FF88:
 	add r0, sp, #0x10
 	mov r1, #8
 	rsb r3, r3, #0
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	add r0, sp, #0x1c
 	add r1, sp, #0x10
 	mov r2, #8
@@ -35475,7 +35475,7 @@ SceneSetList_DrawAddress: ; 0x02341930
 	ldrb r3, [ip, #3]
 	str r3, [sp, #8]
 	ldrb r3, [ip]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	add r0, sp, #0x1c
 	add r1, sp, #0xc
 	mov r2, #0x10
@@ -42393,7 +42393,7 @@ Dwci_SearchlBegin: ; 0x02347090
 	ldr r1, _02347154 ; =Search_Callback
 	ldr r0, [r0]
 	mov r2, #3
-	bl WM_InitializeEx
+	bl WM_Initialize
 	cmp r0, #2
 	movne r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
@@ -44584,7 +44584,7 @@ Dwci_UsbaplBegin: ; 0x02348CB0
 	str r1, [r3, #0xb8c]
 	ldr r0, [r4]
 	ldr r1, _02348E20 ; =UsbAc_CbWm
-	bl WM_InitializeEx
+	bl WM_Initialize
 	cmp r0, #2
 	bne _02348E04
 _02348D08:
@@ -46975,7 +46975,7 @@ DWCi_MOV_WH_StateInSetParentWEPKey: ; 0x0234AD1C
 	ldr r2, [r2, #4]
 	ldr r0, _0234AD7C ; =Dwci_Mov_WH_StateOutSetParentWepKey
 	add r2, r2, #0x13c0
-	bl WM_SetWepKey
+	bl WM_SetWEPKey
 	cmp r0, #2
 	moveq r0, #1
 	ldmeqia sp!, {r3, pc}
@@ -47907,7 +47907,7 @@ Dwci_Mov_WH_StateInInitialize: ; 0x0234B8C8
 	ldr r0, [r0, #4]
 	mov r2, #2
 	add r0, r0, #0x80
-	bl WM_InitializeEx
+	bl WM_Initialize
 	cmp r0, #2
 	moveq r0, #1
 	ldmeqia sp!, {r3, pc}
@@ -52107,7 +52107,7 @@ Dwci_IptlCheckFold: ; 0x0234EF6C
 	movs r0, r0, asr #0xf
 	ldmneia sp!, {r3, pc}
 	mov r0, #1
-	bl PM_SetLcdPower
+	bl PM_SetLCDPower
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	ldr r0, _0234EFE0 ; =ov02_0235AB8C
@@ -52120,7 +52120,7 @@ _0234EFB4:
 	movs r0, r0, asr #0xf
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
-	bl PM_SetLcdPower
+	bl PM_SetLCDPower
 	cmp r0, #0
 	ldrne r0, _0234EFE0 ; =ov02_0235AB8C
 	movne r1, #1
@@ -52744,7 +52744,7 @@ Dwci_RepairVram: ; 0x0234F6C4
 	bl OS_DisableInterrupts
 	mov r4, r0
 	mov r0, #1
-	bl PM_SetLcdPower
+	bl PM_SetLCDPower
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, pc}
@@ -52796,24 +52796,24 @@ _0234F84C: .word 0x05000400
 Dwci_SetLedWireless: ; 0x0234F850
 	stmdb sp!, {r3, lr}
 	add r0, sp, #0
-	bl PM_GetLedPattern
+	bl PM_GetLEDPattern
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, [sp]
 	cmp r0, #0xf
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0xf
-	bl PMi_SendLedPatternCommand
+	bl PMi_SendLEDPatternCommand
 	ldmia sp!, {r3, pc}
 	arm_func_end Dwci_SetLedWireless
 
 	arm_func_start Dwci_SetLedNormal
 Dwci_SetLedNormal: ; 0x0234F87C
-	ldr ip, _0234F888 ; =PMi_SendLedPatternCommand
+	ldr ip, _0234F888 ; =PMi_SendLEDPatternCommand
 	mov r0, #1
 	bx ip
 	.align 2, 0
-_0234F888: .word PMi_SendLedPatternCommand
+_0234F888: .word PMi_SendLEDPatternCommand
 	arm_func_end Dwci_SetLedNormal
 
 	arm_func_start Dwci_TsklInit

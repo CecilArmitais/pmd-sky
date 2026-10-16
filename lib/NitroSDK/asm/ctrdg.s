@@ -25,10 +25,10 @@ _02084768: .word _022BC048
 	arm_func_start Ctrdg_IsOptionCartridge
 Ctrdg_IsOptionCartridge: ; 0x0208476C
 	stmdb sp!, {r3, lr}
-	bl Ctrdg_IsExisting
+	bl CTRDG_IsExisting
 	cmp r0, #0
 	beq _0208478C
-	bl Ctrdgi_IsAgbCartridgeAtInit
+	bl CTRDGi_IsAgbCartridgeAtInit
 	cmp r0, #0
 	moveq r0, #1
 	ldmeqia sp!, {r3, pc}
@@ -37,8 +37,8 @@ _0208478C:
 	ldmia sp!, {r3, pc}
 	arm_func_end Ctrdg_IsOptionCartridge
 
-	arm_func_start Ctrdgi_IsAgbCartridgeAtInit
-Ctrdgi_IsAgbCartridgeAtInit: ; 0x02084794
+	arm_func_start CTRDGi_IsAgbCartridgeAtInit
+CTRDGi_IsAgbCartridgeAtInit: ; 0x02084794
 	ldr r0, _020847A8 ; =0x027FFC30
 	ldrb r0, [r0, #5]
 	mov r0, r0, lsl #0x1f
@@ -46,10 +46,10 @@ Ctrdgi_IsAgbCartridgeAtInit: ; 0x02084794
 	bx lr
 	.align 2, 0
 _020847A8: .word 0x027FFC30
-	arm_func_end Ctrdgi_IsAgbCartridgeAtInit
+	arm_func_end CTRDGi_IsAgbCartridgeAtInit
 
-	arm_func_start Ctrdg_IsExisting
-Ctrdg_IsExisting: ; 0x020847AC
+	arm_func_start CTRDG_IsExisting
+CTRDG_IsExisting: ; 0x020847AC
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #0x10
 	ldr r2, _020848AC ; =0x027FFC30
@@ -122,7 +122,7 @@ _02084888:
 _020848AC: .word 0x027FFC30
 _020848B0: .word _022BC048
 _020848B4: .word 0x0801FFFE
-	arm_func_end Ctrdg_IsExisting
+	arm_func_end CTRDG_IsExisting
 
 	arm_func_start CTRDGi_ChangeLatestAccessCycle
 CTRDGi_ChangeLatestAccessCycle: ; 0x020848B8
@@ -202,7 +202,7 @@ CTRDGi_UnlockByProcessor: ; 0x02084990
 	ldr r1, [r4]
 	cmp r1, #0
 	bne _020849A8
-	bl OS_UnlockCartridgeVeneer
+	bl OS_UnLockCartridge
 _020849A8:
 	ldr r0, [r4, #4]
 	bl OS_RestoreInterrupts
@@ -234,8 +234,8 @@ _020849E0:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end CTRDGi_SendtoPxi
 
-	arm_func_start Ctrdg_Enable
-Ctrdg_Enable: ; 0x02084A04
+	arm_func_start CTRDG_Enable
+CTRDG_Enable: ; 0x02084A04
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	bl OS_DisableInterrupts
@@ -256,5 +256,5 @@ _02084A3C:
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _02084A48: .word _022BC048
-	arm_func_end Ctrdg_Enable
+	arm_func_end CTRDG_Enable
 

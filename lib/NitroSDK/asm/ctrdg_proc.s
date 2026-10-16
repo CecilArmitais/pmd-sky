@@ -39,12 +39,12 @@ _02084A84:
 	mov r2, #0
 	ldr r0, _02084AF8 ; =_022BC140
 	str r2, [r1, #0x18]
-	bl Ctrdgi_InitTaskThread
+	bl CTRDGi_InitTaskThread
 	ldr r1, _02084AFC ; =_02084D90
 	mov r0, #0x11
 	bl PXI_SetFifoRecvCallback
 	mov r0, #0
-	bl Ctrdg_Enable
+	bl CTRDG_Enable
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _02084AEC: .word _022BC060
@@ -139,7 +139,7 @@ _02084C28:
 	strh r0, [r6, #6]
 	ldr r0, [r3, #0xac]
 	str r0, [r6, #8]
-	bl Ctrdg_IsExisting
+	bl CTRDG_IsExisting
 	cmp r0, #0
 	movne r2, #1
 	ldr r1, _02084CE4 ; =0x027FFF9B

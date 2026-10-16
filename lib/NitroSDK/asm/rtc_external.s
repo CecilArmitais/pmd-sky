@@ -3,8 +3,8 @@
 
 	.text
 
-    arm_func_start Rtc_Init
-Rtc_Init: ; 0x0208266C
+    arm_func_start RTC_Init
+RTC_Init: ; 0x0208266C
 	stmdb sp!, {r3, r4, r5, lr}
 	ldr r0, _020826D0 ; =_022BB718
 	ldrh r1, [r0]
@@ -34,10 +34,10 @@ _020826AC:
 	.align 2, 0
 _020826D0: .word _022BB718
 _020826D4: .word RtcCommonCallback
-	arm_func_end Rtc_Init
+	arm_func_end RTC_Init
 
-	arm_func_start Rtc_GetDateAsync
-Rtc_GetDateAsync: ; 0x020826D8
+	arm_func_start RTC_GetDateAsync
+RTC_GetDateAsync: ; 0x020826D8
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -68,14 +68,14 @@ _02082708:
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
 _02082744: .word _022BB718
-	arm_func_end Rtc_GetDateAsync
+	arm_func_end RTC_GetDateAsync
 
-	arm_func_start Rtc_GetDate
-Rtc_GetDate: ; 0x02082748
+	arm_func_start RTC_GetDate
+RTC_GetDate: ; 0x02082748
 	stmdb sp!, {r3, lr}
 	ldr r1, _02082778 ; =RtcGetResultCallback
 	mov r2, #0
-	bl Rtc_GetDateAsync
+	bl RTC_GetDateAsync
 	ldr r1, _0208277C ; =_022BB718
 	cmp r0, #0
 	str r0, [r1, #0x2c]
@@ -88,10 +88,10 @@ _0208276C:
 	.align 2, 0
 _02082778: .word RtcGetResultCallback
 _0208277C: .word _022BB718
-	arm_func_end Rtc_GetDate
+	arm_func_end RTC_GetDate
 
-	arm_func_start Rtc_GetTimeAsync
-Rtc_GetTimeAsync: ; 0x02082780
+	arm_func_start RTC_GetTimeAsync
+RTC_GetTimeAsync: ; 0x02082780
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -123,14 +123,14 @@ _020827B0:
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
 _020827F0: .word _022BB718
-	arm_func_end Rtc_GetTimeAsync
+	arm_func_end RTC_GetTimeAsync
 
-	arm_func_start Rtc_GetTime
-Rtc_GetTime: ; 0x020827F4
+	arm_func_start RTC_GetTime
+RTC_GetTime: ; 0x020827F4
 	stmdb sp!, {r3, lr}
 	ldr r1, _02082824 ; =RtcGetResultCallback
 	mov r2, #0
-	bl Rtc_GetTimeAsync
+	bl RTC_GetTimeAsync
 	ldr r1, _02082828 ; =_022BB718
 	cmp r0, #0
 	str r0, [r1, #0x2c]
@@ -143,10 +143,10 @@ _02082818:
 	.align 2, 0
 _02082824: .word RtcGetResultCallback
 _02082828: .word _022BB718
-	arm_func_end Rtc_GetTime
+	arm_func_end RTC_GetTime
 
-	arm_func_start Rtc_GetDateTimeAsync
-Rtc_GetDateTimeAsync: ; 0x0208282C
+	arm_func_start RTC_GetDateTimeAsync
+RTC_GetDateTimeAsync: ; 0x0208282C
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -180,14 +180,14 @@ _02082860:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
 _020828A4: .word _022BB718
-	arm_func_end Rtc_GetDateTimeAsync
+	arm_func_end RTC_GetDateTimeAsync
 
 	arm_func_start Rtc_GetDateTime
 Rtc_GetDateTime: ; 0x020828A8
 	stmdb sp!, {r3, lr}
 	ldr r2, _020828D8 ; =RtcGetResultCallback
 	mov r3, #0
-	bl Rtc_GetDateTimeAsync
+	bl RTC_GetDateTimeAsync
 	ldr r1, _020828DC ; =_022BB718
 	cmp r0, #0
 	str r0, [r1, #0x2c]
@@ -272,22 +272,22 @@ _020829CC:
 	ldr r0, [r1]
 	mov r0, r0, lsl #0x18
 	mov r0, r0, lsr #0x18
-	bl RtcBcd2Hex
+	bl RtcBCD2HEX
 	ldr r1, _02082E24 ; =0x027FFDE8
 	str r0, [r5]
 	ldr r0, [r1]
 	mov r0, r0, lsl #0x13
 	mov r0, r0, lsr #0x1b
-	bl RtcBcd2Hex
+	bl RtcBCD2HEX
 	ldr r1, _02082E24 ; =0x027FFDE8
 	str r0, [r5, #4]
 	ldr r0, [r1]
 	mov r0, r0, lsl #0xa
 	mov r0, r0, lsr #0x1a
-	bl RtcBcd2Hex
+	bl RtcBCD2HEX
 	str r0, [r5, #8]
 	mov r0, r5
-	bl Rtc_GetDayOfWeek
+	bl RTC_GetDayOfWeek
 	str r0, [r5, #0xc]
 	b _02082DD8
 _02082A28:
@@ -296,19 +296,19 @@ _02082A28:
 	ldr r0, [r1]
 	mov r0, r0, lsl #0x1a
 	mov r0, r0, lsr #0x1a
-	bl RtcBcd2Hex
+	bl RtcBCD2HEX
 	ldr r1, _02082E28 ; =0x027FFDEC
 	str r0, [r5]
 	ldr r0, [r1]
 	mov r0, r0, lsl #0x11
 	mov r0, r0, lsr #0x19
-	bl RtcBcd2Hex
+	bl RtcBCD2HEX
 	ldr r1, _02082E28 ; =0x027FFDEC
 	str r0, [r5, #4]
 	ldr r0, [r1]
 	mov r0, r0, lsl #9
 	mov r0, r0, lsr #0x19
-	bl RtcBcd2Hex
+	bl RtcBCD2HEX
 	str r0, [r5, #8]
 	b _02082DD8
 _02082A78:
@@ -316,22 +316,22 @@ _02082A78:
 	ldr r5, [r0, #0x14]
 	ldr r0, [r1]
 	and r0, r0, #0xff
-	bl RtcBcd2Hex
+	bl RtcBCD2HEX
 	ldr r1, _02082E24 ; =0x027FFDE8
 	str r0, [r5]
 	ldr r0, [r1]
 	mov r0, r0, lsl #0x13
 	mov r0, r0, lsr #0x1b
-	bl RtcBcd2Hex
+	bl RtcBCD2HEX
 	ldr r1, _02082E24 ; =0x027FFDE8
 	str r0, [r5, #4]
 	ldr r0, [r1]
 	mov r0, r0, lsl #0xa
 	mov r0, r0, lsr #0x1a
-	bl RtcBcd2Hex
+	bl RtcBCD2HEX
 	str r0, [r5, #8]
 	mov r0, r5
-	bl Rtc_GetDayOfWeek
+	bl RTC_GetDayOfWeek
 	ldr r1, _02082E28 ; =0x027FFDEC
 	str r0, [r5, #0xc]
 	ldr r0, [r1]
@@ -339,19 +339,19 @@ _02082A78:
 	mov r0, r0, lsl #0x1a
 	mov r0, r0, lsr #0x1a
 	ldr r5, [r1, #0x18]
-	bl RtcBcd2Hex
+	bl RtcBCD2HEX
 	ldr r1, _02082E28 ; =0x027FFDEC
 	str r0, [r5]
 	ldr r0, [r1]
 	mov r0, r0, lsl #0x11
 	mov r0, r0, lsr #0x19
-	bl RtcBcd2Hex
+	bl RtcBCD2HEX
 	ldr r1, _02082E28 ; =0x027FFDEC
 	str r0, [r5, #4]
 	ldr r0, [r1]
 	mov r0, r0, lsl #9
 	mov r0, r0, lsr #0x19
-	bl RtcBcd2Hex
+	bl RtcBCD2HEX
 	str r0, [r5, #8]
 	b _02082DD8
 _02082B20:
@@ -388,13 +388,13 @@ _02082B74:
 	ldr r0, [r1]
 	mov r0, r0, lsl #0x12
 	mov r0, r0, lsr #0x1a
-	bl RtcBcd2Hex
+	bl RtcBCD2HEX
 	ldr r1, _02082E28 ; =0x027FFDEC
 	str r0, [r5, #4]
 	ldr r0, [r1]
 	mov r0, r0, lsl #9
 	mov r0, r0, lsr #0x19
-	bl RtcBcd2Hex
+	bl RtcBCD2HEX
 	str r0, [r5, #8]
 	mov r1, r4
 	ldr r0, _02082E28 ; =0x027FFDEC
@@ -571,8 +571,8 @@ _02082E28: .word 0x027FFDEC
 _02082E2C: .word 0x027FFDEA
 	arm_func_end RtcCommonCallback
 
-	arm_func_start RtcBcd2Hex
-RtcBcd2Hex: ; 0x02082E30
+	arm_func_start RtcBCD2HEX
+RtcBCD2HEX: ; 0x02082E30
 	stmdb sp!, {r3, r4, r5, lr}
 	mov ip, #0
 	mov r2, ip
@@ -603,7 +603,7 @@ _02082E74:
 	blt _02082E74
 	mov r0, ip
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end RtcBcd2Hex
+	arm_func_end RtcBCD2HEX
 
 	arm_func_start RtcGetResultCallback
 RtcGetResultCallback: ; 0x02082EA0

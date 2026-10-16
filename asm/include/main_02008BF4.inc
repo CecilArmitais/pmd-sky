@@ -59,7 +59,7 @@
 .public MemZero16
 .public MemZero32
 .public MIi_CpuClearFast
-.public PM_SetLcdPower
+.public PM_SetLCDPower
 .public sub_0200844C
 .public sub_0200846C
 .public sub_02008980

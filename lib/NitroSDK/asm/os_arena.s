@@ -272,8 +272,8 @@ OS_SetArenaLo: ; 0x0207A6EC
 	bx lr
 	arm_func_end OS_SetArenaLo
 
-	arm_func_start sub_0207A700
-sub_0207A700: ; 0x0207A700
+	arm_func_start DLAddFront
+DLAddFront: ; 0x0207A700
 	str r0, [r1, #4]
 	mov r2, #0
 	str r2, [r1]
@@ -281,7 +281,7 @@ sub_0207A700: ; 0x0207A700
 	strne r1, [r0]
 	mov r0, r1
 	bx lr
-	arm_func_end sub_0207A700
+	arm_func_end DLAddFront
 
 	arm_func_start DLExtract
 DLExtract: ; 0x0207A71C
@@ -414,7 +414,7 @@ _0207A89C:
 _0207A8D0:
 	ldr r0, [r4, #8]
 	mov r1, r5
-	bl sub_0207A700
+	bl DLAddFront
 	str r0, [r4, #8]
 	mov r0, r6
 	bl OS_RestoreInterrupts

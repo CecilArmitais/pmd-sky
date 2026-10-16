@@ -1,6 +1,6 @@
 #include <nitro.h>
 
-#include <nitro/mi/mi_dma.h>
+#include "include/mi_dma.h"
 
 void MIi_CardDmaCopy32 (u32 dmaNo, const void * src, void * dest, u32 size)
 {

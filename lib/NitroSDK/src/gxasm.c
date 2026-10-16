@@ -1,5 +1,5 @@
 #include <nitro.h>
-#include <nitro/gx/gxasm.h>
+#include "gx/include/gxasm.h"
 
 asm void GX_SendFifo48B(register const void *pSrc, register void *pDest)
 {

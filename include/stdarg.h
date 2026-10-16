@@ -3,7 +3,6 @@
 
 // from the heartgold decomp
 
-#include <ansi_params.h>
 
 _MSL_BEGIN_NAMESPACE_STD
 _MSL_BEGIN_EXTERN_C

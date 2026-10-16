@@ -1,5 +1,5 @@
 #include <nitro/gx/g3x.h>
-#include <nitro/gx/gxasm.h>
+#include "include/gxasm.h"
 #include <nitro.h>
 
 static asm void GXi_NopClearFifo128_(register void *pDest);

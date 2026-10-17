@@ -3,18 +3,6 @@
 .public _0200002B
 .public _020B2B9C
 .public _022B9208
-.public _022B958E
-.public _022B9590
-.public _022B9592
-.public _022B9594
-.public _022B9596
-.public _022B9598
-.public _022B959A
-.public _022B959C
-.public _022B959E
-.public _022B95A0
-.public _022B95A2
-.public _022B95A4
 .public _022B95E8
 .public _022B95EC
 .public _022B9614
@@ -117,8 +105,6 @@
 .public OSi_IsThreadInitialized
 .public OSi_SetTimerReserved
 .public OSi_ThreadInfo
-.public OSi_UseAlarm
-.public OSi_UseTick
 .public PM_Init
 .public PXI_Init
 .public sClrImg

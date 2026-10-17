@@ -6,13 +6,10 @@
     #define OSi_CURPROC_LOCKED_FLAG    OS_SUBP_LOCKED_FLAG
 #endif
 
-//static u32 OSi_ConsoleTypeCache = OSi_CONSOLE_NOT_DETECT;
 extern u32 OSi_ConsoleTypeCache;
 
-#if !defined(SDK_FINALROM) && !defined(SDK_SMALL_BUILD)
-    u32 OSi_GetDeviceType(void);
-    BOOL OSi_IsRunOnDebugger(void);
-#endif
+u32 OSi_GetDeviceType(void);
+BOOL OSi_IsRunOnDebugger(void);
 
 BOOL OS_IsRunOnEmulator (void)
 {
@@ -75,8 +72,6 @@ u32 OS_GetConsoleType (void)
     return OSi_ConsoleTypeCache;
 }
 
-#if !defined(SDK_FINALROM) && !defined(SDK_SMALL_BUILD)
-
 u32 OSi_GetDeviceType (void)
 {
     BOOL checked = FALSE;
@@ -114,6 +109,3 @@ BOOL OSi_IsRunOnDebugger (void)
 
     return (*checkAddress == 1) ? TRUE : FALSE;
 }
-
-#endif
-

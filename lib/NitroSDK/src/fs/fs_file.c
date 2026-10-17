@@ -23,7 +23,7 @@
     const char *fsi_assert_arc_not_rom = "cannot modify \"rom\" archive";
 #endif
 
-extern BOOL is_init;
+static BOOL is_init = FALSE;
 
 void FS_Init (u32 default_dma_no)
 {

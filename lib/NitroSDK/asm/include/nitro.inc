@@ -6,11 +6,9 @@
 .public _022B9D00
 .public _022BAA20
 .public _022BB4E8
-.public _022BB568
 .public DC_FlushRange
 .public DC_InvalidateRange
 .public DC_StoreRange
-.public FifoCtrlInit
 .public FS_InitFile
 .public fsi_default_command
 .public FSi_TranslateCommand
@@ -41,7 +39,6 @@
 .public PXI_IsCallbackReady
 .public PXI_SendWordByFifo
 .public PXI_SetFifoRecvCallback
-.public sCallbackTable
 .public SND_AlarmInit
 .public SND_AllocCommand
 .public SND_CommandInit

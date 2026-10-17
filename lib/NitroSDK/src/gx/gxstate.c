@@ -1,8 +1,7 @@
-#include <nitro.h>
 #include "include/gxstate.h"
+#include <nitro/gx/gx_vramcnt.h>
 
-//GX_State gGXState;
-extern GX_State gGXState;
+GX_State gGXState;
 
 #ifdef SDK_CW_WARNOFF_SAFESTRB
 #include <nitro/code32.h>

@@ -1,4 +1,6 @@
-#include <nitro.h>
+#include <nitro/snd/common/alarm.h>
+#include <nitro/pxi.h>
+#include <nitro/snd/common/work.h>
 
 #ifdef SDK_ARM9
     typedef struct AlarmCallbackInfo {
@@ -10,14 +12,9 @@
     } AlarmCallbackInfo;
 #endif
 
-// #ifdef SDK_ARM9
-//     static AlarmCallbackInfo sCallbackTable[SND_ALARM_NUM];
-// #endif
-
 #ifdef SDK_ARM9
-     extern AlarmCallbackInfo sCallbackTable[SND_ALARM_NUM];
+    static AlarmCallbackInfo sCallbackTable[SND_ALARM_NUM];
 #endif
-
 
 #ifdef SDK_ARM7
     static void AlarmHandler(void * arg);

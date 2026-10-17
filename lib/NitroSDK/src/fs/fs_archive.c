@@ -7,14 +7,9 @@
 
 #if defined(FS_IMPLEMENT)
 
-struct fsi_arc_globals {
-	FSArchive *arc_list;
-	FSDirPos current_dir_pos;
-};
+static FSArchive *arc_list = NULL;
 
-extern struct fsi_arc_globals arc_list;
-
-
+FSDirPos current_dir_pos;
 
 static u32 FSi_GetPackedName (const char *name, int name_len)
 {
@@ -219,6 +214,25 @@ BOOL FSi_SendCommand (FSFile *p_file, FSCommandType command)
 	return FSi_ExecuteSyncCommand(p_file);
 }
 
+void FSi_EndArchive (void)
+{
+	OSIntrMode bak_psr = OS_DisableInterrupts();
+	FSArchive *volatile *p_list = &arc_list;
+
+	for (;;) {
+		FSArchive *p_arc = arc_list;
+
+		if (!p_arc)
+			break;
+
+		arc_list = arc_list->next;
+		(void)FS_UnloadArchive(p_arc);
+		FS_ReleaseArchiveName(p_arc);
+	}
+
+	(void)OS_RestoreInterrupts(bak_psr);
+}
+
 void FS_InitArchive (FSArchive *p_arc)
 {
 	FS_ASSERT_ARG(p_arc, FALSE);
@@ -233,7 +247,7 @@ FSArchive *FS_FindArchive (const char *name, int name_len)
 {
 	u32 pack = FSi_GetPackedName(name, name_len);
 	OSIntrMode bak_psr = OS_DisableInterrupts();
-	FSArchive *p_arc = arc_list.arc_list;
+	FSArchive *p_arc = arc_list;
 
 	while (p_arc && (p_arc->name.pack != pack))
 		p_arc = p_arc->next;
@@ -254,13 +268,13 @@ BOOL FS_RegisterArchiveName (FSArchive *p_arc, const char *name, u32 name_len)
 		OSIntrMode bak_intr = OS_DisableInterrupts();
 
 		if (!FS_FindArchive(name, (s32)name_len)) {
-			FSArchive *p_tail = arc_list.arc_list;
+			FSArchive *p_tail = arc_list;
 			if (!p_tail) {
-				arc_list.arc_list = p_arc;
-				arc_list.current_dir_pos.arc = p_arc;
-				arc_list.current_dir_pos.pos = 0;
-				arc_list.current_dir_pos.index = 0;
-				arc_list.current_dir_pos.own_id = 0;
+				arc_list = p_arc;
+				current_dir_pos.arc = p_arc;
+				current_dir_pos.pos = 0;
+				current_dir_pos.index = 0;
+				current_dir_pos.own_id = 0;
 			} else {
 				while (p_tail->next)
 					p_tail = p_tail->next;
@@ -299,11 +313,11 @@ void FS_ReleaseArchiveName (FSArchive *p_arc)
 		p_arc->next = p_arc->prev = NULL;
 		p_arc->flag &= ~FS_ARCHIVE_FLAG_REGISTER;
 
-		if (arc_list.current_dir_pos.arc == p_arc) {
-			arc_list.current_dir_pos.arc = arc_list.arc_list;
-			arc_list.current_dir_pos.pos = 0;
-			arc_list.current_dir_pos.index = 0;
-			arc_list.current_dir_pos.own_id = 0;
+		if (current_dir_pos.arc == p_arc) {
+			current_dir_pos.arc = arc_list;
+			current_dir_pos.pos = 0;
+			current_dir_pos.index = 0;
+			current_dir_pos.own_id = 0;
 		}
 
 		(void)OS_RestoreInterrupts(bak_psr);

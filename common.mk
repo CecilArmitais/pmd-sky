@@ -31,16 +31,48 @@ include $(WORK_DIR)/platform.mk
 include $(WORK_DIR)/binutils.mk
 
 # NitroSDK tools
+#
+# Per-library compiler pinning, following pokeplatinum, which pins each NitroSDK
+# subproject separately rather than the tree as a whole.
+#
+# NitroSDK: retail's lib/ objects reproduce under mwcc 3.0-126, not the 3.0-137
+# $(MWCCVER) names. The measurement is STD_TVSNPrintf: 543 words at 126 against
+# 575 at 137, the extra words being a spilled `vlist`. version.h names CW_CC
+# build 127, which does not exist in this toolchain (126 -> 131), and
+# pokeplatinum pins NitroSDK at this same 2.0/sp1p2.
+#
+# An earlier version of this comment also cited gx_load3d's eight file-scope
+# statics as laid out in retail's order by 126 and not by 137. That was WRONG
+# and is retracted: 126 gives the wrong order too, and both builds give retail's
+# once `-ipa file` is passed, which this rule does not yet do. The cause there
+# was a missing flag, not the compiler build. See docs/MATCHING_TIPS.md.
+#
+# Everything else under lib/ -- DSE (Procyon/Chunsoft's audio engine), MSL_C,
+# lib/src -- follows NitroSDK, by instruction rather than by measurement. It is
+# INSENSITIVE to the build: all three regions match with those 36 objects at
+# either 3.0-126 or 3.0-137, so the bytes do not choose. What they do choose is
+# the optimisation level: at -O4,s, 32 checksums fail. Hence OPTFLAGS_LIB_OTHER
+# stays -O4,p. Separate a library out here when evidence, not preference, says to.
+MWCCVER_NITROSDK ?= 2.0/sp1p2
+MWCCVER_LIB_OTHER ?= $(MWCCVER_NITROSDK)
 MWAS_EXE      = $(TOOLSDIR)/mwccarm/$(MWCCVER)/mwasmarm.exe
 ifneq ($(USE_METROSKREW),0)
   SKREWRAP     := $(abspath $(TOOLSDIR)/metroskrew/bin/skrewrap)
   SKREW_SDK     = $(TOOLSDIR)/metroskrew/share/metroskrew/sdk/ds/$(MWCCVER)
   skrew_ver     = $(patsubst $(1)-%.exe,%,$(shell cat $(SKREW_SDK)/$(1).exe.txt))
   MWCC          = $(SKREWRAP) mwccarm -wrap:ver $(call skrew_ver,mwccarm)
+  SKREW_SDK_NITROSDK = $(TOOLSDIR)/metroskrew/share/metroskrew/sdk/ds/$(MWCCVER_NITROSDK)
+  skrew_ver_nitrosdk = $(patsubst $(1)-%.exe,%,$(shell cat $(SKREW_SDK_NITROSDK)/$(1).exe.txt))
+  MWCC_NITROSDK = $(SKREWRAP) mwccarm -wrap:ver $(call skrew_ver_nitrosdk,mwccarm)
+  SKREW_SDK_LIB_OTHER = $(TOOLSDIR)/metroskrew/share/metroskrew/sdk/ds/$(MWCCVER_LIB_OTHER)
+  skrew_ver_lib_other = $(patsubst $(1)-%.exe,%,$(shell cat $(SKREW_SDK_LIB_OTHER)/$(1).exe.txt))
+  MWCC_LIB_OTHER = $(SKREWRAP) mwccarm -wrap:ver $(call skrew_ver_lib_other,mwccarm)
   MWAS          = $(SKREWRAP) mwasmarm -wrap:ver $(call skrew_ver,mwasmarm)
   MWLD          = $(SKREWRAP) mwldarm -wrap:ver $(call skrew_ver,mwldarm)
 else
   MWCC          = $(WINE) $(TOOLSDIR)/mwccarm/$(MWCCVER)/mwccarm.exe
+  MWCC_NITROSDK = $(WINE) $(TOOLSDIR)/mwccarm/$(MWCCVER_NITROSDK)/mwccarm.exe
+  MWCC_LIB_OTHER = $(WINE) $(TOOLSDIR)/mwccarm/$(MWCCVER_LIB_OTHER)/mwccarm.exe
   MWAS          = $(WINE) $(TOOLSDIR)/mwccarm/$(MWCCVER)/mwasmarm.exe
   MWLD          = $(WINE) $(BACK_REL)/$(TOOLSDIR)/mwccarm/$(MWCCVER)/mwldarm.exe
 endif
@@ -96,6 +128,13 @@ PRECOMPILE_OBJ := $(BUILD_DIR)/precompile/global.mch
 PRECOMPILE_OBJ_BASENAME := global.mch
 PRECOMPILE_OBJ_DIR := $(dir $(PRECOMPILE_OBJ))
 PRECOMPILE_DEPFILE := $(BUILD_DIR)/precompile/global.d
+
+# A precompiled header is readable only by the build that wrote it: a 3.0-137
+# global.mch aborts under 3.0-126 with "illegal precompiled header version", so
+# lib/ needs its own. Built with $(MWCFLAGS), matching how the src pch is built.
+PRECOMPILE_OBJ_NITROSDK := $(BUILD_DIR)/precompile_nitrosdk/global.mch
+PRECOMPILE_OBJ_NITROSDK_DIR := $(dir $(PRECOMPILE_OBJ_NITROSDK))
+PRECOMPILE_DEPFILE_NITROSDK := $(BUILD_DIR)/precompile_nitrosdk/global.d
 
 # Directories
 NITROSDK_SRC_SUBDIRS      := os mi snd fs gx fx rtc math std
@@ -157,7 +196,11 @@ SRC_INCLUDE_FLAGS := -i ./include -i ./include/library -i $(WORK_DIR)/files $(LI
 SDK_INCLUDE_FLAGS := $(LIBRARY_INCLUDE_FLAGS)
 
 MW_COMPILE_SRC = $(MWCC) $(OPTFLAGS) $(MWCFLAGS) $(SRC_INCLUDE_FLAGS) -i $(PRECOMPILE_OBJ_DIR) -prefix $(PRECOMPILE_OBJ_BASENAME)
-MW_COMPILE_LIB = $(MWCC) $(OPTFLAGS_SDK) $(MWCFLAGS_LIB) $(SRC_INCLUDE_FLAGS) -i $(PRECOMPILE_OBJ_DIR) -prefix $(PRECOMPILE_OBJ_BASENAME)
+OPTFLAGS_LIB_OTHER ?= $(OPTFLAGS_SDK)
+PRECOMPILE_OBJ_LIB_OTHER_DIR = $(if $(filter $(MWCCVER_LIB_OTHER),$(MWCCVER_NITROSDK)),$(PRECOMPILE_OBJ_NITROSDK_DIR),$(PRECOMPILE_OBJ_DIR))
+MW_COMPILE_LIB = $(MWCC_LIB_OTHER) $(OPTFLAGS_LIB_OTHER) $(MWCFLAGS_LIB) $(SRC_INCLUDE_FLAGS) -i $(PRECOMPILE_OBJ_LIB_OTHER_DIR) -prefix $(PRECOMPILE_OBJ_BASENAME)
+MW_COMPILE_LIB_NITROSDK = $(MWCC_NITROSDK) $(OPTFLAGS_SDK) $(MWCFLAGS_LIB) $(SRC_INCLUDE_FLAGS) -ipa file -i $(PRECOMPILE_OBJ_NITROSDK_DIR) -prefix $(PRECOMPILE_OBJ_BASENAME)
+MW_COMPILE_NITROSDK_PRECOMPILE = $(MWCC_NITROSDK) $(MWCFLAGS) $(SRC_INCLUDE_FLAGS)
 MW_COMPILE_SRC_PRECOMPILE = $(MWCC) $(MWCFLAGS) $(SRC_INCLUDE_FLAGS)
 
 MW_ASSEMBLE = $(MWAS) $(MWASFLAGS)
@@ -172,7 +215,7 @@ OVERLAYS          :=
 endif
 
 # Make sure build directories exist before compiling anything
-DUMMY := $(shell mkdir -p $(ALL_BUILDDIRS) $(PRECOMPILE_OBJ_DIR))
+DUMMY := $(shell mkdir -p $(ALL_BUILDDIRS) $(PRECOMPILE_OBJ_DIR) $(PRECOMPILE_OBJ_NITROSDK_DIR))
 
 .SECONDARY:
 .SECONDEXPANSION:
@@ -211,9 +254,14 @@ ifeq ($(NODEP),)
   MW_COMPILE_SRC += $(DEPFLAGS)
   MW_COMPILE_SRC_PRECOMPILE += $(DEPFLAGS)
   MW_COMPILE_LIB += $(DEPFLAGS)
+MW_COMPILE_LIB_NITROSDK += $(DEPFLAGS)
   $(GLOBAL_ASM_OBJS): BUILD_C_SRC := $(ASM_PROCESSOR) "$(MW_COMPILE_SRC)" "$(MW_ASSEMBLE)"
   BUILD_C_SRC ?= $(MW_COMPILE_SRC) -c -o
   BUILD_C_LIB := $(MW_COMPILE_LIB) -c -o
+# Same target-specific-variable idiom as $(GLOBAL_ASM_OBJS) above, and it has to
+# sit here because BUILD_C_LIB is assigned after DEPFLAGS are folded in.
+NITROSDK_C_OBJS := $(filter $(BUILD_DIR)/lib/NitroSDK/%,$(LIB_C_OBJS))
+$(NITROSDK_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITROSDK) -c -o
 
 $(PRECOMPILE_DEPFILE):
 $(DEPFILES):
@@ -227,8 +275,13 @@ $(BUILD_DIR)/src/%.o: src/%.c $(BUILD_DIR)/src/%.d $(PRECOMPILE_OBJ)
 	$(BUILD_C_SRC) $@ $<
 	@$(call fixdep,$(BUILD_DIR)/src/$*.d)
 
-$(BUILD_DIR)/lib/%.o: lib/%.c $(NITRO_PRECOMPILE_OBJ)
-$(BUILD_DIR)/lib/%.o: lib/%.c $(BUILD_DIR)/lib/%.d $(NITRO_PRECOMPILE_OBJ)
+# The prerequisite this replaces was $(NITRO_PRECOMPILE_OBJ), which is assigned
+# nowhere in the tree -- so the lib rule has had no pch prerequisite at all.
+$(PRECOMPILE_OBJ_NITROSDK): $(PRECOMPILE_SRC) $(FX_CONST_H)
+	$(MW_COMPILE_NITROSDK_PRECOMPILE) $(PRECOMPILE_SRC) -precompile $(PRECOMPILE_OBJ_NITROSDK)
+
+$(BUILD_DIR)/lib/%.o: lib/%.c $(PRECOMPILE_OBJ) $(PRECOMPILE_OBJ_NITROSDK)
+$(BUILD_DIR)/lib/%.o: lib/%.c $(BUILD_DIR)/lib/%.d $(PRECOMPILE_OBJ) $(PRECOMPILE_OBJ_NITROSDK)
 	$(BUILD_C_LIB) $@ $< -I$(dir $<)
 	@$(call fixdep,$(BUILD_DIR)/lib/$*.d)
 

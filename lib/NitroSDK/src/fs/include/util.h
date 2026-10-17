@@ -13,9 +13,6 @@ extern "C" {
     #define FS_IMPLEMENT
 #endif
 
-#define OS_Warning(...) ((void)0)
-#define OS_TWarning(...) ((void)0)
-
 #define BIT_MASK(n) ((1 << (n)) - 1)
 #define ALIGN_MASK(a)   ((a) - 1)
 #define ALIGN_BYTE(n, a)    (((u32)(n) + ALIGN_MASK(a)) & ~ALIGN_MASK(a))
@@ -92,8 +89,8 @@ extern "C" {
 #if defined(FS_IMPLEMENT)
     static inline void FSi_CutFromListCore (FSFileLink * trg)
     {
-        FSFile * const nx = trg->next;
         FSFile * const pr = trg->prev;
+        FSFile * const nx = trg->next;
         if (pr)
             pr->link.next = nx;
         if (nx)

@@ -1,39 +1,82 @@
-#include <nitro.h>
+#include <nitro/os/ARM9/vramExclusive.h>
+#include <nitro/os/common/interrupt.h>
 
-static u16 OSi_vramLockId[OS_VRAM_BANK_KINDS];
 static u32 OSi_vramExclusive;
+static u16 OSi_vramLockId[OS_VRAM_BANK_KINDS];
 
-static asm u32 OsCountZeroBits(u32 bitmap) {
+#include <nitro/code32.h>
+
+static asm u32 OsCountZeroBits (u32 bitmap)
+{
     clz r0, r0
     bx lr
 }
 
-void OSi_InitVramExclusive(void) {
-    int i;
+#include <nitro/codereset.h>
 
-    OSi_vramExclusive = 0;
-    for (i = 0; i < 9; i++) {
+void OSi_InitVramExclusive (void)
+{
+    s32 i;
+
+    OSi_vramExclusive = 0x0000;
+
+    for(i = 0 ; i < OS_VRAM_BANK_KINDS ; i++) {
         OSi_vramLockId[i] = 0;
     }
 }
 
-void OSi_UnlockVram(u16 bank, u16 lockId) {
+BOOL OSi_TryLockVram (u16 bank, u16 lockId)
+{
     u32 workMap;
     s32 zeroBits;
     OSIntrMode enabled = OS_DisableInterrupts();
 
-    workMap = bank & OSi_vramExclusive & 0x1FF;
+    workMap = (u32)(bank & OSi_vramExclusive);
     while (TRUE) {
-        zeroBits = 31 - OsCountZeroBits(workMap);
+        zeroBits = (s32)(31 - OsCountZeroBits(workMap));
         if (zeroBits < 0) {
             break;
         }
-        workMap &= ~(1 << zeroBits);
-        if (OSi_vramLockId[zeroBits] == lockId) {
-            OSi_vramLockId[zeroBits] = 0;
-            OSi_vramExclusive &= ~(1 << zeroBits);
+        workMap &= ~(0x00000001 << zeroBits);
+        if (OSi_vramLockId[zeroBits] != lockId) {
+            (void)OS_RestoreInterrupts(enabled);
+            return FALSE;
         }
     }
-    OS_RestoreInterrupts(enabled);
+
+    workMap = (u32)(bank & OS_VRAM_BANK_ID_ALL);
+    while (TRUE) {
+        zeroBits = (s32)(31 - OsCountZeroBits(workMap));
+        if (zeroBits < 0) {
+            break;
+        }
+        workMap &= ~(0x00000001 << zeroBits);
+        OSi_vramLockId[zeroBits] = lockId;
+        OSi_vramExclusive |= (0x00000001 << zeroBits);
+    }
+
+    (void)OS_RestoreInterrupts(enabled);
+    return TRUE;
 }
 
+void OSi_UnlockVram (u16 bank, u16 lockId)
+{
+    u32 workMap;
+    s32 zeroBits;
+    OSIntrMode enabled = OS_DisableInterrupts();
+
+    workMap = (u32)(bank & OSi_vramExclusive & OS_VRAM_BANK_ID_ALL);
+    while (TRUE) {
+        zeroBits = (s32)(31 - OsCountZeroBits((u32)workMap));
+        if (zeroBits < 0) {
+            break;
+        }
+        workMap &= ~(0x00000001 << zeroBits);
+        if (OSi_vramLockId[zeroBits] == lockId) {
+            OSi_vramLockId[zeroBits] = 0;
+            OSi_vramExclusive &= ~(0x00000001 << zeroBits);
+        }
+    }
+
+    (void)OS_RestoreInterrupts(enabled);
+}

@@ -1,5 +1,4 @@
 #pragma once
-.public arc_list
 .public FS_CloseFile
 .public FS_InitFile
 .public FS_OpenFileDirect
@@ -7,7 +6,6 @@
 .public FSi_InitRom
 .public FSi_ReleaseCommand
 .public FSi_TranslateCommand
-.public is_init
 .public MI_CpuCopy8
 .public MI_CpuFill8
 .public OS_DisableInterrupts

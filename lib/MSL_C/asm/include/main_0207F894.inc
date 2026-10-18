@@ -8,13 +8,6 @@
 .public _020B2FBC
 .public _022BB670
 .public _022BB68C
-.public _022BB6AC
-.public _022BB6B8
-.public _022BB6C4
-.public _022BB6C8
-.public _022BB6D8
-.public _022BB6F0
-.public _022BB6F4
 .public _022BB718
 .public _022BB724
 .public _022BB760

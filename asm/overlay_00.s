@@ -29135,26 +29135,26 @@ _022D4A3C:
 
 	arm_func_start MD5Init_Ghi
 MD5Init_Ghi: ; 0x022D4A4C
-	ldr ip, _022D4A54 ; =MD5_Init
+	ldr ip, _022D4A54 ; =DGT_Hash1Reset
 	bx ip
 	.align 2, 0
-_022D4A54: .word MD5_Init
+_022D4A54: .word DGT_Hash1Reset
 	arm_func_end MD5Init_Ghi
 
 	arm_func_start MD5Update_Ghi
 MD5Update_Ghi: ; 0x022D4A58
-	ldr ip, _022D4A60 ; =MD5_Update
+	ldr ip, _022D4A60 ; =DGT_Hash1SetSource
 	bx ip
 	.align 2, 0
-_022D4A60: .word MD5_Update
+_022D4A60: .word DGT_Hash1SetSource
 	arm_func_end MD5Update_Ghi
 
 	arm_func_start MD5Final_Ghi
 MD5Final_Ghi: ; 0x022D4A64
-	ldr ip, _022D4A6C ; =MD5_Digest
+	ldr ip, _022D4A6C ; =DGT_Hash1GetDigest_R
 	bx ip
 	.align 2, 0
-_022D4A6C: .word MD5_Digest
+_022D4A6C: .word DGT_Hash1GetDigest_R
 	arm_func_end MD5Final_Ghi
 
 	arm_func_start Wcm_Init
@@ -35847,14 +35847,14 @@ MakeShopWepKey_Dwc: ; 0x022DA1A8
 	mov r5, r0
 	add r0, sp, #0x14
 	mov r4, r1
-	bl MD5_Init
+	bl DGT_Hash1Reset
 	add r0, sp, #0x14
 	mov r1, r5
 	mov r2, #0x18
-	bl MD5_Update
+	bl DGT_Hash1SetSource
 	add r0, sp, #0
 	add r1, sp, #0x14
-	bl MD5_Digest
+	bl DGT_Hash1GetDigest_R
 	add r0, sp, #3
 	mov r1, r4
 	mov r2, #0xd

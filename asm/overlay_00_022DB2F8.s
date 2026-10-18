@@ -62,14 +62,14 @@ _022DB37C:
 	b _022DB3D0
 _022DB3A0:
 	add r0, sp, #0x18
-	bl MD5_Init
+	bl DGT_Hash1Reset
 	add r0, sp, #0x18
 	add r1, sp, #0
 	mov r2, #8
-	bl MD5_Update
+	bl DGT_Hash1SetSource
 	add r0, sp, #8
 	add r1, sp, #0x18
-	bl MD5_Digest
+	bl DGT_Hash1GetDigest_R
 	ldrb r0, [sp, #8]
 	mov r0, r0, asr #1
 	and r0, r0, #0x7f

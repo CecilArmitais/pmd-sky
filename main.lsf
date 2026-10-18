@@ -489,7 +489,7 @@ Static main
 	Object lib/NitroSDK/fs/src/fs_rom.o
 	Object lib/NitroSDK/fs/src/fs_overlay.o (.text)
 	Object asm/main_bss_022BB670.o
-	Object lib/NitroSDK/asm/md5.o
+	Object lib/NitroSDK/dgt/src/hash1.o (.text)
 	Object lib/NitroSDK/asm/dgt.o
 	Object lib/NitroSDK/cp/src/cp_context.o
 	Object lib/NitroSDK/asm/spi_tp.o
@@ -531,7 +531,8 @@ Static main
 	Object lib/NitroSDK/os/src/os_emulator.o (.data)
 	Object asm/main_data_020B2BB0.o
 	Object lib/NitroSDK/fs/src/fs_overlay.o (.data)
-	Object asm/main_data_020B2BC0.o
+	Object lib/NitroSDK/dgt/src/hash1.o (.data)
+	Object asm/main_data_020B2D84.o
 }
 
 Autoload ITCM

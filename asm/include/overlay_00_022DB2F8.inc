@@ -36,6 +36,9 @@
 .public Cps_TcpShutdown
 .public DC_InvalidateRange
 .public DC_StoreRange
+.public DGT_Hash1GetDigest_R
+.public DGT_Hash1Reset
+.public DGT_Hash1SetSource
 .public Dwc_AC_CancelGetWdsInfo
 .public Dwc_AC_CleanupGetWdsInfo
 .public Dwc_AC_Create
@@ -100,9 +103,6 @@
 .public MATHi_CRC16InitTableRev
 .public MATHi_CRC32InitTableRev
 .public MATHi_CRC8InitTable
-.public MD5_Digest
-.public MD5_Init
-.public MD5_Update
 .public MD5Final_Ghi
 .public MD5Init_Ghi
 .public MD5Update_Ghi

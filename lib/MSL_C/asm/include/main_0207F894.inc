@@ -2,9 +2,6 @@
 .public _02000BC4
 .public _020AEC5C
 .public _020B2BB4
-.public _020B2BC0
-.public _020B2BC4
-.public _020B2C84
 .public _020B2D88
 .public _020B2ED0
 .public _020B2ED4

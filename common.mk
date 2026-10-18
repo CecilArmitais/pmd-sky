@@ -137,7 +137,7 @@ PRECOMPILE_OBJ_NITROSDK_DIR := $(dir $(PRECOMPILE_OBJ_NITROSDK))
 PRECOMPILE_DEPFILE_NITROSDK := $(BUILD_DIR)/precompile_nitrosdk/global.d
 
 # Directories
-NITROSDK_SRC_SUBDIRS      := os mi snd fs gx fx rtc math std cp pxi
+NITROSDK_SRC_SUBDIRS      := os mi snd fs gx fx rtc math std cp pxi dgt
 
 LIB_SUBDIRS               := DSE NitroSDK MSL_C NitroDWC
 SRC_SUBDIR                := src

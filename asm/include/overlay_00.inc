@@ -14,6 +14,9 @@
 .public DC_StoreRange
 .public DC_WaitWriteBufferEmpty
 .public Debug_GetDebugFlag
+.public DGT_Hash1GetDigest_R
+.public DGT_Hash1Reset
+.public DGT_Hash1SetSource
 .public Dwc_Alloc
 .public Dwc_Auth_CheckWiFiIdNeedCreate
 .public Dwc_BM_Init
@@ -100,9 +103,6 @@
 .public MATH_CountPopulation
 .public MATHi_CRC16InitTableRev
 .public MATHi_CRC16UpdateRev
-.public MD5_Digest
-.public MD5_Init
-.public MD5_Update
 .public MemAlloc
 .public memcmp
 .public MemcpySimple

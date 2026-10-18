@@ -438,7 +438,7 @@ Static main
     Object lib/NitroSDK/asm/gx_load2d.o
     Object lib/NitroSDK/asm/gx_load3d.o
     Object lib/NitroSDK/gx/src/gxasm.o
-    Object lib/NitroSDK/asm/os_irqHandler.o
+    Object lib/NitroSDK/os/src/os_irqHandler.o (.text)
     Object lib/NitroSDK/os/src/os_irqTable.o (.text)
     Object lib/NitroSDK/os/src/os_interrupt.o
     Object lib/NitroSDK/asm/os_spinlock.o
@@ -549,7 +549,8 @@ Autoload DTCM
 {
 	Address 0x027E0000
 	Object lib/NitroSDK/os/src/os_irqTable.o (.dtcm)
-	Object asm/dtcm.o (.bss)
+	Object lib/NitroSDK/os/src/os_irqHandler.o (.dtcm)
+	Object src/dtcm.o (.dtcm)
 }
 Overlay OVY_0
 {

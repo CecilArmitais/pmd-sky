@@ -6,8 +6,6 @@
 .public _020B2ED0
 .public _020B2ED4
 .public _020B2FBC
-.public _022BB670
-.public _022BB68C
 .public _022BB718
 .public _022BB724
 .public _022BB760

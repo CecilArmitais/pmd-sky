@@ -488,13 +488,13 @@ Static main
 	Object lib/NitroSDK/fs/src/fs_file.o (.text)
 	Object lib/NitroSDK/fs/src/fs_rom.o
 	Object lib/NitroSDK/fs/src/fs_overlay.o (.text)
-	Object asm/main_bss_022BB670.o
+	Object lib/NitroSDK/spi/src/tp.o (.bss)
 	Object lib/NitroSDK/spi/src/pm.o (.bss)
 	Object asm/main_bss_022BB718.o
 	Object lib/NitroSDK/dgt/src/hash1.o (.text)
 	Object lib/NitroSDK/asm/dgt.o
 	Object lib/NitroSDK/cp/src/cp_context.o
-	Object lib/NitroSDK/asm/spi_tp.o
+	Object lib/NitroSDK/spi/src/tp.o (.text)
 	Object lib/NitroSDK/spi/src/pm.o (.text)
 	Object lib/NitroSDK/asm/rtc_external.o
 	Object lib/NitroSDK/rtc/src/internal.o

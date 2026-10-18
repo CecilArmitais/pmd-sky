@@ -37,7 +37,7 @@ new_symbol_address = None
 hex_regex = re.compile('_[0-9A-F]{8}$')
 data_type = None
 for i, line in enumerate(original_lines):
-    if line.startswith(f'{SYMBOL_START}{symbol_name}'):
+    if line.rstrip() == (SYMBOL_START + symbol_name).rstrip():
         symbol_line = i
     elif line.startswith('\t.data') or line.startswith('\t.rodata') or line.startswith('\t.bss'):
         data_type = line[line.index('.') + 1:].rstrip()

@@ -9,7 +9,6 @@
 .public _020B2ED0
 .public _020B2ED4
 .public _020B2FBC
-.public _020B3364
 .public _022BB670
 .public _022BB68C
 .public _022BB6AC
@@ -59,7 +58,6 @@
 .public FS_SetArchiveProc
 .public fsi_arc_rom
 .public fsi_card_lock_id
-.public fsi_digest_key_ptr
 .public FSi_FindPath
 .public fsi_ovt7
 .public fsi_ovt9

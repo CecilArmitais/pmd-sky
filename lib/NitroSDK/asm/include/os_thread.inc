@@ -1,13 +1,7 @@
 #pragma once
 
 .public _0200002B
-.public _020B2B9C
 .public _022B9208
-.public _022B95E8
-.public _022B95EC
-.public _022B9614
-.public _022B9618
-.public _022B961C
 .public _022B9644
 .public _022B9670
 .public _022B967C
@@ -97,7 +91,6 @@
 .public OS_SleepThread
 .public OS_Terminate
 .public OS_WakeupThread
-.public OSi_ConsoleTypeCache
 .public OSi_DebuggerHandler
 .public OSi_DisplayExContext_Helper
 .public OSi_EnterTimerCallback

@@ -137,12 +137,12 @@ PRECOMPILE_OBJ_NITROSDK_DIR := $(dir $(PRECOMPILE_OBJ_NITROSDK))
 PRECOMPILE_DEPFILE_NITROSDK := $(BUILD_DIR)/precompile_nitrosdk/global.d
 
 # Directories
-NITROSDK_SRC_SUBDIRS      := os mi snd fs gx fx rtc math std
+NITROSDK_SRC_SUBDIRS      := os mi snd fs gx fx rtc math std cp pxi
 
 LIB_SUBDIRS               := DSE NitroSDK MSL_C NitroDWC
 SRC_SUBDIR                := src
 ASM_SUBDIR                := asm
-LIB_SRC_SUBDIR            := lib/src $(LIB_SUBDIRS:%=lib/%/src) $(NITROSDK_SRC_SUBDIRS:%=lib/NitroSDK/src/%)
+LIB_SRC_SUBDIR            := lib/src $(LIB_SUBDIRS:%=lib/%/src) $(NITROSDK_SRC_SUBDIRS:%=lib/NitroSDK/%/src)
 LIB_ASM_SUBDIR            := lib/asm $(LIB_SUBDIRS:%=lib/%/asm)
 ALL_SUBDIRS               := $(SRC_SUBDIR) $(ASM_SUBDIR) $(LIB_SRC_SUBDIR) $(LIB_ASM_SUBDIR)
 
@@ -282,7 +282,7 @@ $(PRECOMPILE_OBJ_NITROSDK): $(PRECOMPILE_SRC) $(FX_CONST_H)
 
 $(BUILD_DIR)/lib/%.o: lib/%.c $(PRECOMPILE_OBJ) $(PRECOMPILE_OBJ_NITROSDK)
 $(BUILD_DIR)/lib/%.o: lib/%.c $(BUILD_DIR)/lib/%.d $(PRECOMPILE_OBJ) $(PRECOMPILE_OBJ_NITROSDK)
-	$(BUILD_C_LIB) $@ $< -I$(dir $<)
+	$(BUILD_C_LIB) $@ $< -I$(dir $<) -I$(dir $<)../include
 	@$(call fixdep,$(BUILD_DIR)/lib/$*.d)
 
 $(BUILD_DIR)/%.o: %.s

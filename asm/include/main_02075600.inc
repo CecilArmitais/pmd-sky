@@ -8,7 +8,6 @@
 .public _022B98CC
 .public _022B98F4
 .public _022B98F8
-.public _022B99BC
 .public _ll_sdiv
 .public _ll_udiv
 .public _s32_div_f

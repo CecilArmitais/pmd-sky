@@ -231,7 +231,8 @@ Static main
 	Object lib/NitroSDK/os/src/os_timer.o (.bss)
 	Object lib/NitroSDK/os/src/os_tick.o (.bss)
 	Object lib/NitroSDK/os/src/os_alarm.o (.bss)
-	Object asm/main_bss_022B99BC.o
+	Object lib/NitroSDK/os/src/os_valarm.o (.bss)
+	Object asm/main_bss_022B99D0.o
 	Object lib/NitroSDK/os/src/os_vramExclusive.o (.bss)
 	Object lib/NitroSDK/snd/src/snd_main.o (.bss)
 	Object asm/main_bss_022B9A08.o
@@ -459,7 +460,7 @@ Static main
     Object lib/NitroSDK/os/src/os_timer.o (.text)
     Object lib/NitroSDK/os/src/os_tick.o (.text)
     Object lib/NitroSDK/os/src/os_alarm.o (.text)
-    Object lib/NitroSDK/asm/os_valarm.o
+    Object lib/NitroSDK/os/src/os_valarm.o (.text)
 	Object lib/NitroSDK/os/src/os_system.o
 	object lib/NitroSDK/asm/os_reset.o
 	object lib/NitroSDK/os/src/os_ownerInfo.o

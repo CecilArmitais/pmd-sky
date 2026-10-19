@@ -30,7 +30,7 @@
 .public _fsub
 .public BitstreamDebug
 .public CARD_GetBackupTotalSize
-.public Card_GetCurrentBackupType
+.public CARD_GetCurrentBackupType
 .public CARD_IdentifyBackup
 .public CARD_Init
 .public CARD_LockBackup

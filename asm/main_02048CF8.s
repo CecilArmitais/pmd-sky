@@ -2023,7 +2023,7 @@ sub_0204A624: ; 0x0204A624
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x14
 	sub sp, sp, #0x400
-	bl Card_GetCurrentBackupType
+	bl CARD_GetCurrentBackupType
 	and r0, r0, #0xff
 	cmp r0, #1
 	bne _0204A720
@@ -2102,7 +2102,7 @@ sub_0204A72C: ; 0x0204A72C
 	mov r0, #0x400
 	bl RandInt
 	str r0, [sp, #0x14]
-	bl Card_GetCurrentBackupType
+	bl CARD_GetCurrentBackupType
 	and r0, r0, #0xff
 	cmp r0, #1
 	bne _0204A8D4
@@ -2223,7 +2223,7 @@ sub_0204A8E0: ; 0x0204A8E0
 	mov r4, r0
 	mov sb, r1
 	mov r8, r2
-	bl Card_GetCurrentBackupType
+	bl CARD_GetCurrentBackupType
 	and r0, r0, #0xff
 	cmp r0, #1
 	movne r0, #3
@@ -2288,7 +2288,7 @@ sub_0204A9C8: ; 0x0204A9C8
 	mov r4, r0
 	mov sb, r1
 	mov r8, r2
-	bl Card_GetCurrentBackupType
+	bl CARD_GetCurrentBackupType
 	and r0, r0, #0xff
 	cmp r0, #1
 	movne r0, #3

@@ -304,10 +304,10 @@ _02083478: .word CARDi_LockResource
 CARD_UnlockBackup: ; 0x0208347C
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl Card_TryWaitBackupAsync
+	bl CARD_TryWaitBackupAsync
 	cmp r0, #0
 	bne _02083494
-	bl Card_WaitBackupAsync
+	bl CARD_WaitBackupAsync
 _02083494:
 	mov r0, r4
 	mov r1, #2

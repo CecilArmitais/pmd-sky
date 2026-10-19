@@ -2411,7 +2411,7 @@ GetSystemClock: ; 0x02006F68
 	mov r4, r0
 	add r0, sp, #0x18
 	add r1, sp, #0xc
-	bl Rtc_GetDateTime
+	bl RTC_GetDateTime
 	ldr r1, [sp, #0xc]
 	mov r0, r4
 	str r1, [sp]

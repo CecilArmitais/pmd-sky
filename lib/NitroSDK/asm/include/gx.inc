@@ -2,9 +2,6 @@
 .public _0200002B
 .public _022B9208
 .public _022B9644
-.public _022B9670
-.public _022B967C
-.public _022B973C
 .public _022B98CC
 .public _022B98F4
 .public _022B98F8
@@ -71,4 +68,3 @@
 .public sub_0206FD88
 .public sub_0206FDE0
 .public SVC_WaitByLoop
-.public THREAD_INFO_STRUCT

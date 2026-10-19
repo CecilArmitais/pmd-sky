@@ -3,8 +3,8 @@
 
 	.text
 
-    arm_func_start Cardi_IdentifyBackupCore
-Cardi_IdentifyBackupCore: ; 0x020834A4
+    arm_func_start CARDi_IdentifyBackupCore
+CARDi_IdentifyBackupCore: ; 0x020834A4
 	stmdb sp!, {r3, r4, r5, lr}
 	ldr r1, _02083808 ; =_022BB7E0
 	mov r5, r0
@@ -250,5 +250,5 @@ _02083818: .word 0x000059D8
 _0208381C: .word 0x000C3500
 _02083820: .word 0x000109A0
 _02083824: .word 0x00027100
-	arm_func_end Cardi_IdentifyBackupCore
+	arm_func_end CARDi_IdentifyBackupCore
 

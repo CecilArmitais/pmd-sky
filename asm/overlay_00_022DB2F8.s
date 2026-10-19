@@ -1932,7 +1932,7 @@ _022DCBB8:
 	bl OS_SNPrintf
 	add r0, sp, #0x28
 	add r1, sp, #0x1c
-	bl Rtc_GetDateTime
+	bl RTC_GetDateTime
 	cmp r0, #0
 	addne sp, sp, #0x8c
 	movne r0, #0
@@ -4995,7 +4995,7 @@ Dwc_Auth_SetNasTimeDiff: ; 0x022DF6F4
 	bne _022DF8F4
 	add r0, sp, #0x2c
 	add r1, sp, #0x20
-	bl Rtc_GetDateTime
+	bl RTC_GetDateTime
 	cmp r0, #0
 	bne _022DF8F4
 	add r0, sp, #0x2c

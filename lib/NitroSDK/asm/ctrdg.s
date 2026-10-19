@@ -22,8 +22,8 @@ _02084764: .word 0x05000001
 _02084768: .word _022BC048
 	arm_func_end CTRDGi_InitCommon
 
-	arm_func_start Ctrdg_IsOptionCartridge
-Ctrdg_IsOptionCartridge: ; 0x0208476C
+	arm_func_start CTRDG_IsOptionCartridge
+CTRDG_IsOptionCartridge: ; 0x0208476C
 	stmdb sp!, {r3, lr}
 	bl CTRDG_IsExisting
 	cmp r0, #0
@@ -35,7 +35,7 @@ Ctrdg_IsOptionCartridge: ; 0x0208476C
 _0208478C:
 	mov r0, #0
 	ldmia sp!, {r3, pc}
-	arm_func_end Ctrdg_IsOptionCartridge
+	arm_func_end CTRDG_IsOptionCartridge
 
 	arm_func_start CTRDGi_IsAgbCartridgeAtInit
 CTRDGi_IsAgbCartridgeAtInit: ; 0x02084794
@@ -242,7 +242,7 @@ CTRDG_Enable: ; 0x02084A04
 	ldr r1, _02084A48 ; =_022BC048
 	mov r4, r0
 	str r5, [r1]
-	bl Ctrdg_IsOptionCartridge
+	bl CTRDG_IsOptionCartridge
 	cmp r0, #0
 	bne _02084A3C
 	cmp r5, #0

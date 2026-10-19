@@ -917,7 +917,7 @@
 .public rewind
 .public RTC_ConvertDateTimeToSecond
 .public RTC_GetDate
-.public Rtc_GetDateTime
+.public RTC_GetDateTime
 .public RTC_GetTime
 .public RTC_Init
 .public SbServerGetIntValueA

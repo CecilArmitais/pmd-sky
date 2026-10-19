@@ -29,11 +29,11 @@
 .public CARD_InitPulledOutCallback
 .public CARD_IsPulledOut
 .public CARD_LockRom
-.public Card_TryWaitBackupAsync
+.public CARD_TryWaitBackupAsync
 .public CARD_UnlockRom
-.public Card_WaitBackupAsync
+.public CARD_WaitBackupAsync
 .public CARDi_CheckPulledOutCore
-.public Cardi_IdentifyBackupCore
+.public CARDi_IdentifyBackupCore
 .public CARDi_InitCommon
 .public CARDi_OnFifoRecv
 .public CARDi_ReadRom

@@ -468,7 +468,7 @@ _0208429C:
 	ldr r0, [sp, #0x28]
 	cmp r0, #0
 	ldmneia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
-	bl Card_WaitRomAsync
+	bl CARD_WaitRomAsync
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
 _020842C0:
 	ldr r0, [sp, #0x28]
@@ -522,13 +522,13 @@ _02084360: .word _022BB7E0
 _02084364: .word _022BBE00
 	arm_func_end CARD_Init
 
-	arm_func_start Card_WaitRomAsync
-Card_WaitRomAsync: ; 0x02084368
+	arm_func_start CARD_WaitRomAsync
+CARD_WaitRomAsync: ; 0x02084368
 	ldr ip, _02084370 ; =CARDi_WaitAsync
 	bx ip
 	.align 2, 0
 _02084370: .word CARDi_WaitAsync
-	arm_func_end Card_WaitRomAsync
+	arm_func_end CARD_WaitRomAsync
 
 	arm_func_start CARDi_GetRomAccessor
 CARDi_GetRomAccessor: ; 0x02084374

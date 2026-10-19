@@ -64,7 +64,7 @@
 .public MI_DmaSend32Async
 .public MI_IsDmaBusy
 .public RandInt
-.public Rtc_GetDateTime
+.public RTC_GetDateTime
 .public RTC_Init
 .public sprintf
 .public sqrtf

@@ -51,7 +51,7 @@ _02084AEC: .word _022BC060
 _02084AF0: .word CTRDGi_CallbackForInitModuleInfo
 _02084AF4: .word CTRDGi_PulledOutCallback
 _02084AF8: .word _022BC140
-_02084AFC: .word Ctrdgi_CallbackForSetPhi
+_02084AFC: .word CTRDGi_CallbackForSetPhi
 	arm_func_end CTRDG_Init
 
 	arm_func_start CTRDGi_InitModuleInfo
@@ -247,13 +247,13 @@ CTRDG_TerminateForPulledOut: ; 0x02084D7C
 	ldmia sp!, {r3, pc}
 	arm_func_end CTRDG_TerminateForPulledOut
 
-	arm_func_start Ctrdgi_CallbackForSetPhi
-Ctrdgi_CallbackForSetPhi: ; 0x02084D90
+	arm_func_start CTRDGi_CallbackForSetPhi
+CTRDGi_CallbackForSetPhi: ; 0x02084D90
 	ldr r0, _02084DA0 ; =_022BC060
 	mov r1, #0
 	str r1, [r0, #4]
 	bx lr
 	.align 2, 0
 _02084DA0: .word _022BC060
-	arm_func_end Ctrdgi_CallbackForSetPhi
+	arm_func_end CTRDGi_CallbackForSetPhi
 

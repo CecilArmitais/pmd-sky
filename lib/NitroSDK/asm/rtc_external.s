@@ -182,8 +182,8 @@ _02082860:
 _020828A4: .word _022BB718
 	arm_func_end RTC_GetDateTimeAsync
 
-	arm_func_start Rtc_GetDateTime
-Rtc_GetDateTime: ; 0x020828A8
+	arm_func_start RTC_GetDateTime
+RTC_GetDateTime: ; 0x020828A8
 	stmdb sp!, {r3, lr}
 	ldr r2, _020828D8 ; =RtcGetResultCallback
 	mov r3, #0
@@ -200,7 +200,7 @@ _020828CC:
 	.align 2, 0
 _020828D8: .word RtcGetResultCallback
 _020828DC: .word _022BB718
-	arm_func_end Rtc_GetDateTime
+	arm_func_end RTC_GetDateTime
 
 	arm_func_start RtcCommonCallback
 RtcCommonCallback: ; 0x020828E0

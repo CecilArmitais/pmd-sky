@@ -211,15 +211,15 @@ _02083AF8: .word CARDi_RequestStreamCommandCore
 _02083AFC: .word OSi_ThreadInfo
 	arm_func_end CARDi_RequestStreamCommand
 
-	arm_func_start Card_GetCurrentBackupType
-Card_GetCurrentBackupType: ; 0x02083B00
+	arm_func_start CARD_GetCurrentBackupType
+CARD_GetCurrentBackupType: ; 0x02083B00
 	ldr r0, _02083B10 ; =_022BB7E0
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
 	bx lr
 	.align 2, 0
 _02083B10: .word _022BB7E0
-	arm_func_end Card_GetCurrentBackupType
+	arm_func_end CARD_GetCurrentBackupType
 
 	arm_func_start CARD_GetBackupTotalSize
 CARD_GetBackupTotalSize: ; 0x02083B14
@@ -274,7 +274,7 @@ _02083B88:
 	str r1, [r4, #0x3c]
 	bl OS_RestoreInterrupts
 	mov r0, r6
-	bl Cardi_IdentifyBackupCore
+	bl CARDi_IdentifyBackupCore
 	ldr r0, _02083C70 ; =OSi_ThreadInfo
 	ldr r1, _02083C6C ; =_022BB7E0
 	ldr r2, [r0, #4]
@@ -329,19 +329,19 @@ _02083C6C: .word _022BB7E0
 _02083C70: .word OSi_ThreadInfo
 	arm_func_end CARD_IdentifyBackup
 
-	arm_func_start Card_WaitBackupAsync
-Card_WaitBackupAsync: ; 0x02083C74
+	arm_func_start CARD_WaitBackupAsync
+CARD_WaitBackupAsync: ; 0x02083C74
 	ldr ip, _02083C7C ; =CARDi_WaitAsync
 	bx ip
 	.align 2, 0
 _02083C7C: .word CARDi_WaitAsync
-	arm_func_end Card_WaitBackupAsync
+	arm_func_end CARD_WaitBackupAsync
 
-	arm_func_start Card_TryWaitBackupAsync
-Card_TryWaitBackupAsync: ; 0x02083C80
+	arm_func_start CARD_TryWaitBackupAsync
+CARD_TryWaitBackupAsync: ; 0x02083C80
 	ldr ip, _02083C88 ; =CARDi_TryWaitAsync
 	bx ip
 	.align 2, 0
 _02083C88: .word CARDi_TryWaitAsync
-	arm_func_end Card_TryWaitBackupAsync
+	arm_func_end CARD_TryWaitBackupAsync
 

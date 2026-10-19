@@ -8,9 +8,7 @@
 .public _020B2FBC
 .public _022BB718
 .public _022BB724
-.public _022BB760
-.public _022BB780
-.public _022BB7E0
+.public cardi_common
 .public _022BBE00
 .public _022BBE20
 .public _022BC040

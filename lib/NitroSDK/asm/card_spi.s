@@ -6,7 +6,7 @@
     arm_func_start CARDi_IdentifyBackupCore
 CARDi_IdentifyBackupCore: ; 0x020834A4
 	stmdb sp!, {r3, r4, r5, lr}
-	ldr r1, _02083808 ; =_022BB7E0
+	ldr r1, _02083808 ; =cardi_common
 	mov r5, r0
 	ldr r4, [r1]
 	mov r1, #0
@@ -236,13 +236,13 @@ _020837E8:
 	mov r1, #0
 	str r1, [r4, #4]
 	str r1, [r4, #0x18]
-	ldr r0, _02083808 ; =_022BB7E0
+	ldr r0, _02083808 ; =cardi_common
 	mov r1, #3
 	ldr r0, [r0]
 	str r1, [r0]
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_02083808: .word _022BB7E0
+_02083808: .word cardi_common
 _0208380C: .word 0x0000203F
 _02083810: .word 0x00001388
 _02083814: .word 0x0000EA60

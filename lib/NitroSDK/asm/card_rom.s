@@ -6,7 +6,7 @@
     arm_func_start CARDi_ReadFromCache
 CARDi_ReadFromCache: ; 0x02083C8C
 	stmdb sp!, {r3, r4, r5, lr}
-	ldr r4, _02083D14 ; =_022BB7E0
+	ldr r4, _02083D14 ; =cardi_common
 	mov r1, #0x200
 	ldr r3, [r4, #0x1c]
 	rsb r1, r1, #0
@@ -41,7 +41,7 @@ _02083D00:
 	moveq r0, #0
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_02083D14: .word _022BB7E0
+_02083D14: .word cardi_common
 	arm_func_end CARDi_ReadFromCache
 
 	arm_func_start CARDi_SetRomOp
@@ -77,7 +77,7 @@ _02083D74: .word 0x040001A1
 	arm_func_start CARDi_SetCardDma
 CARDi_SetCardDma: ; 0x02083D78
 	stmdb sp!, {r3, r4, r5, lr}
-	ldr r4, _02083DBC ; =_022BB7E0
+	ldr r4, _02083DBC ; =cardi_common
 	ldr r1, _02083DC0 ; =0x04100010
 	ldr r0, [r4, #0x28]
 	ldr r2, [r4, #0x20]
@@ -94,7 +94,7 @@ CARDi_SetCardDma: ; 0x02083D78
 	str r1, [r0]
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_02083DBC: .word _022BB7E0
+_02083DBC: .word cardi_common
 _02083DC0: .word 0x04100010
 _02083DC4: .word _022BBE20
 _02083DC8: .word 0x040001A4
@@ -103,10 +103,10 @@ _02083DC8: .word 0x040001A4
 	arm_func_start CARDi_OnReadCard
 CARDi_OnReadCard: ; 0x02083DCC
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
-	ldr r0, _02083E98 ; =_022BB7E0
+	ldr r0, _02083E98 ; =cardi_common
 	ldr r0, [r0, #0x28]
 	bl MI_StopDma
-	ldr r3, _02083E98 ; =_022BB7E0
+	ldr r3, _02083E98 ; =cardi_common
 	ldr r0, [r3, #0x24]
 	ldr r2, [r3, #0x1c]
 	ldr r1, [r3, #0x20]
@@ -124,7 +124,7 @@ CARDi_OnReadCard: ; 0x02083DCC
 	bl OS_DisableIrqMask
 	mov r0, #0x80000
 	bl OS_ResetRequestIrqMask
-	ldr r4, _02083E98 ; =_022BB7E0
+	ldr r4, _02083E98 ; =cardi_common
 	bl CARDi_ReadRomIDCore
 	bl CARDi_CheckPulledOutCore
 	ldr r0, [r4]
@@ -156,13 +156,13 @@ _02083E90:
 	bl CARDi_SetCardDma
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_02083E98: .word _022BB7E0
+_02083E98: .word cardi_common
 	arm_func_end CARDi_OnReadCard
 
 	arm_func_start CARDi_TryReadCardDma
 CARDi_TryReadCardDma: ; 0x02083E9C
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
-	ldr r4, _02084014 ; =_022BB7E0
+	ldr r4, _02084014 ; =cardi_common
 	mov r6, #0
 	ldr sb, [r4, #0x20]
 	mov fp, r0
@@ -268,7 +268,7 @@ _0208400C:
 	mov r0, r6
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_02084014: .word _022BB7E0
+_02084014: .word cardi_common
 _02084018: .word CopyAndInterleave
 _0208401C: .word 0x000001FF
 _02084020: .word _020B2ED0
@@ -278,7 +278,7 @@ _02084024: .word CARDi_OnReadCard
 	arm_func_start CARDi_ReadCard
 CARDi_ReadCard: ; 0x02084028
 	stmdb sp!, {r4, r5, r6, lr}
-	ldr r4, _0208410C ; =_022BB7E0
+	ldr r4, _0208410C ; =cardi_common
 	mov r6, r0
 _02084034:
 	mov r0, #0x200
@@ -322,7 +322,7 @@ _020840B4:
 	ldr r0, [r4, #0x20]
 	cmp r5, r0
 	bne _020840F8
-	ldr r0, _0208410C ; =_022BB7E0
+	ldr r0, _0208410C ; =cardi_common
 	ldr r1, [r0, #0x1c]
 	add r1, r1, #0x200
 	str r1, [r0, #0x1c]
@@ -341,7 +341,7 @@ _020840F8:
 	bne _02084034
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
-_0208410C: .word _022BB7E0
+_0208410C: .word cardi_common
 _02084110: .word 0x040001A4
 _02084114: .word 0x04100010
 	arm_func_end CARDi_ReadCard
@@ -387,7 +387,7 @@ CARDi_ReadRomSyncCore: ; 0x02084174
 	mov r0, r4
 	blx r1
 _02084198:
-	ldr r4, _02084208 ; =_022BB7E0
+	ldr r4, _02084208 ; =cardi_common
 	bl CARDi_ReadRomIDCore
 	bl CARDi_CheckPulledOutCore
 	ldr r0, [r4]
@@ -417,7 +417,7 @@ _020841E8:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
 _02084204: .word _022BBE20
-_02084208: .word _022BB7E0
+_02084208: .word cardi_common
 	arm_func_end CARDi_ReadRomSyncCore
 
 	arm_func_start CARDi_ReadRom
@@ -428,7 +428,7 @@ CARDi_ReadRom: ; 0x0208420C
 	mov r8, r2
 	mov r7, r3
 	ldr r4, _020842F0 ; =_022BBE20
-	ldr r5, _020842F4 ; =_022BB7E0
+	ldr r5, _020842F4 ; =cardi_common
 	bl CARD_CheckEnabled
 	bl OS_DisableInterrupts
 	mov r6, r0
@@ -486,7 +486,7 @@ _020842D8:
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
 	.align 2, 0
 _020842F0: .word _022BBE20
-_020842F4: .word _022BB7E0
+_020842F4: .word cardi_common
 _020842F8: .word _022BBE00
 _020842FC: .word CARDi_ReadRomSyncCore
 _02084300: .word OSi_ThreadInfo
@@ -495,7 +495,7 @@ _02084300: .word OSi_ThreadInfo
 	arm_func_start CARD_Init
 CARD_Init: ; 0x02084304
 	stmdb sp!, {r3, lr}
-	ldr ip, _02084360 ; =_022BB7E0
+	ldr ip, _02084360 ; =cardi_common
 	ldr r0, [ip, #0x114]
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
@@ -518,7 +518,7 @@ CARD_Init: ; 0x02084304
 	bl CARD_InitPulledOutCallback
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02084360: .word _022BB7E0
+_02084360: .word cardi_common
 _02084364: .word _022BBE00
 	arm_func_end CARD_Init
 

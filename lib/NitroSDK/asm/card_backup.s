@@ -20,7 +20,7 @@ CARDi_RequestStreamCommandCore: ; 0x02083828
 	b _0208386C
 _0208385C:
 	cmp r7, #0xf
-	ldreq r0, _02083A14 ; =_022BB7E0
+	ldreq r0, _02083A14 ; =cardi_common
 	ldreq r0, [r0]
 	ldreq r5, [r0, #0x20]
 _0208386C:
@@ -142,14 +142,14 @@ _020839F4:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
 _02083A10: .word _02000BC4
-_02083A14: .word _022BB7E0
+_02083A14: .word cardi_common
 	arm_func_end CARDi_RequestStreamCommandCore
 
 	arm_func_start CARDi_RequestStreamCommand
 CARDi_RequestStreamCommand: ; 0x02083A18
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov sb, r0
-	ldr r4, _02083AF0 ; =_022BB7E0
+	ldr r4, _02083AF0 ; =cardi_common
 	ldr r0, _02083AF4 ; =_02000BC4
 	mov r8, r1
 	mov r7, r2
@@ -193,7 +193,7 @@ _02083A60:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 _02083AC0:
 	ldr r0, _02083AFC ; =OSi_ThreadInfo
-	ldr r1, _02083AF0 ; =_022BB7E0
+	ldr r1, _02083AF0 ; =cardi_common
 	ldr r2, [r0, #4]
 	mov r0, r4
 	str r2, [r1, #0x104]
@@ -205,7 +205,7 @@ _02083AC0:
 	movne r0, #0
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	.align 2, 0
-_02083AF0: .word _022BB7E0
+_02083AF0: .word cardi_common
 _02083AF4: .word _02000BC4
 _02083AF8: .word CARDi_RequestStreamCommandCore
 _02083AFC: .word OSi_ThreadInfo
@@ -213,32 +213,32 @@ _02083AFC: .word OSi_ThreadInfo
 
 	arm_func_start CARD_GetCurrentBackupType
 CARD_GetCurrentBackupType: ; 0x02083B00
-	ldr r0, _02083B10 ; =_022BB7E0
+	ldr r0, _02083B10 ; =cardi_common
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
 	bx lr
 	.align 2, 0
-_02083B10: .word _022BB7E0
+_02083B10: .word cardi_common
 	arm_func_end CARD_GetCurrentBackupType
 
 	arm_func_start CARD_GetBackupTotalSize
 CARD_GetBackupTotalSize: ; 0x02083B14
-	ldr r0, _02083B24 ; =_022BB7E0
+	ldr r0, _02083B24 ; =cardi_common
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
 	bx lr
 	.align 2, 0
-_02083B24: .word _022BB7E0
+_02083B24: .word cardi_common
 	arm_func_end CARD_GetBackupTotalSize
 
 	arm_func_start CARD_GetBackupSectorSize
 CARD_GetBackupSectorSize: ; 0x02083B28
-	ldr r0, _02083B38 ; =_022BB7E0
+	ldr r0, _02083B38 ; =cardi_common
 	ldr r0, [r0]
 	ldr r0, [r0, #0x1c]
 	bx lr
 	.align 2, 0
-_02083B38: .word _022BB7E0
+_02083B38: .word cardi_common
 	arm_func_end CARD_GetBackupSectorSize
 
 	arm_func_start CARD_IdentifyBackup
@@ -246,7 +246,7 @@ CARD_IdentifyBackup: ; 0x02083B3C
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r6, r0
 	ldr r0, _02083C68 ; =_02000BC4
-	ldr r4, _02083C6C ; =_022BB7E0
+	ldr r4, _02083C6C ; =cardi_common
 	bl OSi_ReferSymbol
 	cmp r6, #0
 	bne _02083B5C
@@ -276,7 +276,7 @@ _02083B88:
 	mov r0, r6
 	bl CARDi_IdentifyBackupCore
 	ldr r0, _02083C70 ; =OSi_ThreadInfo
-	ldr r1, _02083C6C ; =_022BB7E0
+	ldr r1, _02083C6C ; =cardi_common
 	ldr r2, [r0, #4]
 	mov r0, r4
 	str r2, [r1, #0x104]
@@ -325,7 +325,7 @@ _02083C50:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
 _02083C68: .word _02000BC4
-_02083C6C: .word _022BB7E0
+_02083C6C: .word cardi_common
 _02083C70: .word OSi_ThreadInfo
 	arm_func_end CARD_IdentifyBackup
 

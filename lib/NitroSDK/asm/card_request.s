@@ -10,7 +10,7 @@ CARDi_OnFifoRecv: ; 0x02084380
 	ldmneia sp!, {r3, pc}
 	cmp r2, #0
 	ldmeqia sp!, {r3, pc}
-	ldr r2, _020843B0 ; =_022BB7E0
+	ldr r2, _020843B0 ; =cardi_common
 	ldr r1, [r2, #0x114]
 	ldr r0, [r2, #0x104]
 	bic r1, r1, #0x20
@@ -18,13 +18,13 @@ CARDi_OnFifoRecv: ; 0x02084380
 	bl OS_WakeupThreadDirect
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_020843B0: .word _022BB7E0
+_020843B0: .word cardi_common
 	arm_func_end CARDi_OnFifoRecv
 
 	arm_func_start CARDi_TaskThread
 CARDi_TaskThread: ; 0x020843B4
 	stmdb sp!, {r4, r5, r6, lr}
-	ldr r5, _02084400 ; =_022BB7E0
+	ldr r5, _02084400 ; =cardi_common
 	mov r4, #0
 _020843C0:
 	bl OS_DisableInterrupts
@@ -46,7 +46,7 @@ _020843E8:
 	blx r1
 	b _020843C0
 	.align 2, 0
-_02084400: .word _022BB7E0
+_02084400: .word cardi_common
 	arm_func_end CARDi_TaskThread
 
 	arm_func_start CARDi_Request

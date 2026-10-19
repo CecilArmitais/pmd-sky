@@ -3,12 +3,9 @@
 .public _020AEC5C
 .public _020B2BB4
 .public _020B2D88
-.public _020B2ED0
 .public _020B2ED4
 .public _020B2FBC
 .public cardi_common
-.public _022BBE00
-.public _022BBE20
 .public _022BC048
 .public _022BC04C
 .public _022BC060

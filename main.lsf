@@ -502,7 +502,7 @@ Static main
 	Object lib/NitroSDK/rtc/src/external.o (.bss)
 	Object asm/main_bss_022BB748.o
 	Object lib/NitroSDK/card/src/card_common.o (.bss)
-	Object asm/main_bss_022BBE00.o
+	Object lib/NitroSDK/card/src/card_rom.o (.bss)
 	Object lib/NitroSDK/card/src/card_pullOut.o (.bss)
 	Object asm/main_bss_022BC048.o
 	Object lib/NitroSDK/ctrdg/src/ctrdg_task.o (.bss)
@@ -518,7 +518,7 @@ Static main
 	Object lib/NitroSDK/card/src/card_common.o (.text)
 	Object lib/NitroSDK/asm/card_spi.o
 	Object lib/NitroSDK/asm/card_backup.o
-	Object lib/NitroSDK/asm/card_rom.o
+	Object lib/NitroSDK/card/src/card_rom.o (.text)
 	Object lib/NitroSDK/card/src/card_request.o
 	Object lib/NitroSDK/card/src/card_pullOut.o (.text)
 	Object lib/NitroSDK/asm/ctrdg.o
@@ -552,7 +552,8 @@ Static main
 	Object lib/NitroSDK/dgt/src/hash1.o (.data)
 	Object asm/main_data_020B2D84.o
 	Object lib/NitroSDK/rtc/src/convert.o (.data)
-	Object asm/main_data_020B2ED0.o
+	Object lib/NitroSDK/card/src/card_rom.o (.data)
+	Object asm/main_data_020B2ED4.o
 }
 
 Autoload ITCM

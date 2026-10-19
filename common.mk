@@ -169,6 +169,7 @@ ALL_OBJS                  = $(ALL_GAME_OBJS) $(ALL_LIB_OBJS)
 
 $(ALL_LIB_OBJS): DEFINES = $(GLB_DEFINES) -DSDK_4M
 $(BUILD_DIR)/lib/NitroSDK/os/src/os_spinLock.o: DEFINES += -DSP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS
+$(BUILD_DIR)/lib/NitroSDK/card/src/card_rom.o: MWCFLAGS_LIB += -W nopossible
 
 ALL_BUILDDIRS             := $(sort $(ALL_BUILDDIRS) $(foreach obj,$(ALL_OBJS),$(dir $(obj))))
 

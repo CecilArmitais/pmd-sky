@@ -1,7 +1,6 @@
 #pragma once
 .public _0200002B
 .public _022B9208
-.public _022B9644
 .public _ll_sdiv
 .public _ll_udiv
 .public _s32_div_f

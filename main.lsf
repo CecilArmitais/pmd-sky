@@ -227,7 +227,7 @@ Static main
 	Object lib/NitroSDK/gx/src/gx_load2d.o (.bss)
 	Object lib/NitroSDK/gx/src/gx_load3d.o (.bss)
 	Object lib/NitroSDK/os/src/os_irqTable.o (.bss)
-	Object asm/main_bss_022B9644.o
+	Object lib/NitroSDK/os/src/os_spinLock.o (.bss)
 	Object lib/NitroSDK/os/src/os_thread.o (.bss)
 	Object lib/NitroSDK/os/src/os_arena.o (.bss)
 	Object lib/NitroSDK/os/src/os_alloc.o (.bss)
@@ -448,7 +448,8 @@ Static main
     Object lib/NitroSDK/os/src/os_irqHandler.o (.text)
     Object lib/NitroSDK/os/src/os_irqTable.o (.text)
     Object lib/NitroSDK/os/src/os_interrupt.o
-    Object lib/NitroSDK/asm/os_spinlock.o
+    Object lib/NitroSDK/os/src/os_spinLock.o (.text)
+    Object lib/NitroSDK/asm/os_printf_2.o
     Object lib/NitroSDK/os/src/os_thread.o (.text)
     Object lib/NitroSDK/os/src/os_context.o
     Object lib/NitroSDK/os/src/os_emulator.o (.text)

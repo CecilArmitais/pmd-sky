@@ -6,8 +6,7 @@
 .public _020B2ED4
 .public _020B2FBC
 .public cardi_common
-.public _022BC048
-.public _022BC04C
+.public CTRDGi_Work
 .public _022BC060
 .public _022BC080
 .public _022BC084

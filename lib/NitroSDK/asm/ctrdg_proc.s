@@ -75,7 +75,7 @@ CTRDGi_InitModuleInfo: ; 0x02084B00
 	ldr r3, _02084CD0 ; =0x04000208
 	mov r2, #1
 	ldrh r5, [r3]
-	ldr r1, _02084CD4 ; =_022BC04C
+	ldr r1, _02084CD4 ; =CTRDGi_Work
 	mov r4, r0
 	strh r2, [r3]
 	ldrh r0, [r1, #2]
@@ -108,7 +108,7 @@ CTRDGi_InitModuleInfo: ; 0x02084B00
 	orr r1, r1, r6, lsl #15
 	strh r1, [r2]
 	bl CTRDGi_RestoreAccessCycle
-	ldr r0, _02084CD4 ; =_022BC04C
+	ldr r0, _02084CD4 ; =CTRDGi_Work
 	add r1, sp, #8
 	ldrh r0, [r0, #2]
 	bl CTRDGi_UnlockByProcessor
@@ -160,7 +160,7 @@ _02084C60:
 	orr r0, r0, #1
 	bl CTRDGi_SendtoPxi
 	mov r7, #1
-	ldr r6, _02084CD4 ; =_022BC04C
+	ldr r6, _02084CD4 ; =CTRDGi_Work
 	b _02084CA0
 _02084C98:
 	mov r0, r7
@@ -180,7 +180,7 @@ _02084CA0:
 _02084CC8: .word _022BC060
 _02084CCC: .word 0x04000300
 _02084CD0: .word 0x04000208
-_02084CD4: .word _022BC04C
+_02084CD4: .word CTRDGi_Work
 _02084CD8: .word 0x04000204
 _02084CDC: .word _022BC080
 _02084CE0: .word 0x08000080
@@ -196,7 +196,7 @@ CTRDGi_CallbackForInitModuleInfo: ; 0x02084CF4
 	and r0, r1, #0x3f
 	cmp r0, #1
 	bne _02084D14
-	ldr r0, _02084D1C ; =_022BC04C
+	ldr r0, _02084D1C ; =CTRDGi_Work
 	mov r1, #1
 	strh r1, [r0]
 	ldmia sp!, {r3, pc}
@@ -204,7 +204,7 @@ _02084D14:
 	bl OS_Terminate
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02084D1C: .word _022BC04C
+_02084D1C: .word CTRDGi_Work
 	arm_func_end CTRDGi_CallbackForInitModuleInfo
 
 	arm_func_start CTRDGi_PulledOutCallback

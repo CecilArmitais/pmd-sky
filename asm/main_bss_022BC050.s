@@ -1,13 +1,10 @@
 	.include "asm/macros.inc"
-	.include "main_bss_022BC048.inc"
+	.include "main_bss_022BC050.inc"
 
 	.bss
-	.global _022BC048
-_022BC048:
-	.space 0x4
-	.global _022BC04C
-_022BC04C:
-	.space 0x14
+	.global _022BC050
+_022BC050:
+	.space 0x10
 	.global _022BC060
 _022BC060:
 	.space 0x20

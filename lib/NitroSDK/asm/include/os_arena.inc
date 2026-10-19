@@ -4,8 +4,6 @@
 .public _022B9208
 .public _022B9644
 .public _022B98CC
-.public _022B98F4
-.public _022B98F8
 .public _ll_sdiv
 .public _ll_udiv
 .public _s32_div_f
@@ -82,10 +80,8 @@
 .public OS_SetProtectionRegion1
 .public OS_SetProtectionRegion2
 .public OS_Terminate
-.public OSi_DebuggerHandler
 .public OSi_DisplayExContext_Helper
 .public OSi_EnterTimerCallback
-.public OSi_ExContext
 .public OSi_Initialized
 .public OSi_InitVramExclusive
 .public OSi_IrqCallbackInfo

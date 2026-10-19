@@ -230,6 +230,7 @@ Static main
 	Object asm/main_bss_022B9644.o
 	Object lib/NitroSDK/os/src/os_thread.o (.bss)
 	Object asm/main_bss_022B98C4.o
+	Object lib/NitroSDK/os/src/os_exception.o (.bss)
 	Object lib/NitroSDK/os/src/os_timer.o (.bss)
 	Object lib/NitroSDK/os/src/os_tick.o (.bss)
 	Object lib/NitroSDK/os/src/os_alarm.o (.bss)
@@ -458,7 +459,7 @@ Static main
     Object lib/NitroSDK/os/src/os_tcm.o
     Object lib/NitroSDK/os/src/os_protectionUnit.o
     Object lib/NitroSDK/os/src/os_protectionRegion.o
-    Object lib/NitroSDK/asm/os_exception.o
+    Object lib/NitroSDK/os/src/os_exception.o (.text)
     Object lib/NitroSDK/os/src/os_timer.o (.text)
     Object lib/NitroSDK/os/src/os_tick.o (.text)
     Object lib/NitroSDK/os/src/os_alarm.o (.text)

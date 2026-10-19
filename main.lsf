@@ -473,7 +473,7 @@ Static main
     Object lib/NitroSDK/mi/src/mi_uncompress.o
     Object lib/NitroSDK/mi/src/mi_dma_card.o
     Object lib/NitroSDK/mi/src/mi_init.o
-    Object lib/NitroSDK/asm/snd_interface.o
+    Object lib/NitroSDK/snd/src/snd_interface.o
     Object lib/NitroSDK/snd/src/snd_main.o (.text)
     Object lib/NitroSDK/asm/snd_command.o
     Object lib/NitroSDK/snd/src/snd_alarm.o (.text)

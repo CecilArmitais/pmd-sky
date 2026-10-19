@@ -121,6 +121,5 @@
 .public PXI_SendWordByFifo
 .public PXI_SetFifoRecvCallback
 .public PXIi_HandlerRecvFifoNotEmpty
-.public sDayOfYear
 .public SVC_CpuSet
 .public SVC_WaitByLoop

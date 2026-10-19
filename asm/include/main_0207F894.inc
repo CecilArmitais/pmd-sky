@@ -133,6 +133,5 @@
 .public RTCi_ReadRawDateTimeAsync
 .public RTCi_ReadRawTimeAsync
 .public RTCi_WriteRawStatus2Async
-.public sDayOfYear
 .public SVC_CpuSet
 .public SVC_WaitByLoop

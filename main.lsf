@@ -500,7 +500,7 @@ Static main
 	Object lib/NitroSDK/spi/src/pm.o (.text)
 	Object lib/NitroSDK/asm/rtc_external.o
 	Object lib/NitroSDK/rtc/src/internal.o
-	Object lib/NitroSDK/asm/rtc_convert.o
+	Object lib/NitroSDK/rtc/src/convert.o (.text)
 	Object lib/NitroSDK/asm/card_common.o
 	Object lib/NitroSDK/asm/card_spi.o
 	Object lib/NitroSDK/asm/card_backup.o
@@ -538,6 +538,8 @@ Static main
 	Object lib/NitroSDK/fs/src/fs_overlay.o (.data)
 	Object lib/NitroSDK/dgt/src/hash1.o (.data)
 	Object asm/main_data_020B2D84.o
+	Object lib/NitroSDK/rtc/src/convert.o (.data)
+	Object asm/main_data_020B2ED0.o
 }
 
 Autoload ITCM

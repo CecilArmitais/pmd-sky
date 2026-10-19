@@ -527,8 +527,7 @@ Static main
 	Object lib/NitroSDK/math/src/math.o
 	Object lib/NitroSDK/math/src/math_dgt.o
 	Object lib/NitroSDK/math/src/crc.o
-	Object lib/NitroSDK/std/src/string.o
-	Object lib/NitroSDK/asm/std_string.o
+	Object lib/NitroSDK/std/src/std_string.o
 	Object lib/NitroSDK/os/src/os_printf_1.o
 	Object lib/NitroSDK/asm/os_printf.o
 	Object lib/MSL_C/asm/msl.o

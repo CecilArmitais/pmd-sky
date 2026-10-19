@@ -85,17 +85,13 @@
 .public OSi_ThreadInfo
 .public PM_Init
 .public PXI_Init
-.public sClrImg
 .public sDispMode
 .public SDK_MAIN_ARENA_LO
 .public SDK_SECTION_ARENA_DTCM_START
 .public SDK_SECTION_ARENA_EX_START
 .public SDK_SECTION_ARENA_ITCM_START
 .public sIsDispOn
-.public sSubBGExtPltt
 .public STD_TVSNPrintf
-.public sTexPlttStartAddrTable
-.public sTexStartAddrTable
 .public sub_0206F808
 .public sub_0206FD88
 .public sub_0206FDE0

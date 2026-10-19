@@ -19730,7 +19730,7 @@ Dwci_CommentlDispEx: ; 0x02334C3C
 	movne r0, #0
 	ldmneia sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, _02334CFC ; =ov02_023530D0
-	ldr r1, _02334D00 ; =GX_LoadBG0Scr
+	ldr r1, _02334D00 ; =GXS_LoadBG0Scr
 	bl Dwci_CmnlLoadResource
 	ldr r3, _02334D04 ; =0x01920000
 	ldr r2, _02334D08 ; =0x04001010
@@ -19768,7 +19768,7 @@ Dwci_CommentlDispEx: ; 0x02334C3C
 	.align 2, 0
 _02334CF8: .word ov02_0235AA0C
 _02334CFC: .word ov02_023530D0
-_02334D00: .word GX_LoadBG0Scr
+_02334D00: .word GXS_LoadBG0Scr
 _02334D04: .word 0x01920000
 _02334D08: .word 0x04001010
 _02334D0C: .word ov02_0235AA98

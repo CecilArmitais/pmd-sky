@@ -71,7 +71,7 @@
 .public GX_DispOff
 .public GX_DispOn
 .public GX_LoadBG0Char
-.public GX_LoadBG0Scr
+.public GXS_LoadBG0Scr
 .public GX_LoadBG1Char
 .public GX_LoadBG1Scr
 .public GX_LoadBG2Char

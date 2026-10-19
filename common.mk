@@ -167,7 +167,7 @@ ALL_GAME_OBJS             = $(C_OBJS) $(ASM_OBJS) $(GLOBAL_ASM_OBJS)
 ALL_LIB_OBJS              = $(LIB_C_OBJS) $(LIB_ASM_OBJS)
 ALL_OBJS                  = $(ALL_GAME_OBJS) $(ALL_LIB_OBJS)
 
-$(ALL_LIB_OBJS): DEFINES = $(GLB_DEFINES)
+$(ALL_LIB_OBJS): DEFINES = $(GLB_DEFINES) -DSDK_4M
 
 ALL_BUILDDIRS             := $(sort $(ALL_BUILDDIRS) $(foreach obj,$(ALL_OBJS),$(dir $(obj))))
 

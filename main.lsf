@@ -229,7 +229,8 @@ Static main
 	Object lib/NitroSDK/os/src/os_irqTable.o (.bss)
 	Object asm/main_bss_022B9644.o
 	Object lib/NitroSDK/os/src/os_thread.o (.bss)
-	Object asm/main_bss_022B98C4.o
+	Object lib/NitroSDK/os/src/os_arena.o (.bss)
+	Object lib/NitroSDK/os/src/os_alloc.o (.bss)
 	Object lib/NitroSDK/os/src/os_exception.o (.bss)
 	Object lib/NitroSDK/os/src/os_timer.o (.bss)
 	Object lib/NitroSDK/os/src/os_tick.o (.bss)
@@ -455,7 +456,8 @@ Static main
     Object lib/NitroSDK/os/src/os_mutex.o
     Object lib/NitroSDK/os/src/os_cache.o
     Object lib/NitroSDK/os/src/os_init.o
-    Object lib/NitroSDK/asm/os_arena.o
+    Object lib/NitroSDK/os/src/os_arena.o (.text)
+    Object lib/NitroSDK/os/src/os_alloc.o (.text)
     ### Object lib/NitroSDK/asm/os_alloc.o ###
     Object lib/NitroSDK/os/src/os_tcm.o
     Object lib/NitroSDK/os/src/os_protectionUnit.o

@@ -2,7 +2,6 @@
 .public _0200002B
 .public _022B9208
 .public _022B9644
-.public _022B98CC
 .public _ll_sdiv
 .public _ll_udiv
 .public _s32_div_f
@@ -39,7 +38,6 @@
 .public OS_RestoreInterrupts_IrqAndFiq
 .public OS_Terminate
 .public OSi_DisplayExContext_Helper
-.public OSi_Initialized
 .public OSi_InitVramExclusive
 .public OSi_IrqCallbackInfo
 .public OSi_IrqThreadQueue

@@ -497,6 +497,8 @@ Static main
 	Object asm/main_bss_022BB718.o
 	Object lib/NitroSDK/card/src/card_common.o (.bss)
 	Object asm/main_bss_022BBE00.o
+	Object lib/NitroSDK/card/src/card_pullOut.o (.bss)
+	Object asm/main_bss_022BC048.o
 	Object lib/NitroSDK/ctrdg/src/ctrdg_task.o (.bss)
 	Object asm/main_bss_022BC650.o
 	Object lib/NitroSDK/dgt/src/hash1.o (.text)
@@ -511,8 +513,8 @@ Static main
 	Object lib/NitroSDK/asm/card_spi.o
 	Object lib/NitroSDK/asm/card_backup.o
 	Object lib/NitroSDK/asm/card_rom.o
-	Object lib/NitroSDK/asm/card_request.o
-	Object lib/NitroSDK/asm/card_pullOut.o
+	Object lib/NitroSDK/card/src/card_request.o
+	Object lib/NitroSDK/card/src/card_pullOut.o (.text)
 	Object lib/NitroSDK/asm/ctrdg.o
 	Object lib/NitroSDK/asm/ctrdg_proc.o
 	Object lib/NitroSDK/ctrdg/src/ctrdg_task.o (.text)

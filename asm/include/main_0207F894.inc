@@ -11,7 +11,6 @@
 .public cardi_common
 .public _022BBE00
 .public _022BBE20
-.public _022BC040
 .public _022BC048
 .public _022BC04C
 .public _022BC060

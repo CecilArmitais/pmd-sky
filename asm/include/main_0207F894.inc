@@ -20,8 +20,6 @@
 .public _022BC080
 .public _022BC084
 .public _022BC140
-.public _022BC228
-.public _022BC22C
 .public _022BC650
 .public __global_destructor_chain
 .public _f2d

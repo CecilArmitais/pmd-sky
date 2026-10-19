@@ -6,8 +6,6 @@
 .public _020B2ED0
 .public _020B2ED4
 .public _020B2FBC
-.public _022BB718
-.public _022BB724
 .public cardi_common
 .public _022BBE00
 .public _022BBE20

@@ -1,11 +1,6 @@
 #pragma once
 .public _020B2BB0
 .public _022B99EC
-.public _022B9A44
-.public _022B9A80
-.public _022B9D00
-.public _022BAA20
-.public _022BB4E8
 .public DC_FlushRange
 .public DC_InvalidateRange
 .public DC_StoreRange
@@ -51,6 +46,5 @@
 .public SNDi_SetAlarmHandler
 .public SNDi_SharedWork
 .public SNDi_UnlockMutex
-.public sReserveList
 .public sSndMutex
 .public VolumeTable

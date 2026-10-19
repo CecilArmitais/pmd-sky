@@ -50,12 +50,10 @@
 .public OSi_UnlockVram
 .public PM_Init
 .public PXI_Init
-.public sDispMode
 .public SDK_MAIN_ARENA_LO
 .public SDK_SECTION_ARENA_DTCM_START
 .public SDK_SECTION_ARENA_EX_START
 .public SDK_SECTION_ARENA_ITCM_START
-.public sIsDispOn
 .public STD_TVSNPrintf
 .public sub_0206F808
 .public sub_0206FD88

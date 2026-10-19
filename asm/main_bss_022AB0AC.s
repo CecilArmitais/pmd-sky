@@ -161,9 +161,3 @@ _022B94BC:
 	.global _022B9584
 _022B9584:
 	.space 0x4
-	.global sDispMode
-sDispMode: ; 0x022B9588
-	.space 0x2
-	.global GXi_VRamLockId
-GXi_VRamLockId: ; 0x022B958A
-	.space 0x2

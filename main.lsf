@@ -223,6 +223,7 @@ Static main
 	Object asm/main_bss_020B3380.o
 	Object src/options.o
 	Object asm/main_bss_022AB0AC.o
+	Object lib/NitroSDK/gx/src/gx.o (.bss)
 	Object lib/NitroSDK/gx/src/gxstate.o (.bss)
 	Object lib/NitroSDK/gx/src/gx_load2d.o (.bss)
 	Object lib/NitroSDK/gx/src/gx_load3d.o (.bss)
@@ -434,7 +435,7 @@ Static main
     Object lib/NitroSDK/fx/src/fx_vec.o
     Object lib/NitroSDK/fx/src/fx_atanidx.o (.text)
     Object lib/NitroSDK/fx/src/fx.o
-    Object lib/NitroSDK/asm/gx.o
+    Object lib/NitroSDK/gx/src/gx.o (.text)
     Object lib/NitroSDK/gx/src/gxstate.o (.text)
     Object lib/NitroSDK/gx/src/gx_vramcnt.o
     Object lib/NitroSDK/gx/src/gx_bgcnt.o
@@ -546,6 +547,7 @@ Static main
 	Object lib/NitroSDK/fs/src/fs_overlay.o (.rodata)
 	Object asm/main_rodata_020AEC5C.o
 	Object asm/main_rodata_020AFCE4.o
+	Object lib/NitroSDK/gx/src/gx.o (.data)
 	Object lib/NitroSDK/os/src/os_irqTable.o (.data)
 	Object lib/NitroSDK/os/src/os_emulator.o (.data)
 	Object asm/main_data_020B2BB0.o

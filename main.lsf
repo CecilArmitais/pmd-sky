@@ -530,7 +530,7 @@ Static main
 	Object lib/NitroSDK/ctrdg/src/ctrdg_proc.o (.text)
 	Object lib/NitroSDK/ctrdg/src/ctrdg_task.o (.text)
 	Object lib/NitroSDK/math/src/math.o
-	Object lib/NitroSDK/math/src/math_dgt.o
+	Object lib/NitroSDK/math/src/dgt.o
 	Object lib/NitroSDK/math/src/crc.o
 	Object lib/NitroSDK/std/src/std_string.o
 	Object lib/NitroSDK/std/src/std_sprintf.o (.text)

@@ -450,7 +450,7 @@ Static main
     Object lib/NitroSDK/os/src/os_irqTable.o (.text)
     Object lib/NitroSDK/os/src/os_interrupt.o
     Object lib/NitroSDK/os/src/os_spinLock.o (.text)
-    Object lib/NitroSDK/asm/os_printf_2.o
+    Object lib/NitroSDK/os/src/os_printf.o (.text)
     Object lib/NitroSDK/os/src/os_thread.o (.text)
     Object lib/NitroSDK/os/src/os_context.o
     Object lib/NitroSDK/os/src/os_emulator.o (.text)
@@ -533,8 +533,7 @@ Static main
 	Object lib/NitroSDK/math/src/math_dgt.o
 	Object lib/NitroSDK/math/src/crc.o
 	Object lib/NitroSDK/std/src/std_string.o
-	Object lib/NitroSDK/os/src/os_printf_1.o
-	Object lib/NitroSDK/asm/os_printf.o
+	Object lib/NitroSDK/std/src/std_sprintf.o (.text)
 	Object lib/MSL_C/asm/msl.o
 	Object lib/MSL_C/src/arith.o
     Object lib/MSL_C/asm/MSL_Common_buffer_io.o

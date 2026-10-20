@@ -1,148 +1,258 @@
-#include <nitro.h>
+#include <nitro/gx/gx_bgcnt.h>
+#include <nitro/gx/gx.h>
 
-void * G2_GetBG0ScrPtr (void)
+static inline int getBGScreenOffset_ (void)
 {
-	int base = (reg_G2_BG0CNT & REG_G2_BG0CNT_SCREENBASE_MASK) >> REG_G2_BG0CNT_SCREENBASE_SHIFT;
-	u32 offset = (reg_GX_DISPCNT & REG_GX_DISPCNT_BGSCREENOFFSET_MASK) >> REG_GX_DISPCNT_BGSCREENOFFSET_SHIFT;
-
-	return (void *)(HW_BG_VRAM + offset * 0x10000 + base * 0x800);
+	return (int)(0x10000 * ((reg_GX_DISPCNT & REG_GX_DISPCNT_BGSCREENOFFSET_MASK) >>
+	                        REG_GX_DISPCNT_BGSCREENOFFSET_SHIFT));
 }
 
-void * G2S_GetBG0ScrPtr (void)
+static inline int getBGCharOffset_ (void)
 {
-	return (void *)(HW_DB_BG_VRAM
-	                + ((reg_G2S_DB_BG0CNT & REG_G2S_DB_BG0CNT_SCREENBASE_MASK)
-	                   >> REG_G2S_DB_BG0CNT_SCREENBASE_SHIFT) * 0x800);
+	return (int)(0x10000 * ((reg_GX_DISPCNT & REG_GX_DISPCNT_BGCHAROFFSET_MASK) >>
+	                        REG_GX_DISPCNT_BGCHAROFFSET_SHIFT));
 }
 
-void * G2_GetBG1ScrPtr (void)
+void *G2_GetBG0ScrPtr (void)
 {
-	int base = (reg_G2_BG1CNT & REG_G2_BG1CNT_SCREENBASE_MASK) >> REG_G2_BG1CNT_SCREENBASE_SHIFT;
-	u32 offset = (reg_GX_DISPCNT & REG_GX_DISPCNT_BGSCREENOFFSET_MASK) >> REG_GX_DISPCNT_BGSCREENOFFSET_SHIFT;
+	int baseBlock = 0x800 * ((reg_G2_BG0CNT & REG_G2_BG0CNT_SCREENBASE_MASK) >>
+	                         REG_G2_BG0CNT_SCREENBASE_SHIFT);
 
-	return (void *)(HW_BG_VRAM + offset * 0x10000 + base * 0x800);
+	return (void *)(HW_BG_VRAM + getBGScreenOffset_() + baseBlock);
 }
 
-void * G2S_GetBG1ScrPtr (void)
+void *G2S_GetBG0ScrPtr (void)
 {
-	return (void *)(HW_DB_BG_VRAM
-	                + ((reg_G2S_DB_BG1CNT & REG_G2S_DB_BG1CNT_SCREENBASE_MASK)
-	                   >> REG_G2S_DB_BG1CNT_SCREENBASE_SHIFT) * 0x800);
+	int baseBlock = 0x800 * ((reg_G2S_DB_BG0CNT & REG_G2S_DB_BG0CNT_SCREENBASE_MASK) >>
+	                         REG_G2S_DB_BG0CNT_SCREENBASE_SHIFT);
+
+	return (void *)(HW_DB_BG_VRAM + baseBlock);
 }
 
-void * G2_GetBG2ScrPtr (void)
+void *G2_GetBG1ScrPtr (void)
 {
-	u32 bgmode = (reg_GX_DISPCNT & REG_GX_DISPCNT_BGMODE_MASK) >> REG_GX_DISPCNT_BGMODE_SHIFT;
-	u32 cnt = reg_G2_BG2CNT;
-	u32 offset = ((reg_GX_DISPCNT & REG_GX_DISPCNT_BGSCREENOFFSET_MASK) >> REG_GX_DISPCNT_BGSCREENOFFSET_SHIFT) * 0x10000;
-	u32 base = (cnt & REG_G2_BG2CNT_SCREENBASE_MASK) >> REG_G2_BG2CNT_SCREENBASE_SHIFT;
+	int baseBlock = 0x800 * ((reg_G2_BG1CNT & REG_G2_BG1CNT_SCREENBASE_MASK) >>
+	                         REG_G2_BG1CNT_SCREENBASE_SHIFT);
 
-	switch (bgmode) {
-	case 0:
-	case 1:
-	case 2:
-	case 3:
-	case 4:
-		return (void *)(HW_BG_VRAM + offset + base * 0x800);
-	case 5:
-		if (cnt & REG_G2_BG2CNT_COLORMODE_MASK) {
-			return (void *)(HW_BG_VRAM + base * 0x4000);
+	return (void *)(HW_BG_VRAM + getBGScreenOffset_() + baseBlock);
+}
+
+void *G2S_GetBG1ScrPtr (void)
+{
+	int baseBlock = 0x800 * ((reg_G2S_DB_BG1CNT & REG_G2S_DB_BG1CNT_SCREENBASE_MASK)
+	                         >> REG_G2S_DB_BG1CNT_SCREENBASE_SHIFT);
+
+	return (void *)(HW_DB_BG_VRAM + baseBlock);
+}
+
+#include <nitro/code32.h>
+
+void *G2_GetBG2ScrPtr (void)
+{
+	GXBGMode bgMode = (GXBGMode)((reg_GX_DISPCNT & REG_GX_DISPCNT_BGMODE_MASK) >> REG_GX_DISPCNT_BGMODE_SHIFT);
+	u32 bg = reg_G2_BG2CNT;
+	int offset = getBGScreenOffset_();
+	u32 blockID = (bg & REG_G2_BG2CNT_SCREENBASE_MASK) >> REG_G2_BG2CNT_SCREENBASE_SHIFT;
+
+	switch (bgMode) {
+	case GX_BGMODE_0:
+	case GX_BGMODE_1:
+	case GX_BGMODE_2:
+	case GX_BGMODE_3:
+	case GX_BGMODE_4:
+		return (void *)(HW_BG_VRAM + offset + 0x800 * blockID);
+		break;
+	case GX_BGMODE_5:
+		if (bg & REG_G2_BG2CNT_COLORMODE_MASK) {
+			return (void *)(HW_BG_VRAM + 0x4000 * blockID);
+		} else {
+			return (void *)(HW_BG_VRAM + offset + 0x800 * blockID);
 		}
-		return (void *)(HW_BG_VRAM + offset + base * 0x800);
-	case 6:
+		break;
+	case GX_BGMODE_6:
 		return (void *)HW_BG_VRAM;
+		break;
 	default:
+		SDK_INTERNAL_ERROR("unknown BGMODE 0x%x", bgMode);
 		return NULL;
+		break;
 	}
 }
 
-void * G2_GetBG3ScrPtr (void)
-{
-	u32 bgmode = (reg_GX_DISPCNT & REG_GX_DISPCNT_BGMODE_MASK) >> REG_GX_DISPCNT_BGMODE_SHIFT;
-	u32 cnt = reg_G2_BG3CNT;
-	u32 offset = ((reg_GX_DISPCNT & REG_GX_DISPCNT_BGSCREENOFFSET_MASK) >> REG_GX_DISPCNT_BGSCREENOFFSET_SHIFT) * 0x10000;
-	u32 base = (cnt & REG_G2_BG3CNT_SCREENBASE_MASK) >> REG_G2_BG3CNT_SCREENBASE_SHIFT;
+#include <nitro/codereset.h>
 
-	switch (bgmode) {
-	case 0:
-	case 1:
-	case 2:
-		return (void *)(HW_BG_VRAM + offset + base * 0x800);
-	case 3:
-	case 4:
-	case 5:
-		if (cnt & REG_G2_BG3CNT_COLORMODE_MASK) {
-			return (void *)(HW_BG_VRAM + base * 0x4000);
+void *G2S_GetBG2ScrPtr (void)
+{
+	GXBGMode bgMode = (GXBGMode)((reg_GXS_DB_DISPCNT & REG_GXS_DB_DISPCNT_BGMODE_MASK) >> REG_GXS_DB_DISPCNT_BGMODE_SHIFT);
+	u32 bg = reg_G2S_DB_BG2CNT;
+	u32 blockID = (bg & REG_G2S_DB_BG2CNT_SCREENBASE_MASK) >> REG_G2S_DB_BG2CNT_SCREENBASE_SHIFT;
+
+	switch (bgMode) {
+	case GX_BGMODE_0:
+	case GX_BGMODE_1:
+	case GX_BGMODE_2:
+	case GX_BGMODE_3:
+	case GX_BGMODE_4:
+		return (void *)(HW_DB_BG_VRAM + 0x800 * blockID);
+		break;
+	case GX_BGMODE_5:
+		if (bg & REG_G2S_DB_BG2CNT_COLORMODE_MASK) {
+			return (void *)(HW_DB_BG_VRAM + 0x4000 * blockID);
 		} else {
-			return (void *)(HW_BG_VRAM + offset + base * 0x800);
+			return (void *)(HW_DB_BG_VRAM + 0x800 * blockID);
 		}
-	case 6:
+		break;
+	case GX_BGMODE_6:
 		return NULL;
+		break;
 	default:
+		SDK_INTERNAL_ERROR("unknown BGMODE 0x%x", bgMode);
 		return NULL;
+		break;
+	}
+}
+
+#include <nitro/code32.h>
+
+void *G2_GetBG3ScrPtr (void)
+{
+	GXBGMode bgMode = (GXBGMode)((reg_GX_DISPCNT & REG_GX_DISPCNT_BGMODE_MASK) >> REG_GX_DISPCNT_BGMODE_SHIFT);
+	u32 bg = reg_G2_BG3CNT;
+	int offset = getBGScreenOffset_();
+	u32 blockID = (bg & REG_G2_BG3CNT_SCREENBASE_MASK) >> REG_G2_BG3CNT_SCREENBASE_SHIFT;
+
+	switch (bgMode) {
+	case GX_BGMODE_0:
+	case GX_BGMODE_1:
+	case GX_BGMODE_2:
+		return (void *)(HW_BG_VRAM + offset + 0x800 * blockID);
+		break;
+	case GX_BGMODE_3:
+	case GX_BGMODE_4:
+	case GX_BGMODE_5:
+		if (bg & REG_G2_BG3CNT_COLORMODE_MASK) {
+			return (void *)(HW_BG_VRAM + 0x4000 * blockID);
+		} else {
+			return (void *)(HW_BG_VRAM + offset + 0x800 * blockID);
+		}
+		break;
+	case GX_BGMODE_6:
+		return NULL;
+		break;
+	default:
+		SDK_INTERNAL_ERROR("unknown BGMODE 0x%x", bgMode);
+		return NULL;
+		break;
+	}
+}
+
+#include <nitro/codereset.h>
+
+void *G2S_GetBG3ScrPtr (void)
+{
+	GXBGMode bgMode = (GXBGMode)((reg_GXS_DB_DISPCNT & REG_GXS_DB_DISPCNT_BGMODE_MASK) >> REG_GXS_DB_DISPCNT_BGMODE_SHIFT);
+	u32 bg = reg_G2S_DB_BG3CNT;
+	u32 blockID = (bg & REG_G2S_DB_BG3CNT_SCREENBASE_MASK) >> REG_G2S_DB_BG3CNT_SCREENBASE_SHIFT;
+
+	switch (bgMode) {
+	case GX_BGMODE_0:
+	case GX_BGMODE_1:
+	case GX_BGMODE_2:
+		return (void *)(HW_DB_BG_VRAM + 0x800 * blockID);
+		break;
+	case GX_BGMODE_3:
+	case GX_BGMODE_4:
+	case GX_BGMODE_5:
+		if (bg & REG_G2S_DB_BG3CNT_COLORMODE_MASK) {
+			return (void *)(HW_DB_BG_VRAM + 0x4000 * blockID);
+		} else {
+			return (void *)(HW_DB_BG_VRAM + 0x800 * blockID);
+		}
+		break;
+	case GX_BGMODE_6:
+		return NULL;
+		break;
+	default:
+		SDK_INTERNAL_ERROR("unknown BGMODE 0x%x", bgMode);
+		return NULL;
+		break;
 	}
 }
 
 void * G2_GetBG0CharPtr (void)
 {
-	int base = (reg_G2_BG0CNT & REG_G2_BG0CNT_CHARBASE_MASK) >> REG_G2_BG0CNT_CHARBASE_SHIFT;
-	u32 offset = (reg_GX_DISPCNT & REG_GX_DISPCNT_BGCHAROFFSET_MASK) >> REG_GX_DISPCNT_BGCHAROFFSET_SHIFT;
-
-	return (void *)(HW_BG_VRAM + offset * 0x10000 + base * 0x4000);
+	int baseBlock = 0x4000 * ((reg_G2_BG0CNT & REG_G2_BG0CNT_CHARBASE_MASK) >> REG_G2_BG0CNT_CHARBASE_SHIFT);
+	return (void *)(HW_BG_VRAM + getBGCharOffset_() + baseBlock);
 }
 
 void * G2S_GetBG0CharPtr (void)
 {
-	return (void *)(HW_DB_BG_VRAM
-	                + ((reg_G2S_DB_BG0CNT & REG_G2S_DB_BG0CNT_CHARBASE_MASK)
-	                   >> REG_G2S_DB_BG0CNT_CHARBASE_SHIFT) * 0x4000);
+	int baseBlock = 0x4000 * ((reg_G2S_DB_BG0CNT & REG_G2S_DB_BG0CNT_CHARBASE_MASK) >> REG_G2S_DB_BG0CNT_CHARBASE_SHIFT);
+	return (void *)(HW_DB_BG_VRAM + baseBlock);
 }
 
 void * G2_GetBG1CharPtr (void)
 {
-	int base = (reg_G2_BG1CNT & REG_G2_BG1CNT_CHARBASE_MASK) >> REG_G2_BG1CNT_CHARBASE_SHIFT;
-	u32 offset = (reg_GX_DISPCNT & REG_GX_DISPCNT_BGCHAROFFSET_MASK) >> REG_GX_DISPCNT_BGCHAROFFSET_SHIFT;
-
-	return (void *)(HW_BG_VRAM + offset * 0x10000 + base * 0x4000);
+	int baseBlock = 0x4000 * ((reg_G2_BG1CNT & REG_G2_BG1CNT_CHARBASE_MASK) >> REG_G2_BG1CNT_CHARBASE_SHIFT);
+	return (void *)(HW_BG_VRAM + getBGCharOffset_() + baseBlock);
 }
 
 void * G2S_GetBG1CharPtr (void)
 {
-	return (void *)(HW_DB_BG_VRAM
-	                + ((reg_G2S_DB_BG1CNT & REG_G2S_DB_BG1CNT_CHARBASE_MASK)
-	                   >> REG_G2S_DB_BG1CNT_CHARBASE_SHIFT) * 0x4000);
+	int baseBlock = 0x4000 * ((reg_G2S_DB_BG1CNT & REG_G2S_DB_BG1CNT_CHARBASE_MASK) >> REG_G2S_DB_BG1CNT_CHARBASE_SHIFT);
+	return (void *)(HW_DB_BG_VRAM + baseBlock);
 }
 
 void * G2_GetBG2CharPtr (void)
 {
-	u32 base;
-	u32 offset;
-	int bgmode = (int)((reg_GX_DISPCNT & REG_GX_DISPCNT_BGMODE_MASK) >> REG_GX_DISPCNT_BGMODE_SHIFT);
-	u32 cnt = reg_G2_BG2CNT;
+	GXBGMode bgMode = (GXBGMode)((reg_GX_DISPCNT & REG_GX_DISPCNT_BGMODE_MASK) >> REG_GX_DISPCNT_BGMODE_SHIFT);
+	u32 bg = reg_G2_BG2CNT;
 
-	if (bgmode < 5 || !(cnt & REG_G2_BG2CNT_COLORMODE_MASK)) {
-		base = (cnt & REG_G2_BG2CNT_CHARBASE_MASK) >> REG_G2_BG2CNT_CHARBASE_SHIFT;
-		offset = (reg_GX_DISPCNT & REG_GX_DISPCNT_BGCHAROFFSET_MASK) >> REG_GX_DISPCNT_BGCHAROFFSET_SHIFT;
-
-		return (void *)(HW_BG_VRAM + offset * 0x10000 + base * 0x4000);
+	if (bgMode < 5 || !(bg & REG_G2_BG2CNT_COLORMODE_MASK)) {
+		int offset = getBGCharOffset_();
+		u32 blockID = (bg & REG_G2_BG2CNT_CHARBASE_MASK) >> REG_G2_BG2CNT_CHARBASE_SHIFT;
+		return (void *)(HW_BG_VRAM + offset + 0x4000 * blockID);
+	} else {
+		return NULL;
 	}
+}
 
-	return NULL;
+void * G2S_GetBG2CharPtr (void)
+{
+	GXBGMode bgMode = (GXBGMode)((reg_GXS_DB_DISPCNT & REG_GXS_DB_DISPCNT_BGMODE_MASK) >> REG_GXS_DB_DISPCNT_BGMODE_SHIFT);
+	u32 bg = reg_G2S_DB_BG2CNT;
+
+	if (bgMode < 5 || !(bg & REG_G2S_DB_BG2CNT_COLORMODE_MASK)) {
+		u32 blockID = (bg & REG_G2S_DB_BG2CNT_CHARBASE_MASK) >> REG_G2S_DB_BG2CNT_CHARBASE_SHIFT;
+		return (void *)(HW_DB_BG_VRAM + 0x4000 * blockID);
+	} else {
+		return NULL;
+	}
 }
 
 void * G2_GetBG3CharPtr (void)
 {
-	u32 base;
-	u32 offset;
-	int bgmode = (reg_GX_DISPCNT & REG_GX_DISPCNT_BGMODE_MASK) >> REG_GX_DISPCNT_BGMODE_SHIFT;
-	u16 cnt = reg_G2_BG3CNT;
+	GXBGMode bgMode = (GXBGMode)((reg_GX_DISPCNT & REG_GX_DISPCNT_BGMODE_MASK) >> REG_GX_DISPCNT_BGMODE_SHIFT);
+	u32 bg = reg_G2_BG3CNT;
 
-	if (bgmode < 3 || (bgmode < 6 && (cnt & REG_G2_BG3CNT_COLORMODE_MASK) == 0)) {
-		base = (u32)(cnt & REG_G2_BG3CNT_CHARBASE_MASK) >> REG_G2_BG3CNT_CHARBASE_SHIFT;
-		offset = (reg_GX_DISPCNT & REG_GX_DISPCNT_BGCHAROFFSET_MASK) >> REG_GX_DISPCNT_BGCHAROFFSET_SHIFT;
-
-		return (void *)(HW_BG_VRAM + offset * 0x10000 + base * 0x4000);
+	if (bgMode < 3 || (bgMode < 6 && !(bg & REG_G2_BG2CNT_COLORMODE_MASK))) {
+		u32 blockID = (bg & REG_G2_BG3CNT_CHARBASE_MASK) >> REG_G2_BG3CNT_CHARBASE_SHIFT;
+		int offset = getBGCharOffset_();
+		return (void *)(HW_BG_VRAM + offset + 0x4000 * blockID);
+	} else {
+		return NULL;
 	}
+}
 
-	return NULL;
+void * G2S_GetBG3CharPtr (void)
+{
+	GXBGMode bgMode = (GXBGMode)((reg_GXS_DB_DISPCNT & REG_GXS_DB_DISPCNT_BGMODE_MASK) >> REG_GXS_DB_DISPCNT_BGMODE_SHIFT);
+	u32 bg = reg_G2S_DB_BG3CNT;
+
+	if (bgMode < 3 || (bgMode < 6 && !(bg & REG_G2S_DB_BG2CNT_COLORMODE_MASK))) {
+		u32 blockID = (bg & REG_G2S_DB_BG3CNT_CHARBASE_MASK) >> REG_G2S_DB_BG3CNT_CHARBASE_SHIFT;
+		return (void *)(HW_DB_BG_VRAM + 0x4000 * blockID);
+	} else {
+		return NULL;
+	}
 }

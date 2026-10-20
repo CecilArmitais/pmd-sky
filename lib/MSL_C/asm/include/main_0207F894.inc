@@ -5,10 +5,6 @@
 .public _020B2FBC
 .public cardi_common
 .public CTRDGi_Work
-.public _022BC060
-.public _022BC080
-.public _022BC084
-.public _022BC140
 .public _022BC650
 .public __global_destructor_chain
 .public _f2d

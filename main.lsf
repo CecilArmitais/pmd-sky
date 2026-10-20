@@ -456,7 +456,7 @@ Static main
     Object lib/NitroSDK/os/src/os_emulator.o (.text)
     Object lib/NitroSDK/os/src/os_message.o
     Object lib/NitroSDK/os/src/os_mutex.o
-    Object lib/NitroSDK/os/src/os_cache.o
+    Object lib/NitroSDK/os/src/os_cache.o (.text)
     Object lib/NitroSDK/os/src/os_init.o
     Object lib/NitroSDK/os/src/os_arena.o (.text)
     Object lib/NitroSDK/os/src/os_alloc.o (.text)

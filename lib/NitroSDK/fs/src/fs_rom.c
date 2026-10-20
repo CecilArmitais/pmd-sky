@@ -1,14 +1,7 @@
 #include <nitro.h>
 
-#include <nitro/card/common.h>
-#include <nitro/card/rom.h>
-#include <nitro/card/pullOut.h>
-#include <nitro/mb/mb.h>
-#include <nitro/os/common/spinLock.h>
 #include "../include/util.h"
 #include "../include/rom.h"
-
-extern const char _020B2BB4[];
 
 #if defined(FS_IMPLEMENT)
     static u32 fsi_default_dma_no;
@@ -90,7 +83,7 @@ void FSi_InitRom (u32 default_dma_no)
 	CARD_Init();
 
 	FS_InitArchive(&fsi_arc_rom);
-	(void)FS_RegisterArchiveName(&fsi_arc_rom, _020B2BB4, 3);
+	(void)FS_RegisterArchiveName(&fsi_arc_rom, "rom", 3);
 
 	if (MB_IsMultiBootChild()) {
 		fsi_ovt9.offset = (u32) ~0;
@@ -122,4 +115,37 @@ void FSi_InitRom (u32 default_dma_no)
 
 }
 
+u32 FS_GetDefaultDMA (void)
+{
+	return fsi_default_dma_no;
+}
+
+u32 FS_SetDefaultDMA (u32 dma_no)
+{
+	FS_ASSERT_DMA_CHANNEL(dma_no, fsi_default_dma_no);
+	{
+		OSIntrMode bak_psr = OS_DisableInterrupts();
+		u32 bak_dma_no = fsi_default_dma_no;
+#if defined(FS_IMPLEMENT)
+		BOOL bak_stat = FS_SuspendArchive(&fsi_arc_rom);
+#endif
+		fsi_default_dma_no = dma_no;
+#if defined(FS_IMPLEMENT)
+		if (bak_stat)
+			(void)FS_ResumeArchive(&fsi_arc_rom);
+#endif
+		(void)OS_RestoreInterrupts(bak_psr);
+		return bak_dma_no;
+	}
+}
+
+u32 FS_TryLoadTable (void *p_mem, u32 size)
+{
+	return FS_LoadArchiveTables(&fsi_arc_rom, p_mem, size);
+}
+
+BOOL FS_CreateFileFromRom (FSFile *p_file, u32 offset, u32 size)
+{
+	return FS_OpenFileDirect(p_file, &fsi_arc_rom, offset, offset + size, 0xFFFF);
+}
 #endif

@@ -495,7 +495,8 @@ Static main
     Object lib/NitroSDK/fs/src/fs_command_default.o (.text)
 	Object lib/NitroSDK/fs/src/fs_archive.o (.text)
 	Object lib/NitroSDK/fs/src/fs_file.o (.text)
-	Object lib/NitroSDK/fs/src/fs_rom.o
+	Object lib/NitroSDK/fs/src/fs_rom.o (.text)
+	Object lib/NitroSDK/fs/src/fs_rom.o (.bss)
 	Object lib/NitroSDK/fs/src/fs_overlay.o (.text)
 	Object lib/NitroSDK/spi/src/tp.o (.bss)
 	Object lib/NitroSDK/spi/src/pm.o (.bss)
@@ -555,7 +556,7 @@ Static main
 	Object lib/NitroSDK/os/src/os_irqTable.o (.data)
 	Object lib/NitroSDK/os/src/os_emulator.o (.data)
 	Object lib/NitroSDK/fs/src/fs_command_default.o (.data)
-	Object asm/main_data_020B2BB4.o
+	Object lib/NitroSDK/fs/src/fs_rom.o (.data)
 	Object lib/NitroSDK/fs/src/fs_overlay.o (.data)
 	Object lib/NitroSDK/dgt/src/hash1.o (.data)
 	Object lib/NitroSDK/dgt/src/hash2.o (.data)

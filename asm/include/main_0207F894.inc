@@ -1,6 +1,5 @@
 #pragma once
 .public _02000BC4
-.public _020B2BB4
 .public _020B2ED4
 .public _020B2FBC
 .public cardi_common

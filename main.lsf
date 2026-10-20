@@ -243,7 +243,7 @@ Static main
 	Object asm/main_bss_022B9A08.o
 	Object lib/NitroSDK/snd/src/snd_command.o (.bss)
 	Object lib/NitroSDK/snd/src/snd_alarm.o (.bss)
-	Object asm/main_bss_022BB560.o
+	Object lib/NitroSDK/snd/src/snd_work.o (.bss)
 	Object lib/NitroSDK/pxi/src/pxi_fifo.o (.bss)
 	Object lib/NitroSDK/fs/src/fs_archive.o (.bss)
 	Object lib/NitroSDK/fs/src/fs_file.o (.bss)
@@ -486,7 +486,7 @@ Static main
     Object lib/NitroSDK/snd/src/snd_main.o (.text)
     Object lib/NitroSDK/snd/src/snd_command.o (.text)
     Object lib/NitroSDK/snd/src/snd_alarm.o (.text)
-    Object lib/NitroSDK/snd/src/snd_work.o
+    Object lib/NitroSDK/snd/src/snd_work.o (.text)
     Object lib/NitroSDK/snd/src/snd_util.o (.text)
     Object lib/NitroSDK/snd/src/snd_bank.o
     Object lib/NitroSDK/pxi/src/pxi_init.o

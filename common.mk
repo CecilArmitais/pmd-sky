@@ -173,7 +173,6 @@ ALL_OBJS                  = $(ALL_GAME_OBJS) $(ALL_LIB_OBJS)
 
 $(ALL_LIB_OBJS): DEFINES = $(GLB_DEFINES) -DSDK_4M
 $(BUILD_DIR)/lib/NitroSDK/os/src/os_spinLock.o: DEFINES += -DSP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS
-$(BUILD_DIR)/lib/NitroSDK/card/src/card_rom.o: MWCFLAGS_LIB += -W nopossible
 
 ALL_BUILDDIRS             := $(sort $(ALL_BUILDDIRS) $(foreach obj,$(ALL_OBJS),$(dir $(obj))))
 
@@ -188,6 +187,7 @@ EXCCFLAGS         := -Cpp_exceptions off
 
 MWCFLAGS           = $(DEFINES) -enum min -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -i ./include -i ./include/library -i $(WORK_DIR)/files -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -W all -W pedantic -W noimpl_signedunsigned -W noimplicitconv -W nounusedarg -W nomissingreturn -W error
 MWCFLAGS_LIB       = $(DEFINES) -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -i ./include -i ./include/library -i $(WORK_DIR)/files -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -W all -W pedantic -W noimpl_signedunsigned -W noimplicitconv -W nounusedarg -W nomissingreturn -W error -stdinc
+MWCFLAGS_NITROSDK  = $(DEFINES) -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -i ./include -i ./include/library -i $(WORK_DIR)/files -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -nosyspath -stdinc
 
 MWASFLAGS          = $(DEFINES) -proc $(PROC_S) -gccinc -i . -i ./include -i $(WORK_DIR)/asm/include -i $(WORK_DIR)/files -i $(WORK_DIR)/lib/asm/include -i $(WORK_DIR)/lib/syscall/asm/include -I$(WORK_DIR)/lib/include -DSDK_ASM
 MWLDFLAGS         := -proc $(PROC) -nopic -nopid -interworking -map closure,unused -symtab sort -m _start -msgstyle gcc
@@ -205,7 +205,7 @@ MW_COMPILE_SRC = $(MWCC) $(OPTFLAGS) $(MWCFLAGS) $(SRC_INCLUDE_FLAGS) -i $(PRECO
 OPTFLAGS_LIB_OTHER ?= $(OPTFLAGS_SDK)
 PRECOMPILE_OBJ_LIB_OTHER_DIR = $(if $(filter $(MWCCVER_LIB_OTHER),$(MWCCVER_NITROSDK)),$(PRECOMPILE_OBJ_LIBOTHER_DIR),$(PRECOMPILE_OBJ_DIR))
 MW_COMPILE_LIB = $(MWCC_LIB_OTHER) $(OPTFLAGS_LIB_OTHER) $(MWCFLAGS_LIB) $(SRC_INCLUDE_FLAGS) -i $(PRECOMPILE_OBJ_LIB_OTHER_DIR) -prefix $(PRECOMPILE_OBJ_BASENAME)
-MW_COMPILE_LIB_NITROSDK = $(MWCC_NITROSDK) $(OPTFLAGS_SDK) $(MWCFLAGS_LIB) $(SRC_INCLUDE_FLAGS) -ipa file -i $(PRECOMPILE_OBJ_NITROSDK_DIR) -prefix $(PRECOMPILE_OBJ_BASENAME)
+MW_COMPILE_LIB_NITROSDK = $(MWCC_NITROSDK) $(OPTFLAGS_SDK) $(MWCFLAGS_NITROSDK) $(SRC_INCLUDE_FLAGS) -ipa file -i $(PRECOMPILE_OBJ_NITROSDK_DIR) -prefix $(PRECOMPILE_OBJ_BASENAME)
 MW_COMPILE_NITROSDK_PRECOMPILE = $(MWCC_NITROSDK) $(MWCFLAGS_LIB) $(SRC_INCLUDE_FLAGS)
 MW_COMPILE_SRC_PRECOMPILE = $(MWCC) $(MWCFLAGS) $(SRC_INCLUDE_FLAGS)
 

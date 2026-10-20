@@ -51,8 +51,6 @@ typedef struct DGTHash1Context {
     void DGT_Hash1GetDigest_R(void *digest, DGTHash1Context *ctx);
 #endif
 
-void DGT_Hash1GetDigest(DGTHash1Context *ctx, void *digest);
-
 #if defined(SDK_DGT_HASH2_CODE_SAFE) || defined(SDK_WIN32) || defined(SDK_FROM_TOOL)
     void DGT_Hash2Reset(DGTHash2Context *ctx);
     void DGT_Hash2SetSource(DGTHash2Context *ctx, u8 *input, u32 length);

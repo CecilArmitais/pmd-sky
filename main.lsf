@@ -510,7 +510,8 @@ Static main
 	Object lib/NitroSDK/ctrdg/src/ctrdg_task.o (.bss)
 	Object asm/main_bss_022BC650.o
 	Object lib/NitroSDK/dgt/src/hash1.o (.text)
-	Object lib/NitroSDK/asm/dgt.o
+	Object lib/NitroSDK/dgt/src/hash2.o (.text)
+	Object lib/NitroSDK/asm/dgt_1.o
 	Object lib/NitroSDK/cp/src/cp_context.o
 	Object lib/NitroSDK/spi/src/tp.o (.text)
 	Object lib/NitroSDK/spi/src/pm.o (.text)
@@ -546,7 +547,8 @@ Static main
 	Object lib/NitroSDK/gx/src/gx_load3d.o (.rodata)
 	Object asm/main_rodata_020AE124.o
 	Object lib/NitroSDK/fs/src/fs_overlay.o (.rodata)
-	Object asm/main_rodata_020AEC5C.o
+	Object lib/NitroSDK/dgt/src/hash2.o (.rodata)
+	Object asm/main_rodata_020AECB0.o
 	Object asm/main_rodata_020AFCE4.o
 	Object lib/NitroSDK/gx/src/gx.o (.data)
 	Object lib/NitroSDK/os/src/os_irqTable.o (.data)
@@ -554,7 +556,7 @@ Static main
 	Object asm/main_data_020B2BB0.o
 	Object lib/NitroSDK/fs/src/fs_overlay.o (.data)
 	Object lib/NitroSDK/dgt/src/hash1.o (.data)
-	Object asm/main_data_020B2D84.o
+	Object lib/NitroSDK/dgt/src/hash2.o (.data)
 	Object lib/NitroSDK/rtc/src/convert.o (.data)
 	Object lib/NitroSDK/card/src/card_rom.o (.data)
 	Object asm/main_data_020B2ED4.o

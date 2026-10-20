@@ -1,40 +1,32 @@
 #include <nitro.h>
 
-struct unk_020851AC_50 {
-	volatile u16 field_0x0;
-	volatile u16 field_0x2;
-	volatile u16 field_0x4;
-	volatile u16 field_0x6;
-};
+typedef struct tagAwcSystemGameInfo {
+	volatile u16 parent_type;
+	volatile u16 debug_info;
+	volatile u8 active_channel;
+	volatile u8 child_num;
+	volatile u16 protocol_version;
+} tAwcSystemGameInfo;
 
-struct unk_020851AC {
-	u8 field_0x0[0x3c];
-	u16 field_0x3c;
-	u8 field_0x3e[0x6];
-	u32 field_0x44;
-	u8 field_0x48[0x8];
-	struct unk_020851AC_50 field_0x50;
-};
+BOOL CHT_IsPictochatParent(const WMBssDesc * p_WmBssDesc);
 
-BOOL CHT_IsPictochatParent(const struct unk_020851AC * p);
-
-BOOL CHT_IsPictochatParent (const struct unk_020851AC *p)
+BOOL CHT_IsPictochatParent (const WMBssDesc *p_WmBssDesc)
 {
-	struct unk_020851AC_50 info;
+	tAwcSystemGameInfo info;
 
-	if (p == NULL) {
+	if (p_WmBssDesc == NULL) {
 		return FALSE;
 	}
-	if (p->field_0x3c == 0) {
+	if (p_WmBssDesc->gameInfoLength == 0) {
 		return FALSE;
 	}
 
-	MI_CpuCopy8(&p->field_0x50, &info, 8);
+	MI_CpuCopy8(p_WmBssDesc->gameInfo.userGameInfo, &info, 8);
 	DC_StoreRange(&info, 8);
 
-	if (p->field_0x44 == 0) {
-		if (info.field_0x0 == 0x2348 || info.field_0x0 == 0xBD8A) {
-			if (info.field_0x6 == 4) {
+	if (p_WmBssDesc->gameInfo.ggid == 0) {
+		if (info.parent_type == 0x2348 || info.parent_type == 0xBD8A) {
+			if (info.protocol_version == 4) {
 				return TRUE;
 			}
 		}

@@ -1,5 +1,5 @@
 #include <nitro/os.h>
-//#include <nitro/memorymap.h>
+#include <nitro/memorymap.h>
 
 #ifdef SDK_ARM9
     #include <nitro/cp/context.h>
@@ -9,28 +9,39 @@
 
 asm void OS_InitContext (register OSContext * context, register u32 newpc, register u32 newsp)
 {
-	add r1, r1, #4
-	str r1, [context, #OS_CONTEXT_PC_PLUS4]
-	str newsp, [context, #OS_CONTEXT_SP_SVC]
-	sub newsp, newsp, #HW_SVC_STACK_SIZE
-	tst newsp, #4
-	bne _02079CA0
-	b _02079CA4
-_02079CA0:
-	sub newsp, newsp, #4
-_02079CA4:
-	str newsp, [context, #OS_CONTEXT_SP]
-	ands r1, r1, #1
-	bne _02079CB4
-	b _02079CB8
-_02079CB4:
-	mov r1, #HW_PSR_SYS_MODE|HW_PSR_THUMB_STATE
-_02079CB8:
-	beq _02079CC0
-	b _02079CC4
-_02079CC0:
-	mov r1, #HW_PSR_SYS_MODE|HW_PSR_ARM_STATE
-_02079CC4:
+    add newpc, newpc, #4
+    str newpc, [context, #OS_CONTEXT_PC_PLUS4]
+#ifdef SDK_CONTEXT_HAS_SP_SVC
+    str newsp, [context, #OS_CONTEXT_SP_SVC]
+    sub newsp, newsp, #HW_SVC_STACK_SIZE
+#endif
+    tst newsp, #4
+#ifdef SP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS
+    bne @subne1
+    b @subne2
+@subne1:
+    sub newsp, newsp, #4
+@subne2:
+#else
+    subne newsp, newsp, #4
+#endif
+    str newsp, [context, #OS_CONTEXT_SP]
+    ands r1, newpc, #1
+#ifdef SP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS
+    bne @movne1
+    b @movne2
+@movne1:
+    mov r1, #HW_PSR_SYS_MODE|HW_PSR_THUMB_STATE
+@movne2:
+    beq @moveq1
+    b @moveq2
+@moveq1:
+    mov r1, #HW_PSR_SYS_MODE|HW_PSR_ARM_STATE
+@moveq2:
+#else
+    movne r1, #HW_PSR_SYS_MODE | HW_PSR_THUMB_STATE
+    moveq r1, #HW_PSR_SYS_MODE | HW_PSR_ARM_STATE
+#endif
     str r1, [context, #OS_CONTEXT_CPSR]
     mov r1, #0
     str r1, [context, #OS_CONTEXT_R0]
@@ -47,9 +58,7 @@ _02079CC4:
     str r1, [context, #OS_CONTEXT_R11]
     str r1, [context, #OS_CONTEXT_R12]
     str r1, [context, #OS_CONTEXT_LR]
-
-	bx lr
-
+    bx lr
 }
 
 #if defined(SDK_TCM_APPLY) && defined(SDK_ARM9)
@@ -118,25 +127,25 @@ asm void OS_LoadContext (register OSContext * context)
 
 #include <nitro/codereset.h>
 
-// void OS_DumpContext (OSContext * context)
-// {
-// #ifndef SDK_FINALROM
-//     s32 i;
-//
-//     OS_Printf("context=%08x\n", context);
-//     if (context) {
-//         OS_Printf("CPSR  %08x\n", context->cpsr);
-//         for (i = 0; i < 13; i++) {
-//             OS_Printf("R%02d   %08x\n", i, context->r[i]);
-//         }
-//         OS_Printf("SP    %08x\n", context->sp);
-//         OS_Printf("LR    %08x\n", context->lr);
-//         OS_Printf("PC+4  %08x\n", context->pc_plus4);
-// #ifdef  SDK_CONTEXT_HAS_SP_SVC
-//         OS_Printf("SPsvc %08x\n", context->sp_svc);
-// #endif
-//     }
-// #else
-//     (void)context;
-// #endif
-// }
+void OS_DumpContext (OSContext * context)
+{
+#ifndef SDK_FINALROM
+    s32 i;
+
+    OS_Printf("context=%08x\n", context);
+    if (context) {
+        OS_Printf("CPSR  %08x\n", context->cpsr);
+        for (i = 0; i < 13; i++) {
+            OS_Printf("R%02d   %08x\n", i, context->r[i]);
+        }
+        OS_Printf("SP    %08x\n", context->sp);
+        OS_Printf("LR    %08x\n", context->lr);
+        OS_Printf("PC+4  %08x\n", context->pc_plus4);
+#ifdef  SDK_CONTEXT_HAS_SP_SVC
+        OS_Printf("SPsvc %08x\n", context->sp_svc);
+#endif
+    }
+#else
+    (void)context;
+#endif
+}

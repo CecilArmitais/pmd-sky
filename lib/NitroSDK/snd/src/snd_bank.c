@@ -1,9 +1,28 @@
-#include <nitro.h>
+#include <nitro/snd/common/bank.h>
 
-#ifdef _MSC_VER
-    #pragma warning(disable : 4018)
-    #pragma warning(disable : 4311)
-    #pragma warning(disable : 4312)
+#ifndef SDK_FROM_TOOL
+    #include <nitro/misc.h>
+    #include <nitro/mi.h>
+    #include <nitro/snd/common/main.h>
+#else
+    #define SDK_ASSERT(exp)                     ((void) 0)
+    #define SDK_NULL_ASSERT(exp)                ((void) 0)
+    #define SDK_MINMAX_ASSERT(exp, min, max)    ((void) 0)
+    #define SNDi_LockMutex()                    ((void) 0)
+    #define SNDi_UnlockMutex()                  ((void) 0)
+
+    static u8 MI_ReadByte (const void * address)
+    {
+        return *(u8 *)address;
+    }
+
+    #define HW_MAIN_MEM             0x02000000
+
+    #ifdef _MSC_VER
+        #pragma warning(disable : 4018)
+        #pragma warning(disable : 4311)
+        #pragma warning(disable : 4312)
+    #endif
 #endif
 
 static const SNDWaveData * GetWaveData(const SNDBankData * bank, int waveArcNo, int waveIndex);
@@ -135,167 +154,167 @@ void SND_DestroyWaveArc (SNDWaveArc * waveArc)
     SNDi_UnlockMutex();
 }
 
-// BOOL Snd_ReadInstData (const SNDBankData * bank, int prgNo, int key, SNDInstData * inst)
-// {
-//     u32 instOffset;
-//
-//     SDK_NULL_ASSERT(bank);
-//     SDK_NULL_ASSERT(inst);
-//
-//     if (prgNo < 0)
-//         return FALSE;
-//
-// #ifdef SDK_FROM_TOOL
-//     if (bank->fileHeader.signature[0] == 'S' &&
-//         bank->fileHeader.signature[1] == 'B' &&
-//         bank->fileHeader.signature[2] == 'C' && bank->fileHeader.signature[3] == 'B') {
-//         const SNDBankDataCallback * bankcb = (const SNDBankDataCallback *)bank;
-//         return bankcb->readInstDataFunc(bankcb, prgNo, key, inst);
-//     }
-// #endif
-//
-//     Sndi_LockMutex();
-//
-//     if (prgNo >= bank->instCount) {
-//         Sndi_UnlockMutex();
-//         return FALSE;
-//     }
-//
-//     instOffset = bank->instOffset[prgNo];
-//     inst->type = (u8)(instOffset & 0xff);
-//     instOffset >>= 8;
-//
-//     switch (inst->type) {
-//     case SND_INST_PCM:
-//     case SND_INST_PSG:
-//     case SND_INST_NOISE:
-//     case SND_INST_DIRECTPCM:
-//     case SND_INST_NULL:
-//     {
-//         const SNDInstParam * param = (const SNDInstParam *)((u8 *)bank + instOffset);
-//
-//         inst->param = *param;
-//         break;
-//     }
-//     case SND_INST_DRUM_SET:
-//     {
-//         const SNDDrumSet * drumSet = (const SNDDrumSet *)((u8 *)bank + instOffset);
-//         u8 min = MI_ReadByte(&drumSet->min);
-//         u8 max = MI_ReadByte(&drumSet->max);
-//
-//         if (key < min || key > max) {
-//             Sndi_UnlockMutex();
-//             return FALSE;
-//         }
-//
-//         *inst = drumSet->instOffset[key - min];
-//         break;
-//     }
-//     case SND_INST_KEY_SPLIT:
-//     {
-//         int index = 0;
-//         const SNDKeySplit * keySplit = (const SNDKeySplit *)((u8 *)bank + instOffset);
-//
-//         while (key > MI_ReadByte(&keySplit->key[index])) {
-//             index++;
-//             if (index >= SND_INST_KEYSPLIT_MAX) {
-//                 Sndi_UnlockMutex();
-//                 return FALSE;
-//             }
-//         }
-//
-//         *inst = keySplit->instOffset[index];
-//         break;
-//     }
-//     case SND_INST_INVALID:
-//     default:
-//         Sndi_UnlockMutex();
-//         return FALSE;
-//     }
-//
-//     Sndi_UnlockMutex();
-//     return TRUE;
-// }
+BOOL SND_ReadInstData (const SNDBankData * bank, int prgNo, int key, SNDInstData * inst)
+{
+    u32 instOffset;
 
-// BOOL Snd_WriteInstData (SNDBankData * bank, int prgNo, int key, const struct SNDInstData * inst)
-// {
-//     u32 instOffset;
-//     u8 type;
-//
-//     SDK_NULL_ASSERT(bank);
-//     SDK_NULL_ASSERT(inst);
-//
-//     if (prgNo < 0)
-//         return FALSE;
-//
-//     Sndi_LockMutex();
-//
-//     if (prgNo >= bank->instCount) {
-//         Sndi_UnlockMutex();
-//         return FALSE;
-//     }
-//
-//     instOffset = bank->instOffset[prgNo];
-//     type = (u8)(instOffset & 0xff);
-//     instOffset >>= 8;
-//
-//     switch (type) {
-//     case SND_INST_PCM:
-//     case SND_INST_PSG:
-//     case SND_INST_NOISE:
-//     case SND_INST_DIRECTPCM:
-//     case SND_INST_NULL:
-//     {
-//         SNDInstParam * param = (SNDInstParam *)((u8 *)bank + instOffset);
-//
-//         bank->instOffset[prgNo] = (instOffset << 8) | inst->type;
-//         *param = inst->param;
-//         break;
-//     }
-//     case SND_INST_DRUM_SET:
-//     {
-//         SNDDrumSet * drumSet = (SNDDrumSet *)((u8 *)bank + instOffset);
-//         u8 min = MI_ReadByte(&drumSet->min);
-//         u8 max = MI_ReadByte(&drumSet->max);
-//
-//         if (key < min || key > max) {
-//             Sndi_UnlockMutex();
-//             return FALSE;
-//         }
-//
-//         drumSet->instOffset[key - min] = *inst;
-//         break;
-//     }
-//     case SND_INST_KEY_SPLIT:
-//     {
-//         int index = 0;
-//         SNDKeySplit * keySplit = (SNDKeySplit *)((u8 *)bank + instOffset);
-//
-//         while (key > MI_ReadByte(&keySplit->key[index])) {
-//             index++;
-//             if (index >= SND_INST_KEYSPLIT_MAX) {
-//                 Sndi_UnlockMutex();
-//                 return FALSE;
-//             }
-//         }
-//
-//         keySplit->instOffset[index] = *inst;
-//         break;
-//     }
-//     case SND_INST_INVALID:
-//     default:
-//         Sndi_UnlockMutex();
-//         return FALSE;
-//     }
-//
-//     Sndi_UnlockMutex();
-//
-// #ifdef SDK_ARM9
-//     DC_StoreRange(bank, bank->fileHeader.fileSize);
-// #endif
-//
-//     return TRUE;
-// }
+    SDK_NULL_ASSERT(bank);
+    SDK_NULL_ASSERT(inst);
+
+    if (prgNo < 0)
+        return FALSE;
+
+#ifdef SDK_FROM_TOOL
+    if (bank->fileHeader.signature[0] == 'S' &&
+        bank->fileHeader.signature[1] == 'B' &&
+        bank->fileHeader.signature[2] == 'C' && bank->fileHeader.signature[3] == 'B') {
+        const SNDBankDataCallback * bankcb = (const SNDBankDataCallback *)bank;
+        return bankcb->readInstDataFunc(bankcb, prgNo, key, inst);
+    }
+#endif
+
+    SNDi_LockMutex();
+
+    if (prgNo >= bank->instCount) {
+        SNDi_UnlockMutex();
+        return FALSE;
+    }
+
+    instOffset = bank->instOffset[prgNo];
+    inst->type = (u8)(instOffset & 0xff);
+    instOffset >>= 8;
+
+    switch (inst->type) {
+    case SND_INST_PCM:
+    case SND_INST_PSG:
+    case SND_INST_NOISE:
+    case SND_INST_DIRECTPCM:
+    case SND_INST_NULL:
+    {
+        const SNDInstParam * param = (const SNDInstParam *)((u8 *)bank + instOffset);
+
+        inst->param = *param;
+        break;
+    }
+    case SND_INST_DRUM_SET:
+    {
+        const SNDDrumSet * drumSet = (const SNDDrumSet *)((u8 *)bank + instOffset);
+        u8 min = MI_ReadByte(&drumSet->min);
+        u8 max = MI_ReadByte(&drumSet->max);
+
+        if (key < min || key > max) {
+            SNDi_UnlockMutex();
+            return FALSE;
+        }
+
+        *inst = drumSet->instOffset[key - min];
+        break;
+    }
+    case SND_INST_KEY_SPLIT:
+    {
+        int index = 0;
+        const SNDKeySplit * keySplit = (const SNDKeySplit *)((u8 *)bank + instOffset);
+
+        while (key > MI_ReadByte(&keySplit->key[index])) {
+            index++;
+            if (index >= SND_INST_KEYSPLIT_MAX) {
+                SNDi_UnlockMutex();
+                return FALSE;
+            }
+        }
+
+        *inst = keySplit->instOffset[index];
+        break;
+    }
+    case SND_INST_INVALID:
+    default:
+        SNDi_UnlockMutex();
+        return FALSE;
+    }
+
+    SNDi_UnlockMutex();
+    return TRUE;
+}
+
+BOOL SND_WriteInstData (SNDBankData * bank, int prgNo, int key, const struct SNDInstData * inst)
+{
+    u32 instOffset;
+    u8 type;
+
+    SDK_NULL_ASSERT(bank);
+    SDK_NULL_ASSERT(inst);
+
+    if (prgNo < 0)
+        return FALSE;
+
+    SNDi_LockMutex();
+
+    if (prgNo >= bank->instCount) {
+        SNDi_UnlockMutex();
+        return FALSE;
+    }
+
+    instOffset = bank->instOffset[prgNo];
+    type = (u8)(instOffset & 0xff);
+    instOffset >>= 8;
+
+    switch (type) {
+    case SND_INST_PCM:
+    case SND_INST_PSG:
+    case SND_INST_NOISE:
+    case SND_INST_DIRECTPCM:
+    case SND_INST_NULL:
+    {
+        SNDInstParam * param = (SNDInstParam *)((u8 *)bank + instOffset);
+
+        bank->instOffset[prgNo] = (instOffset << 8) | inst->type;
+        *param = inst->param;
+        break;
+    }
+    case SND_INST_DRUM_SET:
+    {
+        SNDDrumSet * drumSet = (SNDDrumSet *)((u8 *)bank + instOffset);
+        u8 min = MI_ReadByte(&drumSet->min);
+        u8 max = MI_ReadByte(&drumSet->max);
+
+        if (key < min || key > max) {
+            SNDi_UnlockMutex();
+            return FALSE;
+        }
+
+        drumSet->instOffset[key - min] = *inst;
+        break;
+    }
+    case SND_INST_KEY_SPLIT:
+    {
+        int index = 0;
+        SNDKeySplit * keySplit = (SNDKeySplit *)((u8 *)bank + instOffset);
+
+        while (key > MI_ReadByte(&keySplit->key[index])) {
+            index++;
+            if (index >= SND_INST_KEYSPLIT_MAX) {
+                SNDi_UnlockMutex();
+                return FALSE;
+            }
+        }
+
+        keySplit->instOffset[index] = *inst;
+        break;
+    }
+    case SND_INST_INVALID:
+    default:
+        SNDi_UnlockMutex();
+        return FALSE;
+    }
+
+    SNDi_UnlockMutex();
+
+#ifdef SDK_ARM9
+    DC_StoreRange(bank, bank->fileHeader.fileSize);
+#endif
+
+    return TRUE;
+}
 
 SNDInstPos SND_GetFirstInstDataPos (const SNDBankData * bank)
 {
@@ -442,16 +461,16 @@ BOOL SND_NoteOn (SNDExChannel * ch_p, int key, int velocity, s32 length, const S
         }
 
         if (wave_data != NULL) {
-            result = Snd_StartExChannelPcm(ch_p, &wave_data->param, wave_data->samples, length);
+            result = SND_StartExChannelPcm(ch_p, &wave_data->param, wave_data->samples, length);
         } else {
             result = FALSE;
         }
         break;
     case SND_INST_PSG:
-        result = Snd_StartExChannelPsg(ch_p, (SNDDuty)inst->param.wave[0], length);
+        result = SND_StartExChannelPsg(ch_p, (SNDDuty)inst->param.wave[0], length);
         break;
     case SND_INST_NOISE:
-        result = Snd_StartExChannelNoise(ch_p, length);
+        result = SND_StartExChannelNoise(ch_p, length);
         break;
     default:
         result = FALSE;
@@ -465,10 +484,10 @@ BOOL SND_NoteOn (SNDExChannel * ch_p, int key, int velocity, s32 length, const S
     ch_p->original_key = inst->param.original_key;
     ch_p->velocity = (u8)velocity;
 
-    Snd_SetExChannelAttack(ch_p, inst->param.attack);
-    Snd_SetExChannelDecay(ch_p, inst->param.decay);
-    Snd_SetExChannelSustain(ch_p, inst->param.sustain);
-    Snd_SetExChannelRelease(ch_p, release);
+    SND_SetExChannelAttack(ch_p, inst->param.attack);
+    SND_SetExChannelDecay(ch_p, inst->param.decay);
+    SND_SetExChannelSustain(ch_p, inst->param.sustain);
+    SND_SetExChannelRelease(ch_p, release);
 
     ch_p->init_pan = (s8)(inst->param.pan - 64);
 

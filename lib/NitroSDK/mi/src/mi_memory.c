@@ -114,42 +114,42 @@ asm void MIi_CpuCopy16 (register const void * srcp, register void * destp, regis
     bx lr
 }
 
-// asm void MIi_CpuSend16 (register const void * srcp, register volatile void * destp, register u32 size)
-// {
-//     mov r12, #0
-// @11:
-//     cmp r12, r2
-// #ifndef CW_BUG_FOR_LDRH_AND_STRH
-//     #ifdef SP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS
-//         blt @ldrlth1
-//         b @ldrlth2
-// @ldrlth1:
-//         ldrh  r3, [r0, r12]
-// @ldrlth2:
-//     #else
-//         ldrlth r3, [r0, r12]
-//     #endif
-// #else
-//     dcd 0xb19030bc
-// #endif
-// #ifdef SP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS
-//     blt @strlth1
-//     b @strlth2
-// @strlth1:
-//     strh r3, [r1, #0]
-// @strlth2:
-//     blt @addlt1
-//     b @addlt2
-// @addlt1:
-//     add r12, r12, #2
-// @addlt2:
-// #else
-//     strlth r3, [r1, #0]
-//     addlt r12, r12, #2
-// #endif
-//     blt @11
-//     bx lr
-// }
+asm void MIi_CpuSend16 (register const void * srcp, register volatile void * destp, register u32 size)
+{
+    mov r12, #0
+@11:
+    cmp r12, r2
+#ifndef CW_BUG_FOR_LDRH_AND_STRH
+    #ifdef SP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS
+        blt @ldrlth1
+        b @ldrlth2
+@ldrlth1:
+        ldrh  r3, [r0, r12]
+@ldrlth2:
+    #else
+        ldrlth r3, [r0, r12]
+    #endif
+#else
+    dcd 0xb19030bc
+#endif
+#ifdef SP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS
+    blt @strlth1
+    b @strlth2
+@strlth1:
+    strh r3, [r1, #0]
+@strlth2:
+    blt @addlt1
+    b @addlt2
+@addlt1:
+    add r12, r12, #2
+@addlt2:
+#else
+    strlth r3, [r1, #0]
+    addlt r12, r12, #2
+#endif
+    blt @11
+    bx lr
+}
 
 asm void MIi_CpuClear32 (register u32 data, register void * destp, register u32 size)
 {
@@ -193,29 +193,29 @@ asm void MIi_CpuCopy32 (register const void * srcp, register void * destp, regis
     bx lr
 }
 
-// asm void MIi_CpuSend32 (register const void * srcp, volatile void * destp, u32 size)
-// {
-//     add r12, r0, r2
-// @31:
-//     cmp r0, r12
-// #ifdef SP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS
-//     blt @ldmltia1
-//     b @ldmltia2
-// @ldmltia1:
-//     ldmia r0!, {r2}
-// @ldmltia2:
-//     blt @strlt1
-//     b @strlt2
-// @strlt1:
-//     str r2, [r1]
-// @strlt2:
-// #else
-//     ldmltia r0 !, {r2}
-//     strlt r2, [r1]
-// #endif
-//     blt @31
-//     bx lr
-// }
+asm void MIi_CpuSend32 (register const void * srcp, volatile void * destp, u32 size)
+{
+    add r12, r0, r2
+@31:
+    cmp r0, r12
+#ifdef SP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS
+    blt @ldmltia1
+    b @ldmltia2
+@ldmltia1:
+    ldmia r0!, {r2}
+@ldmltia2:
+    blt @strlt1
+    b @strlt2
+@strlt1:
+    str r2, [r1]
+@strlt2:
+#else
+    ldmltia r0 !, {r2}
+    strlt r2, [r1]
+#endif
+    blt @31
+    bx lr
+}
 
 asm void MIi_CpuClearFast (register u32 data, register void * destp, register u32 size)
 {
@@ -304,88 +304,88 @@ asm void MIi_CpuCopyFast (register const void * srcp, register void * destp, reg
     bx lr
 }
 
-// asm void MI_Copy16B (register const void * pSrc, register void * pDest)
-// {
-//     ldmia r0 !, {r2, r3, r12}
-//     stmia r1 !, {r2, r3, r12}
-//     ldmia r0 !, {r2}
-//     stmia r1 !, {r2}
-//
-//     bx lr
-// }
-//
-// asm void MI_Copy32B (register const void * pSrc, register void * pDest)
-// {
-//     ldmia r0 !, {r2, r3, r12}
-//     stmia r1 !, {r2, r3, r12}
-//     ldmia r0 !, {r2, r3, r12}
-//     stmia r1 !, {r2, r3, r12}
-//     ldmia r0 !, {r2, r3}
-//     stmia r1 !, {r2, r3}
-//     bx lr
-// }
-//
-// asm void MI_Copy36B (register const void * pSrc, register void * pDest)
-// {
-//     ldmia r0 !, {r2, r3, r12}
-//     stmia r1 !, {r2, r3, r12}
-//     ldmia r0 !, {r2, r3, r12}
-//     stmia r1 !, {r2, r3, r12}
-//     ldmia r0 !, {r2, r3, r12}
-//     stmia r1 !, {r2, r3, r12}
-//     bx lr
-// }
-//
-// asm void MI_Copy48B (register const void * pSrc, register void * pDest)
-// {
-//     ldmia r0 !, {r2, r3, r12}
-//     stmia r1 !, {r2, r3, r12}
-//     ldmia r0 !, {r2, r3, r12}
-//     stmia r1 !, {r2, r3, r12}
-//     ldmia r0 !, {r2, r3, r12}
-//     stmia r1 !, {r2, r3, r12}
-//     ldmia r0 !, {r2, r3, r12}
-//     stmia r1 !, {r2, r3, r12}
-//     bx lr
-// }
-//
-// asm void MI_Copy64B (register const void * pSrc, register void * pDest)
-// {
-//     ldmia r0 !, {r2, r3, r12}
-//     stmia r1 !, {r2, r3, r12}
-//     ldmia r0 !, {r2, r3, r12}
-//     stmia r1 !, {r2, r3, r12}
-//     ldmia r0 !, {r2, r3, r12}
-//     stmia r1 !, {r2, r3, r12}
-//     ldmia r0 !, {r2, r3, r12}
-//     stmia r1 !, {r2, r3, r12}
-//     ldmia r0, {r0, r2, r3, r12}
-//     stmia r1 !, {r0, r2, r3, r12}
-//     bx lr
-// }
-//
-// asm void MI_Copy128B (register const void * pSrc, register void * pDest)
-// {
-//     stmfd sp !, {r4}
-//     ldmia r0 !, {r2, r3, r4, r12}
-//     stmia r1 !, {r2, r3, r4, r12}
-//     ldmia r0 !, {r2, r3, r4, r12}
-//     stmia r1 !, {r2, r3, r4, r12}
-//     ldmia r0 !, {r2, r3, r4, r12}
-//     stmia r1 !, {r2, r3, r4, r12}
-//     ldmia r0 !, {r2, r3, r4, r12}
-//     stmia r1 !, {r2, r3, r4, r12}
-//     ldmia r0 !, {r2, r3, r4, r12}
-//     stmia r1 !, {r2, r3, r4, r12}
-//     ldmia r0 !, {r2, r3, r4, r12}
-//     stmia r1 !, {r2, r3, r4, r12}
-//     ldmia r0 !, {r2, r3, r4, r12}
-//     stmia r1 !, {r2, r3, r4, r12}
-//     ldmia r0 !, {r2, r3, r4, r12}
-//     stmia r1 !, {r2, r3, r4, r12}
-//     ldmfd sp !, {r4}
-//     bx lr
-// }
+asm void MI_Copy16B (register const void * pSrc, register void * pDest)
+{
+    ldmia r0 !, {r2, r3, r12}
+    stmia r1 !, {r2, r3, r12}
+    ldmia r0 !, {r2}
+    stmia r1 !, {r2}
+
+    bx lr
+}
+
+asm void MI_Copy32B (register const void * pSrc, register void * pDest)
+{
+    ldmia r0 !, {r2, r3, r12}
+    stmia r1 !, {r2, r3, r12}
+    ldmia r0 !, {r2, r3, r12}
+    stmia r1 !, {r2, r3, r12}
+    ldmia r0 !, {r2, r3}
+    stmia r1 !, {r2, r3}
+    bx lr
+}
+
+asm void MI_Copy36B (register const void * pSrc, register void * pDest)
+{
+    ldmia r0 !, {r2, r3, r12}
+    stmia r1 !, {r2, r3, r12}
+    ldmia r0 !, {r2, r3, r12}
+    stmia r1 !, {r2, r3, r12}
+    ldmia r0 !, {r2, r3, r12}
+    stmia r1 !, {r2, r3, r12}
+    bx lr
+}
+
+asm void MI_Copy48B (register const void * pSrc, register void * pDest)
+{
+    ldmia r0 !, {r2, r3, r12}
+    stmia r1 !, {r2, r3, r12}
+    ldmia r0 !, {r2, r3, r12}
+    stmia r1 !, {r2, r3, r12}
+    ldmia r0 !, {r2, r3, r12}
+    stmia r1 !, {r2, r3, r12}
+    ldmia r0 !, {r2, r3, r12}
+    stmia r1 !, {r2, r3, r12}
+    bx lr
+}
+
+asm void MI_Copy64B (register const void * pSrc, register void * pDest)
+{
+    ldmia r0 !, {r2, r3, r12}
+    stmia r1 !, {r2, r3, r12}
+    ldmia r0 !, {r2, r3, r12}
+    stmia r1 !, {r2, r3, r12}
+    ldmia r0 !, {r2, r3, r12}
+    stmia r1 !, {r2, r3, r12}
+    ldmia r0 !, {r2, r3, r12}
+    stmia r1 !, {r2, r3, r12}
+    ldmia r0, {r0, r2, r3, r12}
+    stmia r1 !, {r0, r2, r3, r12}
+    bx lr
+}
+
+asm void MI_Copy128B (register const void * pSrc, register void * pDest)
+{
+    stmfd sp !, {r4}
+    ldmia r0 !, {r2, r3, r4, r12}
+    stmia r1 !, {r2, r3, r4, r12}
+    ldmia r0 !, {r2, r3, r4, r12}
+    stmia r1 !, {r2, r3, r4, r12}
+    ldmia r0 !, {r2, r3, r4, r12}
+    stmia r1 !, {r2, r3, r4, r12}
+    ldmia r0 !, {r2, r3, r4, r12}
+    stmia r1 !, {r2, r3, r4, r12}
+    ldmia r0 !, {r2, r3, r4, r12}
+    stmia r1 !, {r2, r3, r4, r12}
+    ldmia r0 !, {r2, r3, r4, r12}
+    stmia r1 !, {r2, r3, r4, r12}
+    ldmia r0 !, {r2, r3, r4, r12}
+    stmia r1 !, {r2, r3, r4, r12}
+    ldmia r0 !, {r2, r3, r4, r12}
+    stmia r1 !, {r2, r3, r4, r12}
+    ldmfd sp !, {r4}
+    bx lr
+}
 
 #ifdef SDK_SMALL_BUILD
     asm void MI_CpuFill8 (register void * dstp, register u8 data, register u32 size)
@@ -758,54 +758,54 @@ asm void MIi_CpuCopyFast (register const void * srcp, register void * destp, reg
 #endif
 
 #include <nitro/codereset.h>
-//#include <nitro/code16.h>
+#include <nitro/code16.h>
 
-// asm void MI_Zero32B (register void * pDest)
-// {
-//     mov r1, #0
-//     mov r2, #0
-//     stmia r0 !, {r1, r2}
-//     mov r3, #0
-//     stmia r0 !, {r1, r2, r3}
-//     stmia r0 !, {r1, r2, r3}
-//     bx lr
-// }
-//
-// asm void MI_Zero36B (register void * pDest)
-// {
-//     mov r1, #0
-//     mov r2, #0
-//     mov r3, #0
-//     stmia r0 !, {r1, r2, r3}
-//     stmia r0 !, {r1, r2, r3}
-//     stmia r0 !, {r1, r2, r3}
-//     bx lr
-// }
-//
-// asm void MI_Zero48B (register void * pDest)
-// {
-//     mov r1, #0
-//     mov r2, #0
-//     mov r3, #0
-//     stmia r0 !, {r1, r2, r3}
-//     stmia r0 !, {r1, r2, r3}
-//     stmia r0 !, {r1, r2, r3}
-//     stmia r0 !, {r1, r2, r3}
-//     bx lr
-// }
-//
-// asm void MI_Zero64B (register void * pDest)
-// {
-//     mov r1, #0
-//     mov r2, #0
-//     stmia r0 !, {r1, r2}
-//     mov r3, #0
-//     stmia r0 !, {r1, r2}
-//     stmia r0 !, {r1, r2, r3}
-//     stmia r0 !, {r1, r2, r3}
-//     stmia r0 !, {r1, r2, r3}
-//     stmia r0 !, {r1, r2, r3}
-//     bx lr
-// }
-//
-// #include <nitro/codereset.h>
+asm void MI_Zero32B (register void * pDest)
+{
+    mov r1, #0
+    mov r2, #0
+    stmia r0 !, {r1, r2}
+    mov r3, #0
+    stmia r0 !, {r1, r2, r3}
+    stmia r0 !, {r1, r2, r3}
+    bx lr
+}
+
+asm void MI_Zero36B (register void * pDest)
+{
+    mov r1, #0
+    mov r2, #0
+    mov r3, #0
+    stmia r0 !, {r1, r2, r3}
+    stmia r0 !, {r1, r2, r3}
+    stmia r0 !, {r1, r2, r3}
+    bx lr
+}
+
+asm void MI_Zero48B (register void * pDest)
+{
+    mov r1, #0
+    mov r2, #0
+    mov r3, #0
+    stmia r0 !, {r1, r2, r3}
+    stmia r0 !, {r1, r2, r3}
+    stmia r0 !, {r1, r2, r3}
+    stmia r0 !, {r1, r2, r3}
+    bx lr
+}
+
+asm void MI_Zero64B (register void * pDest)
+{
+    mov r1, #0
+    mov r2, #0
+    stmia r0 !, {r1, r2}
+    mov r3, #0
+    stmia r0 !, {r1, r2}
+    stmia r0 !, {r1, r2, r3}
+    stmia r0 !, {r1, r2, r3}
+    stmia r0 !, {r1, r2, r3}
+    stmia r0 !, {r1, r2, r3}
+    bx lr
+}
+
+#include <nitro/codereset.h>

@@ -520,7 +520,7 @@ Static main
 	Object lib/NitroSDK/rtc/src/internal.o
 	Object lib/NitroSDK/rtc/src/convert.o (.text)
 	Object lib/NitroSDK/card/src/card_common.o (.text)
-	Object lib/NitroSDK/asm/card_spi.o
+	Object lib/NitroSDK/card/src/card_spi.o (.text)
 	Object lib/NitroSDK/card/src/card_backup.o (.text)
 	Object lib/asm/crt0_version.o
 	Object lib/NitroSDK/card/src/card_rom.o (.text)

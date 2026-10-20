@@ -1,10 +1,1 @@
 #pragma once
-.public FSi_CloseFileCommand
-.public FSi_FindPathCommand
-.public FSi_GetPathCommand
-.public FSi_OpenFileDirectCommand
-.public FSi_OpenFileFastCommand
-.public FSi_ReadDirCommand
-.public FSi_ReadFileCommand
-.public FSi_SeekDirCommand
-.public FSi_WriteFileCommand

@@ -3,8 +3,6 @@
 #include "../include/util.h"
 #include "../include/command.h"
 
-extern const char _020B2BB0[];
-
 #if defined(FS_IMPLEMENT)
 
 typedef struct {
@@ -12,15 +10,25 @@ typedef struct {
 	u32 pos;
 } FSiSyncReadParam;
 
-FSResult FSi_ReadFileCommand(FSFile *p_file);
-FSResult FSi_WriteFileCommand(FSFile *p_file);
-FSResult FSi_SeekDirCommand(FSFile *p_dir);
-FSResult FSi_ReadDirCommand(FSFile *p_dir);
-FSResult FSi_FindPathCommand(FSFile *p_dir);
-FSResult FSi_GetPathCommand(FSFile *p_file);
-FSResult FSi_OpenFileFastCommand(FSFile *p_file);
+static FSResult FSi_ReadFileCommand(FSFile *p_file);
+static FSResult FSi_WriteFileCommand(FSFile *p_file);
+static FSResult FSi_SeekDirCommand(FSFile *p_dir);
+static FSResult FSi_ReadDirCommand(FSFile *p_dir);
+static FSResult FSi_FindPathCommand(FSFile *p_dir);
+static FSResult FSi_GetPathCommand(FSFile *p_file);
+static FSResult FSi_OpenFileFastCommand(FSFile *p_file);
 static FSResult FSi_OpenFileDirectCommand(FSFile *p_file);
 static FSResult FSi_CloseFileCommand(FSFile *p_file);
+
+FSResult (*const (fsi_default_command[]))(FSFile *) = {
+	FSi_ReadFileCommand,
+	FSi_WriteFileCommand,
+	FSi_SeekDirCommand,
+	FSi_ReadDirCommand,
+	FSi_FindPathCommand,
+	FSi_GetPathCommand,
+	FSi_OpenFileFastCommand, FSi_OpenFileDirectCommand, FSi_CloseFileCommand,
+};
 
 int FSi_StrNICmp (const char *str1, const char *str2, u32 len)
 {
@@ -85,7 +93,7 @@ static void FSi_SeekDirDirect (FSFile *p_dir, u32 id)
 	(void)FSi_TranslateCommand(p_dir, FS_COMMAND_SEEKDIR);
 }
 
-FSResult FSi_ReadFileCommand (FSFile *p_file)
+static FSResult FSi_ReadFileCommand (FSFile *p_file)
 {
 	FSArchive *const p_arc = p_file->arc;
 	const u32 pos = p_file->prop.file.pos;
@@ -96,7 +104,7 @@ FSResult FSi_ReadFileCommand (FSFile *p_file)
 	return (*p_arc->read_func)(p_arc, dst, pos, len);
 }
 
-FSResult FSi_WriteFileCommand (FSFile *p_file)
+static FSResult FSi_WriteFileCommand (FSFile *p_file)
 {
 	FSArchive *const p_arc = p_file->arc;
 	const u32 pos = p_file->prop.file.pos;
@@ -107,7 +115,7 @@ FSResult FSi_WriteFileCommand (FSFile *p_file)
 	return (*p_arc->write_func)(p_arc, src, pos, len);
 }
 
-FSResult FSi_SeekDirCommand (FSFile *p_dir)
+static FSResult FSi_SeekDirCommand (FSFile *p_dir)
 {
 	FSResult result;
 	FSArchive *const p_arc = p_dir->arc;
@@ -133,7 +141,7 @@ FSResult FSi_SeekDirCommand (FSFile *p_dir)
 	return result;
 }
 
-FSResult FSi_ReadDirCommand (FSFile *p_dir)
+static FSResult FSi_ReadDirCommand (FSFile *p_dir)
 {
 	FSResult result;
 	FSDirEntry *p_entry = p_dir->arg.readdir.p_entry;
@@ -189,7 +197,7 @@ FSResult FSi_ReadDirCommand (FSFile *p_dir)
 	return result;
 }
 
-FSResult FSi_FindPathCommand (FSFile *p_dir)
+static FSResult FSi_FindPathCommand (FSFile *p_dir)
 {
 	const char *path = p_dir->arg.findpath.path;
 	const BOOL is_dir = p_dir->arg.findpath.find_directory;
@@ -259,7 +267,7 @@ FSResult FSi_FindPathCommand (FSFile *p_dir)
 	return FS_RESULT_SUCCESS;
 }
 
-FSResult FSi_GetPathCommand (FSFile *p_file)
+static FSResult FSi_GetPathCommand (FSFile *p_file)
 {
 	FSArchive *const p_arc = p_file->arc;
 	FSGetPathInfo *p_info = &p_file->arg.getpath;
@@ -370,7 +378,7 @@ FSResult FSi_GetPathCommand (FSFile *p_file)
 		MI_CpuCopy8(p_arc->name.ptr, dst + pos, len);
 		pos += len;
 
-		MI_CpuCopy8(_020B2BB0, dst + pos, 2);
+		MI_CpuCopy8(":/", dst + pos, 2);
 		pos += 2;
 
 		id = dir_id;
@@ -417,7 +425,7 @@ FSResult FSi_GetPathCommand (FSFile *p_file)
 	return FS_RESULT_SUCCESS;
 }
 
-FSResult FSi_OpenFileFastCommand (FSFile *p_file)
+static FSResult FSi_OpenFileFastCommand (FSFile *p_file)
 {
 	FSResult result;
 	FSArchive *const p_arc = p_file->arc;
@@ -446,6 +454,22 @@ FSResult FSi_OpenFileFastCommand (FSFile *p_file)
 		}
 	}
 	return result;
+}
+
+static FSResult FSi_OpenFileDirectCommand (FSFile *p_file)
+{
+	p_file->prop.file.top = p_file->arg.openfiledirect.top;
+	p_file->prop.file.pos = p_file->arg.openfiledirect.top;
+	p_file->prop.file.bottom = p_file->arg.openfiledirect.bottom;
+	p_file->prop.file.own_id = p_file->arg.openfiledirect.index;
+
+	return FS_RESULT_SUCCESS;
+}
+
+static FSResult FSi_CloseFileCommand (FSFile *p_file)
+{
+	(void)p_file;
+	return FS_RESULT_SUCCESS;
 }
 
 #endif

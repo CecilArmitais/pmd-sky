@@ -2,8 +2,6 @@
 #include <nitro/memorymap.h>
 #include <nitro/os.h>
 
-#define SP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS
-
 #ifdef SDK_ARM9
     #define OSi_ExPrintf OS_Printf
 #else

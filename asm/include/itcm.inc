@@ -26,7 +26,6 @@
 .public OS_IRQTable
 .public OS_RestoreInterrupts
 .public OSi_IrqThreadQueue
-.public OSi_IsInitReset
 .public OSi_ThreadInfo
 .public ov29_02353530
 .public RENDER_3D

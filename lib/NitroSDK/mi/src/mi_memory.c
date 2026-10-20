@@ -44,8 +44,6 @@
 #define STRH_AD4(cond, d, n, offset) \
     HALFW_DCD(cond, d, n, offset, HALFW_OFF_MI, HALFW_STORE, HALFW_DEF2)
 
-#define SP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS
-
 #include <nitro/code32.h>
 
 asm void MIi_CpuClear16 (register u16 data, register void * destp, register u32 size)

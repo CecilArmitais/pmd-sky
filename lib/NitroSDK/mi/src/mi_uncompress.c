@@ -55,8 +55,6 @@
 //     bx lr
 // }
 
-#define SP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS
-
 asm void MI_UncompressLZ8 (register const void * srcp, register void * destp)
 {
     stmfd sp !, {r4 - r7, lr}

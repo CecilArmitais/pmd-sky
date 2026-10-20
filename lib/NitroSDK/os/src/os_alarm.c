@@ -1,17 +1,16 @@
-#include <nitro.h>
-#include <nitro/os/common/interrupt.h>
-#include <nitro/os/common/alarm.h>
+#include <nitro/os.h>
 
-#define OSi_ALARM_TIMERCONTROL  (REG_OS_TM0CNT_H_E_MASK | REG_OS_TM0CNT_H_I_MASK | OS_TIMER_PRESCALER_64)
-#define OSi_ALARM_TIMER         OS_TIMER_1
-#define OSi_ALARM_IE_TIMER      OS_IE_TIMER1
+#define OSi_ALARM_TIMERCONTROL    (REG_OS_TM0CNT_H_E_MASK | REG_OS_TM0CNT_H_I_MASK | OS_TIMER_PRESCALER_64)
+#define OSi_ALARM_TIMER            OS_TIMER_1
+#define OSi_ALARM_IE_TIMER         OS_IE_TIMER1
 
 static u16 OSi_UseAlarm = FALSE;
 
 static struct OSiAlarmQueue OSi_AlarmQueue;
 
-extern void OSi_SetTimerReserved(int timerNum);
-
+u16 OSi_IsTimerReserved(int timerNum);
+void OSi_SetTimerReserved(int timerNum);
+void OSi_UnsetTimerReserved(int timerNum);
 static void OSi_SetTimer(OSAlarm * alarm);
 static void OSi_InsertAlarm(OSAlarm * alarm, OSTick fire);
 static void OSi_AlarmHandler(void * arg);
@@ -46,6 +45,9 @@ void OS_InitAlarm (void)
     if (!OSi_UseAlarm) {
         OSi_UseAlarm = TRUE;
 
+        SDK_ASSERTMSG(OS_IsTickAvailable(), "OS_InitAlarm: alarm system needs of tick system.");
+        SDK_ASSERT(!OSi_IsTimerReserved(OSi_ALARM_TIMER));
+
         OSi_SetTimerReserved(OSi_ALARM_TIMER);
 
         OSi_AlarmQueue.head = NULL;
@@ -55,6 +57,26 @@ void OS_InitAlarm (void)
     }
 }
 
+void OS_EndAlarm (void)
+{
+    OSIntrMode enabled;
+
+    SDK_ASSERT(OSi_UseAlarm);
+    enabled = OS_DisableInterrupts();
+
+    if (OSi_UseAlarm) {
+        SDK_ASSERTMSG(!OSi_AlarmQueue.head,
+                      "OS_EndAlarm: Cannot end alarm system while using alarm.");
+
+        SDK_ASSERT(OSi_IsTimerReserved(OSi_ALARM_TIMER));
+        OSi_UnsetTimerReserved(OSi_ALARM_TIMER);
+
+        OSi_UseAlarm = FALSE;
+    }
+
+    (void)OS_RestoreInterrupts(enabled);
+}
+
 BOOL OS_IsAlarmAvailable (void)
 {
     return OSi_UseAlarm;
@@ -62,6 +84,9 @@ BOOL OS_IsAlarmAvailable (void)
 
 void OS_CreateAlarm (OSAlarm * alarm)
 {
+    SDK_ASSERT(OSi_UseAlarm);
+    SDK_ASSERT(alarm);
+
     alarm->handler = 0;
     alarm->tag = 0;
 }
@@ -120,6 +145,9 @@ void OS_SetAlarm (OSAlarm * alarm, OSTick tick, OSAlarmHandler handler, void * a
 {
     OSIntrMode enabled;
 
+    SDK_ASSERT(OSi_UseAlarm);
+    SDK_ASSERTMSG(handler, "OS_SetAlarm: handler must not be NULL.");
+
     if (!alarm || alarm->handler) {
 #ifndef SDK_FINALROM
         OS_Panic("alarm could be already used.");
@@ -139,10 +167,41 @@ void OS_SetAlarm (OSAlarm * alarm, OSTick tick, OSAlarmHandler handler, void * a
     (void)OS_RestoreInterrupts(enabled);
 }
 
+void OS_SetPeriodicAlarm (OSAlarm * alarm, OSTick start, OSTick period, OSAlarmHandler handler, void * arg)
+{
+    u32 enabled;
+
+    SDK_ASSERT(OSi_UseAlarm);
+    SDK_ASSERTMSG(handler, "OS_SetPeriodicAlarm: handler must not be NULL\n");
+    SDK_ASSERTMSG(period > 0, "OS_SetPeriodicAlarm: bad period specified.");
+
+    if (!alarm || alarm->handler) {
+#ifndef SDK_FINALROM
+        OS_Panic("alarm could be already used.");
+#else
+        OS_Panic("");
+#endif
+    }
+
+    enabled = OS_DisableInterrupts();
+
+    alarm->period = period;
+    alarm->start = start;
+    alarm->handler = handler;
+    alarm->arg = arg;
+
+    OSi_InsertAlarm(alarm, 0);
+
+    (void)OS_RestoreInterrupts(enabled);
+}
+
 void OS_CancelAlarm (OSAlarm * alarm)
 {
     OSAlarm * next;
     u32 enabled;
+
+    SDK_ASSERT(OSi_UseAlarm);
+    SDK_ASSERT(alarm);
 
     enabled = OS_DisableInterrupts();
 
@@ -176,7 +235,7 @@ void OS_CancelAlarm (OSAlarm * alarm)
 
 #include <nitro/code32.h>
 
-static asm void OSi_AlarmHandler (void * arg)
+asm void OSi_AlarmHandler (void * arg)
 {
     stmfd sp !, {r0, lr}
     bl OSi_ArrangeTimer
@@ -236,4 +295,61 @@ static void OSi_ArrangeTimer (void)
     if (OSi_AlarmQueue.head) {
         OSi_SetTimer(OSi_AlarmQueue.head);
     }
+}
+
+void OS_SetAlarmTag (OSAlarm * alarm, u32 tag)
+{
+    SDK_ASSERT(OSi_UseAlarm);
+    SDK_ASSERT(alarm);
+    SDK_ASSERTMSG(tag > 0, "OS_SetAlarmTag: Tag must be >0.");
+
+    alarm->tag = tag;
+}
+
+void OS_CancelAlarms (u32 tag)
+{
+    u32 enabled;
+    OSAlarm * alarm;
+    OSAlarm * next;
+
+    SDK_ASSERT(OSi_UseAlarm);
+    SDK_ASSERTMSG(tag > 0, "OSCancelAlarms: Tag must be >0.");
+
+    if (tag == 0) {
+        return;
+    }
+
+    enabled = OS_DisableInterrupts();
+
+    for (alarm = OSi_AlarmQueue.head, next = alarm ? alarm->next : NULL;
+         alarm; alarm = next, next = alarm ? alarm->next : NULL) {
+        if (alarm->tag == tag) {
+
+            OS_CancelAlarm(alarm);
+        }
+    }
+
+    (void)OS_RestoreInterrupts(enabled);
+}
+
+void OS_CancelAllAlarms (void)
+{
+    u32 enabled;
+    OSAlarm * alarm;
+    OSAlarm * next;
+
+    SDK_ASSERT(OSi_UseAlarm);
+    enabled = OS_DisableInterrupts();
+
+    for (alarm = OSi_AlarmQueue.head, next = alarm ? alarm->next : NULL;
+         alarm; alarm = next, next = alarm ? alarm->next : NULL) {
+
+        OS_CancelAlarm(alarm);
+    }
+
+    (void)OS_RestoreInterrupts(enabled);
+}
+
+struct OSiAlarmQueue * OSi_GetAlarmQueue (void){
+    return &OSi_AlarmQueue;
 }

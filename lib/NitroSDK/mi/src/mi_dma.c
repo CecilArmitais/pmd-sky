@@ -120,47 +120,47 @@ void MI_DmaCopy32 (u32 dmaNo, const void * src, void * dest, u32 size)
     MIi_Wait_AfterDMA(dmaCntp);
 }
 
-// void MI_DmaSend32 (u32 dmaNo, const void * src, volatile void * dest, u32 size)
-// {
-//     vu32 * dmaCntp;
-//
-//     MIi_ASSERT_DMANO(dmaNo);
-//     MIi_ASSERT_MUL4(size);
-//     MIi_ASSERT_SIZE(dmaNo, size / 4);
-//     MIi_ASSERT_SRC_ALIGN4(src);
-//     MIi_ASSERT_DEST_ALIGN4(dest);
-//     MIi_WARNING_ADDRINTCM(src, size);
-//     MIi_WARNING_ADDRINTCM(dest, size);
-//
-//     MIi_CheckDma0SourceAddress(dmaNo, (u32)src, size, MI_DMA_SRC_INC);
-//
-//     if (size == 0) {
-//         return;
-//     }
-//
-//     MIi_Wait_BeforeDMA(dmaCntp, dmaNo);
-//     MIi_DmaSetParams_Wait(dmaNo, (u32)src, (u32)dest, MI_CNT_SEND32(size));
-//     MIi_Wait_AfterDMA(dmaCntp);
-// }
-//
-// void MI_DmaFill16 (u32 dmaNo, void * dest, u16 data, u32 size)
-// {
-//     vu32 * dmaCntp;
-//
-//     MIi_ASSERT_DMANO(dmaNo);
-//     MIi_ASSERT_MUL2(size);
-//     MIi_ASSERT_SIZE(dmaNo, size / 2);
-//     MIi_ASSERT_DEST_ALIGN2(dest);
-//     MIi_WARNING_ADDRINTCM(dest, size);
-//
-//     if (size == 0) {
-//         return;
-//     }
-//
-//     MIi_Wait_BeforeDMA(dmaCntp, dmaNo);
-//     MIi_DmaSetParams_wait_src32(dmaNo, data, (u32)dest, MI_CNT_CLEAR16(size));
-//     MIi_Wait_AfterDMA(dmaCntp);
-// }
+void MI_DmaSend32 (u32 dmaNo, const void * src, volatile void * dest, u32 size)
+{
+    vu32 * dmaCntp;
+
+    MIi_ASSERT_DMANO(dmaNo);
+    MIi_ASSERT_MUL4(size);
+    MIi_ASSERT_SIZE(dmaNo, size / 4);
+    MIi_ASSERT_SRC_ALIGN4(src);
+    MIi_ASSERT_DEST_ALIGN4(dest);
+    MIi_WARNING_ADDRINTCM(src, size);
+    MIi_WARNING_ADDRINTCM(dest, size);
+
+    MIi_CheckDma0SourceAddress(dmaNo, (u32)src, size, MI_DMA_SRC_INC);
+
+    if (size == 0) {
+        return;
+    }
+
+    MIi_Wait_BeforeDMA(dmaCntp, dmaNo);
+    MIi_DmaSetParams_wait(dmaNo, (u32)src, (u32)dest, MI_CNT_SEND32(size));
+    MIi_Wait_AfterDMA(dmaCntp);
+}
+
+void MI_DmaFill16 (u32 dmaNo, void * dest, u16 data, u32 size)
+{
+    vu32 * dmaCntp;
+
+    MIi_ASSERT_DMANO(dmaNo);
+    MIi_ASSERT_MUL2(size);
+    MIi_ASSERT_SIZE(dmaNo, size / 2);
+    MIi_ASSERT_DEST_ALIGN2(dest);
+    MIi_WARNING_ADDRINTCM(dest, size);
+
+    if (size == 0) {
+        return;
+    }
+
+    MIi_Wait_BeforeDMA(dmaCntp, dmaNo);
+    MIi_DmaSetParams_wait_src32(dmaNo, data, (u32)dest, MI_CNT_CLEAR16(size));
+    MIi_Wait_AfterDMA(dmaCntp);
+}
 
 void MI_DmaCopy16 (u32 dmaNo, const void * src, void * dest, u32 size)
 {
@@ -185,28 +185,28 @@ void MI_DmaCopy16 (u32 dmaNo, const void * src, void * dest, u32 size)
     MIi_Wait_AfterDMA(dmaCntp);
 }
 
-// void MI_DmaSend16 (u32 dmaNo, const void * src, volatile void * dest, u32 size)
-// {
-//     vu32 * dmaCntp;
-//
-//     MIi_ASSERT_DMANO(dmaNo);
-//     MIi_ASSERT_MUL2(size);
-//     MIi_ASSERT_SIZE(dmaNo, size / 2);
-//     MIi_ASSERT_SRC_ALIGN2(src);
-//     MIi_ASSERT_DEST_ALIGN2(dest);
-//     MIi_WARNING_ADDRINTCM(src, size);
-//     MIi_WARNING_ADDRINTCM(dest, size);
-//
-//     if (size == 0) {
-//         return;
-//     }
-//
-//     MIi_CheckDma0SourceAddress(dmaNo, (u32)src, size, MI_DMA_SRC_INC);
-//
-//     MIi_Wait_BeforeDMA(dmaCntp, dmaNo);
-//     MIi_DmaSetParams_Wait(dmaNo, (u32)src, (u32)dest, MI_CNT_SEND16(size));
-//     MIi_Wait_AfterDMA(dmaCntp);
-// }
+void MI_DmaSend16 (u32 dmaNo, const void * src, volatile void * dest, u32 size)
+{
+    vu32 * dmaCntp;
+
+    MIi_ASSERT_DMANO(dmaNo);
+    MIi_ASSERT_MUL2(size);
+    MIi_ASSERT_SIZE(dmaNo, size / 2);
+    MIi_ASSERT_SRC_ALIGN2(src);
+    MIi_ASSERT_DEST_ALIGN2(dest);
+    MIi_WARNING_ADDRINTCM(src, size);
+    MIi_WARNING_ADDRINTCM(dest, size);
+
+    if (size == 0) {
+        return;
+    }
+
+    MIi_CheckDma0SourceAddress(dmaNo, (u32)src, size, MI_DMA_SRC_INC);
+
+    MIi_Wait_BeforeDMA(dmaCntp, dmaNo);
+    MIi_DmaSetParams_wait(dmaNo, (u32)src, (u32)dest, MI_CNT_SEND16(size));
+    MIi_Wait_AfterDMA(dmaCntp);
+}
 
 void MI_DmaFill32Async (u32 dmaNo, void * dest, u32 data, u32 size, MIDmaCallback callback, void * arg)
 {
@@ -282,27 +282,27 @@ void MI_DmaSend32Async (u32 dmaNo, const void * src, volatile void * dest, u32 s
     }
 }
 
-// void MI_DmaFill16Async (u32 dmaNo, void * dest, u16 data, u32 size, MIDmaCallback callback, void * arg)
-// {
-//     MIi_ASSERT_DMANO(dmaNo);
-//     MIi_ASSERT_MUL2(size);
-//     MIi_ASSERT_SIZE(dmaNo, size / 2);
-//     MIi_ASSERT_DEST_ALIGN2(dest);
-//     MIi_WARNING_ADDRINTCM(dest, size);
-//
-//     if (size == 0) {
-//         MIi_CallCallback(callback, arg);
-//     } else {
-//         MI_WaitDma(dmaNo);
-//
-//         if (callback) {
-//             OSi_EnterDmaCallback(dmaNo, callback, arg);
-//             MIi_DmaSetParams_src32(dmaNo, data, (u32)dest, MI_CNT_CLEAR16_IF(size));
-//         } else {
-//             MIi_DmaSetParams_src32(dmaNo, data, (u32)dest, MI_CNT_CLEAR16(size));
-//         }
-//     }
-// }
+void MI_DmaFill16Async (u32 dmaNo, void * dest, u16 data, u32 size, MIDmaCallback callback, void * arg)
+{
+    MIi_ASSERT_DMANO(dmaNo);
+    MIi_ASSERT_MUL2(size);
+    MIi_ASSERT_SIZE(dmaNo, size / 2);
+    MIi_ASSERT_DEST_ALIGN2(dest);
+    MIi_WARNING_ADDRINTCM(dest, size);
+
+    if (size == 0) {
+        MIi_CallCallback(callback, arg);
+    } else {
+        MI_WaitDma(dmaNo);
+
+        if (callback) {
+            OSi_EnterDmaCallback(dmaNo, callback, arg);
+            MIi_DmaSetParams_src32(dmaNo, data, (u32)dest, MI_CNT_CLEAR16_IF(size));
+        } else {
+            MIi_DmaSetParams_src32(dmaNo, data, (u32)dest, MI_CNT_CLEAR16(size));
+        }
+    }
+}
 
 void MI_DmaCopy16Async (u32 dmaNo, const void * src, void * dest, u32 size, MIDmaCallback callback, void * arg)
 {
@@ -442,8 +442,7 @@ void MI_StopDma (u32 dmaNo)
                 || timing == MI_DMA_TIMING_CARTRIDGE
                 || timing == MI_DMA_TIMING_GXFIFO
                 || timing == MI_DMA_TIMING_V_BLANK || timing == MI_DMA_TIMING_H_BLANK) {
-                // OS_Panic("cannot start auto DMA at the same time.");
-                OS_Terminate();
+                OS_Panic("cannot start auto DMA at the same time.");
             }
         }
     }
@@ -473,8 +472,7 @@ void MIi_CheckDma0SourceAddress (u32 dmaNo, u32 src, u32 size, u32 dir)
 
         if (addStart == 0x04000000 || addStart >= 0x08000000 ||
             addEnd == 0x04000000 || addEnd >= 0x08000000) {
-            // OS_Panic("illegal DMA0 source address.");
-            OS_Terminate();
+            OS_Panic("illegal DMA0 source address.");
         }
     }
 }

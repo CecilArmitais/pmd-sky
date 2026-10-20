@@ -1,117 +1,227 @@
+#include <nitro/types.h>
 #include <nitro.h>
 
-void OSi_EnqueueTail(OSThread *thread, OSMutex *mtx);
-void OSi_DequeueItem(OSThread *thread, OSMutex *mtx);
+void OSi_EnqueueTail(OSThread * thread, OSMutex * mutex);
+void OSi_DequeueItem(OSThread * thread, OSMutex * mutex);
+OSMutex * OSi_DequeueHead(OSThread * thread);
 
-// extern void OS_SleepThread(void *);
-// extern void OS_WakeupThread(void *);
-// extern OSMutex *OSi_RemoveMutexLinkFromQueue(void *);
+void OS_InitMutex (OSMutex * mutex)
+{
+    SDK_ASSERT(mutex);
 
-void OS_InitMutex(OSMutex *mtx) {
-    OS_InitThreadQueue(&mtx->queue);
-    mtx->thread = NULL;
-    mtx->count = 0;
+    OS_InitThreadQueue(&mutex->queue);
+
+    mutex->thread = NULL;
+    mutex->count = 0;
 }
 
-void OS_LockMutex(OSMutex *mtx) {
-    OSIntrMode enable;
-    OSThread *currentThread;
+void OS_LockMutex (OSMutex * mutex)
+{
+    OSIntrMode saved;
+    OSThread * currentThread;
+    OSThread * ownerThread;
 
-    enable = OS_DisableInterrupts();
+    SDK_ASSERT(mutex);
+
+    saved = OS_DisableInterrupts();
     currentThread = OS_GetCurrentThread();
-    while (1) {
-        if (mtx->thread == NULL) {
-            mtx->thread = currentThread;
-            mtx->count++;
-            OSi_EnqueueTail(currentThread, mtx);
+
+    for (;;) {
+        ownerThread = ((volatile OSMutex *)mutex)->thread;
+
+        if (ownerThread == NULL) {
+            mutex->thread = currentThread;
+            mutex->count++;
+            OSi_EnqueueTail(currentThread, mutex);
             break;
-        } else if (mtx->thread == currentThread) {
-            mtx->count++;
+        } else if (ownerThread == currentThread)   {
+            mutex->count++;
             break;
         } else {
-            currentThread->mutex = mtx;
-            OS_SleepThread(&mtx->queue);
+            currentThread->mutex = mutex;
+            OS_SleepThread(&mutex->queue);
             currentThread->mutex = NULL;
         }
     }
-    OS_RestoreInterrupts(enable);
+
+    (void)OS_RestoreInterrupts(saved);
 }
 
-void OS_UnlockMutex(OSMutex *mtx) {
-    OSIntrMode enable;
-    OSThread *currentThread;
+void OS_UnlockMutex (OSMutex * mutex)
+{
+    OSIntrMode saved;
+    OSThread * currentThread;
 
-    enable = OS_DisableInterrupts();
+    SDK_ASSERT(mutex);
+
+    saved = OS_DisableInterrupts();
     currentThread = OS_GetCurrentThread();
-    if (mtx->thread == currentThread && --mtx->count == 0) {
-        OSi_DequeueItem(currentThread, mtx);
-        mtx->thread = NULL;
-        OS_WakeupThread(&mtx->queue);
+
+    if (mutex->thread == currentThread && --mutex->count == 0) {
+        OSi_DequeueItem(currentThread, mutex);
+        mutex->thread = NULL;
+        OS_WakeupThread(&mutex->queue);
     }
-    OS_RestoreInterrupts(enable);
+
+    (void)OS_RestoreInterrupts(saved);
 }
 
-void OSi_UnlockAllMutex(OSThread *thread) {
+void OSi_UnlockAllMutex (OSThread * thread)
+{
+    OSMutex * mutex;
+
+    SDK_ASSERT(thread);
+
+#ifndef SDK_THREAD_INFINITY
+    while (thread->mutexQueueHead) {
+        mutex = OSi_DequeueHead(thread);
+        SDK_ASSERT(mutex->thread == thread);
+
+        mutex->count = 0;
+        mutex->thread = NULL;
+        OS_WakeupThread(&(mutex->queue));
+    }
+#else
     while (thread->mutexQueue.head) {
-        OSMutex *mtx = OSi_RemoveMutexLinkFromQueue(&thread->mutexQueue);
-        mtx->count = 0;
-        mtx->thread = NULL;
-        OS_WakeupThread(&mtx->queue);
+        mutex = OSi_RemoveMutexLinkFromQueue(&thread->mutexQueue);
+
+        SDK_ASSERT(mutex->thread == thread);
+        mutex->count = 0;
+        mutex->thread = NULL;
+        OS_WakeupThread(&mutex->queue);
+
     }
+#endif
 }
 
-BOOL OS_TryLockMutex(OSMutex *mtx) {
-    OSIntrMode enable;
-    OSThread *currentThread;
-    BOOL success;
+BOOL OS_TryLockMutex (OSMutex * mutex)
+{
+    OSIntrMode saved;
+    OSThread * currentThread;
+    BOOL locked;
 
-    enable = OS_DisableInterrupts();
+    SDK_ASSERT(mutex);
+
+    saved = OS_DisableInterrupts();
     currentThread = OS_GetCurrentThread();
-    if (mtx->thread == NULL) {
-        mtx->thread = currentThread;
-        mtx->count++;
-        OSi_EnqueueTail(currentThread, mtx);
-        success = TRUE;
-    } else if (mtx->thread == currentThread) {
-        mtx->count++;
-        success = TRUE;
+
+    if (mutex->thread == NULL) {
+        mutex->thread = currentThread;
+        mutex->count++;
+        OSi_EnqueueTail(currentThread, mutex);
+        locked = TRUE;
+    } else if (mutex->thread == currentThread)   {
+        mutex->count++;
+        locked = TRUE;
     } else {
-        success = FALSE;
+        locked = FALSE;
     }
-    OS_RestoreInterrupts(enable);
-    return success;
+
+    (void)OS_RestoreInterrupts(saved);
+    return locked;
 }
 
-void OSi_EnqueueTail(OSThread *thread, OSMutex *mtx) {
-    OSMutex *prev;
+void OSi_EnqueueTail (OSThread * thread, OSMutex * mutex)
+{
+#ifndef SDK_THREAD_INFINITY
+    OSMutex * prev = thread->mutexQueueTail;
 
-    prev = thread->mutexQueue.tail;
-    if (prev == NULL) {
-        thread->mutexQueue.head = mtx;
+    SDK_ASSERT(thread && mutex);
+
+    if (!prev) {
+        thread->mutexQueueHead = mutex;
     } else {
-        prev->link.next = mtx;
+        prev->next = mutex;
     }
-    mtx->link.prev = prev;
-    mtx->link.next = NULL;
-    thread->mutexQueue.tail = mtx;
+
+    mutex->prev = prev;
+    mutex->next = NULL;
+    thread->mutexQueueTail = mutex;
+#else
+    OSMutex * prev = thread->mutexQueue.tail;
+
+    SDK_ASSERT(thread && mutex);
+
+    if (!prev) {
+        thread->mutexQueue.head = mutex;
+    } else {
+        prev->link.next = mutex;
+    }
+
+    mutex->link.prev = prev;
+    mutex->link.next = NULL;
+    thread->mutexQueue.tail = mutex;
+#endif
 }
 
-void OSi_DequeueItem(OSThread *thread, OSMutex *mtx) {
-    OSMutex *next;
-    OSMutex *prev;
+void OSi_DequeueItem (OSThread * thread, OSMutex * mutex)
+{
+#ifndef SDK_THREAD_INFINITY
+    OSMutex * next = mutex->next;
+    OSMutex * prev = mutex->prev;
 
-    next = mtx->link.next;
-    prev = mtx->link.prev;
+    SDK_ASSERT(thread && mutex);
 
-    if (next == NULL) {
+    if (!next) {
+        thread->mutexQueueTail = prev;
+    } else {
+        next->prev = prev;
+    }
+
+    if (!prev) {
+        thread->mutexQueueHead = next;
+    } else {
+        prev->next = next;
+    }
+#else
+    OSMutex * next = mutex->link.next;
+    OSMutex * prev = mutex->link.prev;
+
+    SDK_ASSERT(thread && mutex);
+
+    if (!next) {
         thread->mutexQueue.tail = prev;
     } else {
         next->link.prev = prev;
     }
 
-    if (prev == NULL) {
+    if (!prev) {
         thread->mutexQueue.head = next;
     } else {
         prev->link.next = next;
     }
+#endif
+}
+
+OSMutex * OSi_DequeueHead (OSThread * thread)
+{
+#ifndef SDK_THREAD_INFINITY
+    OSMutex * mutex = thread->mutexQueueHead;
+    OSMutex * next = mutex->next;
+
+    SDK_ASSERT(thread);
+
+    if (!next) {
+        thread->mutexQueueTail = NULL;
+    } else {
+        next->prev = NULL;
+    }
+
+    thread->mutexQueueHead = next;
+#else
+    OSMutex * mutex = thread->mutexQueue.head;
+    OSMutex * next = mutex->link.next;
+
+    SDK_ASSERT(thread);
+
+    if (!next) {
+        thread->mutexQueue.tail = NULL;
+    } else {
+        next->link.prev = NULL;
+    }
+
+    thread->mutexQueue.head = next;
+#endif
+
+    return mutex;
 }

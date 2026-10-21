@@ -558,8 +558,8 @@ DWC_GetFriendKey: ; 0x022DB964
 	ldmia sp!, {r4, pc}
 	arm_func_end DWC_GetFriendKey
 
-	arm_func_start Dwc_GetGsProfileId
-Dwc_GetGsProfileId: ; 0x022DB98C
+	arm_func_start DWC_GetGsProfileId
+DWC_GetGsProfileId: ; 0x022DB98C
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r4, r1
 	mov r5, r0
@@ -588,7 +588,7 @@ _022DB9DC:
 _022DB9E4:
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end Dwc_GetGsProfileId
+	arm_func_end DWC_GetGsProfileId
 
 	arm_func_start DWC_CreateFriendKey
 DWC_CreateFriendKey: ; 0x022DB9EC

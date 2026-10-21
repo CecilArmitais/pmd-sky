@@ -53,8 +53,8 @@ _022EEB88: .word ov00_0231A2C4
 _022EEB8C: .word ov00_02327720
 	arm_func_end my_rand
 
-	arm_func_start Dwci_RankingValidateKey
-Dwci_RankingValidateKey: ; 0x022EEB90
+	arm_func_start DWCi_RankingValidateKey
+DWCi_RankingValidateKey: ; 0x022EEB90
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r4, _022EEC80 ; =ov00_0231A2C4
 	mov ip, #0
@@ -121,7 +121,7 @@ _022EEC3C:
 _022EEC80: .word ov00_0231A2C4
 _022EEC84: .word ov00_0231A2D8
 _022EEC88: .word ov00_0231A2F8
-	arm_func_end Dwci_RankingValidateKey
+	arm_func_end DWCi_RankingValidateKey
 
 	arm_func_start Dwci_RankingSessionCompleteCallback_Helper
 Dwci_RankingSessionCompleteCallback_Helper: ; 0x022EEC8C
@@ -602,7 +602,7 @@ _022EF29C:
 	mov r3, r6
 	add r0, r4, #0x34
 	add r1, sp, #0x11
-	bl Dwci_RankingValidateKey
+	bl DWCi_RankingValidateKey
 	mov r0, #0
 	bl DWC_InitGHTTP
 	ldr r0, _022EF370 ; =ov00_0231A2C4
@@ -619,8 +619,8 @@ _022EF378: .word ov00_0231A378
 _022EF37C: .word ov00_0231A3A0
 	arm_func_end Dwci_RankingSessionInitialize
 
-	arm_func_start Dwci_RankingSessionProcess
-Dwci_RankingSessionProcess: ; 0x022EF380
+	arm_func_start DWCi_RankingSessionProcess
+DWCi_RankingSessionProcess: ; 0x022EF380
 	stmdb sp!, {r3, lr}
 	sub sp, sp, #8
 	ldr r0, _022EF49C ; =ov00_0231A2C4
@@ -704,5 +704,5 @@ _022EF49C: .word ov00_0231A2C4
 _022EF4A0: .word 0xFFFEA048
 _022EF4A4: .word Dwci_RankingSessionCompleteCallback
 _022EF4A8: .word DWCi_RankingSessionProgressCallback
-	arm_func_end Dwci_RankingSessionProcess
+	arm_func_end DWCi_RankingSessionProcess
 

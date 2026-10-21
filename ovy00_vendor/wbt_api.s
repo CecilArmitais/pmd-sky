@@ -430,8 +430,8 @@ _022C3244: .word ov00_0231EE88
 _022C3248: .word ov00_0231EFD4
 	arm_func_end WBT_PutUserData
 
-	arm_func_start Wbt_CancelCurrentCommand
-Wbt_CancelCurrentCommand: ; 0x022C324C
+	arm_func_start WBT_CancelCurrentCommand
+WBT_CancelCurrentCommand: ; 0x022C324C
 	stmdb sp!, {r3, lr}
 	mov r1, r0
 	ldr r0, _022C326C ; =ov00_0231EFD4
@@ -442,5 +442,5 @@ Wbt_CancelCurrentCommand: ; 0x022C324C
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022C326C: .word ov00_0231EFD4
-	arm_func_end Wbt_CancelCurrentCommand
+	arm_func_end WBT_CancelCurrentCommand
 

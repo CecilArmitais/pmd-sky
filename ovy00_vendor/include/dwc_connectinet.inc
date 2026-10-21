@@ -1,6 +1,6 @@
 #pragma once
 .public CPS_SetSslHandshakePriority
-.public Cps_GetSslLowThreadPriority
+.public CPS_GetSslHandshakePriority
 .public DC_InvalidateRange
 .public DWC_AC_CleanupGetWDSInfo
 .public DWC_AC_Create
@@ -15,7 +15,7 @@
 .public DWC_Free
 .public DWCi_SetError
 .public Dwc_AC_CancelGetWdsInfo
-.public Dwc_AC_ProcessGetWdsInfo
+.public DWC_AC_ProcessGetWDSInfo
 .public Dwc_AC_StartupGetWdsInfo
 .public MI_CpuCopy8
 .public MI_CpuFill8

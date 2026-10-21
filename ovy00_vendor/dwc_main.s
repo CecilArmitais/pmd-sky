@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwc_InitFriendsMatch
-Dwc_InitFriendsMatch: ; 0x022E1690
+	arm_func_start DWC_InitFriendsMatch
+DWC_InitFriendsMatch: ; 0x022E1690
 	stmdb sp!, {r4, r5, r6, lr}
 	sub sp, sp, #0x10
 	ldr ip, _022E18F4 ; =ov00_02326DA0
@@ -19,15 +19,15 @@ Dwc_InitFriendsMatch: ; 0x022E1690
 	ldr r3, _022E18F8 ; =DWCi_GT2ConnectedCallback
 	str r2, [r1]
 	ldr r1, [r0]
-	ldr r2, _022E18FC ; =Dwci_GT2ReceivedCallback
+	ldr r2, _022E18FC ; =DWCi_GT2ReceivedCallback
 	str r3, [r1, #4]
 	ldr r1, [r0]
 	ldr ip, [sp, #0x24]
 	str r2, [r1, #8]
 	cmp ip, #0
 	ldr r2, [r0]
-	ldr r3, _022E1900 ; =Dwci_GT2ClosedCallback
-	ldr r1, _022E1904 ; =Dwci_GT2PingCallback
+	ldr r3, _022E1900 ; =DWCi_GT2ClosedCallback
+	ldr r1, _022E1904 ; =DWCi_GT2PingCallback
 	str r3, [r2, #0xc]
 	ldr r0, [r0]
 	ldr r3, [sp, #0x28]
@@ -82,11 +82,11 @@ Dwc_InitFriendsMatch: ; 0x022E1690
 	str r0, [r2, #0x90]
 	ldr r1, [r1]
 	str r0, [r1, #0x94]
-	bl Dwci_ClearGT2ConnectionList
+	bl DWCi_ClearGT2ConnectionList
 	ldr r0, _022E18F4 ; =ov00_02326DA0
 	ldr r1, [r6, #0x24]
 	ldr r2, [r0]
-	ldr r0, _022E1910 ; =Dwci_LoginCallback
+	ldr r0, _022E1910 ; =DWCi_LoginCallback
 	str r1, [sp]
 	add r1, r2, #0x2e
 	str r1, [sp, #4]
@@ -163,16 +163,16 @@ _022E18D0:
 	.align 2, 0
 _022E18F4: .word ov00_02326DA0
 _022E18F8: .word DWCi_GT2ConnectedCallback
-_022E18FC: .word Dwci_GT2ReceivedCallback
-_022E1900: .word Dwci_GT2ClosedCallback
-_022E1904: .word Dwci_GT2PingCallback
+_022E18FC: .word DWCi_GT2ReceivedCallback
+_022E1900: .word DWCi_GT2ClosedCallback
+_022E1904: .word DWCi_GT2PingCallback
 _022E1908: .word ov00_02328A18
 _022E190C: .word ov00_02328B18
-_022E1910: .word Dwci_LoginCallback
-	arm_func_end Dwc_InitFriendsMatch
+_022E1910: .word DWCi_LoginCallback
+	arm_func_end DWC_InitFriendsMatch
 
-	arm_func_start Dwc_ShutdownFriendsMatch
-Dwc_ShutdownFriendsMatch: ; 0x022E1914
+	arm_func_start DWC_ShutdownFriendsMatch
+DWC_ShutdownFriendsMatch: ; 0x022E1914
 	stmdb sp!, {r3, lr}
 	ldr r0, _022E1A80 ; =ov00_02326DA0
 	ldr r0, [r0]
@@ -252,7 +252,7 @@ _022E1A38:
 	bl DWCi_ShutdownLogin
 	bl Dwci_ShutdownFriend
 	bl DWCi_ShutdownMatch
-	bl Dwci_ShutdownTransport
+	bl DWCi_ShutdownTransport
 	ldr r0, _022E1A80 ; =ov00_02326DA0
 	ldr r0, [r0]
 	ldr r0, [r0]
@@ -270,15 +270,15 @@ _022E1A70:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022E1A80: .word ov00_02326DA0
-	arm_func_end Dwc_ShutdownFriendsMatch
+	arm_func_end DWC_ShutdownFriendsMatch
 
-	arm_func_start Dwc_ProcessFriendsMatch
-Dwc_ProcessFriendsMatch: ; 0x022E1A84
+	arm_func_start DWC_ProcessFriendsMatch
+DWC_ProcessFriendsMatch: ; 0x022E1A84
 	stmdb sp!, {r3, lr}
 	bl DWC_UpdateConnection
 	cmp r0, #0
 	beq _022E1A98
-	bl Dwcs_ForceShutdown
+	bl DWCs_ForceShutdown
 _022E1A98:
 	ldr r0, _022E1CE4 ; =ov00_02326DA0
 	ldr r0, [r0]
@@ -320,27 +320,27 @@ _022E1B10:
 	ldr r1, [r0, #0xa0]
 	add r0, r0, #0x1c
 	bl GpInitialize
-	bl Dwci_HandleGpError_Common
+	bl DWCi_HandleGPError_Common
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _022E1CE4 ; =ov00_02326DA0
 	mov r1, #0
 	ldr r0, [r0]
-	ldr r2, _022E1CE8 ; =Dwci_GpErrorCallback
+	ldr r2, _022E1CE8 ; =DWCi_GPErrorCallback
 	mov r3, r1
 	add r0, r0, #0x1c
 	bl GpSetCallback
-	bl Dwci_HandleGpError_Common
+	bl DWCi_HandleGPError_Common
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _022E1CE4 ; =ov00_02326DA0
-	ldr r2, _022E1CEC ; =Dwci_GpRecvBuddyMessageCallback
+	ldr r2, _022E1CEC ; =DWCi_GPRecvBuddyMessageCallback
 	ldr r0, [r0]
 	mov r1, #3
 	add r0, r0, #0x1c
 	mov r3, #0
 	bl GpSetCallback
-	bl Dwci_HandleGpError_Common
+	bl DWCi_HandleGPError_Common
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _022E1CE4 ; =ov00_02326DA0
@@ -350,17 +350,17 @@ _022E1B10:
 	add r0, r0, #0x1c
 	mov r3, #0
 	bl GpSetCallback
-	bl Dwci_HandleGpError_Common
+	bl DWCi_HandleGPError_Common
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _022E1CE4 ; =ov00_02326DA0
-	ldr r2, _022E1CF4 ; =Dwci_GpRecvBuddyRequestCallback
+	ldr r2, _022E1CF4 ; =DWCi_GPRecvBuddyRequestCallback
 	ldr r0, [r0]
 	mov r1, #1
 	add r0, r0, #0x1c
 	mov r3, #0
 	bl GpSetCallback
-	bl Dwci_HandleGpError_Common
+	bl DWCi_HandleGPError_Common
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _022E1CE4 ; =ov00_02326DA0
@@ -370,11 +370,11 @@ _022E1B10:
 	add r0, r0, #0x1c
 	mov r3, #0
 	bl GpSetCallback
-	bl Dwci_HandleGpError_Common
+	bl DWCi_HandleGPError_Common
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #2
-	bl Dwci_SetState
+	bl DWCi_SetState
 	bl DWCi_LoginAsync
 	b _022E1C9C
 _022E1C10:
@@ -401,7 +401,7 @@ _022E1C48:
 	bl Dwci_FriendProcess
 	b _022E1C9C
 _022E1C58:
-	bl Dwci_TransportProcess
+	bl DWCi_TransportProcess
 	bl Dwci_FriendProcess
 	ldr r0, _022E1CE4 ; =ov00_02326DA0
 	ldr r1, [r0]
@@ -441,17 +441,17 @@ _022E1CD0:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022E1CE4: .word ov00_02326DA0
-_022E1CE8: .word Dwci_GpErrorCallback
-_022E1CEC: .word Dwci_GpRecvBuddyMessageCallback
+_022E1CE8: .word DWCi_GPErrorCallback
+_022E1CEC: .word DWCi_GPRecvBuddyMessageCallback
 _022E1CF0: .word Dwci_GpRecvBuddyAuthCallback
-_022E1CF4: .word Dwci_GpRecvBuddyRequestCallback
+_022E1CF4: .word DWCi_GPRecvBuddyRequestCallback
 _022E1CF8: .word Dwci_GpRecvBuddyStatusCallback
 _022E1CFC: .word 0xFFFFB172
 _022E1D00: .word 0xFFFFB17B
-	arm_func_end Dwc_ProcessFriendsMatch
+	arm_func_end DWC_ProcessFriendsMatch
 
-	arm_func_start Dwc_LoginAsync
-Dwc_LoginAsync: ; 0x022E1D04
+	arm_func_start DWC_LoginAsync
+DWC_LoginAsync: ; 0x022E1D04
 	stmdb sp!, {r4, r5, r6, lr}
 	movs r4, r0
 	mov r6, r2
@@ -514,7 +514,7 @@ _022E1DB0:
 	ldmia sp!, {r4, r5, r6, pc}
 _022E1DE4:
 	mov r0, #1
-	bl Dwci_SetState
+	bl DWCi_SetState
 	ldr r0, _022E1E04 ; =ov00_02326DA0
 	ldr r0, [r0]
 	ldr r0, [r0, #0x68]
@@ -524,10 +524,10 @@ _022E1DE4:
 	.align 2, 0
 _022E1E04: .word ov00_02326DA0
 _022E1E08: .word 0xFFFF1596
-	arm_func_end Dwc_LoginAsync
+	arm_func_end DWC_LoginAsync
 
-	arm_func_start Dwc_UpdateServersAsync
-Dwc_UpdateServersAsync: ; 0x022E1E0C
+	arm_func_start DWC_UpdateServersAsync
+DWC_UpdateServersAsync: ; 0x022E1E0C
 	stmdb sp!, {r4, r5, r6, lr}
 	sub sp, sp, #0x10
 	mov r6, r1
@@ -552,7 +552,7 @@ _022E1E54:
 	ldr r1, [r0]
 	mov r0, #4
 	str r5, [r1, #0x7c]
-	bl Dwci_SetState
+	bl DWCi_SetState
 	ldr r0, _022E1EAC ; =ov00_02326DA0
 	ldr r1, [sp, #0x20]
 	ldr r3, [r0]
@@ -561,7 +561,7 @@ _022E1E54:
 	str r1, [sp, #4]
 	ldr r4, [sp, #0x28]
 	str r0, [sp, #8]
-	ldr r2, _022E1EB0 ; =Dwci_UpdateServersCallback
+	ldr r2, _022E1EB0 ; =DWCi_UpdateServersCallback
 	add r0, r3, #0xe0
 	add r1, r3, #0x1e0
 	mov r3, #0
@@ -572,8 +572,8 @@ _022E1E54:
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
 _022E1EAC: .word ov00_02326DA0
-_022E1EB0: .word Dwci_UpdateServersCallback
-	arm_func_end Dwc_UpdateServersAsync
+_022E1EB0: .word DWCi_UpdateServersCallback
+	arm_func_end DWC_UpdateServersAsync
 
 	arm_func_start DWC_CloseConnectionHard
 DWC_CloseConnectionHard: ; 0x022E1EB4
@@ -608,8 +608,8 @@ _022E1EF8:
 _022E1F18: .word ov00_02326DA0
 	arm_func_end DWC_CloseConnectionHard
 
-	arm_func_start Dwc_GetMyAid
-Dwc_GetMyAid: ; 0x022E1F1C
+	arm_func_start DWC_GetMyAID
+DWC_GetMyAID: ; 0x022E1F1C
 	ldr r0, _022E1F34 ; =ov00_02326DA0
 	ldr r0, [r0]
 	cmp r0, #0
@@ -618,10 +618,10 @@ Dwc_GetMyAid: ; 0x022E1F1C
 	bx lr
 	.align 2, 0
 _022E1F34: .word ov00_02326DA0
-	arm_func_end Dwc_GetMyAid
+	arm_func_end DWC_GetMyAID
 
-	arm_func_start Dwc_GetAidList
-Dwc_GetAidList: ; 0x022E1F38
+	arm_func_start DWC_GetAIDList
+DWC_GetAIDList: ; 0x022E1F38
 	stmdb sp!, {r3, lr}
 	ldr r2, _022E1F84 ; =ov00_02326DA0
 	ldr r1, [r2]
@@ -644,7 +644,7 @@ _022E1F7C:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022E1F84: .word ov00_02326DA0
-	arm_func_end Dwc_GetAidList
+	arm_func_end DWC_GetAIDList
 
 	arm_func_start Dwc_IsValidAid
 Dwc_IsValidAid: ; 0x022E1F88
@@ -659,7 +659,7 @@ Dwc_IsValidAid: ; 0x022E1F88
 	tst r2, r1, lsl r0
 	moveq r0, #0
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_IsValidAid
+	bl DWCi_IsValidAID
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022E1FBC: .word ov00_02326DA0
@@ -698,7 +698,7 @@ DWCi_GT2Startup: ; 0x022E1FDC
 	mov r1, r1, lsr #0x10
 	ldr r4, [r3]
 	bl gt2AddressToString
-	ldr r1, _022E2098 ; =Dwci_GT2SocketErrorCallback
+	ldr r1, _022E2098 ; =DWCi_GT2SocketErrorCallback
 	ldr r2, _022E2094 ; =ov00_02326DA0
 	str r1, [sp]
 	mov r1, r0
@@ -707,7 +707,7 @@ DWCi_GT2Startup: ; 0x022E1FDC
 	ldr r3, [r4, #0x18]
 	bl Gt2CreateSocket
 	mov r4, r0
-	bl Dwci_HandleGT2Error
+	bl DWCi_HandleGT2Error_Main
 	cmp r0, #0
 	addne sp, sp, #4
 	movne r0, r4
@@ -718,7 +718,7 @@ DWCi_GT2Startup: ; 0x022E1FDC
 	ldr r0, [r0]
 	bl gt2Listen
 	ldr r0, _022E2094 ; =ov00_02326DA0
-	ldr r1, _022E20A0 ; =Dwci_GT2UnrecognizedMessageCallback
+	ldr r1, _022E20A0 ; =DWCi_GT2UnrecognizedMessageCallback
 	ldr r0, [r0]
 	ldr r0, [r0]
 	bl gt2SetUnrecognizedMessageCallback
@@ -727,9 +727,9 @@ DWCi_GT2Startup: ; 0x022E1FDC
 	ldmia sp!, {r3, r4, pc}
 	.align 2, 0
 _022E2094: .word ov00_02326DA0
-_022E2098: .word Dwci_GT2SocketErrorCallback
+_022E2098: .word DWCi_GT2SocketErrorCallback
 _022E209C: .word DWCi_GT2ConnectAttemptCallback
-_022E20A0: .word Dwci_GT2UnrecognizedMessageCallback
+_022E20A0: .word DWCi_GT2UnrecognizedMessageCallback
 	arm_func_end DWCi_GT2Startup
 
 	arm_func_start DWCi_GetGT2Connection
@@ -772,13 +772,13 @@ DWCi_GetConnectionAID: ; 0x022E2108
 	ldmia sp!, {r3, pc}
 	arm_func_end DWCi_GetConnectionAID
 
-	arm_func_start Dwci_GetConnectionIndex
-Dwci_GetConnectionIndex: ; 0x022E2118
+	arm_func_start DWCi_GetConnectionIndex
+DWCi_GetConnectionIndex: ; 0x022E2118
 	stmdb sp!, {r3, lr}
 	bl Gt2GetConnectionData
 	ldrb r0, [r0]
 	ldmia sp!, {r3, pc}
-	arm_func_end Dwci_GetConnectionIndex
+	arm_func_end DWCi_GetConnectionIndex
 
 	arm_func_start DWCi_GT2GetConnectionListIdx
 DWCi_GT2GetConnectionListIdx: ; 0x022E2128
@@ -797,8 +797,8 @@ _022E2130:
 _022E2150: .word ov00_02326DA8
 	arm_func_end DWCi_GT2GetConnectionListIdx
 
-	arm_func_start Dwci_ClearGT2ConnectionList
-Dwci_ClearGT2ConnectionList: ; 0x022E2154
+	arm_func_start DWCi_ClearGT2ConnectionList
+DWCi_ClearGT2ConnectionList: ; 0x022E2154
 	stmdb sp!, {r3, lr}
 	ldr r1, _022E217C ; =ov00_02326DA8
 	mov r0, #0
@@ -812,7 +812,7 @@ Dwci_ClearGT2ConnectionList: ; 0x022E2154
 	.align 2, 0
 _022E217C: .word ov00_02326DA8
 _022E2180: .word ov00_02326E28
-	arm_func_end Dwci_ClearGT2ConnectionList
+	arm_func_end DWCi_ClearGT2ConnectionList
 
 	arm_func_start DWCi_GetGT2ConnectionByIdx
 DWCi_GetGT2ConnectionByIdx: ; 0x022E2184
@@ -849,7 +849,7 @@ _022E21CC:
 	add r0, r0, r3
 	ldrb r0, [r0, #0x648]
 	bl DWCi_GetGT2Connection
-	bl Dwci_GetConnectionIndex
+	bl DWCi_GetConnectionIndex
 	bl DWCi_GetGT2ConnectionByIdx
 	ldmia sp!, {r3, pc}
 	.align 2, 0
@@ -865,8 +865,8 @@ DWCi_GetConnectionInfoByIdx: ; 0x022E21FC
 _022E2208: .word ov00_02326E28
 	arm_func_end DWCi_GetConnectionInfoByIdx
 
-	arm_func_start Dwci_IsValidAid
-Dwci_IsValidAid: ; 0x022E220C
+	arm_func_start DWCi_IsValidAID
+DWCi_IsValidAID: ; 0x022E220C
 	stmdb sp!, {r4, r5, r6, lr}
 	ldr r4, _022E2250 ; =ov00_02326DA8
 	mov r6, r0
@@ -888,7 +888,7 @@ _022E223C:
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
 _022E2250: .word ov00_02326DA8
-	arm_func_end Dwci_IsValidAid
+	arm_func_end DWCi_IsValidAID
 
 	arm_func_start Dwci_ResetMyAid
 Dwci_ResetMyAid: ; 0x022E2254
@@ -901,13 +901,13 @@ Dwci_ResetMyAid: ; 0x022E2254
 _022E2268: .word ov00_02326DA0
 	arm_func_end Dwci_ResetMyAid
 
-	arm_func_start Dwcs_ForceShutdown
-Dwcs_ForceShutdown: ; 0x022E226C
+	arm_func_start DWCs_ForceShutdown
+DWCs_ForceShutdown: ; 0x022E226C
 	bx lr
-	arm_func_end Dwcs_ForceShutdown
+	arm_func_end DWCs_ForceShutdown
 
-	arm_func_start Dwci_SetState
-Dwci_SetState: ; 0x022E2270
+	arm_func_start DWCi_SetState
+DWCi_SetState: ; 0x022E2270
 	ldr r1, _022E228C ; =ov00_02326DA0
 	ldr r3, [r1]
 	ldr r2, [r3, #0x24]
@@ -917,10 +917,10 @@ Dwci_SetState: ; 0x022E2270
 	bx lr
 	.align 2, 0
 _022E228C: .word ov00_02326DA0
-	arm_func_end Dwci_SetState
+	arm_func_end DWCi_SetState
 
-	arm_func_start Dwci_DeleteAid
-Dwci_DeleteAid: ; 0x022E2290
+	arm_func_start DWCi_DeleteAID
+DWCi_DeleteAID: ; 0x022E2290
 	stmdb sp!, {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -947,10 +947,10 @@ _022E22D4:
 	bl DWCi_DeleteHostByIndex
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
-	arm_func_end Dwci_DeleteAid
+	arm_func_end DWCi_DeleteAID
 
-	arm_func_start Dwci_HandleGpError_Common
-Dwci_HandleGpError_Common: ; 0x022E22F0
+	arm_func_start DWCi_HandleGPError_Common
+DWCi_HandleGPError_Common: ; 0x022E22F0
 	stmdb sp!, {r4, r5, r6, lr}
 	movs r6, r0
 	moveq r0, #0
@@ -1036,10 +1036,10 @@ _022E23FC: .word 0xFFFF11B8
 _022E2400: .word 0xFFFEC398
 _022E2404: .word 0xFFFEEAA8
 _022E2408: .word 0xFFFE9C88
-	arm_func_end Dwci_HandleGpError_Common
+	arm_func_end DWCi_HandleGPError_Common
 
-	arm_func_start Dwci_HandleGT2Error
-Dwci_HandleGT2Error: ; 0x022E240C
+	arm_func_start DWCi_HandleGT2Error_Main
+DWCi_HandleGT2Error_Main: ; 0x022E240C
 	stmdb sp!, {r4, lr}
 	movs r4, r0
 	moveq r0, #0
@@ -1091,10 +1091,10 @@ _022E24A4:
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _022E24AC: .word 0xFFFEFA48
-	arm_func_end Dwci_HandleGT2Error
+	arm_func_end DWCi_HandleGT2Error_Main
 
-	arm_func_start Dwci_LoginCallback
-Dwci_LoginCallback: ; 0x022E24B0
+	arm_func_start DWCi_LoginCallback
+DWCi_LoginCallback: ; 0x022E24B0
 	stmdb sp!, {r3, r4, r5, lr}
 	movs r5, r0
 	mov r4, r1
@@ -1103,12 +1103,12 @@ Dwci_LoginCallback: ; 0x022E24B0
 	mov r0, #3
 	ldr r1, [r1]
 	str r4, [r1, #0x64]
-	bl Dwci_SetState
+	bl DWCi_SetState
 	bl Dwci_InitGpProcessCount
 	b _022E24E4
 _022E24DC:
 	mov r0, #0
-	bl Dwci_SetState
+	bl DWCi_SetState
 _022E24E4:
 	ldr r0, _022E250C ; =ov00_02326DA0
 	ldr r0, [r0]
@@ -1122,10 +1122,10 @@ _022E24E4:
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _022E250C: .word ov00_02326DA0
-	arm_func_end Dwci_LoginCallback
+	arm_func_end DWCi_LoginCallback
 
-	arm_func_start Dwci_UpdateServersCallback
-Dwci_UpdateServersCallback: ; 0x022E2510
+	arm_func_start DWCi_UpdateServersCallback
+DWCi_UpdateServersCallback: ; 0x022E2510
 	stmdb sp!, {r3, r4, r5, lr}
 	ldr r2, _022E2554 ; =ov00_02326DA0
 	mov r5, r0
@@ -1134,7 +1134,7 @@ Dwci_UpdateServersCallback: ; 0x022E2510
 	ldr r0, [r0, #0x28]
 	cmp r0, #4
 	beq _022E2534
-	bl Dwci_SetState
+	bl DWCi_SetState
 _022E2534:
 	ldr r1, _022E2554 ; =ov00_02326DA0
 	mov r0, r5
@@ -1146,10 +1146,10 @@ _022E2534:
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _022E2554: .word ov00_02326DA0
-	arm_func_end Dwci_UpdateServersCallback
+	arm_func_end DWCi_UpdateServersCallback
 
-	arm_func_start Dwci_GpErrorCallback
-Dwci_GpErrorCallback: ; 0x022E2558
+	arm_func_start DWCi_GPErrorCallback
+DWCi_GPErrorCallback: ; 0x022E2558
 	stmdb sp!, {r3, lr}
 	ldr r1, [r1, #4]
 	ldr r0, _022E2588 ; =0x00000603
@@ -1160,15 +1160,15 @@ Dwci_GpErrorCallback: ; 0x022E2558
 	cmpne r1, r0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #3
-	bl Dwci_HandleGpError_Common
+	bl DWCi_HandleGPError_Common
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022E2588: .word 0x00000603
 _022E258C: .word 0x00000901
-	arm_func_end Dwci_GpErrorCallback
+	arm_func_end DWCi_GPErrorCallback
 
-	arm_func_start Dwci_GpRecvBuddyMessageCallback
-Dwci_GpRecvBuddyMessageCallback: ; 0x022E2590
+	arm_func_start DWCi_GPRecvBuddyMessageCallback
+DWCi_GPRecvBuddyMessageCallback: ; 0x022E2590
 	stmdb sp!, {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc
 	add r3, sp, #0
@@ -1257,18 +1257,18 @@ _022E26B8:
 _022E26DC: .word ov00_0231A194
 _022E26E0: .word ov00_0231A19C
 _022E26E4: .word ov00_02326DA0
-	arm_func_end Dwci_GpRecvBuddyMessageCallback
+	arm_func_end DWCi_GPRecvBuddyMessageCallback
 
-	arm_func_start Dwci_GT2ReceivedCallback
-Dwci_GT2ReceivedCallback: ; 0x022E26E8
+	arm_func_start DWCi_GT2ReceivedCallback
+DWCi_GT2ReceivedCallback: ; 0x022E26E8
 	ldr ip, _022E26F0 ; =DWCi_RecvCallback
 	bx ip
 	.align 2, 0
 _022E26F0: .word DWCi_RecvCallback
-	arm_func_end Dwci_GT2ReceivedCallback
+	arm_func_end DWCi_GT2ReceivedCallback
 
-	arm_func_start Dwci_GT2ClosedCallback
-Dwci_GT2ClosedCallback: ; 0x022E26F4
+	arm_func_start DWCi_GT2ClosedCallback
+DWCi_GT2ClosedCallback: ; 0x022E26F4
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
 	mov r5, #0
@@ -1314,7 +1314,7 @@ _022E2758:
 	tst r0, r7, lsl r4
 	mov r0, r4
 	moveq r7, #0
-	bl Dwci_ClearTransConnection
+	bl DWCi_ClearTransConnection
 	ldr r0, _022E2A4C ; =ov00_02326DA0
 	ldr r1, [r0]
 	ldrb r0, [r1, #0x38d]
@@ -1329,7 +1329,7 @@ _022E27C0:
 	mov sl, #1
 _022E27C4:
 	mov r0, r4
-	bl Dwci_DeleteAid
+	bl DWCi_DeleteAID
 	ldr r1, _022E2A4C ; =ov00_02326DA0
 	ldrb r5, [r5]
 	ldr r3, _022E2A50 ; =ov00_02326DA8
@@ -1494,7 +1494,7 @@ _022E29FC:
 	bl DWCi_NNFreeNegotiateList
 	bl DWCi_ClearQR2Key
 	mov r0, #3
-	bl Dwci_SetState
+	bl DWCi_SetState
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
@@ -1504,18 +1504,18 @@ _022E2A4C: .word ov00_02326DA0
 _022E2A50: .word ov00_02326DA8
 _022E2A54: .word 0xFFFEC780
 _022E2A58: .word ov00_0231A190
-	arm_func_end Dwci_GT2ClosedCallback
+	arm_func_end DWCi_GT2ClosedCallback
 
-	arm_func_start Dwci_GT2PingCallback
-Dwci_GT2PingCallback: ; 0x022E2A5C
+	arm_func_start DWCi_GT2PingCallback
+DWCi_GT2PingCallback: ; 0x022E2A5C
 	ldr ip, _022E2A64 ; =DWCi_PingCallback
 	bx ip
 	.align 2, 0
 _022E2A64: .word DWCi_PingCallback
-	arm_func_end Dwci_GT2PingCallback
+	arm_func_end DWCi_GT2PingCallback
 
-	arm_func_start Dwci_GT2SocketErrorCallback
-Dwci_GT2SocketErrorCallback: ; 0x022E2A68
+	arm_func_start DWCi_GT2SocketErrorCallback
+DWCi_GT2SocketErrorCallback: ; 0x022E2A68
 	stmdb sp!, {r3, lr}
 	bl gt2GetSocketSOCKET
 	bl GOAGetLastError
@@ -1532,5 +1532,5 @@ Dwci_GT2SocketErrorCallback: ; 0x022E2A68
 	.align 2, 0
 _022E2A9C: .word ov00_02326DA0
 _022E2AA0: .word 0xFFFE8515
-	arm_func_end Dwci_GT2SocketErrorCallback
+	arm_func_end DWCi_GT2SocketErrorCallback
 

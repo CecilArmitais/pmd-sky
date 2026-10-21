@@ -2348,14 +2348,14 @@ ov01_0232B18C: ; 0x0232B18C
 	mov r1, #0x100
 	bl WBT_MpParentSendHook
 	ldr r0, _0232B208 ; =0x0000FFFF
-	bl Wbt_CancelCurrentCommand
+	bl WBT_CancelCurrentCommand
 	b _0232B1DC
 _0232B1C8:
 	ldr r0, _0232B204 ; =ov01_0233C380
 	mov r1, #0x20
 	bl WBT_MpChildSendHook
 	mov r0, #1
-	bl Wbt_CancelCurrentCommand
+	bl WBT_CancelCurrentCommand
 _0232B1DC:
 	ldr r0, _0232B20C ; =0x0000044C
 	bl WBT_UnregisterBlock
@@ -2395,11 +2395,11 @@ ov01_0232B210: ; 0x0232B210
 	cmp r0, #0
 	bne _0232B244
 	ldr r0, _0232B268 ; =0x0000FFFF
-	bl Wbt_CancelCurrentCommand
+	bl WBT_CancelCurrentCommand
 	b _0232B24C
 _0232B244:
 	mov r0, #1
-	bl Wbt_CancelCurrentCommand
+	bl WBT_CancelCurrentCommand
 _0232B24C:
 	cmp r4, #0
 	beq _0232B25C
@@ -2485,7 +2485,7 @@ _0232B30C:
 	cmp r0, #0
 	beq _0232B338
 	ldr r0, _0232B378 ; =0x0000FFFF
-	bl Wbt_CancelCurrentCommand
+	bl WBT_CancelCurrentCommand
 	ldr r0, _0232B37C ; =0x0000044C
 	bl WBT_UnregisterBlock
 	bl WBT_End
@@ -2644,7 +2644,7 @@ _0232B4B8:
 	b _0232B528
 _0232B518:
 	mov r0, #1
-	bl Wbt_CancelCurrentCommand
+	bl WBT_CancelCurrentCommand
 	bl WBT_PrintBTList
 	mov r0, #0
 _0232B528:

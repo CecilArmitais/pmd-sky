@@ -255,8 +255,8 @@ freeHttp: ; 0x022F03B8
 _022F03E0: .word ov00_02327744
 	arm_func_end freeHttp
 
-	arm_func_start SetupHttp
-SetupHttp: ; 0x022F03E4
+	arm_func_start setupHttp
+setupHttp: ; 0x022F03E4
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
 	mov r8, r0
@@ -503,7 +503,7 @@ _022F077C: .word ov00_0231A5CC
 _022F0780: .word ov00_02327778
 _022F0784: .word ov00_02327830
 _022F0788: .word ov00_0231A5D4
-	arm_func_end SetupHttp
+	arm_func_end setupHttp
 
 	arm_func_start runHttp
 runHttp: ; 0x022F078C
@@ -547,7 +547,7 @@ DWCi_NdGetFileListNumAsync: ; 0x022F07EC
 	add r0, sp, #0xc
 	add r1, sp, #8
 	str ip, [sp, #4]
-	bl SetupHttp
+	bl setupHttp
 	cmp r0, #0
 	addeq sp, sp, #0x10
 	moveq r0, #0
@@ -660,7 +660,7 @@ _022F0990:
 	add r1, sp, #8
 	mov r3, r8
 	str r6, [sp, #4]
-	bl SetupHttp
+	bl setupHttp
 	cmp r0, #0
 	bne _022F0A04
 	ldr r1, _022F0B1C ; =ov00_02327744
@@ -812,7 +812,7 @@ _022F0BD4:
 	add r1, sp, #8
 	mov r3, r8
 	str r7, [sp, #4]
-	bl SetupHttp
+	bl setupHttp
 	cmp r0, #0
 	bne _022F0C18
 	ldr r1, _022F0CE8 ; =ov00_02327744

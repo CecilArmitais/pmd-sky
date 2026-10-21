@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Cpsi_Sha1_Block_Helper
-Cpsi_Sha1_Block_Helper: ; 0x022D3224
+	arm_func_start R
+R: ; 0x022D3224
 	add r2, r0, #0xd
 	add ip, r0, #2
 	and r3, r2, #0xf
@@ -22,7 +22,7 @@ Cpsi_Sha1_Block_Helper: ; 0x022D3224
 	str r2, [r1, r0, lsl #2]
 	mov r0, r2
 	bx lr
-	arm_func_end Cpsi_Sha1_Block_Helper
+	arm_func_end R
 
 	arm_func_start char_from_long
 char_from_long: ; 0x022D3268
@@ -163,7 +163,7 @@ _022D3324:
 	orr r6, r2, r5, lsl #30
 	mov r0, #0
 	add sb, sb, r3
-	bl Cpsi_Sha1_Block_Helper
+	bl R
 	eor r1, r6, r7
 	mov r3, sb, lsr #0x1b
 	and r1, r4, r1
@@ -178,7 +178,7 @@ _022D3324:
 	orr r5, r2, r4, lsl #30
 	mov r0, #1
 	add r8, r8, r3
-	bl Cpsi_Sha1_Block_Helper
+	bl R
 	eor r1, r5, r6
 	mov r2, r8, lsr #0x1b
 	and r1, sb, r1
@@ -193,7 +193,7 @@ _022D3324:
 	add r7, r7, r0
 	add r1, sp, #0x10
 	mov r0, #2
-	bl Cpsi_Sha1_Block_Helper
+	bl R
 	mov r1, r7, lsr #0x1b
 	orr r2, r1, r7, lsl #5
 	eor r1, sb, r5
@@ -208,7 +208,7 @@ _022D3324:
 	add r6, r6, r0
 	mov r0, #3
 	add r1, sp, #0x10
-	bl Cpsi_Sha1_Block_Helper
+	bl R
 	mov r1, r6, lsr #0x1b
 	orr r2, r1, r6, lsl #5
 	eor r1, r8, sb
@@ -229,7 +229,7 @@ _022D3324:
 _022D355C:
 	mov r0, sl
 	mov r1, fp
-	bl Cpsi_Sha1_Block_Helper
+	bl R
 	mov r2, r5, lsr #0x1b
 	eor r1, r6, r7
 	orr r2, r2, r5, lsl #5
@@ -242,7 +242,7 @@ _022D355C:
 	orr r6, r0, r6, lsl #30
 	add r0, sl, #1
 	mov r1, fp
-	bl Cpsi_Sha1_Block_Helper
+	bl R
 	mov r1, sb, lsr #0x1b
 	orr r2, r1, sb, lsl #5
 	eor r1, r5, r6
@@ -257,7 +257,7 @@ _022D355C:
 	and sl, r0, #0xf
 	mov r0, sl
 	mov r1, fp
-	bl Cpsi_Sha1_Block_Helper
+	bl R
 	mov r1, r8, lsr #0x1b
 	orr r2, r1, r8, lsl #5
 	eor r1, sb, r5
@@ -270,7 +270,7 @@ _022D355C:
 	orr sb, r0, sb, lsl #30
 	add r0, sl, #1
 	mov r1, fp
-	bl Cpsi_Sha1_Block_Helper
+	bl R
 	mov r1, r7, lsr #0x1b
 	orr r2, r1, r7, lsl #5
 	eor r1, r8, sb
@@ -283,7 +283,7 @@ _022D355C:
 	orr r8, r0, r8, lsl #30
 	add r0, sl, #2
 	mov r1, fp
-	bl Cpsi_Sha1_Block_Helper
+	bl R
 	mov r1, r6, lsr #0x1b
 	orr r2, r1, r6, lsl #5
 	eor r1, r7, r8
@@ -307,7 +307,7 @@ _022D355C:
 _022D3690:
 	mov r0, sl
 	mov r1, fp
-	bl Cpsi_Sha1_Block_Helper
+	bl R
 	orr r2, r7, r8
 	mov r1, r5, lsr #0x1b
 	orr r1, r1, r5, lsl #5
@@ -322,7 +322,7 @@ _022D3690:
 	orr r6, r0, r6, lsl #30
 	add r0, sl, #1
 	mov r1, fp
-	bl Cpsi_Sha1_Block_Helper
+	bl R
 	mov r1, sb, lsr #0x1b
 	orr r1, r1, sb, lsl #5
 	orr r2, r6, r7
@@ -337,7 +337,7 @@ _022D3690:
 	orr r5, r0, r5, lsl #30
 	add r0, sl, #2
 	mov r1, fp
-	bl Cpsi_Sha1_Block_Helper
+	bl R
 	mov r1, r8, lsr #0x1b
 	orr r1, r1, r8, lsl #5
 	orr r2, r5, r6
@@ -354,7 +354,7 @@ _022D3690:
 	and sl, r0, #0xf
 	mov r0, sl
 	mov r1, fp
-	bl Cpsi_Sha1_Block_Helper
+	bl R
 	mov r1, r7, lsr #0x1b
 	orr r1, r1, r7, lsl #5
 	orr r2, sb, r5
@@ -369,7 +369,7 @@ _022D3690:
 	orr r8, r0, r8, lsl #30
 	add r0, sl, #1
 	mov r1, fp
-	bl Cpsi_Sha1_Block_Helper
+	bl R
 	mov r1, r6, lsr #0x1b
 	orr r1, r1, r6, lsl #5
 	orr r2, r8, sb
@@ -395,7 +395,7 @@ _022D3690:
 _022D37EC:
 	mov r0, sl
 	mov r1, fp
-	bl Cpsi_Sha1_Block_Helper
+	bl R
 	mov r2, r5, lsr #0x1b
 	eor r1, r6, r7
 	orr r2, r2, r5, lsl #5
@@ -408,7 +408,7 @@ _022D37EC:
 	orr r6, r0, r6, lsl #30
 	add r0, sl, #1
 	mov r1, fp
-	bl Cpsi_Sha1_Block_Helper
+	bl R
 	mov r1, sb, lsr #0x1b
 	orr r2, r1, sb, lsl #5
 	eor r1, r5, r6
@@ -421,7 +421,7 @@ _022D37EC:
 	orr r5, r0, r5, lsl #30
 	add r0, sl, #2
 	mov r1, fp
-	bl Cpsi_Sha1_Block_Helper
+	bl R
 	mov r1, r8, lsr #0x1b
 	orr r2, r1, r8, lsl #5
 	eor r1, sb, r5
@@ -434,7 +434,7 @@ _022D37EC:
 	orr sb, r0, sb, lsl #30
 	add r0, sl, #3
 	mov r1, fp
-	bl Cpsi_Sha1_Block_Helper
+	bl R
 	mov r1, r7, lsr #0x1b
 	orr r2, r1, r7, lsl #5
 	eor r1, r8, sb
@@ -449,7 +449,7 @@ _022D37EC:
 	and sl, r0, #0xf
 	mov r0, sl
 	mov r1, fp
-	bl Cpsi_Sha1_Block_Helper
+	bl R
 	mov r1, r6, lsr #0x1b
 	orr r2, r1, r6, lsl #5
 	eor r1, r7, r8

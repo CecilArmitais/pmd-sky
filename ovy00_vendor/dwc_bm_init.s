@@ -88,7 +88,7 @@ _022EE134:
 	cmpeq r0, #0
 	bne _022EE178
 	mov r0, r8
-	bl Init_Dwc
+	bl init
 	mov r0, r8
 	bl DWCi_BACKUPlWriteAll
 	cmp r0, #0
@@ -107,7 +107,7 @@ _022EE178:
 	cmpne r0, #0
 	bne _022EE1C0
 	mov r0, r8
-	bl Init_Dwc
+	bl init
 	mov r0, r8
 	bl DWCi_BACKUPlWriteAll
 	cmp r0, #0
@@ -121,7 +121,7 @@ _022EE1C0:
 	cmpeq r0, #0
 	bne _022EE1F4
 	mov r0, r8
-	bl Init_Dwc
+	bl init
 	mov r0, r8
 	bl DWCi_BACKUPlWriteAll
 	cmp r0, #0
@@ -255,7 +255,7 @@ checkAp: ; 0x022EE320
 	bl DWCi_BACKUPlConvMaskAddr
 	add r1, sp, #0
 	add r0, r4, #0xc0
-	bl Dwc_BackuplCheckIp
+	bl DWC_BACKUPlCheckIp
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
@@ -285,8 +285,8 @@ _022EE410:
 _022EE41C: .word ov00_02318268
 	arm_func_end checkAp
 
-	arm_func_start Init_Dwc
-Init_Dwc: ; 0x022EE420
+	arm_func_start init
+init: ; 0x022EE420
 	stmdb sp!, {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x14
 	mov r7, r0
@@ -321,7 +321,7 @@ _022EE474:
 	mov r0, #0
 	add sp, sp, #0x14
 	ldmia sp!, {r4, r5, r6, r7, pc}
-	arm_func_end Init_Dwc
+	arm_func_end init
 
 	arm_func_start initPage
 initPage: ; 0x022EE4A0

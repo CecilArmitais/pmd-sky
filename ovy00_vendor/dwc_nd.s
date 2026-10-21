@@ -125,8 +125,8 @@ DWCi_NdCleanupCallback: ; 0x022E0F7C
 _022E0FBC: .word ov00_02326D84
 	arm_func_end DWCi_NdCleanupCallback
 
-	arm_func_start Dwci_SvlTokenWaitThread
-Dwci_SvlTokenWaitThread: ; 0x022E0FC0
+	arm_func_start DWCi_SVLTokenWaitThread
+DWCi_SVLTokenWaitThread: ; 0x022E0FC0
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x2a0
 	mov r7, #0
@@ -246,7 +246,7 @@ _022E1168: .word ov00_0231A168
 _022E116C: .word DWCi_NdCallback
 _022E1170: .word DWCi_NdAlloc
 _022E1174: .word DWCi_NdFree
-	arm_func_end Dwci_SvlTokenWaitThread
+	arm_func_end DWCi_SVLTokenWaitThread
 
 	arm_func_start DWC_NdInitAsync
 DWC_NdInitAsync: ; 0x022E1178
@@ -303,7 +303,7 @@ _022E123C:
 	ldr r0, _022E1284 ; =ov00_02326D84
 	mov r2, #0x800
 	ldr r3, [r0]
-	ldr r1, _022E128C ; =Dwci_SvlTokenWaitThread
+	ldr r1, _022E128C ; =DWCi_SVLTokenWaitThread
 	str r2, [sp]
 	mov ip, #0x10
 	add r0, r3, #0x9c0
@@ -321,7 +321,7 @@ _022E123C:
 	.align 2, 0
 _022E1284: .word ov00_02326D84
 _022E1288: .word ov00_0231A17C
-_022E128C: .word Dwci_SvlTokenWaitThread
+_022E128C: .word DWCi_SVLTokenWaitThread
 	arm_func_end DWC_NdInitAsync
 
 	arm_func_start DWC_NdCleanupAsync
@@ -402,8 +402,8 @@ DWC_NdGetFileListAsync: ; 0x022E1334
 	ldmia sp!, {r4, r5, r6, pc}
 	arm_func_end DWC_NdGetFileListAsync
 
-	arm_func_start Dwc_NdGetFileAsync
-Dwc_NdGetFileAsync: ; 0x022E137C
+	arm_func_start DWC_NdGetFileAsync
+DWC_NdGetFileAsync: ; 0x022E137C
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -418,7 +418,7 @@ Dwc_NdGetFileAsync: ; 0x022E137C
 	mov r3, #0
 	bl Dwci_NdGetFileAsync
 	ldmia sp!, {r4, r5, r6, pc}
-	arm_func_end Dwc_NdGetFileAsync
+	arm_func_end DWC_NdGetFileAsync
 
 	arm_func_start DWC_NdCancelAsync
 DWC_NdCancelAsync: ; 0x022E13B4

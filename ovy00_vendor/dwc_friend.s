@@ -5,24 +5,24 @@
 
 	arm_func_start DWC_GetFriendStatus
 DWC_GetFriendStatus: ; 0x022E354C
-	ldr ip, _022E3560 ; =Dwc_GetFriendStatusSC
+	ldr ip, _022E3560 ; =DWC_GetFriendStatusSC
 	mov r3, r1
 	mov r1, #0
 	mov r2, r1
 	bx ip
 	.align 2, 0
-_022E3560: .word Dwc_GetFriendStatusSC
+_022E3560: .word DWC_GetFriendStatusSC
 	arm_func_end DWC_GetFriendStatus
 
-	arm_func_start Dwc_GetFriendStatusSC
-Dwc_GetFriendStatusSC: ; 0x022E3564
+	arm_func_start DWC_GetFriendStatusSC
+DWC_GetFriendStatusSC: ; 0x022E3564
 	stmdb sp!, {r4, r5, r6, lr}
 	sub sp, sp, #0x218
 	mov r6, r1
 	add r1, sp, #4
 	mov r4, r2
 	mov r5, r3
-	bl Dwci_GetFriendBuddyStatus
+	bl DWCi_GetFriendBuddyStatus
 	cmp r0, #0
 	beq _022E3654
 	ldr r0, [sp, #8]
@@ -34,7 +34,7 @@ Dwc_GetFriendStatusSC: ; 0x022E3564
 	add r1, sp, #0
 	add r2, sp, #0xc
 	mov r3, #0x2f
-	bl Dwc_GetCommonValueString
+	bl DWC_GetCommonValueString
 	cmp r0, #0
 	movle r0, #0
 	strleb r0, [r6]
@@ -51,7 +51,7 @@ _022E35D4:
 	add r1, sp, #0
 	add r2, sp, #0xc
 	mov r3, #0x2f
-	bl Dwc_GetCommonValueString
+	bl DWC_GetCommonValueString
 	cmp r0, #0
 	movle r0, #0
 	strleb r0, [r4]
@@ -93,10 +93,10 @@ _022E3654:
 	.align 2, 0
 _022E3678: .word ov00_0231A1A4
 _022E367C: .word ov00_0231A1A8
-	arm_func_end Dwc_GetFriendStatusSC
+	arm_func_end DWC_GetFriendStatusSC
 
-	arm_func_start Dwc_DeleteBuddyFriendData
-Dwc_DeleteBuddyFriendData: ; 0x022E3680
+	arm_func_start DWC_DeleteBuddyFriendData
+DWC_DeleteBuddyFriendData: ; 0x022E3680
 	stmdb sp!, {r3, r4, r5, lr}
 	ldr r1, _022E3710 ; =ov00_02326F34
 	mov r4, r0
@@ -111,7 +111,7 @@ Dwc_DeleteBuddyFriendData: ; 0x022E3680
 	beq _022E36FC
 	bl DWCi_GetUserData
 	mov r1, r4
-	bl Dwc_GetGsProfileId
+	bl DWC_GetGsProfileId
 	movs r5, r0
 	mvnne r0, #0
 	cmpne r5, r0
@@ -136,7 +136,7 @@ _022E36FC:
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _022E3710: .word ov00_02326F34
-	arm_func_end Dwc_DeleteBuddyFriendData
+	arm_func_end DWC_DeleteBuddyFriendData
 
 	arm_func_start Dwc_SetBuddyFriendCallback
 Dwc_SetBuddyFriendCallback: ; 0x022E3714
@@ -255,7 +255,7 @@ Dwci_FriendProcess: ; 0x022E385C
 	cmpne r0, #0
 	addeq sp, sp, #8
 	ldmeqia sp!, {r4, r5, r6, r7, r8, pc}
-	bl Dwci_GpProcess
+	bl DWCi_GPProcess
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 _022E38C0:
@@ -288,7 +288,7 @@ _022E3910:
 	ldrne r0, [r0]
 	cmpne r0, #0
 	beq _022E39B4
-	bl Dwci_GpProcess
+	bl DWCi_GPProcess
 	cmp r0, #0
 	addne sp, sp, #8
 	ldmneia sp!, {r4, r5, r6, r7, r8, pc}
@@ -309,7 +309,7 @@ _022E3910:
 	cmp r2, #1
 	bhi _022E3984
 	ldr r1, [r3, #0x14]
-	bl Dwci_UpdateFriendReq
+	bl DWCi_UpdateFriendReq
 _022E3984:
 	ldr r0, _022E3B30 ; =ov00_02326F34
 	ldr r3, [r0, #0xc]
@@ -359,7 +359,7 @@ _022E3A28:
 	bne _022E3A44
 	mov r0, #0
 	strb r0, [r1, #0x1f]
-	bl Dwci_EndUpdateServers
+	bl DWCi_EndUpdateServers
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 _022E3A44:
@@ -394,7 +394,7 @@ _022E3A94:
 	ldr r1, [r8, #0xc]
 	ldr r1, [r1, #0x18]
 	add r1, r1, r6
-	bl Dwc_GetGsProfileId
+	bl DWC_GetGsProfileId
 	ldr r1, [r8, #0xc]
 	ldr r1, [r1, #0x5c]
 	str r0, [r1, r4, lsl #2]
@@ -416,7 +416,7 @@ _022E3AE4:
 	ldr r1, [r2, #0x5c]
 	mov r2, r5
 	bl GpGetReversBuddiesList
-	bl Dwci_HandleGpError_Friend
+	bl DWCi_HandleGPError_Friend
 	cmp r0, #0
 	addne sp, sp, #8
 	ldmneia sp!, {r4, r5, r6, r7, r8, pc}
@@ -516,14 +516,14 @@ _022E3C48:
 	ldr r3, [r3, #0x2c]
 	blx r3
 _022E3C64:
-	bl Dwci_CloseFriendProcess
+	bl DWCi_CloseFriendProcess
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _022E3C6C: .word ov00_02326F34
 	arm_func_end DWCi_StopFriendProcess
 
-	arm_func_start Dwci_GpRecvBuddyRequestCallback
-Dwci_GpRecvBuddyRequestCallback: ; 0x022E3C70
+	arm_func_start DWCi_GPRecvBuddyRequestCallback
+DWCi_GPRecvBuddyRequestCallback: ; 0x022E3C70
 	stmdb sp!, {r3, lr}
 	sub sp, sp, #8
 	ldr r2, _022E3CB4 ; =ov00_02326F34
@@ -532,7 +532,7 @@ Dwci_GpRecvBuddyRequestCallback: ; 0x022E3C70
 	cmp r2, #0
 	addeq sp, sp, #8
 	ldmeqia sp!, {r3, pc}
-	ldr r3, _022E3CB8 ; =Dwci_GpGetInfoCallback_RecvBuddyRequest
+	ldr r3, _022E3CB8 ; =DWCi_GPGetInfoCallback_RecvBuddyRequest
 	mov r2, #0
 	str r3, [sp]
 	str r2, [sp, #4]
@@ -543,8 +543,8 @@ Dwci_GpRecvBuddyRequestCallback: ; 0x022E3C70
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022E3CB4: .word ov00_02326F34
-_022E3CB8: .word Dwci_GpGetInfoCallback_RecvBuddyRequest
-	arm_func_end Dwci_GpRecvBuddyRequestCallback
+_022E3CB8: .word DWCi_GPGetInfoCallback_RecvBuddyRequest
+	arm_func_end DWCi_GPRecvBuddyRequestCallback
 
 	arm_func_start Dwci_GpRecvBuddyAuthCallback
 Dwci_GpRecvBuddyAuthCallback: ; 0x022E3CBC
@@ -614,7 +614,7 @@ DWCi_GetProfileIDFromList: ; 0x022E3D70
 	bl DWCi_GetUserData
 	mov r1, #0xc
 	mla r1, r5, r1, r4
-	bl Dwc_GetGsProfileId
+	bl DWC_GetGsProfileId
 	cmp r0, #0
 	mvnne r1, #0
 	cmpne r0, r1
@@ -780,8 +780,8 @@ Dwci_ShutdownFriend: ; 0x022E3F90
 _022E3FA0: .word ov00_02326F34
 	arm_func_end Dwci_ShutdownFriend
 
-	arm_func_start Dwci_GpProcess
-Dwci_GpProcess: ; 0x022E3FA4
+	arm_func_start DWCi_GPProcess
+DWCi_GPProcess: ; 0x022E3FA4
 	stmdb sp!, {r3, r4, r5, lr}
 	ldr r0, _022E4028 ; =ov00_02326F34
 	mov r4, #0
@@ -819,10 +819,10 @@ _022E4020:
 	.align 2, 0
 _022E4028: .word ov00_02326F34
 _022E402C: .word 0x000082EA
-	arm_func_end Dwci_GpProcess
+	arm_func_end DWCi_GPProcess
 
-	arm_func_start Dwci_CloseFriendProcess
-Dwci_CloseFriendProcess: ; 0x022E4030
+	arm_func_start DWCi_CloseFriendProcess
+DWCi_CloseFriendProcess: ; 0x022E4030
 	ldr r0, _022E405C ; =ov00_02326F34
 	ldr r1, [r0, #0xc]
 	cmp r1, #0
@@ -836,10 +836,10 @@ Dwci_CloseFriendProcess: ; 0x022E4030
 	bx lr
 	.align 2, 0
 _022E405C: .word ov00_02326F34
-	arm_func_end Dwci_CloseFriendProcess
+	arm_func_end DWCi_CloseFriendProcess
 
-	arm_func_start Dwci_UpdateFriendReq
-Dwci_UpdateFriendReq: ; 0x022E4060
+	arm_func_start DWCi_UpdateFriendReq
+DWCi_UpdateFriendReq: ; 0x022E4060
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x24c
 	ldr r2, _022E4328 ; =ov00_02326F34
@@ -852,7 +852,7 @@ Dwci_UpdateFriendReq: ; 0x022E4060
 	ldr r0, [r2, #4]
 	add r1, sp, #0x1c
 	bl GpGetNumBuddies
-	bl Dwci_HandleGpError_Friend
+	bl DWCi_HandleGPError_Friend
 	ldr r0, [sp, #0x1c]
 	mov r1, #0
 	str r1, [sp, #0x18]
@@ -865,7 +865,7 @@ _022E40A8:
 	add r2, sp, #0x38
 	ldr r0, [r0, #4]
 	bl GpGetBuddyStatus
-	bl Dwci_HandleGpError_Friend
+	bl DWCi_HandleGPError_Friend
 	cmp sb, #0
 	mov r4, #0
 	ble _022E4164
@@ -917,7 +917,7 @@ _022E4164:
 	ldr r0, [r0, #0xc]
 	ldr r0, [r0, #4]
 	bl GpDeleteBuddy
-	bl Dwci_HandleGpError_Friend
+	bl DWCi_HandleGPError_Friend
 	ldr r1, [sp, #0x1c]
 	ldr r0, [sp, #0x18]
 	sub r1, r1, #1
@@ -961,7 +961,7 @@ _022E41EC:
 	mov r0, sl
 	ldrb r1, [r1, #0x1c]
 	mov r2, r8
-	bl Dwci_RefreshFriendListForth
+	bl DWCi_RefreshFriendListForth
 	cmp r0, #0
 	bne _022E4300
 	ldr r0, [r7, #0xc]
@@ -969,12 +969,12 @@ _022E41EC:
 	ldr r0, [r0, #4]
 	add r2, sp, #0x18
 	bl GpGetBuddyIndex
-	bl Dwci_HandleGpError_Friend
+	bl DWCi_HandleGPError_Friend
 	ldr r0, [sp, #0x18]
 	cmp r0, r5
 	bne _022E4300
 	mov r0, r8
-	bl Dwci_GpSendBuddyRequest
+	bl DWCi_GPSendBuddyRequest
 	ldr r0, [r7, #0xc]
 	mov r1, #1
 	ldrb r2, [r0, #0x1c]
@@ -986,7 +986,7 @@ _022E4270:
 	ldr r1, [r7, #0xc]
 	ldrb r2, [r1, #0x1c]
 	mla r1, r2, fp, sl
-	bl Dwc_GetGsProfileId
+	bl DWC_GetGsProfileId
 	cmp r0, r5
 	bne _022E4300
 	bl DWCi_GetUserData
@@ -1003,7 +1003,7 @@ _022E4270:
 	add r2, sp, #0x20
 	stmia sp, {r1, r2}
 	str r1, [sp, #8]
-	ldr r0, _022E432C ; =Dwci_GpProfileSearchCallback
+	ldr r0, _022E432C ; =DWCi_GPProfileSearchCallback
 	str r1, [sp, #0xc]
 	str r0, [sp, #0x10]
 	ldrb r0, [r4, #0x1c]
@@ -1031,11 +1031,11 @@ _022E4300:
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
 _022E4328: .word ov00_02326F34
-_022E432C: .word Dwci_GpProfileSearchCallback
-	arm_func_end Dwci_UpdateFriendReq
+_022E432C: .word DWCi_GPProfileSearchCallback
+	arm_func_end DWCi_UpdateFriendReq
 
-	arm_func_start Dwci_EndUpdateServers
-Dwci_EndUpdateServers: ; 0x022E4330
+	arm_func_start DWCi_EndUpdateServers
+DWCi_EndUpdateServers: ; 0x022E4330
 	stmdb sp!, {r3, lr}
 	ldr r1, _022E4364 ; =ov00_02326F34
 	mov r0, #0
@@ -1051,10 +1051,10 @@ Dwci_EndUpdateServers: ; 0x022E4330
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022E4364: .word ov00_02326F34
-	arm_func_end Dwci_EndUpdateServers
+	arm_func_end DWCi_EndUpdateServers
 
-	arm_func_start Dwci_DeleteFriendFromList
-Dwci_DeleteFriendFromList: ; 0x022E4368
+	arm_func_start DWCi_DeleteFriendFromList
+DWCi_DeleteFriendFromList: ; 0x022E4368
 	stmdb sp!, {r3, r4, r5, lr}
 	ldr r3, _022E43BC ; =ov00_02326F34
 	mov r5, r1
@@ -1078,10 +1078,10 @@ Dwci_DeleteFriendFromList: ; 0x022E4368
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _022E43BC: .word ov00_02326F34
-	arm_func_end Dwci_DeleteFriendFromList
+	arm_func_end DWCi_DeleteFriendFromList
 
-	arm_func_start Dwci_RefreshFriendListForth
-Dwci_RefreshFriendListForth: ; 0x022E43C0
+	arm_func_start DWCi_RefreshFriendListForth
+DWCi_RefreshFriendListForth: ; 0x022E43C0
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	mov r7, r1
 	mov r1, #0xc
@@ -1115,13 +1115,13 @@ _022E43F8:
 	mov r0, r8
 	mov r1, r5
 	mov r2, r7
-	bl Dwci_DeleteFriendFromList
+	bl DWCi_DeleteFriendFromList
 	b _022E4458
 _022E4448:
 	mov r0, r8
 	mov r1, r7
 	mov r2, r5
-	bl Dwci_DeleteFriendFromList
+	bl DWCi_DeleteFriendFromList
 _022E4458:
 	ldr r1, _022E4480 ; =ov00_02326F34
 	mov r0, #1
@@ -1137,10 +1137,10 @@ _022E4478:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _022E4480: .word ov00_02326F34
-	arm_func_end Dwci_RefreshFriendListForth
+	arm_func_end DWCi_RefreshFriendListForth
 
-	arm_func_start Dwci_RefreshFriendListAll
-Dwci_RefreshFriendListAll: ; 0x022E4484
+	arm_func_start DWCi_RefreshFriendListAll
+DWCi_RefreshFriendListAll: ; 0x022E4484
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x10
 	mov fp, r1
@@ -1208,7 +1208,7 @@ _022E4574:
 	ldr r0, [sp]
 	mov r1, r7
 	mov r2, r6
-	bl Dwci_DeleteFriendFromList
+	bl DWCi_DeleteFriendFromList
 	ldr r1, [r4, #0xc]
 	mov r0, #1
 	strb r0, [r1, #0x1d]
@@ -1232,10 +1232,10 @@ _022E45C0:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
 _022E45CC: .word ov00_02326F34
-	arm_func_end Dwci_RefreshFriendListAll
+	arm_func_end DWCi_RefreshFriendListAll
 
-	arm_func_start Dwci_GpSendBuddyRequest
-Dwci_GpSendBuddyRequest: ; 0x022E45D0
+	arm_func_start DWCi_GPSendBuddyRequest
+DWCi_GPSendBuddyRequest: ; 0x022E45D0
 	stmdb sp!, {r4, lr}
 	ldr r2, _022E45FC ; =ov00_02326F34
 	mov r1, r0
@@ -1244,16 +1244,16 @@ Dwci_GpSendBuddyRequest: ; 0x022E45D0
 	ldr r0, [r0, #4]
 	bl GpSendBuddyRequestA
 	mov r4, r0
-	bl Dwci_HandleGpError_Friend
+	bl DWCi_HandleGPError_Friend
 	mov r0, r4
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _022E45FC: .word ov00_02326F34
 _022E4600: .word ov00_0231A1AC
-	arm_func_end Dwci_GpSendBuddyRequest
+	arm_func_end DWCi_GPSendBuddyRequest
 
-	arm_func_start Dwci_GetFriendBuddyStatus
-Dwci_GetFriendBuddyStatus: ; 0x022E4604
+	arm_func_start DWCi_GetFriendBuddyStatus
+DWCi_GetFriendBuddyStatus: ; 0x022E4604
 	stmdb sp!, {r3, r4, r5, lr}
 	ldr r2, _022E46BC ; =ov00_02326F34
 	mov r3, #0
@@ -1272,7 +1272,7 @@ _022E4634:
 _022E463C:
 	bl DWCi_GetUserData
 	mov r1, r5
-	bl Dwc_GetGsProfileId
+	bl DWC_GetGsProfileId
 	mov r5, r0
 	cmp r5, #0
 	ble _022E4678
@@ -1307,10 +1307,10 @@ _022E4698:
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _022E46BC: .word ov00_02326F34
-	arm_func_end Dwci_GetFriendBuddyStatus
+	arm_func_end DWCi_GetFriendBuddyStatus
 
-	arm_func_start Dwci_HandleGpError_Friend
-Dwci_HandleGpError_Friend: ; 0x022E46C0
+	arm_func_start DWCi_HandleGPError_Friend
+DWCi_HandleGPError_Friend: ; 0x022E46C0
 	stmdb sp!, {r4, lr}
 	movs r4, r0
 	moveq r0, #0
@@ -1347,10 +1347,10 @@ _022E471C:
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _022E4730: .word 0xFFFEEAA8
-	arm_func_end Dwci_HandleGpError_Friend
+	arm_func_end DWCi_HandleGPError_Friend
 
-	arm_func_start Dwci_GpProfileSearchCallback
-Dwci_GpProfileSearchCallback: ; 0x022E4734
+	arm_func_start DWCi_GPProfileSearchCallback
+DWCi_GPProfileSearchCallback: ; 0x022E4734
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sb, r1
 	ldr r1, [sb]
@@ -1386,7 +1386,7 @@ _022E47A8:
 	ldr r0, [r0, #0x18]
 	ldr r2, [r1, r5]
 	mov r1, r8
-	bl Dwci_RefreshFriendListForth
+	bl DWCi_RefreshFriendListForth
 	cmp r0, #0
 	beq _022E47F4
 	ldr r0, _022E49D4 ; =ov00_02326F34
@@ -1419,13 +1419,13 @@ _022E4820:
 	ldr r1, [r1, r5]
 	add r2, sp, #0
 	bl GpGetBuddyIndex
-	bl Dwci_HandleGpError_Friend
+	bl DWCi_HandleGPError_Friend
 	ldr r0, [sp]
 	cmp r0, r4
 	bne _022E4868
 	ldr r0, [sb, #0xc]
 	ldr r0, [r0, r5]
-	bl Dwci_GpSendBuddyRequest
+	bl DWCi_GPSendBuddyRequest
 	ldr r0, [fp, #0xc]
 	mov r1, #1
 	ldr r0, [r0, #0x18]
@@ -1505,7 +1505,7 @@ _022E496C:
 	ldr r0, [sb]
 	cmp r0, #0
 	beq _022E4984
-	bl Dwci_HandleGpError_Friend
+	bl DWCi_HandleGPError_Friend
 	cmp r0, #0
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _022E4984:
@@ -1532,10 +1532,10 @@ _022E49B0:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
 _022E49D4: .word ov00_02326F34
-	arm_func_end Dwci_GpProfileSearchCallback
+	arm_func_end DWCi_GPProfileSearchCallback
 
-	arm_func_start Dwci_GpGetInfoCallback_RecvBuddyRequest
-Dwci_GpGetInfoCallback_RecvBuddyRequest: ; 0x022E49D8
+	arm_func_start DWCi_GPGetInfoCallback_RecvBuddyRequest
+DWCi_GPGetInfoCallback_RecvBuddyRequest: ; 0x022E49D8
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x28
 	mov sb, r1
@@ -1632,7 +1632,7 @@ _022E4AF4:
 	ldr r1, [r4, #0xc]
 	ldr r1, [r1, #0x18]
 	add r1, r1, r7
-	bl Dwc_GetGsProfileId
+	bl DWC_GetGsProfileId
 	cmp r8, r0
 	bne _022E4BBC
 	add r0, sp, #0xc
@@ -1673,7 +1673,7 @@ _022E4BD4:
 	cmp r6, #0
 	beq _022E4BEC
 	ldr r0, [sb, #4]
-	bl Dwci_GpSendBuddyRequest
+	bl DWCi_GPSendBuddyRequest
 	add sp, sp, #0x28
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _022E4BEC:
@@ -1685,7 +1685,7 @@ _022E4BEC:
 	.align 2, 0
 _022E4C00: .word ov00_02326F34
 _022E4C04: .word ov00_0231A1B0
-	arm_func_end Dwci_GpGetInfoCallback_RecvBuddyRequest
+	arm_func_end DWCi_GPGetInfoCallback_RecvBuddyRequest
 
 	arm_func_start Dwci_GpGetInfoCallback_RecvAuthMessage
 Dwci_GpGetInfoCallback_RecvAuthMessage: ; 0x022E4C08
@@ -1765,7 +1765,7 @@ _022E4D18:
 	ldr r1, [r4, #0xc]
 	ldr r1, [r1, #0x18]
 	add r1, r1, sb
-	bl Dwc_GetGsProfileId
+	bl DWC_GetGsProfileId
 	ldr r1, [sl, #4]
 	cmp r1, r0
 	bne _022E4DA8
@@ -1811,7 +1811,7 @@ _022E4DC0:
 	ldmeqia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	ldr r0, [r0, #0x18]
 	ldr r2, [sl, #4]
-	bl Dwci_RefreshFriendListAll
+	bl DWCi_RefreshFriendListAll
 	mov r4, r0
 	cmp r8, #0
 	bne _022E4E40
@@ -1900,7 +1900,7 @@ _022E4ED0:
 	ldr r0, [r8]
 	cmp r0, #0
 	beq _022E4EE4
-	bl Dwci_EndUpdateServers
+	bl DWCi_EndUpdateServers
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 _022E4EE4:
 	ldr r0, _022E507C ; =ov00_02326F34
@@ -1927,7 +1927,7 @@ _022E4F2C:
 	ldr r1, [sb, #0xc]
 	ldr r1, [r1, #0x18]
 	add r1, r1, r6
-	bl Dwc_GetGsProfileId
+	bl DWC_GetGsProfileId
 	ldr r1, [r8, #8]
 	ldr r1, [r1, r7]
 	cmp r1, r0
@@ -2010,7 +2010,7 @@ _022E5058:
 	cmp r4, r0
 	blt _022E4F00
 _022E5074:
-	bl Dwci_EndUpdateServers
+	bl DWCi_EndUpdateServers
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	.align 2, 0
 _022E507C: .word ov00_02326F34

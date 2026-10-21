@@ -200,7 +200,7 @@ _022E07A4: ; jump table
 _022E07BC:
 	mov r0, #0
 	str r0, [r1]
-	bl Dwc_AC_ProcessGetWdsInfo
+	bl DWC_AC_ProcessGetWDSInfo
 	ldr r1, _022E0898 ; =ov00_02326D7C
 	ldr r1, [r1, #4]
 	str r0, [r1, #0x10]
@@ -350,11 +350,11 @@ _022E09B8:
 	cmp r1, #0
 	bne _022E0A34
 	ldrh r7, [r5, #8]
-	bl Cps_GetSslLowThreadPriority
+	bl CPS_GetSslHandshakePriority
 	ldr r1, _022E0A68 ; =ov00_02326D7C
 	mov r6, r0
 	str r4, [r1]
-	bl Dwc_CleanupInet
+	bl DWC_CleanupInet
 	mov r2, r6, lsl #0x10
 	mov r3, r2, lsr #0x10
 	mov r0, r5
@@ -395,8 +395,8 @@ _022E0A68: .word ov00_02326D7C
 _022E0A6C: .word 0xFFFF3BE9
 	arm_func_end DWC_GetInetStatus
 
-	arm_func_start Dwc_CleanupInet
-Dwc_CleanupInet: ; 0x022E0A70
+	arm_func_start DWC_CleanupInet
+DWC_CleanupInet: ; 0x022E0A70
 	stmdb sp!, {r4, lr}
 	ldr r0, _022E0AF8 ; =ov00_02326D7C
 	ldr r1, [r0, #4]
@@ -410,7 +410,7 @@ Dwc_CleanupInet: ; 0x022E0A70
 	bne _022E0AB4
 	bl Dwc_AC_CancelGetWdsInfo
 _022E0AA0:
-	bl Dwc_AC_ProcessGetWdsInfo
+	bl DWC_AC_ProcessGetWDSInfo
 	sub r0, r0, #2
 	cmp r0, #2
 	bhi _022E0AA0
@@ -438,10 +438,10 @@ _022E0AE8:
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _022E0AF8: .word ov00_02326D7C
-	arm_func_end Dwc_CleanupInet
+	arm_func_end DWC_CleanupInet
 
-	arm_func_start Dwc_CleanupInetAsync
-Dwc_CleanupInetAsync: ; 0x022E0AFC
+	arm_func_start DWC_CleanupInetAsync
+DWC_CleanupInetAsync: ; 0x022E0AFC
 	stmdb sp!, {r3, lr}
 	ldr r0, _022E0BBC ; =ov00_02326D7C
 	ldr r1, [r0, #4]
@@ -467,7 +467,7 @@ Dwc_CleanupInetAsync: ; 0x022E0AFC
 _022E0B54:
 	cmp r0, #5
 	bne _022E0B7C
-	bl Dwc_AC_ProcessGetWdsInfo
+	bl DWC_AC_ProcessGetWDSInfo
 	cmp r0, #1
 	moveq r0, #0
 	ldmeqia sp!, {r3, pc}
@@ -495,7 +495,7 @@ _022E0B90:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022E0BBC: .word ov00_02326D7C
-	arm_func_end Dwc_CleanupInetAsync
+	arm_func_end DWC_CleanupInetAsync
 
 	arm_func_start DWCi_CheckDisconnected
 DWCi_CheckDisconnected: ; 0x022E0BC0

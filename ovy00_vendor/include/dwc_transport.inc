@@ -4,13 +4,13 @@
 .public DWCi_IsError
 .public DWCi_ProcessMatchSynPacket
 .public DWCi_SetError
-.public Dwc_GetAidList
-.public Dwc_GetMyAid
+.public DWC_GetAIDList
+.public DWC_GetMyAID
 .public Dwc_IsValidAid
 .public Dwci_CleanupReliableQueue
 .public Dwci_InsertReliableQueue
 .public Dwci_IsReliableQueueFree
-.public Dwci_IsValidAid
+.public DWCi_IsValidAID
 .public Dwci_ProcessReliableQueue
 .public Gt2Send
 .public MI_CpuCopy8

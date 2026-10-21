@@ -219,7 +219,7 @@ _022DE74C:
 	ldr r0, _022DE794 ; =ov00_02326CD8
 	mov r3, #0x1000
 	ldr r2, [r0]
-	ldr r1, _022DE798 ; =Dwci_Netcheck_Thread
+	ldr r1, _022DE798 ; =DWCi_Netcheck_Thread
 	add r0, r2, #0x11c
 	str r3, [sp]
 	mov ip, #0x10
@@ -236,11 +236,11 @@ _022DE74C:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022DE794: .word ov00_02326CD8
-_022DE798: .word Dwci_Netcheck_Thread
+_022DE798: .word DWCi_Netcheck_Thread
 	arm_func_end DWCi_Netcheck_StartThread
 
-	arm_func_start Dwci_Netcheck_Thread
-Dwci_Netcheck_Thread: ; 0x022DE79C
+	arm_func_start DWCi_Netcheck_Thread
+DWCi_Netcheck_Thread: ; 0x022DE79C
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x29c
 	ldr r5, _022DF628 ; =ov00_02326CD8
@@ -1284,7 +1284,7 @@ _022DF6A0: .word ov00_02319178
 _022DF6A4: .word ov00_02319214
 _022DF6A8: .word ov00_02319220
 _022DF6AC: .word ov00_0231922C
-	arm_func_end Dwci_Netcheck_Thread
+	arm_func_end DWCi_Netcheck_Thread
 
 	arm_func_start DWCi_Netcheck_SetError
 DWCi_Netcheck_SetError: ; 0x022DF6B0

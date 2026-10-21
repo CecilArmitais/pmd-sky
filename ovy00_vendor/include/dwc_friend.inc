@@ -12,8 +12,8 @@
 .public DWCi_IsError
 .public DWCi_SetBuddyFriendData
 .public DWCi_SetError
-.public Dwc_GetCommonValueString
-.public Dwc_GetGsProfileId
+.public DWC_GetCommonValueString
+.public DWC_GetGsProfileId
 .public Dwci_IsBuddyMsgAlreadySent
 .public Dwci_IsReverseBuddyFriendData
 .public Dwci_SetExpIsBuddyFriendFlag

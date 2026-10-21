@@ -19,8 +19,8 @@
 .public DWCi_SetGPStatus
 .public DWCi_StopFriendProcess
 .public DWCi_StopLogin
-.public Dwc_GetCommonValueString
-.public Dwc_GetGsProfileId
+.public DWC_GetCommonValueString
+.public DWC_GetGsProfileId
 .public Dwci_ResetMyAid
 .public GpGetBuddyIndex
 .public GpGetBuddyStatus

@@ -208,7 +208,7 @@ ov00_022BCCC8: ; 0x022BCCC8
 	ldr r0, _022BCCF0 ; =ov00_023187A0
 	add r1, sp, #0
 	ldr r0, [r0, #0xc]
-	bl Dwc_GetGsProfileId
+	bl DWC_GetGsProfileId
 	add sp, sp, #0xc
 	ldmia sp!, {pc}
 	.align 2, 0
@@ -320,7 +320,7 @@ ov00_022BCDBC: ; 0x022BCDBC
 	ldr r0, _022BCF10 ; =ov00_023187A0
 	mov r1, sl
 	ldr r0, [r0, #0xc]
-	bl Dwc_GetGsProfileId
+	bl DWC_GetGsProfileId
 	mov r5, #0
 	mov r7, r0
 	sub r6, r5, #1
@@ -340,7 +340,7 @@ _022BCE2C:
 	ldr r0, [r0, #0xc]
 	add r1, r0, #0xe0 + OV00_022BCDBC_OFFSET
 	add r1, r1, r8
-	bl Dwc_GetGsProfileId
+	bl DWC_GetGsProfileId
 	ldr r1, _022BCF10 ; =ov00_023187A0
 	mov r4, r0
 	ldr r1, [r1, #0xc]
@@ -665,7 +665,7 @@ ov00_022BD13C: ; 0x022BD13C
 	add r2, r0, #0xe0
 #endif
 	mla r1, r3, r1, r2
-	bl Dwc_GetGsProfileId
+	bl DWC_GetGsProfileId
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022BD16C: .word ov00_023187A0
@@ -938,7 +938,7 @@ ov00_022BD3B4: ; 0x022BD3B4
 	add r1, r1, #0xe0
 #endif
 	mla r0, r4, r0, r1
-	bl Dwc_DeleteBuddyFriendData
+	bl DWC_DeleteBuddyFriendData
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _022BD3F0: .word ov00_023187A0
@@ -1012,7 +1012,7 @@ ov00_022BD480: ; 0x022BD480
 	ldr r1, _022BD4D8 ; =ov00_022BE020
 	mov r3, r0
 	str r0, [sp, #8]
-	bl Dwc_UpdateServersAsync
+	bl DWC_UpdateServersAsync
 	and r0, r0, #0xff
 	add sp, sp, #0xc
 	ldmia sp!, {pc}
@@ -1428,7 +1428,7 @@ ov00_022BD7B8: ; 0x022BD7B8
 	arm_func_start ov00_022BD7D8
 ov00_022BD7D8: ; 0x022BD7D8
 	stmdb sp!, {r3, lr}
-	bl Dwc_CleanupInetAsync
+	bl DWC_CleanupInetAsync
 	and r0, r0, #0xff
 	ldmia sp!, {r3, pc}
 	arm_func_end ov00_022BD7D8
@@ -1505,14 +1505,14 @@ ov00_022BD870: ; 0x022BD870
 	str ip, [sp, #0xc]
 	mov ip, #0x10
 	str ip, [sp, #0x10]
-	bl Dwc_InitFriendsMatch
+	bl DWC_InitFriendsMatch
 	mov r1, #0
 	ldr ip, _022BD8F4 ; =ov00_0231D420
 	ldr r2, _022BD8F8 ; =ov00_022BE008
 	mov r0, r4
 	mov r3, r1
 	strb r1, [ip, #1]
-	bl Dwc_LoginAsync
+	bl DWC_LoginAsync
 	and r0, r0, #0xff
 	add sp, sp, #0x14
 	ldmia sp!, {r3, r4, pc}
@@ -1528,10 +1528,10 @@ _022BD8F8: .word ov00_022BE008
 
 	arm_func_start ov00_022BD8FC
 ov00_022BD8FC: ; 0x022BD8FC
-	ldr ip, _022BD904 ; =Dwc_ProcessFriendsMatch
+	ldr ip, _022BD904 ; =DWC_ProcessFriendsMatch
 	bx ip
 	.align 2, 0
-_022BD904: .word Dwc_ProcessFriendsMatch
+_022BD904: .word DWC_ProcessFriendsMatch
 	arm_func_end ov00_022BD8FC
 
 	arm_func_start ov00_022BD908
@@ -1570,10 +1570,10 @@ _022BD954:
 
 	arm_func_start ov00_022BD95C
 ov00_022BD95C: ; 0x022BD95C
-	ldr ip, _022BD964 ; =Dwc_ShutdownFriendsMatch
+	ldr ip, _022BD964 ; =DWC_ShutdownFriendsMatch
 	bx ip
 	.align 2, 0
-_022BD964: .word Dwc_ShutdownFriendsMatch
+_022BD964: .word DWC_ShutdownFriendsMatch
 	arm_func_end ov00_022BD95C
 
 	arm_func_start ov00_022BD968
@@ -1630,7 +1630,7 @@ _022BD9E0:
 	arm_func_start ov00_022BD9E8
 ov00_022BD9E8: ; 0x022BD9E8
 	stmdb sp!, {r3, lr}
-	bl Dwci_RankingSessionProcess
+	bl DWCi_RankingSessionProcess
 	cmp r0, #8
 	addls pc, pc, r0, lsl #2
 	b _022BDA60
@@ -1781,7 +1781,7 @@ ov00_022BDB6C: ; 0x022BDB6C
 	cmpne r2, #0
 	moveq r0, #0
 	ldmeqia sp!, {r3, pc}
-	bl Dwc_NdGetFileAsync
+	bl DWC_NdGetFileAsync
 	cmp r0, #0
 	ldrne r0, _022BDBA4 ; =ov00_0231D420
 	movne r1, #0
@@ -1896,7 +1896,7 @@ ov00_022BDCB8: ; 0x022BDCB8
 	sub sp, sp, #4
 	mov r4, r1
 	add r1, sp, #0
-	bl Dwc_GetLastErrorEx
+	bl DWC_GetLastErrorEx
 	ldr r1, [sp]
 	cmp r1, #7
 	addls pc, pc, r1, lsl #2

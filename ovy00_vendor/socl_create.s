@@ -249,7 +249,7 @@ SOCLi_InitCommandPipe: ; 0x022CD61C
 	bl OS_InitMutex
 	ldrh r2, [r5]
 	add r0, r6, #0x20
-	ldr r1, _022CD68C ; =Socli_CommandPacketHandler
+	ldr r1, _022CD68C ; =SOCLi_CommandPacketHandler
 	str r2, [sp]
 	ldrb ip, [r5, #2]
 	mov r2, r6
@@ -262,6 +262,6 @@ SOCLi_InitCommandPipe: ; 0x022CD61C
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_022CD68C: .word Socli_CommandPacketHandler
+_022CD68C: .word SOCLi_CommandPacketHandler
 	arm_func_end SOCLi_InitCommandPipe
 

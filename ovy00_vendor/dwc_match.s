@@ -995,8 +995,8 @@ _022E5F04: .word ov00_02326F48
 _022E5F08: .word 0xFFFEB3EE
 	arm_func_end DWCi_MatchProcess
 
-	arm_func_start Dwci_GT2UnrecognizedMessageCallback
-Dwci_GT2UnrecognizedMessageCallback: ; 0x022E5F0C
+	arm_func_start DWCi_GT2UnrecognizedMessageCallback
+DWCi_GT2UnrecognizedMessageCallback: ; 0x022E5F0C
 	stmdb sp!, {r4, r5, r6, lr}
 	sub sp, sp, #8
 	ldr r0, [sp, #0x18]
@@ -1063,7 +1063,7 @@ _022E5FF0:
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
 _022E5FFC: .word ov00_0231BF24
-	arm_func_end Dwci_GT2UnrecognizedMessageCallback
+	arm_func_end DWCi_GT2UnrecognizedMessageCallback
 
 	arm_func_start DWCi_GT2ConnectAttemptCallback
 DWCi_GT2ConnectAttemptCallback: ; 0x022E6000
@@ -4543,7 +4543,7 @@ DWCi_HandleMatchCommandError: ; 0x022E9108
 	bl DWCi_HandleSBError
 	ldmia sp!, {r4, pc}
 _022E912C:
-	bl Dwci_HandleGpError_Match
+	bl DWCi_HandleGPError_Match
 	ldmia sp!, {r4, pc}
 	arm_func_end DWCi_HandleMatchCommandError
 
@@ -4753,7 +4753,7 @@ _022E93E8:
 	ldrb r2, [r2, #0x304]
 	mov r0, sl
 	mla r1, r2, r1, r3
-	bl Dwc_GetGsProfileId
+	bl DWC_GetGsProfileId
 	movs r4, r0
 	mvnne r0, #0
 	cmpne r4, r0
@@ -4812,19 +4812,19 @@ _022E94B0:
 	add r1, sp, #0xc
 	add r2, sp, #0x20
 	mov r3, #0x2f
-	bl Dwc_GetCommonValueString
+	bl DWC_GetCommonValueString
 	mov sl, r0
 	ldr r0, _022E95B0 ; =ov00_0231A1C4
 	add r1, sp, #8
 	add r2, sp, #0x20
 	mov r3, #0x2f
-	bl Dwc_GetCommonValueString
+	bl DWC_GetCommonValueString
 	mov sb, r0
 	ldr r0, _022E95B4 ; =ov00_0231A1C8
 	add r1, sp, #0
 	add r2, sp, #0x20
 	mov r3, #0x2f
-	bl Dwc_GetCommonValueString
+	bl DWC_GetCommonValueString
 	cmp sl, #0
 	cmpgt sb, #0
 	cmpgt r0, #0
@@ -5645,7 +5645,7 @@ _022EA0C4:
 	cmp r0, #2
 	bne _022EA10C
 	bl DWCi_GPSetServerStatus
-	bl Dwci_HandleGpError_Match
+	bl DWCi_HandleGPError_Match
 	cmp r0, #0
 	addne sp, sp, #0x1c
 	ldmneia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, pc}
@@ -5738,7 +5738,7 @@ DWCi_FinishCancelMatching: ; 0x022EA1F4
 	mov r0, #1
 	mov r2, #0
 	bl DWCi_SetGPStatus
-	bl Dwci_HandleGpError_Match
+	bl DWCi_HandleGPError_Match
 	cmp r0, #0
 	addne sp, sp, #8
 	ldmneia sp!, {r3, r4, r5, r6, r7, pc}
@@ -7204,8 +7204,8 @@ _022EB618: .word 0x000082EA
 _022EB61C: .word 0x00001770
 	arm_func_end DWCi_ProcessOptMinComp
 
-	arm_func_start Dwci_HandleGpError_Match
-Dwci_HandleGpError_Match: ; 0x022EB620
+	arm_func_start DWCi_HandleGPError_Match
+DWCi_HandleGPError_Match: ; 0x022EB620
 	stmdb sp!, {r4, lr}
 	movs r4, r0
 	moveq r0, #0
@@ -7242,7 +7242,7 @@ _022EB67C:
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _022EB690: .word 0xFFFEC398
-	arm_func_end Dwci_HandleGpError_Match
+	arm_func_end DWCi_HandleGPError_Match
 
 	arm_func_start DWCi_HandleSBError
 DWCi_HandleSBError: ; 0x022EB694
@@ -7400,8 +7400,8 @@ _022EB854:
 _022EB868: .word 0xFFFEB010
 	arm_func_end DWCi_HandleNNError
 
-	arm_func_start Dwci_HandleNnResult
-Dwci_HandleNnResult: ; 0x022EB86C
+	arm_func_start DWCi_HandleNNResult
+DWCi_HandleNNResult: ; 0x022EB86C
 	stmdb sp!, {r4, lr}
 	movs r4, r0
 	moveq r0, #0
@@ -7432,7 +7432,7 @@ _022EB8C0:
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _022EB8C8: .word 0xFFFEB007
-	arm_func_end Dwci_HandleNnResult
+	arm_func_end DWCi_HandleNNResult
 
 	arm_func_start DWCi_HandleGT2Error
 DWCi_HandleGT2Error: ; 0x022EB8CC
@@ -7959,7 +7959,7 @@ _022EBF90:
 	addeq sp, sp, #0x1c
 	ldmeqia sp!, {r3, r4, r5, r6, pc}
 	mov r0, r5
-	bl Dwci_HandleNnResult
+	bl DWCi_HandleNNResult
 	mov r6, r0
 	cmp r6, #2
 	cmpne r6, #1

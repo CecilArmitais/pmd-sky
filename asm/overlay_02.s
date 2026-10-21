@@ -6,7 +6,7 @@
 	arm_func_start InitWfcSettingsOverlay
 InitWfcSettingsOverlay: ; 0x02329520
 	stmdb sp!, {r4, lr}
-	bl Dwc_CleanupInet
+	bl DWC_CleanupInet
 	bl ov00_022BDC5C
 	ldr r0, _0232955C ; =0x00040020
 	mov r1, #8
@@ -36479,7 +36479,7 @@ _023426E4:
 	ldmeqia sp!, {r4, pc}
 	add r0, r4, #0xc0
 	add r1, r4, #0xf0
-	bl Dwc_BackuplCheckIp
+	bl DWC_BACKUPlCheckIp
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqia sp!, {r4, pc}
@@ -47303,7 +47303,7 @@ Dwci_Mov_WH_StateInEndParentKeyShare: ; 0x0234B18C
 	ldr r0, _0234B1B8 ; =ov02_0235AB64
 	ldr r0, [r0, #4]
 	add r0, r0, #0x1e00
-	bl WM_EndDataSharing__022C1BC0
+	bl WM_EndKeySharing
 	cmp r0, #2
 	moveq r0, #1
 	ldmeqia sp!, {r3, pc}
@@ -47402,7 +47402,7 @@ Dwci_Mov_WH_StateInEndChildKeyShare: ; 0x0234B28C
 	ldr r0, _0234B2D8 ; =ov02_0235AB64
 	ldr r0, [r0, #4]
 	add r0, r0, #0x1e00
-	bl WM_EndDataSharing__022C1BC0
+	bl WM_EndKeySharing
 	cmp r0, #2
 	moveq r0, #1
 	ldmeqia sp!, {r3, pc}

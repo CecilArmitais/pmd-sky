@@ -16,8 +16,8 @@ DWC_GetLastError: ; 0x022E023C
 _022E0258: .word ov00_02326D6C
 	arm_func_end DWC_GetLastError
 
-	arm_func_start Dwc_GetLastErrorEx
-Dwc_GetLastErrorEx: ; 0x022E025C
+	arm_func_start DWC_GetLastErrorEx
+DWC_GetLastErrorEx: ; 0x022E025C
 	cmp r0, #0
 	ldrne r2, _022E0354 ; =ov00_02326D6C
 	ldrne r2, [r2, #4]
@@ -93,7 +93,7 @@ _022E0348:
 	bx lr
 	.align 2, 0
 _022E0354: .word ov00_02326D6C
-	arm_func_end Dwc_GetLastErrorEx
+	arm_func_end DWC_GetLastErrorEx
 
 	arm_func_start DWC_ClearError
 DWC_ClearError: ; 0x022E0358

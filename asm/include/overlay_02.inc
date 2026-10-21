@@ -18,9 +18,9 @@
 .public Dwc_Auth_GetCustomNas
 .public DWC_Auth_SetCustomNas
 .public DWC_BACKUPlCheckAddress
-.public Dwc_BackuplCheckIp
+.public DWC_BACKUPlCheckIp
 .public DWC_BM_Init
-.public Dwc_CleanupInet
+.public DWC_CleanupInet
 .public DWCi_AC_InsertApInfo
 .public DWCi_AUTH_GetNewWiFiInfo
 .public DWCi_BACKUPlConvMaskAddr
@@ -250,7 +250,7 @@
 .public WCM_StartupAsync
 .public WM_Disconnect
 .public WM_End
-.public WM_EndDataSharing__022C1BC0
+.public WM_EndKeySharing
 .public WM_EndMP
 .public WM_EndParent
 .public WM_GetAllowedChannel

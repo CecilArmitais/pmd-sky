@@ -226,8 +226,8 @@ SOCLi_ExecCommandPacketInCtrlPipe: ; 0x022CD270
 	ldmia sp!, {r4, pc}
 	arm_func_end SOCLi_ExecCommandPacketInCtrlPipe
 
-	arm_func_start Socli_CommandPacketHandler
-Socli_CommandPacketHandler: ; 0x022CD288
+	arm_func_start SOCLi_CommandPacketHandler
+SOCLi_CommandPacketHandler: ; 0x022CD288
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #4
 	mov r4, #0
@@ -272,7 +272,7 @@ _022CD318:
 	mov r0, r7
 	bl OS_RestoreInterrupts
 	b _022CD2A4
-	arm_func_end Socli_CommandPacketHandler
+	arm_func_end SOCLi_CommandPacketHandler
 
 	arm_func_start ov00_022CD330
 ov00_022CD330: ; 0x022CD330

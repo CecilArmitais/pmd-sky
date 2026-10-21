@@ -42,8 +42,8 @@ DWC_AddCommonKeyValueString: ; 0x022E1408
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end DWC_AddCommonKeyValueString
 
-	arm_func_start Dwc_GetCommonValueString
-Dwc_GetCommonValueString: ; 0x022E1448
+	arm_func_start DWC_GetCommonValueString
+DWC_GetCommonValueString: ; 0x022E1448
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	movs r4, r1
 	mov r7, r0
@@ -111,7 +111,7 @@ _022E1524:
 	mov r0, r6
 	strb r1, [r4, r6]
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end Dwc_GetCommonValueString
+	arm_func_end DWC_GetCommonValueString
 
 	arm_func_start DWCi_GetMathRand32
 DWCi_GetMathRand32: ; 0x022E1544

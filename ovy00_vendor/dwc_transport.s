@@ -19,7 +19,7 @@ DWCi_IsSendableReliable: ; 0x022EC460
 	beq _022EC4A0
 _022EC490:
 	mov r0, r4
-	bl Dwci_IsValidAid
+	bl DWCi_IsValidAID
 	cmp r0, #0
 	bne _022EC4A8
 _022EC4A0:
@@ -237,15 +237,15 @@ DWCi_PingCallback: ; 0x022EC718
 _022EC754: .word ov00_023276C8
 	arm_func_end DWCi_PingCallback
 
-	arm_func_start Dwci_TransportProcess
-Dwci_TransportProcess: ; 0x022EC758
+	arm_func_start DWCi_TransportProcess
+DWCi_TransportProcess: ; 0x022EC758
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r0, _022EC8E8 ; =ov00_023276C8
 	ldr r0, [r0]
 	cmp r0, #0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	add r0, sp, #0
-	bl Dwc_GetAidList
+	bl DWC_GetAIDList
 	mov r7, r0
 	mov r8, #0
 	cmp r7, #0
@@ -292,7 +292,7 @@ _022EC78C:
 	str r5, [r6, #0x24]
 	str sl, [r6, #0x28]
 _022EC824:
-	bl Dwc_GetMyAid
+	bl DWC_GetMyAID
 	cmp sb, r0
 	beq _022EC8D8
 	mov r0, sb
@@ -345,10 +345,10 @@ _022EC8D8:
 	.align 2, 0
 _022EC8E8: .word ov00_023276C8
 _022EC8EC: .word 0x000082EA
-	arm_func_end Dwci_TransportProcess
+	arm_func_end DWCi_TransportProcess
 
-	arm_func_start Dwci_ClearTransConnection
-Dwci_ClearTransConnection: ; 0x022EC8F0
+	arm_func_start DWCi_ClearTransConnection
+DWCi_ClearTransConnection: ; 0x022EC8F0
 	ldr r2, _022EC978 ; =ov00_023276C8
 	ldr r3, [r2]
 	cmp r3, #0
@@ -385,10 +385,10 @@ Dwci_ClearTransConnection: ; 0x022EC8F0
 	bx lr
 	.align 2, 0
 _022EC978: .word ov00_023276C8
-	arm_func_end Dwci_ClearTransConnection
+	arm_func_end DWCi_ClearTransConnection
 
-	arm_func_start Dwci_ShutdownTransport
-Dwci_ShutdownTransport: ; 0x022EC97C
+	arm_func_start DWCi_ShutdownTransport
+DWCi_ShutdownTransport: ; 0x022EC97C
 	ldr r0, _022EC990 ; =ov00_023276C8
 	mov r1, #0
 	ldr ip, _022EC994 ; =Dwci_CleanupReliableQueue
@@ -397,7 +397,7 @@ Dwci_ShutdownTransport: ; 0x022EC97C
 	.align 2, 0
 _022EC990: .word ov00_023276C8
 _022EC994: .word Dwci_CleanupReliableQueue
-	arm_func_end Dwci_ShutdownTransport
+	arm_func_end DWCi_ShutdownTransport
 
 	arm_func_start DWCs_GetTransConnection
 DWCs_GetTransConnection: ; 0x022EC998

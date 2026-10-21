@@ -16,6 +16,6 @@
 .public SOCLi_RoundUp4
 .public SOCLi_SocketRegister
 .public SOCLi_UdpRecvCallback
-.public Socli_CommandPacketHandler
+.public SOCLi_CommandPacketHandler
 .public ov00_02318868
 .public ov00_023268CC

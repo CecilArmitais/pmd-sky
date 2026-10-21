@@ -94,10 +94,10 @@ _022C8254:
 _022C825C: .word ov00_02325078
 	arm_func_end yield_thread
 
-	arm_func_start Empty_Func_Cps
-Empty_Func_Cps: ; 0x022C8260
+	arm_func_start empty_func
+empty_func: ; 0x022C8260
 	bx lr
-	arm_func_end Empty_Func_Cps
+	arm_func_end empty_func
 
 	arm_func_start default_link_is_on
 default_link_is_on: ; 0x022C8264
@@ -153,7 +153,7 @@ _022C82F4:
 	ldr r1, [r4, #8]
 	b _022C8324
 _022C8318:
-	ldr r1, _022C8478 ; =Empty_Func_Cps
+	ldr r1, _022C8478 ; =empty_func
 	ldr r0, _022C8468 ; =ov00_02325078
 	str r1, [r0, #0x14]
 _022C8324:
@@ -173,7 +173,7 @@ _022C8324:
 	str r1, [r0, #0x24]
 	ldr r1, [r4, #0xc]
 	cmp r1, #0
-	ldreq r1, _022C8478 ; =Empty_Func_Cps
+	ldreq r1, _022C8478 ; =empty_func
 	str r1, [r0, #0x18]
 	ldr r1, [r4, #0x10]
 	cmp r1, #0
@@ -243,7 +243,7 @@ _022C8468: .word ov00_02325078
 _022C846C: .word 0x6C078965
 _022C8470: .word 0x5D588B65
 _022C8474: .word 0x00269EC3
-_022C8478: .word Empty_Func_Cps
+_022C8478: .word empty_func
 _022C847C: .word 0x000005B4
 _022C8480: .word default_link_is_on
 _022C8484: .word 0x00000F88

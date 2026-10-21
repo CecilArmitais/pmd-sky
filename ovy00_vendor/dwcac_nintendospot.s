@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwc_AC_ProcessGetWdsInfo
-Dwc_AC_ProcessGetWdsInfo: ; 0x022DAC0C
+	arm_func_start DWC_AC_ProcessGetWDSInfo
+DWC_AC_ProcessGetWDSInfo: ; 0x022DAC0C
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r1, _022DAF24 ; =ov00_02326CA8
 	ldr r0, [r1, #4]
@@ -226,7 +226,7 @@ _022DAF34: .word 0x00000BB8
 _022DAF38: .word WDS_EndScan_CB
 _022DAF3C: .word WDS_End_CB
 _022DAF40: .word WDS_Error_End_CB
-	arm_func_end Dwc_AC_ProcessGetWdsInfo
+	arm_func_end DWC_AC_ProcessGetWDSInfo
 
 	arm_func_start Dwc_AC_CancelGetWdsInfo
 Dwc_AC_CancelGetWdsInfo: ; 0x022DAF44

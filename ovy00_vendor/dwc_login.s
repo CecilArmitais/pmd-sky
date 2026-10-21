@@ -213,8 +213,8 @@ DWCi_CloseLogin: ; 0x022E2D20
 _022E2D44: .word ov00_02326F28
 	arm_func_end DWCi_CloseLogin
 
-	arm_func_start Dwci_HandleGpError_Login
-Dwci_HandleGpError_Login: ; 0x022E2D48
+	arm_func_start DWCi_HandleGPError_Login
+DWCi_HandleGPError_Login: ; 0x022E2D48
 	stmdb sp!, {r4, lr}
 	movs r4, r0
 	moveq r0, #0
@@ -251,7 +251,7 @@ _022E2DA4:
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _022E2DB8: .word 0xFFFF11B8
-	arm_func_end Dwci_HandleGpError_Login
+	arm_func_end DWCi_HandleGPError_Login
 
 	arm_func_start DWCi_GPConnectCallback
 DWCi_GPConnectCallback: ; 0x022E2DBC
@@ -287,7 +287,7 @@ DWCi_GPConnectCallback: ; 0x022E2DBC
 	mov r0, #1
 	str r3, [ip, #4]
 	bl DWCi_SetGPStatus
-	bl Dwci_HandleGpError_Login
+	bl DWCi_HandleGPError_Login
 	cmp r0, #0
 	addne sp, sp, #8
 	ldmneia sp!, {r3, r4, r5, r6, r7, pc}
@@ -324,12 +324,12 @@ _022E2EA0:
 	mov r2, lr
 	mov r3, lr
 	bl gpGetInfo
-	bl Dwci_HandleGpError_Login
+	bl DWCi_HandleGPError_Login
 	add sp, sp, #8
 	cmp r0, #0
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _022E2ED8:
-	bl Dwci_HandleGpError_Login
+	bl DWCi_HandleGPError_Login
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
@@ -383,7 +383,7 @@ DWCi_GPConnect: ; 0x022E2F0C
 	add r1, r2, #0x48
 	add r2, r2, #0x148
 	bl gpConnectPreAuthenticatedA
-	bl Dwci_HandleGpError_Login
+	bl DWCi_HandleGPError_Login
 	cmp r0, #0
 	ldreq r0, _022E2FA4 ; =ov00_02326F28
 	ldreq r0, [r0, #4]
@@ -684,7 +684,7 @@ DWCi_GPGetInfoCallback: ; 0x022E337C
 	add r2, sp, #0x32
 	mov r0, r5
 	bl gpSetInfosA
-	bl Dwci_HandleGpError_Login
+	bl DWCi_HandleGPError_Login
 	cmp r0, #0
 	addne sp, sp, #0x48
 	ldmneia sp!, {r3, r4, r5, pc}
@@ -699,7 +699,7 @@ DWCi_GPGetInfoCallback: ; 0x022E337C
 	mov r0, r5
 	mov r3, r2
 	bl gpGetInfo
-	bl Dwci_HandleGpError_Login
+	bl DWCi_HandleGPError_Login
 	add sp, sp, #0x48
 	cmp r0, #0
 	ldmia sp!, {r3, r4, r5, pc}
@@ -759,7 +759,7 @@ _022E34E4:
 	mov r0, r5
 	mov r3, r2
 	bl gpGetInfo
-	bl Dwci_HandleGpError_Login
+	bl DWCi_HandleGPError_Login
 	cmp r0, #0
 	add sp, sp, #0x48
 	ldmia sp!, {r3, r4, r5, pc}

@@ -8,7 +8,7 @@
 .public DWCi_BACKUPlRead
 .public DWCi_BACKUPlSetWiFi
 .public DWCi_BACKUPlWriteAll
-.public Dwc_BackuplCheckIp
+.public DWC_BACKUPlCheckIp
 .public MATH_CalcCRC16
 .public MATHi_CRC16InitTableRev
 .public MI_CpuCopy8

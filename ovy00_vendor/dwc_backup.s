@@ -123,7 +123,7 @@ _022ED5C0:
 	mov r1, sb
 	mov r2, r4
 	add r3, sl, #0x100
-	bl Verify_Dwc
+	bl verify
 	cmp r0, #0
 	beq _022ED5C0
 	add r8, r8, #1
@@ -203,7 +203,7 @@ _022ED6BC:
 	mov r1, r5
 	mov r2, sb
 	mov r3, r6
-	bl Verify_Dwc
+	bl verify
 	cmp r0, #0
 	beq _022ED6BC
 _022ED6E8:
@@ -248,7 +248,7 @@ _022ED750:
 	mov r1, r6
 	mov r2, sb
 	add r3, r8, #0x400
-	bl Verify_Dwc
+	bl verify
 	cmp r0, #0
 	beq _022ED750
 	add r5, r5, #1
@@ -331,8 +331,8 @@ _022ED838:
 	bx lr
 	arm_func_end DWC_BACKUPlCheckSsid
 
-	arm_func_start Dwc_BackuplCheckIp
-Dwc_BackuplCheckIp: ; 0x022ED85C
+	arm_func_start DWC_BACKUPlCheckIp
+DWC_BACKUPlCheckIp: ; 0x022ED85C
 	stmdb sp!, {r3, r4, r5, lr}
 	sub sp, sp, #8
 	mov r5, r0
@@ -358,7 +358,7 @@ Dwc_BackuplCheckIp: ; 0x022ED85C
 	moveq r0, #0
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end Dwc_BackuplCheckIp
+	arm_func_end DWC_BACKUPlCheckIp
 
 	arm_func_start DWC_BACKUPlCheckAddress
 DWC_BACKUPlCheckAddress: ; 0x022ED8C0
@@ -375,8 +375,8 @@ DWC_BACKUPlCheckAddress: ; 0x022ED8C0
 	bx lr
 	arm_func_end DWC_BACKUPlCheckAddress
 
-	arm_func_start NVramm_ExecuteCommand
-NVramm_ExecuteCommand: ; 0x022ED8EC
+	arm_func_start NVRAMm_ExecuteCommand
+NVRAMm_ExecuteCommand: ; 0x022ED8EC
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x3c
 	ldr sl, _022EDD40 ; =ov00_02327700
@@ -682,7 +682,7 @@ _022EDD48: .word 0x02002200
 _022EDD4C: .word 0x03002100
 _022EDD50: .word ov00_023276D4
 _022EDD54: .word 0x000082EA
-	arm_func_end NVramm_ExecuteCommand
+	arm_func_end NVRAMm_ExecuteCommand
 
 	arm_func_start readNvram
 readNvram: ; 0x022EDD58
@@ -712,7 +712,7 @@ _022EDDA8:
 	mov r1, r6
 	mov r2, r8
 	mov r3, r4
-	bl NVramm_ExecuteCommand
+	bl NVRAMm_ExecuteCommand
 	cmp r0, #1
 	beq _022EDDD0
 	mov r0, r7
@@ -755,7 +755,7 @@ _022EDE34:
 	mov r1, r8
 	mov r2, r7
 	mov r3, r6
-	bl NVramm_ExecuteCommand
+	bl NVRAMm_ExecuteCommand
 	cmp r0, #1
 	ldmeqia sp!, {r4, r5, r6, r7, r8, pc}
 	mov r0, r4
@@ -767,8 +767,8 @@ _022EDE5C:
 _022EDE60: .word Callback_NVRAM
 	arm_func_end writeNvram
 
-	arm_func_start Verify_Dwc
-Verify_Dwc: ; 0x022EDE64
+	arm_func_start verify
+verify: ; 0x022EDE64
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r5, r2
 	mov r4, r3
@@ -788,7 +788,7 @@ Verify_Dwc: ; 0x022EDE64
 	moveq r0, #1
 	movne r0, #0
 	ldmia sp!, {r4, r5, r6, pc}
-	arm_func_end Verify_Dwc
+	arm_func_end verify
 
 	arm_func_start writeDisable
 writeDisable: ; 0x022EDEB0
@@ -812,7 +812,7 @@ _022EDEE8:
 	mov r1, r5
 	mov r2, r5
 	mov r3, r5
-	bl NVramm_ExecuteCommand
+	bl NVRAMm_ExecuteCommand
 	cmp r0, #1
 	beq _022EDF10
 	mov r0, r4

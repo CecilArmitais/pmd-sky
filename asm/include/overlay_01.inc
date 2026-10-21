@@ -366,7 +366,7 @@
 .public vsprintf
 .public WAN_TABLE
 .public WBT_AidbitmapToAid
-.public Wbt_CancelCurrentCommand
+.public WBT_CancelCurrentCommand
 .public WBT_End
 .public WBT_GetBlock
 .public WBT_GetBlockInfo

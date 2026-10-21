@@ -8,13 +8,7 @@
 .public gsifree__cfg
 .public gsirealloc
 .public memmove
-.public ov00_02318660
 .public ov00_0231BDDC
-.public ov00_0231BE4C
 .public ov00_023289D8
 .public ov00_023289E8
-.public ov00_02328C18
 .public shutdown
-.public strcat
-.public strlen
-.public strstr

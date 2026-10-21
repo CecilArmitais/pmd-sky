@@ -3,6 +3,67 @@
 
 	.text
 
+	arm_func_start value_for_key
+value_for_key: ; 0x0230C4C4
+	stmdb sp!, {r4, lr}
+	sub sp, sp, #0x100
+	ldr lr, _0230C588 ; =ov00_02318660
+	add ip, sp, #0
+	mov r4, r0
+	mov r3, #0x80
+_0230C4DC:
+	ldrb r2, [lr]
+	ldrb r0, [lr, #1]
+	add lr, lr, #2
+	strb r2, [ip]
+	strb r0, [ip, #1]
+	add ip, ip, #2
+	subs r3, r3, #1
+	bne _0230C4DC
+	ldr r2, _0230C58C ; =ov00_023289E8
+	add r0, sp, #0
+	ldr r3, [r2, #0x20]
+	eor r3, r3, #1
+	str r3, [r2, #0x20]
+	bl strcat
+	ldr r1, _0230C590 ; =ov00_0231BE4C
+	add r0, sp, #0
+	bl strcat
+	add r1, sp, #0
+	mov r0, r4
+	bl strstr
+	movs r4, r0
+	addeq sp, sp, #0x100
+	moveq r0, #0
+	ldmeqia sp!, {r4, pc}
+	add r0, sp, #0
+	bl strlen
+	ldr r1, _0230C58C ; =ov00_023289E8
+	ldr r2, _0230C594 ; =ov00_02328C18
+	ldr r1, [r1, #0x20]
+	add r3, r4, r0
+	add r0, r2, r1, lsl #8
+	mov r2, r0
+	b _0230C568
+_0230C560:
+	ldrsb r1, [r3], #1
+	strb r1, [r2], #1
+_0230C568:
+	ldrsb r1, [r3]
+	cmp r1, #0
+	cmpne r1, #0x5c
+	bne _0230C560
+	mov r1, #0
+	strb r1, [r2]
+	add sp, sp, #0x100
+	ldmia sp!, {r4, pc}
+	.align 2, 0
+_0230C588: .word ov00_02318660
+_0230C58C: .word ov00_023289E8
+_0230C590: .word ov00_0231BE4C
+_0230C594: .word ov00_02328C18
+	arm_func_end value_for_key
+
 	arm_func_start value_for_key_safe
 value_for_key_safe: ; 0x0230C598
 	stmdb sp!, {r3, lr}

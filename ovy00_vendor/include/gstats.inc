@@ -8,10 +8,12 @@
 .public OS_SPrintf
 .public atoi
 .public ov00_023184D0
+.public ov00_02318660
 .public ov00_0231BDDC
 .public ov00_0231BE28
 .public ov00_0231BE38
 .public ov00_0231BE48
+.public ov00_0231BE4C
 .public ov00_0231BE50
 .public ov00_0231BE58
 .public ov00_0231BE5C
@@ -29,7 +31,9 @@
 .public ov00_0231BEC4
 .public ov00_0231BECC
 .public ov00_023289E8
+.public ov00_02328C18
+.public strcat
+.public strlen
 .public strncmp
 .public strstr
-.public value_for_key
 .public xcode_buf

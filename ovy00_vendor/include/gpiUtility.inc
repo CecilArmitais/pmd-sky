@@ -1,2 +1,14 @@
 #pragma once
+.public GSISocketSelect
+.public atoi
+.public gpiCallErrorCallback
+.public ov00_0231BD70
+.public ov00_0231BD78
+.public ov00_0231BD80
+.public ov00_0231BD8C
+.public ov00_0231BD94
+.public ov00_0231BDCC
+.public strlen
+.public strncmp
+.public strstr
 .public strzcpy

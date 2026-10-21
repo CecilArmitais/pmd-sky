@@ -1,9 +1,13 @@
 #pragma once
+.public GpiAddOperation
+.public GpiFreeInfoCache
 .public GpiGetProfile
 .public GpiProfileListAdd
-.public GpiSetInfoCache
 .public OS_SPrintf
+.public PasswordEncryptString
+.public _020AED30
 .public _d2f
+.public _strlwr
 .public atof
 .public atoi
 .public goastrdup
@@ -12,6 +16,7 @@
 .public gpiAppendStringToBuffer
 .public gpiCallErrorCallback
 .public gpiCheckForError
+.public gpiProcess
 .public gpiRemoveOperation
 .public gpiSetError
 .public gpiSetErrorString
@@ -68,5 +73,14 @@
 .public ov00_0231B680
 .public ov00_0231B694
 .public ov00_0231B6A4
+.public ov00_0231B6B4
+.public ov00_0231B6C4
+.public ov00_0231B6D4
+.public ov00_0231B6EC
+.public ov00_0231B700
+.public ov00_0231B714
+.public ov00_0231B720
+.public ov00_0231B738
+.public strlen
 .public strncmp
 .public strzcpy

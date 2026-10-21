@@ -1,7 +1,6 @@
 #pragma once
 .public CanReceiveOnSocket
 .public FIFOGetFirst
-.public FIFORemove
 .public FifoAddRear
 .public NTSLengthSB
 .public SBServerAddKeyValue

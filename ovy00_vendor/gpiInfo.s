@@ -1264,3 +1264,772 @@ _02305B1C: .word ov00_0231B584
 _02305B20: .word ov00_0231B6A4
 	arm_func_end gpiSetInfoi
 
+	arm_func_start GpiSetInfos
+GpiSetInfos: ; 0x02305B24
+	stmdb sp!, {r4, r5, r6, lr}
+	sub sp, sp, #0x130
+	mov r6, r0
+	movs r5, r2
+	ldr r4, [r6]
+	bne _02305B50
+	ldr r1, _02306284 ; =ov00_0231B6B4
+	bl gpiSetErrorString
+	add sp, sp, #0x130
+	mov r0, #2
+	ldmia sp!, {r4, r5, r6, pc}
+_02305B50:
+	sub r1, r1, #0x700
+	cmp r1, #0x1e
+	addls pc, pc, r1, lsl #2
+	b _02306260
+_02305B60: ; jump table
+	b _02305BDC ; case 0
+	b _02305C3C ; case 1
+	b _02305CA0 ; case 2
+	b _02305D08 ; case 3
+	b _02305D7C ; case 4
+	b _02305DAC ; case 5
+	b _02305F30 ; case 6
+	b _02305DDC ; case 7
+	b _02305E0C ; case 8
+	b _02305E3C ; case 9
+	b _02306260 ; case 10
+	b _02305E94 ; case 11
+	b _02306260 ; case 12
+	b _02305F60 ; case 13
+	b _02305F88 ; case 14
+	b _02305FB0 ; case 15
+	b _02305FE0 ; case 16
+	b _02306008 ; case 17
+	b _02306038 ; case 18
+	b _02306260 ; case 19
+	b _02306060 ; case 20
+	b _02306088 ; case 21
+	b _023060B0 ; case 22
+	b _023060E0 ; case 23
+	b _02306110 ; case 24
+	b _02306140 ; case 25
+	b _02306170 ; case 26
+	b _023061A0 ; case 27
+	b _023061D0 ; case 28
+	b _02306200 ; case 29
+	b _02306230 ; case 30
+_02305BDC:
+	ldrsb r1, [r5]
+	cmp r1, #0
+	bne _02305BFC
+	ldr r1, _02306284 ; =ov00_0231B6B4
+	bl gpiSetErrorString
+	add sp, sp, #0x130
+	mov r0, #2
+	ldmia sp!, {r4, r5, r6, pc}
+_02305BFC:
+	add r0, sp, #0x2d
+	mov r1, r5
+	mov r2, #0x1f
+	bl strzcpy
+	add r1, sp, #0x2d
+	add r0, r4, #0x110
+	mov r2, #0x1f
+	bl strzcpy
+	ldr r1, _02306288 ; =ov00_0231B4AC
+	add r2, sp, #0x2d
+	mov r0, r6
+	bl gpiSendLocalInfo
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02305C3C:
+	ldrsb r1, [r5]
+	cmp r1, #0
+	bne _02305C5C
+	ldr r1, _02306284 ; =ov00_0231B6B4
+	bl gpiSetErrorString
+	add sp, sp, #0x130
+	mov r0, #2
+	ldmia sp!, {r4, r5, r6, pc}
+_02305C5C:
+	add r0, sp, #0x2d
+	mov r1, r5
+	mov r2, #0x15
+	bl strzcpy
+	add r0, r4, #0x2f
+	add r1, sp, #0x2d
+	add r0, r0, #0x100
+	mov r2, #0x15
+	bl strzcpy
+	ldr r1, _0230628C ; =ov00_0231B4B4
+	add r2, sp, #0x2d
+	mov r0, r6
+	bl gpiSendLocalInfo
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02305CA0:
+	ldrsb r1, [r5]
+	cmp r1, #0
+	bne _02305CC0
+	ldr r1, _02306284 ; =ov00_0231B6B4
+	bl gpiSetErrorString
+	add sp, sp, #0x130
+	mov r0, #2
+	ldmia sp!, {r4, r5, r6, pc}
+_02305CC0:
+	add r0, sp, #0x2d
+	mov r1, r5
+	mov r2, #0x33
+	bl strzcpy
+	add r0, sp, #0x2d
+	bl _strlwr
+	add r1, sp, #0x2d
+	add r0, r4, #0x144
+	mov r2, #0x33
+	bl strzcpy
+	ldr r1, _02306290 ; =ov00_0231B4C4
+	add r2, sp, #0x2d
+	mov r0, r6
+	bl gpiSendUserInfo
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02305D08:
+	ldrsb r1, [r5]
+	cmp r1, #0
+	bne _02305D28
+	ldr r1, _02306284 ; =ov00_0231B6B4
+	bl gpiSetErrorString
+	add sp, sp, #0x130
+	mov r0, #2
+	ldmia sp!, {r4, r5, r6, pc}
+_02305D28:
+	add r0, sp, #0x2d
+	mov r1, r5
+	mov r2, #0x1f
+	bl strzcpy
+	add r0, r4, #0x77
+	add r1, sp, #0x2d
+	add r0, r0, #0x100
+	mov r2, #0x1f
+	bl strzcpy
+	add r0, r4, #0x77
+	add r1, sp, #0
+	add r0, r0, #0x100
+	bl PasswordEncryptString
+	ldr r1, _02306294 ; =ov00_0231B6C4
+	add r2, sp, #0
+	mov r0, r6
+	bl gpiSendUserInfo
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02305D7C:
+	add r0, sp, #0x2d
+	mov r1, r5
+	mov r2, #0x1f
+	bl strzcpy
+	ldr r1, _02306298 ; =ov00_0231B4CC
+	add r2, sp, #0x2d
+	mov r0, r6
+	bl gpiSendLocalInfo
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02305DAC:
+	add r0, sp, #0x2d
+	mov r1, r5
+	mov r2, #0x1f
+	bl strzcpy
+	ldr r1, _0230629C ; =ov00_0231B4D8
+	add r2, sp, #0x2d
+	mov r0, r6
+	bl gpiSendLocalInfo
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02305DDC:
+	add r0, sp, #0x2d
+	mov r1, r5
+	mov r2, #0x4c
+	bl strzcpy
+	ldr r1, _023062A0 ; =ov00_0231B4F0
+	add r2, sp, #0x2d
+	mov r0, r6
+	bl gpiSendLocalInfo
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02305E0C:
+	add r0, sp, #0x2d
+	mov r1, r5
+	mov r2, #0xb
+	bl strzcpy
+	ldr r1, _023062A4 ; =ov00_0231B4FC
+	add r2, sp, #0x2d
+	mov r0, r6
+	bl gpiSendLocalInfo
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02305E3C:
+	mov r0, r5
+	bl strlen
+	cmp r0, #2
+	beq _02305E64
+	ldr r1, _023062A8 ; =ov00_0231B6D4
+	mov r0, r6
+	bl gpiSetErrorString
+	add sp, sp, #0x130
+	mov r0, #2
+	ldmia sp!, {r4, r5, r6, pc}
+_02305E64:
+	add r0, sp, #0x2d
+	mov r1, r5
+	mov r2, #3
+	bl strzcpy
+	ldr r1, _023062AC ; =ov00_0231B508
+	add r2, sp, #0x2d
+	mov r0, r6
+	bl gpiSendLocalInfo
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02305E94:
+	ldrsb r1, [r5]
+	cmp r1, #0
+	blt _02305EB0
+	cmp r1, #0x80
+	bge _02305EB0
+	ldr r0, _023062B0 ; =_020AED30
+	ldrb r1, [r0, r1]
+_02305EB0:
+	mov r0, r1, lsl #0x18
+	mov r0, r0, asr #0x18
+	cmp r0, #0x4d
+	add r2, sp, #0x2d
+	bne _02305EDC
+	ldr r0, _023062B4 ; =ov00_0231B60C
+	ldrb r1, [r0]
+	ldrb r0, [r0, #1]
+	strb r1, [r2]
+	strb r0, [r2, #1]
+	b _02305F10
+_02305EDC:
+	cmp r0, #0x46
+	bne _02305EFC
+	ldr r0, _023062B8 ; =ov00_0231B610
+	ldrb r1, [r0]
+	ldrb r0, [r0, #1]
+	strb r1, [r2]
+	strb r0, [r2, #1]
+	b _02305F10
+_02305EFC:
+	ldr r0, _023062BC ; =ov00_0231B614
+	ldrb r1, [r0]
+	ldrb r0, [r0, #1]
+	strb r1, [r2]
+	strb r0, [r2, #1]
+_02305F10:
+	ldr r1, _023062C0 ; =ov00_0231B53C
+	add r2, sp, #0x2d
+	mov r0, r6
+	bl gpiSendLocalInfo
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02305F30:
+	add r0, sp, #0x2d
+	mov r1, r5
+	mov r2, #0x100
+	bl strzcpy
+	ldr r1, _023062C4 ; =ov00_0231B4E4
+	add r2, sp, #0x2d
+	mov r0, r6
+	bl gpiSendLocalInfo
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02305F60:
+	mov r0, r5
+	bl atoi
+	mov r2, r0
+	ldr r1, _023062C8 ; =0x0000070D
+	mov r0, r6
+	bl gpiSetInfoi
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02305F88:
+	mov r0, r5
+	bl atoi
+	mov r2, r0
+	ldr r1, _023062CC ; =0x0000070E
+	mov r0, r6
+	bl gpiSetInfoi
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02305FB0:
+	add r0, sp, #0x2d
+	mov r1, r5
+	mov r2, #0x100
+	bl strzcpy
+	ldr r1, _023062D0 ; =ov00_0231B6EC
+	add r2, sp, #0x2d
+	mov r0, r6
+	bl gpiSendLocalInfo
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02305FE0:
+	mov r0, r5
+	bl atoi
+	mov r2, r0
+	mov r0, r6
+	mov r1, #0x710
+	bl gpiSetInfoi
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02306008:
+	add r0, sp, #0x2d
+	mov r1, r5
+	mov r2, #0x100
+	bl strzcpy
+	ldr r1, _023062D4 ; =ov00_0231B700
+	add r2, sp, #0x2d
+	mov r0, r6
+	bl gpiSendLocalInfo
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02306038:
+	mov r0, r5
+	bl atoi
+	mov r2, r0
+	ldr r1, _023062D8 ; =0x00000712
+	mov r0, r6
+	bl gpiSetInfoi
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02306060:
+	mov r0, r5
+	bl atoi
+	mov r2, r0
+	ldr r1, _023062DC ; =0x00000714
+	mov r0, r6
+	bl gpiSetInfoi
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02306088:
+	mov r0, r5
+	bl atoi
+	mov r2, r0
+	ldr r1, _023062E0 ; =0x00000715
+	mov r0, r6
+	bl gpiSetInfoi
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_023060B0:
+	add r0, sp, #0x2d
+	mov r1, r5
+	mov r2, #0x100
+	bl strzcpy
+	ldr r1, _023062E4 ; =ov00_0231B714
+	add r2, sp, #0x2d
+	mov r0, r6
+	bl gpiSendLocalInfo
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_023060E0:
+	add r0, sp, #0x2d
+	mov r1, r5
+	mov r2, #0x33
+	bl strzcpy
+	ldr r1, _023062E8 ; =ov00_0231B54C
+	add r2, sp, #0x2d
+	mov r0, r6
+	bl gpiSendLocalInfo
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02306110:
+	add r0, sp, #0x2d
+	mov r1, r5
+	mov r2, #0x100
+	bl strzcpy
+	ldr r1, _023062EC ; =ov00_0231B554
+	add r2, sp, #0x2d
+	mov r0, r6
+	bl gpiSendLocalInfo
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02306140:
+	add r0, sp, #0x2d
+	mov r1, r5
+	mov r2, #0x100
+	bl strzcpy
+	ldr r1, _023062F0 ; =ov00_0231B55C
+	add r2, sp, #0x2d
+	mov r0, r6
+	bl gpiSendLocalInfo
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02306170:
+	add r0, sp, #0x2d
+	mov r1, r5
+	mov r2, #0x100
+	bl strzcpy
+	ldr r1, _023062F4 ; =ov00_0231B564
+	add r2, sp, #0x2d
+	mov r0, r6
+	bl gpiSendLocalInfo
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_023061A0:
+	add r0, sp, #0x2d
+	mov r1, r5
+	mov r2, #0x100
+	bl strzcpy
+	ldr r1, _023062F8 ; =ov00_0231B56C
+	add r2, sp, #0x2d
+	mov r0, r6
+	bl gpiSendLocalInfo
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_023061D0:
+	add r0, sp, #0x2d
+	mov r1, r5
+	mov r2, #0x100
+	bl strzcpy
+	ldr r1, _023062FC ; =ov00_0231B574
+	add r2, sp, #0x2d
+	mov r0, r6
+	bl gpiSendLocalInfo
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02306200:
+	add r0, sp, #0x2d
+	mov r1, r5
+	mov r2, #0x100
+	bl strzcpy
+	ldr r1, _02306300 ; =ov00_0231B57C
+	add r2, sp, #0x2d
+	mov r0, r6
+	bl gpiSendLocalInfo
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02306230:
+	add r0, sp, #0x2d
+	mov r1, r5
+	mov r2, #0x100
+	bl strzcpy
+	ldr r1, _02306304 ; =ov00_0231B584
+	add r2, sp, #0x2d
+	mov r0, r6
+	bl gpiSendLocalInfo
+	cmp r0, #0
+	beq _02306278
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+_02306260:
+	ldr r1, _02306308 ; =ov00_0231B6A4
+	mov r0, r6
+	bl gpiSetErrorString
+	add sp, sp, #0x130
+	mov r0, #2
+	ldmia sp!, {r4, r5, r6, pc}
+_02306278:
+	mov r0, #0
+	add sp, sp, #0x130
+	ldmia sp!, {r4, r5, r6, pc}
+	.align 2, 0
+_02306284: .word ov00_0231B6B4
+_02306288: .word ov00_0231B4AC
+_0230628C: .word ov00_0231B4B4
+_02306290: .word ov00_0231B4C4
+_02306294: .word ov00_0231B6C4
+_02306298: .word ov00_0231B4CC
+_0230629C: .word ov00_0231B4D8
+_023062A0: .word ov00_0231B4F0
+_023062A4: .word ov00_0231B4FC
+_023062A8: .word ov00_0231B6D4
+_023062AC: .word ov00_0231B508
+_023062B0: .word _020AED30
+_023062B4: .word ov00_0231B60C
+_023062B8: .word ov00_0231B610
+_023062BC: .word ov00_0231B614
+_023062C0: .word ov00_0231B53C
+_023062C4: .word ov00_0231B4E4
+_023062C8: .word 0x0000070D
+_023062CC: .word 0x0000070E
+_023062D0: .word ov00_0231B6EC
+_023062D4: .word ov00_0231B700
+_023062D8: .word 0x00000712
+_023062DC: .word 0x00000714
+_023062E0: .word 0x00000715
+_023062E4: .word ov00_0231B714
+_023062E8: .word ov00_0231B54C
+_023062EC: .word ov00_0231B554
+_023062F0: .word ov00_0231B55C
+_023062F4: .word ov00_0231B564
+_023062F8: .word ov00_0231B56C
+_023062FC: .word ov00_0231B574
+_02306300: .word ov00_0231B57C
+_02306304: .word ov00_0231B584
+_02306308: .word ov00_0231B6A4
+	arm_func_end GpiSetInfos
+
+	arm_func_start GpiSendGetInfo
+GpiSendGetInfo: ; 0x0230630C
+	stmdb sp!, {r3, r4, r5, r6, r7, lr}
+	mov r7, r0
+	ldr r4, [r7]
+	mov r5, r2
+	mov r6, r1
+	ldr r2, _02306394 ; =ov00_0231B720
+	add r1, r4, #0x210
+	bl gpiAppendStringToBuffer
+	ldr r2, [r4, #0x198]
+	mov r0, r7
+	add r1, r4, #0x210
+	bl gpiAppendIntToBuffer
+	ldr r2, _02306398 ; =ov00_0231B4A0
+	mov r0, r7
+	add r1, r4, #0x210
+	bl gpiAppendStringToBuffer
+	mov r2, r6
+	mov r0, r7
+	add r1, r4, #0x210
+	bl gpiAppendIntToBuffer
+	mov r0, r7
+	add r1, r4, #0x210
+	ldr r2, _0230639C ; =ov00_0231B738
+	bl gpiAppendStringToBuffer
+	mov r2, r5
+	mov r0, r7
+	add r1, r4, #0x210
+	bl gpiAppendIntToBuffer
+	mov r0, r7
+	add r1, r4, #0x210
+	ldr r2, _023063A0 ; =ov00_0231B5D8
+	bl gpiAppendStringToBuffer
+	mov r0, #0
+	ldmia sp!, {r3, r4, r5, r6, r7, pc}
+	.align 2, 0
+_02306394: .word ov00_0231B720
+_02306398: .word ov00_0231B4A0
+_0230639C: .word ov00_0231B738
+_023063A0: .word ov00_0231B5D8
+	arm_func_end GpiSendGetInfo
+
+	arm_func_start GpiGetInfo
+GpiGetInfo: ; 0x023063A4
+	stmdb sp!, {r3, r4, r5, r6, r7, r8, lr}
+	sub sp, sp, #0x1c
+	mov r8, r0
+	ldr r0, [r8]
+	mov r4, #0
+	str r4, [sp, #0x14]
+	ldr r0, [r0, #0x100]
+	cmp r2, #1
+	moveq r4, #1
+	cmp r0, #0
+	ldr r5, [sp, #0x38]
+	moveq r4, #0
+	cmp r5, #0
+	mov r7, r1
+	mov r6, r3
+	cmpne r4, #0
+	beq _023064C4
+	add r2, sp, #0x18
+	mov r0, r8
+	mov r1, r7
+	bl GpiGetProfile
+	cmp r0, #0
+	ldrne r0, [sp, #0x18]
+	ldrne r0, [r0, #0x10]
+	cmpne r0, #0
+	beq _023064C4
+	mov r0, #0x204
+	bl gsimalloc__cfg
+	movs r4, r0
+	bne _02306434
+	ldr r1, _02306544 ; =ov00_0231B5A4
+	mov r0, r8
+	bl gpiSetErrorString
+	add sp, sp, #0x1c
+	mov r0, #1
+	ldmia sp!, {r3, r4, r5, r6, r7, r8, pc}
+_02306434:
+	ldr r0, [sp, #0x18]
+	mov r1, r4
+	ldr r0, [r0, #0x10]
+	bl gpiInfoCacheToArg
+	mov r2, #0
+	ldr ip, [sp, #0x3c]
+	stmia r4, {r2, r7}
+	mov r0, #1
+	stmia sp, {r0, r5}
+	add r3, sp, #0x14
+	mov r0, r8
+	mov r1, #2
+	str r5, [sp, #0xc]
+	str ip, [sp, #0x10]
+	str ip, [sp, #8]
+	bl GpiAddOperation
+	cmp r0, #0
+	addne sp, sp, #0x1c
+	ldmneia sp!, {r3, r4, r5, r6, r7, r8, pc}
+	ldr r2, [sp, #0x14]
+	add r1, sp, #0xc
+	ldr r5, [r2, #0x18]
+	mov r0, r8
+	str r2, [sp]
+	mov r2, #0
+	str r2, [sp, #4]
+	mov r3, r4
+	ldmia r1, {r1, r2}
+	bl gpiAddCallback
+	cmp r0, #0
+	addne sp, sp, #0x1c
+	ldmneia sp!, {r3, r4, r5, r6, r7, r8, pc}
+	ldr r1, [sp, #0x14]
+	mov r0, r8
+	bl gpiRemoveOperation
+	b _02306518
+_023064C4:
+	str r6, [sp]
+	ldr r4, [sp, #0x3c]
+	str r5, [sp, #4]
+	add r3, sp, #0x14
+	mov r0, r8
+	mov r1, #2
+	mov r2, #0
+	str r4, [sp, #8]
+	bl GpiAddOperation
+	cmp r0, #0
+	addne sp, sp, #0x1c
+	ldmneia sp!, {r3, r4, r5, r6, r7, r8, pc}
+	ldr r1, [sp, #0x14]
+	mov r0, r8
+	ldr r5, [r1, #0x18]
+	mov r1, r7
+	mov r2, r5
+	bl GpiSendGetInfo
+	cmp r0, #0
+	addne sp, sp, #0x1c
+	ldmneia sp!, {r3, r4, r5, r6, r7, r8, pc}
+_02306518:
+	cmp r6, #0
+	beq _02306538
+	mov r0, r8
+	mov r1, r5
+	bl gpiProcess
+	cmp r0, #0
+	addne sp, sp, #0x1c
+	ldmneia sp!, {r3, r4, r5, r6, r7, r8, pc}
+_02306538:
+	mov r0, #0
+	add sp, sp, #0x1c
+	ldmia sp!, {r3, r4, r5, r6, r7, r8, pc}
+	.align 2, 0
+_02306544: .word ov00_0231B5A4
+	arm_func_end GpiGetInfo
+
+	arm_func_start GpiSetInfoCache
+GpiSetInfoCache: ; 0x02306548
+	stmdb sp!, {r4, r5, r6, lr}
+	ldr r0, [r0]
+	mov r5, r1
+	ldr r0, [r0, #0x100]
+	mov r4, r2
+	cmp r0, #0
+	moveq r0, #1
+	ldmeqia sp!, {r4, r5, r6, pc}
+	mov r0, r5
+	bl GpiFreeInfoCache
+	mov r0, #0xf0
+	bl gsimalloc__cfg
+	movs r6, r0
+	str r0, [r5, #0x10]
+	beq _0230660C
+	mov lr, r4
+	mov ip, #0xf
+_0230658C:
+	ldmia lr!, {r0, r1, r2, r3}
+	stmia r6!, {r0, r1, r2, r3}
+	subs ip, ip, #1
+	bne _0230658C
+	ldr r0, [r4]
+	bl goastrdup
+	ldr r1, [r5, #0x10]
+	str r0, [r1]
+	ldr r0, [r4, #4]
+	bl goastrdup
+	ldr r1, [r5, #0x10]
+	str r0, [r1, #4]
+	ldr r0, [r4, #8]
+	bl goastrdup
+	ldr r1, [r5, #0x10]
+	str r0, [r1, #8]
+	ldr r0, [r4, #0xc]
+	bl goastrdup
+	ldr r1, [r5, #0x10]
+	str r0, [r1, #0xc]
+	ldr r0, [r4, #0x10]
+	bl goastrdup
+	ldr r1, [r5, #0x10]
+	str r0, [r1, #0x10]
+	ldr r0, [r4, #0x14]
+	bl goastrdup
+	ldr r1, [r5, #0x10]
+	str r0, [r1, #0x14]
+	ldr r0, [r4, #0xc8]
+	bl goastrdup
+	ldr r1, [r5, #0x10]
+	str r0, [r1, #0xc8]
+_0230660C:
+	ldr r0, [r5, #0x10]
+	cmp r0, #0
+	movne r0, #1
+	moveq r0, #0
+	ldmia sp!, {r4, r5, r6, pc}
+	arm_func_end GpiSetInfoCache
+

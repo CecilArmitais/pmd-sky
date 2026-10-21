@@ -1,2 +1,11 @@
 #pragma once
-.public TableNew2
+.public ArrayAppend
+.public ArrayDeleteAt
+.public ArrayFree
+.public ArrayLength
+.public ArrayNew
+.public ArrayNth
+.public ArrayReplaceAt_Gsi
+.public ArraySearch
+.public gsifree__cfg
+.public gsimalloc__cfg

@@ -3,6 +3,27 @@
 
 	.text
 
+	arm_func_start SBRefStrHashCleanup
+SBRefStrHashCleanup: ; 0x02315128
+	stmdb sp!, {r3, lr}
+	ldr r0, _02315164 ; =ov00_023294F4
+	ldr r0, [r0, #4]
+	cmp r0, #0
+	ldmeqia sp!, {r3, pc}
+	bl TableCount_Gsi
+	cmp r0, #0
+	ldmneia sp!, {r3, pc}
+	ldr r0, _02315164 ; =ov00_023294F4
+	ldr r0, [r0, #4]
+	bl TableFree
+	ldr r0, _02315164 ; =ov00_023294F4
+	mov r1, #0
+	str r1, [r0, #4]
+	ldmia sp!, {r3, pc}
+	.align 2, 0
+_02315164: .word ov00_023294F4
+	arm_func_end SBRefStrHashCleanup
+
 	arm_func_start SBServerFree
 SBServerFree: ; 0x02315168
 	stmdb sp!, {r4, lr}

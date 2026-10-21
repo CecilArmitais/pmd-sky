@@ -1,3 +1,16 @@
 #pragma once
+.public OS_SPrintf
+.public SOC_GetHostByName
+.public SOC_InetNtoA
+.public _020AEDB0
+.public atoi
+.public inet_addr
+.public memcpy
+.public ov00_0231BF04
+.public ov00_0231BF0C
+.public ov00_0231BF10
 .public ov00_0231BF14
+.public ov00_02328E1C
+.public ov00_02328E20
+.public strchr
 .public strlen

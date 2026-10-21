@@ -1,0 +1,12 @@
+#pragma once
+.public GpiCheckConnect
+.public GpiFailedOpCallback
+.public GpiFindOperationByID
+.public GpiProcessCallbacks
+.public GpiProcessConnectionManager
+.public GpiProcessPeers
+.public GpiProcessSearches
+.public gpiDisconnect
+.public gpiRemoveOperation
+.public gpiReset
+.public msleep

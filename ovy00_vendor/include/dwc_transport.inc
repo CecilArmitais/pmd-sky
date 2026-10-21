@@ -1,7 +1,7 @@
 #pragma once
 .public DWCi_GetConnectionAID
 .public DWCi_GetGT2Connection
-.public DWCi_IsSendableReliable
+.public DWCi_IsError
 .public DWCi_ProcessMatchSynPacket
 .public DWCi_SetError
 .public Dwc_GetAidList
@@ -9,6 +9,8 @@
 .public Dwc_IsValidAid
 .public Dwci_CleanupReliableQueue
 .public Dwci_InsertReliableQueue
+.public Dwci_IsReliableQueueFree
+.public Dwci_IsValidAid
 .public Dwci_ProcessReliableQueue
 .public Gt2Send
 .public MI_CpuCopy8

@@ -3,6 +3,7 @@
 .public OS_SPrintf
 .public SBRefStr
 .public SBReleaseStr
+.public TableCount_Gsi
 .public TableEnter
 .public TableFree
 .public TableLookup

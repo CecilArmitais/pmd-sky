@@ -31,6 +31,7 @@
 .public ov00_02329098
 .public ov00_023290A0
 .public ov00_023290C4
+.public ov00_0232919C
 .public recvfrom
 .public sendto
 .public strcpy

@@ -37,3 +37,147 @@ _022F5BA0:
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end get_sockaddrin
 
+	arm_func_start SendPacket_Gsi
+SendPacket_Gsi: ; 0x022F5BA8
+	stmdb sp!, {r3, lr}
+	sub sp, sp, #8
+	ldr r1, _022F5BEC ; =ov00_02328888
+	mov r0, #8
+	str r1, [sp]
+	ldr r1, _022F5BF0 ; =ov00_02328884
+	str r0, [sp, #4]
+	ldr r0, [r1]
+	ldr r2, [r1, #0x4c]
+	ldr r1, _022F5BF4 ; =ov00_02328890
+	mov r3, #0
+	bl sendto
+	bl current_time
+	ldr r1, _022F5BF0 ; =ov00_02328884
+	str r0, [r1, #0x50]
+	add sp, sp, #8
+	ldmia sp!, {r3, pc}
+	.align 2, 0
+_022F5BEC: .word ov00_02328888
+_022F5BF0: .word ov00_02328884
+_022F5BF4: .word ov00_02328890
+	arm_func_end SendPacket_Gsi
+
+	arm_func_start ResolveAvailableNintendoWifi
+ResolveAvailableNintendoWifi: ; 0x022F5BF8
+	stmdb sp!, {r3, r4, r5, lr}
+	sub sp, sp, #0x40
+	mov r4, r0
+	ldr r0, _022F5CD4 ; =ov00_02328804
+	mov r1, r4
+	bl strcpy
+	ldr r0, _022F5CD8 ; =ov00_02328884
+	mvn r1, #0
+	str r1, [r0]
+	bl SocketStartUp_Ghi
+	ldr r0, _022F5CDC ; =ov00_02328844
+	ldrsb r5, [r0]
+	cmp r5, #0
+	bne _022F5C40
+	ldr r1, _022F5CE0 ; =ov00_0231A7BC
+	add r0, sp, #0
+	mov r2, r4
+	bl OS_SPrintf
+_022F5C40:
+	cmp r5, #0
+	ldrne r0, _022F5CDC ; =ov00_02328844
+	ldr r1, _022F5CE4 ; =0x00006CFC
+	ldr r2, _022F5CE8 ; =ov00_02328888
+	addeq r0, sp, #0
+	bl get_sockaddrin
+	cmp r0, #0
+	addeq sp, sp, #0x40
+	ldmeqia sp!, {r3, r4, r5, pc}
+	mov r0, #2
+	mov r1, r0
+	mov r2, #0
+	bl SocketCreate
+	ldr r2, _022F5CD8 ; =ov00_02328884
+	mvn r1, #0
+	cmp r0, r1
+	str r0, [r2]
+	addeq sp, sp, #0x40
+	ldmeqia sp!, {r3, r4, r5, pc}
+	mov r1, #9
+	mov r0, r4
+	strb r1, [r2, #0xc]
+	bl strlen
+	mov r5, r0
+	ldr r0, _022F5CEC ; =ov00_02328895
+	mov r1, r4
+	add r2, r5, #1
+	bl memcpy
+	ldr r0, _022F5CD8 ; =ov00_02328884
+	add r1, r5, #6
+	str r1, [r0, #0x4c]
+	bl SendPacket_Gsi
+	ldr r0, _022F5CD8 ; =ov00_02328884
+	mov r1, #0
+	str r1, [r0, #0x54]
+	add sp, sp, #0x40
+	ldmia sp!, {r3, r4, r5, pc}
+	.align 2, 0
+_022F5CD4: .word ov00_02328804
+_022F5CD8: .word ov00_02328884
+_022F5CDC: .word ov00_02328844
+_022F5CE0: .word ov00_0231A7BC
+_022F5CE4: .word 0x00006CFC
+_022F5CE8: .word ov00_02328888
+_022F5CEC: .word ov00_02328895
+	arm_func_end ResolveAvailableNintendoWifi
+
+	arm_func_start HandlePacket
+HandlePacket: ; 0x022F5CF0
+	stmdb sp!, {r4, r5, r6, lr}
+	mov r5, r0
+	cmp r1, #7
+	mov r6, r2
+	mov r4, r3
+	movlt r0, #1
+	ldmltia sp!, {r4, r5, r6, pc}
+	ldr r1, _022F5D9C ; =ov00_0232888C
+	add r0, r6, #4
+	mov r2, #4
+	bl memcmp
+	cmp r0, #0
+	movne r0, #1
+	ldmneia sp!, {r4, r5, r6, pc}
+	ldr r0, _022F5DA0 ; =ov00_02328884
+	ldrh r1, [r6, #2]
+	ldrh r0, [r0, #6]
+	cmp r1, r0
+	movne r0, #1
+	ldmneia sp!, {r4, r5, r6, pc}
+	ldr r1, _022F5DA4 ; =ov00_0231A7E0
+	mov r0, r5
+	mov r2, #3
+	bl memcmp
+	cmp r0, #0
+	movne r0, #1
+	ldmneia sp!, {r4, r5, r6, pc}
+	ldrsb r2, [r5, #3]
+	ldrsb r1, [r5, #4]
+	ldrsb r0, [r5, #5]
+	mov r3, r2, lsl #0x18
+	mov r2, r1, lsl #0x10
+	mov r1, r0, lsl #8
+	and r3, r3, #0xff000000
+	and r2, r2, #0xff0000
+	ldrb r0, [r5, #6]
+	orr r2, r3, r2
+	and r1, r1, #0xff00
+	orr r1, r2, r1
+	orr r0, r1, r0
+	str r0, [r4]
+	mov r0, #0
+	ldmia sp!, {r4, r5, r6, pc}
+	.align 2, 0
+_022F5D9C: .word ov00_0232888C
+_022F5DA0: .word ov00_02328884
+_022F5DA4: .word ov00_0231A7E0
+	arm_func_end HandlePacket
+

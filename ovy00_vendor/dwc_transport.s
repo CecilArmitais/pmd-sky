@@ -3,6 +3,49 @@
 
 	.text
 
+	arm_func_start DWCi_IsSendableReliable
+DWCi_IsSendableReliable: ; 0x022EC460
+	stmdb sp!, {r3, r4, r5, lr}
+	mov r4, r0
+	mov r5, r1
+	bl DWCi_IsError
+	cmp r0, #0
+	bne _022EC4A0
+	cmp r5, #1
+	bne _022EC490
+	mov r0, r4
+	bl Dwc_IsValidAid
+	cmp r0, #0
+	beq _022EC4A0
+_022EC490:
+	mov r0, r4
+	bl Dwci_IsValidAid
+	cmp r0, #0
+	bne _022EC4A8
+_022EC4A0:
+	mov r0, #0
+	ldmia sp!, {r3, r4, r5, pc}
+_022EC4A8:
+	mov r0, r4
+	bl DWCs_GetSendState
+	cmp r0, #1
+	moveq r0, #0
+	ldmeqia sp!, {r3, r4, r5, pc}
+	mov r0, r4
+	bl DWCs_GetOutgoingBufferFreeSize
+	mov r4, r0
+	mov r0, r5
+	bl DWCs_GetRequiredHeaderSize
+	cmp r4, r0
+	movlt r0, #0
+	ldmltia sp!, {r3, r4, r5, pc}
+	bl Dwci_IsReliableQueueFree
+	cmp r0, #0
+	movne r0, #1
+	moveq r0, #0
+	ldmia sp!, {r3, r4, r5, pc}
+	arm_func_end DWCi_IsSendableReliable
+
 	arm_func_start DWCi_SendReliable
 DWCi_SendReliable: ; 0x022EC4F0
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}

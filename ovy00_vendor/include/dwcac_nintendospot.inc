@@ -1,3 +1,11 @@
 #pragma once
 .public DWC_Free
+.public MI_CpuCopy8
+.public OS_GetTick
+.public WDS_End
+.public WDS_EndScan
+.public WDS_GetApInfoAll
+.public WDS_StartScan
+.public Wds_Initialize
+.public _ll_udiv
 .public ov00_02326CA8

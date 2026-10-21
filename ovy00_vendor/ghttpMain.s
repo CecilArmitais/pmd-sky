@@ -3,6 +3,175 @@
 
 	.text
 
+	arm_func_start GhiHandleStatus
+GhiHandleStatus: ; 0x022FBD24
+	stmdb sp!, {r3, lr}
+	ldr lr, [r0, #0x114]
+	ldr r3, _022FBDDC ; =0x51EB851F
+	mov r1, lr, lsr #0x1f
+	smull r2, ip, r3, lr
+	add ip, r1, ip, asr #5
+	cmp ip, #5
+	addls pc, pc, ip, lsl #2
+	ldmia sp!, {r3, pc}
+_022FBD48: ; jump table
+	ldmia sp!, {r3, pc} ; case 0
+	b _022FBD60 ; case 1
+	b _022FBD60 ; case 2
+	b _022FBD60 ; case 3
+	b _022FBD64 ; case 4
+	b _022FBDD0 ; case 5
+_022FBD60:
+	ldmia sp!, {r3, pc}
+_022FBD64:
+	sub r1, lr, #0x91
+	sub r1, r1, #0x100
+	cmp r1, #9
+	addls pc, pc, r1, lsl #2
+	b _022FBDC4
+_022FBD78: ; jump table
+	b _022FBDA0 ; case 0
+	b _022FBDC4 ; case 1
+	b _022FBDAC ; case 2
+	b _022FBDB8 ; case 3
+	b _022FBDC4 ; case 4
+	b _022FBDC4 ; case 5
+	b _022FBDC4 ; case 6
+	b _022FBDC4 ; case 7
+	b _022FBDC4 ; case 8
+	b _022FBDB8 ; case 9
+_022FBDA0:
+	mov r1, #9
+	str r1, [r0, #0x3c]
+	ldmia sp!, {r3, pc}
+_022FBDAC:
+	mov r1, #0xa
+	str r1, [r0, #0x3c]
+	ldmia sp!, {r3, pc}
+_022FBDB8:
+	mov r1, #0xb
+	str r1, [r0, #0x3c]
+	ldmia sp!, {r3, pc}
+_022FBDC4:
+	mov r1, #8
+	str r1, [r0, #0x3c]
+	ldmia sp!, {r3, pc}
+_022FBDD0:
+	mov r1, #0xc
+	str r1, [r0, #0x3c]
+	ldmia sp!, {r3, pc}
+	.align 2, 0
+_022FBDDC: .word 0x51EB851F
+	arm_func_end GhiHandleStatus
+
+	arm_func_start GhiProcessConnection
+GhiProcessConnection: ; 0x022FBDE0
+	stmdb sp!, {r3, r4, r5, lr}
+	mov r4, r0
+	ldr r1, [r4, #0x150]
+	cmp r1, #0
+	movne r0, #0
+	ldmneia sp!, {r3, r4, r5, pc}
+	mov r1, #1
+	str r1, [r4, #0x150]
+	ldr r1, [r4, #0x10]
+	cmp r1, #0
+	bne _022FBE10
+	bl GhiDoSocketInit
+_022FBE10:
+	ldr r0, [r4, #0x10]
+	cmp r0, #1
+	bne _022FBE24
+	mov r0, r4
+	bl GhiDoHostLookup
+_022FBE24:
+	ldr r0, [r4, #0x10]
+	cmp r0, #2
+	bne _022FBE38
+	mov r0, r4
+	bl GhiDoLookupPending
+_022FBE38:
+	ldr r0, [r4, #0x10]
+	cmp r0, #3
+	bne _022FBE4C
+	mov r0, r4
+	bl GhiDoConnecting
+_022FBE4C:
+	ldr r0, [r4, #0x10]
+	cmp r0, #4
+	bne _022FBE60
+	mov r0, r4
+	bl GhiDoSecuringSession
+_022FBE60:
+	ldr r0, [r4, #0x10]
+	cmp r0, #5
+	bne _022FBE74
+	mov r0, r4
+	bl GhiDoSendingRequest
+_022FBE74:
+	ldr r0, [r4, #0x10]
+	cmp r0, #6
+	bne _022FBE88
+	mov r0, r4
+	bl GhiDoPosting
+_022FBE88:
+	ldr r0, [r4, #0x10]
+	cmp r0, #7
+	bne _022FBE9C
+	mov r0, r4
+	bl GhiDoWaiting
+_022FBE9C:
+	ldr r0, [r4, #0x10]
+	cmp r0, #8
+	bne _022FBEB0
+	mov r0, r4
+	bl GhiDoReceivingStatus
+_022FBEB0:
+	ldr r0, [r4, #0x10]
+	cmp r0, #9
+	bne _022FBEC4
+	mov r0, r4
+	bl GhiDoReceivingHeaders
+_022FBEC4:
+	ldr r0, [r4, #0x10]
+	cmp r0, #0xa
+	bne _022FBED8
+	mov r0, r4
+	bl GhiDoReceivingFile
+_022FBED8:
+	ldr r0, [r4, #0x12c]
+	cmp r0, #0
+	beq _022FBEEC
+	mov r0, r4
+	bl GhiRedirectConnection
+_022FBEEC:
+	ldr r0, [r4, #0x3c]
+	ldr r5, [r4, #0x120]
+	cmp r0, #0x12
+	cmpeq r5, #0
+	bne _022FBF14
+	ldr r0, [r4, #0x4c]
+	bl CanReceiveOnSocket
+	cmp r0, #0
+	moveq r0, #1
+	streq r0, [r4, #0x120]
+_022FBF14:
+	ldr r0, [r4, #0x120]
+	cmp r0, #0
+	moveq r0, #0
+	streq r0, [r4, #0x150]
+	beq _022FBF40
+	mov r0, r4
+	bl GhiHandleStatus
+	mov r0, r4
+	bl GhiCallCompletedCallback
+	mov r0, r4
+	bl ghiFreeConnection
+_022FBF40:
+	mov r0, r5
+	ldmia sp!, {r3, r4, r5, pc}
+	arm_func_end GhiProcessConnection
+
 	arm_func_start ghttpStartup
 ghttpStartup: ; 0x022FBF48
 	stmdb sp!, {r3, lr}

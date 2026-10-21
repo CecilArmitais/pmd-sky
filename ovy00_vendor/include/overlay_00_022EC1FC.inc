@@ -1,12 +1,6 @@
 #pragma once
 .public DWC_Alloc
 .public DWC_Free
-.public DWCi_IsError
-.public DWCs_GetOutgoingBufferFreeSize
-.public DWCs_GetRequiredHeaderSize
-.public DWCs_GetSendState
-.public Dwc_IsValidAid
-.public Dwci_IsValidAid
 .public Gt2Send
 .public MI_CpuCopy8
 .public ov00_023276C0

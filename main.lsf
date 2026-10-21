@@ -614,15 +614,15 @@ Overlay OVY_0
 	Object ovy00_vendor/socl_bind.o
 	Object ovy00_vendor/socl_read.o
 	Object ovy00_vendor/socl_write.o
-	Object ovy00_vendor/socl_shutdown.o
+	Object lib/NitroWiFi/soc/src/socl_shutdown.o
 	Object ovy00_vendor/socl_close.o
 	Object ovy00_vendor/socl_cleanup.o
 	Object ovy00_vendor/socl_resolve.o
-	Object ovy00_vendor/socl_poll.o
+	Object lib/NitroWiFi/soc/src/socl_poll.o
 	Object lib/NitroWiFi/soc/src/socl_misc.o
 	Object ovy00_vendor/socl_list.o
 	Object ovy00_vendor/soc.o
-	Object ovy00_vendor/socl_ssl.o
+	Object lib/NitroWiFi/soc/src/socl_ssl.o
 	Object ovy00_vendor/ssl_ssl.o
 	Object ovy00_vendor/ssl_md5.o
 	Object ovy00_vendor/ssl_sha1.o

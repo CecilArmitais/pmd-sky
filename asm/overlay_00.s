@@ -22,7 +22,7 @@ ov00_022BCA80: ; 0x022BCA80
 	mov r6, r0
 	add r0, r6, #0x1f
 	bic r0, r0, #0x1f
-	bl Dwc_Init
+	bl DWC_Init
 	mov r4, r0
 	mov r0, r6
 	bl MemFree
@@ -981,7 +981,7 @@ ov00_022BD43C: ; 0x022BD43C
 	ldr r0, [r3, #0xc]
 	mov r5, r1
 	mov r4, r2
-	bl Dwc_CheckFriendKey
+	bl DWC_CheckFriendKey
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqia sp!, {r4, r5, r6, pc}
@@ -1004,7 +1004,7 @@ ov00_022BD480: ; 0x022BD480
 	strb r1, [r2, #2]
 	ldr r0, _022BD4D0 ; =ov00_022BE058
 	strb r1, [r2]
-	bl Dwc_SetBuddyFriendCallback
+	bl DWC_SetBuddyFriendCallback
 	mov r0, #0
 	ldr r1, _022BD4D4 ; =ov00_022BE044
 	mov r2, r0
@@ -1578,19 +1578,19 @@ _022BD964: .word DWC_ShutdownFriendsMatch
 
 	arm_func_start ov00_022BD968
 ov00_022BD968: ; 0x022BD968
-	ldr ip, _022BD978 ; =Dwci_RankingSessionInitialize
+	ldr ip, _022BD978 ; =DWCi_RankingSessionInitialize
 	ldr r1, _022BD97C ; =ov00_02317F5C
 	mov r0, #0
 	bx ip
 	.align 2, 0
-_022BD978: .word Dwci_RankingSessionInitialize
+_022BD978: .word DWCi_RankingSessionInitialize
 _022BD97C: .word ov00_02317F5C
 	arm_func_end ov00_022BD968
 
 	arm_func_start ov00_022BD980
 ov00_022BD980: ; 0x022BD980
 	stmdb sp!, {r3, lr}
-	bl Dwci_RankingSessionShutdown
+	bl DWCi_RankingSessionShutdown
 	ldr r0, _022BD998 ; =ov00_023187A0
 	mov r1, #0
 	strb r1, [r0, #1]
@@ -1604,7 +1604,7 @@ ov00_022BD99C: ; 0x022BD99C
 	stmdb sp!, {r3, lr}
 	ldr ip, [sp, #8]
 	str ip, [sp]
-	bl Dwci_RankingSessionGetAsync
+	bl DWCi_RankingSessionGetAsync
 	cmp r0, #3
 	addls pc, pc, r0, lsl #2
 	b _022BD9E0
@@ -1675,10 +1675,10 @@ _022BDA60:
 
 	arm_func_start ov00_022BDA68
 ov00_022BDA68: ; 0x022BDA68
-	ldr ip, _022BDA70 ; =Dwci_RankingSessionGetResponse
+	ldr ip, _022BDA70 ; =DWCi_RankingSessionGetResponse
 	bx ip
 	.align 2, 0
-_022BDA70: .word Dwci_RankingSessionGetResponse
+_022BDA70: .word DWCi_RankingSessionGetResponse
 	arm_func_end ov00_022BDA68
 
 	arm_func_start ov00_022BDA74
@@ -1688,7 +1688,7 @@ ov00_022BDA74: ; 0x022BDA74
 	ldrb r0, [r0, #1]
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_RankingSessionCancel
+	bl DWCi_RankingSessionCancel
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022BDA90: .word ov00_023187A0

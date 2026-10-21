@@ -416,7 +416,7 @@ DWC_NdGetFileAsync: ; 0x022E137C
 	mov r1, r5
 	mov r2, r4
 	mov r3, #0
-	bl Dwci_NdGetFileAsync
+	bl DWCi_NdGetFileAsync
 	ldmia sp!, {r4, r5, r6, pc}
 	arm_func_end DWC_NdGetFileAsync
 

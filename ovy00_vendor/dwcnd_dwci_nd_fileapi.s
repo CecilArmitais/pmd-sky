@@ -757,8 +757,8 @@ _022F0B24: .word ov00_0231A5E4
 _022F0B28: .word ov00_0231A5EC
 	arm_func_end DWCi_NdGetFileListAsync
 
-	arm_func_start Dwci_NdGetFileAsync
-Dwci_NdGetFileAsync: ; 0x022F0B2C
+	arm_func_start DWCi_NdGetFileAsync
+DWCi_NdGetFileAsync: ; 0x022F0B2C
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x10
 	mov sb, r0
@@ -880,5 +880,5 @@ _022F0CE0: .word ov00_02327730
 _022F0CE4: .word ov00_02318314
 _022F0CE8: .word ov00_02327744
 _022F0CEC: .word ov00_0231A5F0
-	arm_func_end Dwci_NdGetFileAsync
+	arm_func_end DWCi_NdGetFileAsync
 

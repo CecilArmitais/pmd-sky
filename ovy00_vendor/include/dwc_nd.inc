@@ -13,7 +13,7 @@
 .public DWCi_NdSetAttr
 .public DWCi_NdStartup
 .public DWCi_SetError
-.public Dwci_NdGetFileAsync
+.public DWCi_NdGetFileAsync
 .public MI_CpuFill8
 .public OS_CreateThread
 .public OS_JoinThread

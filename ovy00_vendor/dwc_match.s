@@ -6041,10 +6041,7 @@ DWCi_CloseShutdownClientSC: ; 0x022EA61C
 	sub sp, sp, #0x108
 	mov r7, #0
 	mov sl, r0
-	arm_func_end DWCi_CloseShutdownClientSC
 
-	arm_func_start ov00_022EA62C
-ov00_022EA62C: ; 0x022EA62C
 	mov r8, r7
 	mov sb, #1
 	bl DWCi_GetMatchCnt
@@ -6129,7 +6126,7 @@ _022EA740:
 	mov r0, #1
 	add sp, sp, #0x108
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
-	arm_func_end ov00_022EA62C
+	arm_func_end DWCi_CloseShutdownClientSC
 
 	arm_func_start DWCi_SendMatchSynPacket
 DWCi_SendMatchSynPacket: ; 0x022EA758

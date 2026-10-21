@@ -16,7 +16,7 @@
 .public DWCi_SetError
 .public Dwc_AC_CancelGetWdsInfo
 .public DWC_AC_ProcessGetWDSInfo
-.public Dwc_AC_StartupGetWdsInfo
+.public DWC_AC_StartupGetWDSInfo
 .public MI_CpuCopy8
 .public MI_CpuFill8
 .public OS_DisableInterrupts

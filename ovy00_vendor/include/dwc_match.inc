@@ -2,6 +2,8 @@
 .public DWC_AddCommonKeyValueString
 .public DWC_CloseConnectionHard
 .public DWC_Free
+.public DWC_GetCommonValueString
+.public DWC_GetGsProfileId
 .public DWC_GetState
 .public DWC_SetCommonKeyValueString
 .public DWCi_Acc_IsValidFriendData
@@ -19,8 +21,6 @@
 .public DWCi_SetGPStatus
 .public DWCi_StopFriendProcess
 .public DWCi_StopLogin
-.public DWC_GetCommonValueString
-.public DWC_GetGsProfileId
 .public Dwci_ResetMyAid
 .public GpGetBuddyIndex
 .public GpGetBuddyStatus

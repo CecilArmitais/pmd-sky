@@ -646,9 +646,8 @@ Overlay OVY_0
 	Object ovy00_vendor/dwcac_test.o
 	Object ovy00_vendor/dwcac_shop_usb.o
 	Object ovy00_vendor/dwcac_wds.o
-	Object ovy00_vendor/overlay_00_022DAB9C.o
 	Object ovy00_vendor/dwcac_nintendospot.o
-	Object ovy00_vendor/overlay_00_022DB054.o
+	Object ovy00_vendor/dwc_init.o
 	Object src/overlay_00_022DB0E0.o
 	Object lib/src/overlay_00_022DB1A4.o
 	Object ovy00_vendor/dwc_account.o
@@ -670,14 +669,12 @@ Overlay OVY_0
 	Object ovy00_vendor/dwc_friend.o
 	Object ovy00_vendor/dwc_match.o
 	Object ovy00_vendor/udp_buffer.o
-	Object ovy00_vendor/overlay_00_022EC1FC.o
 	Object ovy00_vendor/dwc_transport.o
 	Object ovy00_vendor/dwc_ghttp.o
 	Object ovy00_vendor/dwc_backup.o
 	Object ovy00_vendor/dwc_bm_init.o
 	Object ovy00_vendor/util_wifiidtool.o
 	Object ovy00_vendor/dwcranking_dwc_ranksession.o
-	Object ovy00_vendor/overlay_00_022EF4AC.o
 	Object ovy00_vendor/dwcnd_dwci_nd_attr.o
 	Object ovy00_vendor/dwcnd_dwci_nd_base64.o
 	Object ovy00_vendor/dwcnd_dwci_nd_bgnend.o

@@ -106,7 +106,7 @@ DWC_InitFriendsMatch: ; 0x022E1690
 	add r1, r5, #0x1c
 	str r2, [sp]
 	add r2, r5, #0x2e
-	bl Dwci_FriendInit
+	bl DWCi_FriendInit
 	ldr r0, _022E18F4 ; =ov00_02326DA0
 	ldr r1, _022E1908 ; =ov00_02328A18
 	ldr r2, [r0]
@@ -125,7 +125,7 @@ DWC_InitFriendsMatch: ; 0x022E1690
 	ldr r0, [r0]
 	add r0, r0, #0x3fc
 	add r0, r0, #0x400
-	bl Dwci_InitTransport
+	bl DWCi_InitTransport
 	mov r0, r4
 	bl strlen
 	cmp r0, #0x100
@@ -250,7 +250,7 @@ _022E197C:
 	str r1, [r0, #0x1c]
 _022E1A38:
 	bl DWCi_ShutdownLogin
-	bl Dwci_ShutdownFriend
+	bl DWCi_ShutdownFriend
 	bl DWCi_ShutdownMatch
 	bl DWCi_ShutdownTransport
 	ldr r0, _022E1A80 ; =ov00_02326DA0
@@ -344,7 +344,7 @@ _022E1B10:
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _022E1CE4 ; =ov00_02326DA0
-	ldr r2, _022E1CF0 ; =Dwci_GpRecvBuddyAuthCallback
+	ldr r2, _022E1CF0 ; =DWCi_GPRecvBuddyAuthCallback
 	ldr r0, [r0]
 	mov r1, #7
 	add r0, r0, #0x1c
@@ -364,7 +364,7 @@ _022E1B10:
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _022E1CE4 ; =ov00_02326DA0
-	ldr r2, _022E1CF8 ; =Dwci_GpRecvBuddyStatusCallback
+	ldr r2, _022E1CF8 ; =DWCi_GPRecvBuddyStatusCallback
 	ldr r0, [r0]
 	mov r1, #2
 	add r0, r0, #0x1c
@@ -391,18 +391,18 @@ _022E1C30:
 	bl DWCi_LoginProcess
 	b _022E1C9C
 _022E1C38:
-	bl Dwci_FriendProcess
+	bl DWCi_FriendProcess
 	mov r0, #0
 	bl DWCi_MatchProcess
 	b _022E1C9C
 _022E1C48:
 	mov r0, #1
 	bl DWCi_MatchProcess
-	bl Dwci_FriendProcess
+	bl DWCi_FriendProcess
 	b _022E1C9C
 _022E1C58:
 	bl DWCi_TransportProcess
-	bl Dwci_FriendProcess
+	bl DWCi_FriendProcess
 	ldr r0, _022E1CE4 ; =ov00_02326DA0
 	ldr r1, [r0]
 	ldrb r0, [r1, #0x38d]
@@ -443,9 +443,9 @@ _022E1CD0:
 _022E1CE4: .word ov00_02326DA0
 _022E1CE8: .word DWCi_GPErrorCallback
 _022E1CEC: .word DWCi_GPRecvBuddyMessageCallback
-_022E1CF0: .word Dwci_GpRecvBuddyAuthCallback
+_022E1CF0: .word DWCi_GPRecvBuddyAuthCallback
 _022E1CF4: .word DWCi_GPRecvBuddyRequestCallback
-_022E1CF8: .word Dwci_GpRecvBuddyStatusCallback
+_022E1CF8: .word DWCi_GPRecvBuddyStatusCallback
 _022E1CFC: .word 0xFFFFB172
 _022E1D00: .word 0xFFFFB17B
 	arm_func_end DWC_ProcessFriendsMatch
@@ -566,7 +566,7 @@ _022E1E54:
 	add r1, r3, #0x1e0
 	mov r3, #0
 	str r4, [sp, #0xc]
-	bl Dwci_UpdateServersAsync
+	bl DWCi_UpdateServersAsync
 	mov r0, #1
 	add sp, sp, #0x10
 	ldmia sp!, {r4, r5, r6, pc}
@@ -646,8 +646,8 @@ _022E1F7C:
 _022E1F84: .word ov00_02326DA0
 	arm_func_end DWC_GetAIDList
 
-	arm_func_start Dwc_IsValidAid
-Dwc_IsValidAid: ; 0x022E1F88
+	arm_func_start DWC_IsValidAID
+DWC_IsValidAID: ; 0x022E1F88
 	stmdb sp!, {r3, lr}
 	ldr r1, _022E1FBC ; =ov00_02326DA0
 	ldr r1, [r1]
@@ -663,7 +663,7 @@ Dwc_IsValidAid: ; 0x022E1F88
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022E1FBC: .word ov00_02326DA0
-	arm_func_end Dwc_IsValidAid
+	arm_func_end DWC_IsValidAID
 
 	arm_func_start DWC_GetState
 DWC_GetState: ; 0x022E1FC0
@@ -1104,7 +1104,7 @@ DWCi_LoginCallback: ; 0x022E24B0
 	ldr r1, [r1]
 	str r4, [r1, #0x64]
 	bl DWCi_SetState
-	bl Dwci_InitGpProcessCount
+	bl DWCi_InitGPProcessCount
 	b _022E24E4
 _022E24DC:
 	mov r0, #0

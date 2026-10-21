@@ -998,12 +998,9 @@ _022D07A8:
 	sub r0, r4, r0
 	add r6, r6, r0
 	b _022D07A8
-	arm_func_end compare_fqdn
 
-	arm_func_start ov00_022D07F4
-ov00_022D07F4: ; 0x022D07F4
 	ldmia sp!, {r4, r5, r6, pc}
-	arm_func_end ov00_022D07F4
+	arm_func_end compare_fqdn
 
 	arm_func_start rcv_certificate
 rcv_certificate: ; 0x022D07F8

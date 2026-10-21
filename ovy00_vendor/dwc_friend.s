@@ -138,8 +138,8 @@ _022E36FC:
 _022E3710: .word ov00_02326F34
 	arm_func_end DWC_DeleteBuddyFriendData
 
-	arm_func_start Dwc_SetBuddyFriendCallback
-Dwc_SetBuddyFriendCallback: ; 0x022E3714
+	arm_func_start DWC_SetBuddyFriendCallback
+DWC_SetBuddyFriendCallback: ; 0x022E3714
 	ldr r2, _022E373C ; =ov00_02326F34
 	ldr r3, [r2, #0xc]
 	cmp r3, #0
@@ -152,10 +152,10 @@ Dwc_SetBuddyFriendCallback: ; 0x022E3714
 	bx lr
 	.align 2, 0
 _022E373C: .word ov00_02326F34
-	arm_func_end Dwc_SetBuddyFriendCallback
+	arm_func_end DWC_SetBuddyFriendCallback
 
-	arm_func_start Dwci_FriendInit
-Dwci_FriendInit: ; 0x022E3740
+	arm_func_start DWCi_FriendInit
+DWCi_FriendInit: ; 0x022E3740
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r6, _022E3858 ; =ov00_02326F34
 	ldr r5, [sp, #0x18]
@@ -229,10 +229,10 @@ _022E3830:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _022E3858: .word ov00_02326F34
-	arm_func_end Dwci_FriendInit
+	arm_func_end DWCi_FriendInit
 
-	arm_func_start Dwci_FriendProcess
-Dwci_FriendProcess: ; 0x022E385C
+	arm_func_start DWCi_FriendProcess
+DWCi_FriendProcess: ; 0x022E385C
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
 	ldr r0, _022E3B30 ; =ov00_02326F34
@@ -259,7 +259,7 @@ Dwci_FriendProcess: ; 0x022E385C
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 _022E38C0:
-	bl Dwci_GetPersCallbackLevel
+	bl DWCi_GetPersCallbackLevel
 	cmp r0, #0
 	bne _022E38D8
 	bl IsStatsConnected
@@ -431,10 +431,10 @@ _022E3B18:
 _022E3B30: .word ov00_02326F34
 _022E3B34: .word 0xFFFEEE8F
 _022E3B38: .word Dwci_GetReverseBuddiesCallback
-	arm_func_end Dwci_FriendProcess
+	arm_func_end DWCi_FriendProcess
 
-	arm_func_start Dwci_UpdateServersAsync
-Dwci_UpdateServersAsync: ; 0x022E3B3C
+	arm_func_start DWCi_UpdateServersAsync
+DWCi_UpdateServersAsync: ; 0x022E3B3C
 	stmdb sp!, {r3, r4, r5, lr}
 	ldr r0, _022E3BE4 ; =ov00_02326F34
 	ldr r5, [sp, #0x10]
@@ -479,7 +479,7 @@ Dwci_UpdateServersAsync: ; 0x022E3B3C
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _022E3BE4: .word ov00_02326F34
-	arm_func_end Dwci_UpdateServersAsync
+	arm_func_end DWCi_UpdateServersAsync
 
 	arm_func_start DWCi_StopFriendProcess
 DWCi_StopFriendProcess: ; 0x022E3BE8
@@ -546,11 +546,11 @@ _022E3CB4: .word ov00_02326F34
 _022E3CB8: .word DWCi_GPGetInfoCallback_RecvBuddyRequest
 	arm_func_end DWCi_GPRecvBuddyRequestCallback
 
-	arm_func_start Dwci_GpRecvBuddyAuthCallback
-Dwci_GpRecvBuddyAuthCallback: ; 0x022E3CBC
+	arm_func_start DWCi_GPRecvBuddyAuthCallback
+DWCi_GPRecvBuddyAuthCallback: ; 0x022E3CBC
 	stmdb sp!, {r3, lr}
 	sub sp, sp, #8
-	ldr r3, _022E3CE8 ; =Dwci_GpGetInfoCallback_RecvAuthMessage
+	ldr r3, _022E3CE8 ; =DWCi_GPGetInfoCallback_RecvAuthMessage
 	mov r2, #0
 	str r3, [sp]
 	str r2, [sp, #4]
@@ -560,11 +560,11 @@ Dwci_GpRecvBuddyAuthCallback: ; 0x022E3CBC
 	add sp, sp, #8
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_022E3CE8: .word Dwci_GpGetInfoCallback_RecvAuthMessage
-	arm_func_end Dwci_GpRecvBuddyAuthCallback
+_022E3CE8: .word DWCi_GPGetInfoCallback_RecvAuthMessage
+	arm_func_end DWCi_GPRecvBuddyAuthCallback
 
-	arm_func_start Dwci_GpRecvBuddyStatusCallback
-Dwci_GpRecvBuddyStatusCallback: ; 0x022E3CEC
+	arm_func_start DWCi_GPRecvBuddyStatusCallback
+DWCi_GPRecvBuddyStatusCallback: ; 0x022E3CEC
 	stmdb sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x214
 	ldr r2, _022E3D6C ; =ov00_02326F34
@@ -599,7 +599,7 @@ Dwci_GpRecvBuddyStatusCallback: ; 0x022E3CEC
 	ldmia sp!, {r3, r4, r5, r6, pc}
 	.align 2, 0
 _022E3D6C: .word ov00_02326F34
-	arm_func_end Dwci_GpRecvBuddyStatusCallback
+	arm_func_end DWCi_GPRecvBuddyStatusCallback
 
 	arm_func_start DWCi_GetProfileIDFromList
 DWCi_GetProfileIDFromList: ; 0x022E3D70
@@ -656,8 +656,8 @@ _022E3E10:
 _022E3E18: .word ov00_02326F34
 	arm_func_end DWCi_GetFriendListIndex
 
-	arm_func_start Dwci_InitGpProcessCount
-Dwci_InitGpProcessCount: ; 0x022E3E1C
+	arm_func_start DWCi_InitGPProcessCount
+DWCi_InitGPProcessCount: ; 0x022E3E1C
 	stmdb sp!, {r3, lr}
 	ldr r0, _022E3E50 ; =ov00_02326F34
 	ldr r1, [r0, #0xc]
@@ -673,7 +673,7 @@ Dwci_InitGpProcessCount: ; 0x022E3E1C
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022E3E50: .word ov00_02326F34
-	arm_func_end Dwci_InitGpProcessCount
+	arm_func_end DWCi_InitGPProcessCount
 
 	arm_func_start DWCi_SetGPStatus
 DWCi_SetGPStatus: ; 0x022E3E54
@@ -730,8 +730,8 @@ _022E3EE4:
 _022E3F04: .word ov00_02326F34
 	arm_func_end DWCi_SetGPStatus
 
-	arm_func_start Dwci_GetGpStatus
-Dwci_GetGpStatus: ; 0x022E3F08
+	arm_func_start DWCi_GetGPStatus
+DWCi_GetGPStatus: ; 0x022E3F08
 	stmdb sp!, {r3, r4, lr}
 	sub sp, sp, #0x214
 	ldr r1, _022E3F8C ; =ov00_02326F34
@@ -768,17 +768,17 @@ _022E3F38:
 	ldmia sp!, {r3, r4, pc}
 	.align 2, 0
 _022E3F8C: .word ov00_02326F34
-	arm_func_end Dwci_GetGpStatus
+	arm_func_end DWCi_GetGPStatus
 
-	arm_func_start Dwci_ShutdownFriend
-Dwci_ShutdownFriend: ; 0x022E3F90
+	arm_func_start DWCi_ShutdownFriend
+DWCi_ShutdownFriend: ; 0x022E3F90
 	ldr r0, _022E3FA0 ; =ov00_02326F34
 	mov r1, #0
 	str r1, [r0, #0xc]
 	bx lr
 	.align 2, 0
 _022E3FA0: .word ov00_02326F34
-	arm_func_end Dwci_ShutdownFriend
+	arm_func_end DWCi_ShutdownFriend
 
 	arm_func_start DWCi_GPProcess
 DWCi_GPProcess: ; 0x022E3FA4
@@ -1468,7 +1468,7 @@ _022E4868:
 	bl Dwci_SetExpIsBuddyFriendFlag
 _022E48EC:
 	mov r0, r8
-	bl Dwci_GetGpStatus
+	bl DWCi_GetGPStatus
 	ldr r0, _022E49D4 ; =ov00_02326F34
 	mov r3, #1
 	ldr r4, [r0, #0xc]
@@ -1687,8 +1687,8 @@ _022E4C00: .word ov00_02326F34
 _022E4C04: .word ov00_0231A1B0
 	arm_func_end DWCi_GPGetInfoCallback_RecvBuddyRequest
 
-	arm_func_start Dwci_GpGetInfoCallback_RecvAuthMessage
-Dwci_GpGetInfoCallback_RecvAuthMessage: ; 0x022E4C08
+	arm_func_start DWCi_GPGetInfoCallback_RecvAuthMessage
+DWCi_GPGetInfoCallback_RecvAuthMessage: ; 0x022E4C08
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x18
 	mov sl, r1
@@ -1838,7 +1838,7 @@ _022E4DC0:
 	bl Dwci_SetExpIsBuddyFriendFlag
 _022E4E38:
 	mov r0, r4
-	bl Dwci_GetGpStatus
+	bl DWCi_GetGPStatus
 _022E4E40:
 	ldr r0, _022E4E58 ; =ov00_02326F34
 	mov r1, #1
@@ -1848,17 +1848,17 @@ _022E4E40:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
 _022E4E58: .word ov00_02326F34
-	arm_func_end Dwci_GpGetInfoCallback_RecvAuthMessage
+	arm_func_end DWCi_GPGetInfoCallback_RecvAuthMessage
 
-	arm_func_start Dwci_GetPersCallbackLevel
-Dwci_GetPersCallbackLevel: ; 0x022E4E5C
+	arm_func_start DWCi_GetPersCallbackLevel
+DWCi_GetPersCallbackLevel: ; 0x022E4E5C
 	ldr r0, _022E4E6C ; =ov00_02326F34
 	ldr r0, [r0, #0xc]
 	ldr r0, [r0, #0x20]
 	bx lr
 	.align 2, 0
 _022E4E6C: .word ov00_02326F34
-	arm_func_end Dwci_GetPersCallbackLevel
+	arm_func_end DWCi_GetPersCallbackLevel
 
 	arm_func_start Dwci_BeginCloseStatsConnection
 Dwci_BeginCloseStatsConnection: ; 0x022E4E70

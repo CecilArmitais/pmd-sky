@@ -1,10 +1,10 @@
 	.include "asm/macros.inc"
-	.include "include/overlay_00_022DB054.inc"
+	.include "include/dwc_init.inc"
 
 	.text
 
-	arm_func_start Dwc_Init
-Dwc_Init: ; 0x022DB054
+	arm_func_start DWC_Init
+DWC_Init: ; 0x022DB054
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r0, _022DB0CC ; =_02000C34
@@ -44,4 +44,4 @@ _022DB0D0: .word DWCi_GsMalloc
 _022DB0D4: .word DWCi_GsFree
 _022DB0D8: .word DWCi_GsRealloc
 _022DB0DC: .word DWCi_GsMemalign
-	arm_func_end Dwc_Init
+	arm_func_end DWC_Init

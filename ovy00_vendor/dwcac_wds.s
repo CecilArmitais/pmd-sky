@@ -210,16 +210,16 @@ _022DA870: .word 0x00000857
 _022DA874: .word ov00_02318264
 	arm_func_end WDSScanCallback
 
-	arm_func_start Wds_GetWorkAreaSize
-Wds_GetWorkAreaSize: ; 0x022DA878
+	arm_func_start WDS_GetWorkAreaSize
+WDS_GetWorkAreaSize: ; 0x022DA878
 	ldr r0, _022DA880 ; =0x00001DA0
 	bx lr
 	.align 2, 0
 _022DA880: .word 0x00001DA0
-	arm_func_end Wds_GetWorkAreaSize
+	arm_func_end WDS_GetWorkAreaSize
 
-	arm_func_start Wds_Initialize
-Wds_Initialize: ; 0x022DA884
+	arm_func_start WDS_Initialize
+WDS_Initialize: ; 0x022DA884
 	stmdb sp!, {r4, r5, r6, lr}
 	movs r6, r1
 	mov r5, r2
@@ -228,7 +228,7 @@ Wds_Initialize: ; 0x022DA884
 	ldmeqia sp!, {r4, r5, r6, pc}
 	ldr r1, _022DA914 ; =ov00_02326CA4
 	str r0, [r1]
-	bl Wds_GetWorkAreaSize
+	bl WDS_GetWorkAreaSize
 	ldr r1, _022DA914 ; =ov00_02326CA4
 	mov r2, r0
 	ldr r0, [r1]
@@ -259,7 +259,7 @@ Wds_Initialize: ; 0x022DA884
 	.align 2, 0
 _022DA914: .word ov00_02326CA4
 _022DA918: .word 0x0000A001
-	arm_func_end Wds_Initialize
+	arm_func_end WDS_Initialize
 
 	arm_func_start WDS_End
 WDS_End: ; 0x022DA91C

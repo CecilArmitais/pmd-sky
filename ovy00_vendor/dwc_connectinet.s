@@ -365,7 +365,7 @@ _022E09B8:
 	mov r1, #1
 	ldr r0, [r0, #4]
 	add r0, r0, #0x14
-	bl Dwc_AC_StartupGetWdsInfo
+	bl DWC_AC_StartupGetWDSInfo
 	ldr r1, _022E0A68 ; =ov00_02326D7C
 	mov r3, #1
 	ldr r2, [r1, #4]

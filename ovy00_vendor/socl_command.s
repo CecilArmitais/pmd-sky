@@ -272,11 +272,8 @@ _022CD318:
 	mov r0, r7
 	bl OS_RestoreInterrupts
 	b _022CD2A4
-	arm_func_end SOCLi_CommandPacketHandler
 
-	arm_func_start ov00_022CD330
-ov00_022CD330: ; 0x022CD330
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, pc}
-	arm_func_end ov00_022CD330
+	arm_func_end SOCLi_CommandPacketHandler
 

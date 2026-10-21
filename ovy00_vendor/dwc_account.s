@@ -80,9 +80,9 @@ _022DB3D0:
 	ldmia sp!, {r4, pc}
 	arm_func_end DWC_Acc_CreateFriendKey
 
-	arm_func_start Dwc_CheckFriendKey
-Dwc_CheckFriendKey: ; 0x022DB3E0
-	ldr ip, _022DB3FC ; =Dwc_Acc_CheckFriendKey
+	arm_func_start DWC_CheckFriendKey
+DWC_CheckFriendKey: ; 0x022DB3E0
+	ldr ip, _022DB3FC ; =DWC_Acc_CheckFriendKey
 	mov r3, r0
 	mov r0, r1
 	mov r1, r2
@@ -90,11 +90,11 @@ Dwc_CheckFriendKey: ; 0x022DB3E0
 	mov r3, #0
 	bx ip
 	.align 2, 0
-_022DB3FC: .word Dwc_Acc_CheckFriendKey
-	arm_func_end Dwc_CheckFriendKey
+_022DB3FC: .word DWC_Acc_CheckFriendKey
+	arm_func_end DWC_CheckFriendKey
 
-	arm_func_start Dwc_Acc_CheckFriendKey
-Dwc_Acc_CheckFriendKey: ; 0x022DB400
+	arm_func_start DWC_Acc_CheckFriendKey
+DWC_Acc_CheckFriendKey: ; 0x022DB400
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r0, #0
@@ -112,10 +112,10 @@ Dwc_Acc_CheckFriendKey: ; 0x022DB400
 	moveq r0, #1
 	movne r0, #0
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end Dwc_Acc_CheckFriendKey
+	arm_func_end DWC_Acc_CheckFriendKey
 
-	arm_func_start Dwc_Acc_FriendKeyToGsProfileId
-Dwc_Acc_FriendKeyToGsProfileId: ; 0x022DB444
+	arm_func_start DWC_Acc_FriendKeyToGsProfileId
+DWC_Acc_FriendKeyToGsProfileId: ; 0x022DB444
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -126,7 +126,7 @@ _022DB458:
 	mov r1, r6
 	mov r2, r5
 	mov r3, r4
-	bl Dwc_Acc_CheckFriendKey
+	bl DWC_Acc_CheckFriendKey
 	cmp r0, #0
 	beq _022DB484
 	mov r0, #0
@@ -139,7 +139,7 @@ _022DB484:
 	blt _022DB458
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end Dwc_Acc_FriendKeyToGsProfileId
+	arm_func_end DWC_Acc_FriendKeyToGsProfileId
 
 	arm_func_start DWC_FriendKeyToString
 DWC_FriendKeyToString: ; 0x022DB498
@@ -576,7 +576,7 @@ _022DB9BC:
 	mov r0, r4
 	bl DWCi_Acc_GetFriendKey
 	ldr r2, [r5, #0x24]
-	bl Dwc_Acc_FriendKeyToGsProfileId
+	bl DWC_Acc_FriendKeyToGsProfileId
 	ldmia sp!, {r3, r4, r5, pc}
 _022DB9D0:
 	mov r0, r4

@@ -1,0 +1,10 @@
+#pragma once
+.public DWCi_Ndi_encodeBASE64
+.public DWCi_Ndi_getEncodeLenBASE64
+.public DWCi_Ndi_lockGlobal
+.public DWCi_Ndi_strlen
+.public DWCi_Ndi_unlockGlobal
+.public ov00_02327730
+.public ov00_02327740
+.public ov00_02327744
+.public ov00_0232774C

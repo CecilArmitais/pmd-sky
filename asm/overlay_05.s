@@ -3278,7 +3278,7 @@ _0233F74C:
 	mov r0, #2
 	b _0233F858
 _0233F760:
-	bl ov00_022BD274
+	bl DWCi_Language
 	cmp r0, #0
 	ldrne r0, _0233EB00 ; =ov05_0233FCA8
 	ldrne r1, _0233F8A0 ; =0x00009010

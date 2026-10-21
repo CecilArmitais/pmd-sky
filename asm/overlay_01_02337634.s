@@ -1695,7 +1695,7 @@ ov01_02338B08: ; 0x02338B08
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	beq _02338BDC
-	bl ov00_022BD274
+	bl DWCi_Language
 	cmp r0, #0
 	bne _02338BBC
 	mov r5, #0
@@ -1754,7 +1754,7 @@ _02338BBC:
 	mov r1, #0
 	str r1, [r0, #4]
 _02338BDC:
-	bl ov00_022BD274
+	bl DWCi_Language
 	add sp, sp, #0x50
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
@@ -3815,7 +3815,7 @@ _0233A45C: ; jump table
 	b _0233A6DC ; case 3
 	b _0233A7B8 ; case 4
 _0233A470:
-	bl ov00_022BDACC
+	bl NNSi_GetLockedChannel
 	cmp r0, #1
 	bne _0233A4F0
 	ldr r0, _0233A7F0 ; =ov01_0233C21C
@@ -3868,7 +3868,7 @@ _0233A4F0:
 	str r1, [r0, #0x44 + OV01_0233A390_OFFSET]
 	b _0233A7E4
 _0233A53C:
-	bl ov00_022BDACC
+	bl NNSi_GetLockedChannel
 	cmp r0, #1
 	bne _0233A5C0
 	ldr r0, _0233A7F0 ; =ov01_0233C21C
@@ -3922,7 +3922,7 @@ _0233A5C0:
 	str r1, [r0, #0x44 + OV01_0233A390_OFFSET]
 	b _0233A7E4
 _0233A60C:
-	bl ov00_022BDACC
+	bl NNSi_GetLockedChannel
 	cmp r0, #1
 	bne _0233A690
 	ldr r0, _0233A7F0 ; =ov01_0233C21C
@@ -3976,7 +3976,7 @@ _0233A690:
 	str r1, [r0, #0x44 + OV01_0233A390_OFFSET]
 	b _0233A7E4
 _0233A6DC:
-	bl ov00_022BDACC
+	bl NNSi_GetLockedChannel
 	cmp r0, #1
 	bne _0233A76C
 	ldr r0, _0233A7F0 ; =ov01_0233C21C

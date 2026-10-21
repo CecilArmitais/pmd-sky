@@ -1,0 +1,13 @@
+#pragma once
+.public GpiAddCallback
+.public GpiCallErrorCallback
+.public GpiCheckForError
+.public GpiRemoveOperation
+.public GpiSetError
+.public gpiSetErrorString
+.public gsimalloc
+.public ov00_0231BD20
+.public ov00_0231BD28
+.public ov00_0231BD58
+.public ov00_0231BD68
+.public strncmp

@@ -589,14 +589,120 @@ Overlay OVY_0
 {
 	After main
 	Object asm/overlay_00.o
-	Object ovy00_vendor/overlay_00_022BE964.o
+	Object ovy00_vendor/wm_system.o
+	Object ovy00_vendor/wm_sync.o
+	Object ovy00_vendor/wm_standard.o
+	Object ovy00_vendor/wm_mp.o
+	Object ovy00_vendor/wm_dcf.o
+	Object ovy00_vendor/wm_ds.o
+	Object ovy00_vendor/wm_ks.o
+	Object ovy00_vendor/overlay_00_022C13AC.o
+	Object ovy00_vendor/wm_etc.o
+	Object ovy00_vendor/wbt_context.o
+	Object ovy00_vendor/wbt_api.o
+	Object ovy00_vendor/mb_parent.o
+	Object ovy00_vendor/mb_fileinfo.o
+	Object ovy00_vendor/mb_common.o
+	Object ovy00_vendor/mb_gameinfo.o
+	Object ovy00_vendor/mb_wm_base.o
+	Object ovy00_vendor/mb_cache.o
+	Object ovy00_vendor/mb_task.o
+	Object ovy00_vendor/mb_block.o
+	Object ovy00_vendor/network.o
+	Object ovy00_vendor/socl_startup.o
+	Object ovy00_vendor/overlay_00_022CD004.o
+	Object ovy00_vendor/socl_create.o
+	Object ovy00_vendor/socl_bind.o
+	Object ovy00_vendor/socl_read.o
+	Object ovy00_vendor/socl_write.o
+	Object ovy00_vendor/socl_shutdown.o
+	Object ovy00_vendor/socl_close.o
+	Object ovy00_vendor/socl_cleanup.o
+	Object ovy00_vendor/socl_resolve.o
+	Object ovy00_vendor/socl_poll.o
+	Object ovy00_vendor/socl_misc.o
+	Object ovy00_vendor/socl_list.o
+	Object ovy00_vendor/soc.o
+	Object ovy00_vendor/socl_ssl.o
+	Object ovy00_vendor/overlay_00_022CFAEC.o
+	Object ovy00_vendor/ssl_md5.o
+	Object ovy00_vendor/ssl_sha1.o
+	Object ovy00_vendor/ssl_arc4.o
+	Object ovy00_vendor/overlay_00_022D3C00.o
+	Object ovy00_vendor/system.o
+	Object ovy00_vendor/aplist.o
+	Object ovy00_vendor/cpsif.o
+	Object ovy00_vendor/util.o
+	Object ovy00_vendor/dwcac_dwc_ac.o
+	Object ovy00_vendor/dwcac_beacon.o
+	Object ovy00_vendor/dwcac_callback.o
+	Object ovy00_vendor/dwcac_connect.o
+	Object ovy00_vendor/overlay_00_022D8A80.o
+	Object ovy00_vendor/dwcac_error.o
+	Object ovy00_vendor/dwcac_makelist.o
+	Object ovy00_vendor/dwcac_retry.o
+	Object ovy00_vendor/dwcac_search.o
+	Object ovy00_vendor/dwcac_start.o
+	Object ovy00_vendor/dwcac_test.o
+	Object ovy00_vendor/dwcac_shop_usb.o
+	Object ovy00_vendor/overlay_00_022DA578.o
 	Object src/overlay_00_022DB0E0.o
 	Object lib/src/overlay_00_022DB1A4.o
 	Object ovy00_vendor/overlay_00_022DB2F8.o
+	Object ovy00_vendor/dwcauth_dwc_http.o
+	Object ovy00_vendor/overlay_00_022DE47C.o
+	Object ovy00_vendor/dwcauth_dwc_nastime.o
+	Object ovy00_vendor/dwcauth_dwc_svl.o
+	Object ovy00_vendor/overlay_00_022DFF4C.o
+	Object ovy00_vendor/dwc_memfunc.o
+	Object ovy00_vendor/overlay_00_022E054C.o
+	Object ovy00_vendor/dwc_nasfunc.o
+	Object ovy00_vendor/overlay_00_022E0E54.o
+	Object ovy00_vendor/dwc_login.o
+	Object ovy00_vendor/overlay_00_022E354C.o
+	Object ovy00_vendor/udp_buffer.o
+	Object ovy00_vendor/overlay_00_022EC1FC.o
+	Object ovy00_vendor/dwc_ghttp.o
+	Object ovy00_vendor/overlay_00_022ED43C.o
+	Object ovy00_vendor/dwc_bm_init_1.o
+	Object ovy00_vendor/overlay_00_022EE320.o
+	Object ovy00_vendor/dwc_bm_init_2.o
+	Object ovy00_vendor/overlay_00_022EE4CC.o
+	Object ovy00_vendor/dwcnd_dwci_nd_attr.o
+	Object ovy00_vendor/dwcnd_dwci_nd_base64.o
+	Object ovy00_vendor/dwcnd_dwci_nd_bgnend.o
+	Object ovy00_vendor/dwcnd_dwci_nd_cancel.o
+	Object ovy00_vendor/overlay_00_022EFED8.o
+	Object ovy00_vendor/dwcnd_dwci_nd_filecoun.o
+	Object ovy00_vendor/dwcnd_dwci_nd_fileget.o
+	Object ovy00_vendor/dwcnd_dwci_nd_filelist.o
+	Object ovy00_vendor/dwcnd_dwci_nd_os_nitro.o
+	Object ovy00_vendor/dwcnd_dwci_nd_stdlib_n.o
+	Object ovy00_vendor/dwcnd_dwci_nd_string.o
+	Object ovy00_vendor/dwcnhttp_nhttp_bgnend.o
+	Object ovy00_vendor/dwcnhttp_nhttp_control.o
+	Object ovy00_vendor/dwcnhttp_nhttp_list.o
+	Object ovy00_vendor/dwcnhttp_nhttp_os_nitro.o
+	Object ovy00_vendor/dwcnhttp_nhttp_recvbuf.o
+	Object ovy00_vendor/dwcnhttp_nhttp_request.o
+	Object ovy00_vendor/dwcnhttp_nhttp_resolve_ni.o
+	Object ovy00_vendor/dwcnhttp_nhttp_response.o
+	Object ovy00_vendor/dwcnhttp_nhttp_socket_nit.o
+	Object ovy00_vendor/dwcnhttp_nhttp_stdlib_nit.o
+	Object ovy00_vendor/dwcnhttp_nhttp_thread.o
+	Object ovy00_vendor/dwcnhttp_nhttp_token.o
+	Object ovy00_vendor/overlay_00_022F4688.o
+	Object ovy00_vendor/qr2.o
+	Object ovy00_vendor/overlay_00_022F75E0.o
+	Object ovy00_vendor/gpiTransfer.o
+	Object ovy00_vendor/gpiUnique.o
+	Object ovy00_vendor/overlay_00_0230B930.o
 	Object src/overlay_00_0230D388.o
 	Object lib/NitroDWC/asm/overlay_00_0230D398.o
 	Object src/overlay_00_0230E3E8.o
 	Object ovy00_vendor/overlay_00_0230E460.o
+	Object ovy00_vendor/sb_crypt.o
+	Object ovy00_vendor/overlay_00_02314750.o
 }
 Overlay OVY_1
 {

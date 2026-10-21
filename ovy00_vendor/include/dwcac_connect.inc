@@ -1,0 +1,13 @@
+#pragma once
+.public DWCi_AC_CheckFreespot
+.public DWCi_AC_CheckNintendoSSID
+.public DWCi_AC_GetMemPtr
+.public DWCi_AC_GetNintendoShopWepKey
+.public DWCi_AC_GetNintendoUSBWepKey
+.public DWCi_AC_GetPhase
+.public MI_CpuCopy8
+.public MI_CpuFill8
+.public OS_GetTick
+.public WCM_ConnectAsync
+.public WCM_GetPhase
+.public strncmp

@@ -9855,7 +9855,7 @@ Aoss_Select: ; 0x0232FE1C
 	add r0, sp, #0
 	mov r1, #1
 	add r3, r4, #0
-	blx Soc_Poll
+	blx SOC_Poll
 	add sp, #8
 	pop {r4, r5, r6, pc}
 	nop
@@ -10683,7 +10683,7 @@ _0233040C:
 	ldr r2, [r7, #0x28]
 	add r0, #0x2c
 	bl MI_CpuCopy8
-	blx Wcm_ClearApList
+	blx WCM_ClearApList
 	ldr r2, [r7]
 	ldr r3, _02330564 ; =0x0030BFFE
 	mov r0, #0
@@ -10931,7 +10931,7 @@ _023305E6:
 	ldr r0, [r2, #0x10]
 	ldr r1, [r2, #0x14]
 	ldr r2, [r2, #4]
-	blx Wcm_SearchAsync
+	blx WCM_SearchAsync
 	cmp r0, #3
 	beq _0233063E
 	ldr r0, _0233084C ; =ov02_02359480
@@ -10950,7 +10950,7 @@ _0233060C:
 	ldr r0, [r2, #0x20]
 	ldr r1, [r2, #0x24]
 	ldr r2, [r2, #0xc]
-	blx Wcm_ConnectAsync
+	blx WCM_ConnectAsync
 	cmp r0, #3
 	beq _0233063E
 	ldr r0, _0233084C ; =ov02_02359480
@@ -11053,7 +11053,7 @@ _023306CA:
 	ldr r0, [r2, #0x10]
 	ldr r1, [r2, #0x14]
 	ldr r2, [r2, #4]
-	blx Wcm_SearchAsync
+	blx WCM_SearchAsync
 	cmp r0, #3
 	beq _02330742
 	ldr r0, _0233084C ; =ov02_02359480
@@ -11069,7 +11069,7 @@ _023306CA:
 _023306F0:
 	cmp r0, #2
 	bne _02330710
-	blx Wcm_CleanupAsync
+	blx WCM_CleanupAsync
 	cmp r0, #3
 	beq _02330742
 	ldr r0, _0233084C ; =ov02_02359480
@@ -11088,7 +11088,7 @@ _02330710:
 	ldr r0, [r2, #0x20]
 	ldr r1, [r2, #0x24]
 	ldr r2, [r2, #0xc]
-	blx Wcm_ConnectAsync
+	blx WCM_ConnectAsync
 	cmp r0, #3
 	beq _02330742
 	ldr r0, _0233084C ; =ov02_02359480
@@ -11137,7 +11137,7 @@ _0233076A:
 	ldr r0, [r2, #0x10]
 	ldr r1, [r2, #0x14]
 	ldr r2, [r2, #4]
-	blx Wcm_SearchAsync
+	blx WCM_SearchAsync
 	cmp r0, #3
 	beq _02330848
 	ldr r0, _0233084C ; =ov02_02359480
@@ -11153,7 +11153,7 @@ _0233076A:
 _02330790:
 	cmp r0, #2
 	bne _023307B0
-	blx Wcm_CleanupAsync
+	blx WCM_CleanupAsync
 	cmp r0, #3
 	beq _02330848
 	ldr r0, _0233084C ; =ov02_02359480
@@ -11172,7 +11172,7 @@ _023307B0:
 	ldr r0, [r2, #0x20]
 	ldr r1, [r2, #0x24]
 	ldr r2, [r2, #0xc]
-	blx Wcm_ConnectAsync
+	blx WCM_ConnectAsync
 	cmp r0, #3
 	beq _02330848
 	ldr r0, _0233084C ; =ov02_02359480
@@ -11208,7 +11208,7 @@ _023307EE:
 	ldr r0, [r0, #0x18]
 	cmp r0, #2
 	bne _02330848
-	blx Wcm_Finish
+	blx WCM_Finish
 	ldr r0, _0233084C ; =ov02_02359480
 	mov r1, #0
 	str r1, [r0, #0x18]
@@ -11280,13 +11280,13 @@ _02330878:
 	mov r0, #0
 	add r1, r0, #0
 	add r2, r0, #0
-	blx Wcm_SearchAsync
+	blx WCM_SearchAsync
 	cmp r0, #3
 	beq _023308AA
 	mov r0, #0
 	pop {r3, pc}
 _0233088A:
-	blx Wcm_DisconnectAsync
+	blx WCM_DisconnectAsync
 	cmp r0, #3
 	beq _023308AA
 	mov r0, #0
@@ -11294,7 +11294,7 @@ _0233088A:
 _02330896:
 	ldr r0, [r1, #8]
 	ldr r1, _023308B4 ; =ov02_02330599
-	blx Wcm_StartupAsync
+	blx WCM_StartupAsync
 	cmp r0, #3
 	beq _023308AA
 	mov r0, #0
@@ -11316,8 +11316,8 @@ Apc_GetApList__023310E4: ; 0x023308B8
 	add r5, r0, #0
 	mov r0, #1
 	add r7, r1, #0
-	blx Wcm_LockApList
-	blx Wcm_CountApList
+	blx WCM_LockApList
+	blx WCM_CountApList
 	add r6, r0, #0
 	cmp r6, #0
 	ble _023308F0
@@ -11329,7 +11329,7 @@ _023308D4:
 	bge _023308F0
 	lsl r0, r4, #0x10
 	lsr r0, r0, #0x10
-	blx Wcm_PointApList
+	blx WCM_PointApList
 	add r1, r5, #0
 	mov r2, #0xc0
 	bl MIi_CpuCopy32
@@ -11339,7 +11339,7 @@ _023308D4:
 	blt _023308D4
 _023308F0:
 	mov r0, #0
-	blx Wcm_LockApList
+	blx WCM_LockApList
 	add r0, r6, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
@@ -11433,7 +11433,7 @@ _0233098E:
 	ldr r0, [r2, #0x10]
 	ldr r1, [r2, #0x14]
 	ldr r2, [r2, #4]
-	blx Wcm_SearchAsync
+	blx WCM_SearchAsync
 	cmp r0, #3
 	bne _023309CC
 	ldr r0, _023309D8 ; =ov02_02359480
@@ -11479,7 +11479,7 @@ Apc_SearchEnd__02331218: ; 0x023309EC
 	mov r0, #0
 	add r1, r0, #0
 	add r2, r0, #0
-	blx Wcm_SearchAsync
+	blx WCM_SearchAsync
 	cmp r0, #3
 	bne _02330A1A
 	ldr r0, _02330A24 ; =ov02_02359480
@@ -11507,7 +11507,7 @@ Apc_Disconnect: ; 0x02330A28
 	ldr r0, [r0, #0x18]
 	cmp r0, #7
 	bne _02330A50
-	blx Wcm_DisconnectAsync
+	blx WCM_DisconnectAsync
 	cmp r0, #3
 	bne _02330A50
 	ldr r0, _02330A5C ; =ov02_02359480
@@ -11535,7 +11535,7 @@ Apc_End__0233128C: ; 0x02330A60
 	ldr r0, [r0, #0x18]
 	cmp r0, #3
 	bne _02330A92
-	blx Wcm_CleanupAsync
+	blx WCM_CleanupAsync
 	cmp r0, #3
 	beq _02330A82
 	add r0, r4, #0
@@ -11616,7 +11616,7 @@ _02330B08:
 	ldr r0, [r2, #0x20]
 	ldr r1, [r2, #0x24]
 	ldr r2, [r2, #0xc]
-	blx Wcm_ConnectAsync
+	blx WCM_ConnectAsync
 	cmp r0, #3
 	bne _02330B2E
 	ldr r0, _02330B38 ; =ov02_02359480
@@ -11681,7 +11681,7 @@ Apc_Init__02331368: ; 0x02330B3C
 	sub r3, #0x1f
 	ldr r0, [r2]
 	add r1, r3, #0
-	blx Wcm_Init
+	blx WCM_Init
 	cmp r0, #0
 	beq _02330BA8
 	add r0, r4, #0
@@ -11699,7 +11699,7 @@ _02330BAE:
 	bne _02330BDC
 	ldr r0, [r0, #8]
 	ldr r1, _02330BF0 ; =ov02_02330599
-	blx Wcm_StartupAsync
+	blx WCM_StartupAsync
 	cmp r0, #3
 	beq _02330BCC
 	add r0, r4, #0
@@ -11779,7 +11779,7 @@ _02330C48:
 	ldr r0, [r2, #0x44]
 	ldr r1, [r2, #0x48]
 	ldr r2, [r2, #0x60]
-	blx Wcm_SearchAsync
+	blx WCM_SearchAsync
 	cmp r0, #3
 	beq _02330CDC
 	ldr r0, _02330EF8 ; =ov02_023594D0
@@ -11799,7 +11799,7 @@ _02330C70:
 	ldr r0, [r2, #0x4c]
 	ldr r1, [r2, #0x28]
 	ldr r2, [r2, #0x58]
-	blx Wcm_ConnectAsync
+	blx WCM_ConnectAsync
 	cmp r0, #3
 	beq _02330CDC
 	ldr r0, _02330EF8 ; =ov02_023594D0
@@ -11909,7 +11909,7 @@ _02330D3C:
 	ldr r0, [r2, #0x44]
 	ldr r1, [r2, #0x48]
 	ldr r2, [r2, #0x60]
-	blx Wcm_SearchAsync
+	blx WCM_SearchAsync
 	cmp r0, #3
 	beq _02330DDE
 	ldr r0, _02330EF8 ; =ov02_023594D0
@@ -11926,7 +11926,7 @@ _02330D3C:
 _02330D64:
 	cmp r0, #2
 	bne _02330D86
-	blx Wcm_CleanupAsync
+	blx WCM_CleanupAsync
 	cmp r0, #3
 	beq _02330DDE
 	ldr r0, _02330EF8 ; =ov02_023594D0
@@ -11946,7 +11946,7 @@ _02330D86:
 	ldr r0, [r2, #0x4c]
 	ldr r1, [r2, #0x28]
 	ldr r2, [r2, #0x58]
-	blx Wcm_ConnectAsync
+	blx WCM_ConnectAsync
 	cmp r0, #3
 	beq _02330DDE
 	ldr r0, _02330EF8 ; =ov02_023594D0
@@ -11998,7 +11998,7 @@ _02330DE6:
 	ldr r0, [r2, #0x44]
 	ldr r1, [r2, #0x48]
 	ldr r2, [r2, #0x60]
-	blx Wcm_SearchAsync
+	blx WCM_SearchAsync
 	cmp r0, #3
 	beq _02330EF6
 	ldr r0, _02330EF8 ; =ov02_023594D0
@@ -12015,7 +12015,7 @@ _02330DE6:
 _02330E0E:
 	cmp r0, #2
 	bne _02330E30
-	blx Wcm_CleanupAsync
+	blx WCM_CleanupAsync
 	cmp r0, #3
 	beq _02330EF6
 	ldr r0, _02330EF8 ; =ov02_023594D0
@@ -12035,7 +12035,7 @@ _02330E30:
 	ldr r0, [r2, #0x4c]
 	ldr r1, [r2, #0x28]
 	ldr r2, [r2, #0x58]
-	blx Wcm_ConnectAsync
+	blx WCM_ConnectAsync
 	cmp r0, #3
 	beq _02330EF6
 	ldr r0, _02330EF8 ; =ov02_023594D0
@@ -12075,7 +12075,7 @@ _02330E76:
 	ldr r0, [r0, #0x2c]
 	cmp r0, #2
 	bne _02330EF6
-	blx Wcm_Finish
+	blx WCM_Finish
 	ldr r0, _02330EF8 ; =ov02_023594D0
 	mov r1, #0
 	str r1, [r0, #0x2c]
@@ -12169,13 +12169,13 @@ _02330F28:
 	mov r0, #0
 	add r1, r0, #0
 	add r2, r0, #0
-	blx Wcm_SearchAsync
+	blx WCM_SearchAsync
 	cmp r0, #3
 	beq _02330F5A
 	mov r0, #0
 	pop {r3, pc}
 _02330F3A:
-	blx Wcm_DisconnectAsync
+	blx WCM_DisconnectAsync
 	cmp r0, #3
 	beq _02330F5A
 	mov r0, #0
@@ -12183,7 +12183,7 @@ _02330F3A:
 _02330F46:
 	ldr r0, [r1, #8]
 	ldr r1, _02330F64 ; =ov02_02330BF5
-	blx Wcm_StartupAsync
+	blx WCM_StartupAsync
 	cmp r0, #3
 	beq _02330F5A
 	mov r0, #0
@@ -12205,8 +12205,8 @@ Apc_GetApList__02331794: ; 0x02330F68
 	add r5, r0, #0
 	mov r0, #1
 	add r7, r1, #0
-	blx Wcm_LockApList
-	blx Wcm_CountApList
+	blx WCM_LockApList
+	blx WCM_CountApList
 	add r6, r0, #0
 	cmp r6, #0
 	ble _02330FA0
@@ -12218,7 +12218,7 @@ _02330F84:
 	bge _02330FA0
 	lsl r0, r4, #0x10
 	lsr r0, r0, #0x10
-	blx Wcm_PointApList
+	blx WCM_PointApList
 	add r1, r5, #0
 	mov r2, #0xc0
 	bl MIi_CpuCopy32
@@ -12228,7 +12228,7 @@ _02330F84:
 	blt _02330F84
 _02330FA0:
 	mov r0, #0
-	blx Wcm_LockApList
+	blx WCM_LockApList
 	add r0, r6, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
@@ -12317,7 +12317,7 @@ _02331036:
 	ldr r1, [r2, #0x48]
 	ldr r0, _02331084 ; =ov02_02359988
 	ldr r2, [r2, #0x60]
-	blx Wcm_SearchAsync
+	blx WCM_SearchAsync
 	cmp r0, #3
 	bne _02331074
 	ldr r0, _02331080 ; =ov02_023594D0
@@ -12360,7 +12360,7 @@ Apc_SearchEnd__023318C0: ; 0x02331094
 	ldr r0, [r0, #0x2c]
 	cmp r0, #7
 	bne _023310BC
-	blx Wcm_DisconnectAsync
+	blx WCM_DisconnectAsync
 	cmp r0, #3
 	bne _023310BC
 	ldr r0, _023310C8 ; =ov02_023594D0
@@ -12388,7 +12388,7 @@ Apc_End__023318F8: ; 0x023310CC
 	ldr r0, [r0, #0x2c]
 	cmp r0, #3
 	bne _023310FE
-	blx Wcm_CleanupAsync
+	blx WCM_CleanupAsync
 	cmp r0, #3
 	beq _023310EE
 	add r0, r4, #0
@@ -12469,7 +12469,7 @@ _02331174:
 	ldr r0, [r2, #0x4c]
 	ldr r1, [r2, #0x28]
 	ldr r2, [r2, #0x58]
-	blx Wcm_ConnectAsync
+	blx WCM_ConnectAsync
 	cmp r0, #3
 	bne _0233119A
 	ldr r0, _023311A4 ; =ov02_023594D0
@@ -12535,7 +12535,7 @@ Apc_Init__023319D4: ; 0x023311A8
 	sub r3, #0x1f
 	ldr r0, [r2, #0x3c]
 	add r1, r3, #0
-	blx Wcm_Init
+	blx WCM_Init
 	cmp r0, #0
 	beq _02331216
 	add r0, r4, #0
@@ -12553,7 +12553,7 @@ _0233121C:
 	bne _0233124A
 	ldr r0, [r0, #8]
 	ldr r1, _02331260 ; =ov02_02330BF5
-	blx Wcm_StartupAsync
+	blx WCM_StartupAsync
 	cmp r0, #3
 	beq _0233123A
 	add r0, r4, #0
@@ -13673,9 +13673,9 @@ SendBroadcast: ; 0x02331A60
 	ldr r1, _02331A98 ; =0x000001E6
 	add r4, r2, #0
 	strh r1, [r0, #6]
-	blx Socl_GetHostID
+	blx SOCL_GetHostID
 	add r1, sp, #4
-	blx Soc_U32to4U8
+	blx SOC_U32to4U8
 	add r0, r5, #0
 	add r1, sp, #8
 	add r2, sp, #4
@@ -24230,7 +24230,7 @@ Dwc_StartUtility: ; 0x023388B4
 	bl Dwc_Auth_GetCustomNas
 	mov r6, r0
 	ldr r0, _02338954 ; =ov02_023534FC
-	bl Dwc_Auth_SetCustomNas
+	bl DWC_Auth_SetCustomNas
 	ldr r0, _02338950 ; =ov02_0235AA6C
 	mov r1, #0
 	strb r1, [r0, #1]
@@ -24255,7 +24255,7 @@ _02338910:
 	beq _02338910
 	bl Main_ProcEnd
 	mov r0, r6
-	bl Dwc_Auth_SetCustomNas
+	bl DWC_Auth_SetCustomNas
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
@@ -24351,7 +24351,7 @@ _02338A20:
 	mov r1, #0x20
 	bl Dwci_HeaplAllocEx
 	str r0, [sp]
-	bl Dwc_BM_Init
+	bl DWC_BM_Init
 	add r0, sp, #0
 	bl Dwci_HeaplFree
 	ldmia sp!, {r3, pc}
@@ -26536,7 +26536,7 @@ SceneOptInfo_DrawInfo: ; 0x0233A508
 	mov r3, #0xf0
 	bl Dwci_FntlDrawRect
 	add r0, sp, #0x68
-	bl Dwci_BM_GetWiFiInfo
+	bl DWCi_BM_GetWiFiInfo
 	ldr sl, [sp, #0x6c]
 	ldr r8, [sp, #0x68]
 	cmp sl, #0
@@ -26908,7 +26908,7 @@ _0233AA0C:
 	bl Dwci_ArclReadEx
 	mov r8, r0
 	add r0, sp, #0
-	bl Dwci_BM_GetWiFiInfo
+	bl DWCi_BM_GetWiFiInfo
 	ldr r0, [sp, #4]
 	ldr r1, [sp]
 	cmp r0, #0
@@ -27133,7 +27133,7 @@ _0233AD50:
 	b _0233ADB8
 _0233AD5C:
 	add r0, sp, #0
-	bl Dwci_BM_GetWiFiInfo
+	bl DWCi_BM_GetWiFiInfo
 	ldr r0, _0233ADC8 ; =ov02_0235AAA8
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -33304,7 +33304,7 @@ _0233FBD4:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, pc}
 _0233FBFC:
 	add r0, sp, #0
-	bl Dwc_BackuplCheckAddress
+	bl DWC_BACKUPlCheckAddress
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -34890,7 +34890,7 @@ _0234116C:
 	bl Dwci_SettignlGet
 	mov r4, r0
 	add r0, r4, #0xf0
-	bl Dwci_BackuplConvMaskCidr
+	bl DWCi_BACKUPlConvMaskCidr
 	strb r0, [r4, #0xd0]
 	ldrb r0, [r4, #0xf5]
 	cmp r0, #0
@@ -36455,11 +36455,11 @@ SceneSetList_IsCorrect: ; 0x02342698
 	cmp r0, #0
 	bne _023426E4
 	add r0, r4, #0xc8
-	bl Dwc_BackuplCheckAddress
+	bl DWC_BACKUPlCheckAddress
 	cmp r0, #0
 	bne _023426E4
 	add r0, r4, #0xcc
-	bl Dwc_BackuplCheckAddress
+	bl DWC_BACKUPlCheckAddress
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqia sp!, {r4, pc}
@@ -36468,12 +36468,12 @@ _023426E4:
 	cmp r0, #0
 	bne _02342730
 	add r0, r4, #0xc0
-	bl Dwc_BackuplCheckAddress
+	bl DWC_BACKUPlCheckAddress
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqia sp!, {r4, pc}
 	add r0, r4, #0xc4
-	bl Dwc_BackuplCheckAddress
+	bl DWC_BACKUPlCheckAddress
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqia sp!, {r4, pc}
@@ -40036,7 +40036,7 @@ SceneSetTest_InitAc: ; 0x023453DC
 	addne r0, r0, #1
 	strneb r0, [sp, #0xe]
 	add r0, sp, #4
-	bl Dwc_AC_Create
+	bl DWC_AC_Create
 	ldr r1, _02345474 ; =ov02_0235AB1C
 	cmp r0, #0
 	str r0, [r1, #4]
@@ -40046,7 +40046,7 @@ SceneSetTest_InitAc: ; 0x023453DC
 	bne _02345454
 	ldrb r0, [r4, #0xf4]
 	mov r1, r4
-	bl Dwci_AC_InsertApInfo
+	bl DWCi_AC_InsertApInfo
 _02345454:
 	mov r0, #0
 	ldr r1, _02345478 ; =SceneSetTest_TaskAc
@@ -40174,15 +40174,15 @@ SceneSetTest_EndScene2: ; 0x02345588
 	ldr r0, [r1, #4]
 	cmp r0, #0
 	beq _023455B0
-	bl Dwc_AC_Destroy
+	bl DWC_AC_Destroy
 	cmp r0, #0
 	ldmeqia sp!, {r4, pc}
 _023455B0:
-	bl Dwci_BackuplGetWifi
+	bl DWCi_BACKUPlGetWifi
 	add r1, r4, #0xf0
 	mov r2, #0xe
 	bl MI_CpuCopy8
-	bl Dwci_BackuplGetWifi
+	bl DWCi_BACKUPlGetWifi
 	add r1, r4, #0x1f0
 	mov r2, #0xe
 	bl MI_CpuCopy8
@@ -40221,7 +40221,7 @@ SceneSetTest_TaskAc: ; 0x0234562C
 	ldr r0, [r1, #4]
 	cmp r0, #0
 	beq _02345650
-	bl InitWfc
+	bl DWC_AC_Process
 	movs r5, r0
 	ldmeqia sp!, {r3, r4, r5, pc}
 _02345650:
@@ -40242,7 +40242,7 @@ _02345684:
 	cmp r0, #0
 	ldreq r0, _023456C8 ; =0xFFFF3BE9
 	beq _02345694
-	bl Dwc_AC_GetStatus
+	bl DWC_AC_GetStatus
 _02345694:
 	mvn r1, #9
 	cmp r0, r1
@@ -42708,7 +42708,7 @@ Dwci_SettignlInit: ; 0x023474C0
 	bl MATHi_CRC16InitTableRev
 	ldr r0, _023474FC ; =ov02_0235AB48
 	ldr r0, [r0]
-	bl Dwci_BackuplRead
+	bl DWCi_BACKUPlRead
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023474F8: .word 0x000006F8
@@ -43146,7 +43146,7 @@ _023479FC:
 	ldrb r0, [r4, #0xd0]
 	ldr r1, [r1]
 	add r1, r1, #0x4f0
-	bl Dwci_BackuplConvMaskAddr
+	bl DWCi_BACKUPlConvMaskAddr
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _02347A14: .word ov02_0235AB48
@@ -43195,7 +43195,7 @@ _02347A94:
 	mov r2, #4
 	bl MI_CpuCopy8
 	add r0, r4, #0xf0
-	bl Dwci_BackuplConvMaskCidr
+	bl DWCi_BACKUPlConvMaskCidr
 _02347AB8:
 	strb r0, [r5, #0xd0]
 	ldrb r0, [r4, #0xf6]
@@ -43422,7 +43422,7 @@ _02347D90:
 	add r0, sp, #0
 	bl Dwci_Auth_GetNewWiFiInfo
 	add r0, sp, #0
-	bl Dwci_BackuplConvWifiInfo
+	bl DWCi_BACKUPlConvWifiInfo
 	mov r8, #0
 	ldr r4, _02347E14 ; =ov02_0235AB48
 	mov r6, r0
@@ -43542,7 +43542,7 @@ _02347F38:
 	add r1, sp, #4
 	ldr r0, [r0]
 	str r2, [sp]
-	bl Dwci_BackuplWritePage
+	bl DWCi_BACKUPlWritePage
 	add r0, sp, #0
 	bl Dwci_HeaplFree
 	add sp, sp, #0x14
@@ -48298,7 +48298,7 @@ Dwci_MovInit: ; 0x0234BD34
 	ldr r0, [r0]
 	add r0, r0, #0x24c
 	add r0, r0, #0x400
-	bl Dwci_BackuplRead
+	bl DWCi_BACKUPlRead
 	bl OS_GetTick
 	bl Dwci_SettinglGetMemMap
 	ldr r1, _0234BE20 ; =ov02_0235AB6C

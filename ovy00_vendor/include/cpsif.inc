@@ -1,0 +1,16 @@
+#pragma once
+.public HardwareInterrupt
+.public MI_CpuCopy8
+.public OS_DisableInterrupts
+.public OS_InitMutex
+.public OS_LockMutex
+.public OS_RestoreInterrupts
+.public OS_SleepThread
+.public OS_UnlockMutex
+.public OS_WakeupThread
+.public WM_SetDCFData
+.public WCMi_GetSystemWork
+.public WCMi_ResetKeepAliveAlarm
+.public ov00_02326C50
+.public ov00_02326C54
+.public ov00_02326C5C

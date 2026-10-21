@@ -1,0 +1,14 @@
+#pragma once
+.public CPS_Resolve
+.public CPS_SocRegister
+.public CPS_SocUnRegister
+.public MI_CpuFill8
+.public OS_DisableInterrupts
+.public OS_GetProcMode
+.public OS_RestoreInterrupts
+.public OS_Sleep
+.public ov00_02318868
+.public ov00_023250C8
+.public ov00_023250D8
+.public ov00_023268C4
+.public ov00_023268C8

@@ -1,0 +1,13 @@
+#pragma once
+.public DWCi_AC_GetMemPtr
+.public DWCi_AC_GetPhase
+.public DWCi_AC_MakeSearchList
+.public DWCi_AC_SetError
+.public OS_GetTick
+.public WCM_EndSearchAsync
+.public WCM_GetPhase
+.public WCM_SearchAsync
+.public _ll_udiv
+.public ov00_02318158
+.public ov00_02318160
+.public ov00_0231819C

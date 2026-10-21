@@ -1,0 +1,12 @@
+#pragma once
+.public DC_InvalidateRange
+.public DC_StoreRange
+.public MI_CpuCopy8
+.public MI_CpuFill8
+.public WM_Init
+.public WMi_CheckIdle
+.public WMi_CheckStateEx
+.public WMi_GetSystemWork
+.public WMi_SendCommand
+.public WMi_SendCommandDirect
+.public WMi_SetCallbackTable

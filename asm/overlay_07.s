@@ -2406,7 +2406,7 @@ _0233E904:
 	cmp r0, #6
 	bne _0233E930
 	bl ov01_02338B08
-	bl ov00_022BD274
+	bl DWCi_Language
 	cmp r0, #0
 	movne r0, #0xa
 	strne r0, [r4]
@@ -4802,7 +4802,7 @@ _023405F8:
 	bl ov07_0233F6C8
 	cmp r0, #0x15
 	bne _023414B4
-	bl ov00_022BD274
+	bl DWCi_Language
 	cmp r0, #0
 	movne r0, #0x35
 	strne r0, [r4]
@@ -5276,7 +5276,7 @@ _02340C44:
 	movne r0, #0x1e
 	strne r0, [r4]
 	bne _023414B4
-	bl ov00_022BD274
+	bl DWCi_Language
 	cmp r0, #0
 	movne r0, #0x35
 	strne r0, [r4]

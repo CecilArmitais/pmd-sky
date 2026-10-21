@@ -1,6 +1,6 @@
 #include "overlay_00_0230E3E8.h"
 
-s32 Gt2GetConnectionState(struct unk_0230E3E8* c)
+s32 gt2GetConnectionState(struct unk_0230E3E8* c)
 {
     s32 state = c->field_0xC;
 
@@ -19,42 +19,42 @@ s32 Gt2GetConnectionState(struct unk_0230E3E8* c)
     return 3;
 }
 
-u32 Gt2GetRemoteIP(struct unk_0230E3E8* c)
+u32 gt2GetRemoteIP(struct unk_0230E3E8* c)
 {
     return c->field_0x0;
 }
 
-u16 Gt2GetRemotePort(struct unk_0230E3E8* c)
+u16 gt2GetRemotePort(struct unk_0230E3E8* c)
 {
     return c->field_0x4;
 }
 
-u32 Gt2GetLocalIP(struct unk_0230E420* s)
+u32 gt2GetLocalIP(struct unk_0230E420* s)
 {
     return s->field_0x4;
 }
 
-u16 Gt2GetLocalPort(struct unk_0230E420* s)
+u16 gt2GetLocalPort(struct unk_0230E420* s)
 {
     return s->field_0x8;
 }
 
-u32 Gt2GetOutgoingBufferSize(struct unk_0230E3E8* c)
+u32 gt2GetOutgoingBufferSize(struct unk_0230E3E8* c)
 {
     return c->field_0x54;
 }
 
-u32 Gt2GetOutgoingBufferFreeSpace(struct unk_0230E3E8* c)
+u32 gt2GetOutgoingBufferFreeSpace(struct unk_0230E3E8* c)
 {
     return c->field_0x54 - c->field_0x58;
 }
 
-s32 Gt2GetSocketSocket(struct unk_0230E420* s)
+s32 gt2GetSocketSOCKET(struct unk_0230E420* s)
 {
     return s->field_0x0;
 }
 
-void Gt2SetUnrecognizedMessageCallback(struct unk_0230E3E8* c, void *callback)
+void gt2SetUnrecognizedMessageCallback(struct unk_0230E3E8* c, void *callback)
 {
     c->field_0x30 = callback;
 }

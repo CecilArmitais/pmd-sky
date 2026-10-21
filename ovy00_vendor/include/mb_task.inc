@@ -1,0 +1,11 @@
+#pragma once
+.public MI_CpuFill8
+.public OS_CreateThread
+.public OS_DisableInterrupts
+.public OS_ExitThread
+.public OS_GetThreadPriority
+.public OS_RestoreInterrupts
+.public OS_SetThreadPriority
+.public OS_SleepThread
+.public OS_WakeupThreadDirect
+.public ov00_02325060

@@ -1,0 +1,10 @@
+#pragma once
+.public DGT_Hash1GetDigest_R
+.public DGT_Hash1Reset
+.public DGT_Hash1SetSource
+.public MI_CpuCopy8
+.public MI_CpuFill8
+.public _ll_udiv
+.public memmove
+.public ov00_0232508C
+.public ov00_023250B8

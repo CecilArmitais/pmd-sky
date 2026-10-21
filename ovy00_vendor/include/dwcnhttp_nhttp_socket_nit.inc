@@ -1,0 +1,12 @@
+#pragma once
+.public CPS_SslAddRandomSeed
+.public OS_GetLowEntropyData
+.public OS_Sleep
+.public SOC_Close
+.public SOC_Connect
+.public SOC_Recv
+.public SOC_Send
+.public SOC_Socket
+.public SOC_Shutdown
+.public SOCL_EnableSsl
+.public ov00_02328320

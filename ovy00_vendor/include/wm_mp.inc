@@ -1,0 +1,12 @@
+#pragma once
+.public DC_InvalidateRange
+.public DC_StoreRange
+.public MIi_CpuClear32
+.public MIi_CpuCopy32
+.public WM_GetMPReceiveBufferSize
+.public WM_GetMPSendBufferSize
+.public WMi_CheckStateEx
+.public WMi_GetSystemWork
+.public WMi_SendCommand
+.public WMi_SendCommandDirect
+.public WMi_SetCallbackTable

@@ -1,0 +1,13 @@
+#pragma once
+.public DWC_Netcheck_Abort
+.public DWC_Netcheck_Destroy
+.public DWCi_AC_SetError
+.public SOCL_CalmDown
+.public WCM_CleanupAsync
+.public WCM_DisconnectAsync
+.public WCM_EndSearchAsync
+.public WCM_Finish
+.public WCM_GetPhase
+.public WCM_TerminateAsync
+.public ov00_022CF7E8
+.public ov00_02318868

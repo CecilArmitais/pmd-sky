@@ -30,7 +30,7 @@
 .public ov00_022BD1D4
 .public ov00_022BD21C
 .public ov00_022BD264
-.public ov00_022BD274
+.public DWCi_Language
 .public ov00_022BD2C0
 .public ov00_022BD3F4
 .public ov00_022BD480
@@ -53,7 +53,7 @@
 .public ov00_022BDA68
 .public ov00_022BDA74
 .public ov00_022BDA94
-.public ov00_022BDACC
+.public NNSi_GetLockedChannel
 .public ov00_022BDADC
 .public ov00_022BDB04
 .public ov00_022BDB38

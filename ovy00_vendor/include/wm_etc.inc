@@ -1,0 +1,10 @@
+#pragma once
+.public DC_StoreRange
+.public MIi_CpuCopy16
+.public WMi_CheckIdle
+.public WMi_CheckStateEx
+.public WMi_GetSystemWork
+.public WMi_SendCommand
+.public WMi_SendCommandDirect
+.public WMi_SetCallbackTable
+.public ov00_0231EDE0

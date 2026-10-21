@@ -1,0 +1,13 @@
+#pragma once
+.public MATH_CountPopulation
+.public MIi_CpuClear16
+.public MIi_CpuClearFast
+.public MIi_CpuCopy16
+.public OS_DisableInterrupts
+.public OS_RestoreInterrupts
+.public WM_GetAID
+.public WM_GetConnectedAIDs
+.public WM_SetMPDataToPortEx
+.public WM_SetPortCallback
+.public WMi_CheckStateEx
+.public WMi_GetSystemWork

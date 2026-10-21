@@ -1,0 +1,9 @@
+#pragma once
+.public NHTTPi_compareTokenN_HdrRecvBuf
+.public NHTTPi_findNextLineHdrRecvBuf
+.public NHTTPi_loadFromHdrRecvBuf
+.public NHTTPi_skipSpaceHdrRecvBuf
+.public NHTTPi_strcmp
+.public ov00_0231A620
+.public ov00_02327948
+.public ov00_0232794C

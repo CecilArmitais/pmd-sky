@@ -1,0 +1,11 @@
+#pragma once
+.public DWC_Alloc
+.public DWC_Free
+.public DWCi_IsError
+.public DWCi_SetError
+.public ghttpCancelRequest
+.public GHttpGetExA
+.public ghttpCleanup
+.public ghttpStartup
+.public ghttpThink
+.public ov00_023276CC

@@ -627,7 +627,6 @@ Overlay OVY_0
 	Object ovy00_vendor/ssl_md5.o
 	Object ovy00_vendor/ssl_sha1.o
 	Object ovy00_vendor/ssl_arc4.o
-	Object ovy00_vendor/overlay_00_022D3C00.o
 	Object ovy00_vendor/ssl_biginteger.o
 	Object ovy00_vendor/dummy_md5.o
 	Object ovy00_vendor/system.o
@@ -711,8 +710,6 @@ Overlay OVY_0
 	Object ovy00_vendor/overlay_00_022F5AC8.o
 	Object ovy00_vendor/available.o
 	Object ovy00_vendor/overlay_00_022F5DA8.o
-	Object ovy00_vendor/overlay_00_022F614C.o
-	Object ovy00_vendor/overlay_00_022F617C.o
 	Object ovy00_vendor/ghttpBuffer.o
 	Object ovy00_vendor/overlay_00_022F9284.o
 	Object ovy00_vendor/ghttpConnection.o

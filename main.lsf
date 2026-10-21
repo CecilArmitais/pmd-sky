@@ -610,7 +610,7 @@ Overlay OVY_0
 	Object ovy00_vendor/mb_block.o
 	Object ovy00_vendor/network.o
 	Object ovy00_vendor/socl_startup.o
-	Object ovy00_vendor/overlay_00_022CD004.o
+	Object ovy00_vendor/socl_command.o
 	Object ovy00_vendor/socl_create.o
 	Object ovy00_vendor/socl_bind.o
 	Object ovy00_vendor/socl_read.o
@@ -640,7 +640,7 @@ Overlay OVY_0
 	Object ovy00_vendor/dwcac_beacon.o
 	Object ovy00_vendor/dwcac_callback.o
 	Object ovy00_vendor/dwcac_connect.o
-	Object ovy00_vendor/overlay_00_022D8A80.o
+	Object ovy00_vendor/dwcac_close.o
 	Object ovy00_vendor/dwcac_error.o
 	Object ovy00_vendor/dwcac_makelist.o
 	Object ovy00_vendor/dwcac_retry.o
@@ -654,7 +654,7 @@ Overlay OVY_0
 	Object lib/src/overlay_00_022DB1A4.o
 	Object ovy00_vendor/dwc_account.o
 	Object ovy00_vendor/dwcauth_dwc_auth.o
-	Object ovy00_vendor/overlay_00_022DCAB8.o
+	Object ovy00_vendor/dwcauth_dwc_cal.o
 	Object ovy00_vendor/dwcauth_dwc_http.o
 	Object ovy00_vendor/dwcauth_dwc_netcheck.o
 	Object ovy00_vendor/dwcauth_dwc_nastime.o
@@ -666,9 +666,9 @@ Overlay OVY_0
 	Object ovy00_vendor/dwc_nasfunc.o
 	Object ovy00_vendor/dwc_nd.o
 	Object ovy00_vendor/dwc_common.o
-	Object ovy00_vendor/overlay_00_022E1690.o
+	Object ovy00_vendor/dwc_main.o
 	Object ovy00_vendor/dwc_login.o
-	Object ovy00_vendor/overlay_00_022E354C.o
+	Object ovy00_vendor/dwc_friend.o
 	Object ovy00_vendor/dwc_match.o
 	Object ovy00_vendor/udp_buffer.o
 	Object ovy00_vendor/overlay_00_022EC1FC.o
@@ -681,7 +681,8 @@ Overlay OVY_0
 	Object ovy00_vendor/dwcnd_dwci_nd_base64.o
 	Object ovy00_vendor/dwcnd_dwci_nd_bgnend.o
 	Object ovy00_vendor/dwcnd_dwci_nd_cancel.o
-	Object ovy00_vendor/overlay_00_022EFED8.o
+	Object ovy00_vendor/dwcnd_dwci_nd_dwc_nitr.o
+	Object ovy00_vendor/dwcnd_dwci_nd_fileapi.o
 	Object ovy00_vendor/dwcnd_dwci_nd_filecoun.o
 	Object ovy00_vendor/dwcnd_dwci_nd_fileget.o
 	Object ovy00_vendor/dwcnd_dwci_nd_filelist.o

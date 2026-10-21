@@ -1,5 +1,5 @@
 	.include "asm/macros.inc"
-	.include "include/overlay_00_022E1690.inc"
+	.include "include/dwc_main.inc"
 
 	.text
 

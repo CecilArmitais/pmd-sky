@@ -1,5 +1,5 @@
 	.include "asm/macros.inc"
-	.include "include/overlay_00_022CD004.inc"
+	.include "include/socl_command.inc"
 
 	.text
 

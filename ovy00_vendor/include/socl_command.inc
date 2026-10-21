@@ -7,6 +7,6 @@
 .public OS_ReceiveMessage
 .public OS_RestoreInterrupts
 .public OS_SendMessage
-.public ov00_02318868
+.public SOCLiConfigPtr
 .public ov00_02326900
 .public ov00_02326904

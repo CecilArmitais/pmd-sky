@@ -417,7 +417,7 @@ SOCLi_GetOptimumSendBufLen: ; 0x022CE688
 	ldrneh r2, [r5, #0x2c]
 	cmpne r2, #0
 	beq _022CE6DC
-	ldr r1, _022CE728 ; =ov00_023268D0
+	ldr r1, _022CE728 ; =SOCLiCPSConfig
 	cmp r3, r2
 	ldr r1, [r1, #0x24]
 	movgt r3, r2
@@ -426,12 +426,12 @@ SOCLi_GetOptimumSendBufLen: ; 0x022CE688
 	mov r5, r3, lsl #1
 	b _022CE6F8
 _022CE6DC:
-	ldr r1, _022CE728 ; =ov00_023268D0
+	ldr r1, _022CE728 ; =SOCLiCPSConfig
 	ldr r1, [r1, #0x24]
 	mov r5, r1, lsl #1
 	b _022CE6F8
 _022CE6EC:
-	ldr r1, _022CE728 ; =ov00_023268D0
+	ldr r1, _022CE728 ; =SOCLiCPSConfig
 	ldr r1, [r1, #0x24]
 	mov r5, r1, lsl #1
 _022CE6F8:
@@ -449,7 +449,7 @@ _022CE71C:
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _022CE724: .word OSi_ThreadInfo
-_022CE728: .word ov00_023268D0
+_022CE728: .word SOCLiCPSConfig
 	arm_func_end SOCLi_GetOptimumSendBufLen
 
 	arm_func_start SOCLi_MemCpy

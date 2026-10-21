@@ -7,8 +7,8 @@
 .public OS_GetProcMode
 .public OS_RestoreInterrupts
 .public OS_Sleep
-.public ov00_02318868
-.public ov00_023250C8
-.public ov00_023250D8
-.public ov00_023268C4
-.public ov00_023268C8
+.public SOCLiConfigPtr
+.public CPSMyIp
+.public CPSDnsIp
+.public SOCLiRequestedIP
+.public SOCLiDhcpState

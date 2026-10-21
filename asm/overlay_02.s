@@ -9737,7 +9737,7 @@ _0232FD98:
 	.align 2, 0
 _0232FD9C: .word ov02_02352F64
 _0232FDA0: .word ov02_02352F6C
-_0232FDA4: .word ov00_023250C8
+_0232FDA4: .word CPSMyIp
 	thumb_func_end Aoss_SetIpAddr
 
 	thumb_func_start Aoss_Disconnect

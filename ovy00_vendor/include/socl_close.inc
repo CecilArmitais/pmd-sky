@@ -21,5 +21,5 @@
 .public SOCLi_SocketRegisterTrash
 .public SOCLi_SocketUnregister
 .public SOCLi_SocketUnregisterTrash
-.public ov00_02318868
-.public ov00_02326930
+.public SOCLiConfigPtr
+.public SOCLiSocketListTrash

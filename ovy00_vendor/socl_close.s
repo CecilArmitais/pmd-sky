@@ -149,7 +149,7 @@ _022CEA80:
 	ldr r0, [r0, #0x104]
 	cmp r0, #0
 	beq _022CEAB8
-	ldr r5, _022CEB38 ; =ov00_02318868
+	ldr r5, _022CEB38 ; =SOCLiConfigPtr
 _022CEA9C:
 	ldr r1, [r5]
 	ldr r6, [r0]
@@ -185,7 +185,7 @@ _022CEB00:
 	bl SOCLi_SocketUnregister
 	mov r0, r4
 	bl SOCLi_SocketUnregisterTrash
-	ldr r1, _022CEB38 ; =ov00_02318868
+	ldr r1, _022CEB38 ; =SOCLiConfigPtr
 	mov r0, r4
 	ldr r1, [r1]
 	ldr r1, [r1, #0x1c]
@@ -194,7 +194,7 @@ _022CEB00:
 	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
-_022CEB38: .word ov00_02318868
+_022CEB38: .word SOCLiConfigPtr
 	arm_func_end SOCLi_CleanupSocket
 
 	arm_func_start SOCLi_FreeCommandPipe
@@ -249,7 +249,7 @@ _022CEBC8:
 SOCLi_TrashSocket: ; 0x022CEBDC
 	stmdb sp!, {r3, r4, r5, lr}
 	bl OS_DisableInterrupts
-	ldr r4, _022CEC14 ; =ov00_02326930
+	ldr r4, _022CEC14 ; =SOCLiSocketListTrash
 	mov r5, r0
 	ldr r0, [r4]
 	cmp r0, #0
@@ -264,6 +264,6 @@ _022CEC08:
 	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_022CEC14: .word ov00_02326930
+_022CEC14: .word SOCLiSocketListTrash
 	arm_func_end SOCLi_TrashSocket
 

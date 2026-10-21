@@ -16,4 +16,4 @@
 .public SOCLi_CreateCommandPacket
 .public SOCLi_ExecCommandPacketInSendPipe
 .public _s32_div_f
-.public ov00_023268D0
+.public SOCLiCPSConfig

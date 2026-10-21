@@ -97,7 +97,7 @@ _022D8B90:
 	arm_func_start CloseSocket
 CloseSocket: ; 0x022D8B98
 	stmdb sp!, {r3, lr}
-	ldr r0, _022D8BDC ; =ov00_02318868
+	ldr r0, _022D8BDC ; =SOCLiConfigPtr
 	ldr r0, [r0]
 	cmp r0, #0
 	moveq r0, #1
@@ -114,6 +114,6 @@ CloseSocket: ; 0x022D8B98
 	movne r0, #0
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_022D8BDC: .word ov00_02318868
+_022D8BDC: .word SOCLiConfigPtr
 	arm_func_end CloseSocket
 

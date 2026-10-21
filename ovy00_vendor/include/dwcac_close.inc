@@ -10,4 +10,4 @@
 .public WCM_Finish
 .public WCM_GetPhase
 .public WCM_TerminateAsync
-.public ov00_02318868
+.public SOCLiConfigPtr

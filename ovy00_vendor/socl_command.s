@@ -9,7 +9,7 @@ SOCLi_StartupCommandPacketQueue: ; 0x022CD004
 	mov r4, r0
 	mov r0, #0x2c
 	mul r1, r4, r0
-	ldr r0, _022CD08C ; =ov00_02318868
+	ldr r0, _022CD08C ; =SOCLiConfigPtr
 	mov r2, r4, lsl #2
 	add r2, r2, #3
 	ldr r0, [r0]
@@ -42,7 +42,7 @@ _022CD07C:
 	str r6, [r1]
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
-_022CD08C: .word ov00_02318868
+_022CD08C: .word SOCLiConfigPtr
 _022CD090: .word ov00_02326904
 _022CD094: .word ov00_02326900
 	arm_func_end SOCLi_StartupCommandPacketQueue
@@ -56,7 +56,7 @@ SOCLi_CleanupCommandPacketQueue: ; 0x022CD098
 	cmp r2, r1
 	mvnlt r0, #0
 	ldmltia sp!, {r3, pc}
-	ldr r1, _022CD0DC ; =ov00_02318868
+	ldr r1, _022CD0DC ; =SOCLiConfigPtr
 	ldr r0, [r0]
 	ldr r1, [r1]
 	ldr r1, [r1, #0x1c]
@@ -67,7 +67,7 @@ SOCLi_CleanupCommandPacketQueue: ; 0x022CD098
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022CD0D8: .word ov00_02326900
-_022CD0DC: .word ov00_02318868
+_022CD0DC: .word SOCLiConfigPtr
 	arm_func_end SOCLi_CleanupCommandPacketQueue
 
 	arm_func_start SOCLi_AllocCommandPacket

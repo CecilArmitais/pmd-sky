@@ -69,7 +69,7 @@ SOCLi_StartupSocket: ; 0x022CD3E8
 	bl SOCLi_GetSizeSocket
 	mov r4, r0
 	bl OS_DisableInterrupts
-	ldr r1, _022CD44C ; =ov00_02318868
+	ldr r1, _022CD44C ; =SOCLiConfigPtr
 	mov r6, r0
 	ldr r1, [r1]
 	mov r0, r4
@@ -91,7 +91,7 @@ _022CD43C:
 	mov r0, r5
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_022CD44C: .word ov00_02318868
+_022CD44C: .word SOCLiConfigPtr
 	arm_func_end SOCLi_StartupSocket
 
 	arm_func_start SOCLi_GetSizeSocket
@@ -206,7 +206,7 @@ _022CD578:
 	str r1, [r7, #0x104]
 	b _022CD5E8
 _022CD5D8:
-	ldr r0, _022CD5F0 ; =ov00_023268CC
+	ldr r0, _022CD5F0 ; =SOCLiUDPSendSocket
 	ldr r0, [r0]
 	ldr r0, [r0, #0x68]
 	str r0, [r6, #0x68]
@@ -214,7 +214,7 @@ _022CD5E8:
 	mov r0, r4
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_022CD5F0: .word ov00_023268CC
+_022CD5F0: .word SOCLiUDPSendSocket
 	arm_func_end SOCLi_InitSocket
 
 	arm_func_start SOCLi_InitSocketBuffer

@@ -11,7 +11,7 @@ SOCL_Resolve: ; 0x022CEDE0
 	addeq sp, sp, #0x64
 	moveq r0, #0
 	ldmeqia sp!, {r4, r5, pc}
-	ldr r1, _022CEE84 ; =ov00_02318868
+	ldr r1, _022CEE84 ; =SOCLiConfigPtr
 	mov r0, #0xfd0
 	ldr r1, [r1]
 	ldr r1, [r1, #0x18]
@@ -38,7 +38,7 @@ SOCL_Resolve: ; 0x022CEDE0
 	bl CPS_Resolve
 	mov r5, r0
 	bl CPS_SocUnRegister
-	ldr r1, _022CEE84 ; =ov00_02318868
+	ldr r1, _022CEE84 ; =SOCLiConfigPtr
 	mov r0, r4
 	ldr r1, [r1]
 	ldr r1, [r1, #0x1c]
@@ -47,7 +47,7 @@ SOCL_Resolve: ; 0x022CEDE0
 	add sp, sp, #0x64
 	ldmia sp!, {r4, r5, pc}
 	.align 2, 0
-_022CEE84: .word ov00_02318868
+_022CEE84: .word SOCLiConfigPtr
 _022CEE88: .word 0x00000B68
 _022CEE8C: .word 0x00000466
 	arm_func_end SOCL_Resolve
@@ -57,7 +57,7 @@ SOCL_InetAtoH: ; 0x022CEE90
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r4, r0
 	bl OS_DisableInterrupts
-	ldr r1, _022CEED8 ; =ov00_023250D8
+	ldr r1, _022CEED8 ; =CPSDnsIp
 	mov r5, r0
 	ldmia r1, {r6, r7}
 	mov r2, #0
@@ -65,7 +65,7 @@ SOCL_InetAtoH: ; 0x022CEE90
 	mov r0, r4
 	str r2, [r1, #4]
 	bl CPS_Resolve
-	ldr r1, _022CEED8 ; =ov00_023250D8
+	ldr r1, _022CEED8 ; =CPSDnsIp
 	mov r4, r0
 	mov r0, r5
 	stmia r1, {r6, r7}
@@ -73,7 +73,7 @@ SOCL_InetAtoH: ; 0x022CEE90
 	mov r0, r4
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_022CEED8: .word ov00_023250D8
+_022CEED8: .word CPSDnsIp
 	arm_func_end SOCL_InetAtoH
 
 	arm_func_start SOCL_SetResolver
@@ -85,23 +85,23 @@ SOCL_SetResolver: ; 0x022CEEDC
 	cmp r0, #0
 	mvneq r0, #0x26
 	ldmeqia sp!, {r3, r4, r5, pc}
-	ldr r1, _022CEF0C ; =ov00_023250D8
+	ldr r1, _022CEF0C ; =CPSDnsIp
 	mov r0, #0
 	str r5, [r1]
 	str r4, [r1, #4]
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_022CEF0C: .word ov00_023250D8
+_022CEF0C: .word CPSDnsIp
 	arm_func_end SOCL_SetResolver
 
 	arm_func_start SOCL_GetHostID
 SOCL_GetHostID: ; 0x022CEF10
 	stmdb sp!, {r3, lr}
-	ldr r0, _022CEF6C ; =ov00_023250C8
+	ldr r0, _022CEF6C ; =CPSMyIp
 	ldr r2, [r0]
 	cmp r2, #0
 	bne _022CEF50
-	ldr r0, _022CEF70 ; =ov00_023268C8
+	ldr r0, _022CEF70 ; =SOCLiDhcpState
 	ldr r0, [r0]
 	and r0, r0, #3
 	cmp r0, #1
@@ -113,17 +113,17 @@ SOCL_GetHostID: ; 0x022CEF10
 	bl OS_Sleep
 	b _022CEF60
 _022CEF50:
-	ldr r0, _022CEF74 ; =ov00_023268C4
+	ldr r0, _022CEF74 ; =SOCLiRequestedIP
 	ldr r1, [r0]
 	cmp r1, #0
 	streq r2, [r0]
 _022CEF60:
-	ldr r0, _022CEF6C ; =ov00_023250C8
+	ldr r0, _022CEF6C ; =CPSMyIp
 	ldr r0, [r0]
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_022CEF6C: .word ov00_023250C8
-_022CEF70: .word ov00_023268C8
-_022CEF74: .word ov00_023268C4
+_022CEF6C: .word CPSMyIp
+_022CEF70: .word SOCLiDhcpState
+_022CEF74: .word SOCLiRequestedIP
 	arm_func_end SOCL_GetHostID
 

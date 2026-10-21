@@ -33,7 +33,7 @@
 .public ov00_02318850
 .public ov00_0231885C
 .public ov00_02325078
-.public ov00_023250D8
+.public CPSDnsIp
 .public ov00_023250F8
 .public ov00_02325102
 .public ov00_02325158
@@ -48,4 +48,4 @@
 .public ov00_023255CE
 .public ov00_02325724
 .public ov00_023260C0
-.public ov00_023268C0
+.public SOCLiYieldWait

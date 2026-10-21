@@ -6,10 +6,10 @@
 	arm_func_start SOCL_Cleanup
 SOCL_Cleanup: ; 0x022CEC18
 	stmdb sp!, {r3, r4, r5, lr}
-	ldr r1, _022CECAC ; =ov00_023268C4
+	ldr r1, _022CECAC ; =SOCLiRequestedIP
 	ldr r0, [r1]
 	cmp r0, #0
-	ldreq r0, _022CECB0 ; =ov00_023250C8
+	ldreq r0, _022CECB0 ; =CPSMyIp
 	ldreq r0, [r0]
 	streq r0, [r1]
 	bl SOCL_CalmDown
@@ -30,34 +30,34 @@ _022CEC5C:
 	bl CPS_Cleanup
 	mov r0, #0
 	bl CPS_SetScavengerCallback
-	ldr r0, _022CECB4 ; =ov00_02318868
+	ldr r0, _022CECB4 ; =SOCLiConfigPtr
 	ldr r1, [r0]
 	ldr r0, [r1, #0x28]
 	cmp r0, #0
 	bne _022CEC98
-	ldr r0, _022CECB8 ; =ov00_023268D0
+	ldr r0, _022CECB8 ; =SOCLiCPSConfig
 	ldr r1, [r1, #0x1c]
 	ldr r0, [r0, #0x1c]
 	blx r1
 _022CEC98:
-	ldr r0, _022CECB4 ; =ov00_02318868
+	ldr r0, _022CECB4 ; =SOCLiConfigPtr
 	mov r1, #0
 	str r1, [r0]
 _022CECA4:
 	mov r0, r4
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_022CECAC: .word ov00_023268C4
-_022CECB0: .word ov00_023250C8
-_022CECB4: .word ov00_02318868
-_022CECB8: .word ov00_023268D0
+_022CECAC: .word SOCLiRequestedIP
+_022CECB0: .word CPSMyIp
+_022CECB4: .word SOCLiConfigPtr
+_022CECB8: .word SOCLiCPSConfig
 	arm_func_end SOCL_Cleanup
 
 	arm_func_start SOCL_CloseAll
 SOCL_CloseAll: ; 0x022CECBC
 	stmdb sp!, {r4, r5, r6, lr}
-	ldr r4, _022CED58 ; =ov00_023268CC
-	ldr r5, _022CED5C ; =ov00_0232692C
+	ldr r4, _022CED58 ; =SOCLiUDPSendSocket
+	ldr r5, _022CED5C ; =SOCLiSocketList
 _022CECC8:
 	bl OS_DisableInterrupts
 	ldr r6, [r5]
@@ -82,18 +82,18 @@ _022CECFC:
 	bl SOCL_Close
 	b _022CECC8
 _022CED14:
-	ldr r0, _022CED5C ; =ov00_0232692C
+	ldr r0, _022CED5C ; =SOCLiSocketList
 	ldr r1, [r0]
 	cmp r1, #0
 	beq _022CED3C
-	ldr r0, _022CED58 ; =ov00_023268CC
+	ldr r0, _022CED58 ; =SOCLiUDPSendSocket
 	ldr r0, [r0]
 	cmp r1, r0
 	ldreq r0, [r1, #0x7c]
 	cmpeq r0, #0
 	bne _022CED50
 _022CED3C:
-	ldr r0, _022CED60 ; =ov00_02326930
+	ldr r0, _022CED60 ; =SOCLiSocketListTrash
 	ldr r0, [r0]
 	cmp r0, #0
 	moveq r0, #0
@@ -102,29 +102,29 @@ _022CED50:
 	mvn r0, #0x19
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
-_022CED58: .word ov00_023268CC
-_022CED5C: .word ov00_0232692C
-_022CED60: .word ov00_02326930
+_022CED58: .word SOCLiUDPSendSocket
+_022CED5C: .word SOCLiSocketList
+_022CED60: .word SOCLiSocketListTrash
 	arm_func_end SOCL_CloseAll
 
 	arm_func_start SOCL_CalmDown
 SOCL_CalmDown: ; 0x022CED64
 	stmdb sp!, {r4, lr}
-	ldr r0, _022CEDDC ; =ov00_023268CC
+	ldr r0, _022CEDDC ; =SOCLiUDPSendSocket
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _022CEDB8
 	bl SOCL_CloseAll
 	movs r4, r0
 	bne _022CEDB0
-	ldr r0, _022CEDDC ; =ov00_023268CC
+	ldr r0, _022CEDDC ; =SOCLiUDPSendSocket
 	ldr r0, [r0]
 	bl SOCL_Close
-	ldr r0, _022CEDDC ; =ov00_023268CC
+	ldr r0, _022CEDDC ; =SOCLiUDPSendSocket
 	ldr r0, [r0]
 	bl SOCL_IsClosed
 	cmp r0, #0
-	ldrne r0, _022CEDDC ; =ov00_023268CC
+	ldrne r0, _022CEDDC ; =SOCLiUDPSendSocket
 	movne r1, #0
 	strne r1, [r0]
 	mvn r4, #0x19
@@ -143,6 +143,6 @@ _022CEDD4:
 	mov r0, r4
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_022CEDDC: .word ov00_023268CC
+_022CEDDC: .word SOCLiUDPSendSocket
 	arm_func_end SOCL_CalmDown
 

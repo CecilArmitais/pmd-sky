@@ -19,4 +19,4 @@
 .public WCM_GetPhase
 .public _ll_udiv
 .public ov00_023181D0
-.public ov00_023268C0
+.public SOCLiYieldWait

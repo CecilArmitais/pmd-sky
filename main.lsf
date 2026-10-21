@@ -524,6 +524,8 @@ Static main
 	Object lib/NitroSDK/card/src/card_spi.o (.text)
 	Object lib/NitroSDK/card/src/card_backup.o (.text)
 	Object lib/asm/crt0_version.o
+	Object lib/NitroWiFi/soc/src/socl_startup.o (.version)
+	Object lib/asm/crt0_version_02000C1C.o
 	Object lib/NitroSDK/card/src/card_rom.o (.text)
 	Object lib/NitroSDK/card/src/card_request.o
 	Object lib/NitroSDK/card/src/card_pullOut.o (.text)
@@ -608,10 +610,10 @@ Overlay OVY_0
 	Object ovy00_vendor/mb_task.o
 	Object ovy00_vendor/mb_block.o
 	Object ovy00_vendor/network.o
-	Object ovy00_vendor/socl_startup.o
+	Object lib/NitroWiFi/soc/src/socl_startup.o (.text)
 	Object ovy00_vendor/socl_command.o
 	Object ovy00_vendor/socl_create.o
-	Object ovy00_vendor/socl_bind.o
+	Object lib/NitroWiFi/soc/src/socl_bind.o (.text)
 	Object ovy00_vendor/socl_read.o
 	Object ovy00_vendor/socl_write.o
 	Object lib/NitroWiFi/soc/src/socl_shutdown.o
@@ -620,8 +622,8 @@ Overlay OVY_0
 	Object ovy00_vendor/socl_resolve.o
 	Object lib/NitroWiFi/soc/src/socl_poll.o
 	Object lib/NitroWiFi/soc/src/socl_misc.o
-	Object ovy00_vendor/socl_list.o
-	Object ovy00_vendor/soc.o
+	Object lib/NitroWiFi/soc/src/socl_list.o (.text)
+	Object lib/NitroWiFi/soc/src/soc.o (.text)
 	Object lib/NitroWiFi/soc/src/socl_ssl.o
 	Object ovy00_vendor/ssl_ssl.o
 	Object ovy00_vendor/ssl_md5.o
@@ -768,6 +770,16 @@ Overlay OVY_0
 	Object ovy00_vendor/overlay_00_02315D90.o
 	Object ovy00_vendor/sb_serverlist.o
 	Object ovy00_vendor/overlay_00_rodata_02317F44.o
+	Object lib/NitroWiFi/soc/src/socl_startup.o (.data)
+	Object lib/NitroWiFi/soc/src/socl_bind.o (.data)
+	Object ovy00_vendor/overlay_00_data_02318870.o
+	Object lib/NitroWiFi/soc/src/soc.o (.data)
+	Object ovy00_vendor/overlay_00_data_023188C4.o
+	Object lib/NitroWiFi/soc/src/socl_startup.o (.bss)
+	Object ovy00_vendor/overlay_00_bss_02326900.o
+	Object lib/NitroWiFi/soc/src/socl_list.o (.bss)
+	Object lib/NitroWiFi/soc/src/soc.o (.bss)
+	Object ovy00_vendor/overlay_00_bss_02326AC0.o
 }
 Overlay OVY_1
 {

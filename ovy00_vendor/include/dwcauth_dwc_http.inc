@@ -71,7 +71,7 @@
 .public ov00_02319048
 .public ov00_0231904C
 .public ov00_02319068
-.public ov00_023250C8
+.public CPSMyIp
 .public ov00_02326CD4
 .public strcmp
 .public strcpy

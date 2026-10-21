@@ -96,7 +96,7 @@ ConnectTestStart: ; 0x022D9C04
 	mov r1, r6
 	mov r2, r4
 	bl MakeSOCConfig
-	ldr r1, _022D9C64 ; =ov00_023268C0
+	ldr r1, _022D9C64 ; =SOCLiYieldWait
 	mov r2, #4
 	mov r0, r4
 	str r2, [r1]
@@ -109,7 +109,7 @@ ConnectTestStart: ; 0x022D9C04
 	mov r0, #0x11
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
-_022D9C64: .word ov00_023268C0
+_022D9C64: .word SOCLiYieldWait
 	arm_func_end ConnectTestStart
 
 	arm_func_start GetIPAddress

@@ -10,10 +10,10 @@
 .public SOCLi_CleanupCommandPacketQueue
 .public SOCLi_TrashSocket
 .public WCM_SetRecvDCFCallback
-.public ov00_02318868
-.public ov00_023250C8
-.public ov00_023268C4
-.public ov00_023268CC
-.public ov00_023268D0
-.public ov00_0232692C
-.public ov00_02326930
+.public SOCLiConfigPtr
+.public CPSMyIp
+.public SOCLiRequestedIP
+.public SOCLiUDPSendSocket
+.public SOCLiCPSConfig
+.public SOCLiSocketList
+.public SOCLiSocketListTrash

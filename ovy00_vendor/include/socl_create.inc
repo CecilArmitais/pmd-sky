@@ -17,5 +17,5 @@
 .public SOCLi_SocketRegister
 .public SOCLi_UdpRecvCallback
 .public SOCLi_CommandPacketHandler
-.public ov00_02318868
-.public ov00_023268CC
+.public SOCLiConfigPtr
+.public SOCLiUDPSendSocket

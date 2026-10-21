@@ -175,7 +175,7 @@
 .public SOC_Cleanup
 .public ov00_02318158
 .public ov00_02318160
-.public ov00_023250C8
+.public CPSMyIp
 .public PM_AppendPostSleepCallback
 .public PM_DeletePostSleepCallback
 .public PM_DeletePreSleepCallback

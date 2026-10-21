@@ -523,7 +523,7 @@ _022CDF68:
 	cmp r0, #0
 	bne _022CDFF8
 	ldr r0, [r7]
-	ldr r1, _022CE00C ; =ov00_02318868
+	ldr r1, _022CE00C ; =SOCLiConfigPtr
 	str r0, [r6, #0x104]
 	ldr r0, [r7]
 	cmp r0, #0
@@ -544,7 +544,7 @@ _022CDFF8:
 	add sp, sp, #0xc
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_022CE00C: .word ov00_02318868
+_022CE00C: .word SOCLiConfigPtr
 	arm_func_end SOCLi_ReadUdpBuffer
 
 	arm_func_start SOCLi_UdpRecvCallback
@@ -562,7 +562,7 @@ SOCLi_UdpRecvCallback: ; 0x022CE010
 	add r0, r2, r8
 	cmp r1, r0
 	blo _022CE0D4
-	ldr r1, _022CE11C ; =ov00_02318868
+	ldr r1, _022CE11C ; =SOCLiConfigPtr
 	add r0, r8, #0xc
 	ldr r1, [r1]
 	ldr r1, [r1, #0x18]
@@ -620,7 +620,7 @@ _022CE0E4:
 	mov r0, #1
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	.align 2, 0
-_022CE11C: .word ov00_02318868
+_022CE11C: .word SOCLiConfigPtr
 _022CE120: .word ov00_02326924
 	arm_func_end SOCLi_UdpRecvCallback
 

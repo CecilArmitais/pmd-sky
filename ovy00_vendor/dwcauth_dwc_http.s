@@ -443,7 +443,7 @@ _022DD6BC:
 	add r6, r0, #0x1800
 	add r4, sl, #0x1000
 _022DD6F0:
-	ldr r0, _022DD888 ; =ov00_023250C8
+	ldr r0, _022DD888 ; =CPSMyIp
 	ldr r0, [r0]
 	cmp r0, #0
 	bne _022DD710
@@ -554,7 +554,7 @@ _022DD864:
 _022DD87C: .word 0x0000EA60
 _022DD880: .word DWCi_Http_CPSCallback
 _022DD884: .word ov00_02318DF8
-_022DD888: .word ov00_023250C8
+_022DD888: .word CPSMyIp
 _022DD88C: .word 0x000082EA
 	arm_func_end DWCi_Http_Thread
 

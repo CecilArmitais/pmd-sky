@@ -218,7 +218,7 @@ _022C8324:
 	ldr r1, _022C8490 ; =tcpip
 	ldr r4, [r0]
 	ldr r0, _022C8494 ; =ov00_023252E0
-	ldr r3, _022C8498 ; =ov00_023268C0
+	ldr r3, _022C8498 ; =SOCLiYieldWait
 	str r4, [sp, #4]
 	bl OS_CreateThread
 	mov r1, #0x800
@@ -251,7 +251,7 @@ _022C8488: .word ov00_02325560
 _022C848C: .word ov00_02318844
 _022C8490: .word tcpip
 _022C8494: .word ov00_023252E0
-_022C8498: .word ov00_023268C0
+_022C8498: .word SOCLiYieldWait
 _022C849C: .word ov00_02325220
 _022C84A0: .word scavenger
 _022C84A4: .word ov00_023260C0
@@ -5614,7 +5614,7 @@ CPS_Resolve: ; 0x022CCC58
 	ldmneia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	mov r0, #1
 	mov fp, r6
-	ldr r7, _022CCD8C ; =ov00_023250D8
+	ldr r7, _022CCD8C ; =CPSDnsIp
 	strb r0, [sp]
 	strb r0, [sp, #1]
 	add r6, sp, #2
@@ -5657,7 +5657,7 @@ _022CCD68:
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
 _022CCD88: .word ov00_02325078
-_022CCD8C: .word ov00_023250D8
+_022CCD8C: .word CPSDnsIp
 	arm_func_end CPS_Resolve
 
     ; NitroWiFi: libsoc.a

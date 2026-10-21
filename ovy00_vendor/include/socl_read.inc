@@ -14,5 +14,5 @@
 .public SOCL_SocketIsInvalid
 .public SOCLi_CreateCommandPacket
 .public SOCLi_ExecCommandPacketInRecvPipe
-.public ov00_02318868
+.public SOCLiConfigPtr
 .public ov00_02326924

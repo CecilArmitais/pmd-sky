@@ -1,9 +1,0 @@
-#pragma once
-.public CPS_SocBind
-.public CPS_TcpConnect
-.public OS_LockMutex
-.public OS_UnlockMutex
-.public SOCL_SocketIsInvalid
-.public SOCLi_CreateCommandPacket
-.public SOCLi_ExecCommandPacketInRecvPipe
-.public ov00_0231886C

@@ -218,7 +218,7 @@ ConnectTestRetry: ; 0x022D9DA4
 	cmp r0, #0
 	movne r0, #0xb
 	ldmneia sp!, {r3, pc}
-	bl ov00_022CF7E8
+	bl SOC_Cleanup
 	cmp r0, #0
 	mvnne r1, #0x26
 	cmpne r0, r1

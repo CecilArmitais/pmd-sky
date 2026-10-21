@@ -1,0 +1,10 @@
+#pragma once
+.public OS_GetMacAddress
+.public OS_GetTick
+.public OS_SNPrintf
+.public ov00_0231A184
+.public ov00_02326D88
+.public strchr
+.public strlen
+.public strncmp
+.public strncpy

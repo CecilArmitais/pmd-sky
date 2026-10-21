@@ -3,11 +3,9 @@
 .public MI_CpuFill8
 .public OS_SNPrintf
 .public OS_Sleep
+.public SOCL_Bind
 .public SOCL_Cleanup
 .public SOCL_Close
-.public SOCL_Startup
-.public STD_CopyLString
-.public SOCL_Bind
 .public SOCL_Connect
 .public SOCL_CreateSocket
 .public SOCL_GetHostID
@@ -17,7 +15,9 @@
 .public SOCL_Resolve
 .public SOCL_SetResolver
 .public SOCL_Shutdown
+.public SOCL_Startup
 .public SOCL_WriteTo
+.public STD_CopyLString
 .public ov00_02318870
 .public ov00_02318888
 .public ov00_023188B8

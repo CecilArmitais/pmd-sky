@@ -59,7 +59,7 @@ void gt2SetUnrecognizedMessageCallback(struct unk_0230E3E8* c, void *callback)
     c->field_0x30 = callback;
 }
 
-void Gt2SetConnectionData(struct unk_0230E3E8* c, void *data)
+void gt2SetConnectionData(struct unk_0230E3E8* c, void *data)
 {
     c->field_0x40 = data;
 }

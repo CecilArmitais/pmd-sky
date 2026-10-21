@@ -30,6 +30,6 @@ u32 gt2GetOutgoingBufferSize(struct unk_0230E3E8* c);
 u32 gt2GetOutgoingBufferFreeSpace(struct unk_0230E3E8* c);
 s32 gt2GetSocketSOCKET(struct unk_0230E420* s);
 void gt2SetUnrecognizedMessageCallback(struct unk_0230E3E8* c, void *callback);
-void Gt2SetConnectionData(struct unk_0230E3E8* c, void *data);
+void gt2SetConnectionData(struct unk_0230E3E8* c, void *data);
 
 #endif

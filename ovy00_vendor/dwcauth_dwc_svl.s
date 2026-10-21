@@ -140,7 +140,7 @@ _022DFAD0:
 	ldr r0, [r0]
 	mov r2, #0
 	add r0, r0, #8
-	bl Dwc_Auth_SetCalInfoToHttp
+	bl DWC_Auth_SetCalInfoToHttp
 	cmp r0, #0
 	bne _022DFB28
 _022DFB00:

@@ -19,7 +19,7 @@ gpiSendTransferReply: ; 0x0230B600
 	mov r1, r5
 	mov r3, lr
 	mov r2, #0xc9
-	bl GpiPeerStartTransferMessage
+	bl gpiPeerStartTransferMessage
 	cmp r0, #0
 	addne sp, sp, #0x20
 	ldmneia sp!, {r4, r5, r6, pc}
@@ -39,7 +39,7 @@ gpiSendTransferReply: ; 0x0230B600
 	mov r0, r6
 	mov r1, r5
 	mvn r3, #0
-	bl GpiPeerFinishTransferMessage
+	bl gpiPeerFinishTransferMessage
 	cmp r0, #0
 	moveq r0, #0
 	add sp, sp, #0x20
@@ -59,7 +59,7 @@ gpiHandleTransferMessage: ; 0x0230B6A4
 	ldr r1, _0230B720 ; =ov00_0231BD0C
 	add r2, sp, #0x10
 	mov r3, #0x40
-	bl GpiValueForKey
+	bl gpiValueForKey
 	cmp r0, #0
 	addeq sp, sp, #0x50
 	ldmeqia sp!, {r3, r4, r5, pc}

@@ -11,6 +11,11 @@
 .public OS_IsTickAvailable
 .public OS_RestoreInterrupts
 .public OS_SetAlarm
+.public WCMi_CpsifRecvCallback
+.public WCMi_CpsifSendNullPacket
+.public WCMi_EntryApList
+.public WCMi_InitCpsif
+.public WCMi_ShelterRssi
 .public WM_Disable
 .public WM_Disconnect
 .public WM_Enable
@@ -31,11 +36,6 @@
 .public WM_StartDCF
 .public WM_StartScanEx
 .public WMi_GetStatusAddress
-.public WCMi_CpsifRecvCallback
-.public WCMi_CpsifSendNullPacket
-.public WCMi_EntryApList
-.public WCMi_InitCpsif
-.public WCMi_ShelterRssi
 .public _u32_div_f
 .public ov00_02318158
 .public ov00_02318160

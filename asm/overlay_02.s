@@ -9743,7 +9743,7 @@ _0232FDA4: .word ov00_023250C8
 	thumb_func_start Aoss_Disconnect
 Aoss_Disconnect: ; 0x0232FDA8
 	push {r3, lr}
-	blx ov00_022CF7E8
+	blx SOC_Cleanup
 	cmp r0, #0
 	bge _0232FDB8
 	mov r0, #0
@@ -13062,7 +13062,7 @@ _023315D0:
 	beq _023315E0
 	mov r1, #0
 	str r1, [r0, #0x24]
-	blx ov00_022CF7E8
+	blx SOC_Cleanup
 _023315E0:
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
@@ -43420,7 +43420,7 @@ _02347D90:
 	cmp r3, #3
 	blt _02347D90
 	add r0, sp, #0
-	bl Dwci_Auth_GetNewWiFiInfo
+	bl DWCi_AUTH_GetNewWiFiInfo
 	add r0, sp, #0
 	bl DWCi_BACKUPlConvWifiInfo
 	mov r8, #0

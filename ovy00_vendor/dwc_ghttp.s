@@ -192,7 +192,7 @@ _022ED02C:
 	mov r0, r5
 	mov r3, r4
 	str r7, [sp, #0x14]
-	bl GHttpGetExA
+	bl ghttpGetExA
 	b _022ED09C
 _022ED06C:
 	str r1, [sp]
@@ -206,7 +206,7 @@ _022ED06C:
 	mov r0, r5
 	mov r3, r4
 	str r7, [sp, #0x14]
-	bl GHttpGetExA
+	bl ghttpGetExA
 _022ED09C:
 	mov r4, r0
 	cmp r4, #0

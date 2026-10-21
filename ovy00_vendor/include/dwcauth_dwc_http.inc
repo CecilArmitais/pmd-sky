@@ -16,7 +16,7 @@
 .public CPS_TcpClose
 .public CPS_TcpConnect
 .public CPS_TcpShutdown
-.public Dwc_Auth_Base64Decode
+.public DWC_Auth_Base64Decode
 .public DWC_Auth_Base64Encode
 .public MI_CpuCopy8
 .public MI_CpuFill8

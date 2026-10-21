@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start strzcpy_gsi
-strzcpy_gsi: ; 0x0230B930
+	arm_func_start strzcpy
+strzcpy: ; 0x0230B930
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r2
@@ -13,10 +13,10 @@ strzcpy_gsi: ; 0x0230B930
 	mov r1, #0
 	strb r1, [r0, #-1]
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end strzcpy_gsi
+	arm_func_end strzcpy
 
-	arm_func_start GpiCheckForError
-GpiCheckForError: ; 0x0230B950
+	arm_func_start gpiCheckForError
+gpiCheckForError: ; 0x0230B950
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x10
 	mov r6, r1
@@ -33,7 +33,7 @@ GpiCheckForError: ; 0x0230B950
 	add r2, sp, #0
 	mov r0, r6
 	mov r3, #0x10
-	bl GpiValueForKey
+	bl gpiValueForKey
 	cmp r0, #0
 	beq _0230B9A8
 	add r0, sp, #0
@@ -44,7 +44,7 @@ _0230B9A8:
 	mov r0, r6
 	mov r2, r4
 	mov r3, #0x100
-	bl GpiValueForKey
+	bl gpiValueForKey
 	cmp r0, #0
 	moveq r0, #0
 	streqb r0, [r4]
@@ -61,7 +61,7 @@ _0230B9A8:
 	moveq r2, #0
 	mov r0, r7
 	mov r1, #4
-	bl GpiCallErrorCallback
+	bl gpiCallErrorCallback
 _0230BA00:
 	add sp, sp, #0x10
 	mov r0, #1
@@ -75,10 +75,10 @@ _0230BA18: .word ov00_0231BD70
 _0230BA1C: .word ov00_0231BD78
 _0230BA20: .word ov00_0231BD80
 _0230BA24: .word ov00_0231BD8C
-	arm_func_end GpiCheckForError
+	arm_func_end gpiCheckForError
 
-	arm_func_start GpiValueForKey
-GpiValueForKey: ; 0x0230BA28
+	arm_func_start gpiValueForKey
+gpiValueForKey: ; 0x0230BA28
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	mov r8, r1
 	ldrsb r6, [r8]
@@ -109,7 +109,7 @@ _0230BA84:
 	strb r0, [r4, r3]
 	mov r0, #1
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end GpiValueForKey
+	arm_func_end gpiValueForKey
 
 	arm_func_start GpiCheckSocketConnect
 GpiCheckSocketConnect: ; 0x0230BA94
@@ -131,11 +131,11 @@ GpiCheckSocketConnect: ; 0x0230BA94
 	ldr r2, _0230BB54 ; =ov00_0231BD94
 	mov r0, r5
 	mov r1, #5
-	bl GpiSetError
+	bl gpiSetError
 	mov r0, r5
 	mov r1, #3
 	mov r2, #1
-	bl GpiCallErrorCallback
+	bl gpiCallErrorCallback
 	add sp, sp, #8
 	mov r0, #3
 	ldmia sp!, {r3, r4, r5, pc}
@@ -180,11 +180,11 @@ GpiReadKeyAndValue: ; 0x0230BB58
 	beq _0230BB9C
 	ldr r2, _0230BCA0 ; =ov00_0231BDCC
 	mov r1, #1
-	bl GpiSetError
+	bl gpiSetError
 	mov r0, r4
 	mov r1, #3
 	mov r2, #1
-	bl GpiCallErrorCallback
+	bl gpiCallErrorCallback
 	mov r0, #3
 	ldmia sp!, {r4, r5, r6, pc}
 _0230BB9C:
@@ -200,11 +200,11 @@ _0230BBB4:
 	ldr r2, _0230BCA0 ; =ov00_0231BDCC
 	mov r0, r4
 	mov r1, #1
-	bl GpiSetError
+	bl gpiSetError
 	mov r0, r4
 	mov r1, #3
 	mov r2, #1
-	bl GpiCallErrorCallback
+	bl gpiCallErrorCallback
 	mov r0, #3
 	ldmia sp!, {r4, r5, r6, pc}
 _0230BBE4:
@@ -213,11 +213,11 @@ _0230BBE4:
 	ldr r2, _0230BCA0 ; =ov00_0231BDCC
 	mov r0, r4
 	mov r1, #1
-	bl GpiSetError
+	bl gpiSetError
 	mov r0, r4
 	mov r1, #3
 	mov r2, #1
-	bl GpiCallErrorCallback
+	bl gpiCallErrorCallback
 	mov r0, #3
 	ldmia sp!, {r4, r5, r6, pc}
 _0230BC14:
@@ -237,11 +237,11 @@ _0230BC38:
 	ldr r2, _0230BCA0 ; =ov00_0231BDCC
 	mov r0, r4
 	mov r1, #1
-	bl GpiSetError
+	bl gpiSetError
 	mov r0, r4
 	mov r1, #3
 	mov r2, #1
-	bl GpiCallErrorCallback
+	bl gpiCallErrorCallback
 	mov r0, #3
 	ldmia sp!, {r4, r5, r6, pc}
 _0230BC68:
@@ -265,27 +265,27 @@ _0230BCA0: .word ov00_0231BDCC
 _0230BCA4: .word 0x000001FF
 	arm_func_end GpiReadKeyAndValue
 
-	arm_func_start GpiSetError
-GpiSetError: ; 0x0230BCA8
+	arm_func_start gpiSetError
+gpiSetError: ; 0x0230BCA8
 	stmdb sp!, {r3, r4, r5, lr}
 	ldr r4, [r0]
 	mov r5, r1
 	mov r1, r2
 	mov r0, r4
 	mov r2, #0x100
-	bl strzcpy_gsi
+	bl strzcpy
 	str r5, [r4, #0x5b8]
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end GpiSetError
+	arm_func_end gpiSetError
 
 	arm_func_start gpiSetErrorString
 gpiSetErrorString: ; 0x0230BCCC
-	ldr ip, _0230BCDC ; =strzcpy_gsi
+	ldr ip, _0230BCDC ; =strzcpy
 	ldr r0, [r0]
 	mov r2, #0x100
 	bx ip
 	.align 2, 0
-_0230BCDC: .word strzcpy_gsi
+_0230BCDC: .word strzcpy
 	arm_func_end gpiSetErrorString
 
 	arm_func_start PasswordEncryptString
@@ -352,10 +352,10 @@ BucketNew: ; 0x0230BD68
 	bl DoSet
 	ldr r0, [r7]
 	add r1, sp, #0
-	bl TableEnter_Gsi
+	bl TableEnter
 	mov r0, r7
 	mov r1, r6
-	bl DoFind_Gsi
+	bl DoFind
 	bl DoGet
 	add sp, sp, #0x14
 	ldmia sp!, {r4, r5, r6, r7, pc}
@@ -367,7 +367,7 @@ _0230BDD8: .word ov00_023289D8
 BucketSet: ; 0x0230BDDC
 	stmdb sp!, {r4, lr}
 	mov r4, r2
-	bl DoFind_Gsi
+	bl DoFind
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqia sp!, {r4, pc}
@@ -384,7 +384,7 @@ BucketAdd: ; 0x0230BE08
 	mov r7, r0
 	mov r6, r1
 	mov r5, r2
-	bl DoFind_Gsi
+	bl DoFind
 	movs r4, r0
 	moveq r0, #0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
@@ -417,7 +417,7 @@ _0230BE88:
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl BucketConcat_Gsi
+	bl BucketConcat
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end BucketAdd
 
@@ -425,7 +425,7 @@ _0230BE88:
 BucketSub: ; 0x0230BE9C
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r2
-	bl DoFind_Gsi
+	bl DoFind
 	movs r4, r0
 	moveq r0, #0
 	ldmeqia sp!, {r3, r4, r5, pc}
@@ -464,7 +464,7 @@ _0230BF18:
 BucketMult: ; 0x0230BF20
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r2
-	bl DoFind_Gsi
+	bl DoFind
 	movs r4, r0
 	moveq r0, #0
 	ldmeqia sp!, {r3, r4, r5, pc}
@@ -502,7 +502,7 @@ _0230BF98:
 BucketDiv: ; 0x0230BFA0
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r2
-	bl DoFind_Gsi
+	bl DoFind
 	movs r4, r0
 	moveq r0, #0
 	ldmeqia sp!, {r3, r4, r5, pc}
@@ -537,11 +537,11 @@ _0230C01C:
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end BucketDiv
 
-	arm_func_start BucketConcat_Gsi
-BucketConcat_Gsi: ; 0x0230C024
+	arm_func_start BucketConcat
+BucketConcat: ; 0x0230C024
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r2
-	bl DoFind_Gsi
+	bl DoFind
 	movs r6, r0
 	moveq r0, #0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
@@ -553,7 +553,7 @@ BucketConcat_Gsi: ; 0x0230C024
 	bl strlen
 	add r0, r4, r0
 	add r0, r0, #1
-	bl gsimalloc
+	bl gsimalloc__cfg
 	mov r4, r0
 	mov r1, r5
 	bl strcpy
@@ -564,17 +564,17 @@ BucketConcat_Gsi: ; 0x0230C024
 	mov r1, r4
 	bl DoSet
 	mov r0, r4
-	bl gsifree
+	bl gsifree__cfg
 	mov r0, r6
 	bl DoGet
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end BucketConcat_Gsi
+	arm_func_end BucketConcat
 
 	arm_func_start BucketAvg
 BucketAvg: ; 0x0230C098
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r2
-	bl DoFind_Gsi
+	bl DoFind
 	movs r4, r0
 	moveq r0, #0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
@@ -652,8 +652,8 @@ _0230C198: .word ov00_023289D8
 _0230C19C: .word ov00_023289E0
 	arm_func_end bfloat
 
-	arm_func_start DumpMap_Gsi
-DumpMap_Gsi: ; 0x0230C1A0
+	arm_func_start stripchars
+stripchars: ; 0x0230C1A0
 	ldrsb r3, [r0]
 	mov r2, r0
 	cmp r3, #0
@@ -668,7 +668,7 @@ _0230C1B4:
 _0230C1C8:
 	mov r0, r2
 	bx lr
-	arm_func_end DumpMap_Gsi
+	arm_func_end stripchars
 
 	arm_func_start DoSet
 DoSet: ; 0x0230C1D0
@@ -693,14 +693,14 @@ _0230C20C:
 	ldr r0, [r5, #0xc]
 	cmp r0, #0
 	beq _0230C224
-	bl gsifree
+	bl gsifree__cfg
 _0230C224:
 	cmp r4, #0
 	moveq r0, #0
 	beq _0230C23C
 	mov r0, r4
 	bl goastrdup
-	bl DumpMap_Gsi
+	bl stripchars
 _0230C23C:
 	str r0, [r5, #0xc]
 _0230C240:
@@ -721,8 +721,8 @@ DoGet: ; 0x0230C24C
 	bx lr
 	arm_func_end DoGet
 
-	arm_func_start DoFind_Gsi
-DoFind_Gsi: ; 0x0230C26C
+	arm_func_start DoFind
+DoFind: ; 0x0230C26C
 	stmdb sp!, {lr}
 	sub sp, sp, #0x14
 	cmp r0, #0
@@ -731,12 +731,12 @@ DoFind_Gsi: ; 0x0230C26C
 	ldreq r0, [r0]
 	add r1, sp, #0
 	ldr r0, [r0]
-	bl TableLookup_Gsi
+	bl TableLookup
 	add sp, sp, #0x14
 	ldmia sp!, {pc}
 	.align 2, 0
 _0230C298: .word ov00_023289D8
-	arm_func_end DoFind_Gsi
+	arm_func_end DoFind
 
 	arm_func_start CloseStatsConnection
 CloseStatsConnection: ; 0x0230C29C
@@ -750,7 +750,7 @@ CloseStatsConnection: ; 0x0230C29C
 	bl shutdown
 	ldr r0, _0230C304 ; =ov00_0231BDDC
 	ldr r0, [r0, #4]
-	bl SocketClose
+	bl closesocket
 _0230C2C8:
 	ldr r0, _0230C304 ; =ov00_0231BDDC
 	mvn r1, #0
@@ -760,7 +760,7 @@ _0230C2C8:
 	ldr r0, [r0, #0x28]
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
-	bl gsifree
+	bl gsifree__cfg
 	ldr r0, _0230C308 ; =ov00_023289E8
 	mov r1, #0
 	str r1, [r0, #0x28]
@@ -1034,7 +1034,7 @@ FindRequest: ; 0x0230C624
 _0230C65C:
 	ldr r0, [r8, #0x14]
 	mov r1, r4
-	bl ArrayNth_Gsi
+	bl ArrayNth
 	ldr r1, [r0]
 	cmp r1, r7
 	ldreq r1, [r0, #4]
@@ -1085,7 +1085,7 @@ ProcessPlayerAuth: ; 0x0230C6A8
 	ldr r0, _0230C754 ; =ov00_023289E8
 	mov r1, r4
 	ldr r0, [r0, #0x14]
-	bl ArrayNth_Gsi
+	bl ArrayNth
 	cmp r5, #0
 	movgt r1, #1
 	str r5, [r0, #8]
@@ -1127,7 +1127,7 @@ ProcessGetPid: ; 0x0230C758
 	ldr r0, _0230C7E0 ; =ov00_023289E8
 	mov r1, r5
 	ldr r0, [r0, #0x14]
-	bl ArrayNth_Gsi
+	bl ArrayNth
 	cmp r4, #0
 	movgt r1, #1
 	mov r2, #0
@@ -1377,7 +1377,7 @@ CallReqCallback: ; 0x0230CAD0
 	ldr r0, _0230CBD0 ; =ov00_023289E8
 	mov r1, r7
 	ldr r0, [r0, #0x14]
-	bl ArrayNth_Gsi
+	bl ArrayNth
 	mov r3, r0
 	ldr ip, [r3, #0x18]
 	cmp ip, #0
@@ -1427,7 +1427,7 @@ _0230CBB8:
 	ldr r0, _0230CBD0 ; =ov00_023289E8
 	mov r1, r7
 	ldr r0, [r0, #0x14]
-	bl ArrayDeleteAt_Gsi
+	bl ArrayDeleteAt
 	add sp, sp, #0x14
 	ldmia sp!, {r4, r5, r6, r7, pc}
 	.align 2, 0
@@ -1491,7 +1491,7 @@ _0230CC48:
 _0230CC98:
 	ldr r0, _0230CCB8 ; =ov00_023289E8
 	ldr r0, [r0, #0x14]
-	bl ArrayFree_Gsi
+	bl ArrayFree
 	ldr r0, _0230CCB8 ; =ov00_023289E8
 	mov r1, #0
 	str r1, [r0, #0x14]
@@ -1504,8 +1504,8 @@ _0230CCC0: .word ov00_0231BE38
 _0230CCC4: .word ov00_0231BDDC
 	arm_func_end ClosePendingCallbacks
 
-	arm_func_start GetTeamIndex_Gsi
-GetTeamIndex_Gsi: ; 0x0230CCC8
+	arm_func_start GetTeamIndex
+GetTeamIndex: ; 0x0230CCC8
 	stmdb sp!, {r3, lr}
 	cmp r0, #0
 	ldreq r0, _0230CCF4 ; =ov00_023289E8
@@ -1514,15 +1514,15 @@ GetTeamIndex_Gsi: ; 0x0230CCC8
 	moveq r0, r1
 	ldmeqia sp!, {r3, pc}
 	ldr r0, [r0, #0x20]
-	bl ArrayNth_Gsi
+	bl ArrayNth
 	ldr r0, [r0]
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0230CCF4: .word ov00_023289E8
-	arm_func_end GetTeamIndex_Gsi
+	arm_func_end GetTeamIndex
 
-	arm_func_start GetPlayerIndex_Gsi
-GetPlayerIndex_Gsi: ; 0x0230CCF8
+	arm_func_start GetPlayerIndex
+GetPlayerIndex: ; 0x0230CCF8
 	stmdb sp!, {r3, lr}
 	cmp r0, #0
 	ldreq r0, _0230CD24 ; =ov00_023289E8
@@ -1531,12 +1531,12 @@ GetPlayerIndex_Gsi: ; 0x0230CCF8
 	moveq r0, r1
 	ldmeqia sp!, {r3, pc}
 	ldr r0, [r0, #0x1c]
-	bl ArrayNth_Gsi
+	bl ArrayNth
 	ldr r0, [r0]
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0230CD24: .word ov00_023289E8
-	arm_func_end GetPlayerIndex_Gsi
+	arm_func_end GetPlayerIndex
 
 	arm_func_start ServerOpInt
 ServerOpInt: ; 0x0230CD28
@@ -1641,7 +1641,7 @@ TeamOpInt: ; 0x0230CE5C
 	mov r7, r0
 	mov r5, r2
 	mov r4, r3
-	bl GetTeamIndex_Gsi
+	bl GetTeamIndex
 	mov r3, r0
 	ldr r1, _0230CEB4 ; =ov00_0231BEC4
 	add r0, sp, #4
@@ -1670,7 +1670,7 @@ TeamOpFloat: ; 0x0230CEB8
 	mov r6, r2
 	mov r5, r3
 	ldr r4, [sp, #0x60]
-	bl GetTeamIndex_Gsi
+	bl GetTeamIndex
 	mov r3, r0
 	ldr r1, _0230CF14 ; =ov00_0231BEC4
 	add r0, sp, #8
@@ -1698,7 +1698,7 @@ TeamOpString: ; 0x0230CF18
 	mov r7, r0
 	mov r5, r2
 	mov r4, r3
-	bl GetTeamIndex_Gsi
+	bl GetTeamIndex
 	mov r3, r0
 	ldr r1, _0230CF70 ; =ov00_0231BEC4
 	add r0, sp, #4
@@ -1726,7 +1726,7 @@ PlayerOpInt: ; 0x0230CF74
 	mov r7, r0
 	mov r5, r2
 	mov r4, r3
-	bl GetPlayerIndex_Gsi
+	bl GetPlayerIndex
 	mov r3, r0
 	ldr r1, _0230CFCC ; =ov00_0231BECC
 	add r0, sp, #4
@@ -1755,7 +1755,7 @@ PlayerOpFloat: ; 0x0230CFD0
 	mov r6, r2
 	mov r5, r3
 	ldr r4, [sp, #0x60]
-	bl GetPlayerIndex_Gsi
+	bl GetPlayerIndex
 	mov r3, r0
 	ldr r1, _0230D02C ; =ov00_0231BECC
 	add r0, sp, #8
@@ -1787,7 +1787,7 @@ PlayerOpString: ; 0x0230D030
 	mov r7, r0
 	mov r5, r2
 	mov r4, r3
-	bl GetPlayerIndex_Gsi
+	bl GetPlayerIndex
 	mov r3, r0
 	ldr r1, _0230D088 ; =ov00_0231BECC
 	add r0, sp, #4
@@ -1806,227 +1806,3 @@ PlayerOpString: ; 0x0230D030
 _0230D088: .word ov00_0231BECC
 	arm_func_end PlayerOpString
 
-	arm_func_start gti2VerifyChallenge
-gti2VerifyChallenge: ; 0x0230D08C
-	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
-	ldrb r5, [r0]
-	mov lr, #0
-	mov r4, #1
-	and r6, r5, #1
-	mov r3, lr
-	mov ip, r4
-	mov r1, lr
-	mov r2, r4
-_0230D0B0:
-	add r7, r0, r4
-	ldrb sl, [r7, #-1]
-	cmp sl, r5
-	eor sl, r4, sl
-	movlo r8, ip
-	and sl, sl, #1
-	movhs r8, r3
-	cmp r5, #0x4f
-	movlo sb, r2
-	eor sl, lr, sl
-	movhs sb, r1
-	eor sl, r6, sl
-	eor sb, sl, sb
-	eors lr, sb, r8
-	beq _0230D0F8
-	ldrb r8, [r7]
-	tst r8, #1
-	beq _0230D10C
-_0230D0F8:
-	cmp lr, #0
-	ldreqb r7, [r7]
-	andeq r7, r7, #1
-	cmpeq r7, #1
-	bne _0230D114
-_0230D10C:
-	mov r0, #0
-	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
-_0230D114:
-	add r4, r4, #1
-	cmp r4, #0x20
-	blt _0230D0B0
-	mov r0, #1
-	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
-	arm_func_end gti2VerifyChallenge
-
-	arm_func_start Gti2GetChallenge
-Gti2GetChallenge: ; 0x0230D128
-	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
-	mov sl, r0
-	bl current_time_gsi
-	bl srand
-	bl rand
-	ldr r5, _0230D21C ; =0x2C0B02C1
-	mov r1, r0, lsr #0x1f
-	smull r2, r4, r5, r0
-	mov r8, #0
-	mov r7, #1
-	add r4, r1, r4, asr #4
-	mov r3, #0x5d
-	smull r1, r2, r3, r4
-	sub r4, r0, r1
-	add r0, r4, #0x21
-	strb r0, [sl]
-	mov fp, r8
-	mov r6, r7
-	mov r4, r3
-_0230D174:
-	add sb, sl, r7
-	ldrb r3, [sb, #-1]
-	ldrb r0, [sl]
-	cmp r3, r0
-	eor r3, r7, r3
-	movlo r1, r6
-	and r3, r3, #1
-	movhs r1, fp
-	cmp r0, #0x4f
-	movlo r2, #1
-	and r0, r0, #1
-	eor r3, r8, r3
-	movhs r2, #0
-	eor r0, r0, r3
-	eor r0, r0, r2
-	eor r8, r0, r1
-	bl rand
-	smull r2, r3, r5, r0
-	mov r1, r0, lsr #0x1f
-	add r3, r1, r3, asr #4
-	smull r1, r2, r4, r3
-	sub r3, r0, r1
-	add r0, r3, #0x21
-	cmp r8, #0
-	strb r0, [sb]
-	beq _0230D1E8
-	ldrb r0, [sb]
-	tst r0, #1
-	beq _0230D1FC
-_0230D1E8:
-	cmp r8, #0
-	ldreqb r0, [sb]
-	andeq r0, r0, #1
-	cmpeq r0, #1
-	bne _0230D208
-_0230D1FC:
-	ldrb r0, [sb]
-	add r0, r0, #1
-	strb r0, [sb]
-_0230D208:
-	add r7, r7, #1
-	cmp r7, #0x20
-	blt _0230D174
-	mov r0, sl
-	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	.align 2, 0
-_0230D21C: .word 0x2C0B02C1
-	arm_func_end Gti2GetChallenge
-
-	arm_func_start gti2GetResponse
-gti2GetResponse: ; 0x0230D220
-	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
-	mov r5, r0
-	ldr r0, _0230D320 ; =ov00_0231BED4
-	mov r4, r1
-	bl strlen
-	mov r7, r0
-	mov r0, r4
-	bl gti2VerifyChallenge
-	mov sl, #0
-	mov fp, r0
-	mov r8, sl
-_0230D24C:
-	cmp fp, #0
-	cmpne sl, #0
-	cmpne sl, #0xd
-	bne _0230D284
-	bl rand
-	ldr r1, _0230D324 ; =0x2C0B02C1
-	mov r2, r0, lsr #0x1f
-	smull r3, r6, r1, r0
-	add r6, r2, r6, asr #4
-	mov r1, #0x5d
-	smull r2, r3, r1, r6
-	sub r6, r0, r2
-	add r0, r6, #0x21
-	b _0230D300
-_0230D284:
-	cmp sl, #1
-	cmpne sl, #0xe
-	ldreqsb r6, [r4, sl]
-	addne r0, r4, sl
-	ldrb sb, [r4, sl]
-	ldrnesb r6, [r0, #-1]
-	mov r1, r7
-	add r0, sl, sb
-	bl _s32_div_f
-	mul r0, r6, r8
-	mov r6, r1
-	mov r1, r7
-	bl _s32_div_f
-	ldr r0, _0230D320 ; =ov00_0231BED4
-	ldrsb r3, [r0, r6]
-	ldrsb r2, [r0, r1]
-	mla r0, sl, sb, r3
-	mov r1, r0, lsr #0x1f
-	rsb r0, r1, r0, lsl #27
-	add r0, r1, r0, ror #27
-	ldrb r0, [r4, r0]
-	eor r0, r0, r2
-	bl abs
-	ldr r1, _0230D324 ; =0x2C0B02C1
-	smull r2, r3, r1, r0
-	mov r1, r0, lsr #0x1f
-	add r3, r1, r3, asr #4
-	mov r1, #0x5d
-	smull r2, r3, r1, r3
-	sub r3, r0, r2
-	add r0, r3, #0x21
-_0230D300:
-	strb r0, [r5, sl]
-	add r0, r8, #0x47
-	add sl, sl, #1
-	cmp sl, #0x20
-	add r8, r0, #0x4600
-	blt _0230D24C
-	mov r0, r5
-	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	.align 2, 0
-_0230D320: .word ov00_0231BED4
-_0230D324: .word 0x2C0B02C1
-	arm_func_end gti2GetResponse
-
-	arm_func_start gti2CheckResponse
-gti2CheckResponse: ; 0x0230D328
-	mov ip, #0
-_0230D32C:
-	cmp ip, #0
-	cmpne ip, #0xd
-	ldrneb r3, [r0, ip]
-	ldrneb r2, [r1, ip]
-	cmpne r3, r2
-	movne r0, #0
-	bxne lr
-	add ip, ip, #1
-	cmp ip, #0x20
-	blt _0230D32C
-	mov r0, #1
-	bx lr
-	arm_func_end gti2CheckResponse
-
-	arm_func_start gti2AllocateBuffer
-gti2AllocateBuffer: ; 0x0230D35C
-	stmdb sp!, {r3, r4, r5, lr}
-	mov r4, r1
-	mov r5, r0
-	mov r0, r4
-	bl gsimalloc
-	str r0, [r5]
-	cmp r0, #0
-	moveq r0, #0
-	strne r4, [r5, #4]
-	movne r0, #1
-	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end gti2AllocateBuffer

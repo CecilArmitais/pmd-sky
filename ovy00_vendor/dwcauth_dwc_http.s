@@ -1352,7 +1352,7 @@ DWC_Http_GetBase64DecodedResult: ; 0x022DE360
 	mov r0, r4
 	mov r2, r6
 	mov r3, r5
-	bl Dwc_Auth_Base64Decode
+	bl DWC_Auth_Base64Decode
 	mvn r1, #0
 	cmp r0, r1
 	ldmeqia sp!, {r4, r5, r6, pc}

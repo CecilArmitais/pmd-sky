@@ -136,8 +136,8 @@ _023145D4:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	arm_func_end GOACryptInit
 
-	arm_func_start GOADecryptByte
-GOADecryptByte: ; 0x02314648
+	arm_func_start GOAEncryptByte
+GOAEncryptByte: ; 0x02314648
 	stmdb sp!, {r4, lr}
 	ldrb r4, [r0, #0x100]
 	add r2, r4, #1
@@ -189,7 +189,7 @@ GOADecryptByte: ; 0x02314648
 	strb r1, [r0, #0x104]
 	ldrb r0, [r0, #0x103]
 	ldmia sp!, {r4, pc}
-	arm_func_end GOADecryptByte
+	arm_func_end GOAEncryptByte
 
 	arm_func_start GOAEncrypt
 GOAEncrypt: ; 0x02314714
@@ -203,7 +203,7 @@ GOAEncrypt: ; 0x02314714
 _02314730:
 	ldrb r1, [r6, r4]
 	mov r0, r7
-	bl GOADecryptByte
+	bl GOAEncryptByte
 	strb r0, [r6, r4]
 	add r4, r4, #1
 	cmp r4, r5

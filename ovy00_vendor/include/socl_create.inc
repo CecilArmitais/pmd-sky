@@ -11,11 +11,11 @@
 .public OS_InitMutex
 .public OS_RestoreInterrupts
 .public OS_WakeupThreadDirect
-.public Socli_CommandPacketHandler
 .public SOCLi_CreateCommandPacket
 .public SOCLi_ExecCommandPacketInCtrlPipe
 .public SOCLi_RoundUp4
 .public SOCLi_SocketRegister
 .public SOCLi_UdpRecvCallback
+.public Socli_CommandPacketHandler
 .public ov00_02318868
 .public ov00_023268CC

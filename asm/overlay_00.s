@@ -827,7 +827,7 @@ ov00_022BD2C0: ; 0x022BD2C0
 	add r2, r2, #0xe0
 #endif
 	mla r0, r1, r0, r2
-	bl Dwc_IsBuddyFriendData
+	bl DWC_IsBuddyFriendData
 	and r0, r0, #0xff
 	ldmia sp!, {r3, pc}
 	.align 2, 0
@@ -887,7 +887,7 @@ _022BD34C:
 	add r0, r0, #0xe0
 #endif
 	add r0, r0, r6
-	bl Dwc_IsBuddyFriendData
+	bl DWC_IsBuddyFriendData
 	cmp r0, #0
 	addne r5, r5, #1
 _022BD380:
@@ -1416,7 +1416,7 @@ _022BD7B4: .word ov00_0231D42C
 	arm_func_start ov00_022BD7B8
 ov00_022BD7B8: ; 0x022BD7B8
 	stmdb sp!, {r3, lr}
-	bl Dwc_ProcessInet
+	bl DWC_ProcessInet
 	bl DWC_CheckInet
 	cmp r0, #0
 	movne r0, #1
@@ -1436,7 +1436,7 @@ ov00_022BD7D8: ; 0x022BD7D8
 	arm_func_start ov00_022BD7E8
 ov00_022BD7E8: ; 0x022BD7E8
 	stmdb sp!, {r3, lr}
-	bl Dwc_GetInetStatus
+	bl DWC_GetInetStatus
 	cmp r0, #8
 	addls pc, pc, r0, lsl #2
 	b _022BD868

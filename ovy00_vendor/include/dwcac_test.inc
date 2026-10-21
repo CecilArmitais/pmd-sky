@@ -11,12 +11,12 @@
 .public DWCi_ConvConnectAPType
 .public MI_CpuCopy8
 .public OS_GetTick
-.public SOC_Startup
+.public SOCL_CalmDown
+.public SOC_Cleanup
 .public SOC_GetHostID
 .public SOC_SetResolver
-.public SOCL_CalmDown
+.public SOC_Startup
 .public WCM_GetPhase
 .public _ll_udiv
-.public ov00_022CF7E8
 .public ov00_023181D0
 .public ov00_023268C0

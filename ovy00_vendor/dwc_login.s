@@ -286,7 +286,7 @@ DWCi_GPConnectCallback: ; 0x022E2DBC
 	mov r2, lr
 	mov r0, #1
 	str r3, [ip, #4]
-	bl Dwci_SetGpStatus
+	bl DWCi_SetGPStatus
 	bl Dwci_HandleGpError_Login
 	cmp r0, #0
 	addne sp, sp, #8
@@ -298,7 +298,7 @@ DWCi_GPConnectCallback: ; 0x022E2DBC
 	ldr r2, [r3, #0x18]
 	ldr r3, [r3, #0x14]
 	blx r3
-	bl Dwci_GT2Startup
+	bl DWCi_GT2Startup
 	cmp r0, #0
 	addne sp, sp, #8
 	ldmneia sp!, {r3, r4, r5, r6, r7, pc}
@@ -323,7 +323,7 @@ _022E2EA0:
 	ldr r1, [r4, #4]
 	mov r2, lr
 	mov r3, lr
-	bl GpGetInfo
+	bl gpGetInfo
 	bl Dwci_HandleGpError_Login
 	add sp, sp, #8
 	cmp r0, #0
@@ -382,7 +382,7 @@ DWCi_GPConnect: ; 0x022E2F0C
 	ldr r0, [r2]
 	add r1, r2, #0x48
 	add r2, r2, #0x148
-	bl GpConnectPreAuthenticatedA
+	bl gpConnectPreAuthenticatedA
 	bl Dwci_HandleGpError_Login
 	cmp r0, #0
 	ldreq r0, _022E2FA4 ; =ov00_02326F28
@@ -683,7 +683,7 @@ DWCi_GPGetInfoCallback: ; 0x022E337C
 	ldr r1, _022E3514 ; =0x00000705
 	add r2, sp, #0x32
 	mov r0, r5
-	bl GpGetInfoNoWait
+	bl gpSetInfosA
 	bl Dwci_HandleGpError_Login
 	cmp r0, #0
 	addne sp, sp, #0x48
@@ -698,7 +698,7 @@ DWCi_GPGetInfoCallback: ; 0x022E337C
 	ldr r1, [r4, #4]
 	mov r0, r5
 	mov r3, r2
-	bl GpGetInfo
+	bl gpGetInfo
 	bl Dwci_HandleGpError_Login
 	add sp, sp, #0x48
 	cmp r0, #0
@@ -758,7 +758,7 @@ _022E34E4:
 	ldr r1, [r4, #4]
 	mov r0, r5
 	mov r3, r2
-	bl GpGetInfo
+	bl gpGetInfo
 	bl Dwci_HandleGpError_Login
 	cmp r0, #0
 	add sp, sp, #0x48

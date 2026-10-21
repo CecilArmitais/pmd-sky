@@ -36,7 +36,7 @@ _022D8ACC:
 _022D8AE8:
 	cmp r0, #0x12
 	bhs _022D8B00
-	bl CloseSocket_Dwc
+	bl CloseSocket
 	cmp r0, #1
 	moveq r0, #0xa
 	streqb r0, [r4]
@@ -94,8 +94,8 @@ _022D8B90:
 	ldmia sp!, {r3, pc}
 	arm_func_end DisConnectAP
 
-	arm_func_start CloseSocket_Dwc
-CloseSocket_Dwc: ; 0x022D8B98
+	arm_func_start CloseSocket
+CloseSocket: ; 0x022D8B98
 	stmdb sp!, {r3, lr}
 	ldr r0, _022D8BDC ; =ov00_02318868
 	ldr r0, [r0]
@@ -106,7 +106,7 @@ CloseSocket_Dwc: ; 0x022D8B98
 	cmp r0, #0
 	movne r0, #0
 	ldmneia sp!, {r3, pc}
-	bl ov00_022CF7E8
+	bl SOC_Cleanup
 	cmp r0, #0
 	mvnne r1, #0x26
 	cmpne r0, r1
@@ -115,5 +115,5 @@ CloseSocket_Dwc: ; 0x022D8B98
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022D8BDC: .word ov00_02318868
-	arm_func_end CloseSocket_Dwc
+	arm_func_end CloseSocket
 

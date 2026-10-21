@@ -18,14 +18,14 @@
 .public DWC_GetFriendDataType
 .public DWC_GetFriendKey
 .public Dwc_GetGsProfileId
-.public Dwc_GetInetStatus
+.public DWC_GetInetStatus
 .public DWC_GetIngamesnCheckResult
 .public Dwc_GetLastErrorEx
 .public DWC_GetLinkLevel
 .public Dwc_Init
 .public Dwc_InitFriendsMatch
 .public DWC_InitInet
-.public Dwc_IsBuddyFriendData
+.public DWC_IsBuddyFriendData
 .public DWC_IsEqualFriendData
 .public DWC_IsValidFriendData
 .public Dwc_LoginAsync
@@ -37,7 +37,7 @@
 .public DWC_NdInitAsync
 .public DWC_NdSetAttr
 .public Dwc_ProcessFriendsMatch
-.public Dwc_ProcessInet
+.public DWC_ProcessInet
 .public DWC_ReportUserData
 .public DWC_SetAuthServer
 .public Dwc_SetBuddyFriendCallback

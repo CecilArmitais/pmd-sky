@@ -12,7 +12,7 @@ CPSi_md5_block: ; 0x022D2CA0
 	add r0, sp, #4
 	mov r2, #0x40
 	ldmia r3, {r4, r5, r6, r7}
-	bl long_from_char_md5
+	bl long_from_char_md5__dup
 	mov r3, #0
 	ldr lr, _022D30B4 ; =ov00_02318934
 	mov ip, r3
@@ -359,7 +359,7 @@ CPSi_md5_result: ; 0x022D31BC
 	mov r0, r4
 	add r1, r5, #0x10
 	mov r2, #8
-	bl char_from_long_md5
+	bl char_from_long_md5__dup
 	ldr r0, [r5, #0x10]
 	ldr r1, _022D3220 ; =ov00_02318974
 	mov r0, r0, lsr #3
@@ -376,7 +376,7 @@ CPSi_md5_result: ; 0x022D31BC
 	mov r0, r4
 	mov r1, r5
 	mov r2, #0x10
-	bl char_from_long_md5
+	bl char_from_long_md5__dup
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _022D3220: .word ov00_02318974

@@ -118,8 +118,8 @@ DWCi_Ndi_getDSdesc: ; 0x022EFFD8
 _022F0060: .word 0x027FFE0C
 	arm_func_end DWCi_Ndi_getDSdesc
 
-	arm_func_start Dwci_Ndi_GetUserAgent
-Dwci_Ndi_GetUserAgent: ; 0x022F0064
+	arm_func_start DWCi_Ndi_getUserAgent
+DWCi_Ndi_getUserAgent: ; 0x022F0064
 	stmdb sp!, {r3, lr}
 	ldr r2, _022F0084 ; =ov00_0231A534
 	mov ip, #1
@@ -130,7 +130,7 @@ Dwci_Ndi_GetUserAgent: ; 0x022F0064
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022F0084: .word ov00_0231A534
-	arm_func_end Dwci_Ndi_GetUserAgent
+	arm_func_end DWCi_Ndi_getUserAgent
 
 	arm_func_start req_callback
 req_callback: ; 0x022F0088
@@ -663,8 +663,8 @@ _022F07E4: .word ov00_02327748
 _022F07E8: .word ov00_02327740
 	arm_func_end runHttp
 
-	arm_func_start Dwci_NdGetFileListNumAsync
-Dwci_NdGetFileListNumAsync: ; 0x022F07EC
+	arm_func_start DWCi_NdGetFileListNumAsync
+DWCi_NdGetFileListNumAsync: ; 0x022F07EC
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #0x10
 	mov ip, #0x80
@@ -697,10 +697,10 @@ Dwci_NdGetFileListNumAsync: ; 0x022F07EC
 	.align 2, 0
 _022F0860: .word ov00_023182FC
 _022F0864: .word ov00_0232788C
-	arm_func_end Dwci_NdGetFileListNumAsync
+	arm_func_end DWCi_NdGetFileListNumAsync
 
-	arm_func_start Dwci_NdGetFileListAsync
-Dwci_NdGetFileListAsync: ; 0x022F0868
+	arm_func_start DWCi_NdGetFileListAsync
+DWCi_NdGetFileListAsync: ; 0x022F0868
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x1c
 	mov r4, r2
@@ -884,7 +884,7 @@ _022F0B1C: .word ov00_02327744
 _022F0B20: .word ov00_02318308
 _022F0B24: .word ov00_0231A5E4
 _022F0B28: .word ov00_0231A5EC
-	arm_func_end Dwci_NdGetFileListAsync
+	arm_func_end DWCi_NdGetFileListAsync
 
 	arm_func_start Dwci_NdGetFileAsync
 Dwci_NdGetFileAsync: ; 0x022F0B2C

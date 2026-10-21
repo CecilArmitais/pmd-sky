@@ -483,13 +483,13 @@ _022CF7E0: .word FreeFunc_SOCL
 _022CF7E4: .word ov00_02326974
 	arm_func_end SOC_Startup
 
-	arm_func_start ov00_022CF7E8
-ov00_022CF7E8: ; 0x022CF7E8
+	arm_func_start SOC_Cleanup
+SOC_Cleanup: ; 0x022CF7E8
 	ldr ip, _022CF7F0 ; =SOCL_Cleanup
 	bx ip
 	.align 2, 0
 _022CF7F0: .word SOCL_Cleanup
-	arm_func_end ov00_022CF7E8
+	arm_func_end SOC_Cleanup
 
 	arm_func_start SOC_InetNtoA
 SOC_InetNtoA: ; 0x022CF7F4

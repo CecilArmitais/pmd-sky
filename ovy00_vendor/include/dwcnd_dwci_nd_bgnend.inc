@@ -5,7 +5,7 @@
 .public DWCi_Ndi_freeAttr
 .public DWCi_Ndi_getApInfo
 .public DWCi_Ndi_getMacAddress
-.public Dwci_Ndi_GetUserAgent
+.public DWCi_Ndi_getUserAgent
 .public DWCi_Ndi_initHttpCallback
 .public DWCi_Ndi_initLockGlobal
 .public DWCi_Ndi_memcpy

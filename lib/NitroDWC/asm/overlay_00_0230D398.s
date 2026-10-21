@@ -29,8 +29,8 @@ Gti2BufferWriteUShort: ; 0x0230D3B0
 	bx lr
 	arm_func_end Gti2BufferWriteUShort
 
-	arm_func_start Gti2BufferWriteData
-Gti2BufferWriteData: ; 0x0230D3E0
+	arm_func_start gti2BufferWriteData
+gti2BufferWriteData: ; 0x0230D3E0
 	stmdb sp!, {r4, r5, r6, lr}
 	movs r6, r1
 	mov r5, r2
@@ -54,10 +54,10 @@ _0230D410:
 	add r0, r0, r5
 	str r0, [r4, #8]
 	ldmia sp!, {r4, r5, r6, pc}
-	arm_func_end Gti2BufferWriteData
+	arm_func_end gti2BufferWriteData
 
-	arm_func_start Gti2BufferShorten
-Gti2BufferShorten: ; 0x0230D438
+	arm_func_start gti2BufferShorten
+gti2BufferShorten: ; 0x0230D438
 	stmdb sp!, {r3, r4, r5, lr}
 	mvn r3, #0
 	mov r5, r0
@@ -76,10 +76,10 @@ Gti2BufferShorten: ; 0x0230D438
 	sub r0, r0, r4
 	str r0, [r5, #8]
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end Gti2BufferShorten
+	arm_func_end gti2BufferShorten
 
-	arm_func_start Gti2SocketErrorCallback
-Gti2SocketErrorCallback: ; 0x0230D480
+	arm_func_start gti2SocketErrorCallback
+gti2SocketErrorCallback: ; 0x0230D480
 	stmdb sp!, {r4, lr}
 	movs r4, r0
 	moveq r0, #1
@@ -109,10 +109,10 @@ Gti2SocketErrorCallback: ; 0x0230D480
 _0230D4E8:
 	mov r0, #1
 	ldmia sp!, {r4, pc}
-	arm_func_end Gti2SocketErrorCallback
+	arm_func_end gti2SocketErrorCallback
 
-	arm_func_start Gti2ConnectAttemptCallback
-Gti2ConnectAttemptCallback: ; 0x0230D4F0
+	arm_func_start gti2ConnectAttemptCallback
+gti2ConnectAttemptCallback: ; 0x0230D4F0
 	stmdb sp!, {r4, r5, lr}
 	sub sp, sp, #0xc
 	mov r4, r1
@@ -170,10 +170,10 @@ _0230D5C4:
 	mov r0, #1
 	add sp, sp, #0xc
 	ldmia sp!, {r4, r5, pc}
-	arm_func_end Gti2ConnectAttemptCallback
+	arm_func_end gti2ConnectAttemptCallback
 
-	arm_func_start Gti2ConnectedCallback
-Gti2ConnectedCallback: ; 0x0230D5D0
+	arm_func_start gti2ConnectedCallback
+gti2ConnectedCallback: ; 0x0230D5D0
 	stmdb sp!, {r4, lr}
 	movs r4, r0
 	moveq r0, #1
@@ -217,10 +217,10 @@ Gti2ConnectedCallback: ; 0x0230D5D0
 _0230D670:
 	mov r0, #1
 	ldmia sp!, {r4, pc}
-	arm_func_end Gti2ConnectedCallback
+	arm_func_end gti2ConnectedCallback
 
-	arm_func_start Gti2ReceivedCallback
-Gti2ReceivedCallback: ; 0x0230D678
+	arm_func_start gti2ReceivedCallback
+gti2ReceivedCallback: ; 0x0230D678
 	stmdb sp!, {r4, lr}
 	movs r4, r0
 	moveq r0, #1
@@ -263,10 +263,10 @@ Gti2ReceivedCallback: ; 0x0230D678
 _0230D714:
 	mov r0, #1
 	ldmia sp!, {r4, pc}
-	arm_func_end Gti2ReceivedCallback
+	arm_func_end gti2ReceivedCallback
 
-	arm_func_start Gti2ClosedCallback
-Gti2ClosedCallback: ; 0x0230D71C
+	arm_func_start gti2ClosedCallback
+gti2ClosedCallback: ; 0x0230D71C
 	stmdb sp!, {r4, lr}
 	movs r4, r0
 	moveq r0, #1
@@ -304,7 +304,7 @@ Gti2ClosedCallback: ; 0x0230D71C
 _0230D7A4:
 	mov r0, #1
 	ldmia sp!, {r4, pc}
-	arm_func_end Gti2ClosedCallback
+	arm_func_end gti2ClosedCallback
 
 	arm_func_start Gti2PingCallback
 Gti2PingCallback: ; 0x0230D7AC
@@ -357,7 +357,7 @@ Gti2SendFilterCallback: ; 0x0230D83C
 	moveq r0, #1
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, [r7, #0x98]
-	bl ArrayNth_Gsi
+	bl ArrayNth
 	movs lr, r0
 	moveq r0, #1
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
@@ -402,8 +402,8 @@ _0230D8FC:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end Gti2SendFilterCallback
 
-	arm_func_start Gti2ReceiveFilterCallback
-Gti2ReceiveFilterCallback: ; 0x0230D904
+	arm_func_start gti2ReceiveFilterCallback
+gti2ReceiveFilterCallback: ; 0x0230D904
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	movs r7, r0
 	mov r6, r1
@@ -412,9 +412,9 @@ Gti2ReceiveFilterCallback: ; 0x0230D904
 	moveq r0, #1
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, [r7, #0x9c]
-	bl ArrayNth_Gsi
+	bl ArrayNth
 	movs lr, r0
-	arm_func_end Gti2ReceiveFilterCallback
+	arm_func_end gti2ReceiveFilterCallback
 
 	arm_func_start ov00_0230D92C
 ov00_0230D92C: ; 0x0230D92C
@@ -461,8 +461,8 @@ _0230D9C4:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end ov00_0230D92C
 
-	arm_func_start Gti2DumpCallback
-Gti2DumpCallback: ; 0x0230D9CC
+	arm_func_start gti2DumpCallback
+gti2DumpCallback: ; 0x0230D9CC
 	stmdb sp!, {r4, r5, lr}
 	sub sp, sp, #0xc
 	movs r5, r0
@@ -523,7 +523,7 @@ _0230DAAC:
 	mov r0, #1
 	add sp, sp, #0xc
 	ldmia sp!, {r4, r5, pc}
-	arm_func_end Gti2DumpCallback
+	arm_func_end gti2DumpCallback
 
 	arm_func_start Gti2UnrecognizedMessageCallback
 Gti2UnrecognizedMessageCallback: ; 0x0230DAB8
@@ -615,7 +615,7 @@ gti2StartConnectionAttempt: ; 0x0230DBB8
 	ldr r0, [sp, #0x38]
 	cmp r0, #0
 	ble _0230DC18
-	bl gsimalloc
+	bl gsimalloc__cfg
 	cmp r0, #0
 	str r0, [r5, #0x38]
 	addeq sp, sp, #0x20
@@ -634,13 +634,13 @@ _0230DC18:
 	ldmneia r4, {r0, r1, r2, r3}
 	stmneia ip, {r0, r1, r2, r3}
 	add r0, sp, #0
-	bl Gti2GetChallenge
+	bl gti2GetChallenge
 	add r1, sp, #0
 	add r0, r5, #0x68
 	bl gti2GetResponse
 	add r1, sp, #0
 	mov r0, r5
-	bl Gti2SendClientChallenge
+	bl gti2SendClientChallenge
 	mov r0, #0
 	str r0, [r5, #0xc]
 	add sp, sp, #0x20
@@ -665,7 +665,7 @@ gti2AcceptConnection: ; 0x0230DC60
 	cmp r1, #4
 	movne r0, r2
 	ldmneia sp!, {r3, r4, r5, pc}
-	bl Gti2SendAccept
+	bl gti2SendAccept
 	mov r0, #5
 	cmp r4, #0
 	str r0, [r5, #0xc]
@@ -694,7 +694,7 @@ gti2RejectConnection: ; 0x0230DCBC
 	ldr r1, [sp, #0xc]
 	ldr r2, [sp, #0x10]
 	mov r0, r4
-	bl Gti2SendReject
+	bl gti2SendReject
 	mov r0, #6
 	str r0, [r4, #0xc]
 	ldmia sp!, {r4, lr}
@@ -712,12 +712,12 @@ gti2ConnectionSendData: ; 0x0230DD14
 	ldrh r2, [r4, #4]
 	ldr r0, [r4, #8]
 	ldr r1, [r4]
-	bl Gti2SocketSend
+	bl gti2SocketSend
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
 	ldmeqia sp!, {r3, r4, pc}
-	bl current_time_gsi
+	bl current_time
 	str r0, [r4, #0x88]
 	mov r0, #1
 	add sp, sp, #4
@@ -762,7 +762,7 @@ _0230DDBC:
 	mov r0, r4
 	mov r3, r2
 	mov r1, #6
-	bl Gti2ConnectedCallback
+	bl gti2ConnectedCallback
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqia sp!, {r4, pc}
@@ -787,14 +787,14 @@ gti2SendRetries: ; 0x0230DE00
 _0230DE24:
 	ldr r0, [r7, #0x60]
 	mov r1, r4
-	bl ArrayNth_Gsi
+	bl ArrayNth
 	mov r1, r0
 	ldr r0, [r1, #0xc]
 	sub r0, r6, r0
 	cmp r0, #0x3e8
 	bls _0230DE58
 	mov r0, r7
-	bl Gti2ResendMessage
+	bl gti2ResendMessage
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
@@ -818,7 +818,7 @@ gti2CheckPendingAck: ; 0x0230DE6C
 	sub r1, r1, r2
 	cmp r1, #0x64
 	bls _0230DEA0
-	bl Gti2SendAck
+	bl gti2SendAck
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqia sp!, {r3, pc}
@@ -835,7 +835,7 @@ gti2CheckKeepAlive: ; 0x0230DEA8
 	sub r1, r1, r3
 	cmp r1, r2
 	bls _0230DED0
-	bl Gti2SendKeepAlive
+	bl gti2SendKeepAlive
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqia sp!, {r3, pc}
@@ -890,14 +890,14 @@ gti2CloseConnection: ; 0x0230DF44
 	bl gti2SendClosed
 	mov r0, r4
 	mov r1, #0
-	bl Gti2ClosedCallback
+	bl gti2ClosedCallback
 	mov r0, r4
 	bl gti2FreeSocketConnection
 	ldmia sp!, {r4, pc}
 _0230DF84:
 	mov r1, #6
 	str r1, [r4, #0xc]
-	bl Gti2SendClose
+	bl gti2SendClose
 	ldmia sp!, {r4, pc}
 	arm_func_end gti2CloseConnection
 
@@ -917,12 +917,12 @@ gti2ConnectionClosed: ; 0x0230DF94
 	add r1, sp, #8
 	ldr r0, [r0, #8]
 	ldr r0, [r0, #0xc]
-	bl TableRemove_Gsi
+	bl TableRemove
 	ldr r0, [sp, #8]
 	add r1, sp, #8
 	ldr r0, [r0, #8]
 	ldr r0, [r0, #0x10]
-	bl ArrayAppend_Gsi
+	bl ArrayAppend
 	ldmia sp!, {r3, lr}
 	add sp, sp, #0x10
 	bx lr
@@ -935,40 +935,40 @@ gti2ConnectionCleanup: ; 0x0230DFF0
 	ldr r0, [r4, #0x38]
 	cmp r0, #0
 	beq _0230E008
-	bl gsifree
+	bl gsifree__cfg
 _0230E008:
 	ldr r0, [r4, #0x44]
 	cmp r0, #0
 	beq _0230E018
-	bl gsifree
+	bl gsifree__cfg
 _0230E018:
 	ldr r0, [r4, #0x50]
 	cmp r0, #0
 	beq _0230E028
-	bl gsifree
+	bl gsifree__cfg
 _0230E028:
 	ldr r0, [r4, #0x5c]
 	cmp r0, #0
 	beq _0230E038
-	bl ArrayFree_Gsi
+	bl ArrayFree
 _0230E038:
 	ldr r0, [r4, #0x60]
 	cmp r0, #0
 	beq _0230E048
-	bl ArrayFree_Gsi
+	bl ArrayFree
 _0230E048:
 	ldr r0, [r4, #0x98]
 	cmp r0, #0
 	beq _0230E058
-	bl ArrayFree_Gsi
+	bl ArrayFree
 _0230E058:
 	ldr r0, [r4, #0x9c]
 	cmp r0, #0
 	beq _0230E068
-	bl ArrayFree_Gsi
+	bl ArrayFree
 _0230E068:
 	mov r0, r4
-	bl gsifree
+	bl gsifree__cfg
 	ldmia sp!, {r4, pc}
 	arm_func_end gti2ConnectionCleanup
 
@@ -999,7 +999,7 @@ gt2CloseSocket: ; 0x0230E098
 gt2Think: ; 0x0230E0B0
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl Gti2ReceiveMessages
+	bl gti2ReceiveMessages
 	cmp r0, #0
 	ldmeqia sp!, {r4, pc}
 	mov r0, r4
@@ -1045,7 +1045,7 @@ gt2Connect: ; 0x0230E104
 	add r1, sp, #4
 	add r2, sp, #0
 	mov r4, r3
-	bl Gt2StringToAddress
+	bl gt2StringToAddress
 	cmp r0, #0
 	ldrne r2, [sp, #4]
 	cmpne r2, #0
@@ -1239,7 +1239,7 @@ gt2CloseAllConnectionsHard: ; 0x0230E3A4
 	ldr r0, [r0, #0xc]
 	ldr r1, _0230E3E4 ; =gti2CloseAllConnectionsHardMap
 	mov r2, #0
-	bl TableMap_Gsi
+	bl TableMapSafe
 	ldr r0, _0230E3E0 ; =ov00_02328E18
 	mov r1, #0
 	str r1, [r0]

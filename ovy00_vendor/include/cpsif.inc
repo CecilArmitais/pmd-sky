@@ -8,9 +8,9 @@
 .public OS_SleepThread
 .public OS_UnlockMutex
 .public OS_WakeupThread
-.public WM_SetDCFData
 .public WCMi_GetSystemWork
 .public WCMi_ResetKeepAliveAlarm
+.public WM_SetDCFData
 .public ov00_02326C50
 .public ov00_02326C54
 .public ov00_02326C5C

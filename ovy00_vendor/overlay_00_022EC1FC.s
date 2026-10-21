@@ -193,8 +193,8 @@ _022EC458: .word ov00_023276C0
 _022EC45C: .word ov00_023276C0
 	arm_func_end Dwci_InsertReliableQueue
 
-	arm_func_start Dwc_IsSendableReliable
-Dwc_IsSendableReliable: ; 0x022EC460
+	arm_func_start DWCi_IsSendableReliable
+DWCi_IsSendableReliable: ; 0x022EC460
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r4, r0
 	mov r5, r1
@@ -234,7 +234,7 @@ _022EC4A8:
 	movne r0, #1
 	moveq r0, #0
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end Dwc_IsSendableReliable
+	arm_func_end DWCi_IsSendableReliable
 
 	arm_func_start DWCi_SendReliable
 DWCi_SendReliable: ; 0x022EC4F0
@@ -249,7 +249,7 @@ DWCi_SendReliable: ; 0x022EC4F0
 	mov r4, r0
 	mov r0, r7
 	mov r1, r8
-	bl Dwc_IsSendableReliable
+	bl DWCi_IsSendableReliable
 	cmp r0, #0
 	addeq sp, sp, #8
 	moveq r0, #0
@@ -268,7 +268,7 @@ DWCi_SendReliable: ; 0x022EC4F0
 	mov r0, r7
 	mov r2, #8
 	mov r3, #1
-	bl Dwcs_Send
+	bl DWCs_Send
 	ldr r0, _022EC60C ; =ov00_023276C8
 	ldr r0, [r0]
 	add r0, r0, #0x600
@@ -285,7 +285,7 @@ DWCi_SendReliable: ; 0x022EC4F0
 	mov r1, r6
 	mov r2, sb
 	mov r3, #1
-	bl Dwcs_Send
+	bl DWCs_Send
 	ldr r0, [r4, #0xc]
 	add r1, r0, sb
 	str r1, [r4, #0xc]
@@ -415,7 +415,7 @@ DWCi_PingCallback: ; 0x022EC718
 	ldr r1, [r1, #0x60c]
 	cmp r1, #0
 	ldmeqia sp!, {r4, pc}
-	bl Dwci_GetConnectionAid
+	bl DWCi_GetConnectionAID
 	ldr r2, _022EC754 ; =ov00_023276C8
 	mov r1, r0
 	ldr r2, [r2]
@@ -510,7 +510,7 @@ _022EC824:
 	add r1, r3, r1
 	mov r2, r6
 	mov r3, #1
-	bl Dwcs_Send
+	bl DWCs_Send
 	ldr r0, [r5, #0xc]
 	add r1, r0, r6
 	str r1, [r5, #0xc]
@@ -624,13 +624,13 @@ DWCs_GetRecvState: ; 0x022EC9CC
 _022EC9E4: .word ov00_023276C8
 	arm_func_end DWCs_GetRecvState
 
-	arm_func_start Dwcs_Send
-Dwcs_Send: ; 0x022EC9E8
+	arm_func_start DWCs_Send
+DWCs_Send: ; 0x022EC9E8
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r5, r3
 	mov r7, r1
 	mov r6, r2
-	bl Dwci_GetGT2Connection
+	bl DWCi_GetGT2Connection
 	mov r4, r0
 	cmp r5, #0
 	beq _022ECA58
@@ -663,14 +663,14 @@ _022ECA58:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
 _022ECA6C: .word 0xFFFE82A2
-	arm_func_end Dwcs_Send
+	arm_func_end DWCs_Send
 
 	arm_func_start DWCs_HandleReliableMessage
 DWCs_HandleReliableMessage: ; 0x022ECA70
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r1
 	mov r5, r2
-	bl Dwci_GetConnectionAid
+	bl DWCi_GetConnectionAID
 	mov r4, r0
 	bl DWCs_GetRecvState
 	cmp r0, #4
@@ -743,7 +743,7 @@ DWCs_HandleUnreliableMessage: ; 0x022ECB64
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r1
 	mov r5, r2
-	bl Dwci_GetConnectionAid
+	bl DWCi_GetConnectionAID
 	ldr r2, _022ECBE0 ; =ov00_023276C8
 	mov r1, #0x30
 	ldr r2, [r2]
@@ -923,7 +923,7 @@ DWCs_RecvSystemDataBody: ; 0x022ECD90
 	arm_func_start DWCs_GetOutgoingBufferFreeSize
 DWCs_GetOutgoingBufferFreeSize: ; 0x022ECDCC
 	stmdb sp!, {r3, lr}
-	bl Dwci_GetGT2Connection
+	bl DWCi_GetGT2Connection
 	bl gt2GetOutgoingBufferFreeSpace
 	ldr r1, _022ECDEC ; =0xFFFFFDF9
 	add r0, r0, r1

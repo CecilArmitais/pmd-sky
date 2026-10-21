@@ -1,0 +1,13 @@
+#pragma once
+.public DWCi_BM_GetWiFiInfo
+.public DWCi_BM_SetWiFiInfo
+.public MI_CpuCopy8
+.public OS_GetMacAddress
+.public OS_GetTick
+.public OS_IsTickAvailable
+.public RTC_ConvertDateTimeToSecond
+.public RTC_GetDate
+.public RTC_GetTime
+.public RTC_Init
+.public ov00_0231826C
+.public ov00_02318274

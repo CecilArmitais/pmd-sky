@@ -22,7 +22,7 @@
 .public DWC_BM_Init
 .public Dwc_CleanupInet
 .public DWCi_AC_InsertApInfo
-.public Dwci_Auth_GetNewWiFiInfo
+.public DWCi_AUTH_GetNewWiFiInfo
 .public DWCi_BACKUPlConvMaskAddr
 .public DWCi_BACKUPlConvMaskCidr
 .public DWCi_BACKUPlConvWifiInfo
@@ -172,7 +172,7 @@
 .public OS_WaitVBlankIntr
 .public OS_WakeupThreadDirect
 .public ov00_022BDC5C
-.public ov00_022CF7E8
+.public SOC_Cleanup
 .public ov00_02318158
 .public ov00_02318160
 .public ov00_023250C8

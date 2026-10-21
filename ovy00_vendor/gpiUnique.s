@@ -12,7 +12,7 @@ GpiProcessRegisterUniqueNick: ; 0x0230B728
 	mov r1, r4
 	mov r2, #1
 	mov r6, r0
-	bl GpiCheckForError
+	bl gpiCheckForError
 	cmp r0, #0
 	addne sp, sp, #0x10
 	movne r0, #4
@@ -26,11 +26,11 @@ GpiProcessRegisterUniqueNick: ; 0x0230B728
 	ldr r2, _0230B824 ; =ov00_0231BD28
 	mov r0, r6
 	mov r1, #1
-	bl GpiSetError
+	bl gpiSetError
 	mov r0, r6
 	mov r1, #3
 	mov r2, #1
-	bl GpiCallErrorCallback
+	bl gpiCallErrorCallback
 	add sp, sp, #0x10
 	mov r0, #3
 	ldmia sp!, {r4, r5, r6, pc}
@@ -42,7 +42,7 @@ _0230B79C:
 	cmp r1, #0
 	beq _0230B808
 	mov r0, #4
-	bl gsimalloc
+	bl gsimalloc__cfg
 	movs r3, r0
 	bne _0230B7DC
 	ldr r1, _0230B828 ; =ov00_0231BD58
@@ -59,14 +59,14 @@ _0230B7DC:
 	str r2, [sp, #4]
 	mov r0, r6
 	ldmia r1, {r1, r2}
-	bl GpiAddCallback
+	bl gpiAddCallback
 	cmp r0, #0
 	addne sp, sp, #0x10
 	ldmneia sp!, {r4, r5, r6, pc}
 _0230B808:
 	mov r0, r6
 	mov r1, r5
-	bl GpiRemoveOperation
+	bl gpiRemoveOperation
 	mov r0, #0
 	add sp, sp, #0x10
 	ldmia sp!, {r4, r5, r6, pc}
@@ -85,7 +85,7 @@ GpiProcessRegisterCdKey: ; 0x0230B82C
 	mov r1, r4
 	mov r2, #1
 	mov r6, r0
-	bl GpiCheckForError
+	bl gpiCheckForError
 	cmp r0, #0
 	addne sp, sp, #0x10
 	movne r0, #4
@@ -99,11 +99,11 @@ GpiProcessRegisterCdKey: ; 0x0230B82C
 	ldr r2, _0230B928 ; =ov00_0231BD28
 	mov r0, r6
 	mov r1, #1
-	bl GpiSetError
+	bl gpiSetError
 	mov r0, r6
 	mov r1, #3
 	mov r2, #1
-	bl GpiCallErrorCallback
+	bl gpiCallErrorCallback
 	add sp, sp, #0x10
 	mov r0, #3
 	ldmia sp!, {r4, r5, r6, pc}
@@ -115,7 +115,7 @@ _0230B8A0:
 	cmp r1, #0
 	beq _0230B90C
 	mov r0, #4
-	bl gsimalloc
+	bl gsimalloc__cfg
 	movs r3, r0
 	bne _0230B8E0
 	ldr r1, _0230B92C ; =ov00_0231BD58
@@ -132,14 +132,14 @@ _0230B8E0:
 	str r2, [sp, #4]
 	mov r0, r6
 	ldmia r1, {r1, r2}
-	bl GpiAddCallback
+	bl gpiAddCallback
 	cmp r0, #0
 	addne sp, sp, #0x10
 	ldmneia sp!, {r4, r5, r6, pc}
 _0230B90C:
 	mov r0, r6
 	mov r1, r5
-	bl GpiRemoveOperation
+	bl gpiRemoveOperation
 	mov r0, #0
 	add sp, sp, #0x10
 	ldmia sp!, {r4, r5, r6, pc}

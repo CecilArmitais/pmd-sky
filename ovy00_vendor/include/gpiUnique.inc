@@ -1,11 +1,11 @@
 #pragma once
-.public GpiAddCallback
-.public GpiCallErrorCallback
-.public GpiCheckForError
-.public GpiRemoveOperation
-.public GpiSetError
+.public gpiAddCallback
+.public gpiCallErrorCallback
+.public gpiCheckForError
+.public gpiRemoveOperation
+.public gpiSetError
 .public gpiSetErrorString
-.public gsimalloc
+.public gsimalloc__cfg
 .public ov00_0231BD20
 .public ov00_0231BD28
 .public ov00_0231BD58

@@ -4,8 +4,8 @@
 .public DWCi_IsError
 .public DWCi_SetError
 .public ghttpCancelRequest
-.public GHttpGetExA
 .public ghttpCleanup
+.public ghttpGetExA
 .public ghttpStartup
 .public ghttpThink
 .public ov00_023276CC

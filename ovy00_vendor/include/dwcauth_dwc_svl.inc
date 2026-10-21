@@ -1,6 +1,6 @@
 #pragma once
 .public DWC_Auth_GetCalInfoFromNVRAM
-.public Dwc_Auth_SetCalInfoToHttp
+.public DWC_Auth_SetCalInfoToHttp
 .public DWC_Auth_SetNasTimeDiff
 .public DWC_Http_Add_PostBase64Item
 .public DWC_Http_Create

@@ -1,4 +1,5 @@
 #pragma once
+.public NHTTPi_SocCancel
 .public NHTTPi_allFreeReqQueue
 .public NHTTPi_freeReqQueue
 .public NHTTPi_kickCommThread
@@ -6,11 +7,10 @@
 .public NHTTPi_memclr
 .public NHTTPi_memcpy
 .public NHTTPi_setReqQueue
-.public NHTTPi_SocCancel
 .public NHTTPi_strToHex
-.public NHTTPi_strtonum
 .public NHTTPi_strlen
 .public NHTTPi_strnicmp
+.public NHTTPi_strtonum
 .public NHTTPi_unlockReqList
 .public ov00_023183A4
 .public ov00_0231A60C

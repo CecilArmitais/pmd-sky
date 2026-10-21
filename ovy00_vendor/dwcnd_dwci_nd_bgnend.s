@@ -53,7 +53,7 @@ DWCi_NdStartup: ; 0x022EFC88
 	str r1, [ip, #0x10]
 	bl DWCi_Ndi_getMacAddress
 	ldr r0, _022EFE20 ; =ov00_023277AC
-	bl Dwci_Ndi_GetUserAgent
+	bl DWCi_Ndi_getUserAgent
 	mov r0, r7
 	bl strAlloc
 	ldr r1, _022EFE18 ; =ov00_02327724

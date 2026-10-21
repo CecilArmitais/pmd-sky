@@ -5,12 +5,12 @@ u32 DWCi_Acc_GetFlag_DataType(struct unk_022DB0E0 *a)
     return DWCi_Acc_GetFlags(a) & 3;
 }
 
-u32 Dwc_IsBuddyFriendData(struct unk_022DB0E0 *a)
+u32 DWC_IsBuddyFriendData(struct unk_022DB0E0 *a)
 {
-    return DWC_IsBuddyFriendData(a) && Dwci_IsReverseBuddyFriendData(a);
+    return DWCi_IsBuddyFriendData__wrap(a) && Dwci_IsReverseBuddyFriendData(a);
 }
 
-u32 DWC_IsBuddyFriendData(struct unk_022DB0E0 *a)
+u32 DWCi_IsBuddyFriendData__wrap(struct unk_022DB0E0 *a)
 {
     if (DWCi_Acc_GetFlag_DataType(a) == 3) {
         return (DWCi_Acc_GetFlags(a) & 4) == 4;

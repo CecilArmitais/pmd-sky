@@ -1,10 +1,10 @@
 #pragma once
-.public GpiPeerFinishTransferMessage
-.public GpiPeerStartTransferMessage
-.public gpiSendOrBufferString
-.public GpiValueForKey
 .public OS_SPrintf
 .public STD_TSScanf
+.public gpiPeerFinishTransferMessage
+.public gpiPeerStartTransferMessage
+.public gpiSendOrBufferString
+.public gpiValueForKey
 .public ov00_0231BCF0
 .public ov00_0231BCF4
 .public ov00_0231BD0C

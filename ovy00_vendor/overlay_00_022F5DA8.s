@@ -242,7 +242,6 @@ GsiLargeIntCompare: ; 0x022F60BC
 	b _022F60C4
 _022F60C0:
 	sub r1, r1, #1
-	arm_func_end GsiLargeIntCompare
 _022F60C4:
 	add ip, r0, r1, lsl #2
 	ldr ip, [ip, #-4]
@@ -283,6 +282,7 @@ _022F6118:
 _022F6144:
 	mov r0, #0
 	bx lr
+	arm_func_end GsiLargeIntCompare
 
 	arm_func_start GsiLargeIntStripLeadingZeroes
 GsiLargeIntStripLeadingZeroes: ; 0x022F614C
@@ -291,7 +291,6 @@ _022F6150:
 	ldr r1, [r0]
 	sub r1, r1, #1
 	str r1, [r0]
-	arm_func_end GsiLargeIntStripLeadingZeroes
 _022F615C:
 	ldr r1, [r0]
 	cmp r1, #0
@@ -302,6 +301,7 @@ _022F615C:
 _022F6174:
 	mov r0, #1
 	bx lr
+	arm_func_end GsiLargeIntStripLeadingZeroes
 
 	arm_func_start GsiLargeIntAdd
 GsiLargeIntAdd: ; 0x022F617C

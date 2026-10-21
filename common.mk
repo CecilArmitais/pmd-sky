@@ -142,12 +142,13 @@ PRECOMPILE_OBJ_LIBOTHER_DIR := $(dir $(PRECOMPILE_OBJ_LIBOTHER))
 
 # Directories
 NITROSDK_SRC_SUBDIRS      := os mi snd fs gx fx rtc math std cp pxi dgt spi ctrdg card cht
+NITROWIFI_SRC_SUBDIRS     := cps soc wcm
 
-LIB_SUBDIRS               := DSE NitroSDK MSL_C NitroDWC
+LIB_SUBDIRS               := DSE NitroSDK MSL_C NitroDWC NitroWiFi
 SRC_SUBDIR                := src
 ASM_SUBDIR                := asm ovy00_vendor
-LIB_SRC_SUBDIR            := lib/src $(LIB_SUBDIRS:%=lib/%/src) $(NITROSDK_SRC_SUBDIRS:%=lib/NitroSDK/%/src)
-LIB_ASM_SUBDIR            := lib/asm $(LIB_SUBDIRS:%=lib/%/asm) $(NITROSDK_SRC_SUBDIRS:%=lib/NitroSDK/%/asm)
+LIB_SRC_SUBDIR            := lib/src $(LIB_SUBDIRS:%=lib/%/src) $(NITROSDK_SRC_SUBDIRS:%=lib/NitroSDK/%/src) $(NITROWIFI_SRC_SUBDIRS:%=lib/NitroWiFi/%/src)
+LIB_ASM_SUBDIR            := lib/asm $(LIB_SUBDIRS:%=lib/%/asm) $(NITROSDK_SRC_SUBDIRS:%=lib/NitroSDK/%/asm) $(NITROWIFI_SRC_SUBDIRS:%=lib/NitroWiFi/%/asm)
 ALL_SUBDIRS               := $(SRC_SUBDIR) $(ASM_SUBDIR) $(LIB_SRC_SUBDIR) $(LIB_ASM_SUBDIR)
 
 SRC_BUILDDIR              := $(addprefix $(BUILD_DIR)/,$(SRC_SUBDIR))
@@ -171,7 +172,10 @@ ALL_GAME_OBJS             = $(C_OBJS) $(ASM_OBJS) $(GLOBAL_ASM_OBJS)
 ALL_LIB_OBJS              = $(LIB_C_OBJS) $(LIB_ASM_OBJS)
 ALL_OBJS                  = $(ALL_GAME_OBJS) $(ALL_LIB_OBJS)
 
+NITROWIFI_C_OBJS          := $(filter $(BUILD_DIR)/lib/NitroWiFi/%,$(LIB_C_OBJS))
+
 $(ALL_LIB_OBJS): DEFINES = $(GLB_DEFINES) -DSDK_4M
+$(NITROWIFI_C_OBJS): DEFINES = $(GLB_DEFINES) -DSDK_4M -DSDK_CW -DSDK_CW_FORCE_EXPORT_SUPPORT -DNNS_FINALROM
 
 ALL_BUILDDIRS             := $(sort $(ALL_BUILDDIRS) $(foreach obj,$(ALL_OBJS),$(dir $(obj))))
 
@@ -267,6 +271,7 @@ MW_COMPILE_LIB_NITROSDK += $(DEPFLAGS)
 # sit here because BUILD_C_LIB is assigned after DEPFLAGS are folded in.
 NITROSDK_C_OBJS := $(filter $(BUILD_DIR)/lib/NitroSDK/%,$(LIB_C_OBJS))
 $(NITROSDK_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITROSDK) -c -o
+$(NITROWIFI_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITROSDK) -c -o
 
 $(PRECOMPILE_DEPFILE):
 $(DEPFILES):

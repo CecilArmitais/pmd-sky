@@ -619,7 +619,7 @@ Overlay OVY_0
 	Object ovy00_vendor/socl_cleanup.o
 	Object ovy00_vendor/socl_resolve.o
 	Object ovy00_vendor/socl_poll.o
-	Object ovy00_vendor/socl_misc.o
+	Object lib/NitroWiFi/soc/src/socl_misc.o
 	Object ovy00_vendor/socl_list.o
 	Object ovy00_vendor/soc.o
 	Object ovy00_vendor/socl_ssl.o
@@ -767,6 +767,7 @@ Overlay OVY_0
 	Object ovy00_vendor/sb_serverbrowsing.o
 	Object ovy00_vendor/overlay_00_02315D90.o
 	Object ovy00_vendor/sb_serverlist.o
+	Object ovy00_vendor/overlay_00_rodata_02317F44.o
 }
 Overlay OVY_1
 {

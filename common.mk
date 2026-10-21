@@ -145,7 +145,7 @@ NITROSDK_SRC_SUBDIRS      := os mi snd fs gx fx rtc math std cp pxi dgt spi ctrd
 
 LIB_SUBDIRS               := DSE NitroSDK MSL_C NitroDWC
 SRC_SUBDIR                := src
-ASM_SUBDIR                := asm
+ASM_SUBDIR                := asm ovy00_vendor
 LIB_SRC_SUBDIR            := lib/src $(LIB_SUBDIRS:%=lib/%/src) $(NITROSDK_SRC_SUBDIRS:%=lib/NitroSDK/%/src)
 LIB_ASM_SUBDIR            := lib/asm $(LIB_SUBDIRS:%=lib/%/asm) $(NITROSDK_SRC_SUBDIRS:%=lib/NitroSDK/%/asm)
 ALL_SUBDIRS               := $(SRC_SUBDIR) $(ASM_SUBDIR) $(LIB_SRC_SUBDIR) $(LIB_ASM_SUBDIR)

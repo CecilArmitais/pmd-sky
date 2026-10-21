@@ -589,13 +589,14 @@ Overlay OVY_0
 {
 	After main
 	Object asm/overlay_00.o
+	Object ovy00_vendor/overlay_00_022BE964.o
 	Object src/overlay_00_022DB0E0.o
 	Object lib/src/overlay_00_022DB1A4.o
-	Object asm/overlay_00_022DB2F8.o
+	Object ovy00_vendor/overlay_00_022DB2F8.o
 	Object src/overlay_00_0230D388.o
 	Object lib/NitroDWC/asm/overlay_00_0230D398.o
 	Object src/overlay_00_0230E3E8.o
-	Object asm/overlay_00_0230E460.o
+	Object ovy00_vendor/overlay_00_0230E460.o
 }
 Overlay OVY_1
 {

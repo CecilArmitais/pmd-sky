@@ -1,0 +1,11 @@
+#pragma once
+.public DWC_Auth_CheckWiFiIDNeedCreate
+.public DWC_BM_Init
+.public DWCi_AUTH_MakeWiFiID
+.public DWCi_GsFree
+.public DWCi_GsMalloc
+.public DWCi_GsMemalign
+.public DWCi_GsRealloc
+.public GsiMemoryCallbacksSet
+.public OSi_ReferSymbol
+.public _02000C34

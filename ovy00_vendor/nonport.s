@@ -942,3 +942,8 @@ _022F5ABC: .word ov00_02318470
 _022F5AC0: .word 0x55555556
 	arm_func_end B64Encode
 
+	arm_func_start GsDebugAssert
+GsDebugAssert: ; 0x022F5AC4
+	bx lr
+	arm_func_end GsDebugAssert
+

@@ -1,0 +1,11 @@
+#pragma once
+.public B64Encode
+.public DoFind
+.public DoGet
+.public DoSet
+.public TableEnter
+.public Util_RandInt
+.public Util_RandSeed
+.public goastrdup
+.public ov00_023289D8
+.public strlen

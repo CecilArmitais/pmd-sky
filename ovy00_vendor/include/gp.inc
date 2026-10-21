@@ -1,0 +1,11 @@
+#pragma once
+.public GpiConnect
+.public GpiProfileSearch
+.public gpiDestroy
+.public gpiDisconnect
+.public gpiProcess
+.public gpiReset
+.public gpiSetErrorString
+.public ov00_0231AC08
+.public ov00_0231AC18
+.public ov00_0231AC28

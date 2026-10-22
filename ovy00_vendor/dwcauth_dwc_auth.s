@@ -24,7 +24,7 @@ _022DBCA0: .word ov00_02318BC8
 	arm_func_start DWC_Auth_Create
 DWC_Auth_Create: ; 0x022DBCA4
 	stmdb sp!, {r3, r4, r5, lr}
-	ldr r2, _022DBDB8 ; =ov00_02326CB4
+	ldr r2, _022DBDB8 ; =DWCauthingamesncheckresult
 	mov r5, r0
 	ldr r0, [r2, #8]
 	mov r4, r1
@@ -35,7 +35,7 @@ DWC_Auth_Create: ; 0x022DBCA4
 	ldr r0, _022DBDBC ; =ov00_02318C0C
 	ldr r1, _022DBDC0 ; =0x000013F4
 	blx r2
-	ldr r1, _022DBDB8 ; =ov00_02326CB4
+	ldr r1, _022DBDB8 ; =DWCauthingamesncheckresult
 	cmp r0, #0
 	str r0, [r1, #8]
 	moveq r0, #2
@@ -43,7 +43,7 @@ DWC_Auth_Create: ; 0x022DBCA4
 	ldr r2, _022DBDC0 ; =0x000013F4
 	mov r1, #0
 	bl MI_CpuFill8
-	ldr r3, _022DBDB8 ; =ov00_02326CB4
+	ldr r3, _022DBDB8 ; =DWCauthingamesncheckresult
 	mov r1, #0
 	ldr r0, [r3, #8]
 	mov r2, #0x1c4
@@ -54,7 +54,7 @@ DWC_Auth_Create: ; 0x022DBCA4
 	add r0, r0, #8
 	add r0, r0, #0x1000
 	bl MI_CpuFill8
-	ldr r1, _022DBDB8 ; =ov00_02326CB4
+	ldr r1, _022DBDB8 ; =DWCauthingamesncheckresult
 	ldr r2, _022DBDC4 ; =0x00004E84
 	ldr r0, [r1, #8]
 	mov r4, #4
@@ -73,13 +73,13 @@ _022DBD44:
 	add r0, lr, #0x1100
 	mov r2, #0
 	strh r2, [r0, #0xfe]
-	ldr r1, _022DBDB8 ; =ov00_02326CB4
+	ldr r1, _022DBDB8 ; =DWCauthingamesncheckresult
 	mov r0, #1
 	ldr r1, [r1, #8]
 	add r1, r1, #0x1000
 	strb r2, [r1, #0x20b]
 	bl DWCi_Auth_Start
-	ldr r2, _022DBDB8 ; =ov00_02326CB4
+	ldr r2, _022DBDB8 ; =DWCauthingamesncheckresult
 	ldr r1, [r2, #8]
 	add r1, r1, #0x1000
 	str r0, [r1, #4]
@@ -94,7 +94,7 @@ _022DBD44:
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_022DBDB8: .word ov00_02326CB4
+_022DBDB8: .word DWCauthingamesncheckresult
 _022DBDBC: .word ov00_02318C0C
 _022DBDC0: .word 0x000013F4
 _022DBDC4: .word 0x00004E84
@@ -104,12 +104,12 @@ _022DBDC4: .word 0x00004E84
 DWCi_Auth_StartThread: ; 0x022DBDC8
 	stmdb sp!, {r3, lr}
 	sub sp, sp, #8
-	ldr r0, _022DBE70 ; =ov00_02326CB4
+	ldr r0, _022DBE70 ; =DWCauthingamesncheckresult
 	ldr r0, [r0, #8]
 	add r0, r0, #0x3d8
 	add r0, r0, #0x1000
 	bl OS_InitMutex
-	ldr r1, _022DBE70 ; =ov00_02326CB4
+	ldr r1, _022DBE70 ; =DWCauthingamesncheckresult
 	mov r2, #0
 	ldr r0, [r1, #8]
 	add r0, r0, #0x1000
@@ -126,7 +126,7 @@ DWCi_Auth_StartThread: ; 0x022DBDC8
 	addeq sp, sp, #8
 	ldmeqia sp!, {r3, pc}
 _022DBE24:
-	ldr r0, _022DBE70 ; =ov00_02326CB4
+	ldr r0, _022DBE70 ; =DWCauthingamesncheckresult
 	mov r3, #0x1000
 	ldr lr, [r0, #8]
 	ldr r1, _022DBE74 ; =DWCi_Auth_Thread
@@ -138,7 +138,7 @@ _022DBE24:
 	add r3, lr, #0x1000
 	str ip, [sp, #4]
 	bl OS_CreateThread
-	ldr r0, _022DBE70 ; =ov00_02326CB4
+	ldr r0, _022DBE70 ; =DWCauthingamesncheckresult
 	ldr r0, [r0, #8]
 	add r0, r0, #0x318
 	add r0, r0, #0x1000
@@ -146,7 +146,7 @@ _022DBE24:
 	add sp, sp, #8
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_022DBE70: .word ov00_02326CB4
+_022DBE70: .word DWCauthingamesncheckresult
 _022DBE74: .word DWCi_Auth_Thread
 _022DBE78: .word ov00_02326CBC
 	arm_func_end DWCi_Auth_StartThread
@@ -154,14 +154,14 @@ _022DBE78: .word ov00_02326CBC
 	arm_func_start DWC_Auth_Abort
 DWC_Auth_Abort: ; 0x022DBE7C
 	stmdb sp!, {r3, lr}
-	ldr r0, _022DBF04 ; =ov00_02326CB4
+	ldr r0, _022DBF04 ; =DWCauthingamesncheckresult
 	ldr r0, [r0, #8]
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	add r0, r0, #0x3d8
 	add r0, r0, #0x1000
 	bl OS_LockMutex
-	ldr r1, _022DBF04 ; =ov00_02326CB4
+	ldr r1, _022DBF04 ; =DWCauthingamesncheckresult
 	mov r2, #1
 	ldr r0, [r1, #8]
 	add r0, r0, #0x1000
@@ -170,7 +170,7 @@ DWC_Auth_Abort: ; 0x022DBE7C
 	add r0, r0, #0x3d8
 	add r0, r0, #0x1000
 	bl OS_UnlockMutex
-	ldr r0, _022DBF04 ; =ov00_02326CB4
+	ldr r0, _022DBF04 ; =DWCauthingamesncheckresult
 	ldr r0, [r0, #8]
 	add r0, r0, #0x1000
 	ldr r0, [r0, #0x314]
@@ -178,7 +178,7 @@ DWC_Auth_Abort: ; 0x022DBE7C
 	beq _022DBEDC
 	bl DWC_Http_Abort
 _022DBEDC:
-	ldr r0, _022DBF04 ; =ov00_02326CB4
+	ldr r0, _022DBF04 ; =DWCauthingamesncheckresult
 	ldr r1, [r0, #8]
 	add r0, r1, #0x1000
 	ldr r0, [r0, #0x384]
@@ -189,13 +189,13 @@ _022DBEDC:
 	bl OS_JoinThread
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_022DBF04: .word ov00_02326CB4
+_022DBF04: .word DWCauthingamesncheckresult
 	arm_func_end DWC_Auth_Abort
 
 	arm_func_start DWC_Auth_Destroy
 DWC_Auth_Destroy: ; 0x022DBF08
 	stmdb sp!, {r4, lr}
-	ldr r0, _022DBF58 ; =ov00_02326CB4
+	ldr r0, _022DBF58 ; =DWCauthingamesncheckresult
 	ldr r0, [r0, #8]
 	cmp r0, #0
 	ldmeqia sp!, {r4, pc}
@@ -206,24 +206,24 @@ DWC_Auth_Destroy: ; 0x022DBF08
 	beq _022DBF34
 	bl DWC_Http_Destroy
 _022DBF34:
-	ldr r1, _022DBF58 ; =ov00_02326CB4
+	ldr r1, _022DBF58 ; =DWCauthingamesncheckresult
 	ldr r0, _022DBF5C ; =ov00_02318C1C
 	ldr r1, [r1, #8]
 	mov r2, #0
 	blx r4
-	ldr r0, _022DBF58 ; =ov00_02326CB4
+	ldr r0, _022DBF58 ; =DWCauthingamesncheckresult
 	mov r1, #0
 	str r1, [r0, #8]
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_022DBF58: .word ov00_02326CB4
+_022DBF58: .word DWCauthingamesncheckresult
 _022DBF5C: .word ov00_02318C1C
 	arm_func_end DWC_Auth_Destroy
 
 	arm_func_start DWC_Auth_Join
 DWC_Auth_Join: ; 0x022DBF60
 	stmdb sp!, {r3, lr}
-	ldr r0, _022DBF8C ; =ov00_02326CB4
+	ldr r0, _022DBF8C ; =DWCauthingamesncheckresult
 	ldr r1, [r0, #8]
 	add r0, r1, #0x1000
 	ldr r0, [r0, #0x384]
@@ -234,13 +234,13 @@ DWC_Auth_Join: ; 0x022DBF60
 	bl OS_JoinThread
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_022DBF8C: .word ov00_02326CB4
+_022DBF8C: .word DWCauthingamesncheckresult
 	arm_func_end DWC_Auth_Join
 
 	arm_func_start DWC_Auth_GetError
 DWC_Auth_GetError: ; 0x022DBF90
 	stmdb sp!, {r4, lr}
-	ldr r0, _022DBFD8 ; =ov00_02326CB4
+	ldr r0, _022DBFD8 ; =DWCauthingamesncheckresult
 	ldr r0, [r0, #8]
 	cmp r0, #0
 	moveq r0, #0x16
@@ -248,7 +248,7 @@ DWC_Auth_GetError: ; 0x022DBF90
 	add r0, r0, #0x3d8
 	add r0, r0, #0x1000
 	bl OS_LockMutex
-	ldr r0, _022DBFD8 ; =ov00_02326CB4
+	ldr r0, _022DBFD8 ; =DWCauthingamesncheckresult
 	ldr r1, [r0, #8]
 	add r0, r1, #0x3d8
 	add r1, r1, #0x1000
@@ -258,13 +258,13 @@ DWC_Auth_GetError: ; 0x022DBF90
 	mov r0, r4
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_022DBFD8: .word ov00_02326CB4
+_022DBFD8: .word DWCauthingamesncheckresult
 	arm_func_end DWC_Auth_GetError
 
 	arm_func_start DWC_Auth_GetResult
 DWC_Auth_GetResult: ; 0x022DBFDC
 	stmdb sp!, {r4, lr}
-	ldr r1, _022DC058 ; =ov00_02326CB4
+	ldr r1, _022DC058 ; =DWCauthingamesncheckresult
 	mov r4, r0
 	ldr r1, [r1, #8]
 	cmp r1, #0
@@ -273,7 +273,7 @@ DWC_Auth_GetResult: ; 0x022DBFDC
 	mov r2, #0x1c4
 	bl MI_CpuFill8
 _022DC000:
-	ldr r0, _022DC058 ; =ov00_02326CB4
+	ldr r0, _022DC058 ; =DWCauthingamesncheckresult
 	mov r1, r4
 	ldr r0, [r0, #8]
 	mov r2, #0x1c4
@@ -298,7 +298,7 @@ _022DC040:
 	strge r0, [r4]
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_022DC058: .word ov00_02326CB4
+_022DC058: .word DWCauthingamesncheckresult
 _022DC05C: .word 0x00004E20
 _022DC060: .word 0x00007530
 _022DC064: .word 0x00005206
@@ -317,7 +317,7 @@ DWCi_Auth_Start: ; 0x022DC06C
 	ldrne r0, _022DC164 ; =ov00_02318BC8
 	movne r1, #1
 	strne r1, [r0, #0x14]
-	ldr r0, _022DC16C ; =ov00_02326CB4
+	ldr r0, _022DC16C ; =DWCauthingamesncheckresult
 	ldr r2, _022DC164 ; =ov00_02318BC8
 	ldr r0, [r0, #8]
 	ldr r1, _022DC170 ; =ov00_02318BC8
@@ -336,7 +336,7 @@ DWCi_Auth_Start: ; 0x022DC06C
 	ldr r0, _022DC174 ; =ov00_02326CC0
 	bl DWCi_BM_GetWiFiInfo
 _022DC0DC:
-	ldr r0, _022DC16C ; =ov00_02326CB4
+	ldr r0, _022DC16C ; =DWCauthingamesncheckresult
 	ldr r1, [r0, #8]
 	add r0, r1, #0x1000
 	add r2, r1, #0x1cc
@@ -344,7 +344,7 @@ _022DC0DC:
 	add r1, r1, #0x1200
 	add r2, r2, #0x1000
 	bl DWCi_Auth_Prepare_FirstPost
-	ldr r2, _022DC16C ; =ov00_02326CB4
+	ldr r2, _022DC16C ; =DWCauthingamesncheckresult
 	ldr r1, [r2, #8]
 	add r1, r1, #0x1000
 	str r0, [r1, #4]
@@ -362,7 +362,7 @@ _022DC0DC:
 	ldr r0, _022DC178 ; =OSi_ThreadInfo
 	ldr r0, [r0, #4]
 	bl OS_GetThreadPriority
-	ldr r1, _022DC16C ; =ov00_02326CB4
+	ldr r1, _022DC16C ; =DWCauthingamesncheckresult
 	ldr r2, [r1, #8]
 	sub r1, r0, #1
 	add r0, r2, #0x1000
@@ -373,7 +373,7 @@ _022DC0DC:
 	.align 2, 0
 _022DC164: .word ov00_02318BC8
 _022DC168: .word ov00_02318C2C
-_022DC16C: .word ov00_02326CB4
+_022DC16C: .word DWCauthingamesncheckresult
 _022DC170: .word ov00_02318BC8
 _022DC174: .word ov00_02326CC0
 _022DC178: .word OSi_ThreadInfo
@@ -384,7 +384,7 @@ DWCi_Auth_Thread: ; 0x022DC17C
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov r8, #0
 _022DC184:
-	ldr r0, _022DC420 ; =ov00_02326CB4
+	ldr r0, _022DC420 ; =DWCauthingamesncheckresult
 	ldr r0, [r0, #8]
 	add r0, r0, #0x1000
 	ldr r1, [r0, #0x314]
@@ -396,7 +396,7 @@ _022DC184:
 	add r0, r0, #0x1800
 	bl OS_JoinThread
 _022DC1B0:
-	ldr r2, _022DC420 ; =ov00_02326CB4
+	ldr r2, _022DC420 ; =DWCauthingamesncheckresult
 	ldr r0, [r2, #8]
 	add r0, r0, #0x1000
 	ldr r1, [r0, #0x314]
@@ -492,7 +492,7 @@ _022DC2BC:
 	bhs _022DC39C
 	mov fp, #0
 	ldr r6, _022DC428 ; =0x000082EA
-	ldr r5, _022DC420 ; =ov00_02326CB4
+	ldr r5, _022DC420 ; =DWCauthingamesncheckresult
 	mov r4, fp
 _022DC30C:
 	ldr r0, [r5, #8]
@@ -505,7 +505,7 @@ _022DC30C:
 	cmp r1, #1
 	bne _022DC358
 	ldr r2, _022DC424 ; =0x00004E84
-	ldr r1, _022DC420 ; =ov00_02326CB4
+	ldr r1, _022DC420 ; =DWCauthingamesncheckresult
 	str r2, [r0, #8]
 	ldr r0, [r1, #8]
 	add r0, r0, #0x3d8
@@ -533,19 +533,19 @@ _022DC358:
 	cmpeq r0, r7
 	blo _022DC30C
 _022DC39C:
-	ldr r0, _022DC420 ; =ov00_02326CB4
+	ldr r0, _022DC420 ; =DWCauthingamesncheckresult
 	ldr r0, [r0, #8]
 	add r0, r0, #0x1000
 	ldr r0, [r0, #0x314]
 	bl DWC_Http_Destroy
-	ldr r0, _022DC420 ; =ov00_02326CB4
+	ldr r0, _022DC420 ; =DWCauthingamesncheckresult
 	ldr r0, [r0, #8]
 	add r0, r0, #0x3d8
 	add r0, r0, #0x1000
 	bl OS_LockMutex
 	ldr r0, [sp]
 	bl DWCi_Auth_Start
-	ldr r2, _022DC420 ; =ov00_02326CB4
+	ldr r2, _022DC420 ; =DWCauthingamesncheckresult
 	ldr r1, [r2, #8]
 	add r1, r1, #0x1000
 	str r0, [r1, #4]
@@ -569,7 +569,7 @@ _022DC40C:
 _022DC41C:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_022DC420: .word ov00_02326CB4
+_022DC420: .word DWCauthingamesncheckresult
 _022DC424: .word 0x00004E84
 _022DC428: .word 0x000082EA
 _022DC42C: .word 0x00001388
@@ -578,7 +578,7 @@ _022DC42C: .word 0x00001388
 	arm_func_start DWCi_Auth_ParseHttp
 DWCi_Auth_ParseHttp: ; 0x022DC430
 	stmdb sp!, {r3, r4, r5, lr}
-	ldr r0, _022DC5E8 ; =ov00_02326CB4
+	ldr r0, _022DC5E8 ; =DWCauthingamesncheckresult
 	mov r1, #0
 	ldr r0, [r0, #8]
 	add r2, r0, #0x1000
@@ -588,7 +588,7 @@ DWCi_Auth_ParseHttp: ; 0x022DC430
 	bl DWC_Http_ParseResult
 	cmp r0, #1
 	beq _022DC478
-	ldr r0, _022DC5E8 ; =ov00_02326CB4
+	ldr r0, _022DC5E8 ; =DWCauthingamesncheckresult
 	ldr r2, _022DC5EC ; =0x00004E84
 	ldr r1, [r0, #8]
 	mov r0, #0xe
@@ -600,7 +600,7 @@ _022DC478:
 	cmp r0, #0
 	movne r0, #0xe
 	ldmneia sp!, {r3, r4, r5, pc}
-	ldr r0, _022DC5E8 ; =ov00_02326CB4
+	ldr r0, _022DC5E8 ; =DWCauthingamesncheckresult
 	ldr r1, _022DC5EC ; =0x00004E84
 	ldr r0, [r0, #8]
 	add r0, r0, #0x1000
@@ -615,7 +615,7 @@ _022DC478:
 	blx r4
 	movs r4, r0
 	bne _022DC4E0
-	ldr r0, _022DC5E8 ; =ov00_02326CB4
+	ldr r0, _022DC5E8 ; =DWCauthingamesncheckresult
 	ldr r2, _022DC5EC ; =0x00004E84
 	ldr r1, [r0, #8]
 	mov r0, #2
@@ -633,7 +633,7 @@ _022DC4E0:
 	ldr r0, _022DC5FC ; =ov00_02318C5C
 	mov r1, r4
 	blx r5
-	ldr r0, _022DC5E8 ; =ov00_02326CB4
+	ldr r0, _022DC5E8 ; =DWCauthingamesncheckresult
 	ldr r2, _022DC5EC ; =0x00004E84
 	ldr r1, [r0, #8]
 	mov r0, #0xf
@@ -658,7 +658,7 @@ _022DC538:
 _022DC554:
 	ldr r0, _022DC5F8 ; =ov00_02326CC0
 	bl DWCi_AUTH_RemakeWiFiID
-	ldr r0, _022DC5E8 ; =ov00_02326CB4
+	ldr r0, _022DC5E8 ; =DWCauthingamesncheckresult
 	ldr r2, _022DC600 ; =0x00004E88
 	ldr r1, [r0, #8]
 	mov r0, #0x10
@@ -671,7 +671,7 @@ _022DC578:
 	blx r4
 	movs r4, r0
 	bne _022DC5A8
-	ldr r0, _022DC5E8 ; =ov00_02326CB4
+	ldr r0, _022DC5E8 ; =DWCauthingamesncheckresult
 	ldr r2, _022DC604 ; =0x00004E8C
 	ldr r1, [r0, #8]
 	mov r0, #0x11
@@ -686,7 +686,7 @@ _022DC5A8:
 	mov r1, r4
 	mov r2, #0
 	blx r5
-	ldr r0, _022DC5E8 ; =ov00_02326CB4
+	ldr r0, _022DC5E8 ; =DWCauthingamesncheckresult
 	ldr r2, _022DC604 ; =0x00004E8C
 	ldr r1, [r0, #8]
 	mov r0, #0x11
@@ -697,7 +697,7 @@ _022DC5E0:
 	mov r0, #0x12
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_022DC5E8: .word ov00_02326CB4
+_022DC5E8: .word DWCauthingamesncheckresult
 _022DC5EC: .word 0x00004E84
 _022DC5F0: .word ov00_02318C4C
 _022DC5F4: .word 0x0000071F
@@ -710,7 +710,7 @@ _022DC604: .word 0x00004E8C
 	arm_func_start DWCi_Auth_FillResult
 DWCi_Auth_FillResult: ; 0x022DC608
 	stmdb sp!, {r3, r4, r5, lr}
-	ldr r0, _022DC8A0 ; =ov00_02326CB4
+	ldr r0, _022DC8A0 ; =DWCauthingamesncheckresult
 	mov r1, #0
 	ldr r0, [r0, #8]
 	str r1, [sp]
@@ -723,7 +723,7 @@ DWCi_Auth_FillResult: ; 0x022DC608
 	beq _022DC63C
 	bl DWC_Auth_SetNasTimeDiff
 _022DC63C:
-	ldr r0, _022DC8A0 ; =ov00_02326CB4
+	ldr r0, _022DC8A0 ; =DWCauthingamesncheckresult
 	mov r2, #0
 	ldr r1, [r0, #8]
 	ldr r0, _022DC8A8 ; =_022BCA70
@@ -738,7 +738,7 @@ _022DC63C:
 	ldr r1, [r1]
 	cmp r1, #0x22
 	bne _022DC694
-	ldr r0, _022DC8A0 ; =ov00_02326CB4
+	ldr r0, _022DC8A0 ; =DWCauthingamesncheckresult
 	ldr r2, _022DC8B0 ; =0x00004E85
 	ldr r1, [r0, #8]
 	mov r0, #0xc
@@ -748,7 +748,7 @@ _022DC63C:
 _022DC694:
 	cmp r0, #0xc8
 	beq _022DC6BC
-	ldr r1, _022DC8A0 ; =ov00_02326CB4
+	ldr r1, _022DC8A0 ; =DWCauthingamesncheckresult
 	add r0, r0, #0x1d8
 	ldr r1, [r1, #8]
 	add r2, r0, #0x5800
@@ -757,7 +757,7 @@ _022DC694:
 	mov r0, #0x12
 	ldmia sp!, {r3, r4, r5, pc}
 _022DC6BC:
-	ldr r0, _022DC8A0 ; =ov00_02326CB4
+	ldr r0, _022DC8A0 ; =DWCauthingamesncheckresult
 	ldr r1, _022DC8B4 ; =ov00_02318C7C
 	ldr r2, [r0, #8]
 	mov r3, #4
@@ -768,7 +768,7 @@ _022DC6BC:
 	bl DWC_Http_GetBase64DecodedResult
 	cmp r0, #0
 	bgt _022DC704
-	ldr r0, _022DC8A0 ; =ov00_02326CB4
+	ldr r0, _022DC8A0 ; =DWCauthingamesncheckresult
 	ldr r2, _022DC8B0 ; =0x00004E85
 	ldr r1, [r0, #8]
 	mov r0, #0xe
@@ -776,14 +776,14 @@ _022DC6BC:
 	str r2, [r1, #8]
 	ldmia sp!, {r3, r4, r5, pc}
 _022DC704:
-	ldr r0, _022DC8A0 ; =ov00_02326CB4
+	ldr r0, _022DC8A0 ; =DWCauthingamesncheckresult
 	add r1, sp, #0
 	ldr r0, [r0, #8]
 	mov r2, #0xa
 	add r0, r0, #0xc
 	add r0, r0, #0x1000
 	bl strtol
-	ldr r1, _022DC8A0 ; =ov00_02326CB4
+	ldr r1, _022DC8A0 ; =DWCauthingamesncheckresult
 	mov r4, r0
 	ldr r5, [r1, #8]
 	add r0, r5, #0xc
@@ -807,7 +807,7 @@ _022DC764:
 	str r1, [r0, #8]
 	cmp r4, #0x64
 	bge _022DC898
-	ldr r5, _022DC8A0 ; =ov00_02326CB4
+	ldr r5, _022DC8A0 ; =DWCauthingamesncheckresult
 	mov r0, #0
 	ldr r2, [r5, #8]
 	ldr r1, _022DC8B8 ; =ov00_02318C88
@@ -882,7 +882,7 @@ _022DC898:
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_022DC8A0: .word ov00_02326CB4
+_022DC8A0: .word DWCauthingamesncheckresult
 _022DC8A4: .word ov00_02318C68
 _022DC8A8: .word _022BCA70
 _022DC8AC: .word ov00_02318C70
@@ -900,7 +900,7 @@ _022DC8CC: .word ov00_02318CB0
 DWCi_Auth_Prepare_FirstPost: ; 0x022DC8D0
 	stmdb sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x94
-	ldr r3, _022DCA4C ; =ov00_02326CB4
+	ldr r3, _022DCA4C ; =DWCauthingamesncheckresult
 	mov r4, r0
 	ldr r0, [r3, #0x10]
 	ldr r3, [r3, #0xc]
@@ -961,7 +961,7 @@ _022DC984:
 	addeq sp, sp, #0x94
 	moveq r0, #8
 	ldmeqia sp!, {r3, r4, r5, r6, pc}
-	ldr r0, _022DCA4C ; =ov00_02326CB4
+	ldr r0, _022DCA4C ; =DWCauthingamesncheckresult
 	ldr r0, [r0, #4]
 	cmp r0, #1
 	bne _022DCA00
@@ -998,7 +998,7 @@ _022DCA40:
 	add sp, sp, #0x94
 	ldmia sp!, {r3, r4, r5, r6, pc}
 	.align 2, 0
-_022DCA4C: .word ov00_02326CB4
+_022DCA4C: .word DWCauthingamesncheckresult
 _022DCA50: .word ov00_02318CBC
 _022DCA54: .word ov00_02318CC8
 _022DCA58: .word ov00_02318CD0
@@ -1013,13 +1013,13 @@ _022DCA70: .word ov00_02318CEC
 	arm_func_start DWCi_Auth_SetError
 DWCi_Auth_SetError: ; 0x022DCA74
 	stmdb sp!, {r4, lr}
-	ldr r1, _022DCAB4 ; =ov00_02326CB4
+	ldr r1, _022DCAB4 ; =DWCauthingamesncheckresult
 	mov r4, r0
 	ldr r0, [r1, #8]
 	add r0, r0, #0x3d8
 	add r0, r0, #0x1000
 	bl OS_LockMutex
-	ldr r1, _022DCAB4 ; =ov00_02326CB4
+	ldr r1, _022DCAB4 ; =DWCauthingamesncheckresult
 	ldr r0, [r1, #8]
 	add r0, r0, #0x1000
 	str r4, [r0, #4]
@@ -1029,6 +1029,6 @@ DWCi_Auth_SetError: ; 0x022DCA74
 	bl OS_UnlockMutex
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_022DCAB4: .word ov00_02326CB4
+_022DCAB4: .word DWCauthingamesncheckresult
 	arm_func_end DWCi_Auth_SetError
 

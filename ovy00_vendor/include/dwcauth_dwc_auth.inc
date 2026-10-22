@@ -53,7 +53,7 @@
 .public ov00_02318CE0
 .public ov00_02318CE4
 .public ov00_02318CEC
-.public ov00_02326CB4
+.public DWCauthingamesncheckresult
 .public ov00_02326CBC
 .public ov00_02326CC0
 .public ov00_02326CDC

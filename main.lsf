@@ -662,9 +662,9 @@ Overlay OVY_0
 	Object ovy00_vendor/dwcauth_dwc_svl.o
 	Object ovy00_vendor/dwcauth_util_base64.o
 	Object ovy00_vendor/dwc_error.o
-	Object ovy00_vendor/dwc_memfunc.o
+	Object lib/NitroDWC/base/src/dwc_memfunc.o (.text)
 	Object ovy00_vendor/dwc_connectinet.o
-	Object ovy00_vendor/dwc_nasfunc.o
+	Object lib/NitroDWC/base/src/dwc_nasfunc.o (.text)
 	Object ovy00_vendor/dwc_nd.o
 	Object ovy00_vendor/dwc_common.o
 	Object ovy00_vendor/dwc_main.o
@@ -673,9 +673,9 @@ Overlay OVY_0
 	Object ovy00_vendor/dwc_match.o
 	Object ovy00_vendor/udp_buffer.o
 	Object ovy00_vendor/dwc_transport.o
-	Object ovy00_vendor/dwc_ghttp.o
+	Object lib/NitroDWC/base/src/dwc_ghttp.o (.text)
 	Object ovy00_vendor/dwc_backup.o
-	Object ovy00_vendor/dwc_bm_init.o
+	Object lib/NitroDWC/bm/src/dwc_bm_init.o (.text)
 	Object ovy00_vendor/util_wifiidtool.o
 	Object ovy00_vendor/dwcranking_dwc_ranksession.o
 	Object ovy00_vendor/dwcnd_dwci_nd_attr.o
@@ -776,6 +776,8 @@ Overlay OVY_0
 	Object ovy00_vendor/overlay_00_rodata_02318150.o
 	Object lib/NitroWiFi/wcm/src/system.o (.rodata)
 	Object ovy00_vendor/overlay_00_rodata_02318180.o
+	Object lib/NitroDWC/bm/src/dwc_bm_init.o (.rodata)
+	Object ovy00_vendor/overlay_00_rodata_0231826C.o
 	Object lib/NitroSDK/wm/src/wm_sync.o (.data)
 	Object lib/NitroSDK/mb/src/mb_parent.o (.data)
 	Object lib/NitroSDK/mb/src/mb_fileinfo.o (.data)
@@ -786,6 +788,8 @@ Overlay OVY_0
 	Object lib/NitroWiFi/soc/src/socl_const.o (.data)
 	Object lib/NitroWiFi/soc/src/soc.o (.data)
 	Object ovy00_vendor/overlay_00_data_023188C4.o
+	Object lib/NitroDWC/base/src/dwc_nasfunc.o (.data)
+	Object ovy00_vendor/overlay_00_data_0231A154.o
 	Object lib/NitroSDK/wm/src/wm_system.o (.bss)
 	Object lib/NitroSDK/wm/src/wm_etc.o (.bss)
 	Object lib/NitroSDK/wbt/src/wbt_context.o (.bss)
@@ -807,6 +811,10 @@ Overlay OVY_0
 	Object lib/NitroWiFi/wcm/src/cpsif.o (.bss)
 	Object lib/NitroWiFi/wcm/src/util.o (.bss)
 	Object ovy00_vendor/overlay_00_bss_02326C90.o
+	Object lib/NitroDWC/base/src/dwc_memfunc.o (.bss)
+	Object ovy00_vendor/overlay_00_bss_02326D7C.o
+	Object lib/NitroDWC/base/src/dwc_ghttp.o (.bss)
+	Object ovy00_vendor/overlay_00_bss_023276D4.o
 }
 Overlay OVY_1
 {

@@ -31,8 +31,8 @@ gpProcess: ; 0x022FEF74
 	ldmia sp!, {r3, pc}
 	arm_func_end gpProcess
 
-	arm_func_start GpSetCallback
-GpSetCallback: ; 0x022FEFA8
+	arm_func_start gpSetCallback
+gpSetCallback: ; 0x022FEFA8
 	stmdb sp!, {r3, lr}
 	cmp r0, #0
 	ldrne ip, [r0]
@@ -56,7 +56,7 @@ _022FEFE0:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022FEFF4: .word ov00_0231AC08
-	arm_func_end GpSetCallback
+	arm_func_end gpSetCallback
 
 	arm_func_start gpConnectPreAuthenticatedA
 gpConnectPreAuthenticatedA: ; 0x022FEFF8

@@ -8,7 +8,7 @@
 .public ArrayRemoveAt_Gsi
 .public ArraySearch
 .public CanReceiveOnSocket
-.public Gt2CreateSocket
+.public gt2CreateSocket
 .public Gt2Send
 .public HandlePacket
 .public SendPacket_Gsi

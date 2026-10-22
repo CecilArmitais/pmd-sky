@@ -3,9 +3,9 @@
 
 	.text
 
-	arm_func_start Gt2GetConnectionData
-Gt2GetConnectionData: ; 0x0230E460
+	arm_func_start gt2GetConnectionData
+gt2GetConnectionData: ; 0x0230E460
 	ldr r0, [r0, #0x40]
 	bx lr
-	arm_func_end Gt2GetConnectionData
+	arm_func_end gt2GetConnectionData
 

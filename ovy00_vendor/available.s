@@ -62,8 +62,8 @@ _022F5BF0: .word ov00_02328884
 _022F5BF4: .word ov00_02328890
 	arm_func_end SendPacket_Gsi
 
-	arm_func_start ResolveAvailableNintendoWifi
-ResolveAvailableNintendoWifi: ; 0x022F5BF8
+	arm_func_start GSIStartAvailableCheckA
+GSIStartAvailableCheckA: ; 0x022F5BF8
 	stmdb sp!, {r3, r4, r5, lr}
 	sub sp, sp, #0x40
 	mov r4, r0
@@ -128,7 +128,7 @@ _022F5CE0: .word ov00_0231A7BC
 _022F5CE4: .word 0x00006CFC
 _022F5CE8: .word ov00_02328888
 _022F5CEC: .word ov00_02328895
-	arm_func_end ResolveAvailableNintendoWifi
+	arm_func_end GSIStartAvailableCheckA
 
 	arm_func_start HandlePacket
 HandlePacket: ; 0x022F5CF0

@@ -2257,7 +2257,7 @@ _022E6FD4:
 	bl DWCi_GetMatchCnt
 	mov r1, #0
 	str r1, [r0, #0x2f0]
-	bl Dwci_ResetMyAid
+	bl DWCi_ResetMyAID
 	bl DWCi_GetMatchCnt
 	add r1, r0, #0x24
 	mov r0, #0

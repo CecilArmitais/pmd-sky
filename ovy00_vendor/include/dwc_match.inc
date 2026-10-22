@@ -21,7 +21,7 @@
 .public DWCi_SetGPStatus
 .public DWCi_StopFriendProcess
 .public DWCi_StopLogin
-.public Dwci_ResetMyAid
+.public DWCi_ResetMyAID
 .public gpGetBuddyIndex
 .public gpGetBuddyStatus
 .public gpIsBuddy

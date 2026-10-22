@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start GsiAvailableCheckThink
-GsiAvailableCheckThink: ; 0x022F5DA8
+	arm_func_start GSIAvailableCheckThink
+GSIAvailableCheckThink: ; 0x022F5DA8
 	stmdb sp!, {r3, lr}
 	sub sp, sp, #0x58
 	ldr r0, _022F5EE8 ; =ov00_02328884
@@ -94,7 +94,7 @@ _022F5EDC:
 	.align 2, 0
 _022F5EE8: .word ov00_02328884
 _022F5EEC: .word ov00_02328800
-	arm_func_end GsiAvailableCheckThink
+	arm_func_end GSIAvailableCheckThink
 
 	arm_func_start GsiCryptRsaGeneratePad
 GsiCryptRsaGeneratePad: ; 0x022F5EF0
@@ -2869,7 +2869,7 @@ GsUdpEngineInitialize: ; 0x022F841C
 	mov r2, r5
 	mov r3, r6
 	str r7, [sp]
-	bl Gt2CreateSocket
+	bl gt2CreateSocket
 	cmp r0, #0
 	addne sp, sp, #0x1c
 	movne r0, #3

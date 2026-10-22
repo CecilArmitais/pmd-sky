@@ -618,8 +618,8 @@ _022FEF1C:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	arm_func_end GhiDoReceivingFile
 
-	arm_func_start GpInitialize
-GpInitialize: ; 0x022FEF28
+	arm_func_start gpInitialize
+gpInitialize: ; 0x022FEF28
 	stmdb sp!, {r3, lr}
 	ldr ip, _022FEF54 ; =ov00_02328800
 	ldr ip, [ip]
@@ -633,5 +633,5 @@ GpInitialize: ; 0x022FEF28
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022FEF54: .word ov00_02328800
-	arm_func_end GpInitialize
+	arm_func_end gpInitialize
 

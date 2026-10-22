@@ -972,8 +972,8 @@ _0230E068:
 	ldmia sp!, {r4, pc}
 	arm_func_end gti2ConnectionCleanup
 
-	arm_func_start Gt2CreateSocket
-Gt2CreateSocket: ; 0x0230E074
+	arm_func_start gt2CreateSocket
+gt2CreateSocket: ; 0x0230E074
 	stmdb sp!, {r3, lr}
 	sub sp, sp, #8
 	ldr lr, [sp, #0x10]
@@ -983,7 +983,7 @@ Gt2CreateSocket: ; 0x0230E074
 	bl Gti2CreateSocket
 	add sp, sp, #8
 	ldmia sp!, {r3, pc}
-	arm_func_end Gt2CreateSocket
+	arm_func_end gt2CreateSocket
 
 	arm_func_start gt2CloseSocket
 gt2CloseSocket: ; 0x0230E098

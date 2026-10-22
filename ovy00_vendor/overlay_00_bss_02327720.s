@@ -213,11 +213,11 @@ ov00_023289E0:
 	.global ov00_023289E8
 ov00_023289E8:
 	.space 0x30
-	.global ov00_02328A18
-ov00_02328A18:
+	.global gcd_gamename
+gcd_gamename:
 	.space 0x100
-	.global ov00_02328B18
-ov00_02328B18:
+	.global gcd_secret_key
+gcd_secret_key:
 	.space 0x100
 	.global ov00_02328C18
 ov00_02328C18:

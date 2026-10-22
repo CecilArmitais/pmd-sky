@@ -661,20 +661,20 @@ Overlay OVY_0
 	Object ovy00_vendor/dwcauth_dwc_nastime.o
 	Object ovy00_vendor/dwcauth_dwc_svl.o
 	Object ovy00_vendor/dwcauth_util_base64.o
-	Object ovy00_vendor/dwc_error.o
+	Object lib/NitroDWC/base/src/dwc_error.o (.text)
 	Object lib/NitroDWC/base/src/dwc_memfunc.o (.text)
-	Object ovy00_vendor/dwc_connectinet.o
+	Object lib/NitroDWC/base/src/dwc_connectinet.o (.text)
 	Object lib/NitroDWC/base/src/dwc_nasfunc.o (.text)
-	Object ovy00_vendor/dwc_nd.o
+	Object lib/NitroDWC/base/src/dwc_nd.o (.text)
 	Object lib/NitroDWC/base/src/dwc_common.o (.text)
 	Object ovy00_vendor/dwc_main.o
-	Object ovy00_vendor/dwc_login.o
+	Object lib/NitroDWC/base/src/dwc_login.o (.text)
 	Object ovy00_vendor/dwc_friend.o
 	Object ovy00_vendor/dwc_match.o
 	Object ovy00_vendor/udp_buffer.o
 	Object ovy00_vendor/dwc_transport.o
 	Object lib/NitroDWC/base/src/dwc_ghttp.o (.text)
-	Object ovy00_vendor/dwc_backup.o
+	Object lib/NitroDWC/bm/src/dwc_backup.o (.text)
 	Object lib/NitroDWC/bm/src/dwc_bm_init.o (.text)
 	Object lib/NitroDWC/bm/src/util_wifiidtool.o (.text)
 	Object ovy00_vendor/dwcranking_dwc_ranksession.o
@@ -789,10 +789,13 @@ Overlay OVY_0
 	Object lib/NitroWiFi/soc/src/socl_const.o (.data)
 	Object lib/NitroWiFi/soc/src/soc.o (.data)
 	Object ovy00_vendor/overlay_00_data_023188C4.o
+	Object lib/NitroDWC/base/src/dwc_connectinet.o (.data)
 	Object lib/NitroDWC/base/src/dwc_nasfunc.o (.data)
-	Object ovy00_vendor/overlay_00_data_0231A154.o
+	Object lib/NitroDWC/base/src/dwc_nd.o (.data)
 	Object lib/NitroDWC/base/src/dwc_common.o (.data)
 	Object ovy00_vendor/overlay_00_data_0231A190.o
+	Object lib/NitroDWC/base/src/dwc_login.o (.data)
+	Object ovy00_vendor/overlay_00_data_0231A1A4.o
 	Object lib/NitroSDK/wm/src/wm_system.o (.bss)
 	Object lib/NitroSDK/wm/src/wm_etc.o (.bss)
 	Object lib/NitroSDK/wbt/src/wbt_context.o (.bss)
@@ -814,12 +817,20 @@ Overlay OVY_0
 	Object lib/NitroWiFi/wcm/src/cpsif.o (.bss)
 	Object lib/NitroWiFi/wcm/src/util.o (.bss)
 	Object ovy00_vendor/overlay_00_bss_02326C90.o
+	Object lib/NitroDWC/base/src/dwc_error.o (.bss)
 	Object lib/NitroDWC/base/src/dwc_memfunc.o (.bss)
-	Object ovy00_vendor/overlay_00_bss_02326D7C.o
+	Object lib/NitroDWC/base/src/dwc_connectinet.o (.bss)
+	Object lib/NitroDWC/base/src/dwc_nd.o (.bss)
 	Object lib/NitroDWC/base/src/dwc_common.o (.bss)
 	Object ovy00_vendor/overlay_00_bss_02326DA0.o
+	Object lib/NitroDWC/base/src/dwc_login.o (.bss)
+	Object ovy00_vendor/overlay_00_bss_02326F34.o
 	Object lib/NitroDWC/base/src/dwc_ghttp.o (.bss)
-	Object ovy00_vendor/overlay_00_bss_023276D4.o
+	Object lib/NitroDWC/bm/src/dwc_backup.o (.bss)
+	Object lib/NitroDWC/bm/src/dwc_backup.o (.bss)
+	Object ovy00_vendor/overlay_00_bss_023276EE.o
+	Object lib/NitroDWC/bm/src/dwc_backup.o (.bss)
+	Object ovy00_vendor/overlay_00_bss_02327720.o
 }
 Overlay OVY_1
 {

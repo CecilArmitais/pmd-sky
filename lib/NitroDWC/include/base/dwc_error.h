@@ -26,6 +26,8 @@ typedef enum {
     DWC_ERROR_SVL_HTTP,
     DWC_ERROR_PROF_ANY,
     DWC_ERROR_PROF_HTTP,
+    DWC_ERROR_X20,
+    DWC_ERROR_X21,
     DWC_ERROR_NUM
 } DWCError;
 

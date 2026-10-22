@@ -3,27 +3,6 @@
 
 	.bss
 
-	.global ov00_023276D4
-ov00_023276D4:
-	.space 0xC
-	.global ov00_023276E0
-ov00_023276E0:
-	.space 0x5
-	.global ov00_023276E5
-ov00_023276E5:
-	.space 0x1
-	.global ov00_023276E6
-ov00_023276E6:
-	.space 0x4
-	.global ov00_023276EA
-ov00_023276EA:
-	.space 0x2
-	.global ov00_023276EC
-ov00_023276EC:
-	.space 0x14
-	.global ov00_02327700
-ov00_02327700:
-	.space 0x20
 	.global ov00_02327720
 ov00_02327720:
 	.space 0x4

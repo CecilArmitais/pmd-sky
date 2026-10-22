@@ -43,7 +43,8 @@ typedef enum {
     DWC_WDS_STATE_PROCESS      = 1,
     DWC_WDS_STATE_COMPLETED    = 2,
     DWC_WDS_STATE_FAILED       = 3,
-    DWC_WDS_STATE_ERROR        = 4
+    DWC_WDS_STATE_ERROR        = 4,
+    DWC_WDS_STATE_X5           = 5
 } DWCWDSState;
 
 typedef struct tagDWCACOption {
@@ -80,11 +81,12 @@ void DWC_AC_SetSpecifyAp(const void * ssid, const void * wep, int wepMode);
 void DWC_AC_SetSpecifyApEx(const void * ssid, const void * wep, int wepMode, const char * apSpotInfo, int overrideType);
 
 BOOL DWC_AC_CheckWiFiStation(const void * ssid, u16 len);
-BOOL DWC_AC_StartupGetWDSInfo(DWCWDSData * nspotInfo);
+BOOL DWC_AC_StartupGetWDSInfo(DWCWDSData * nspotInfo, BOOL a2);
 
 DWCWDSState DWC_AC_ProcessGetWDSInfo(void);
 
 void DWC_AC_CleanupGetWDSInfo(void);
+void Dwc_AC_CancelGetWdsInfo(void);
 
 #ifdef __cplusplus
 }

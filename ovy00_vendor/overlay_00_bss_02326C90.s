@@ -42,6 +42,3 @@ ov00_02326D54:
 	.global ov00_02326D68
 ov00_02326D68:
 	.space 0x4
-	.global ov00_02326D6C
-ov00_02326D6C:
-	.space 0x8

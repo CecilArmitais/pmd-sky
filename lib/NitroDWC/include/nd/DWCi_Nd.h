@@ -72,7 +72,7 @@ DWCNdError DWCi_NdGetError(void);
 BOOL DWCi_NdSetAttr(char * attr1, char * attr2, char * attr3);
 BOOL DWCi_NdGetFileListNumAsync(int * entrynum);
 BOOL DWCi_NdGetFileListAsync(DWCNdFileInfo * filelist, int offset, int num);
-BOOL DWCi_NdGetFileAsync(DWCNdFileInfo * filelist, char * buf, unsigned int bufsize);
+BOOL DWCi_NdGetFileAsync(DWCNdFileInfo * filelist, char * buf, unsigned int bufsize, void * p);
 BOOL DWCi_NdCancelAsync(void);
 BOOL DWCi_NdGetProgress(u32 * received, u32 * contentlen);
 

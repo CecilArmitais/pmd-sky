@@ -1138,8 +1138,8 @@ _0230E248:
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, pc}
 	arm_func_end gt2Connect
 
-	arm_func_start Gt2Send
-Gt2Send: ; 0x0230E280
+	arm_func_start gt2Send
+gt2Send: ; 0x0230E280
 	stmdb sp!, {r0, r1, r2, r3}
 	stmdb sp!, {r3, r4, r5, lr}
 	sub sp, sp, #8
@@ -1207,7 +1207,7 @@ _0230E354:
 	ldmia sp!, {r3, r4, r5, lr}
 	add sp, sp, #0x10
 	bx lr
-	arm_func_end Gt2Send
+	arm_func_end gt2Send
 
 	arm_func_start gt2CloseConnectionHard
 gt2CloseConnectionHard: ; 0x0230E384

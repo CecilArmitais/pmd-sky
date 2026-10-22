@@ -3195,7 +3195,7 @@ _022F8920:
 	ldr r3, [sp, #0x4c]
 	mov r1, r5
 	mov r2, r6
-	bl Gt2Send
+	bl gt2Send
 	mov r4, r0
 	mov r0, r5
 	bl gsifree__cfg

@@ -18,9 +18,3 @@ ov00_02326F89:
 	.global ov00_02326F90
 ov00_02326F90:
 	.space 0x730
-	.global ov00_023276C0
-ov00_023276C0:
-	.space 0x8
-	.global ov00_023276C8
-ov00_023276C8:
-	.space 0x4

@@ -9,7 +9,7 @@
 .public ArraySearch
 .public CanReceiveOnSocket
 .public gt2CreateSocket
-.public Gt2Send
+.public gt2Send
 .public HandlePacket
 .public SendPacket_Gsi
 .public Util_RandInt

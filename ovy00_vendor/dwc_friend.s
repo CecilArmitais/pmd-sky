@@ -221,7 +221,7 @@ _022E3830:
 	mov r1, r7
 	ldr r0, [r0, #0x18]
 	add r0, r0, r8
-	bl Dwci_SetSentBuddyReqFlag
+	bl DWCi_SetSentBuddyReqFlag
 	add r4, r4, #1
 	cmp r4, r5
 	add r8, r8, #0xc
@@ -878,7 +878,7 @@ _022E40D0:
 	mov r0, #0xc
 	mul r5, r4, r0
 	add r0, sl, r5
-	bl DWCi_IsBuddyFriendData__wrap
+	bl DWCi_IsBuddyFriendData
 	cmp r0, #0
 	bne _022E4164
 	ldr r1, [sp, #0x38]
@@ -898,7 +898,7 @@ _022E40D0:
 	ldr r0, [r0, #0xc]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r5
-	bl Dwci_SetExpIsBuddyFriendFlag
+	bl DWCi_SetExpIsBuddyFriendFlag
 _022E4144:
 	ldr r0, _022E4328 ; =ov00_02326F34
 	mov r1, #1
@@ -949,7 +949,7 @@ _022E41C4:
 	mov r6, fp
 _022E41EC:
 	mla r0, r1, r6, sl
-	bl Dwci_IsBuddyMsgAlreadySent
+	bl DWCi_IsBuddyMsgAlreadySent
 	cmp r0, #0
 	bne _022E4300
 	ldr r0, [r7, #0xc]
@@ -979,7 +979,7 @@ _022E41EC:
 	mov r1, #1
 	ldrb r2, [r0, #0x1c]
 	mla r0, r2, r4, sl
-	bl Dwci_SetSentBuddyReqFlag
+	bl DWCi_SetSentBuddyReqFlag
 	b _022E4300
 _022E4270:
 	bl DWCi_GetUserData
@@ -1104,12 +1104,12 @@ _022E43F8:
 	cmp r0, r6
 	bne _022E446C
 	add r0, r8, r4
-	bl DWCi_IsBuddyFriendData__wrap
+	bl DWCi_IsBuddyFriendData
 	cmp r0, #0
 	beq _022E4448
 	mov r0, #0xc
 	mla r0, r5, r0, r8
-	bl DWCi_IsBuddyFriendData__wrap
+	bl DWCi_IsBuddyFriendData
 	cmp r0, #0
 	bne _022E4448
 	mov r0, r8
@@ -1188,7 +1188,7 @@ _022E44F4:
 	bl DWC_SetGsProfileId
 _022E4530:
 	mov r0, sl
-	bl DWCi_IsBuddyFriendData__wrap
+	bl DWCi_IsBuddyFriendData
 	cmp r0, #0
 	beq _022E4574
 	mov r0, r8
@@ -1203,7 +1203,7 @@ _022E4530:
 	mov r1, #1
 	ldr r0, [r0, #0x18]
 	add r0, r0, sb
-	bl Dwci_SetExpIsBuddyFriendFlag
+	bl DWCi_SetExpIsBuddyFriendFlag
 _022E4574:
 	ldr r0, [sp]
 	mov r1, r7
@@ -1430,7 +1430,7 @@ _022E4820:
 	mov r1, #1
 	ldr r0, [r0, #0x18]
 	add r0, r0, r6
-	bl Dwci_SetSentBuddyReqFlag
+	bl DWCi_SetSentBuddyReqFlag
 	b _022E4928
 _022E4868:
 	mov r0, #0xc
@@ -1452,7 +1452,7 @@ _022E4868:
 	ldr r0, [r0, #0xc]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r4
-	bl Dwci_SetReverseBuddyFlag
+	bl DWCi_SetReverseBuddyFlag
 	ldr r0, _022E49D4 ; =ov00_02326F34
 	ldr r0, [r0, #0xc]
 	ldr r0, [r0, #0x18]
@@ -1465,7 +1465,7 @@ _022E4868:
 	ldr r0, [r0, #0xc]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r6
-	bl Dwci_SetExpIsBuddyFriendFlag
+	bl DWCi_SetExpIsBuddyFriendFlag
 _022E48EC:
 	mov r0, r8
 	bl DWCi_GetGPStatus
@@ -1582,7 +1582,7 @@ _022E4A1C:
 	mov r1, #1
 	ldr r0, [r0, #0x18]
 	add r0, r0, r7
-	bl Dwci_SetReverseBuddyFlag
+	bl DWCi_SetReverseBuddyFlag
 	ldr r0, [r4, #0xc]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r7
@@ -1593,7 +1593,7 @@ _022E4A1C:
 	mov r1, #1
 	ldr r0, [r0, #0x18]
 	add r0, r0, r7
-	bl Dwci_SetExpIsBuddyFriendFlag
+	bl DWCi_SetExpIsBuddyFriendFlag
 _022E4ABC:
 	mov r6, #1
 	b _022E4BBC
@@ -1648,7 +1648,7 @@ _022E4AF4:
 	mov r1, #1
 	ldr r0, [r0, #0x18]
 	add r0, r0, r7
-	bl Dwci_SetReverseBuddyFlag
+	bl DWCi_SetReverseBuddyFlag
 	ldr r0, [r4, #0xc]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r7
@@ -1659,7 +1659,7 @@ _022E4AF4:
 	mov r1, #1
 	ldr r0, [r0, #0x18]
 	add r0, r0, r7
-	bl Dwci_SetExpIsBuddyFriendFlag
+	bl DWCi_SetExpIsBuddyFriendFlag
 _022E4BB8:
 	mov r6, #1
 _022E4BBC:
@@ -1743,7 +1743,7 @@ _022E4C50:
 	mov r1, fp
 	ldr r0, [r0, #0x18]
 	add r0, r0, sb
-	bl Dwci_SetExpIsBuddyFriendFlag
+	bl DWCi_SetExpIsBuddyFriendFlag
 _022E4CE0:
 	mov r7, #1
 	b _022E4DA8
@@ -1772,7 +1772,7 @@ _022E4D18:
 	ldr r0, [r4, #0xc]
 	ldr r0, [r0, #0x18]
 	add r0, r0, sb
-	bl DWCi_IsBuddyFriendData__wrap
+	bl DWCi_IsBuddyFriendData
 	cmp r0, #1
 	moveq r8, #1
 	beq _022E4DA8
@@ -1795,7 +1795,7 @@ _022E4D18:
 	mov r1, #1
 	ldr r0, [r0, #0x18]
 	add r0, r0, sb
-	bl Dwci_SetExpIsBuddyFriendFlag
+	bl DWCi_SetExpIsBuddyFriendFlag
 _022E4DA4:
 	mov r7, #1
 _022E4DA8:
@@ -1822,7 +1822,7 @@ _022E4DC0:
 	mov r1, #1
 	ldr r0, [r0, #0x18]
 	add r0, r0, r5
-	bl Dwci_SetReverseBuddyFlag
+	bl DWCi_SetReverseBuddyFlag
 	ldr r0, _022E4E58 ; =ov00_02326F34
 	ldr r0, [r0, #0xc]
 	ldr r0, [r0, #0x18]
@@ -1835,7 +1835,7 @@ _022E4DC0:
 	ldr r0, [r0, #0xc]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r5
-	bl Dwci_SetExpIsBuddyFriendFlag
+	bl DWCi_SetExpIsBuddyFriendFlag
 _022E4E38:
 	mov r0, r4
 	bl DWCi_GetGPStatus
@@ -1936,7 +1936,7 @@ _022E4F2C:
 	ldr r0, [r0, #0xc]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r6
-	bl Dwci_IsReverseBuddyFriendData
+	bl DWCi_IsReverseBuddyFriendData
 	cmp r0, #0
 	bne _022E4FD8
 	ldr r0, _022E507C ; =ov00_02326F34
@@ -1946,7 +1946,7 @@ _022E4F2C:
 	ldr r0, [r0, #0xc]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r6
-	bl Dwci_SetReverseBuddyFlag
+	bl DWCi_SetReverseBuddyFlag
 	ldr r0, _022E507C ; =ov00_02326F34
 	ldr r0, [r0, #0xc]
 	ldr r0, [r0, #0x18]
@@ -1959,7 +1959,7 @@ _022E4F2C:
 	ldr r0, [r0, #0xc]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r6
-	bl Dwci_SetExpIsBuddyFriendFlag
+	bl DWCi_SetExpIsBuddyFriendFlag
 	b _022E4FD8
 _022E4FC4:
 	ldr r0, [r8, #4]
@@ -1975,7 +1975,7 @@ _022E4FD8:
 	ldr r0, [r0, #0xc]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r6
-	bl Dwci_IsReverseBuddyFriendData
+	bl DWCi_IsReverseBuddyFriendData
 	cmp r0, #1
 	bne _022E5024
 	ldr r0, _022E507C ; =ov00_02326F34
@@ -1986,7 +1986,7 @@ _022E4FD8:
 	ldr r0, [r0, #0xc]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r6
-	bl Dwci_SetReverseBuddyFlag
+	bl DWCi_SetReverseBuddyFlag
 _022E5024:
 	ldr r0, _022E507C ; =ov00_02326F34
 	ldr r0, [r0, #0xc]
@@ -2000,7 +2000,7 @@ _022E5024:
 	ldr r0, [r0, #0xc]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r6
-	bl Dwci_SetExpIsBuddyFriendFlag
+	bl DWCi_SetExpIsBuddyFriendFlag
 _022E5058:
 	ldr r0, _022E507C ; =ov00_02326F34
 	add r4, r4, #1

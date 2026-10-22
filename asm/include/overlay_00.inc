@@ -1,7 +1,7 @@
 #pragma once
 .public Debug_GetDebugFlag
 .public DWC_CheckDirtyFlag
-.public DWC_CheckFriendKey
+.public DWC_CheckFriendKeyLegacy
 .public DWC_CheckHasProfile
 .public DWC_CheckInet
 .public DWC_CheckUserData
@@ -11,7 +11,7 @@
 .public DWC_ClearError
 .public DWC_ConnectInetAsync
 .public DWC_CreateExchangeToken
-.public DWC_CreateFriendKey
+.public DWC_CreateFriendKeyLegacy
 .public DWC_CreateFriendKeyToken
 .public DWC_CreateUserData
 .public DWC_DeleteBuddyFriendData

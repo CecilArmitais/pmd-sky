@@ -12,7 +12,7 @@ extern "C" {
 typedef struct {
     u64 uId;
     u64 notAttestedId;
-    u32 flag;
+    u32 flg;
 } DWCAuthWiFiId;
 
 BOOL DWCi_AUTH_GetNewWiFiInfo(DWCWiFiInfo *wifiinfo);

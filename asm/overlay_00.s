@@ -269,7 +269,7 @@ ov00_022BCD4C: ; 0x022BCD4C
 _022BCD7C:
 	ldr r0, _022BCDA0 ; =ov00_023187A0
 	ldr r0, [r0, #0xc]
-	bl DWC_CreateFriendKey
+	bl DWC_CreateFriendKeyLegacy
 	mov r3, r0
 	mov r2, r1
 	mov r0, r4
@@ -283,12 +283,12 @@ _022BCDA0: .word ov00_023187A0
 	arm_func_start ov00_022BCDA4
 ov00_022BCDA4: ; 0x022BCDA4
 	ldr r0, _022BCDB4 ; =ov00_023187A0
-	ldr ip, _022BCDB8 ; =DWC_CreateFriendKey
+	ldr ip, _022BCDB8 ; =DWC_CreateFriendKeyLegacy
 	ldr r0, [r0, #0xc]
 	bx ip
 	.align 2, 0
 _022BCDB4: .word ov00_023187A0
-_022BCDB8: .word DWC_CreateFriendKey
+_022BCDB8: .word DWC_CreateFriendKeyLegacy
 	arm_func_end ov00_022BCDA4
 
 	arm_func_start ov00_022BCDBC
@@ -981,7 +981,7 @@ ov00_022BD43C: ; 0x022BD43C
 	ldr r0, [r3, #0xc]
 	mov r5, r1
 	mov r4, r2
-	bl DWC_CheckFriendKey
+	bl DWC_CheckFriendKeyLegacy
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqia sp!, {r4, r5, r6, pc}

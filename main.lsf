@@ -651,9 +651,7 @@ Overlay OVY_0
 	Object ovy00_vendor/dwcac_wds.o
 	Object ovy00_vendor/dwcac_nintendospot.o
 	Object ovy00_vendor/dwc_init.o
-	Object src/overlay_00_022DB0E0.o
-	Object lib/src/overlay_00_022DB1A4.o
-	Object ovy00_vendor/dwc_account.o
+	Object lib/NitroDWC/account/src/dwc_account.o (.text)
 	Object ovy00_vendor/dwcauth_dwc_auth.o
 	Object ovy00_vendor/dwcauth_dwc_cal.o
 	Object ovy00_vendor/dwcauth_dwc_http.o
@@ -789,6 +787,8 @@ Overlay OVY_0
 	Object lib/NitroWiFi/soc/src/socl_const.o (.data)
 	Object lib/NitroWiFi/soc/src/soc.o (.data)
 	Object ovy00_vendor/overlay_00_data_023188C4.o
+	Object lib/NitroDWC/account/src/dwc_account.o (.data)
+	Object ovy00_vendor/overlay_00_data_02318BC8.o
 	Object lib/NitroDWC/base/src/dwc_connectinet.o (.data)
 	Object lib/NitroDWC/base/src/dwc_nasfunc.o (.data)
 	Object lib/NitroDWC/base/src/dwc_nd.o (.data)

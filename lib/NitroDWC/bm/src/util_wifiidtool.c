@@ -193,7 +193,7 @@ void DWC_Auth_GetId(DWCAuthWiFiId *id)
 
     id->uId = wifiinfo.attestedUserId;
     id->notAttestedId = wifiinfo.notAttestedId;
-    id->flag = wifiinfo.attestedUserId != 0;
+    id->flg = wifiinfo.attestedUserId != 0;
 }
 
 BOOL DWC_Auth_CheckPseudoWiFiID(void)

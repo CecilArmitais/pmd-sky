@@ -1,12 +1,32 @@
+/******
+GameSpy Server Browsing SDK
+  
+Copyright 1999-2002 GameSpy Industries, Inc
+
+18002 Skypark Circle
+Irvine, California 92614
+949.798.4200 (Tel)
+949.798.4299 (Fax)
+devsupport@gamespy.com
+
+******
+
+ Please see the GameSpy Server Browsing SDK documentation for more 
+ information
+
+******/
+
+
 #ifndef _SB_SERVERBROWSING_H
 #define _SB_SERVERBROWSING_H
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+	
+#include "../common/gsCommon.h"
 
-#include <nonport.h>
-
+	
 
 /*******************
 ServerBrowser Typedefs
@@ -15,51 +35,49 @@ ServerBrowser Typedefs
 typedef struct _ServerBrowser *ServerBrowser;
 
 //SBServer is an abstract data type representing a single server.
-#ifndef SBServer
-    typedef struct _SBServer *SBServer;
-#endif
-
+#ifndef SBServer 
+typedef struct _SBServer *SBServer;
+#endif	
 //Simple boolean type used for some functions
 typedef enum {SBFalse, SBTrue} SBBool;
 
 //Error codes that can be returned from functions
-typedef enum {
-    sbe_noerror,  //no error has occured
-    sbe_socketerror, //a socket function has returned an unexpected error
-    sbe_dnserror,  //DNS lookup of master address failed
-    sbe_connecterror,  //connection to master server failed
-    sbe_dataerror, //invalid data was returned from master server
-    sbe_allocerror, //memory allocation failed
-    sbe_paramerror  //an invalid parameter was passed to a function
-} SBError;
+typedef enum 
+{
+	sbe_noerror,  //no error has occured
+	sbe_socketerror, //a socket function has returned an unexpected error
+	sbe_dnserror,  //DNS lookup of master address failed
+	sbe_connecterror,  //connection to master server failed
+	sbe_dataerror, //invalid data was returned from master server
+	sbe_allocerror, //memory allocation failed
+	sbe_paramerror,	//an invalid parameter was passed to a function
+	sbe_duplicateupdateerror //server update requested on a server that was already being updated
+} SBError;	
 
 //States the ServerBrowser object can be in
-typedef enum {
-    sb_disconnected, //idle and not connected to the master server
-    sb_listxfer,    //downloading list of servers from the master server
-    sb_querying,    //querying servers
-    sb_connected    //idle but still connected to the master server
+typedef enum 
+{
+	sb_disconnected, //idle and not connected to the master server
+	sb_listxfer,	//downloading list of servers from the master server
+	sb_querying,	//querying servers
+	sb_connected	//idle but still connected to the master server
 } SBState;
 
 //Callbacks that can occur during server browsing operations
-typedef enum {
-    sbc_serveradded, //a server was added to the list, may just have an IP & port at this point
-    sbc_serverupdated, //server information has been updated - either basic or full information is now available about this server
-    sbc_serverupdatefailed, //an attempt to retrieve information about this server, either directly or from the master, failed
-    sbc_serverdeleted, //a server was removed from the list
-    sbc_updatecomplete, //the server query engine is now idle
-    sbc_queryerror,  //the master returned an error string for the provided query
+typedef enum 
+{
+	sbc_serveradded, //a server was added to the list, may just have an IP & port at this point
+	sbc_serverupdated, //server information has been updated - either basic or full information is now available about this server
+	sbc_serverupdatefailed, //an attempt to retrieve information about this server, either directly or from the master, failed
+	sbc_serverdeleted, //a server was removed from the list
+	sbc_updatecomplete, //the server query engine is now idle
+	sbc_queryerror,		//the master returned an error string for the provided query
+	sbc_serverchallengereceived // received ip verification challenge from server
 } SBCallbackReason;	
 
 
 //Prototype for the callback function you need to provide
-typedef void (*ServerBrowserCallback)(
-    ServerBrowser sb,
-    SBCallbackReason reason,
-    SBServer server,
-    void *instance
-);
-
+typedef void (*ServerBrowserCallback)(ServerBrowser sb, SBCallbackReason reason, SBServer server, void *instance);
 
 //Maximum length for the SQL filter string
 #define MAX_FILTER_LEN 256
@@ -73,51 +91,50 @@ ServerBrowser Object Functions
 ********************/
 
 #ifndef GSI_UNICODE
-    #define ServerBrowserNew                               ServerBrowserNewA
-    #define ServerBrowserUpdate                            ServerBrowserUpdateA
-    #define ServerBrowserLimitUpdate                       ServerBrowserLimitUpdateA
-    #define ServerBrowserAuxUpdateIP                       ServerBrowserAuxUpdateIPA
-    #define ServerBrowserRemoveIP                          ServerBrowserRemoveIPA
-    #define ServerBrowserSendNatNegotiateCookieToServer    ServerBrowserSendNatNegotiateCookieToServerA
-    #define ServerBrowserSendMessageToServer               ServerBrowserSendMessageToServerA
-    #define ServerBrowserSort                              ServerBrowserSortA
-    #define SBServerGetStringValue                         SBServerGetStringValueA
-    #define SBServerGetIntValue                            SBServerGetIntValueA
-    #define SBServerGetFloatValue                          SBServerGetFloatValueA
-    #define SBServerGetBoolValue                           SBServerGetBoolValueA
-    #define SBServerGetPlayerStringValue                   SBServerGetPlayerStringValueA
-    #define SBServerGetPlayerIntValue                      SBServerGetPlayerIntValueA
-    #define SBServerGetPlayerFloatValue                    SBServerGetPlayerFloatValueA
-    #define SBServerGetTeamStringValue                     SBServerGetTeamStringValueA
-    #define SBServerGetTeamIntValue                        SBServerGetTeamIntValueA
-    #define SBServerGetTeamFloatValue                      SBServerGetTeamFloatValueA
-    #define ServerBrowserListQueryError                    ServerBrowserListQueryErrorA
-    #define ServerBrowserErrorDesc                         ServerBrowserErrorDescA
-    #define ServerBrowserGetServerByIP                     ServerBrowserGetServerByIPA
+#define ServerBrowserNew			ServerBrowserNewA
+#define ServerBrowserUpdate			ServerBrowserUpdateA
+#define ServerBrowserLimitUpdate	ServerBrowserLimitUpdateA
+#define ServerBrowserAuxUpdateIP	ServerBrowserAuxUpdateIPA
+#define ServerBrowserRemoveIP		ServerBrowserRemoveIPA
+#define ServerBrowserSendNatNegotiateCookieToServer	ServerBrowserSendNatNegotiateCookieToServerA
+#define ServerBrowserSendMessageToServer	ServerBrowserSendMessageToServerA
+#define ServerBrowserSort			ServerBrowserSortA
+#define SBServerGetStringValue		SBServerGetStringValueA
+#define SBServerGetIntValue			SBServerGetIntValueA
+#define SBServerGetFloatValue		SBServerGetFloatValueA
+#define SBServerGetBoolValue		SBServerGetBoolValueA
+#define SBServerGetPlayerStringValue	SBServerGetPlayerStringValueA
+#define SBServerGetPlayerIntValue	SBServerGetPlayerIntValueA
+#define SBServerGetPlayerFloatValue	SBServerGetPlayerFloatValueA
+#define SBServerGetTeamStringValue	SBServerGetTeamStringValueA
+#define SBServerGetTeamIntValue		SBServerGetTeamIntValueA
+#define SBServerGetTeamFloatValue	SBServerGetTeamFloatValueA
+#define ServerBrowserListQueryError	ServerBrowserListQueryErrorA
+#define ServerBrowserErrorDesc		ServerBrowserErrorDescA
+#define ServerBrowserGetServerByIP	ServerBrowserGetServerByIPA
 #else
-    #define ServerBrowserNew                               ServerBrowserNewW
-    #define ServerBrowserUpdate                            ServerBrowserUpdateW
-    #define ServerBrowserLimitUpdate                       ServerBrowserLimitUpdateW
-    #define ServerBrowserAuxUpdateIP                       ServerBrowserAuxUpdateIPW
-    #define ServerBrowserRemoveIP                          ServerBrowserRemoveIPW
-    #define ServerBrowserSendNatNegotiateCookieToServer    ServerBrowserSendNatNegotiateCookieToServerW
-    #define ServerBrowserSendMessageToServer               ServerBrowserSendMessageToServerW
-    #define ServerBrowserSort                              ServerBrowserSortW
-    #define SBServerGetStringValue                         SBServerGetStringValueW
-    #define SBServerGetIntValue                            SBServerGetIntValueW
-    #define SBServerGetFloatValue                          SBServerGetFloatValueW
-    #define SBServerGetBoolValue                           SBServerGetBoolValueW
-    #define SBServerGetPlayerStringValue                   SBServerGetPlayerStringValueW
-    #define SBServerGetPlayerIntValue                      SBServerGetPlayerIntValueW
-    #define SBServerGetPlayerFloatValue                    SBServerGetPlayerFloatValueW
-    #define SBServerGetTeamStringValue                     SBServerGetTeamStringValueW
-    #define SBServerGetTeamIntValue                        SBServerGetTeamIntValueW
-    #define SBServerGetTeamFloatValue                      SBServerGetTeamFloatValueW
-    #define ServerBrowserListQueryError                    ServerBrowserListQueryErrorW
-    #define ServerBrowserErrorDesc                         ServerBrowserErrorDescW
-    #define ServerBrowserGetServerByIP                     ServerBrowserGetServerByIPW
+#define ServerBrowserNew			ServerBrowserNewW
+#define ServerBrowserUpdate			ServerBrowserUpdateW
+#define ServerBrowserLimitUpdate	ServerBrowserLimitUpdateW
+#define ServerBrowserAuxUpdateIP	ServerBrowserAuxUpdateIPW
+#define ServerBrowserRemoveIP		ServerBrowserRemoveIPW
+#define ServerBrowserSendNatNegotiateCookieToServer	ServerBrowserSendNatNegotiateCookieToServerW
+#define ServerBrowserSendMessageToServer	ServerBrowserSendMessageToServerW
+#define ServerBrowserSort			ServerBrowserSortW
+#define SBServerGetStringValue		SBServerGetStringValueW
+#define SBServerGetIntValue			SBServerGetIntValueW
+#define SBServerGetFloatValue		SBServerGetFloatValueW
+#define SBServerGetBoolValue		SBServerGetBoolValueW
+#define SBServerGetPlayerStringValue	SBServerGetPlayerStringValueW
+#define SBServerGetPlayerIntValue	SBServerGetPlayerIntValueW
+#define SBServerGetPlayerFloatValue	SBServerGetPlayerFloatValueW
+#define SBServerGetTeamStringValue	SBServerGetTeamStringValueW
+#define SBServerGetTeamIntValue		SBServerGetTeamIntValueW
+#define SBServerGetTeamFloatValue	SBServerGetTeamFloatValueW
+#define ServerBrowserListQueryError	ServerBrowserListQueryErrorW
+#define ServerBrowserErrorDesc		ServerBrowserErrorDescW
+#define ServerBrowserGetServerByIP	ServerBrowserGetServerByIPW
 #endif
-
 /* 
 ServerBrowserNew
 ----------------
@@ -132,17 +149,7 @@ maxConcUpdates - Max number of concurent updates (10-15 for modem users, 20-30 f
 queryVersion - Query protocol to use. Use QVERSION_GOA for DeveloperSpec/Query&Reporting1 games, and QVERSION_QR2 for games that use Query & Reporting 2
 callback - The function that will be called with list updates
 instance - User-defined instance data (e.g. structure or object pointer)  */
-ServerBrowser ServerBrowserNew(
-    const gsi_char *queryForGamename,
-    const gsi_char *queryFromGamename,
-    const gsi_char *queryFromKey,
-    int queryFromVersion,
-    int maxConcUpdates,
-    int queryVersion,
-    SBBool lanBrowse,
-    ServerBrowserCallback callback,
-    void *instance
-);
+ServerBrowser ServerBrowserNew(const gsi_char *queryForGamename, const gsi_char *queryFromGamename, const gsi_char *queryFromKey, int queryFromVersion, int maxConcUpdates, int queryVersion, SBBool lanBrowse, ServerBrowserCallback callback, void *instance);
 
 /* 
 ServerBrowserFree
@@ -172,24 +179,9 @@ ServerBrowserLimitUpdate
 Identical to ServerBrowserUpdate, except that the number of servers returned can be limited
 maxServers - Maximum number of servers to be returned
 */ 
-SBError ServerBrowserUpdate(
-    ServerBrowser sb,
-    SBBool async,
-    SBBool disconnectOnComplete,
-    const unsigned char *basicFields,
-    int numBasicFields,
-    const gsi_char *serverFilter
-);
+SBError ServerBrowserUpdate(ServerBrowser sb, SBBool async, SBBool disconnectOnComplete, const unsigned char *basicFields, int numBasicFields, const gsi_char *serverFilter);
+SBError ServerBrowserLimitUpdate(ServerBrowser sb, SBBool async, SBBool disconnectOnComplete, const unsigned char *basicFields, int numBasicFields, const gsi_char *serverFilter, int maxServers);
 
-SBError ServerBrowserLimitUpdate(
-    ServerBrowser sb,
-    SBBool async,
-    SBBool disconnectOnComplete,
-    const unsigned char *basicFields,
-    int numBasicFields,
-    const gsi_char *serverFilter,
-    int maxServers
-);
 
 /* ServerBrowserThink
 -------------------
@@ -209,12 +201,7 @@ async - If SBTrue, the update will be initiated, and ServerListThink must be cal
 		If SBFalse, the function will not return until the initial list of servers has been completely updated
 startSearchPort - The initial port to begin searching for servers on
 endSearchPort - The final port to search. All ports between start and end will be queried. */
-SBError ServerBrowserLANUpdate(
-    ServerBrowser sb,
-    SBBool async,
-    unsigned short startSearchPort,
-    unsigned short endSearchPort
-);
+SBError ServerBrowserLANUpdate(ServerBrowser sb, SBBool async, unsigned short startSearchPort, unsigned short endSearchPort);
 
 /* ServerBrowserAuxUpdateIP
 -------------------
@@ -231,14 +218,7 @@ async - If SBTrue, the update will be initiated, and ServerListThink must be cal
 		If SBFalse, the function will not return until the server has been successfully or unsuccessfully updated
 fullUpdate - If SBTrue, all server keys/rules/player/team information will be retrieved
 			 If SBFalse, only the keys specified in the basicFields array of the ServerBrowserUpdate function will be retrieved */
-SBError ServerBrowserAuxUpdateIP(
-    ServerBrowser sb,
-    const gsi_char *ip,
-    unsigned short port,
-    SBBool viaMaster,
-    SBBool async,
-    SBBool fullUpdate
-);
+SBError ServerBrowserAuxUpdateIP(ServerBrowser sb, const gsi_char *ip, unsigned short port, SBBool viaMaster, SBBool async, SBBool fullUpdate);
 
 /* ServerBrowserAuxUpdateServer
 -------------------
@@ -253,12 +233,8 @@ async - If SBTrue, the update will be initiated, and ServerListThink must be cal
 		If SBFalse, the function will not return until the server has been successfully or unsuccessfully updated
 fullUpdate - If SBTrue, all server keys/rules/player/team information will be retrieved
 			 If SBFalse, only the keys specified in the basicFields array of the ServerBrowserUpdate function will be retrieved */
-SBError ServerBrowserAuxUpdateServer(
-    ServerBrowser sb,
-    SBServer server,
-    SBBool async,
-    SBBool fullUpdate
-);
+SBError ServerBrowserAuxUpdateServer(ServerBrowser sb, SBServer server, SBBool async, SBBool fullUpdate);
+
 
 /* ServerBrowserDisconnects
 -------------------
@@ -276,19 +252,12 @@ SBState ServerBrowserState(ServerBrowser sb);
 /* ServerBrowserRemoveIP
 -------------------
 Removes a server from the list given an IP and query port */
-void ServerBrowserRemoveIP(
-    ServerBrowser sb,
-    const gsi_char *ip,
-    unsigned short port
-);
+void ServerBrowserRemoveIP(ServerBrowser sb, const gsi_char *ip, unsigned short port);
 
 /* ServerBrowserRemoveServer
 -------------------
 Removes a server from the list and releases all resources associated with it */
-void ServerBrowserRemoveServer(
-    ServerBrowser sb,
-    SBServer server
-);
+void ServerBrowserRemoveServer(ServerBrowser sb, SBServer server);
 
 /* ServerBrowserHalt
 -------------------
@@ -304,10 +273,7 @@ void ServerBrowserClear(ServerBrowser sb);
 /* ServerBrowserErrorDesc
 -------------------
 Returns a human-readable error string for the given error code. */
-const gsi_char *ServerBrowserErrorDesc(
-    ServerBrowser sb,
-    SBError error
-);
+const gsi_char *ServerBrowserErrorDesc(ServerBrowser sb, SBError error);
 
 /* ServerBrowserListQueryError
 -------------------
@@ -319,19 +285,12 @@ const gsi_char *ServerBrowserListQueryError(ServerBrowser sb);
 /* ServerBrowserGetServer
 ----------------------
 Returns the server at the specified index, or NULL if the index is out of bounds */
-SBServer ServerBrowserGetServer(
-    ServerBrowser sb,
-    int index
-);
+SBServer ServerBrowserGetServer(ServerBrowser sb, int index);
 
 /* ServerBrowserGetServerByIP
 ----------------------
 Returns the SBServer with the specified IP, or NULL if the server is not in the list */
-SBServer ServerBrowserGetServerByIP(
-    ServerBrowser sb,
-    const gsi_char *ip,
-    unsigned short port
-);
+SBServer ServerBrowserGetServerByIP(ServerBrowser sb, const gsi_char* ip, unsigned short port);
 
 /* ServerBrowserCount
 ------------------
@@ -361,35 +320,21 @@ unsigned int ServerBrowserGetMyPublicIPAddr(ServerBrowser sb);
 /* ServerBrowserSendNatNegotiateCookieToServer
 ------------------
 Sends a cookie value to the server for use with NAT Negotiation */
-SBError ServerBrowserSendNatNegotiateCookieToServer(
-    ServerBrowser sb,
-    const gsi_char *ip,
-    unsigned short port,
-    int cookie
-);
+SBError ServerBrowserSendNatNegotiateCookieToServer(ServerBrowser sb, const gsi_char *ip, unsigned short port, int cookie);
+
 
 /* ServerBrowserSendMessageToServer
 ------------------
 Sends a game-specific message to a server  */
-SBError ServerBrowserSendMessageToServer(
-    ServerBrowser sb,
-    const gsi_char *ip,
-    unsigned short port,
-    const char *data,
-    int len
-);
+SBError ServerBrowserSendMessageToServer(ServerBrowser sb, const gsi_char *ip, unsigned short port, const char *data, int len);
+
 
 /* Comparision types for the ServerBrowserSort function
 int - assume the values are int and do an integer compare
 float - assume the values are float and do a flot compare
 strcase - assume the values are strings and do a case sensitive compare
 stricase - assume the values are strings and do a case insensitive compare */
-typedef enum {
-    sbcm_int,
-    sbcm_float,
-    sbcm_strcase,
-    sbcm_stricase
-} SBCompareMode;
+typedef enum {sbcm_int, sbcm_float, sbcm_strcase, sbcm_stricase} SBCompareMode;
 
 
 /* ServerBrowserSort
@@ -397,20 +342,13 @@ typedef enum {
 Sort the server list in either ascending or descending order using the 
 specified comparemode.
 sortkey can be a normal server key, or "ping" or "hostaddr" */
-void ServerBrowserSort(
-    ServerBrowser sb,
-    SBBool ascending,
-    gsi_char *sortkey,
-    SBCompareMode comparemode
-);
+void ServerBrowserSort(ServerBrowser sb, SBBool ascending, const gsi_char *sortkey, SBCompareMode comparemode);
 
 /* ServerBrowserLANSetLocalAddr
 -------------------
 Sets the network adapter to use for LAN broadcasts (optional) */
-void ServerBrowserLANSetLocalAddr(
-    ServerBrowser sb,
-    const char *theAddr
-);
+void ServerBrowserLANSetLocalAddr(ServerBrowser sb, const char* theAddr);
+
 
 /*******************
 SBServer Object Functions
@@ -418,11 +356,23 @@ SBServer Object Functions
 
 
 // Callback function used for enumerating the keys/values for a server
-typedef void (*SBServerKeyEnumFn)(
-    gsi_char *key,
-    gsi_char *value,
-    void *instance
-);
+typedef void (*SBServerKeyEnumFn)(gsi_char *key, gsi_char *value, void *instance);
+
+
+/* SBServerGetConnectionInfo
+----------------
+Check if Nat Negotiation is requires, based off whether it is a lan game, public ip present and several other facts. 
+Returns an IP string to use for NatNeg, or direct connect if possible
+Work for subsequent connection to this server, One of three results will occur
+i) Lan game, connect using ipstring
+2) Internet game, connect using ipstring
+3) nat traversal required, perform nat negotiation using Nat SDK and this ipstring before connecting. 
+
+return sb_true if further processing is required... i.e. NAT.   sb_false if not.
+fills an IP string
+*/
+SBBool SBServerGetConnectionInfo(ServerBrowser gSB, SBServer server, gsi_u16 PortToConnectTo, char *ipstring_out);
+
 
 /* SBServerHasPrivateAddress
 ----------------
@@ -484,29 +434,11 @@ SBBool SBServerHasValidPing(SBServer server);
 ------------------
 Returns the value for the specified key. If the key does not exist for the
 given server, the default value is returned */
-const gsi_char *SBServerGetStringValue(
-    SBServer server,
-    const gsi_char *keyname,
-    const gsi_char *def
-);
+const gsi_char *SBServerGetStringValue(SBServer server, const gsi_char *keyname, const gsi_char *def);
+int SBServerGetIntValue(SBServer server, const gsi_char *key, int idefault);
+double SBServerGetFloatValue(SBServer server, const gsi_char *key, double fdefault);
+SBBool SBServerGetBoolValue(SBServer server, const gsi_char *key, SBBool bdefault);
 
-int SBServerGetIntValue(
-    SBServer server,
-    const gsi_char *key,
-    int idefault
-);
-
-double SBServerGetFloatValue(
-    SBServer server,
-    const gsi_char *key,
-    double fdefault
-);
-
-SBBool SBServerGetBoolValue(
-    SBServer server,
-    const gsi_char *key,
-    SBBool bdefault
-);
 
 /* SBServerGetPlayer[]Value / SBServerGetTeam[]Value
 ------------------
@@ -515,60 +447,24 @@ given server, the default value is returned
 Player keys take the form keyname_N where N is the player index, and team keys take the form
 keyname_tN where N is the team index. You should only specify the keyname for the key in the below functions.
 */
-const gsi_char *SBServerGetPlayerStringValue(
-    SBServer server,
-    int playernum,
-    const gsi_char *key,
-    const gsi_char *sdefault
-);
+const gsi_char *SBServerGetPlayerStringValue(SBServer server, int playernum, const gsi_char *key, const gsi_char *sdefault);
+int SBServerGetPlayerIntValue(SBServer server, int playernum, const gsi_char *key, int idefault);
+double SBServerGetPlayerFloatValue(SBServer server, int playernum, const gsi_char *key, double fdefault);
 
-int SBServerGetPlayerIntValue(
-    SBServer server,
-    int playernum,
-    const gsi_char *key,
-    int idefault
-);
+const gsi_char *SBServerGetTeamStringValue(SBServer server, int teamnum, const gsi_char *key, const gsi_char *sdefault);
+int SBServerGetTeamIntValue(SBServer server, int teamnum, const gsi_char *key, int idefault);
+double SBServerGetTeamFloatValue(SBServer server, int teamnum, const gsi_char *key, double fdefault);
 
-double SBServerGetPlayerFloatValue(
-    SBServer server,
-    int playernum,
-    const gsi_char *key,
-    double fdefault
-);
-
-const gsi_char *SBServerGetTeamStringValue(
-    SBServer server,
-    int teamnum,
-    const gsi_char *key,
-    const gsi_char *sdefault
-);
-
-int SBServerGetTeamIntValue(
-    SBServer server,
-    int teamnum,
-    const gsi_char *key,
-    int idefault
-);
-
-double SBServerGetTeamFloatValue(
-    SBServer server,
-    int teamnum,
-    const gsi_char *key,
-    double fdefault
-);
 
 /* SBServerEnumKeys 
 -----------------
 Enumerates the keys/values for a given server by calling KeyEnumFn with each
 key/value. The user-defined instance data will be passed to the KeyFn callback */
-void SBServerEnumKeys(
-    SBServer server,
-    SBServerKeyEnumFn KeyFn,
-    void *instance
-);
+void SBServerEnumKeys(SBServer server, SBServerKeyEnumFn KeyFn, void *instance);
+
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif
+#endif 

@@ -1,3 +1,34 @@
+/*---------------------------------------------------------------------------*
+  Project:  NitroDWC - base - report
+  File:     dwc_report.h
+
+  Copyright 2005 Nintendo.  All rights reserved.
+
+  These coded instructions, statements, and computer programs contain
+  proprietary information of Nintendo of America Inc. and/or Nintendo
+  Company Ltd., and are protected by Federal copyright law.  They may
+  not be disclosed to third parties or copied or duplicated in any form,
+  in whole or in part, without the prior written consent of Nintendo.
+
+  $Log: dwc_report.h,v $
+  Revision 1.7  2005/09/12 04:05:03  sasakit
+  Added DWC_Printf type.
+
+  Revision 1.6  2005/08/23 13:52:21  arakit
+  GameSpy debug display can now be incorporated in DWC_Printf().
+
+  Revision 1.5  2005/08/20 07:01:20  sasakit
+  Format of header include guards has been made uniform.
+  Changed to bm/dwc_init.h -> bm/dwc_bm_init.h
+  Added a copyright to the header.
+  Name spacing for structures has been made as close to the rule as possible.
+  Slightly revised the util_wifiidtool.h and dwc_backup.h files
+
+  Revision 1.4  2005/08/19 10:05:00  sasakit
+  Added Copyright
+
+  $NoKeywords: $
+ *---------------------------------------------------------------------------*/
 #ifndef DWC_REPORT_H_
 #define DWC_REPORT_H_
 
@@ -7,7 +38,12 @@
 extern "C" {
 #endif
 
-enum {
+
+/** --------------------------------------------------------------------
+  DWC debug data output flag
+  ----------------------------------------------------------------------*/
+enum
+{
     DWC_REPORTFLAG_INFO        = 0x00000001,
     DWC_REPORTFLAG_ERROR       = 0x00000002,
     DWC_REPORTFLAG_DEBUG       = 0x00000004,
@@ -32,15 +68,16 @@ enum {
 };
 
 #ifndef SDK_FINALROM
-    void DWC_SetReportLevel(u32 level);
-    void DWC_Printf(u32 level, const char * fmt, ...);
+void        DWC_SetReportLevel      ( u32 level );
+void        DWC_Printf              ( u32 level, const char* fmt, ... );
 #else
-    #define    DWC_SetReportLevel(level)    ((void)0)
-    #define    DWC_Printf(level, ...)       ((void)0)
+#define     DWC_SetReportLevel( level )         ((void)0)
+#define     DWC_Printf( level, ... )        ((void)0)
 #endif
+
 
 #ifdef  __cplusplus
-}
+}       /* extern "C" */
 #endif
 
-#endif
+#endif // DWC_REPORT_H_

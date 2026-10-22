@@ -1,7 +1,8 @@
 #ifndef _QR2_H_
 #define _QR2_H_
 
-#include <nonport.h>
+#include "../common/gsCommon.h"
+
 
 /**********
 qr2regkeys.h contains defines for all of the reserved keys currently available.
@@ -12,15 +13,15 @@ qr2regkeys.h contains defines for all of the reserved keys currently available.
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
 #ifndef GSI_UNICODE
-    #define qr2_init            qr2_initA
-    #define qr2_init_socket     qr2_init_socketA
-    #define qr2_parse_query     qr2_parse_queryA
-    #define qr2_buffer_add      qr2_buffer_addA
+#define qr2_init			qr2_initA
+#define qr2_init_socket		qr2_init_socketA
+#define qr2_parse_query		qr2_parse_queryA
+#define qr2_buffer_add		qr2_buffer_addA
 #else
-    #define qr2_init            qr2_initW
-    #define qr2_init_socket     qr2_init_socketW
-    #define qr2_parse_query     qr2_parse_queryW
-    #define qr2_buffer_add      qr2_buffer_addW
+#define qr2_init			qr2_initW
+#define qr2_init_socket		qr2_init_socketW
+#define qr2_parse_query		qr2_parse_queryW
+#define qr2_buffer_add		qr2_buffer_addW
 #endif
 
 
@@ -38,13 +39,14 @@ ERROR CONSTANTS
 ---------------
 These constants are returned from qr2_init and the error callback to signal an error condition
 ***************/
-typedef enum {
-    e_qrnoerror, //no error occured
-    e_qrwsockerror, //a standard socket call failed (exhausted resources?)
-    e_qrbinderror, //the SDK was unable to find an available port to bind on
-    e_qrdnserror, //a DNS lookup (for the master server) failed
-    e_qrconnerror,  //the server is behind a nat and does not support negotiation
-    e_qrnochallengeerror //no challenge was received from the master - either the master is down, or a firewall is blocking UDP
+typedef enum 
+{e_qrnoerror, //no error occured
+e_qrwsockerror, //a standard socket call failed (exhausted resources?)
+e_qrbinderror, //the SDK was unable to find an available port to bind on
+e_qrdnserror, //a DNS lookup (for the master server) failed
+e_qrconnerror,  //the server is behind a nat and does not support negotiation
+e_qrnochallengeerror, //no challenge was received from the master - either the master is down, or a firewall is blocking UDP
+qr2_error_t_count
 } qr2_error_t;
 
 
@@ -56,11 +58,7 @@ key_server - General information about the game in progress
 key_player - Information about a specific player
 key_team - Information about a specific team
 ***************/
-typedef enum {
-    key_server,
-    key_player,
-    key_team
-} qr2_key_type;
+typedef enum {key_server, key_player, key_team, key_type_count} qr2_key_type;
 
 /*********
 NUM_PORTS_TO_TRY
@@ -115,6 +113,9 @@ a query. Use the qr2_buffer_add functions to add data to the buffer in your call
 ************/
 typedef struct qr2_buffer_s *qr2_buffer_t;
 
+typedef struct qr2_ipverify_node_s *qr2_ipverify_node_t;
+
+
 /********
 qr2_serverkeycallback_t
 -------------------
@@ -127,11 +128,7 @@ server key.
 	object or structure pointer if needed.
 If you don't have a value for the provided keyid, you should add a empty ("") string to the buffer.
 ********/
-typedef void (*qr2_serverkeycallback_t)(
-    int keyid,
-    qr2_buffer_t outbuf,
-    void *userdata
-);
+typedef void (*qr2_serverkeycallback_t)(int keyid, qr2_buffer_t outbuf, void *userdata);
 	
 /********
 qr2_playerteamkeycallback_t
@@ -147,12 +144,8 @@ The team key callback is called when a client requests the value for a team key.
 	object or structure pointer if needed.
 If you don't have a value for the provided keyid, you should add a empty ("") string to the buffer.
 ********/
-typedef void (*qr2_playerteamkeycallback_t)(
-    int keyid,
-    int index,
-    qr2_buffer_t outbuf,
-    void *userdata
-);
+typedef void (*qr2_playerteamkeycallback_t)(int keyid, int index, qr2_buffer_t outbuf, void *userdata);	
+
 	
 /********
 qr2_keylistcallback_t
@@ -167,11 +160,8 @@ values for.
 [userdata] is the pointer that was passed into qr2_init. You can use this for an
 	object or structure pointer if needed.
 ********/
-typedef void (*qr2_keylistcallback_t)(
-    qr2_key_type keytype,
-    qr2_keybuffer_t keybuffer,
-    void *userdata
-);
+typedef void (*qr2_keylistcallback_t)(qr2_key_type keytype, qr2_keybuffer_t keybuffer, void *userdata);	
+
 
 /********
 qr2_countcallback_t
@@ -183,10 +173,7 @@ The count callback is used by the SDK to get a count of player or teams on the s
 	object or structure pointer if needed.
 If your game does not support teams, you can return 0 for the count of teams.
 ********/
-typedef int (*qr2_countcallback_t)(
-    qr2_key_type keytype,
-    void *userdata
-);
+typedef int  (*qr2_countcallback_t)(qr2_key_type keytype, void *userdata);	
 
 /********
 qr2_adderrorcallback_t
@@ -200,44 +187,18 @@ The add error callback is called in response to a message from the master server
 The most common error that will be returned is if the master is unable to list the server due to a firewall or proxy
 that would block incoming game packets.
 ********/
-typedef void (*qr2_adderrorcallback_t)(
-    qr2_error_t error,
-    gsi_char *errmsg,
-    void *userdata
-);
+typedef void (*qr2_adderrorcallback_t)(qr2_error_t error, gsi_char *errmsg, void *userdata);	
+
 
 //todo - document
-typedef void (*qr2_natnegcallback_t)(
-    int cookie,
-    void *userdata
-);
+typedef void (*qr2_natnegcallback_t)(int cookie, void *userdata);	
+typedef void (*qr2_clientmessagecallback_t)(gsi_char *data, int len, void *userdata);	
+typedef void (*qr2_publicaddresscallback_t)(unsigned int ip, unsigned short port, void *userdata);
 
-typedef void (*qr2_clientmessagecallback_t)(
-    gsi_char *data,
-    int len,
-    void *userdata
-);
+void qr2_register_natneg_callback(qr2_t qrec, qr2_natnegcallback_t nncallback);
+void qr2_register_clientmessage_callback(qr2_t qrec, qr2_clientmessagecallback_t cmcallback);
+void qr2_register_publicaddress_callback(qr2_t qrec, qr2_publicaddresscallback_t pacallback);
 
-typedef void (*qr2_publicaddresscallback_t)(
-    unsigned int ip,
-    unsigned short port,
-    void *userdata
-);
-
-void qr2_register_natneg_callback(
-    qr2_t qrec,
-    qr2_natnegcallback_t nncallback
-);
-
-void qr2_register_clientmessage_callback(
-    qr2_t qrec,
-    qr2_clientmessagecallback_t cmcallback
-);
-
-void qr2_register_publicaddress_callback(
-    qr2_t qrec,
-    qr2_publicaddresscallback_t pacallback
-);
 
 /*****************
 QR2_REGISTER_KEY
@@ -249,10 +210,7 @@ Use this function to register custom server, player, and team keys that your ser
 All custom keys should be registered prior to calling qr2_init. Reserved keys are already registered and should not be
 passed to this function.
 *******************/
-void qr2_register_key(
-    int keyid,
-    const gsi_char *key
-);
+void qr2_register_key(int keyid, const gsi_char *key);
 
 
 /************
@@ -287,22 +245,15 @@ queries and send heartbeats to the master server.
 Returns
 e_qrnoerror is successful, otherwise one of the qr2_error_t constants above.
 ************/
-qr2_error_t qr2_init(
-    qr2_t *qrec,
-    const gsi_char *ip,
-    int baseport,
-    const gsi_char *gamename,
-    const gsi_char *secret_key,
-    int ispublic,
-    int natnegotiate,
-    qr2_serverkeycallback_t server_key_callback,
-    qr2_playerteamkeycallback_t player_key_callback,
-    qr2_playerteamkeycallback_t team_key_callback,
-    qr2_keylistcallback_t key_list_callback,
-    qr2_countcallback_t playerteam_count_callback,
-    qr2_adderrorcallback_t adderror_callback,
-    void *userdata
-);
+qr2_error_t qr2_init(/*[out]*/qr2_t *qrec, const gsi_char *ip, int baseport, const gsi_char *gamename, const gsi_char *secret_key,
+			int ispublic, int natnegotiate,
+			qr2_serverkeycallback_t server_key_callback,
+			qr2_playerteamkeycallback_t player_key_callback,
+			qr2_playerteamkeycallback_t team_key_callback,
+			qr2_keylistcallback_t key_list_callback,
+			qr2_countcallback_t playerteam_count_callback,
+			qr2_adderrorcallback_t adderror_callback,
+			void *userdata);
 
 /************
 QR2_INIT_SOCKET
@@ -319,22 +270,15 @@ on the socket, since the SDK will not try to read any data off the socket direct
 [boundport] is the local port that the socket is bound to.
 All other parameters are the same as described in qr2_init.
 ************/
-qr2_error_t qr2_init_socket(
-    qr2_t *qrec,
-    SOCKET s,
-    int boundport,
-    const gsi_char *gamename,
-    const gsi_char *secret_key,
-    int ispublic,
-    int natnegotiate,
-    qr2_serverkeycallback_t server_key_callback,
-    qr2_playerteamkeycallback_t player_key_callback,
-    qr2_playerteamkeycallback_t team_key_callback,
-    qr2_keylistcallback_t key_list_callback,
-    qr2_countcallback_t playerteam_count_callback,
-    qr2_adderrorcallback_t adderror_callback,
-    void *userdata
-);
+qr2_error_t qr2_init_socket(/*[out]*/qr2_t *qrec, SOCKET s, int boundport, const gsi_char *gamename, const gsi_char *secret_key,
+					 int ispublic, int natnegotiate,
+					 qr2_serverkeycallback_t server_key_callback,
+					 qr2_playerteamkeycallback_t player_key_callback,
+					 qr2_playerteamkeycallback_t team_key_callback,
+					 qr2_keylistcallback_t key_list_callback,
+					 qr2_countcallback_t playerteam_count_callback,
+					 qr2_adderrorcallback_t adderror_callback,
+					 void *userdata);
 
 /*******************
 QR2_THINK
@@ -365,12 +309,7 @@ for qrec.
 [sender] is the address that the query is received from. The QR SDK will reply
 directly to that address using the socket provided in qr2_init_socket.
 *******************/
-void qr2_parse_query(
-    qr2_t qrec,
-    gsi_char *query,
-    int len,
-    struct sockaddr *sender
-);
+void qr2_parse_query(qr2_t qrec, gsi_char *query, int len, struct sockaddr *sender);
 
 /*****************
 QR2_SEND_STATECHANGED
@@ -404,10 +343,7 @@ QR2_KEYBUFFER_ADD
 Use this function to add a registered key to the key buffer when asked to provide 
 a list of supported keys.
 ******************/
-void qr2_keybuffer_add(
-    qr2_keybuffer_t keybuffer,
-    int keyid
-);
+gsi_bool qr2_keybuffer_add(qr2_keybuffer_t keybuffer, int keyid);
 
 /*****************
 QR2_BUFFER_ADD / ADD_INT
@@ -415,107 +351,88 @@ QR2_BUFFER_ADD / ADD_INT
 These functions are used to add a key's value to the outgoing buffer when
 requested in a callback function.
 ******************/
-void qr2_buffer_add(
-    qr2_buffer_t outbuf,
-    const gsi_char *value
-);
-
-void qr2_buffer_add_int(
-    qr2_buffer_t outbuf,
-    int value
-);
+gsi_bool qr2_buffer_add(qr2_buffer_t outbuf, const gsi_char *value);
+gsi_bool qr2_buffer_add_int(qr2_buffer_t outbuf, int value);
 
 
 /* for CDKey SDK integration */
 #define REQUEST_KEY_LEN 4
 #define RECENT_CLIENT_MESSAGES_TO_TRACK 10
+typedef void (*cdkey_process_t)(char *buf, int len, struct sockaddr *fromaddr);
 
-typedef void (*cdkey_process_t)(
-    char *buf,
-    int len,
-    struct sockaddr *fromaddr
-);
+/* ip verification / spoof prevention */
+#define QR2_IPVERIFY_TIMEOUT        4000  // timeout after 4 seconds round trip time
+#define QR2_IPVERIFY_ARRAY_SIZE     200   // allowed outstanding queryies in those 4 seconds
+#define QR2_IPVERIFY_MAXDUPLICATES  5     // allow maximum of 5 requests per IP/PORT
+struct qr2_ipverify_info_s
+{
+	struct sockaddr_in addr;      // addr = 0 when not in use
+	gsi_u32            challenge;
+	gsi_time           createtime; 
+};
 
-struct qr2_implementation_s {
-    SOCKET hbsock;
-    char gamename[64];
-    char secret_key[64];
-    char instance_key[REQUEST_KEY_LEN];
-    qr2_serverkeycallback_t server_key_callback;
-    qr2_playerteamkeycallback_t player_key_callback;
-    qr2_playerteamkeycallback_t team_key_callback;
-    qr2_keylistcallback_t key_list_callback;
-    qr2_countcallback_t playerteam_count_callback;
-    qr2_adderrorcallback_t adderror_callback;
-    qr2_natnegcallback_t nn_callback;
-    qr2_clientmessagecallback_t cm_callback;
-    qr2_publicaddresscallback_t pa_callback;
-    gsi_time lastheartbeat;
-    gsi_time lastka;
-    int userstatechangerequested;
-    int listed_state;
-    int ispublic;
-    int qport;
-    int read_socket;
-    int nat_negotiate;
-    struct sockaddr_in hbaddr;
-    cdkey_process_t cdkeyprocess;
-    int client_message_keys[RECENT_CLIENT_MESSAGES_TO_TRACK];
-    int cur_message_key;
-    unsigned int publicip;
-    unsigned short publicport;
-    void *udata;
+struct qr2_implementation_s
+{
+	SOCKET hbsock;
+	char gamename[64];
+	char secret_key[64];
+	char instance_key[REQUEST_KEY_LEN];
+	qr2_serverkeycallback_t server_key_callback;
+	qr2_playerteamkeycallback_t player_key_callback;
+	qr2_playerteamkeycallback_t team_key_callback;
+	qr2_keylistcallback_t key_list_callback;
+	qr2_countcallback_t playerteam_count_callback;
+	qr2_adderrorcallback_t adderror_callback;					
+	qr2_natnegcallback_t nn_callback;
+	qr2_clientmessagecallback_t cm_callback;
+	qr2_publicaddresscallback_t pa_callback;
+
+	gsi_time lastheartbeat;
+	gsi_time lastka;
+	int userstatechangerequested;
+	int listed_state;
+	int ispublic;	 
+	int qport;
+	int read_socket;
+	int nat_negotiate;
+	struct sockaddr_in hbaddr;
+	cdkey_process_t cdkeyprocess;
+	int client_message_keys[RECENT_CLIENT_MESSAGES_TO_TRACK];
+	int cur_message_key;
+	unsigned int publicip;
+	unsigned short publicport;
+	void *udata;
+
+	gsi_u8 backendoptions; // received from server inside challenge packet 
+	struct qr2_ipverify_info_s ipverify[QR2_IPVERIFY_ARRAY_SIZE];
 };
 
 // These need to be defined, even in GSI_UNICODE MODE
-void qr2_parse_queryA(
-    qr2_t qrec,
-    char *query,
-    int len,
-    struct sockaddr *sender
-);
+void qr2_parse_queryA(qr2_t qrec, char *query, int len, struct sockaddr *sender);
+gsi_bool qr2_buffer_addA(qr2_buffer_t outbuf, const char *value);
+qr2_error_t qr2_initA(/*[out]*/qr2_t *qrec, const char *ip, int baseport, const char *gamename, const char *secret_key,
+			int ispublic, int natnegotiate,
+			qr2_serverkeycallback_t server_key_callback,
+			qr2_playerteamkeycallback_t player_key_callback,
+			qr2_playerteamkeycallback_t team_key_callback,
+			qr2_keylistcallback_t key_list_callback,
+			qr2_countcallback_t playerteam_count_callback,
+			qr2_adderrorcallback_t adderror_callback,
+			void *userdata);
+qr2_error_t qr2_init_socketA(/*[out]*/qr2_t *qrec, SOCKET s, int boundport, const char *gamename, const char *secret_key,
+					 int ispublic, int natnegotiate,
+					 qr2_serverkeycallback_t server_key_callback,
+					 qr2_playerteamkeycallback_t player_key_callback,
+					 qr2_playerteamkeycallback_t team_key_callback,
+					 qr2_keylistcallback_t key_list_callback,
+					 qr2_countcallback_t playerteam_count_callback,
+					 qr2_adderrorcallback_t adderror_callback,
+					 void *userdata);
 
-void qr2_buffer_addA(
-    qr2_buffer_t outbuf,
-    const char *value
-);
-
-qr2_error_t qr2_initA(
-    qr2_t *qrec,
-    const char *ip,
-    int baseport,
-    const char *gamename,
-    const char *secret_key,
-    int ispublic,
-    int natnegotiate,
-    qr2_serverkeycallback_t server_key_callback,
-    qr2_playerteamkeycallback_t player_key_callback,
-    qr2_playerteamkeycallback_t team_key_callback,
-    qr2_keylistcallback_t key_list_callback,
-    qr2_countcallback_t playerteam_count_callback,
-    qr2_adderrorcallback_t adderror_callback,
-    void *userdata
-);
-
-qr2_error_t qr2_init_socketA(
-    qr2_t *qrec,
-    SOCKET s,
-    int boundport,
-    const char *gamename,
-    const char *secret_key,
-    int ispublic,
-    int natnegotiate,
-    qr2_serverkeycallback_t server_key_callback,
-    qr2_playerteamkeycallback_t player_key_callback,
-    qr2_playerteamkeycallback_t team_key_callback,
-    qr2_keylistcallback_t key_list_callback,
-    qr2_countcallback_t playerteam_count_callback,
-    qr2_adderrorcallback_t adderror_callback,
-    void *userdata
-);
 
 #ifdef __cplusplus
 }
 #endif
+
 
 #endif

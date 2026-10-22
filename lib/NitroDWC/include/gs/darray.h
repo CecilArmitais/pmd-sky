@@ -43,10 +43,11 @@ typedef struct DArrayImplementation *DArray;
  * If the two elements are "equal", return 0.
  */
 #if defined(WIN32)
-    typedef int (__cdecl *ArrayCompareFn)(const void *elem1, const void *elem2);
+	typedef int (__cdecl *ArrayCompareFn)(const void *elem1, const void *elem2);
 #else
-    typedef int (*ArrayCompareFn)(const void *elem1, const void *elem2);
+	typedef int (*ArrayCompareFn)(const void *elem1, const void *elem2);
 #endif
+
 
 /* ArrayMapFn
  * ----------
@@ -72,6 +73,7 @@ typedef int (*ArrayMapFn2)(void *elem, void *clientData);
  * called with a pointer to an element about to be deleted.
  */
 typedef void (*ArrayElementFreeFn)(void *elem);
+
 
 /* ArrayNew
  * --------
@@ -113,7 +115,10 @@ typedef void (*ArrayElementFreeFn)(void *elem);
  * (such as freeing any pointers contained in the element). The client can pass 
  * NULL for the cleanupFn if the elements don't require any handling on free. 
  */
-DArray ArrayNew(int elemSize, int numElemsToAllocate, ArrayElementFreeFn elemFreeFn);
+DArray ArrayNew(int elemSize, int numElemsToAllocate, 
+                ArrayElementFreeFn elemFreeFn);
+
+
 
  /* ArrayFree
  * ----------
@@ -135,6 +140,7 @@ void ArrayFree(DArray array);
  * currently in the array.  Must run in constant time.
  */
 int ArrayLength(const DArray array);
+
 
 /* ArrayNth
  * --------
@@ -218,6 +224,7 @@ void ArrayRemoveAt(DArray array, int n);
  */
 void ArrayReplaceAt(DArray array, const void *newElem, int n);
 
+
 /* ArraySort
  * ---------
  * Sorts the specified array into ascending order according to the supplied
@@ -225,6 +232,7 @@ void ArrayReplaceAt(DArray array, const void *newElem, int n);
  * new ordering. An assert is raised if the comparator is NULL.
  */
 void ArraySort(DArray array, ArrayCompareFn comparator);
+
 
 #define NOT_FOUND -1	// returned when a search fails to find the key
 
@@ -247,13 +255,9 @@ void ArraySort(DArray array, ArrayCompareFn comparator);
  * array from 0 without getting an assert). An assert is raised if the
  * comparator is NULL.
  */
-int ArraySearch(
-    DArray array,
-    const void *key,
-    ArrayCompareFn comparator,
-    int fromIndex,
-    int isSorted
-);
+int ArraySearch(DArray array, const void *key, ArrayCompareFn comparator, 
+                  int fromIndex, int isSorted);
+
 
 /* ArrayMap
  * -----------
@@ -280,13 +284,13 @@ void ArrayMapBackwards(DArray array, ArrayMapFn fn, void *clientData);
  * it was stopped at will be returned.  If it wasn't stopped, then NULL
  * will be returned.
  */
-void *ArrayMap2(DArray array, ArrayMapFn2 fn, void *clientData);
+void * ArrayMap2(DArray array, ArrayMapFn2 fn, void *clientData);
 
 /* ArrayMapBackwards2
  * ------------
  * Goes through the array backwards, and allows you to stop the mapping.
  */
-void *ArrayMapBackwards2(DArray array, ArrayMapFn2 fn, void *clientData);
+void * ArrayMapBackwards2(DArray array, ArrayMapFn2 fn, void *clientData);
 
 /* ArrayClear
  * -----------

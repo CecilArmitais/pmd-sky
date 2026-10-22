@@ -173,8 +173,8 @@
 .public OS_WakeupThreadDirect
 .public ov00_022BDC5C
 .public SOC_Cleanup
-.public ov00_02318158
-.public ov00_02318160
+.public WCM_Bssid_Any
+.public WCM_Essid_Any
 .public CPSMyIp
 .public PM_AppendPostSleepCallback
 .public PM_DeletePostSleepCallback

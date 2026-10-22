@@ -8,6 +8,6 @@
 .public WCM_GetPhase
 .public WCM_SearchAsync
 .public _ll_udiv
-.public ov00_02318158
-.public ov00_02318160
+.public WCM_Bssid_Any
+.public WCM_Essid_Any
 .public ov00_0231819C

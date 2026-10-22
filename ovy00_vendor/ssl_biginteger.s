@@ -604,7 +604,7 @@ _022D4394: .word 0x0000FFFF
 CPSi_big_power: ; 0x022D4398
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
-	ldr r4, _022D4524 ; =ov00_0232508C
+	ldr r4, _022D4524 ; =CPSiAlloc
 	mov r8, r3
 	ldr r3, [r4]
 	mov sl, r0
@@ -702,15 +702,15 @@ _022D4500:
 	cmp r6, r8, lsl #4
 	blo _022D4458
 _022D450C:
-	ldr r1, _022D4528 ; =ov00_023250B8
+	ldr r1, _022D4528 ; =CPSiFree
 	mov r0, r4
 	ldr r1, [r1]
 	blx r1
 	add sp, sp, #0xc
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_022D4524: .word ov00_0232508C
-_022D4528: .word ov00_023250B8
+_022D4524: .word CPSiAlloc
+_022D4528: .word CPSiFree
 	arm_func_end CPSi_big_power
 
 	arm_func_start CPSi_big_modinv
@@ -891,7 +891,7 @@ CPSi_big_montpower: ; 0x022D47A0
 	mov sl, r3
 	mov r3, #0x16
 	mul r4, sl, r3
-	ldr r3, _022D49A4 ; =ov00_0232508C
+	ldr r3, _022D49A4 ; =CPSiAlloc
 	mov fp, r0
 	ldr r3, [r3]
 	mov r0, r4
@@ -1012,15 +1012,15 @@ _022D4968:
 	mov r2, #0
 	str r8, [sp, #0x10]
 	bl CPSi_big_montmult
-	ldr r1, _022D49A8 ; =ov00_023250B8
+	ldr r1, _022D49A8 ; =CPSiFree
 	ldr r0, [sp, #0x28]
 	ldr r1, [r1]
 	blx r1
 	add sp, sp, #0x2c
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_022D49A4: .word ov00_0232508C
-_022D49A8: .word ov00_023250B8
+_022D49A4: .word CPSiAlloc
+_022D49A8: .word CPSiFree
 	arm_func_end CPSi_big_montpower
 
 	arm_func_start CPSi_big_from_char

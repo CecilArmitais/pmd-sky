@@ -1,7 +1,7 @@
 #pragma once
 .public _call_static_initializers
 .public _fp_init
-.public HardwareInterrupt
+.public OS_IrqHandler
 .public NitroMain
 .public OS_IRQTable
 .public SDK_AUTOLOAD_LIST

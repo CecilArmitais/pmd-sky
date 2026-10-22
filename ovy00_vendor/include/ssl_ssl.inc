@@ -45,9 +45,9 @@
 .public ov00_02318920
 .public ov00_02318924
 .public ov00_0231892C
-.public ov00_0232508C
-.public ov00_023250B8
-.public ov00_023250E0
+.public CPSiAlloc
+.public CPSiFree
+.public CPSiRand32ctx
 .public ov00_02326AC0
 .public ov00_02326AC8
 .public ov00_02326C38

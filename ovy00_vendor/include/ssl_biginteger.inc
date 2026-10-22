@@ -3,5 +3,5 @@
 .public MI_CpuFill8
 .public _ll_udiv
 .public memmove
-.public ov00_0232508C
-.public ov00_023250B8
+.public CPSiAlloc
+.public CPSiFree

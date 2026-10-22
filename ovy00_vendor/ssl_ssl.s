@@ -795,7 +795,7 @@ validate_signature: ; 0x022D04DC
 	moveq r0, #2
 	ldmeqia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, pc}
 	mov r0, r0, lsl #1
-	ldr r1, _022D067C ; =ov00_0232508C
+	ldr r1, _022D067C ; =CPSiAlloc
 	add r0, r0, r0, lsr #31
 	mov r5, r0, asr #1
 	ldr r1, [r1]
@@ -876,7 +876,7 @@ _022D061C:
 _022D065C:
 	mov r5, #2
 _022D0660:
-	ldr r1, _022D0680 ; =ov00_023250B8
+	ldr r1, _022D0680 ; =CPSiFree
 	mov r0, r4
 	ldr r1, [r1]
 	blx r1
@@ -884,8 +884,8 @@ _022D0660:
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, pc}
 	.align 2, 0
-_022D067C: .word ov00_0232508C
-_022D0680: .word ov00_023250B8
+_022D067C: .word CPSiAlloc
+_022D0680: .word CPSiFree
 	arm_func_end validate_signature
 
 	arm_func_start auth_cert
@@ -1385,7 +1385,7 @@ decrypt_premaster_secret: ; 0x022D0CF0
 	add r4, r0, #1
 	mov r0, #0x14
 	mul r0, r4, r0
-	ldr r1, _022D0F28 ; =ov00_0232508C
+	ldr r1, _022D0F28 ; =CPSiAlloc
 	ldr r1, [r1]
 	blx r1
 	movs r5, r0
@@ -1508,15 +1508,15 @@ _022D0EFC:
 	mov r3, r4
 	mov r2, #0x30
 	bl CPSi_char_from_big
-	ldr r1, _022D0F2C ; =ov00_023250B8
+	ldr r1, _022D0F2C ; =CPSiFree
 	mov r0, r5
 	ldr r1, [r1]
 	blx r1
 	add sp, sp, #0x18
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_022D0F28: .word ov00_0232508C
-_022D0F2C: .word ov00_023250B8
+_022D0F28: .word CPSiAlloc
+_022D0F2C: .word CPSiFree
 	arm_func_end decrypt_premaster_secret
 
 	arm_func_start create_ms_sub
@@ -2276,7 +2276,7 @@ parse_record_in_buf: ; 0x022D19B4
 	mov r8, r1
 	cmp r2, #9
 	bne _022D19E0
-	ldr r1, _022D1C30 ; =ov00_023250B8
+	ldr r1, _022D1C30 ; =CPSiFree
 	mov r0, r8
 	ldr r1, [r1]
 	blx r1
@@ -2306,7 +2306,7 @@ _022D1A1C:
 	mov r6, r0
 	cmp r2, #9
 	bne _022D1A4C
-	ldr r1, _022D1C30 ; =ov00_023250B8
+	ldr r1, _022D1C30 ; =CPSiFree
 	mov r0, r8
 	ldr r1, [r1]
 	blx r1
@@ -2447,13 +2447,13 @@ _022D1C14:
 	mov r0, #9
 	strb r0, [sb, #0x455]
 _022D1C1C:
-	ldr r1, _022D1C30 ; =ov00_023250B8
+	ldr r1, _022D1C30 ; =CPSiFree
 	mov r0, r8
 	ldr r1, [r1]
 	blx r1
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_022D1C30: .word ov00_023250B8
+_022D1C30: .word CPSiFree
 	arm_func_end parse_record_in_buf
 
 	arm_func_start parse_record
@@ -2489,7 +2489,7 @@ _022D1C48:
 	mov r0, #2
 	str r2, [sp]
 	bl CPSi_SocConsumeRaw
-	ldr r1, _022D1DC8 ; =ov00_0232508C
+	ldr r1, _022D1DC8 ; =CPSiAlloc
 	ldr r0, [sp]
 	ldr r1, [r1]
 	blx r1
@@ -2515,7 +2515,7 @@ _022D1D00:
 	mov r0, r4
 	mov r1, r6
 	bl update_digest
-	ldr r1, _022D1DCC ; =ov00_023250B8
+	ldr r1, _022D1DCC ; =CPSiFree
 	mov r0, r6
 	ldr r1, [r1]
 	blx r1
@@ -2536,7 +2536,7 @@ _022D1D30:
 	addhi sp, sp, #4
 	strhib r0, [r4, #0x455]
 	ldmhiia sp!, {r3, r4, r5, r6, pc}
-	ldr r1, _022D1DC8 ; =ov00_0232508C
+	ldr r1, _022D1DC8 ; =CPSiAlloc
 	ldr r1, [r1]
 	blx r1
 	movs r6, r0
@@ -2549,7 +2549,7 @@ _022D1D30:
 	bl tcp_read_raw_nbytes
 	cmp r0, #0
 	beq _022D1DB0
-	ldr r1, _022D1DCC ; =ov00_023250B8
+	ldr r1, _022D1DCC ; =CPSiFree
 	mov r0, r6
 	ldr r1, [r1]
 	blx r1
@@ -2566,8 +2566,8 @@ _022D1DBC:
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, r5, r6, pc}
 	.align 2, 0
-_022D1DC8: .word ov00_0232508C
-_022D1DCC: .word ov00_023250B8
+_022D1DC8: .word CPSiAlloc
+_022D1DCC: .word CPSiFree
 _022D1DD0: .word 0x00004805
 	arm_func_end parse_record
 
@@ -2581,7 +2581,7 @@ set_random: ; 0x022D1DD4
 	mov sb, r1
 	cmp r0, #0
 	bne _022D1E38
-	ldr r2, _022D1EF8 ; =ov00_023250E0
+	ldr r2, _022D1EF8 ; =CPSiRand32ctx
 	add r0, sp, #0
 	ldr r3, [r2]
 	ldmib r2, {r1, r4}
@@ -2651,7 +2651,7 @@ _022D1ED0:
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
 _022D1EF4: .word ov00_02326AC0
-_022D1EF8: .word ov00_023250E0
+_022D1EF8: .word CPSiRand32ctx
 _022D1EFC: .word ov00_02326C38
 _022D1F00: .word ov00_02326C4B
 	arm_func_end set_random
@@ -2693,7 +2693,7 @@ _022D1F70: .word ov00_02326AC0
 send_change_cipher_spec_and_finished: ; 0x022D1F74
 	stmdb sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
-	ldr r1, _022D20C4 ; =ov00_0232508C
+	ldr r1, _022D20C4 ; =CPSiAlloc
 	mov r6, r0
 	ldr r1, [r1]
 	mov r0, #0x83
@@ -2769,21 +2769,21 @@ send_change_cipher_spec_and_finished: ; 0x022D1F74
 	mov r3, r2
 	str r6, [sp]
 	bl CPSi_TcpWrite2Raw
-	ldr r1, _022D20C8 ; =ov00_023250B8
+	ldr r1, _022D20C8 ; =CPSiFree
 	mov r0, r4
 	ldr r1, [r1]
 	blx r1
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, r5, r6, pc}
 	.align 2, 0
-_022D20C4: .word ov00_0232508C
-_022D20C8: .word ov00_023250B8
+_022D20C4: .word CPSiAlloc
+_022D20C8: .word CPSiFree
 	arm_func_end send_change_cipher_spec_and_finished
 
 	arm_func_start send_client_hello
 send_client_hello: ; 0x022D20CC
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
-	ldr r1, _022D2254 ; =ov00_0232508C
+	ldr r1, _022D2254 ; =CPSiAlloc
 	mov r7, r0
 	ldr r1, [r1]
 	mov r0, #0x98
@@ -2877,15 +2877,15 @@ _022D219C:
 	mov r2, r6
 	add r1, r5, #5
 	bl update_digest
-	ldr r1, _022D225C ; =ov00_023250B8
+	ldr r1, _022D225C ; =CPSiFree
 	mov r0, r5
 	ldr r1, [r1]
 	blx r1
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_022D2254: .word ov00_0232508C
+_022D2254: .word CPSiAlloc
 _022D2258: .word ov00_023188CC
-_022D225C: .word ov00_023250B8
+_022D225C: .word CPSiFree
 	arm_func_end send_client_hello
 
 	arm_func_start send_client_key_exchange
@@ -2912,7 +2912,7 @@ _022D2294:
 	mov r1, #0x2e
 	bl set_random
 	ldr sb, [r4, #0x594]
-	ldr r0, _022D2518 ; =ov00_0232508C
+	ldr r0, _022D2518 ; =CPSiAlloc
 	mov r1, sb, lsl #1
 	ldr r2, [r0]
 	add r1, r1, r1, lsr #31
@@ -2939,13 +2939,13 @@ _022D2294:
 	mov r2, #0x30
 	strb r5, [r8, r3]
 	bl MI_CpuCopy8
-	ldr r1, _022D2518 ; =ov00_0232508C
+	ldr r1, _022D2518 ; =CPSiAlloc
 	mov r0, r7, lsl #3
 	ldr r1, [r1]
 	blx r1
 	movs r5, r0
 	bne _022D2358
-	ldr r1, _022D251C ; =ov00_023250B8
+	ldr r1, _022D251C ; =CPSiFree
 	mov r0, r8
 	ldr r1, [r1]
 	blx r1
@@ -2984,17 +2984,17 @@ _022D2358:
 	bl CPSi_big_power
 	mov r0, r6
 	bl exit_computebound
-	ldr r1, _022D2518 ; =ov00_0232508C
+	ldr r1, _022D2518 ; =CPSiAlloc
 	add r0, sb, #0x49
 	ldr r1, [r1]
 	blx r1
 	movs r6, r0
 	bne _022D2418
-	ldr r1, _022D251C ; =ov00_023250B8
+	ldr r1, _022D251C ; =CPSiFree
 	mov r0, r8
 	ldr r1, [r1]
 	blx r1
-	ldr r1, _022D251C ; =ov00_023250B8
+	ldr r1, _022D251C ; =CPSiFree
 	mov r0, r5
 	ldr r1, [r1]
 	blx r1
@@ -3055,15 +3055,15 @@ _022D24B4:
 	add r1, r6, #5
 	add r2, sb, #4
 	bl update_digest
-	ldr r1, _022D251C ; =ov00_023250B8
+	ldr r1, _022D251C ; =CPSiFree
 	mov r0, r6
 	ldr r1, [r1]
 	blx r1
-	ldr r1, _022D251C ; =ov00_023250B8
+	ldr r1, _022D251C ; =CPSiFree
 	mov r0, r5
 	ldr r1, [r1]
 	blx r1
-	ldr r1, _022D251C ; =ov00_023250B8
+	ldr r1, _022D251C ; =CPSiFree
 	mov r0, r8
 	ldr r1, [r1]
 	blx r1
@@ -3071,8 +3071,8 @@ _022D24B4:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
 _022D2514: .word ov00_02318150
-_022D2518: .word ov00_0232508C
-_022D251C: .word ov00_023250B8
+_022D2518: .word CPSiAlloc
+_022D251C: .word CPSiFree
 	arm_func_end send_client_key_exchange
 
 	arm_func_start mustget_change_cipher_spec_and_finished
@@ -3197,7 +3197,7 @@ CPSi_SslRead: ; 0x022D2670
 	bl tcp_read_raw_nbytes
 	cmp r0, #0
 	beq _022D26D8
-	ldr r1, _022D2744 ; =ov00_023250B8
+	ldr r1, _022D2744 ; =CPSiFree
 	ldr r0, [r4, #0x824]
 	ldr r1, [r1]
 	blx r1
@@ -3237,7 +3237,7 @@ _022D2724:
 	add r0, r1, r0
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
-_022D2744: .word ov00_023250B8
+_022D2744: .word CPSiFree
 	arm_func_end CPSi_SslRead
 
 	arm_func_start CPSi_SslConsume
@@ -3252,7 +3252,7 @@ CPSi_SslConsume: ; 0x022D2748
 	ldr r0, [r4, #0x824]
 	cmp r0, #0
 	beq _022D277C
-	ldr r1, _022D2794 ; =ov00_023250B8
+	ldr r1, _022D2794 ; =CPSiFree
 	ldr r1, [r1]
 	blx r1
 _022D277C:
@@ -3264,7 +3264,7 @@ _022D2788:
 	str r0, [r4, #0x82c]
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_022D2794: .word ov00_023250B8
+_022D2794: .word CPSiFree
 	arm_func_end CPSi_SslConsume
 
 	arm_func_start try_fill_record
@@ -3294,7 +3294,7 @@ try_fill_record: ; 0x022D2798
 	addhi sp, sp, #4
 	strhib r0, [r4, #0x455]
 	ldmhiia sp!, {r3, r4, r5, r6, pc}
-	ldr r1, _022D28D8 ; =ov00_0232508C
+	ldr r1, _022D28D8 ; =CPSiAlloc
 	ldr r1, [r1]
 	blx r1
 	cmp r0, #0
@@ -3353,7 +3353,7 @@ _022D28BC:
 	ldmia sp!, {r3, r4, r5, r6, pc}
 	.align 2, 0
 _022D28D4: .word 0x00004805
-_022D28D8: .word ov00_0232508C
+_022D28D8: .word CPSiAlloc
 	arm_func_end try_fill_record
 
 	arm_func_start CPSi_SslGetLength
@@ -3412,7 +3412,7 @@ CPSi_SslWrite2: ; 0x022D2958
 	str r0, [sp, #4]
 _022D298C:
 	ldr r0, _022D2A80 ; =0x00000B4F
-	ldr r1, _022D2A84 ; =ov00_0232508C
+	ldr r1, _022D2A84 ; =CPSiAlloc
 	cmp r5, r0
 	movgt r6, r0
 	movle r6, r5
@@ -3458,7 +3458,7 @@ _022D298C:
 	mov r3, r2
 	bl CPSi_TcpWrite2Raw
 	cmp r0, r7
-	ldr r1, _022D2A88 ; =ov00_023250B8
+	ldr r1, _022D2A88 ; =CPSiFree
 	mov r0, r4
 	ldr r1, [r1]
 	movlo r6, #0
@@ -3475,8 +3475,8 @@ _022D2A74:
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
 _022D2A80: .word 0x00000B4F
-_022D2A84: .word ov00_0232508C
-_022D2A88: .word ov00_023250B8
+_022D2A84: .word CPSiAlloc
+_022D2A88: .word CPSiFree
 	arm_func_end CPSi_SslWrite2
 
 	arm_func_start CPSi_SslShutdown
@@ -3525,7 +3525,7 @@ CPSi_SslClose: ; 0x022D2B0C
 	ldr r0, [r4, #0x824]
 	cmp r0, #0
 	beq _022D2B34
-	ldr r1, _022D2B40 ; =ov00_023250B8
+	ldr r1, _022D2B40 ; =CPSiFree
 	ldr r1, [r1]
 	blx r1
 _022D2B34:
@@ -3533,7 +3533,7 @@ _022D2B34:
 	str r0, [r4, #0x824]
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_022D2B40: .word ov00_023250B8
+_022D2B40: .word CPSiFree
 	arm_func_end CPSi_SslClose
 
 	arm_func_start CPS_SetSsl

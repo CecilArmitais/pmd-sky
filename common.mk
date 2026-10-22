@@ -142,7 +142,7 @@ PRECOMPILE_OBJ_LIBOTHER_DIR := $(dir $(PRECOMPILE_OBJ_LIBOTHER))
 
 # Directories
 NITROSDK_SRC_SUBDIRS      := os mi snd fs gx fx rtc math std cp pxi dgt spi ctrdg card cht
-NITROWIFI_SRC_SUBDIRS     := cps soc wcm
+NITROWIFI_SRC_SUBDIRS     := cps soc wcm stubs/md5
 
 LIB_SUBDIRS               := DSE NitroSDK MSL_C NitroDWC NitroWiFi
 SRC_SUBDIR                := src

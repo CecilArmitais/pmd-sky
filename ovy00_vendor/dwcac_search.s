@@ -130,8 +130,8 @@ _022D9440:
 	str r1, [r4, #0xcb4]
 	add r0, r4, #0xd00
 	ldrsb r2, [r0, #0x11]
-	ldr r0, _022D94E8 ; =ov00_02318158
-	ldr r1, _022D94EC ; =ov00_02318160
+	ldr r0, _022D94E8 ; =WCM_Bssid_Any
+	ldr r1, _022D94EC ; =WCM_Essid_Any
 	mov r3, #0x200000
 	bl ScanStart
 	ldmia sp!, {r3, r4, r5, pc}
@@ -165,13 +165,13 @@ _022D94B4:
 	add r2, r4, #0xd00
 	mla r1, r3, r0, r1
 	ldrsb r2, [r2, #0x11]
-	ldr r0, _022D94E8 ; =ov00_02318158
+	ldr r0, _022D94E8 ; =WCM_Bssid_Any
 	mov r3, #0x300000
 	bl ScanStart
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_022D94E8: .word ov00_02318158
-_022D94EC: .word ov00_02318160
+_022D94E8: .word WCM_Bssid_Any
+_022D94EC: .word WCM_Essid_Any
 	arm_func_end DWCi_AC_SearchReStart
 
 	arm_func_start SearchStart
@@ -188,15 +188,15 @@ SearchStart: ; 0x022D94F0
 	str r1, [r4, #0xcb4]
 	add r0, r4, #0xd00
 	ldrsb r2, [r0, #0x11]
-	ldr r0, _022D9538 ; =ov00_02318158
-	ldr r1, _022D953C ; =ov00_02318160
+	ldr r0, _022D9538 ; =WCM_Bssid_Any
+	ldr r1, _022D953C ; =WCM_Essid_Any
 	mov r3, #0x200000
 	bl ScanStart
 	mov r0, #3
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_022D9538: .word ov00_02318158
-_022D953C: .word ov00_02318160
+_022D9538: .word WCM_Bssid_Any
+_022D953C: .word WCM_Essid_Any
 	arm_func_end SearchStart
 
 	arm_func_start SearchAround
@@ -234,8 +234,8 @@ _022D95AC:
 	str r1, [r4, #0xcb4]
 	add r0, r4, #0xd00
 	ldrsb r2, [r0, #0x11]
-	ldr r0, _022D95DC ; =ov00_02318158
-	ldr r1, _022D95E0 ; =ov00_02318160
+	ldr r0, _022D95DC ; =WCM_Bssid_Any
+	ldr r1, _022D95E0 ; =WCM_Essid_Any
 	mov r3, #0x200000
 	bl ScanStart
 _022D95D0:
@@ -243,8 +243,8 @@ _022D95D0:
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _022D95D8: .word 0x000082EA
-_022D95DC: .word ov00_02318158
-_022D95E0: .word ov00_02318160
+_022D95DC: .word WCM_Bssid_Any
+_022D95E0: .word WCM_Essid_Any
 	arm_func_end SearchAround
 
 	arm_func_start SearchAround2ndLap
@@ -423,7 +423,7 @@ _022D9834:
 	add r2, r4, #0xd00
 	mla r1, r3, r0, r1
 	ldrsb r2, [r2, #0x11]
-	ldr r0, _022D9870 ; =ov00_02318158
+	ldr r0, _022D9870 ; =WCM_Bssid_Any
 	mov r3, #0x300000
 	bl ScanStart
 _022D9864:
@@ -431,7 +431,7 @@ _022D9864:
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _022D986C: .word 0x000082EA
-_022D9870: .word ov00_02318158
+_022D9870: .word WCM_Bssid_Any
 	arm_func_end SearchStealth
 
 	arm_func_start NextSearchCheck

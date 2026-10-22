@@ -11378,7 +11378,7 @@ _02330930:
 	mov r1, #0xff
 	mov r2, #6
 	bl MI_CpuFill8
-	ldr r1, _023309E0 ; =ov00_02318158
+	ldr r1, _023309E0 ; =WCM_Bssid_Any
 	ldr r0, _023309D8 ; =ov02_02359480
 	str r1, [r0, #0x10]
 _02330940:
@@ -11422,7 +11422,7 @@ _0233097E:
 	mov r1, #0xff
 	mov r2, #0x20
 	bl MI_CpuFill8
-	ldr r1, _023309E8 ; =ov00_02318160
+	ldr r1, _023309E8 ; =WCM_Essid_Any
 	ldr r0, _023309D8 ; =ov02_02359480
 	str r1, [r0, #0x14]
 _0233098E:
@@ -11462,9 +11462,9 @@ _023309CC:
 	nop
 _023309D8: .word ov02_02359480
 _023309DC: .word ov02_023594A8
-_023309E0: .word ov00_02318158
+_023309E0: .word WCM_Bssid_Any
 _023309E4: .word ov02_023594B0
-_023309E8: .word ov00_02318160
+_023309E8: .word WCM_Essid_Any
 	thumb_func_end Apc_SearchStart__02331128
 
 	thumb_func_start Apc_SearchEnd__02331218
@@ -12264,7 +12264,7 @@ _02330FDC:
 	mov r1, #0xff
 	mov r2, #6
 	bl MI_CpuFill8
-	ldr r1, _02331088 ; =ov00_02318158
+	ldr r1, _02331088 ; =WCM_Bssid_Any
 	ldr r0, _02331080 ; =ov02_023594D0
 	str r1, [r0, #0x44]
 _02330FEA:
@@ -12306,7 +12306,7 @@ _02331026:
 	mov r1, #0xff
 	mov r2, #0x20
 	bl MI_CpuFill8
-	ldr r1, _02331090 ; =ov00_02318160
+	ldr r1, _02331090 ; =WCM_Essid_Any
 	ldr r0, _02331080 ; =ov02_023594D0
 	str r1, [r0, #0x48]
 _02331036:
@@ -12346,9 +12346,9 @@ _02331074:
 	nop
 _02331080: .word ov02_023594D0
 _02331084: .word ov02_02359988
-_02331088: .word ov00_02318158
+_02331088: .word WCM_Bssid_Any
 _0233108C: .word ov02_023599C0
-_02331090: .word ov00_02318160
+_02331090: .word WCM_Essid_Any
 	thumb_func_end Apc_SearchStart__023317D8
 
 	thumb_func_start Apc_SearchEnd__023318C0

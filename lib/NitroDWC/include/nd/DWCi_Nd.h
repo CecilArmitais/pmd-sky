@@ -1,80 +1,167 @@
+/*--------------------------------------------------------------------------
+  Project:  DWCi_Nd
+  File:     DWCi_Nd.h
+
+  Copyright 2006 Nintendo.  All rights reserved.
+
+  $Log: DWCi_Nd.h,v $
+  Revision 1.14  2007/02/21 04:38:01  takayama
+  Synchronized with DlLibs_20070116.
+  However, there has been no actual change in the content.
+
+  Revision 1.24  06/23/2006 06:54:22  aida
+  replaced DWC_ND_COUNTBUFFER_LENGTH by DWC_ND_RECVBUF_MIN
+  added CA
+
+  Revision 1.23  2006/06/02 01:05:01  aida
+  modified conditional operator
+
+  Revision 1.22  2006/05/17 05:46:09  aida
+  modified macro name
+
+  Revision 1.21  2006/05/12 05:47:13  aida
+  modified macro name
+  modified structure name
+
+  Revision 1.20  2006/05/11 07:57:38  aida
+  modified DWC_ND_COUNTBUFFER_LENGTH
+
+  Revision 1.19  2006/05/11 04:40:24  aida
+  added DWC_ND_COUNTBUFFER_LENGTH
+  added DWC_ND_LISTBUFFER_HEAD
+  added DWC_ND_LISTBUFFER_NUM
+
+  Revision 1.18  2006/05/11 04:38:39  aida
+  deleted DWC_ND_RECEIVEBUFFER_LENGTH
+
+  Revision 1.17  2006/05/08 10:33:30  aida
+  added gamecd, passwd on DWCi_Nd_Startup()
+  fixed macro names
+
+  Revision 1.16  2006/05/01 04:34:02  aida
+  deleted DWC_ND_USERAGENT
+
+  Revision 1.15  2006/05/01 03:24:49  aida
+  modified enum macro names
+  modified behaviour of DWCi_NdGetFileAsync()
+
+  Revision 1.14  2006/04/26 02:52:40  aida
+  deleted "#include <dwc.h>"
+
+  Revision 1.13  2006/04/25 05:05:55  aida
+  deleted global definition #include <dwc_backup.h>
+
+  Revision 1.12  2006/04/25 05:05:02  aida
+  changed copyright description
+
+  Revision 1.11  2006/04/24 07:58:53  aida
+  changed DWCNdFileInfo::explain[] char to short
+
+  Revision 1.10  2006/04/17 07:09:36  aida
+  changed k-option to -kkv
+
+  Revision 1.9  2006/04/17 07:00:20  aida
+  fixed log tag
+
+  Revision 1.5  2006/03/28 09:38:51  aida
+  no message
+
+  $NoKeywords: $
+ *-------------------------------------------------------------------------*/
 #ifndef DWC_ND_DWC_ND_H
 #define DWC_ND_DWC_ND_H
 
 #if ((defined WIN32) || (defined _WIN32))
-    #pragma once
-    #define BOOL int
 
-    typedef unsigned long u32;
-    typedef unsigned long long u64;
+#pragma once
+#define BOOL int
+typedef unsigned long u32;
+typedef unsigned long long u64;
+#include <stdlib.h>
 
-    #include <stdlib.h>
 #else
-    #ifndef _NITRO
-        #define _NITRO
-    #endif
 
-    #include <nitro.h>
-    #include <nitroWiFi.h>
+#ifndef _NITRO
+#define _NITRO
+#endif
+#include <nitro.h>
+#include <nitroWiFi.h>
+
 #endif
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-#define DWC_ND_NHTTP_THREAD_PRIORITY    10
-#define DWC_ND_RECVBUF_MIN              128
-#define DWC_ND_LISTBUFFER_PERNUM        256
-#define DWC_ND_LENGTH_GAMECODE          4
-#define DWC_ND_LENGTH_PASSWORD          16
+
+//////////////////////////////////////////////////////////////
+
+// Argument provided to the NHTTP library     HTTP networking thread priority
+#define DWC_ND_NHTTP_THREAD_PRIORITY		10
+
+// Minimum size of the receive buffer
+#define DWC_ND_RECVBUF_MIN						128		// [byte]	
+
+// Receive buffer for file lists
+// Use with DWCi_NdGetFileListAsync()
+#define DWC_ND_LISTBUFFER_PERNUM			256  // [byte]
+
+// DL game code (gamecd) byte length passed to DWCi_NdStartup()
+#define DWC_ND_LENGTH_GAMECODE				4
+
+// Private key (passwd) byte length passed to DWCi_NdStartup()
+#define DWC_ND_LENGTH_PASSWORD				16
+
 
 typedef enum {
-    DWC_ND_ERROR_NONE,
-    DWC_ND_ERROR_ALLOC,
-    DWC_ND_ERROR_BUSY,
-    DWC_ND_ERROR_HTTP,
-    DWC_ND_ERROR_BUFFULL,
-    DWC_ND_ERROR_DLSERVER,
-    DWC_ND_ERROR_CANCELED,
-    DWC_ND_ERROR_PARAM,
-    DWC_ND_ERROR_FATAL,
-    DWC_ND_ERROR_MAX
+	DWC_ND_ERROR_NONE,     // No error
+	DWC_ND_ERROR_ALLOC,    // Failure in heap memory allocation
+	DWC_ND_ERROR_BUSY,     // A new request was made in the middle of a download
+	DWC_ND_ERROR_HTTP,     // HTTP communication failed
+	DWC_ND_ERROR_BUFFULL,  // Insufficient receive buffer
+	DWC_ND_ERROR_DLSERVER, // The server has returned an error code
+	DWC_ND_ERROR_CANCELED, // The download was cancelled
+	DWC_ND_ERROR_PARAM,		 // Illegal parameter
+	DWC_ND_ERROR_FATAL,		 // Undefined fatal error
+	DWC_ND_ERROR_MAX
 } DWCNdError;
 
 typedef enum {
-    DWC_ND_CBREASON_INITIALIZE,
-    DWC_ND_CBREASON_GETFILELISTNUM,
-    DWC_ND_CBREASON_GETFILELIST,
-    DWC_ND_CBREASON_GETFILE,
-    DWC_ND_CBREASON_MAX
+	DWC_ND_CBREASON_INITIALIZE,			// End initialization process (Not used by DWCi_Nd)
+	DWC_ND_CBREASON_GETFILELISTNUM, // End acquisition of the file list entry count
+	DWC_ND_CBREASON_GETFILELIST,    // End file list acquisition
+	DWC_ND_CBREASON_GETFILE,        // End file acquisition
+	DWC_ND_CBREASON_MAX
 } DWCNdCallbackReason;
 
-#define DWC_ND_FILEATTR_LEN 10
+#define DWC_ND_FILEATTR_LEN	10
+#define DWC_ND_OPT_LEN	64
 
 typedef struct {
-    char name[32 + 1];
-    short explain[50 + 1];
-    char param1[DWC_ND_FILEATTR_LEN + 1];
-    char param2[DWC_ND_FILEATTR_LEN + 1];
-    char param3[DWC_ND_FILEATTR_LEN + 1];
-    unsigned int size;
+	char name[32+1];			// Contents name (NULL terminated ASCII string)
+	short explain[50+1];	// Explanatory note (UTF16 LE character string)
+	char param1[DWC_ND_FILEATTR_LEN+1];	// Attribute 1
+	char param2[DWC_ND_FILEATTR_LEN+1];	// Attribute 2
+	char param3[DWC_ND_FILEATTR_LEN+1];	// Attribute 3
+	unsigned int size;	// File size
 } DWCNdFileInfo;
 
-typedef void * (*DWCNdAlloc)(u32 size, int align);
-typedef void (*DWCNdFree)(void * ptr);
-typedef void (*DWCNdCallback)(DWCNdCallbackReason reason, DWCNdError errpr, int servererror);
-typedef void (*DWCNdCleanupCallback)(void);
+typedef void* (*DWCNdAlloc)( u32 size, int align );
+typedef void (*DWCNdFree)( void* ptr );
+typedef void (*DWCNdCallback)( DWCNdCallbackReason reason, DWCNdError errpr, int servererror );
+typedef void (*DWCNdCleanupCallback)( void );
 
-BOOL DWCi_NdStartup(DWCNdAlloc alloc, DWCNdFree free, char * url, char * token, char * gamecd, char * passwd, DWCNdCallback callback);
-void DWCi_NdCleanupAsync(DWCNdCleanupCallback callback);
-DWCNdError DWCi_NdGetError(void);
+BOOL DWCi_NdStartup( DWCNdAlloc alloc, DWCNdFree free, char* url, char* token, char* gamecd, char* passwd, DWCNdCallback callback );
+void DWCi_NdCleanupAsync( DWCNdCleanupCallback callback );
+DWCNdError DWCi_NdGetError( void );
 
-BOOL DWCi_NdSetAttr(char * attr1, char * attr2, char * attr3);
-BOOL DWCi_NdGetFileListNumAsync(int * entrynum);
-BOOL DWCi_NdGetFileListAsync(DWCNdFileInfo * filelist, int offset, int num);
-BOOL DWCi_NdGetFileAsync(DWCNdFileInfo * filelist, char * buf, unsigned int bufsize, void * p);
-BOOL DWCi_NdCancelAsync(void);
-BOOL DWCi_NdGetProgress(u32 * received, u32 * contentlen);
+BOOL DWCi_NdSetAttr( char* attr1, char* attr2, char* attr3 );
+BOOL DWCi_NdGetFileListNumAsync( int* entrynum );
+BOOL DWCi_NdGetFileListAsync( DWCNdFileInfo* filelist, int offset, int num );
+BOOL DWCi_NdGetFileAsync( DWCNdFileInfo* filelist, char* buf, unsigned int bufsize, const char* opt );
+BOOL DWCi_NdCancelAsync( void );
+BOOL DWCi_NdGetProgress( u32* received, u32* contentlen );
+
 
 #ifdef __cplusplus
 }

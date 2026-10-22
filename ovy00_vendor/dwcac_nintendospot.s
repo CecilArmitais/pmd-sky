@@ -261,8 +261,8 @@ _022DAF3C: .word WDS_End_CB
 _022DAF40: .word WDS_Error_End_CB
 	arm_func_end DWC_AC_ProcessGetWDSInfo
 
-	arm_func_start Dwc_AC_CancelGetWdsInfo
-Dwc_AC_CancelGetWdsInfo: ; 0x022DAF44
+	arm_func_start DWC_AC_CancelGetWDSInfo
+DWC_AC_CancelGetWDSInfo: ; 0x022DAF44
 	ldr r0, _022DAF5C ; =ov00_02326CA8
 	ldr r1, [r0, #8]
 	cmp r1, #4
@@ -271,7 +271,7 @@ Dwc_AC_CancelGetWdsInfo: ; 0x022DAF44
 	bx lr
 	.align 2, 0
 _022DAF5C: .word ov00_02326CA8
-	arm_func_end Dwc_AC_CancelGetWdsInfo
+	arm_func_end DWC_AC_CancelGetWDSInfo
 
 	arm_func_start DWC_AC_CleanupGetWDSInfo
 DWC_AC_CleanupGetWDSInfo: ; 0x022DAF60

@@ -190,7 +190,7 @@ void DWC_ProcessInet (void)
         stpInetCntl->wontExecuteWDS = TRUE;
         return;
     case DWC_WDS_STATE_ERROR:
-    case DWC_WDS_STATE_X5:
+    case DWC_WDS_STATE_CANCEL:
         return;
     default:
         break;
@@ -235,7 +235,7 @@ DWCInetResult DWC_GetInetStatus (void)
     case DWC_WDS_STATE_ERROR:
         result = DWC_CONNECTINET_STATE_ERROR;
         return result;
-    case DWC_WDS_STATE_X5:
+    case DWC_WDS_STATE_CANCEL:
         result = DWC_CONNECTINET_STATE_DISCONNECTING;
         return result;
     default:
@@ -305,7 +305,7 @@ void DWC_CleanupInet (void)
         if (stpInetCntl->processWDSstate == DWC_WDS_STATE_PROCESS) {
             DWCWDSState st;
 
-            Dwc_AC_CancelGetWdsInfo();
+            DWC_AC_CancelGetWDSInfo();
             do {
                 st = DWC_AC_ProcessGetWDSInfo();
             } while (!(st == DWC_WDS_STATE_COMPLETED
@@ -340,12 +340,12 @@ BOOL DWC_CleanupInetAsync (void)
 
     if (stpInetCntl->state == DWC_CONNECTINET_STATE_IDLE) {
         if (stpInetCntl->processWDSstate == DWC_WDS_STATE_PROCESS) {
-            Dwc_AC_CancelGetWdsInfo();
-            stpInetCntl->processWDSstate = DWC_WDS_STATE_X5;
+            DWC_AC_CancelGetWDSInfo();
+            stpInetCntl->processWDSstate = DWC_WDS_STATE_CANCEL;
             return FALSE;
         }
 
-        if (stpInetCntl->processWDSstate == DWC_WDS_STATE_X5) {
+        if (stpInetCntl->processWDSstate == DWC_WDS_STATE_CANCEL) {
             DWCWDSState st = DWC_AC_ProcessGetWDSInfo();
 
             if (st == DWC_WDS_STATE_PROCESS) {

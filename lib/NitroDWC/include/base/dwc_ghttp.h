@@ -1,140 +1,143 @@
 #ifndef DWC_GHTTP_H_
 #define DWC_GHTTP_H_
 
-#define GHTTP_EXTENDEDERROR
-
+#define GHTTP_EXTENDEDERROR 
+// GameSpy modules
 #include "ghttp/ghttp.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-typedef enum {
-    DWCGHTTPFalse                    = -1,
-    DWCGHTTPHostLookup               = GHTTPHostLookup,
-    DWCGHTTPConnecting               = GHTTPConnecting,
-    DWCGHTTPSecuringSession          = GHTTPSecuringSession,
-    DWCGHTTPSendingRequest           = GHTTPSendingRequest,
-    DWCGHTTPPosting                  = GHTTPPosting,
-    DWCGHTTPWaiting                  = GHTTPWaiting,
-    DWCGHTTPReceivingStatus          = GHTTPReceivingStatus,
-    DWCGHTTPReceivingHeaders         = GHTTPReceivingHeaders,
-    DWCGHTTPReceivingFile            = GHTTPReceivingFile,
+// Communication status
+typedef enum
+{
+	// GameSpy HTTP SDK 1.07.07(NITRO-DWC 1.0 - 2.2)
+	DWC_GHTTP_HOST_LOOKUP       = GHTTPHostLookup,            // Resolving hostname to IP (asynchronously if possible).
+	DWC_GHTTP_CONNECTING        = GHTTPConnecting,            // Waiting for socket connect to complete.
+	DWC_GHTTP_SECURING_SESSION  = GHTTPSecuringSession,       // Setup secure channel.
+	DWC_GHTTP_SENDING_REQUEST   = GHTTPSendingRequest,        // Sending the request.
+	DWC_GHTTP_POSTING           = GHTTPPosting,               // Positing data (skipped if not posting).
+	DWC_GHTTP_WAITING           = GHTTPWaiting,               // Waiting for a response.
+	DWC_GHTTP_RECEIVING_STATUS  = GHTTPReceivingStatus,       // Receiving the response status.
+	DWC_GHTTP_RECEIVING_HEADERS = GHTTPReceivingHeaders,      // Receiving the headers.
+	DWC_GHTTP_RECEIVING_FILE    = GHTTPReceivingFile,         // Receiving the file.
 
-    DWC_GHTTP_FALSE                  = -1,
-    DWC_GHTTP_HOST_LOOKUP            = GHTTPHostLookup,
-    DWC_GHTTP_CONNECTING             = GHTTPConnecting,
-    DWC_GHTTP_SECURING_SESSION       = GHTTPSecuringSession,
-    DWC_GHTTP_SENDING_REQUEST        = GHTTPSendingRequest,
-    DWC_GHTTP_POSTING                = GHTTPPosting,
-    DWC_GHTTP_WAITING                = GHTTPWaiting,
-    DWC_GHTTP_RECEIVING_STATUS       = GHTTPReceivingStatus,
-    DWC_GHTTP_RECEIVING_HEADERS      = GHTTPReceivingHeaders,
-    DWC_GHTTP_RECEIVING_FILE         = GHTTPReceivingFile
-} DWCGHTTPState;
+	// GameSpy HTTP SDK 1.10.00(NITRO-DWC 3.0 - )
+	DWC_GHTTP_SOCKET_INIT       = GHTTPSocketInit,            // Socket creation and initialization.
+	DWC_GHTTP_LOOKUP_PENDING    = GHTTPLookupPending,         // Asychronous DNS lookup pending.
 
-typedef enum {
-    DWCGHTTPErrorStart               = GHTTPErrorStart,
-    DWCGHTTPFailedToOpenFile         = GHTTPFailedToOpenFile,
-    DWCGHTTPInvalidPost              = GHTTPInvalidPost,
-    DWCGHTTPInsufficientMemory       = GHTTPInsufficientMemory,
-    DWCGHTTPInvalidFileName          = GHTTPInvalidFileName,
-    DWCGHTTPInvalidBufferSize        = GHTTPInvalidBufferSize,
-    DWCGHTTPInvalidURL               = GHTTPInvalidURL,
-    DWCGHTTPUnspecifiedError         = GHTTPUnspecifiedError,
+	// NITRO-DWC original
+	DWC_GHTTP_FALSE             = -1                          // Invalid processing
+} DWCGHTTPState;    // Based on GHTTPState
 
-    DWC_GHTTP_ERROR_START            = GHTTPErrorStart,
-    DWC_GHTTP_IN_ERROR               = DWC_GHTTP_ERROR_START,
-    DWC_GHTTP_FAILED_TO_OPEN_FILE    = GHTTPFailedToOpenFile,
-    DWC_GHTTP_INVALID_POST           = GHTTPInvalidPost,
-    DWC_GHTTP_INSUFFICIENT_MEMORY    = GHTTPInsufficientMemory,
-    DWC_GHTTP_INVALID_FILE_NAME      = GHTTPInvalidFileName,
-    DWC_GHTTP_INVALID_BUFFER_SIZE    = GHTTPInvalidBufferSize,
-    DWC_GHTTP_INVALID_URL            = GHTTPInvalidURL,
-    DWC_GHTTP_UNSPECIFIED_ERROR      = GHTTPUnspecifiedError
-} DWCGHTTPRequestError;
+// Request error value
+typedef enum
+{
+	// GameSpy HTTP SDK 1.07.07(NITRO-DWC 1.0 - 2.2)
+	DWC_GHTTP_ERROR_START         = GHTTPErrorStart,
+	DWC_GHTTP_FAILED_TO_OPEN_FILE = GHTTPFailedToOpenFile,
+	DWC_GHTTP_INVALID_POST        = GHTTPInvalidPost,
+	DWC_GHTTP_INSUFFICIENT_MEMORY = GHTTPInsufficientMemory,
+	DWC_GHTTP_INVALID_FILE_NAME   = GHTTPInvalidFileName,
+	DWC_GHTTP_INVALID_BUFFER_SIZE = GHTTPInvalidBufferSize,
+	DWC_GHTTP_INVALID_URL         = GHTTPInvalidURL,
+	DWC_GHTTP_UNSPECIFIED_ERROR   = GHTTPUnspecifiedError,
 
-typedef enum {
+	// GameSpy HTTP SDK 1.10.00(NITRO-DWC 3.0 - )
+	// [No addition]
 
-    DWCGHTTPSuccess                  = GHTTPSuccess,
-    DWCGHTTPOutOfMemory              = GHTTPOutOfMemory,
-    DWCGHTTPBufferOverflow           = GHTTPBufferOverflow,
-    DWCGHTTPParseURLFailed           = GHTTPParseURLFailed,
-    DWCGHTTPHostLookupFailed         = GHTTPHostLookupFailed,
-    DWCGHTTPSocketFailed             = GHTTPSocketFailed,
-    DWCGHTTPConnectFailed            = GHTTPConnectFailed,
-    DWCGHTTPBadResponse              = GHTTPBadResponse,
-    DWCGHTTPRequestRejected          = GHTTPRequestRejected,
-    DWCGHTTPUnauthorized             = GHTTPUnauthorized,
-    DWCGHTTPForbidden                = GHTTPForbidden,
-    DWCGHTTPFileNotFound             = GHTTPFileNotFound,
-    DWCGHTTPServerError              = GHTTPServerError,
-    DWCGHTTPFileWriteFailed          = GHTTPFileWriteFailed,
-    DWCGHTTPFileReadFailed           = GHTTPFileReadFailed,
-    DWCGHTTPFileIncomplete           = GHTTPFileIncomplete,
-    DWCGHTTPFileToBig                = GHTTPFileToBig,
-    DWCGHTTPEncryptionError          = GHTTPEncryptionError,
-    DWCGHTTPNum,
+	// NITRO-DWC original
+    DWC_GHTTP_IN_ERROR            = DWC_GHTTP_ERROR_START
+} DWCGHTTPRequestError; // Based on GHTTPRequestError
 
-    DWCGHTTPMemoryError              = DWCGHTTPNum + 1,
+// Communication results
+typedef enum
+{
+	// GameSpy HTTP SDK 1.07.07(NITRO-DWC 1.0 - 2.2)
+	DWC_GHTTP_SUCCESS            = GHTTPSuccess,               // 0:  Successfully retrieved file.
+	DWC_GHTTP_OUT_OF_MEMORY      = GHTTPOutOfMemory,           // 1:  Memory allocation failed.
+	DWC_GHTTP_BUFFER_OVERFLOW    = GHTTPBufferOverflow,        // 2:  The user-supplied buffer was too small to hold the file.
+	DWC_GHTTP_PARSE_URL_FAILED   = GHTTPParseURLFailed,        // 3:  There was an error parsing the URL.
+	DWC_GHTTP_HOST_LOOKUP_FAILED = GHTTPHostLookupFailed,      // 4:  Failed looking up the hostname.
+	DWC_GHTTP_SOCKET_FAILED      = GHTTPSocketFailed,          // 5:  Failed to create/initialize/read/write a socket.
+	DWC_GHTTP_CONNECT_FAILED     = GHTTPConnectFailed,         // 6:  Failed connecting to the HTTP server.
+	DWC_GHTTP_BAD_RESPONSE       = GHTTPBadResponse,           // 7:  Error understanding a response from the server.
+	DWC_GHTTP_REQUEST_REJECTED   = GHTTPRequestRejected,       // 8:  The request has been rejected by the server.
+	DWC_GHTTP_UNAUTHORIZED       = GHTTPUnauthorized,          // 9:  Not authorized to get the file.
+	DWC_GHTTP_FORBIDDEN          = GHTTPForbidden,             // 10: The server has refused to send the file.
+	DWC_GHTTP_FILE_NOT_FOUND     = GHTTPFileNotFound,          // 11: Failed to find the file on the server.
+	DWC_GHTTP_SERVER_ERROR       = GHTTPServerError,           // 12: The server has encountered an internal error.
+	DWC_GHTTP_FILE_WRITE_FAILED  = GHTTPFileWriteFailed,       // 13: An error occurred writing to the local file (for ghttpSaveFile[Ex]).
+	DWC_GHTTP_FILE_READ_FAILED   = GHTTPFileReadFailed,        // 14: There was an error reading from a local file (for posting files from disk).
+	DWC_GHTTP_FILE_INCOMPLETE    = GHTTPFileIncomplete,        // 15: Download started but was interrupted. Only reported if file size is known.
+	DWC_GHTTP_FILE_TOO_BIG       = GHTTPFileToBig,             // 16: The file is too big to be downloaded (size exceeds range of internal data types)
+	DWC_GHTTP_ENCRYPTION_ERROR   = GHTTPEncryptionError,       // 17: Error with encryption engine.
 
-    DWC_GHTTP_SUCCESS                = GHTTPSuccess,
-    DWC_GHTTP_OUT_OF_MEMORY          = GHTTPOutOfMemory,
-    DWC_GHTTP_BUFFER_OVERFLOW        = GHTTPBufferOverflow,
-    DWC_GHTTP_PARSE_URL_FAILED       = GHTTPParseURLFailed,
-    DWC_GHTTP_HOST_LOOKUP_FAILED     = GHTTPHostLookupFailed,
-    DWC_GHTTP_SOCKET_FAILED          = GHTTPSocketFailed,
-    DWC_GHTTP_CONNECT_FAILED         = GHTTPConnectFailed,
-    DWC_GHTTP_BAD_RESPONSE           = GHTTPBadResponse,
-    DWC_GHTTP_REQUEST_REJECTED       = GHTTPRequestRejected,
-    DWC_GHTTP_UNAUTHORIZED           = GHTTPUnauthorized,
-    DWC_GHTTP_FORBIDDEN              = GHTTPForbidden,
-    DWC_GHTTP_FILE_NOT_FOUND         = GHTTPFileNotFound,
-    DWC_GHTTP_SERVER_ERROR           = GHTTPServerError,
-    DWC_GHTTP_FILE_WRITE_FAILED      = GHTTPFileWriteFailed,
-    DWC_GHTTP_FILE_READ_FAILED       = GHTTPFileReadFailed,
-    DWC_GHTTP_FILE_INCOMPLETE        = GHTTPFileIncomplete,
-    DWC_GHTTP_FILE_TOO_BIG           = GHTTPFileToBig,
-    DWC_GHTTP_ENCRYPTION_ERROR       = GHTTPEncryptionError,
-    DWC_GHTTP_NUM,
+	// GameSpy HTTP SDK 1.10.00(NITRO-DWC 3.0 - )
+	DWC_GHTTP_REQUEST_CANCELLED  = GHTTPRequestCancelled,      // 18: User requested cancel and/or graceful close.
 
-    DWC_GHTTP_MEMORY_ERROR           = DWC_GHTTP_NUM + 1
-} DWCGHTTPResult;
+	// NITRO-DWC original [CAUTION! This definition remains for compatibility but may cause problems in the future]
+	DWC_GHTTP_NUM                = DWC_GHTTP_ENCRYPTION_ERROR + 1,
+	DWC_GHTTP_MEMORY_ERROR       = DWC_GHTTP_NUM + 1
+} DWCGHTTPResult;   // Based on GHTTPResult
 
-typedef void (*DWC_GHTTPCompletedCALLBACK)(const char * buf, int len, DWCGHTTPResult result, void * param);
-typedef void (*DWC_GHTTPProgressCALLBACK)(DWCGHTTPState state, const char * buf, int len, int bytesReceived, int totalSize, void * param);
-
+// Function type declarations
+//---------------------------------------------------------
+typedef void (*DWC_GHTTPCompletedCALLBACK)(const char* buf, int len, DWCGHTTPResult result, void* param);
+typedef void (*DWC_GHTTPProgressCALLBACK)(DWCGHTTPState state, const char* buf, int len, int bytesReceived, int totalSize, void* param);
 typedef GHTTPRequest DWCGHTTPRequest;
-typedef GHTTPPost DWCGHTTPPost;
+typedef GHTTPPost    DWCGHTTPPost;
 
-typedef void (*DWCGHTTPCompletedCallback)(const char * buf, int len, DWCGHTTPResult result, void * param);
-typedef void (*DWCGHTTPProgressCallback)(DWCGHTTPState state, const char * buf, int len, int bytesReceived, int totalSize, void * param);
+//Measure to handle naming rule errors
+typedef void (*DWCGHTTPCompletedCallback)(const char* buf, int len, DWCGHTTPResult result, void* param);
+typedef void (*DWCGHTTPProgressCallback)(DWCGHTTPState state, const char* buf, int len, int bytesReceived, int totalSize, void* param);
 
-typedef struct {
-    void * param;
+// Structure declarations
+//---------------------------------------------------------
+typedef struct
+{
+    void* param;
     DWCGHTTPCompletedCallback completedCallback;
-    DWCGHTTPProgressCallback progressCallback;
+    DWCGHTTPProgressCallback  progressCallback;
     BOOL buffer_clear;
-} DWCGHTTPParam;
+}DWCGHTTPParam;
 
-BOOL DWC_InitGHTTP(const char * gamename);
-BOOL DWC_ShutdownGHTTP(void);
-BOOL DWC_ProcessGHTTP(void);
+/**
+ - Library initialization and completion
+ */
+BOOL	DWC_InitGHTTP(  const char* gamename  );
+BOOL	DWC_ShutdownGHTTP( void );
 
-void DWC_GHTTPNewPost(DWCGHTTPPost * post);
-BOOL DWC_GHTTPPostAddString(DWCGHTTPPost * post, const char * key, const char * value);
-BOOL DWC_GHTTPPostAddFileFromMemory(DWCGHTTPPost * post, const char * key, const char * buffer, int bufferlen, const char * filename, const char * contentType);
+/**
+ * Think
+ */
+BOOL	DWC_ProcessGHTTP( void );
 
-int DWC_PostGHTTPData(const char * url, DWCGHTTPPost * post, DWCGHTTPCompletedCallback completedCallback, void * param);
-int DWC_GetGHTTPData(const char * url, DWCGHTTPCompletedCallback completedCallback, void * param);
-int DWC_GetGHTTPDataEx(const char * url, int bufferlen, BOOL buffer_clear, DWCGHTTPProgressCallback progressCallback, DWCGHTTPCompletedCallback completedCallback, void * param);
-int DWC_GetGHTTPDataEx2(const char * url, int bufferlen, BOOL buffer_clear, DWCGHTTPPost * post, DWCGHTTPProgressCallback progressCallback, DWCGHTTPCompletedCallback completedCallback, void * param);
-void DWC_CancelGHTTPRequest(int req);
+/**
+ Create object to be posted
+ */
+void    DWC_GHTTPNewPost( DWCGHTTPPost* post );
+BOOL    DWC_GHTTPPostAddString( DWCGHTTPPost* post, const char* key, const char* value );
+BOOL    DWC_GHTTPPostAddFileFromMemory( DWCGHTTPPost *post, const char *key, const char *buffer, int bufferlen, const char *filename, const char *contentType );
 
-DWCGHTTPState DWC_GetGHTTPState(int req);
+/**
+ * For sending/receiving data
+ */
+int  	DWC_PostGHTTPData( const char* url, DWCGHTTPPost* post, DWCGHTTPCompletedCallback completedCallback, void* param );
+int     DWC_GetGHTTPData( const char* url, DWCGHTTPCompletedCallback completedCallback, void* param);
+int 	DWC_GetGHTTPDataEx( const char* url, int bufferlen, BOOL buffer_clear, DWCGHTTPProgressCallback progressCallback, DWCGHTTPCompletedCallback completedCallback, void* param );
+int 	DWC_GetGHTTPDataEx2( const char* url, int bufferlen, BOOL buffer_clear, DWCGHTTPPost *post, DWCGHTTPProgressCallback progressCallback, DWCGHTTPCompletedCallback completedCallback, void* param );
+void    DWC_CancelGHTTPRequest(int req);
+
+/**
+ * Check communication status
+ */
+DWCGHTTPState DWC_GetGHTTPState( int req );
 
 #ifdef __cplusplus
 }
 #endif
+
 
 #endif

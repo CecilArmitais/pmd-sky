@@ -5,6 +5,7 @@
 extern "C" {
 #endif
 
+
 const char* dummyAuthTokenList[3][16] =
 {
     {
@@ -109,4 +110,4 @@ const char* dummyPartnerChallengeList[3][16] =
 }
 #endif
 
-#endif
+#endif  // __DUMMY_AUTH__

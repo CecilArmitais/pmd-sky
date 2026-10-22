@@ -1,3 +1,20 @@
+/*
+gpiOperation.h
+GameSpy Presence SDK 
+Dan "Mr. Pants" Schoenblum
+
+Copyright 1999-2001 GameSpy Industries, Inc
+
+18002 Skypark Circle
+Irvine, California 92614
+949.798.4200 (Tel)
+949.798.4299 (Fax)
+devsupport@gamespy.com
+
+***********************************************************************
+Please see the GameSpy Presence SDK documentation for more information
+**********************************************************************/
+
 #ifndef _GPIOPERATION_H_
 #define _GPIOPERATION_H_
 
@@ -14,7 +31,8 @@
 #define GPI_GET_INFO                   2
 #define GPI_PROFILE_SEARCH             3
 #define GPI_REGISTER_UNIQUENICK        4
-
+#define GPI_DELETE_PROFILE             5
+#define GPI_REGISTER_CDKEY             6
 // Operation States.
 ////////////////////
 #define GPI_START                      0
@@ -28,68 +46,79 @@
 ///////
 // Operation data.
 //////////////////
-typedef struct GPIOperation_s {
-    int type;
-    void *data;
-    GPIBool blocking;
-    GPICallback callback;
-    int state;
-    int id;
-    GPResult result;
-    struct GPIOperation_s *pnext;
+typedef struct GPIOperation_s
+{
+  int type;
+  void * data;
+  GPIBool blocking;
+  GPICallback callback;
+  int state;
+  int id;
+  GPResult result;
+  struct GPIOperation_s * pnext;
 } GPIOperation;
 
 // Connect operation data.
 //////////////////////////
-typedef struct {
-    char serverChallenge[128];
-    char userChallenge[33];
-    char passwordHash[33];
-    char authtoken[GP_AUTHTOKEN_LEN];
-    char partnerchallenge[GP_PARTNERCHALLENGE_LEN];
-    char cdkey[GP_CDKEY_LEN];
-    GPIBool newuser;
+typedef struct
+{
+  char serverChallenge[128];
+  char userChallenge[33];
+  char passwordHash[33];
+  char authtoken[GP_AUTHTOKEN_LEN];
+  char partnerchallenge[GP_PARTNERCHALLENGE_LEN];
+  char cdkey[GP_CDKEY_LEN];
+  GPIBool newuser;
 } GPIConnectData;
 
 //FUNCTIONS
 ///////////
-GPResult gpiAddOperation(
-    GPConnection *connection,
-    int type,
-    void *data,
-    GPIOperation **op,
-    GPEnum blocking,
-    GPCallback callback,
-    void *param
+GPResult
+gpiAddOperation(
+  GPConnection * connection,
+  int type,
+  void * data,
+  GPIOperation ** op,
+  GPEnum blocking,
+  GPCallback callback,
+  void * param
 );
 
-void gpiRemoveOperation(
-    GPConnection *connection,
-    GPIOperation *operation
+void
+gpiRemoveOperation(
+  GPConnection * connection,
+  GPIOperation * operation
 );
 
-void gpiDestroyOperation(
-    GPConnection *connection,
-    GPIOperation *operation
+void
+gpiDestroyOperation(
+  GPConnection * connection,
+  GPIOperation * operation
 );
 
-GPIBool gpiFindOperationByID(
-    const GPConnection *connection,
-    GPIOperation **operation,
-    int id
+GPIBool
+gpiFindOperationByID(
+  const GPConnection * connection,
+  GPIOperation ** operation,
+  int id
 );
 
-GPIBool gpiOperationsAreBlocking(const GPConnection *connection);
-
-GPResult gpiProcessOperation(
-    GPConnection *connection,
-    GPIOperation *operation,
-    const char *input
+GPIBool
+gpiOperationsAreBlocking(
+  const GPConnection * connection
 );
 
-GPResult gpiFailedOpCallback(
-    GPConnection *connection,
-    const GPIOperation *operation
+GPResult
+gpiProcessOperation(
+  GPConnection * connection,
+  GPIOperation * operation,
+  const char * input
+);
+
+GPResult
+gpiFailedOpCallback(
+  GPConnection * connection,
+  const GPIOperation * operation
 );
 
 #endif

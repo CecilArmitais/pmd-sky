@@ -38,7 +38,7 @@ The following makes PROTOTYPES default to 0 if it has not already
 #ifdef __cplusplus
 extern "C" {
 #endif
-
+	
 #ifndef PROTOTYPES
 #define PROTOTYPES 1
 #endif
@@ -57,24 +57,23 @@ If using PROTOTYPES, then PROTO_LIST returns the list, otherwise it
   returns an empty list.
  */
 #if PROTOTYPES
-    #define PROTO_LIST(list) list
+#define PROTO_LIST(list) list
 #else
-    #define PROTO_LIST(list) ()
+#define PROTO_LIST(list) ()
 #endif
 
 /* MD5 context. */
 typedef struct {
-    UINT4 state[4];                                           /* state (ABCD) */
-    UINT4 count[2];                /* number of bits, modulo 2^64 (lsb first) */
-    unsigned char buffer[64];                                 /* input buffer */
+  UINT4 state[4];                                           /* state (ABCD) */
+  UINT4 count[2];                /* number of bits, modulo 2^64 (lsb first) */
+  unsigned char buffer[64];                                 /* input buffer */
 } MD5_CTX;
 
-void MD5Init PROTO_LIST((MD5_CTX *));
-void MD5Update PROTO_LIST((MD5_CTX *, unsigned char *, unsigned int));
-void MD5Final PROTO_LIST((unsigned char [16], MD5_CTX *));
-void MD5Print PROTO_LIST((unsigned char [16], char[33]));
-void MD5Digest PROTO_LIST((unsigned char *, unsigned int, char[33]));
-
+void MD5Init PROTO_LIST ((MD5_CTX *));
+void MD5Update PROTO_LIST ((MD5_CTX *, unsigned char *, unsigned int));
+void MD5Final PROTO_LIST ((unsigned char [16], MD5_CTX *));
+void MD5Print PROTO_LIST ((unsigned char [16], char[33]));
+void MD5Digest PROTO_LIST ((unsigned char *, unsigned int, char[33]));
 #ifdef __cplusplus
 }
 #endif

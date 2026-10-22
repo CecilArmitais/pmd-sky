@@ -5,7 +5,8 @@
 extern "C" {
 #endif
 
-typedef struct _GOACryptState {
+typedef struct _GOACryptState
+{
     unsigned char cards[256];       // A permutation of 0-255.
     unsigned char rotor;            // Index that rotates smoothly
     unsigned char ratchet;                    // Index that moves erratically

@@ -1,3 +1,20 @@
+/*
+gpiBuffer.h
+GameSpy Presence SDK 
+Dan "Mr. Pants" Schoenblum
+
+Copyright 1999-2001 GameSpy Industries, Inc
+
+18002 Skypark Circle
+Irvine, California 92614
+949.798.4200 (Tel)
+949.798.4299 (Fax)
+devsupport@gamespy.com
+
+***********************************************************************
+Please see the GameSpy Presence SDK documentation for more information
+**********************************************************************/
+
 #ifndef _GPIBUFFER_H_
 #define _GPIBUFFER_H_
 
@@ -9,108 +26,146 @@
 ///////
 // A buffer.
 ////////////
-typedef struct {
-    char *buffer;
-    int size;
-    int len;
-    int pos;
+typedef struct
+{
+	char * buffer;
+	int size;
+	int len;
+	int pos;
 } GPIBuffer;
 
-typedef struct GPIPeer_s *GPIPeer_st;
+typedef struct GPIPeer_s * GPIPeer_st;
 
 //FUNCTIONS
 ///////////
-GPResult gpiAppendCharToBuffer(
-    GPConnection *connection,
-    GPIBuffer *outputBuffer,
-    char c
+GPResult
+gpiAppendCharToBuffer(
+  GPConnection * connection,
+  GPIBuffer * outputBuffer,
+  char c
 );
 
-GPResult gpiAppendStringToBufferLen(
-    GPConnection *connection,
-    GPIBuffer *outputBuffer,
-    const char *string,
-    int stringLen
+GPResult
+gpiAppendStringToBufferLen(
+  GPConnection * connection,
+  GPIBuffer * outputBuffer,
+  const char * string,
+  int stringLen
 );
 
-GPResult gpiAppendStringToBuffer(
-    GPConnection *connection,
-    GPIBuffer *outputBuffer,
-    const char *buffer
+GPResult
+gpiAppendStringToBuffer(
+  GPConnection * connection,
+  GPIBuffer * outputBuffer,
+  const char * buffer
 );
 
-GPResult gpiAppendIntToBuffer(
-    GPConnection *connection,
-    GPIBuffer *outputBuffer,
-    int num
+GPResult gpiAppendShortToBuffer(
+	GPConnection * connection,
+	GPIBuffer * outputBuffer, 
+	short num
 );
 
-GPResult gpiAppendUIntToBuffer(
-    GPConnection *connection,
-    GPIBuffer *outputBuffer,
-    unsigned int num
+GPResult gpiAppendUShortToBuffer(
+	GPConnection * connection,
+	GPIBuffer * outputBuffer, 
+	unsigned short num
 );
 
-GPResult gpiSendOrBufferChar(
-    GPConnection *connection,
-    GPIPeer_st peer,
-    char c
+GPResult
+gpiAppendIntToBuffer(
+  GPConnection * connection,
+  GPIBuffer * outputBuffer,
+  int num
 );
 
-GPResult gpiSendOrBufferStringLen(
-    GPConnection *connection,
-    GPIPeer_st peer,
-    const char *string,
-    int stringLen
+GPResult
+gpiAppendUIntToBuffer(
+  GPConnection * connection,
+  GPIBuffer * outputBuffer,
+  unsigned int num
 );
 
-GPResult gpiSendOrBufferString(
-    GPConnection *connection,
-    GPIPeer_st peer,
-    const char *string
+GPResult
+gpiSendOrBufferChar(
+  GPConnection * connection,
+  GPIPeer_st peer,
+  char c
 );
 
-GPResult gpiSendOrBufferInt(
-    GPConnection *connection,
-    GPIPeer_st peer,
-    int num
+/*
+GPResult
+gpiSendOrBufferStringLen(
+  GPConnection * connection,
+  GPIPeer_st peer,
+  const char * string,
+  int stringLen
+);
+*/
+GPResult
+gpiSendOrBufferStringLenToPeer(
+	GPConnection * connection,
+	GPIPeer_st peer,
+	const char * string,
+	int stringLen
 );
 
-GPResult gpiSendOrBufferUInt(
-    GPConnection *connection,
-    GPIPeer_st peer,
-    unsigned int num
+GPResult
+gpiSendOrBufferString(
+  GPConnection * connection,
+  GPIPeer_st peer,
+  char * string
 );
 
-GPResult gpiSendFromBuffer(
-    GPConnection *connection,
-    SOCKET sock,
-    GPIBuffer *outputBuffer,
-    GPIBool *connClosed,
-    GPIBool clipSentData,
-    char id[3]
+GPResult
+gpiSendOrBufferInt(
+  GPConnection * connection,
+  GPIPeer_st peer,
+  int num
 );
 
-GPResult gpiRecvToBuffer(
-    GPConnection *connection,
-    SOCKET sock,
-    GPIBuffer *inputBuffer,
-    int *bytesRead,
-    GPIBool *connClosed,
-    char id[3]
+GPResult
+gpiSendOrBufferUInt(
+  GPConnection * connection,
+  GPIPeer_st peer,
+  unsigned int num
 );
 
-GPResult gpiReadMessageFromBuffer(
-    GPConnection *connection,
-    GPIBuffer *inputBuffer,
-    char **message,
-    int *type,
-    int *len
+GPResult
+gpiSendFromBuffer(
+  GPConnection * connection,
+  SOCKET sock,
+  GPIBuffer * outputBuffer,
+  GPIBool * connClosed,
+  GPIBool clipSentData,
+  char id[3]
 );
 
-GPResult gpiClipBufferToPosition(
-    GPConnection *connection,
-    GPIBuffer *buffer
+GPResult
+gpiRecvToBuffer(
+  GPConnection * connection,
+  SOCKET sock,
+  GPIBuffer * inputBuffer,
+  int * bytesRead,
+  GPIBool * connClosed,
+  char id[3]
 );
 
+GPResult
+gpiReadMessageFromBuffer(
+  GPConnection * connection,
+  GPIBuffer * inputBuffer,
+  char ** message,
+  int * type,
+  int * len
+);
+
+GPResult
+gpiClipBufferToPosition(
+  GPConnection * connection,
+  GPIBuffer * buffer
+);
+
+GPResult gpiSendBufferToPeer(GPConnection * connection, unsigned int ip, unsigned short port, 
+							 GPIBuffer * outputBuffer, GPIBool *closed, GPIBool clipSentData);
 #endif

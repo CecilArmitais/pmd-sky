@@ -1,17 +1,34 @@
+/******
+gbucket.h
+GameSpy Stats/Tracking SDK 
+  
+Copyright 1999-2001 GameSpy Industries, Inc
+
+18002 Skypark Circle
+Irvine, California 92614
+949.798.4200 (Tel)
+949.798.4299 (Fax)
+devsupport@gamespy.com
+
+******
+
+Please see the GameSpy Stats and Tracking SDK for more info
+You should not need to use the functions in this file, they
+are used to manage the buckets by the gstats SDK.
+Use the type-safe bucket functions in the gstats SDK instead.
+******/ 
+
+
 #ifndef _GBUCKET_H_
 #define _GBUCKET_H_
+
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 typedef struct bucketset_s *bucketset_t;
-
-typedef enum {
-    bt_int,
-    bt_float,
-    bt_string
-} BucketType;
+typedef enum {bt_int, bt_float, bt_string} BucketType;
 
 bucketset_t NewBucketSet(void);
 void FreeBucketSet(bucketset_t set);
@@ -30,7 +47,6 @@ void *BucketGet(bucketset_t set, char *name);
 /* Helper functions */
 void *bint(int i);
 void *bfloat(double f);
-
 #define bstring(a) ((void *)a)
 
 #ifdef __cplusplus

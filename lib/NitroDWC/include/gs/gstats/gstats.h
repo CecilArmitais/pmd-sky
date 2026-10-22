@@ -1,3 +1,24 @@
+/******
+gstats.h
+GameSpy Stats/Tracking SDK 
+  
+Copyright 1999-2000 GameSpy Industries, Inc
+
+18002 Skypark Circle
+Irvine, CA 92614
+949-798-4200
+Fax 949-798-4299
+
+******
+
+Please see the GameSpy Stats and Tracking SDK documentation for more info
+
+08-23-00 - DDW
+Fixed a problem that prevented opening/closing/re-opening of the connection within
+a single session.
+
+*****/
+
 #ifndef _GSTATS_H_
 #define _GSTATS_H_
 
@@ -5,10 +26,9 @@
 /********
 INCLUDES
 ********/
-#include <nonport.h>
-#include <stringutil.h>
-
+#include "../common/gsCommon.h"
 #include "gbucket.h"
+
 
 #ifdef __cplusplus
 extern "C" {
@@ -27,44 +47,23 @@ TYPEDEFS
 
 
 /* The abstracted "game" structure */
-typedef struct statsgame_s * statsgame_t;
+typedef struct statsgame_s *statsgame_t;
 
 /* All of the operations you can do on a bucket */
-typedef enum {
-    bo_set,
-    bo_add,
-    bo_sub,
-    bo_mult,
-    bo_div,
-    bo_concat,
-    bo_avg
-} bucketop_t;
-
+typedef enum {bo_set, bo_add, bo_sub, bo_mult, bo_div, bo_concat, bo_avg} bucketop_t;
 #define NUMOPS  7
 
 /* The types of buckets (server info, team info, or player info) */
-typedef enum {
-    bl_server,
-    bl_team,
-    bl_player
-} bucketlevel_t;
+typedef enum {bl_server, bl_team, bl_player} bucketlevel_t;
 
 /* Init states for async initialization */
-typedef enum {
-    init_none,
-    init_failed,
-    init_connecting,
-    init_awaitchallenge,
-    init_awaitsessionkey,
-    init_complete
-} initstate_t;
+typedef enum {init_none, init_failed, init_connecting, init_awaitchallenge, init_awaitsessionkey, init_complete} initstate_t;
 
 /* Used by the bucket operation macros */
-typedef void *(*BucketFunc)(bucketset_t set, char * name, void * value);
-typedef int (*SetIntFunc)(statsgame_t game, char * name, BucketFunc func, int value, int index);
-typedef double (*SetFloatFunc)(statsgame_t game, char * name, BucketFunc func, double value, int index);
-typedef char *(*SetStringFunc)(statsgame_t game, char * name, BucketFunc func, char * value, int index);
-
+typedef void *(*BucketFunc)(bucketset_t set, char *name,void *value);
+typedef int (*SetIntFunc)(statsgame_t game,char *name, BucketFunc func,  int value, int index);
+typedef double (*SetFloatFunc)(statsgame_t game,char *name, BucketFunc func,  double value, int index);
+typedef char *(*SetStringFunc)(statsgame_t game,char *name, BucketFunc func,  char *value, int index);
 extern BucketFunc bucketfuncs[NUMOPS];
 extern void * bopfuncs[][3];
 
@@ -90,7 +89,7 @@ This has SERIOUS security repercussions, so please read the docs before turning 
 #define ALLOW_DISK
 
 #if defined(NOFILE)
-    #undef ALLOW_DISK
+	#undef ALLOW_DISK
 #endif /* make sure it's never defined on platforms with no disk! */
 
 /********
@@ -112,15 +111,15 @@ extern char StatsServerHostname[64];
 PROTOTYPES
 ********/
 #ifndef GSI_UNICODE
-    #define GenerateAuth        GenerateAuthA
-    #define SendGameSnapShot    SendGameSnapShotA
-    #define NewPlayer           NewPlayerA
-    #define NewTeam             NewTeamA
+#define GenerateAuth		GenerateAuthA
+#define SendGameSnapShot	SendGameSnapShotA
+#define NewPlayer			NewPlayerA
+#define NewTeam				NewTeamA
 #else
-    #define GenerateAuth        GenerateAuthW
-    #define SendGameSnapShot    SendGameSnapShotW
-    #define NewPlayer           NewPlayerW
-    #define NewTeam             NewTeamW
+#define GenerateAuth		GenerateAuthW
+#define SendGameSnapShot	SendGameSnapShotW
+#define NewPlayer			NewPlayerW
+#define NewTeam				NewTeamW
 #endif
 
 /********
@@ -151,7 +150,7 @@ for future sending, otherwise they will be discarded.
 *********/
 int InitStatsConnection(int gameport);
 int InitStatsAsync(int gameport, gsi_time theInitTimeout);
-int InitStatsThink(void);
+int InitStatsThink();
 
 
 /********
@@ -165,7 +164,7 @@ not completely initialized.
 RETURNS
 1 if no errors occured during read, 0 on all other errors
 ********/
-int StatsThink(void);
+int StatsThink();
 
 /********
 IsStatsConnected
@@ -178,7 +177,7 @@ want to try to reconnnect
 RETURNS
 1 if connected, 0 otherwise
 *********/
-int IsStatsConnected(void);
+int IsStatsConnected();
 
 /********
 CloseStatsConnection
@@ -206,7 +205,7 @@ RETURNS
 A string to send to clients so they can authorize. If you game is NULL and
 you haven't created a game with NewGame, it returns "NULLGAME".
 *********/
-char * GetChallenge(statsgame_t game);
+char *GetChallenge(statsgame_t game);
 
 /********
 GenerateAuth
@@ -224,7 +223,7 @@ response: The output authentication string
 RETURNS
 A pointer to response
 *********/
-char * GenerateAuth(const char *challenge, const gsi_char *password, char response[33]);
+char *GenerateAuth(const char *challenge, const gsi_char *password,/*[out]*/char response[33]);
 
 /********
 NewGame
@@ -319,14 +318,9 @@ index: For player or team buckets, the game index of the player or team (as pass
 	NewTeam). This will be translated to the actual index internally. 
 	Not used for server buckets (bl_server).
 *********/
-#define BucketIntOp(game, name, operation, value, bucketlevel, index)       \
-    (((SetIntFunc)bopfuncs[bucketlevel][bt_int])(game, name, bucketfuncs[operation], value, index))
-
-#define BucketFloatOp(game, name, operation, value, bucketlevel, index)     \
-    (((SetFloatFunc)bopfuncs[bucketlevel][bt_float])(game, name, bucketfuncs[operation], value, index))
-
-#define BucketStringOp(game, name, operation, value, bucketlevel, index)    \
-    (((SetStringFunc)bopfuncs[bucketlevel][bt_string])(game, name, bucketfuncs[operation], value, index))
+#define BucketIntOp(game, name, operation, value, bucketlevel, index) (((SetIntFunc)bopfuncs[bucketlevel][bt_int])(game,name,bucketfuncs[operation],value,index) )
+#define BucketFloatOp(game, name, operation, value, bucketlevel, index) (((SetFloatFunc)bopfuncs[bucketlevel][bt_float])(game,name,bucketfuncs[operation],value,index) )
+#define BucketStringOp(game, name, operation, value, bucketlevel, index) (((SetStringFunc)bopfuncs[bucketlevel][bt_string])(game,name,bucketfuncs[operation],value,index) )
 
 /********
 NewPlayer
@@ -344,7 +338,7 @@ name: The name for this player. If you don't have one yet, set it to empty ("")
 	then call: BucketStringOp(game,"player",bo_set,realplayername, bl_player, pnum)
 	when you get a realplayername.
 **********/
-void NewPlayer(statsgame_t game, int pnum, gsi_char *name);
+void NewPlayer(statsgame_t game,int pnum, gsi_char *name);
 
 /********
 RemovePlayer
@@ -359,7 +353,7 @@ game: The game to remove the player from. If set to NULL, the last game created
 pnum: Your internal reference for this player, use this value in any calls
 	to the Bucket___Op functions.
 **********/
-void RemovePlayer(statsgame_t game, int pnum);
+void RemovePlayer(statsgame_t game,int pnum);
 
 /*********
 NewTeam
@@ -368,8 +362,8 @@ RemoveTeam
 DESCRIPTION
 See the player functions above. These function the same, except for teams
 **********/
-void NewTeam(statsgame_t game, int tnum, gsi_char *name);
-void RemoveTeam(statsgame_t game, int tnum);
+void NewTeam(statsgame_t game,int tnum, gsi_char *name);
+void RemoveTeam(statsgame_t game,int tnum);
 
 /*********
 GetPlayerIndex
@@ -391,6 +385,7 @@ pnum/tnum: Your internal player or team number (as sent to NewTeam/NewPlayer)
 **********/
 int GetPlayerIndex(statsgame_t game, int pnum);
 int GetTeamIndex(statsgame_t game, int tnum);
+
 
 #ifdef __cplusplus
 }

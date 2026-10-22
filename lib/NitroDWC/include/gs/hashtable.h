@@ -1,4 +1,4 @@
-#ifndef _HASHTABLE_H
+ #ifndef _HASHTABLE_H
 #define _HASHTABLE_H
 
 /* File: hashtable.h
@@ -30,6 +30,7 @@
  */
 typedef struct HashImplementation *HashTable;
 
+
 /* TableHashFn
  * -----------
  * TableHashFn is a pointer to a client-supplied function which the
@@ -57,9 +58,9 @@ typedef int (*TableHashFn)(const void *elem, int numBuckets);
  */
 #if defined(WIN32)
 // explicitly set __cdecl so that Win devs can change default calling convention
-    typedef int (__cdecl *TableCompareFn)(const void *elem1, const void *elem2);
+typedef int (__cdecl *TableCompareFn)(const void *elem1, const void *elem2);
 #else
-    typedef int (*TableCompareFn)(const void *elem1, const void *elem2);
+typedef int (*TableCompareFn)(const void *elem1, const void *elem2);
 #endif
 
  /* TableMapFn
@@ -76,6 +77,7 @@ typedef void (*TableMapFn)(void *elem, void *clientData);
  * Used by TableMap2.
  */
 typedef int (*TableMapFn2)(void *elem, void *clientData);
+
 
 /* TableElementFreeFn
  * ------------------
@@ -121,22 +123,15 @@ extern "C" {
  * nChains is the number of chains to allocate initially in each bucket
  *
  */
-HashTable TableNew(
-    int elemSize,
-    int nBuckets,
-    TableHashFn hashFn,
-    TableCompareFn compFn,
-    TableElementFreeFn freeFn
-);
 
-HashTable TableNew2(
-    int elemSize,
-    int nBuckets,
-    int nChains,
-    TableHashFn hashFn,
-    TableCompareFn compFn,
-    TableElementFreeFn freeFn
-);
+HashTable TableNew(int elemSize, int nBuckets, 
+                   TableHashFn hashFn, TableCompareFn compFn, 
+ 					 TableElementFreeFn freeFn);
+
+HashTable TableNew2(int elemSize, int nBuckets, int nChains,
+                   TableHashFn hashFn, TableCompareFn compFn, 
+ 					 TableElementFreeFn freeFn);
+
 
  /* TableFree
  * ----------
@@ -151,11 +146,14 @@ HashTable TableNew2(
  */
 void TableFree(HashTable table);
 
+
 /* TableCount
  * ----------
  * Returns the number of elements currently in the table.
  */
 int TableCount(HashTable table);
+
+
 
 /* TableEnter
  * ----------
@@ -212,13 +210,13 @@ void TableMapSafe(HashTable table, TableMapFn fn, void *clientData);
  * it was stopped at will be returned.  If it wasn't stopped, then NULL
  * will be returned.
  */
-void *TableMap2(HashTable table, TableMapFn2 fn, void *clientData);
+void * TableMap2(HashTable table, TableMapFn2 fn, void *clientData);
 
 /* TableMapSafe2
  * -----------
  * Same as TableMap2, but allows elements to be freed during the mapping.
  */
-void *TableMapSafe2(HashTable table, TableMapFn2 fn, void *clientData);
+void * TableMapSafe2(HashTable table, TableMapFn2 fn, void *clientData);
 
 /* TableClear
  * -----------

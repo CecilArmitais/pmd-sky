@@ -1,3 +1,17 @@
+ /*
+GameSpy GHTTP SDK 
+Dan "Mr. Pants" Schoenblum
+dan@gamespy.com
+
+Copyright 1999-2001 GameSpy Industries, Inc
+
+18002 Skypark Circle
+Irvine, California 92614
+949.798.4200 (Tel)
+949.798.4299 (Fax)
+devsupport@gamespy.com
+*/
+
 #ifndef _GHTTPCOMMON_H_
 #define _GHTTPCOMMON_H_
 
@@ -12,6 +26,11 @@ extern "C" {
 ////////////////////////
 #define CRLF    "\xD\xA"
 
+// HTTP URL Encoding 
+////////////////////////
+#define GHI_LEGAL_URLENCODED_CHARS      "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_@-.*"
+#define GHI_DIGITS                      "0123456789ABCDEF"
+
 // Default HTTP port.
 /////////////////////
 #define GHI_DEFAULT_PORT                      80
@@ -21,7 +40,7 @@ extern "C" {
 
 // Proxy server.
 ////////////////
-extern char *ghiProxyAddress;
+extern char * ghiProxyAddress;
 extern unsigned short ghiProxyPort;
 
 // Throttle settings.
@@ -39,76 +58,98 @@ void ghiUnlock(void);
 // Do logging.
 //////////////
 #ifdef HTTP_LOG
-    void ghiLog(char *buffer, int len);
+void ghiLogToFile
+(
+	const char * buffer,
+	int len,
+	const char * fileName
+);
+#define ghiLogRequest(b,c)  ghiLogToFile(b,c,"request.log");
+#define ghiLogResponse(b,c)	ghiLogToFile(b,c,"response.log");
+#define ghiLogPost(b,c)	    ghiLogToFile(b,c,"post.log");
 #else
-    #define ghiLog(b, c)
+#define ghiLogRequest(b,c)
+#define ghiLogResponse(b,c)
+#define ghiLogPost(b,c)
 #endif
+
 
 // Possible results from ghiDoReceive.
 //////////////////////////////////////
-typedef enum {
-    GHIRecvData,         // Data was received.
-    GHINoData,           // No data was available.
-    GHIConnClosed,       // The connection was closed.
-    GHIError             // There was a socket error.
+typedef enum
+{
+	GHIRecvData,         // Data was received.
+	GHINoData,           // No data was available.
+	GHIConnClosed,       // The connection was closed.
+	GHIError             // There was a socket error.
 } GHIRecvResult;
 
 // Receive some data.
 /////////////////////
-GHIRecvResult ghiDoReceive(
-    GHIConnection *connection,
-    char buffer[],
-    int *bufferLen
+GHIRecvResult ghiDoReceive
+(
+	GHIConnection * connection,
+	char buffer[],
+	int * bufferLen
 );
 
 // Do a send on the connection's socket.
 // Returns number of bytes sent (0 or more).
 // If error, returns  (-1).
 ////////////////////////////////////////////
-int ghiDoSend(
-    GHIConnection *connection,
-    const char *buffer,
-    int len
+int ghiDoSend
+(
+	GHIConnection * connection,
+	const char * buffer,
+	int len
 );
 
 // Results for ghtTrySendThenBuffer.
 ////////////////////////////////////
-typedef enum {
-    GHITrySendError,     // There was an error sending.
-    GHITrySendSent,      // Everything was sent.
-    GHITrySendBuffered   // Some or all of the data was buffered.
+typedef enum
+{
+	GHITrySendError,     // There was an error sending.
+	GHITrySendSent,      // Everything was sent.
+	GHITrySendBuffered   // Some or all of the data was buffered.
 } GHITrySendResult;
 
 // Sends whatever it can on the socket.
 // Buffers whatever can't be sent in the sendBuffer.
 ////////////////////////////////////////////////////
-GHITrySendResult ghiTrySendThenBuffer(
-    GHIConnection *connection,
-    const char *buffer,
-    int len
+GHITrySendResult ghiTrySendThenBuffer
+(
+	GHIConnection * connection,
+	const char * buffer,
+	int len
 );
 
 // Set the proxy server
 ////////////////////////
-GHTTPBool ghiSetProxy(const char *server);
+GHTTPBool ghiSetProxy
+(
+	const char * server
+);
 
 // Set the proxy server for a specific request
 ////////////////////////
-GHTTPBool ghiSetRequestProxy(
-    GHTTPRequest request,
-    const char *server
+GHTTPBool ghiSetRequestProxy
+(
+	GHTTPRequest request,
+	const char * server
 );
 
 // Set the throttle settings.
 /////////////////////////////
-void ghiThrottleSettings(
-    int bufferSize,
-    gsi_time timeDelay
+void ghiThrottleSettings
+(
+	int bufferSize,
+	gsi_time timeDelay
 );
 
-#ifdef UNDER_CE
-    int isspace(int c);
-#endif
+// Decrypt data from the decode buffer into the receive buffer.
+///////////////////////////////////////////////////////////////
+GHTTPBool ghiDecryptReceivedData(struct GHIConnection * connection);
+
 
 #ifdef __cplusplus
 }

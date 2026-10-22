@@ -666,7 +666,7 @@ Overlay OVY_0
 	Object ovy00_vendor/dwc_connectinet.o
 	Object lib/NitroDWC/base/src/dwc_nasfunc.o (.text)
 	Object ovy00_vendor/dwc_nd.o
-	Object ovy00_vendor/dwc_common.o
+	Object lib/NitroDWC/base/src/dwc_common.o (.text)
 	Object ovy00_vendor/dwc_main.o
 	Object ovy00_vendor/dwc_login.o
 	Object ovy00_vendor/dwc_friend.o
@@ -676,7 +676,7 @@ Overlay OVY_0
 	Object lib/NitroDWC/base/src/dwc_ghttp.o (.text)
 	Object ovy00_vendor/dwc_backup.o
 	Object lib/NitroDWC/bm/src/dwc_bm_init.o (.text)
-	Object ovy00_vendor/util_wifiidtool.o
+	Object lib/NitroDWC/bm/src/util_wifiidtool.o (.text)
 	Object ovy00_vendor/dwcranking_dwc_ranksession.o
 	Object ovy00_vendor/dwcnd_dwci_nd_attr.o
 	Object ovy00_vendor/dwcnd_dwci_nd_base64.o
@@ -777,7 +777,8 @@ Overlay OVY_0
 	Object lib/NitroWiFi/wcm/src/system.o (.rodata)
 	Object ovy00_vendor/overlay_00_rodata_02318180.o
 	Object lib/NitroDWC/bm/src/dwc_bm_init.o (.rodata)
-	Object ovy00_vendor/overlay_00_rodata_0231826C.o
+	Object lib/NitroDWC/bm/src/util_wifiidtool.o (.rodata)
+	Object ovy00_vendor/overlay_00_rodata_02318284.o
 	Object lib/NitroSDK/wm/src/wm_sync.o (.data)
 	Object lib/NitroSDK/mb/src/mb_parent.o (.data)
 	Object lib/NitroSDK/mb/src/mb_fileinfo.o (.data)
@@ -790,6 +791,8 @@ Overlay OVY_0
 	Object ovy00_vendor/overlay_00_data_023188C4.o
 	Object lib/NitroDWC/base/src/dwc_nasfunc.o (.data)
 	Object ovy00_vendor/overlay_00_data_0231A154.o
+	Object lib/NitroDWC/base/src/dwc_common.o (.data)
+	Object ovy00_vendor/overlay_00_data_0231A190.o
 	Object lib/NitroSDK/wm/src/wm_system.o (.bss)
 	Object lib/NitroSDK/wm/src/wm_etc.o (.bss)
 	Object lib/NitroSDK/wbt/src/wbt_context.o (.bss)
@@ -813,6 +816,8 @@ Overlay OVY_0
 	Object ovy00_vendor/overlay_00_bss_02326C90.o
 	Object lib/NitroDWC/base/src/dwc_memfunc.o (.bss)
 	Object ovy00_vendor/overlay_00_bss_02326D7C.o
+	Object lib/NitroDWC/base/src/dwc_common.o (.bss)
+	Object ovy00_vendor/overlay_00_bss_02326DA0.o
 	Object lib/NitroDWC/base/src/dwc_ghttp.o (.bss)
 	Object ovy00_vendor/overlay_00_bss_023276D4.o
 }

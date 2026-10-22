@@ -55,6 +55,16 @@ include $(WORK_DIR)/binutils.mk
 # stays -O4,p. Separate a library out here when evidence, not preference, says to.
 MWCCVER_NITROSDK ?= 2.0/sp1p2
 MWCCVER_LIB_OTHER ?= $(MWCCVER_NITROSDK)
+# NitroDWC is pinned separately, and by measurement: compiling all 19 of its
+# base/account/bm sources at every ds/2.0 pin in the toolchain and counting
+# functions byte-identical to retail gives 97/77 at base and p2, 97/76 at p4
+# through sp1p2, 99/73 at sp1p5 through sp2, and 99/72 at sp2p2 and later.
+# Per file: dwc_common 1 differing -> 0, util_wifiidtool 2 -> 0, dwc_backup
+# 2 -> 1. docs/THIRD_PARTY_LIBRARIES.md section 9a assumed 3.0-126 and never tested
+# the alternative; pokeplatinum pins NitroDWC at 2.0/sp2p2 and the bytes agree
+# with pokeplatinum. Flags are unchanged -- vendor's declared c_args already
+# score best, see the same measurement.
+MWCCVER_NITRODWC ?= 2.0/sp2p2
 MWAS_EXE      = $(TOOLSDIR)/mwccarm/$(MWCCVER)/mwasmarm.exe
 ifneq ($(USE_METROSKREW),0)
   SKREWRAP     := $(abspath $(TOOLSDIR)/metroskrew/bin/skrewrap)
@@ -67,12 +77,16 @@ ifneq ($(USE_METROSKREW),0)
   SKREW_SDK_LIB_OTHER = $(TOOLSDIR)/metroskrew/share/metroskrew/sdk/ds/$(MWCCVER_LIB_OTHER)
   skrew_ver_lib_other = $(patsubst $(1)-%.exe,%,$(shell cat $(SKREW_SDK_LIB_OTHER)/$(1).exe.txt))
   MWCC_LIB_OTHER = $(SKREWRAP) mwccarm -wrap:ver $(call skrew_ver_lib_other,mwccarm)
+  SKREW_SDK_NITRODWC = $(TOOLSDIR)/metroskrew/share/metroskrew/sdk/ds/$(MWCCVER_NITRODWC)
+  skrew_ver_nitrodwc = $(patsubst $(1)-%.exe,%,$(shell cat $(SKREW_SDK_NITRODWC)/$(1).exe.txt))
+  MWCC_NITRODWC = $(SKREWRAP) mwccarm -wrap:ver $(call skrew_ver_nitrodwc,mwccarm)
   MWAS          = $(SKREWRAP) mwasmarm -wrap:ver $(call skrew_ver,mwasmarm)
   MWLD          = $(SKREWRAP) mwldarm -wrap:ver $(call skrew_ver,mwldarm)
 else
   MWCC          = $(WINE) $(TOOLSDIR)/mwccarm/$(MWCCVER)/mwccarm.exe
   MWCC_NITROSDK = $(WINE) $(TOOLSDIR)/mwccarm/$(MWCCVER_NITROSDK)/mwccarm.exe
   MWCC_LIB_OTHER = $(WINE) $(TOOLSDIR)/mwccarm/$(MWCCVER_LIB_OTHER)/mwccarm.exe
+  MWCC_NITRODWC = $(WINE) $(TOOLSDIR)/mwccarm/$(MWCCVER_NITRODWC)/mwccarm.exe
   MWAS          = $(WINE) $(TOOLSDIR)/mwccarm/$(MWCCVER)/mwasmarm.exe
   MWLD          = $(WINE) $(BACK_REL)/$(TOOLSDIR)/mwccarm/$(MWCCVER)/mwldarm.exe
 endif
@@ -137,6 +151,8 @@ PRECOMPILE_OBJ_NITROSDK := $(BUILD_DIR)/precompile_nitrosdk/global.mch
 PRECOMPILE_OBJ_NITROSDK_DIR := $(dir $(PRECOMPILE_OBJ_NITROSDK))
 PRECOMPILE_DEPFILE_NITROSDK := $(BUILD_DIR)/precompile_nitrosdk/global.d
 
+PRECOMPILE_OBJ_NITRODWC := $(BUILD_DIR)/precompile_nitrodwc/global.mch
+PRECOMPILE_OBJ_NITRODWC_DIR := $(dir $(PRECOMPILE_OBJ_NITRODWC))
 PRECOMPILE_OBJ_LIBOTHER := $(BUILD_DIR)/precompile_libother/global.mch
 PRECOMPILE_OBJ_LIBOTHER_DIR := $(dir $(PRECOMPILE_OBJ_LIBOTHER))
 
@@ -213,6 +229,8 @@ PRECOMPILE_OBJ_LIB_OTHER_DIR = $(if $(filter $(MWCCVER_LIB_OTHER),$(MWCCVER_NITR
 MW_COMPILE_LIB = $(MWCC_LIB_OTHER) $(OPTFLAGS_LIB_OTHER) $(MWCFLAGS_LIB) $(SRC_INCLUDE_FLAGS) -i $(PRECOMPILE_OBJ_LIB_OTHER_DIR) -prefix $(PRECOMPILE_OBJ_BASENAME)
 MW_COMPILE_LIB_NITROSDK = $(MWCC_NITROSDK) $(OPTFLAGS_SDK) $(MWCFLAGS_NITROSDK) $(SRC_INCLUDE_FLAGS) -ipa file -i $(PRECOMPILE_OBJ_NITROSDK_DIR) -prefix $(PRECOMPILE_OBJ_BASENAME)
 MW_COMPILE_NITROSDK_PRECOMPILE = $(MWCC_NITROSDK) $(MWCFLAGS_LIB) $(SRC_INCLUDE_FLAGS)
+MW_COMPILE_NITRODWC_PRECOMPILE = $(MWCC_NITRODWC) $(MWCFLAGS_LIB) $(SRC_INCLUDE_FLAGS)
+MW_COMPILE_LIB_NITRODWC = $(MWCC_NITRODWC) $(OPTFLAGS_SDK) $(MWCFLAGS_NITROSDK) $(SRC_INCLUDE_FLAGS) -ipa file -i $(PRECOMPILE_OBJ_NITRODWC_DIR) -prefix $(PRECOMPILE_OBJ_BASENAME)
 MW_COMPILE_SRC_PRECOMPILE = $(MWCC) $(MWCFLAGS) $(SRC_INCLUDE_FLAGS)
 
 MW_ASSEMBLE = $(MWAS) $(MWASFLAGS)
@@ -227,7 +245,7 @@ OVERLAYS          :=
 endif
 
 # Make sure build directories exist before compiling anything
-DUMMY := $(shell mkdir -p $(ALL_BUILDDIRS) $(PRECOMPILE_OBJ_DIR) $(PRECOMPILE_OBJ_NITROSDK_DIR) $(PRECOMPILE_OBJ_LIBOTHER_DIR))
+DUMMY := $(shell mkdir -p $(ALL_BUILDDIRS) $(PRECOMPILE_OBJ_DIR) $(PRECOMPILE_OBJ_NITROSDK_DIR) $(PRECOMPILE_OBJ_NITRODWC_DIR) $(PRECOMPILE_OBJ_LIBOTHER_DIR))
 
 .SECONDARY:
 .SECONDEXPANSION:
@@ -267,6 +285,7 @@ ifeq ($(NODEP),)
   MW_COMPILE_SRC_PRECOMPILE += $(DEPFLAGS)
   MW_COMPILE_LIB += $(DEPFLAGS)
 MW_COMPILE_LIB_NITROSDK += $(DEPFLAGS)
+MW_COMPILE_LIB_NITRODWC += $(DEPFLAGS)
   $(GLOBAL_ASM_OBJS): BUILD_C_SRC := $(ASM_PROCESSOR) "$(MW_COMPILE_SRC)" "$(MW_ASSEMBLE)"
   BUILD_C_SRC ?= $(MW_COMPILE_SRC) -c -o
   BUILD_C_LIB := $(MW_COMPILE_LIB) -c -o
@@ -275,7 +294,7 @@ MW_COMPILE_LIB_NITROSDK += $(DEPFLAGS)
 NITROSDK_C_OBJS := $(filter $(BUILD_DIR)/lib/NitroSDK/%,$(LIB_C_OBJS))
 $(NITROSDK_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITROSDK) -c -o
 $(NITROWIFI_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITROSDK) -c -o
-$(NITRODWC_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITROSDK) -I$(WORK_DIR)/lib/NitroDWC/include/base -I$(WORK_DIR)/lib/NitroDWC/include/gs -c -o
+$(NITRODWC_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITRODWC) -I$(WORK_DIR)/lib/NitroDWC/include/base -I$(WORK_DIR)/lib/NitroDWC/include/gs -c -o
 
 $(PRECOMPILE_DEPFILE):
 $(DEPFILES):
@@ -294,11 +313,14 @@ $(BUILD_DIR)/src/%.o: src/%.c $(BUILD_DIR)/src/%.d $(PRECOMPILE_OBJ)
 $(PRECOMPILE_OBJ_NITROSDK): $(PRECOMPILE_SRC_NITROSDK) $(FX_CONST_H)
 	$(MW_COMPILE_NITROSDK_PRECOMPILE) $(PRECOMPILE_SRC_NITROSDK) -precompile $(PRECOMPILE_OBJ_NITROSDK)
 
+$(PRECOMPILE_OBJ_NITRODWC): $(PRECOMPILE_SRC_NITROSDK) $(FX_CONST_H)
+	$(MW_COMPILE_NITRODWC_PRECOMPILE) $(PRECOMPILE_SRC_NITROSDK) -precompile $(PRECOMPILE_OBJ_NITRODWC)
+
 $(PRECOMPILE_OBJ_LIBOTHER): $(PRECOMPILE_SRC) $(FX_CONST_H)
 	$(MW_COMPILE_NITROSDK_PRECOMPILE) $(PRECOMPILE_SRC) -precompile $(PRECOMPILE_OBJ_LIBOTHER)
 
-$(BUILD_DIR)/lib/%.o: lib/%.c $(PRECOMPILE_OBJ) $(PRECOMPILE_OBJ_NITROSDK)
-$(BUILD_DIR)/lib/%.o: lib/%.c $(BUILD_DIR)/lib/%.d $(PRECOMPILE_OBJ) $(PRECOMPILE_OBJ_NITROSDK) $(PRECOMPILE_OBJ_LIBOTHER)
+$(BUILD_DIR)/lib/%.o: lib/%.c $(PRECOMPILE_OBJ) $(PRECOMPILE_OBJ_NITROSDK) $(PRECOMPILE_OBJ_NITRODWC)
+$(BUILD_DIR)/lib/%.o: lib/%.c $(BUILD_DIR)/lib/%.d $(PRECOMPILE_OBJ) $(PRECOMPILE_OBJ_NITROSDK) $(PRECOMPILE_OBJ_NITRODWC) $(PRECOMPILE_OBJ_LIBOTHER)
 	$(BUILD_C_LIB) $@ $< -I$(dir $<) -I$(dir $<)../include
 	@$(call fixdep,$(BUILD_DIR)/lib/$*.d)
 

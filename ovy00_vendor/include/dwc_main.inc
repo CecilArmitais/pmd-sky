@@ -33,9 +33,9 @@
 .public DWCi_StopLogin
 .public DWCi_StopMatching
 .public DWCi_WStrLen
-.public Dwci_BeginCloseStatsConnection
+.public DWCi_BeginCloseStatsConnection
 .public DWCi_ClearTransConnection
-.public Dwci_EndCloseStatsConnection
+.public DWCi_EndCloseStatsConnection
 .public DWCi_FriendInit
 .public DWCi_FriendProcess
 .public DWCi_GT2UnrecognizedMessageCallback

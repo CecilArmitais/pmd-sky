@@ -22,9 +22,9 @@
 .public DWCi_StopFriendProcess
 .public DWCi_StopLogin
 .public Dwci_ResetMyAid
-.public GpGetBuddyIndex
-.public GpGetBuddyStatus
-.public GpIsBuddy
+.public gpGetBuddyIndex
+.public gpGetBuddyStatus
+.public gpIsBuddy
 .public MI_CpuCopy8
 .public MI_CpuFill8
 .public MIi_CpuClear16

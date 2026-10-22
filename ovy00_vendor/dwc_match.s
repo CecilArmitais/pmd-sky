@@ -4174,7 +4174,7 @@ _022E8C04:
 	bl DWCi_GetMatchCnt
 	ldr r0, [r0]
 	mov r1, r8
-	bl GpIsBuddy
+	bl gpIsBuddy
 	cmp r0, #0
 	beq _022E8C30
 	mov r0, r8
@@ -4327,7 +4327,7 @@ _022E8E28:
 	bl DWCi_GetMatchCnt
 	ldr r0, [r0]
 	mov r1, r8
-	bl GpIsBuddy
+	bl gpIsBuddy
 	cmp r0, #0
 	beq _022E8E54
 	mov r0, r8
@@ -4797,13 +4797,13 @@ _022E94B0:
 	ldr r0, [r0]
 	add r2, sp, #4
 	mov r1, r4
-	bl GpGetBuddyIndex
+	bl gpGetBuddyIndex
 	mov sb, r0
 	bl DWCi_GetMatchCnt
 	ldr r0, [r0]
 	ldr r1, [sp, #4]
 	add r2, sp, #0x18
-	bl GpGetBuddyStatus
+	bl gpGetBuddyStatus
 	orrs r0, sb, r0
 	ldreq r0, [sp, #0x1c]
 	cmpeq r0, #4

@@ -202,9 +202,9 @@ _022E1948:
 	str r1, [r0, #0x45c]
 _022E197C:
 	bl DWCi_NNFreeNegotiateList
-	bl Dwci_BeginCloseStatsConnection
+	bl DWCi_BeginCloseStatsConnection
 	bl CloseStatsConnection
-	bl Dwci_EndCloseStatsConnection
+	bl DWCi_EndCloseStatsConnection
 	ldr r0, _022E1A80 ; =ov00_02326DA0
 	ldr ip, [r0]
 	ldr r0, [ip, #0x1c]

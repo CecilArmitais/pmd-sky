@@ -147,8 +147,8 @@ gpDisconnect: ; 0x022FF0FC
 	ldmia sp!, {r4, pc}
 	arm_func_end gpDisconnect
 
-	arm_func_start GpProfileSearchA
-GpProfileSearchA: ; 0x022FF130
+	arm_func_start gpProfileSearchA
+gpProfileSearchA: ; 0x022FF130
 	stmdb sp!, {r3, r4, lr}
 	sub sp, sp, #0x2c
 	cmp r0, #0
@@ -202,7 +202,7 @@ _022FF1B0:
 	.align 2, 0
 _022FF1F0: .word ov00_0231AC18
 _022FF1F4: .word 0x00000601
-	arm_func_end GpProfileSearchA
+	arm_func_end gpProfileSearchA
 
 	arm_func_start gpGetInfo
 gpGetInfo: ; 0x022FF1F8
@@ -294,8 +294,8 @@ _022FF318:
 _022FF320: .word ov00_0231AC2C
 	arm_func_end gpSetInfosA
 
-	arm_func_start GpSendBuddyRequestA
-GpSendBuddyRequestA: ; 0x022FF324
+	arm_func_start gpSendBuddyRequestA
+gpSendBuddyRequestA: ; 0x022FF324
 	stmdb sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	sub sp, sp, #0x400
@@ -394,10 +394,10 @@ _022FF488: .word ov00_0231AC78
 _022FF48C: .word ov00_0231AC84
 _022FF490: .word ov00_0231AC94
 _022FF494: .word ov00_0231ACA0
-	arm_func_end GpSendBuddyRequestA
+	arm_func_end gpSendBuddyRequestA
 
-	arm_func_start GpAuthBuddyRequest
-GpAuthBuddyRequest: ; 0x022FF498
+	arm_func_start gpAuthBuddyRequest
+gpAuthBuddyRequest: ; 0x022FF498
 	stmdb sp!, {r3, lr}
 	cmp r0, #0
 	ldrne r3, [r0]
@@ -420,10 +420,10 @@ _022FF4DC:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022FF4E4: .word ov00_0231AC2C
-	arm_func_end GpAuthBuddyRequest
+	arm_func_end gpAuthBuddyRequest
 
-	arm_func_start GpDenyBuddyRequest
-GpDenyBuddyRequest: ; 0x022FF4E8
+	arm_func_start gpDenyBuddyRequest
+gpDenyBuddyRequest: ; 0x022FF4E8
 	stmdb sp!, {r3, r4, r5, lr}
 	movs r4, r0
 	ldrne r5, [r4]
@@ -475,10 +475,10 @@ _022FF59C:
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _022FF5A4: .word ov00_0231AC2C
-	arm_func_end GpDenyBuddyRequest
+	arm_func_end gpDenyBuddyRequest
 
-	arm_func_start GpGetNumBuddies
-GpGetNumBuddies: ; 0x022FF5A8
+	arm_func_start gpGetNumBuddies
+gpGetNumBuddies: ; 0x022FF5A8
 	cmp r0, #0
 	ldrne r2, [r0]
 	cmpne r2, #0
@@ -491,10 +491,10 @@ GpGetNumBuddies: ; 0x022FF5A8
 	ldreq r2, [r2, #0x5d0]
 	streq r2, [r1]
 	bx lr
-	arm_func_end GpGetNumBuddies
+	arm_func_end gpGetNumBuddies
 
-	arm_func_start GpGetBuddyStatus
-GpGetBuddyStatus: ; 0x022FF5D8
+	arm_func_start gpGetBuddyStatus
+gpGetBuddyStatus: ; 0x022FF5D8
 	stmdb sp!, {r4, r5, r6, lr}
 	movs r6, r0
 	ldrne r3, [r6]
@@ -605,10 +605,10 @@ _022FF758:
 	.align 2, 0
 _022FF760: .word ov00_0231ACA8
 _022FF764: .word ov00_0231ACB8
-	arm_func_end GpGetBuddyStatus
+	arm_func_end gpGetBuddyStatus
 
-	arm_func_start GpGetBuddyIndex
-GpGetBuddyIndex: ; 0x022FF768
+	arm_func_start gpGetBuddyIndex
+gpGetBuddyIndex: ; 0x022FF768
 	stmdb sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	movs r6, r0
@@ -650,10 +650,10 @@ _022FF7FC:
 	mov r0, #0
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, r5, r6, pc}
-	arm_func_end GpGetBuddyIndex
+	arm_func_end gpGetBuddyIndex
 
-	arm_func_start GpIsBuddy
-GpIsBuddy: ; 0x022FF808
+	arm_func_start gpIsBuddy
+gpIsBuddy: ; 0x022FF808
 	stmdb sp!, {r3, r4, r5, lr}
 	movs r5, r0
 	ldrne r2, [r5]
@@ -684,10 +684,10 @@ GpIsBuddy: ; 0x022FF808
 	movne r0, #1
 	moveq r0, #0
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end GpIsBuddy
+	arm_func_end gpIsBuddy
 
-	arm_func_start GpDeleteBuddy
-GpDeleteBuddy: ; 0x022FF880
+	arm_func_start gpDeleteBuddy
+gpDeleteBuddy: ; 0x022FF880
 	stmdb sp!, {r3, lr}
 	cmp r0, #0
 	ldrne r3, [r0]
@@ -713,10 +713,10 @@ _022FF8C4:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022FF8D8: .word ov00_0231AC2C
-	arm_func_end GpDeleteBuddy
+	arm_func_end gpDeleteBuddy
 
-	arm_func_start GpSetStatusA
-GpSetStatusA: ; 0x022FF8DC
+	arm_func_start gpSetStatusA
+gpSetStatusA: ; 0x022FF8DC
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x200
 	movs r7, r0
@@ -867,5 +867,5 @@ _022FFB00: .word ov00_0231AC78
 _022FFB04: .word ov00_0231AD04
 _022FFB08: .word ov00_0231AD14
 _022FFB0C: .word ov00_0231ACA0
-	arm_func_end GpSetStatusA
+	arm_func_end gpSetStatusA
 

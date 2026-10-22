@@ -48,8 +48,8 @@ _022FFBA0: .word ov00_0231AC2C
 _022FFBA4: .word ov00_0231AD20
 	arm_func_end gpSendBuddyMessageA
 
-	arm_func_start GpGetReversBuddiesList
-GpGetReversBuddiesList: ; 0x022FFBA8
+	arm_func_start gpGetReversBuddiesList
+gpGetReversBuddiesList: ; 0x022FFBA8
 	stmdb sp!, {r3, r4, lr}
 	sub sp, sp, #0x14
 	cmp r0, #0
@@ -99,7 +99,7 @@ _022FFC3C:
 	.align 2, 0
 _022FFC54: .word ov00_0231AC18
 _022FFC58: .word ov00_0231AC2C
-	arm_func_end GpGetReversBuddiesList
+	arm_func_end gpGetReversBuddiesList
 
 	arm_func_start GpiInitialize
 GpiInitialize: ; 0x022FFC5C

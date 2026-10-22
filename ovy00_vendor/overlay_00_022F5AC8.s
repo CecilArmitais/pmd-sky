@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start GsiMemoryCallbacksSet
-GsiMemoryCallbacksSet: ; 0x022F5AC8
+	arm_func_start gsiMemoryCallbacksSet
+gsiMemoryCallbacksSet: ; 0x022F5AC8
 	ldr ip, _022F5AE0 ; =ov00_02328788
 	str r0, [ip, #8]
 	str r1, [ip, #0xc]
@@ -13,7 +13,7 @@ GsiMemoryCallbacksSet: ; 0x022F5AC8
 	bx lr
 	.align 2, 0
 _022F5AE0: .word ov00_02328788
-	arm_func_end GsiMemoryCallbacksSet
+	arm_func_end gsiMemoryCallbacksSet
 
 	arm_func_start gsimalloc__cfg
 gsimalloc__cfg: ; 0x022F5AE4

@@ -526,6 +526,7 @@ Static main
 	Object lib/NitroWiFi/cps/src/network.o (.version)
 	Object lib/NitroWiFi/soc/src/socl_startup.o (.version)
 	Object lib/asm/crt0_version_02000C1C.o
+	Object lib/NitroDWC/account/src/dwc_init.o (.version)
 	Object lib/NitroSDK/card/src/card_rom.o (.text)
 	Object lib/NitroSDK/card/src/card_request.o
 	Object lib/NitroSDK/card/src/card_pullOut.o (.text)
@@ -650,7 +651,7 @@ Overlay OVY_0
 	Object ovy00_vendor/dwcac_shop_usb.o
 	Object ovy00_vendor/dwcac_wds.o
 	Object ovy00_vendor/dwcac_nintendospot.o
-	Object ovy00_vendor/dwc_init.o
+	Object lib/NitroDWC/account/src/dwc_init.o (.text)
 	Object lib/NitroDWC/account/src/dwc_account.o (.text)
 	Object ovy00_vendor/dwcauth_dwc_auth.o
 	Object ovy00_vendor/dwcauth_dwc_cal.o

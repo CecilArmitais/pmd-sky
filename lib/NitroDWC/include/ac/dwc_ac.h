@@ -94,6 +94,7 @@ enum{
 
 // Buffer size for WDS
 #define	DWC_WDS_SSID_BUF_SIZE				32
+#define AP_ID_LENGTH 10
 #define DWC_WDS_WEPKEY_BUF_SIZE             32
 
 // State for WDS

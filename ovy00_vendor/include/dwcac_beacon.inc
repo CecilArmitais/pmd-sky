@@ -1,9 +1,0 @@
-#pragma once
-.public DWCi_AC_CheckNintendoShopAP
-.public DWCi_AC_CheckNintendoUsbAP
-.public DWCi_AC_GetMemPtr
-.public DWCi_AC_GetPhase
-.public DWCi_AC_SetStealthChannel
-.public MIi_CpuClear32
-.public MIi_CpuCopy32
-.public strncmp

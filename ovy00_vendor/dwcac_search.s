@@ -110,8 +110,8 @@ _022D93F8:
 	ldmia sp!, {r4, pc}
 	arm_func_end DWCi_AC_GetStealthChannel
 
-	arm_func_start DWCi_AC_SearchReStart
-DWCi_AC_SearchReStart: ; 0x022D9410
+	arm_func_start DWCi_AC_SearchRestart
+DWCi_AC_SearchRestart: ; 0x022D9410
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r0, #0x10
@@ -172,7 +172,7 @@ _022D94B4:
 	.align 2, 0
 _022D94E8: .word WCM_Bssid_Any
 _022D94EC: .word WCM_Essid_Any
-	arm_func_end DWCi_AC_SearchReStart
+	arm_func_end DWCi_AC_SearchRestart
 
 	arm_func_start SearchStart
 SearchStart: ; 0x022D94F0
@@ -487,7 +487,7 @@ _022D9908:
 	mov r4, r0
 _022D9928:
 	mov r0, r4
-	bl DWCi_AC_SearchReStart
+	bl DWCi_AC_SearchRestart
 	mov r0, r4
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end NextSearchCheck

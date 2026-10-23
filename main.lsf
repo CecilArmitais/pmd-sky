@@ -638,15 +638,15 @@ Overlay OVY_0
 	Object lib/NitroWiFi/wcm/src/cpsif.o (.text)
 	Object lib/NitroWiFi/wcm/src/util.o (.text)
 	Object ovy00_vendor/dwcac_dwc_ac.o
-	Object ovy00_vendor/dwcac_beacon.o
-	Object ovy00_vendor/dwcac_callback.o
-	Object ovy00_vendor/dwcac_connect.o
+	Object lib/NitroDWC/ac/src/beacon.o (.text)
+	Object lib/NitroDWC/ac/src/callback.o (.text)
+	Object lib/NitroDWC/ac/src/connect.o (.text)
 	Object ovy00_vendor/dwcac_close.o
-	Object ovy00_vendor/dwcac_error.o
+	Object lib/NitroDWC/ac/src/error.o (.text)
 	Object ovy00_vendor/dwcac_makelist.o
-	Object ovy00_vendor/dwcac_retry.o
+	Object lib/NitroDWC/ac/src/retry.o (.text)
 	Object ovy00_vendor/dwcac_search.o
-	Object ovy00_vendor/dwcac_start.o
+	Object lib/NitroDWC/ac/src/start.o (.text)
 	Object ovy00_vendor/dwcac_test.o
 	Object lib/NitroDWC/ac/src/shop_usb.o (.text)
 	Object ovy00_vendor/dwcac_wds.o

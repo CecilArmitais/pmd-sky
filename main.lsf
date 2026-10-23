@@ -648,7 +648,7 @@ Overlay OVY_0
 	Object ovy00_vendor/dwcac_search.o
 	Object ovy00_vendor/dwcac_start.o
 	Object ovy00_vendor/dwcac_test.o
-	Object ovy00_vendor/dwcac_shop_usb.o
+	Object lib/NitroDWC/ac/src/shop_usb.o (.text)
 	Object ovy00_vendor/dwcac_wds.o
 	Object ovy00_vendor/dwcac_nintendospot.o
 	Object lib/NitroDWC/account/src/dwc_init.o (.text)
@@ -775,6 +775,8 @@ Overlay OVY_0
 	Object ovy00_vendor/overlay_00_rodata_02318150.o
 	Object lib/NitroWiFi/wcm/src/system.o (.rodata)
 	Object ovy00_vendor/overlay_00_rodata_02318180.o
+	Object lib/NitroDWC/ac/src/shop_usb.o (.rodata)
+	Object ovy00_vendor/overlay_00_rodata_02318264.o
 	Object lib/NitroDWC/bm/src/dwc_bm_init.o (.rodata)
 	Object lib/NitroDWC/bm/src/util_wifiidtool.o (.rodata)
 	Object ovy00_vendor/overlay_00_rodata_02318284.o
@@ -788,6 +790,7 @@ Overlay OVY_0
 	Object lib/NitroWiFi/soc/src/socl_const.o (.data)
 	Object lib/NitroWiFi/soc/src/soc.o (.data)
 	Object ovy00_vendor/overlay_00_data_023188C4.o
+	Object lib/NitroDWC/ac/src/shop_usb.o (.data)
 	Object lib/NitroDWC/account/src/dwc_account.o (.data)
 	Object ovy00_vendor/overlay_00_data_02318BC8.o
 	Object lib/NitroDWC/base/src/dwc_connectinet.o (.data)

@@ -64,7 +64,7 @@ MWCCVER_LIB_OTHER ?= $(MWCCVER_NITROSDK)
 # the alternative; pokeplatinum pins NitroDWC at 2.0/sp2p2 and the bytes agree
 # with pokeplatinum. Flags are unchanged -- vendor's declared c_args already
 # score best, see the same measurement.
-MWCCVER_NITRODWC ?= 2.0/sp2p2
+MWCCVER_NITRODWC ?= 2.0/sp2p3
 MWAS_EXE      = $(TOOLSDIR)/mwccarm/$(MWCCVER)/mwasmarm.exe
 ifneq ($(USE_METROSKREW),0)
   SKREWRAP     := $(abspath $(TOOLSDIR)/metroskrew/bin/skrewrap)

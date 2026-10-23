@@ -106,7 +106,7 @@ _02310F68:
 	cmp r7, r0
 	beq _02311214
 	ldr r0, _02311224 ; =ov00_02328E98
-	ldr r1, _02311228 ; =ov00_0231BF24
+	ldr r1, _02311228 ; =NNMagicData
 	mov r2, #6
 	bl memcmp
 	cmp r0, #0
@@ -283,7 +283,7 @@ _02311214:
 	.align 2, 0
 _02311220: .word ov00_02328E4C
 _02311224: .word ov00_02328E98
-_02311228: .word ov00_0231BF24
+_02311228: .word NNMagicData
 	arm_func_end Think_NN
 
 	arm_func_start NatifyThink
@@ -578,7 +578,7 @@ _02311608: .word ov00_02329098
 	arm_func_start CheckMagic
 CheckMagic: ; 0x0231160C
 	stmdb sp!, {r3, lr}
-	ldr r1, _0231162C ; =ov00_0231BF24
+	ldr r1, _0231162C ; =NNMagicData
 	mov r2, #6
 	bl memcmp
 	cmp r0, #0
@@ -586,7 +586,7 @@ CheckMagic: ; 0x0231160C
 	movne r0, #0
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_0231162C: .word ov00_0231BF24
+_0231162C: .word NNMagicData
 	arm_func_end CheckMagic
 
 	arm_func_start SendPacket
@@ -668,7 +668,7 @@ GetLocalPort_NN: ; 0x023116E8
 SendReportPacket: ; 0x0231171C
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x50
-	ldr r1, _02311858 ; =ov00_0231BF24
+	ldr r1, _02311858 ; =NNMagicData
 	mov r2, #3
 	ldrb sb, [r1]
 	ldrb r8, [r1, #1]
@@ -747,7 +747,7 @@ _02311830:
 	add sp, sp, #0x50
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
 	.align 2, 0
-_02311858: .word ov00_0231BF24
+_02311858: .word NNMagicData
 _0231185C: .word ov00_0231BF18
 _02311860: .word ov00_023290A0
 _02311864: .word ov00_02328804
@@ -808,7 +808,7 @@ _023118E8:
 SendInitPackets: ; 0x02311918
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x5c
-	ldr r2, _02311B80 ; =ov00_0231BF24
+	ldr r2, _02311B80 ; =NNMagicData
 	mov r1, #0
 	ldrb lr, [r2]
 	ldrb ip, [r2, #1]
@@ -965,7 +965,7 @@ _02311B64:
 	add sp, sp, #0x5c
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, pc}
 	.align 2, 0
-_02311B80: .word ov00_0231BF24
+_02311B80: .word NNMagicData
 _02311B84: .word ov00_02328804
 _02311B88: .word ov00_02329098
 _02311B8C: .word 0x00006CFD
@@ -975,7 +975,7 @@ _02311B8C: .word 0x00006CFD
 SendPingPacket: ; 0x02311B90
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x50
-	ldr r1, _02311CAC ; =ov00_0231BF24
+	ldr r1, _02311CAC ; =NNMagicData
 	mov r2, #3
 	ldrb r7, [r1]
 	ldrb r6, [r1, #1]
@@ -1045,7 +1045,7 @@ SendPingPacket: ; 0x02311B90
 	add sp, sp, #0x50
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
-_02311CAC: .word ov00_0231BF24
+_02311CAC: .word NNMagicData
 	arm_func_end SendPingPacket
 
 	arm_func_start CheckNatifyStatus
@@ -1352,7 +1352,7 @@ _02312090:
 	beq _023120E4
 	mov r0, r6
 	mov r2, r8
-	bl NnProcessData
+	bl NNProcessData
 	ldr r0, [sb, #0x10]
 	cmp r0, #4
 	ldrne r0, [sb]
@@ -1527,7 +1527,7 @@ _02312318: .word ov00_02329098
 SendConnectAck: ; 0x0231231C
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x50
-	ldr r2, _023123E4 ; =ov00_0231BF24
+	ldr r2, _023123E4 ; =NNMagicData
 	mov r4, #3
 	ldrb r8, [r2]
 	ldrb r7, [r2, #1]
@@ -1576,7 +1576,7 @@ SendConnectAck: ; 0x0231231C
 	add sp, sp, #0x50
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
-_023123E4: .word ov00_0231BF24
+_023123E4: .word NNMagicData
 	arm_func_end SendConnectAck
 
 	arm_func_start ProcessConnectPacket
@@ -1770,8 +1770,8 @@ _0231264C:
 	ldmia sp!, {r3, r4, pc}
 	arm_func_end ProcessInitPacket
 
-	arm_func_start NnProcessData
-NnProcessData: ; 0x0231268C
+	arm_func_start NNProcessData
+NNProcessData: ; 0x0231268C
 	stmdb sp!, {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x4c
 	mov r6, r0
@@ -1864,5 +1864,5 @@ _02312770:
 	bl ProcessInitPacket
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, r6, r7, pc}
-	arm_func_end NnProcessData
+	arm_func_end NNProcessData
 

@@ -106,8 +106,8 @@ _02315258:
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end SbServerGetStringValueA
 
-	arm_func_start SbServerGetIntValueA
-SbServerGetIntValueA: ; 0x02315264
+	arm_func_start SBServerGetIntValueA
+SBServerGetIntValueA: ; 0x02315264
 	stmdb sp!, {r4, r5, r6, lr}
 	movs r6, r0
 	mov r4, r2
@@ -155,7 +155,7 @@ _023152F0:
 	.align 2, 0
 _02315304: .word ov00_0231D3A4
 _02315308: .word _020AEDB0
-	arm_func_end SbServerGetIntValueA
+	arm_func_end SBServerGetIntValueA
 
 	arm_func_start SBServerGetPublicInetAddress
 SBServerGetPublicInetAddress: ; 0x0231530C

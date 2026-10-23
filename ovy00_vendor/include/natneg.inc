@@ -19,7 +19,7 @@
 .public memcmp
 .public memcpy
 .public ov00_0231BF18
-.public ov00_0231BF24
+.public NNMagicData
 .public ov00_0231BF2C
 .public ov00_0231BF34
 .public ov00_0231BF50

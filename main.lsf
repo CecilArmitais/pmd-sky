@@ -669,7 +669,7 @@ Overlay OVY_0
 	Object lib/NitroDWC/base/src/dwc_main.o (.text)
 	Object lib/NitroDWC/base/src/dwc_login.o (.text)
 	Object lib/NitroDWC/base/src/dwc_friend.o (.text)
-	Object ovy00_vendor/dwc_match.o
+	Object lib/NitroDWC/base/src/dwc_match.o (.text)
 	Object lib/NitroDWC/base/src/dwc_reliable.o (.text)
 	Object lib/NitroDWC/base/src/dwc_transport.o (.text)
 	Object lib/NitroDWC/base/src/dwc_ghttp.o (.text)
@@ -797,7 +797,7 @@ Overlay OVY_0
 	Object lib/NitroDWC/base/src/dwc_main.o (.data)
 	Object lib/NitroDWC/base/src/dwc_login.o (.data)
 	Object lib/NitroDWC/base/src/dwc_friend.o (.data)
-	Object ovy00_vendor/overlay_00_data_0231A1BC.o
+	Object lib/NitroDWC/base/src/dwc_match.o (.data)
 	Object lib/NitroDWC/base/src/dwc_transport.o (.data)
 	Object ovy00_vendor/overlay_00_data_0231A2C4.o
 	Object lib/NitroSDK/wm/src/wm_system.o (.bss)
@@ -829,7 +829,7 @@ Overlay OVY_0
 	Object lib/NitroDWC/base/src/dwc_main.o (.bss)
 	Object lib/NitroDWC/base/src/dwc_login.o (.bss)
 	Object lib/NitroDWC/base/src/dwc_friend.o (.bss)
-	Object ovy00_vendor/overlay_00_bss_02326F48.o
+	Object lib/NitroDWC/base/src/dwc_match.o (.bss)
 	Object lib/NitroDWC/base/src/dwc_reliable.o (.bss)
 	Object lib/NitroDWC/base/src/dwc_transport.o (.bss)
 	Object lib/NitroDWC/base/src/dwc_ghttp.o (.bss)

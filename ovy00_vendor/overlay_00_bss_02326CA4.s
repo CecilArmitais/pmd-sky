@@ -3,9 +3,6 @@
 
 	.bss
 
-	.global ov00_02326C90
-ov00_02326C90:
-	.space 0x14
 	.global ov00_02326CA4
 ov00_02326CA4:
 	.space 0x4

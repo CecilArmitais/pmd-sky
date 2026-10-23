@@ -637,7 +637,7 @@ Overlay OVY_0
 	Object lib/NitroWiFi/wcm/src/aplist.o (.text)
 	Object lib/NitroWiFi/wcm/src/cpsif.o (.text)
 	Object lib/NitroWiFi/wcm/src/util.o (.text)
-	Object ovy00_vendor/dwcac_dwc_ac.o
+	Object lib/NitroDWC/ac/src/dwc_ac.o (.text)
 	Object lib/NitroDWC/ac/src/beacon.o (.text)
 	Object lib/NitroDWC/ac/src/callback.o (.text)
 	Object lib/NitroDWC/ac/src/connect.o (.text)
@@ -823,7 +823,8 @@ Overlay OVY_0
 	Object lib/NitroWiFi/wcm/src/system.o (.bss)
 	Object lib/NitroWiFi/wcm/src/cpsif.o (.bss)
 	Object lib/NitroWiFi/wcm/src/util.o (.bss)
-	Object ovy00_vendor/overlay_00_bss_02326C90.o
+	Object lib/NitroDWC/ac/src/dwc_ac.o (.bss)
+	Object ovy00_vendor/overlay_00_bss_02326CA4.o
 	Object lib/NitroDWC/base/src/dwc_error.o (.bss)
 	Object lib/NitroDWC/base/src/dwc_memfunc.o (.bss)
 	Object lib/NitroDWC/base/src/dwc_connectinet.o (.bss)

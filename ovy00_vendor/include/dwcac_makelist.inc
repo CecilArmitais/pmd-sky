@@ -1,9 +1,0 @@
-#pragma once
-.public DWCi_AC_GetMemPtr
-.public MI_CpuCopy8
-.public MIi_CpuClear32
-.public ov00_02318180
-.public ov00_02318188
-.public ov00_02318190
-.public ov00_02318AF4
-.public strncmp

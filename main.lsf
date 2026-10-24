@@ -703,8 +703,7 @@ Overlay OVY_0
 	Object ovy00_vendor/dwcnhttp_nhttp_token.o
 	Object lib/NitroDWC/gs/src/darray.o
 	Object lib/NitroDWC/gs/src/hashtable.o
-	Object ovy00_vendor/overlay_00_022F4EE0.o
-	Object ovy00_vendor/md5c.o
+	Object lib/NitroDWC/gs/src/md5c.o (.text)
 	Object ovy00_vendor/nonport.o
 	Object ovy00_vendor/overlay_00_022F5AC8.o
 	Object ovy00_vendor/available.o
@@ -782,6 +781,8 @@ Overlay OVY_0
 	Object lib/NitroDWC/bm/src/dwc_bm_init.o (.rodata)
 	Object lib/NitroDWC/bm/src/util_wifiidtool.o (.rodata)
 	Object ovy00_vendor/overlay_00_rodata_02318284.o
+	Object lib/NitroDWC/gs/src/md5c.o (.rodata)
+	Object ovy00_vendor/overlay_00_rodata_02318468.o
 	Object lib/NitroSDK/wm/src/wm_sync.o (.data)
 	Object lib/NitroSDK/mb/src/mb_parent.o (.data)
 	Object lib/NitroSDK/mb/src/mb_fileinfo.o (.data)

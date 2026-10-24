@@ -9,7 +9,7 @@ gti2AllocateBuffer: ; 0x0230D35C
 	mov r4, r1
 	mov r5, r0
 	mov r0, r4
-	bl gsimalloc__cfg
+	bl gsimalloc
 	str r0, [r5]
 	cmp r0, #0
 	moveq r0, #0

@@ -28,18 +28,18 @@ GpiProfilesTableFree: ; 0x023086D0
 	cmp r0, #0
 	beq _02308720
 	ldr r0, [r0, #8]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r4, #8]
 	mov r1, #0
 	str r1, [r0, #8]
 	ldr r0, [r4, #8]
 	ldr r0, [r0, #0xc]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r4, #8]
 	mov r1, #0
 	str r1, [r0, #0xc]
 	ldr r0, [r4, #8]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r4, #8]
 _02308720:
@@ -47,25 +47,25 @@ _02308720:
 	cmp r0, #0
 	beq _023087B8
 	ldr r0, [r0, #8]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r4, #0xc]
 	mov r1, #0
 	str r1, [r0, #8]
 	ldr r0, [r4, #0xc]
 	ldr r0, [r0, #0xc]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r4, #0xc]
 	mov r1, #0
 	str r1, [r0, #0xc]
 	ldr r0, [r4, #0xc]
 	ldr r0, [r0, #0x10]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r4, #0xc]
 	mov r1, #0
 	str r1, [r0, #0x10]
 	ldr r0, [r4, #0xc]
 	ldr r0, [r0, #0x14]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r4, #0xc]
 	mov r1, #0
 	str r1, [r0, #0x14]
@@ -79,18 +79,18 @@ _02308720:
 	str r1, [r0, #0x38]
 _023087A8:
 	ldr r0, [r4, #0xc]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r4, #0xc]
 _023087B8:
 	mov r0, r4
 	bl GpiFreeInfoCache
 	ldr r0, [r4, #0x14]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r4, #0x14]
 	ldr r0, [r4, #0x1c]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r4, #0x1c]
 	ldmia sp!, {r4, pc}
@@ -184,7 +184,7 @@ _023088F8:
 	cmp r2, #0
 	beq _02308974
 	mov r0, #8
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r3, r0
 	bne _02308944
 	ldr r1, _02308998 ; =ov00_0231B904
@@ -327,7 +327,7 @@ _02308B00:
 	cmp r1, #0
 	beq _02308B74
 	mov r0, #8
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r3, r0
 	bne _02308B40
 	ldr r1, _02308B94 ; =ov00_0231B904

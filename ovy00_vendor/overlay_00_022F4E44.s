@@ -18,7 +18,7 @@ _022F4E64:
 	mov r1, r6
 	ldr r0, [r0, r4, lsl #2]
 	mov r2, r5
-	bl ArrayMap_Gsi
+	bl ArrayMapBackwards
 	ldr r0, [r7, #4]
 	add r4, r4, #1
 	cmp r4, r0
@@ -41,7 +41,7 @@ _022F4EAC:
 	mov r1, r6
 	ldr r0, [r0, r4, lsl #2]
 	mov r2, r5
-	bl ArrayMapBackwards_Gsi
+	bl ArrayMapBackwards2
 	cmp r0, #0
 	ldmneia sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, [r7, #4]

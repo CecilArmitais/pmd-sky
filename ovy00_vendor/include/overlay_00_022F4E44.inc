@@ -1,4 +1,4 @@
 #pragma once
-.public ArrayMapBackwards_Gsi
-.public ArrayMap_Gsi
+.public ArrayMapBackwards2
+.public ArrayMapBackwards
 .public ov00_02318454

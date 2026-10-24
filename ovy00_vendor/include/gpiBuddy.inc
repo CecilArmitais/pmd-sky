@@ -4,5 +4,5 @@
 .public GpiRemoveProfile
 .public GpiSendAuthBuddyRequest
 .public gpiSetErrorString
-.public gsifree__cfg
+.public gsifree
 .public ov00_0231AF54

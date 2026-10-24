@@ -193,7 +193,7 @@ BucketConcat: ; 0x0230C024
 	bl strlen
 	add r0, r4, r0
 	add r0, r0, #1
-	bl gsimalloc__cfg
+	bl gsimalloc
 	mov r4, r0
 	mov r1, r5
 	bl strcpy
@@ -204,7 +204,7 @@ BucketConcat: ; 0x0230C024
 	mov r1, r4
 	bl DoSet
 	mov r0, r4
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, r6
 	bl DoGet
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
@@ -333,7 +333,7 @@ _0230C20C:
 	ldr r0, [r5, #0xc]
 	cmp r0, #0
 	beq _0230C224
-	bl gsifree__cfg
+	bl gsifree
 _0230C224:
 	cmp r4, #0
 	moveq r0, #0

@@ -10,8 +10,8 @@
 .public goastrdup
 .public gpiAddCallback
 .public gpiSetErrorString
-.public gsifree__cfg
-.public gsimalloc__cfg
+.public gsifree
+.public gsimalloc
 .public memset
 .public ov00_0231B740
 .public ov00_0231B750

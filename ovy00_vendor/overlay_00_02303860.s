@@ -845,7 +845,7 @@ _023044A0:
 	cmp r1, #0
 	beq _02304540
 	mov r0, #0x20
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r4, r0
 	bne _023044E8
 	ldr r1, _023045B0 ; =ov00_0231B1E8
@@ -959,18 +959,18 @@ GpiDisconnectCleanupProfile: ; 0x02304628
 	cmp r0, #0
 	bne _0230468C
 	ldr r0, [r1, #8]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r5, #8]
 	mov r1, #0
 	str r1, [r0, #8]
 	ldr r0, [r5, #8]
 	ldr r0, [r0, #0xc]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r5, #8]
 	mov r1, #0
 	str r1, [r0, #0xc]
 	ldr r0, [r5, #8]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r5, #8]
 _0230468C:
@@ -981,25 +981,25 @@ _0230468C:
 	cmp r0, #0
 	bne _02304730
 	ldr r0, [r1, #8]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r5, #0xc]
 	mov r1, #0
 	str r1, [r0, #8]
 	ldr r0, [r5, #0xc]
 	ldr r0, [r0, #0xc]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r5, #0xc]
 	mov r1, #0
 	str r1, [r0, #0xc]
 	ldr r0, [r5, #0xc]
 	ldr r0, [r0, #0x10]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r5, #0xc]
 	mov r1, #0
 	str r1, [r0, #0x10]
 	ldr r0, [r5, #0xc]
 	ldr r0, [r0, #0x14]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r5, #0xc]
 	mov r1, #0
 	str r1, [r0, #0x14]
@@ -1013,16 +1013,16 @@ _0230468C:
 	str r1, [r0, #0x38]
 _02304720:
 	ldr r0, [r5, #0xc]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r5, #0xc]
 _02304730:
 	ldr r0, [r5, #0x14]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r5, #0x14]
 	ldr r0, [r5, #0x1c]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r5, #0x1c]
 	str r0, [r5, #0x18]
@@ -1102,23 +1102,23 @@ _02304848:
 	str r0, [r4, #0x1a0]
 _0230485C:
 	ldr r0, [r4, #0x1f8]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r4, #0x1f8]
 	ldr r0, [r4, #0x208]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r4, #0x208]
 	ldr r0, [r4, #0x210]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r4, #0x210]
 	ldr r0, [r4, #0x5e0]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r4, #0x5e0]
 	ldr r0, [r4, #0x5f0]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r4, #0x5f0]
 	ldr r1, [r4, #0x5c4]

@@ -13,8 +13,8 @@
 .public current_time
 .public ghiAppendDataToBuffer
 .public goastrdup
-.public gsifree__cfg
-.public gsimalloc__cfg
+.public gsifree
+.public gsimalloc
 .public memcpy
 .public memmove
 .public ov00_023184AC

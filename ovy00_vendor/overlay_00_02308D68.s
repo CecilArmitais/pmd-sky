@@ -8,15 +8,15 @@ GpiRemoveBuddyStatus: ; 0x02308D68
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0xc]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r4, #0xc]
 	ldr r0, [r4, #8]
-	bl gsifree__cfg
+	bl gsifree
 	mov r1, #0
 	mov r0, r4
 	str r1, [r4, #8]
-	bl gsifree__cfg
+	bl gsifree
 	ldmia sp!, {r4, pc}
 	arm_func_end GpiRemoveBuddyStatus
 
@@ -25,19 +25,19 @@ GpiRemoveBuddyStatusInfo: ; 0x02308D9C
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #8]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r4, #8]
 	ldr r0, [r4, #0xc]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r4, #0xc]
 	ldr r0, [r4, #0x10]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r4, #0x10]
 	ldr r0, [r4, #0x14]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r4, #0x14]
 	ldr r0, [r4, #0x38]
@@ -45,7 +45,7 @@ GpiRemoveBuddyStatusInfo: ; 0x02308D9C
 	mov r1, #0
 	mov r0, r4
 	str r1, [r4, #0x38]
-	bl gsifree__cfg
+	bl gsifree
 	ldmia sp!, {r4, pc}
 	arm_func_end GpiRemoveBuddyStatusInfo
 

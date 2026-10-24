@@ -509,7 +509,7 @@ _022F98D8:
 	mov r4, #0x1b4
 _022F9918:
 	mov r0, r4
-	bl gsimalloc__cfg
+	bl gsimalloc
 	ldr r1, [r8, #0xc]
 	str r0, [r1, r7, lsl #2]
 	ldr r0, [r8, #0xc]
@@ -523,7 +523,7 @@ _022F9918:
 _022F9948:
 	ldr r0, [r4, #0xc]
 	ldr r0, [r0, r7, lsl #2]
-	bl gsifree__cfg
+	bl gsifree
 	sub r7, r7, #1
 	cmp r7, r6
 	bge _022F9948
@@ -684,17 +684,17 @@ ghiFreeConnection: ; 0x022F9B40
 	ldmgeia sp!, {r4, pc}
 	bl ghiLock
 	ldr r0, [r4, #0x14]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r4, #0x18]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r4, #0x24]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r4, #0x2c]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r4, #0x12c]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r4, #0x188]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r4, #0x4c]
 	mvn r1, #0
 	cmp r0, r1

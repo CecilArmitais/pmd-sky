@@ -1,2 +1,2 @@
 #pragma once
-.public gsimalloc__cfg
+.public gsimalloc

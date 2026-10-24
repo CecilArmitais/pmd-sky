@@ -7,8 +7,8 @@
 .public _dsub
 .public _s32_div_f
 .public goastrdup
-.public gsifree__cfg
-.public gsimalloc__cfg
+.public gsifree
+.public gsimalloc
 .public ov00_023289D8
 .public ov00_023289DC
 .public ov00_023289E0

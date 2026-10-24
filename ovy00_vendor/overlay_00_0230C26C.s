@@ -42,7 +42,7 @@ _0230C2C8:
 	ldr r0, [r0, #0x28]
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, _0230C308 ; =ov00_023289E8
 	mov r1, #0
 	str r1, [r0, #0x28]

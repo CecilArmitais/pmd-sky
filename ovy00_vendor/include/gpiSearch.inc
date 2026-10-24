@@ -11,7 +11,7 @@
 .public gpiProcess
 .public gpiSetError
 .public gpiSetErrorString
-.public gsimalloc__cfg
+.public gsimalloc
 .public memset
 .public ov00_0231B91C
 .public ov00_0231B95C

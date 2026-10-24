@@ -321,7 +321,7 @@ _023036C0:
 	add r0, r4, #0x144
 	bl _strlwr
 	mov r0, #0x308
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r4, r0
 	bne _02303740
 	ldr r1, _0230385C ; =ov00_0231B1E8

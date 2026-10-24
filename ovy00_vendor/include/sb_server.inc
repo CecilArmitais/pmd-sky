@@ -13,8 +13,8 @@
 .public _msl_strnicmp__0208E248
 .public _u32_div_f
 .public atoi
-.public gsifree__cfg
-.public gsimalloc__cfg
+.public gsifree
+.public gsimalloc
 .public ov00_02318768
 .public ov00_0231D3A0
 .public ov00_0231D3A4

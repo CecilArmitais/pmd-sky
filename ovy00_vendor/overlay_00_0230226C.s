@@ -78,7 +78,7 @@ _02302358:
 	beq _023023F4
 	ldr r0, [r1, #8]
 	ldr r5, [r1]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [sp]
 	mov r1, #0
 	ldr r0, [r0, #8]
@@ -86,14 +86,14 @@ _02302358:
 	ldr r0, [sp]
 	ldr r0, [r0, #8]
 	ldr r0, [r0, #0xc]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [sp]
 	mov r1, #0
 	ldr r0, [r0, #8]
 	str r1, [r0, #0xc]
 	ldr r0, [sp]
 	ldr r0, [r0, #8]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [sp]
 	mov r1, #0
 	str r1, [r0, #8]
@@ -119,7 +119,7 @@ _023023F4:
 	beq _023024F8
 	ldr r0, [r1, #8]
 	ldr r5, [r1]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [sp]
 	mov r1, #0
 	ldr r0, [r0, #0xc]
@@ -127,7 +127,7 @@ _023023F4:
 	ldr r0, [sp]
 	ldr r0, [r0, #0xc]
 	ldr r0, [r0, #0xc]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [sp]
 	mov r1, #0
 	ldr r0, [r0, #0xc]
@@ -135,7 +135,7 @@ _023023F4:
 	ldr r0, [sp]
 	ldr r0, [r0, #0xc]
 	ldr r0, [r0, #0x10]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [sp]
 	mov r1, #0
 	ldr r0, [r0, #0xc]
@@ -143,14 +143,14 @@ _023023F4:
 	ldr r0, [sp]
 	ldr r0, [r0, #0xc]
 	ldr r0, [r0, #0x14]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [sp]
 	mov r1, #0
 	ldr r0, [r0, #0xc]
 	str r1, [r0, #0x14]
 	ldr r0, [sp]
 	ldr r0, [r0, #0xc]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [sp]
 	mov r1, #0
 	str r1, [r0, #0xc]

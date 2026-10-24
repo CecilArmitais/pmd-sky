@@ -14,24 +14,24 @@ GhiRedirectConnection: ; 0x022F9D48
 	beq _022F9D78
 	bl GsiCancelResolvingHostname
 	ldr r0, [r4, #0x1b0]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r4, #0x1b0]
 _022F9D78:
 	ldr r0, [r4, #0x14]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r1, [r4, #0x12c]
 	mov r0, #0
 	str r1, [r4, #0x14]
 	str r0, [r4, #0x12c]
 	ldr r0, [r4, #0x18]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r4, #0x18]
 	str r0, [r4, #0x1c]
 	strh r0, [r4, #0x20]
 	ldr r0, [r4, #0x24]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r4, #0x24]
 	ldr r0, [r4, #0x4c]
@@ -102,7 +102,7 @@ ghiCleanupConnections: ; 0x022F9E70
 _022F9EA0:
 	ldr r0, [r4, #0xc]
 	ldr r0, [r0, r5, lsl #2]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r4]
 	add r5, r5, #1
 	cmp r5, r0
@@ -110,7 +110,7 @@ _022F9EA0:
 _022F9EBC:
 	ldr r0, _022F9EE0 ; =ov00_023289B0
 	ldr r0, [r0, #0xc]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, _022F9EE0 ; =ov00_023289B0
 	mov r1, #0
 	str r1, [r0, #0xc]
@@ -661,7 +661,7 @@ GhttpEncryptorSslInitFunc: ; 0x022FA6A8
 	movlo r0, #2
 	ldmloia sp!, {r4, r5, r6, r7, r8, sb, pc}
 	ldr r0, _022FA8A8 ; =0x00000704
-	bl gsimalloc__cfg
+	bl gsimalloc
 	cmp r0, #0
 	str r0, [r5]
 	addeq sp, sp, #0x34
@@ -792,7 +792,7 @@ GhttpEncryptorSslCleanupFunc: ; 0x022FA8B0
 	ldr r0, [r4]
 	cmp r0, #0
 	beq _022FA8D4
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r4]
 _022FA8D4:

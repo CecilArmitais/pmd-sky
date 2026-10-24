@@ -13,7 +13,7 @@ GpiStartProfileSearch: ; 0x02308E40
 	mov r6, r0
 	add r0, r1, #1
 	str r1, [r4, #0xc]
-	bl gsimalloc__cfg
+	bl gsimalloc
 	str r0, [r4, #8]
 	cmp r0, #0
 	bne _02308E88
@@ -139,7 +139,7 @@ GpiInitSearchData: ; 0x0230901C
 	mov r0, #0x154
 	mov r6, r1
 	mov r5, r2
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r4, r0
 	bne _02309050
 	ldr r1, _023090C8 ; =ov00_0231B95C
@@ -164,7 +164,7 @@ _02309050:
 	str r0, [r4, #0x24]
 	add r0, r1, #1
 	str r1, [r4, #0x1c]
-	bl gsimalloc__cfg
+	bl gsimalloc
 	str r0, [r4, #0x18]
 	cmp r0, #0
 	bne _023090B4

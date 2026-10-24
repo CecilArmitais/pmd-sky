@@ -5,7 +5,7 @@
 .public ArrayLength
 .public ArrayNew
 .public ArrayNth
-.public ArrayReplaceAt_Gsi
+.public ArrayReplaceAt
 .public ArraySearch
-.public gsifree__cfg
-.public gsimalloc__cfg
+.public gsifree
+.public gsimalloc

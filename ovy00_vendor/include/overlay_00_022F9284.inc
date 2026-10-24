@@ -14,8 +14,8 @@
 .public current_time
 .public ghiAppendDataToBuffer
 .public ghiFreePost
-.public gsifree__cfg
-.public gsimalloc__cfg
+.public gsifree
+.public gsimalloc
 .public gsirealloc
 .public memcpy
 .public memmove

@@ -30,8 +30,8 @@
 .public gpiSetError
 .public gpiSetErrorString
 .public gpiValueForKey
-.public gsifree__cfg
-.public gsimalloc__cfg
+.public gsifree
+.public gsimalloc
 .public gsirealloc
 .public memcpy
 .public memmove

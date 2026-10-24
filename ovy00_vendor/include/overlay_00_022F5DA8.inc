@@ -5,7 +5,7 @@
 .public ArrayLength
 .public ArrayNew
 .public ArrayNth
-.public ArrayRemoveAt_Gsi
+.public ArrayRemoveAt
 .public ArraySearch
 .public CanReceiveOnSocket
 .public gt2CreateSocket
@@ -19,8 +19,8 @@
 .public closesocket
 .public current_time
 .public current_time_hires_gsi
-.public gsifree__cfg
-.public gsimalloc__cfg
+.public gsifree
+.public gsimalloc
 .public gsirealloc
 .public gt2Accept
 .public gt2AddressToString

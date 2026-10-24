@@ -58,7 +58,7 @@ _023084FC:
 	cmp r0, #0
 	bne _02308560
 	mov r0, r6
-	bl gsifree__cfg
+	bl gsifree
 	ldr r1, _02308598 ; =ov00_0231B838
 	mov r0, r4
 	bl gpiSetErrorString
@@ -173,7 +173,7 @@ _02308698:
 	str r0, [r3, #0xc]
 _023086A0:
 	mov r0, r1
-	bl gsifree__cfg
+	bl gsifree
 	ldmia sp!, {r3, pc}
 	arm_func_end GpiPeerRemoveOp
 

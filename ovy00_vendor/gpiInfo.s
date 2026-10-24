@@ -729,7 +729,7 @@ _0230538C:
 	beq _023053BC
 	ldr r0, [sp, #0x10]
 	ldr r0, [r0, #0x1c]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r1, [sp, #0x10]
 	mov r2, #0
 	add r0, sp, #0xec
@@ -753,7 +753,7 @@ _023053D8:
 	cmp r1, #0
 	beq _02305454
 	mov r0, #0x204
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r4, r0
 	bne _02305418
 	ldr r1, _023054E8 ; =ov00_0231B5A4
@@ -1888,7 +1888,7 @@ GpiGetInfo: ; 0x023063A4
 	cmpne r0, #0
 	beq _023064C4
 	mov r0, #0x204
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r4, r0
 	bne _02306434
 	ldr r1, _02306544 ; =ov00_0231B5A4
@@ -1986,7 +1986,7 @@ GpiSetInfoCache: ; 0x02306548
 	mov r0, r5
 	bl GpiFreeInfoCache
 	mov r0, #0xf0
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r6, r0
 	str r0, [r5, #0x10]
 	beq _0230660C

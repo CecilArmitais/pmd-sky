@@ -26,10 +26,10 @@ TableNew2: ; 0x022F4BBC
 	mov r8, r2
 	mov r7, r3
 	ldr r6, [sp, #0x24]
-	bl gsimalloc__cfg
+	bl gsimalloc
 	mov r4, r0
 	mov r0, sb, lsl #2
-	bl gsimalloc__cfg
+	bl gsimalloc
 	str r0, [r4]
 	cmp sb, #0
 	mov r5, #0
@@ -73,9 +73,9 @@ _022F4C54:
 	blt _022F4C54
 _022F4C70:
 	ldr r0, [r5]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, r5
-	bl gsifree__cfg
+	bl gsifree
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end TableFree
 
@@ -136,7 +136,7 @@ TableEnter: ; 0x022F4CD0
 	ldmia sp!, {r3, r4, r5, r6, pc}
 _022F4D40:
 	ldr r0, [r0, r4, lsl #2]
-	bl ArrayReplaceAt_Gsi
+	bl ArrayReplaceAt
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, r5, r6, pc}
 	arm_func_end TableEnter

@@ -4,8 +4,8 @@
 .public ArrayLength
 .public ArrayNth
 .public current_time
-.public gsifree__cfg
-.public gsimalloc__cfg
+.public gsifree
+.public gsimalloc
 .public gt2StringToAddress
 .public gti2CloseSocket
 .public Gti2CreateSocket

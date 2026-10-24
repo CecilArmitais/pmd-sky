@@ -35,8 +35,8 @@
 .public gpiReadMessageFromBuffer
 .public gpiSetErrorString
 .public gpiValueForKey
-.public gsifree__cfg
-.public gsimalloc__cfg
+.public gsifree
+.public gsimalloc
 .public ov00_0231B798
 .public ov00_0231B7B4
 .public ov00_0231B7BC

@@ -57,8 +57,8 @@
 .public closesocket
 .public current_time
 .public goastrdup
-.public gsifree__cfg
-.public gsimalloc__cfg
+.public gsifree
+.public gsimalloc
 .public inet_addr
 .public memcmp
 .public memcpy

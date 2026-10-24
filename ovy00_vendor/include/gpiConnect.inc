@@ -21,7 +21,7 @@
 .public gpiReset
 .public gpiSetError
 .public gpiSetErrorString
-.public gsimalloc__cfg
+.public gsimalloc
 .public inet_addr
 .public memset
 .public ov00_0231B03C

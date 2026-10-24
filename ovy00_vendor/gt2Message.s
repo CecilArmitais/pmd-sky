@@ -363,7 +363,7 @@ _0230E8D4:
 	ldr r0, [r5, #0x38]
 	cmp r0, #0
 	beq _0230E91C
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r5, #0x38]
 _0230E91C:

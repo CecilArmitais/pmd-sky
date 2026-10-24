@@ -8,8 +8,8 @@
 .public closesocket
 .public current_time
 .public getlocalhost
-.public gsifree__cfg
-.public gsimalloc__cfg
+.public gsifree
+.public gsimalloc
 .public inet_addr
 .public memcpy
 .public memset

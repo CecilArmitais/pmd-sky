@@ -111,7 +111,7 @@ GpiInitialize: ; 0x022FFC5C
 	mov r6, r1
 	mov r5, r2
 	mov r4, r3
-	bl gsimalloc__cfg
+	bl gsimalloc
 	str r0, [sp]
 	cmp r0, #0
 	moveq r0, #1
@@ -144,7 +144,7 @@ GpiInitialize: ; 0x022FFC5C
 	cmp r0, #0
 	bne _022FFD14
 	ldr r0, [sp]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [sp]
 	mov r0, #1
@@ -209,7 +209,7 @@ _022FFDCC:
 	ldr r0, [r4, #0x5c8]
 	bl TableFree
 	mov r0, r4
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r5]
 	ldmia sp!, {r3, r4, r5, pc}
@@ -252,7 +252,7 @@ gpiReset: ; 0x022FFE10
 	str r2, [r0, #0x1fc]
 	ldr r0, [sp]
 	ldr r0, [r0, #0x1f8]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [sp]
 	mov r1, #0
 	str r1, [r0, #0x1f8]
@@ -262,7 +262,7 @@ gpiReset: ; 0x022FFE10
 	str r1, [r0, #0x20c]
 	ldr r0, [sp]
 	ldr r0, [r0, #0x208]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [sp]
 	mov r1, #0
 	str r1, [r0, #0x208]
@@ -276,7 +276,7 @@ gpiReset: ; 0x022FFE10
 	str r1, [r0, #0x214]
 	ldr r0, [sp]
 	ldr r0, [r0, #0x210]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [sp]
 	mov r1, #0
 	str r1, [r0, #0x210]
@@ -290,7 +290,7 @@ gpiReset: ; 0x022FFE10
 	str r1, [r0, #0x5e4]
 	ldr r0, [sp]
 	ldr r0, [r0, #0x5e0]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [sp]
 	mov r1, #0
 	str r1, [r0, #0x5e0]
@@ -304,7 +304,7 @@ gpiReset: ; 0x022FFE10
 	str r1, [r0, #0x5f4]
 	ldr r0, [sp]
 	ldr r0, [r0, #0x5f0]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [sp]
 	mov r2, #0
 	str r2, [r0, #0x5f0]

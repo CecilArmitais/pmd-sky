@@ -213,7 +213,7 @@ ghttpCleanup: ; 0x022FBF9C
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _022FBFDC
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, _022FBFF4 ; =ov00_023289AC
 	mov r1, #0
 	str r1, [r0]

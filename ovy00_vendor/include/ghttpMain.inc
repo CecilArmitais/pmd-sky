@@ -26,7 +26,7 @@
 .public ghiRequestToConnection
 .public ghiUnlock
 .public goastrdup
-.public gsifree__cfg
+.public gsifree
 .public msleep
 .public ov00_0231A7F0
 .public ov00_0231A7F4

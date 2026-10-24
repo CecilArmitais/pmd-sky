@@ -5,7 +5,7 @@
 .public gpiRemoveOperation
 .public gpiSetError
 .public gpiSetErrorString
-.public gsimalloc__cfg
+.public gsimalloc
 .public ov00_0231BD20
 .public ov00_0231BD28
 .public ov00_0231BD58

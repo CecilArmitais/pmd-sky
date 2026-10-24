@@ -24,11 +24,11 @@ _023150B0: .word strcasecmp
 
 	arm_func_start RefStringFree
 RefStringFree: ; 0x023150B4
-	ldr ip, _023150C0 ; =gsifree__cfg
+	ldr ip, _023150C0 ; =gsifree
 	ldr r0, [r0]
 	bx ip
 	.align 2, 0
-_023150C0: .word gsifree__cfg
+_023150C0: .word gsifree
 	arm_func_end RefStringFree
 
 	arm_func_start SBRefStrHash

@@ -15,8 +15,8 @@ gsiMemoryCallbacksSet: ; 0x022F5AC8
 _022F5AE0: .word ov00_02328788
 	arm_func_end gsiMemoryCallbacksSet
 
-	arm_func_start gsimalloc__cfg
-gsimalloc__cfg: ; 0x022F5AE4
+	arm_func_start gsimalloc
+gsimalloc: ; 0x022F5AE4
 	stmdb sp!, {r3, lr}
 	ldr r1, _022F5AF8 ; =ov00_02328788
 	ldr r1, [r1, #8]
@@ -24,7 +24,7 @@ gsimalloc__cfg: ; 0x022F5AE4
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022F5AF8: .word ov00_02328788
-	arm_func_end gsimalloc__cfg
+	arm_func_end gsimalloc
 
 	arm_func_start gsirealloc
 gsirealloc: ; 0x022F5AFC
@@ -37,8 +37,8 @@ gsirealloc: ; 0x022F5AFC
 _022F5B10: .word ov00_02328788
 	arm_func_end gsirealloc
 
-	arm_func_start gsifree__cfg
-gsifree__cfg: ; 0x022F5B14
+	arm_func_start gsifree
+gsifree: ; 0x022F5B14
 	stmdb sp!, {r3, lr}
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
@@ -48,5 +48,5 @@ gsifree__cfg: ; 0x022F5B14
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022F5B30: .word ov00_02328788
-	arm_func_end gsifree__cfg
+	arm_func_end gsifree
 

@@ -11,7 +11,7 @@ gpiAddCallback: ; 0x02302E74
 	mov r0, #0x18
 	mov r5, r3
 	ldr r4, [r6]
-	bl gsimalloc__cfg
+	bl gsimalloc
 	cmp r0, #0
 	bne _02302EB4
 	ldr r1, _02302F14 ; =ov00_0231B02C
@@ -64,7 +64,7 @@ GpiCallCallback: ; 0x02302F18
 	bne _02302F5C
 	ldr r0, [r4, #8]
 	ldr r0, [r0, #8]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r4, #8]
 	mov r1, #0
 	str r1, [r0, #8]
@@ -74,7 +74,7 @@ _02302F5C:
 	bne _02302F80
 	ldr r0, [r4, #8]
 	ldr r0, [r0, #8]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r4, #8]
 	mov r1, #0
 	str r1, [r0, #8]
@@ -92,12 +92,12 @@ _02302F80:
 _02302FA4:
 	ldr r0, [r7, #0x3c]
 	ldr r0, [r0, r6, lsl #2]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r7, #0x3c]
 	str r5, [r0, r6, lsl #2]
 	ldr r0, [r7, #0x40]
 	ldr r0, [r0, r6, lsl #2]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r7, #0x40]
 	str r8, [r0, r6, lsl #2]
 	ldr r0, [r7, #0x38]
@@ -106,11 +106,11 @@ _02302FA4:
 	blt _02302FA4
 _02302FDC:
 	ldr r0, [r7, #0x3c]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r7, #0x3c]
 	ldr r0, [r7, #0x40]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r7, #0x40]
 	b _02303194
@@ -119,7 +119,7 @@ _02303000:
 	bne _02303020
 	ldr r5, [r4, #8]
 	ldr r0, [r5, #0xc]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r5, #0xc]
 	b _02303194
@@ -130,7 +130,7 @@ _02303020:
 	ldr r0, [r5, #0x10]
 	cmp r0, #0
 	beq _02303194
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r5, #0x10]
 	b _02303194
@@ -141,7 +141,7 @@ _02303048:
 	ldr r0, [r5, #8]
 	cmp r0, #0
 	beq _02303194
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r5, #8]
 	b _02303194
@@ -157,7 +157,7 @@ _02303070:
 _02303090:
 	ldr r0, [r6, #8]
 	ldr r0, [r0, r5, lsl #2]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r6, #8]
 	str r7, [r0, r5, lsl #2]
 	ldr r0, [r6, #4]
@@ -166,7 +166,7 @@ _02303090:
 	blt _02303090
 _023030B4:
 	ldr r0, [r6, #8]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r6, #8]
 	b _02303194
@@ -186,7 +186,7 @@ _023030E8:
 	ldr r0, [r5, #8]
 	cmp r0, #0
 	beq _02303194
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r5, #8]
 	b _02303194
@@ -205,12 +205,12 @@ _02303110:
 _0230313C:
 	ldr r0, [r6, #4]
 	ldr r0, [r0, r7, lsl #2]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r6, #4]
 	str r5, [r0, r7, lsl #2]
 	ldr r0, [r6, #8]
 	ldr r0, [r0, r7, lsl #2]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r6, #8]
 	str r8, [r0, r7, lsl #2]
 	ldr r0, [r6, #0xc]
@@ -219,20 +219,20 @@ _0230313C:
 	blt _0230313C
 _02303174:
 	ldr r0, [r6, #4]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r6, #4]
 	ldr r0, [r6, #8]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r6, #8]
 _02303194:
 	ldr r0, [r4, #8]
-	bl gsifree__cfg
+	bl gsifree
 	mov r1, #0
 	mov r0, r4
 	str r1, [r4, #8]
-	bl gsifree__cfg
+	bl gsifree
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	arm_func_end GpiCallCallback
 

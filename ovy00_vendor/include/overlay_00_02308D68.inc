@@ -1,3 +1,3 @@
 #pragma once
 .public ArrayFree
-.public gsifree__cfg
+.public gsifree

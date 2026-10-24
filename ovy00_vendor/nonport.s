@@ -444,7 +444,7 @@ GsiStartResolvingHostname: ; 0x022F54AC
 	mvneq r0, #0
 	ldmeqia sp!, {r3, r4, r5, pc}
 	mov r0, #8
-	bl gsimalloc__cfg
+	bl gsimalloc
 	cmp r0, #0
 	mvneq r0, #0
 	ldmeqia sp!, {r3, r4, r5, pc}
@@ -459,17 +459,17 @@ GsiStartResolvingHostname: ; 0x022F54AC
 
 	arm_func_start GsiCancelResolvingHostname
 GsiCancelResolvingHostname: ; 0x022F54F4
-	ldr ip, _022F54FC ; =gsifree__cfg
+	ldr ip, _022F54FC ; =gsifree
 	bx ip
 	.align 2, 0
-_022F54FC: .word gsifree__cfg
+_022F54FC: .word gsifree
 	arm_func_end GsiCancelResolvingHostname
 
 	arm_func_start GsiGetResolvedIP
 GsiGetResolvedIP: ; 0x022F5500
 	stmdb sp!, {r4, lr}
 	ldr r4, [r0, #4]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, r4
 	ldmia sp!, {r4, pc}
 	arm_func_end GsiGetResolvedIP
@@ -482,7 +482,7 @@ goastrdup: ; 0x022F5514
 	ldmeqia sp!, {r3, r4, r5, pc}
 	bl strlen
 	add r0, r0, #1
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r4, r0
 	beq _022F5540
 	mov r1, r5

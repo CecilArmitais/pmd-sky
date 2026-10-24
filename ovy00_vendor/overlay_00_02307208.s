@@ -181,7 +181,7 @@ _02307454:
 	beq _02307490
 	ldr r0, [sp, #0xc]
 	ldr r0, [r0, #0x1c]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [sp, #0xc]
 	mov r1, #0
 	str r1, [r0, #0x1c]
@@ -628,7 +628,7 @@ _02307A98:
 	cmp r1, #0
 	beq _02307C2C
 	mov r0, #0xc
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r8, r0
 	bne _02307AD8
 	ldr r1, _02307C70 ; =ov00_0231B838
@@ -663,7 +663,7 @@ _02307B1C:
 	cmp r1, #0
 	beq _02307C2C
 	mov r0, #0xc
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r8, r0
 	bne _02307B5C
 	ldr r1, _02307C70 ; =ov00_0231B838
@@ -781,7 +781,7 @@ _02307CA4:
 	cmp r0, #0x68
 	bne _02307D18
 	mov r0, r5
-	bl gsimalloc__cfg
+	bl gsimalloc
 	ldmib r6, {r1, r2}
 	mov r3, r0
 	str r4, [r3, #4]
@@ -854,11 +854,11 @@ GpiDestroyPeer: ; 0x02307DBC
 	stmdb sp!, {r4, lr}
 	mov r4, r1
 	ldr r0, [r4, #0x1c]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r4, #0x1c]
 	ldr r0, [r4, #0x2c]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r4, #0x2c]
 	ldr r0, [r4, #0x3c]
@@ -869,7 +869,7 @@ GpiDestroyPeer: ; 0x02307DBC
 	str r0, [r4, #0x3c]
 _02307DFC:
 	mov r0, r4
-	bl gsifree__cfg
+	bl gsifree
 	ldmia sp!, {r4, pc}
 	arm_func_end GpiDestroyPeer
 

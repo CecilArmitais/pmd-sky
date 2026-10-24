@@ -3,7 +3,7 @@
 .public GpiGetPeerByAddr
 .public gpiCallErrorCallback
 .public gpiSetErrorString
-.public gsifree__cfg
+.public gsifree
 .public gsirealloc
 .public memcpy
 .public ov00_0231B838

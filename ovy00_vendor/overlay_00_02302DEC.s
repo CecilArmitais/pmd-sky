@@ -22,7 +22,7 @@ gpiCallErrorCallback: ; 0x02302DEC
 	addeq sp, sp, #0x10
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, #0x10
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r3, r0
 	beq _02302E4C
 	str r7, [r3]

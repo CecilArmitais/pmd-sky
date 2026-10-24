@@ -909,7 +909,7 @@ _0230A0B0:
 	ldmneia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _0230A130:
 	ldr r0, [sp, #0x98]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [sp, #0x98]
 	b _0230B460
@@ -1008,7 +1008,7 @@ _0230A214:
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _0230A2B0:
 	mov r0, #0x3c
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r4, r0
 	bne _0230A2DC
 	ldr r1, _0230A1F0 ; =ov00_0231B95C
@@ -1055,7 +1055,7 @@ _0230A340:
 	cmp r1, #0
 	beq _0230B460
 	mov r0, #0x44
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r8, r0
 	bne _0230A390
 	ldr r1, _0230A1F0 ; =ov00_0231B95C
@@ -1145,7 +1145,7 @@ _0230A444:
 _0230A4B8:
 	str r0, [r8, #0x3c]
 	mov r0, #0x1f
-	bl gsimalloc__cfg
+	bl gsimalloc
 	cmp r0, #0
 	bne _0230A4E8
 	ldr r1, _0230A1F0 ; =ov00_0231B95C
@@ -1193,7 +1193,7 @@ _0230A51C:
 _0230A56C:
 	str r0, [r8, #0x40]
 	mov r0, #0x15
-	bl gsimalloc__cfg
+	bl gsimalloc
 	cmp r0, #0
 	bne _0230A59C
 	ldr r1, _0230A1F0 ; =ov00_0231B95C
@@ -1263,7 +1263,7 @@ _0230A654:
 	cmp r1, #0
 	beq _0230B460
 	mov r0, #0x10
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs fp, r0
 	bne _0230A6A4
 	ldr r1, _0230A1F0 ; =ov00_0231B95C
@@ -1505,7 +1505,7 @@ _0230A9F4:
 	mov r5, r0
 _0230AA00:
 	mov r0, #8
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r3, r0
 	bne _0230AA2C
 	ldr r1, _0230A1F0 ; =ov00_0231B95C
@@ -1606,7 +1606,7 @@ _0230AB70:
 	mov r5, r0
 _0230AB7C:
 	mov r0, #8
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r3, r0
 	bne _0230ABA8
 	ldr r1, _0230A1F0 ; =ov00_0231B95C
@@ -1642,7 +1642,7 @@ _0230ABE0:
 	cmp r1, #0
 	beq _0230B460
 	mov r0, #0xc
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs fp, r0
 	bne _0230AC30
 	ldr r1, _0230A1F0 ; =ov00_0231B95C
@@ -1875,7 +1875,7 @@ _0230AF48:
 	cmp r1, #0
 	beq _0230B460
 	mov r0, #0xc
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs fp, r0
 	bne _0230AF98
 	ldr r1, _0230A1F0 ; =ov00_0231B95C
@@ -2070,7 +2070,7 @@ _0230B220:
 	beq _0230B460
 	mov r0, #0xc
 	mov r7, #0
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r8, r0
 	bne _0230B274
 	ldr r1, _0230B4D0 ; =ov00_0231B95C
@@ -2120,7 +2120,7 @@ _0230B2FC:
 	bl atoi
 	str r0, [r8, #4]
 	mov r0, r0, lsl #2
-	bl gsimalloc__cfg
+	bl gsimalloc
 	str r0, [r8, #8]
 	cmp r0, #0
 	bne _0230B338
@@ -2154,7 +2154,7 @@ _0230B34C:
 	cmp r0, #0
 	bne _0230B3D8
 	mov r0, #0x15
-	bl gsimalloc__cfg
+	bl gsimalloc
 	ldr r1, [r8, #8]
 	str r0, [r1, r7, lsl #2]
 	ldr r0, [r8, #8]
@@ -2260,7 +2260,7 @@ GpiProcessSearches: ; 0x0230B4E8
 	cmp r0, #0
 	ble _0230B5F4
 	mov r0, r0, lsl #2
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r4, r0
 	bne _0230B528
 	ldr r1, _0230B5FC ; =ov00_0231B95C
@@ -2327,7 +2327,7 @@ _0230B5E0:
 	blt _0230B5BC
 _0230B5EC:
 	mov r0, r4
-	bl gsifree__cfg
+	bl gsifree
 _0230B5F4:
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}

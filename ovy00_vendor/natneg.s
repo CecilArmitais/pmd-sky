@@ -546,7 +546,7 @@ _0231159C:
 	ldr r0, _023115DC ; =ov00_02329098
 	mov r1, r5
 	ldr r0, [r0]
-	bl ArrayRemoveAt_Gsi
+	bl ArrayRemoveAt
 	ldmia sp!, {r4, r5, r6, pc}
 _023115C4:
 	ldr r0, [r4]

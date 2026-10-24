@@ -615,7 +615,7 @@ gti2StartConnectionAttempt: ; 0x0230DBB8
 	ldr r0, [sp, #0x38]
 	cmp r0, #0
 	ble _0230DC18
-	bl gsimalloc__cfg
+	bl gsimalloc
 	cmp r0, #0
 	str r0, [r5, #0x38]
 	addeq sp, sp, #0x20
@@ -935,17 +935,17 @@ gti2ConnectionCleanup: ; 0x0230DFF0
 	ldr r0, [r4, #0x38]
 	cmp r0, #0
 	beq _0230E008
-	bl gsifree__cfg
+	bl gsifree
 _0230E008:
 	ldr r0, [r4, #0x44]
 	cmp r0, #0
 	beq _0230E018
-	bl gsifree__cfg
+	bl gsifree
 _0230E018:
 	ldr r0, [r4, #0x50]
 	cmp r0, #0
 	beq _0230E028
-	bl gsifree__cfg
+	bl gsifree
 _0230E028:
 	ldr r0, [r4, #0x5c]
 	cmp r0, #0
@@ -968,7 +968,7 @@ _0230E058:
 	bl ArrayFree
 _0230E068:
 	mov r0, r4
-	bl gsifree__cfg
+	bl gsifree
 	ldmia sp!, {r4, pc}
 	arm_func_end gti2ConnectionCleanup
 

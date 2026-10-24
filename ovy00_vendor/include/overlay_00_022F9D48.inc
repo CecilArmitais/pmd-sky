@@ -22,8 +22,8 @@
 .public ghiAppendDataToBuffer
 .public ghiFreeConnection
 .public ghiRequestToConnection
-.public gsifree__cfg
-.public gsimalloc__cfg
+.public gsifree
+.public gsimalloc
 .public memcmp
 .public memcpy
 .public memset

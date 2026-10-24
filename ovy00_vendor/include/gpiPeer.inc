@@ -17,8 +17,8 @@
 .public gpiSendOrBufferStringLen
 .public gpiSetError
 .public gpiSetErrorString
-.public gsifree__cfg
-.public gsimalloc__cfg
+.public gsifree
+.public gsimalloc
 .public memset
 .public ov00_0231B798
 .public ov00_0231B84C

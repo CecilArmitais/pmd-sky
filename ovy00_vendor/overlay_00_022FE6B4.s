@@ -161,7 +161,7 @@ GhiDoReceivingHeaders: ; 0x022FE8B8
 	mov sl, r0
 	mov r0, #0x1000
 	mov r7, #1
-	bl gsimalloc__cfg
+	bl gsimalloc
 	str r0, [sp, #4]
 	cmp r0, #0
 	bne _022FE8F0
@@ -372,7 +372,7 @@ _022FEB8C:
 	bl strlen
 	add r1, r5, #0xe
 	add r0, r1, r0
-	bl gsimalloc__cfg
+	bl gsimalloc
 	str r0, [sl, #0x12c]
 	cmp r0, #0
 	moveq r0, #1
@@ -506,7 +506,7 @@ _022FED7C:
 	str r0, [sl, #0x50]
 _022FEDA0:
 	ldr r0, [sp, #4]
-	bl gsifree__cfg
+	bl gsifree
 	add sp, sp, #0x18
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
@@ -530,7 +530,7 @@ GhiDoReceivingFile: ; 0x022FEDD8
 	mov r7, r0
 	mov r0, #0x2000
 	mov r8, #0
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r6, r0
 	bne _022FEE0C
 	mov r0, #1
@@ -614,7 +614,7 @@ _022FEF04:
 	blo _022FEE18
 _022FEF1C:
 	mov r0, r6
-	bl gsifree__cfg
+	bl gsifree
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	arm_func_end GhiDoReceivingFile
 

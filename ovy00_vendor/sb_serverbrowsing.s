@@ -12,7 +12,7 @@ ServerBrowserFree: ; 0x02315AD8
 	mov r0, r4
 	bl SBEngineCleanup
 	mov r0, r4
-	bl gsifree__cfg
+	bl gsifree
 	ldmia sp!, {r4, pc}
 	arm_func_end ServerBrowserFree
 

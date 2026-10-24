@@ -33,7 +33,7 @@ SBServerFree: ; 0x02315168
 	mov r1, #0
 	mov r0, r4
 	str r1, [r4, #0x18]
-	bl gsifree__cfg
+	bl gsifree
 	ldmia sp!, {r4, pc}
 	arm_func_end SBServerFree
 
@@ -708,7 +708,7 @@ SBAllocServer: ; 0x023159E4
 	mov r0, #0x2c
 	mov r6, r1
 	mov r5, r2
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r4, r0
 	addeq sp, sp, #8
 	moveq r0, #0
@@ -726,7 +726,7 @@ SBAllocServer: ; 0x023159E4
 	cmp r0, #0
 	bne _02315A50
 	mov r0, r4
-	bl gsifree__cfg
+	bl gsifree
 	add sp, sp, #8
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, pc}

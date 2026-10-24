@@ -2813,7 +2813,7 @@ _022F83C8:
 	mov r1, r0
 	ldr r0, [r4, #4]
 	sub r1, r1, #1
-	bl ArrayRemoveAt_Gsi
+	bl ArrayRemoveAt
 	add sp, sp, #0x60
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
@@ -3174,7 +3174,7 @@ _022F88DC:
 	ldmneia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 _022F890C:
 	mov r0, r6
-	bl gsimalloc__cfg
+	bl gsimalloc
 	mov r5, r0
 	mov r3, r5
 	mov r2, #8
@@ -3198,7 +3198,7 @@ _022F8920:
 	bl gt2Send
 	mov r4, r0
 	mov r0, r5
-	bl gsifree__cfg
+	bl gsifree
 	cmp r4, #0
 	movne r0, #8
 	moveq r0, #0
@@ -3591,7 +3591,7 @@ GhiFreeBuffer: ; 0x022F8E64
 	ldr r1, [r4, #0x1c]
 	cmp r1, #0
 	bne _022F8E88
-	bl gsifree__cfg
+	bl gsifree
 _022F8E88:
 	mov r0, r4
 	mov r1, #0

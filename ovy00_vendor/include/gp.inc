@@ -16,7 +16,7 @@
 .public gpiProcess
 .public gpiReset
 .public gpiSetErrorString
-.public gsifree__cfg
+.public gsifree
 .public memset
 .public ov00_0231AC08
 .public ov00_0231AC18

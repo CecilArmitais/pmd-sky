@@ -42,7 +42,7 @@ _0230B79C:
 	cmp r1, #0
 	beq _0230B808
 	mov r0, #4
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r3, r0
 	bne _0230B7DC
 	ldr r1, _0230B828 ; =ov00_0231BD58
@@ -115,7 +115,7 @@ _0230B8A0:
 	cmp r1, #0
 	beq _0230B90C
 	mov r0, #4
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r3, r0
 	bne _0230B8E0
 	ldr r1, _0230B92C ; =ov00_0231BD58

@@ -82,7 +82,7 @@ Gti2CreateSocket: ; 0x02310364
 	moveq r0, #4
 	ldmeqia sp!, {r3, r4, r5, r6, r7, r8, pc}
 	mov r0, #0x4c
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r4, r0
 	addeq sp, sp, #0x1c
 	moveq r0, #1
@@ -109,7 +109,7 @@ Gti2CreateSocket: ; 0x02310364
 	cmp r0, #0
 	bne _02310434
 	mov r0, r4
-	bl gsifree__cfg
+	bl gsifree
 	add sp, sp, #0x1c
 	mov r0, #1
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, pc}
@@ -124,7 +124,7 @@ _02310434:
 	ldr r0, [r4, #0xc]
 	bl TableFree
 	mov r0, r4
-	bl gsifree__cfg
+	bl gsifree
 	add sp, sp, #0x1c
 	mov r0, #1
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, pc}
@@ -148,7 +148,7 @@ _0231046C:
 	ldr r0, [r4, #0x10]
 	bl ArrayFree
 	mov r0, r4
-	bl gsifree__cfg
+	bl gsifree
 	add sp, sp, #0x1c
 	mov r0, #3
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, pc}
@@ -183,7 +183,7 @@ _023104C8:
 	ldr r0, [r4, #0x10]
 	bl ArrayFree
 	mov r0, r4
-	bl gsifree__cfg
+	bl gsifree
 	add sp, sp, #0x1c
 	mov r0, #3
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, pc}
@@ -229,7 +229,7 @@ gti2CloseSocket: ; 0x023105A8
 	ldr r0, [r4, #0x10]
 	bl ArrayFree
 	mov r0, r4
-	bl gsifree__cfg
+	bl gsifree
 	bl SocketShutDown
 	ldmia sp!, {r4, pc}
 	arm_func_end gti2CloseSocket
@@ -242,11 +242,11 @@ gti2Listen: ; 0x023105EC
 
 	arm_func_start gti2CreateConnectionObject
 gti2CreateConnectionObject: ; 0x023105F4
-	ldr ip, _02310600 ; =gsimalloc__cfg
+	ldr ip, _02310600 ; =gsimalloc
 	mov r0, #0xa0
 	bx ip
 	.align 2, 0
-_02310600: .word gsimalloc__cfg
+_02310600: .word gsimalloc
 	arm_func_end gti2CreateConnectionObject
 
 	arm_func_start gti2NewSocketConnection
@@ -356,10 +356,10 @@ _02310794:
 	cmp r0, #0
 	beq _0231080C
 	ldr r0, [r0, #0x44]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [sp]
 	ldr r0, [r0, #0x50]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [sp]
 	ldr r0, [r0, #0x5c]
 	cmp r0, #0
@@ -385,7 +385,7 @@ _023107F0:
 	bl ArrayFree
 _02310804:
 	ldr r0, [sp]
-	bl gsifree__cfg
+	bl gsifree
 _0231080C:
 	mov r0, #1
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}

@@ -765,7 +765,7 @@ _0231678C:
 	cmp r0, #0
 	bne _023167CC
 	mov r0, #0x1000
-	bl gsimalloc__cfg
+	bl gsimalloc
 	cmp r0, #0
 	str r0, [r5, #0x7c]
 	addeq sp, sp, #0x30c
@@ -842,7 +842,7 @@ SBServerListDisconnect: ; 0x02316884
 	ldr r0, [r4, #0x7c]
 	cmp r0, #0
 	beq _0231689C
-	bl gsifree__cfg
+	bl gsifree
 _0231689C:
 	mov r1, #0
 	str r1, [r4, #0x7c]

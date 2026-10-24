@@ -4,7 +4,7 @@
 .public ArrayLength
 .public ArrayNew
 .public ArrayNth
-.public ArrayRemoveAt_Gsi
+.public ArrayRemoveAt
 .public CanReceiveOnSocket
 .public IsPrivateIP
 .public OS_SNPrintf

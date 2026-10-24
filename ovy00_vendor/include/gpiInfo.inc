@@ -21,8 +21,8 @@
 .public gpiSetError
 .public gpiSetErrorString
 .public gpiValueForKey
-.public gsifree__cfg
-.public gsimalloc__cfg
+.public gsifree
+.public gsimalloc
 .public ov00_0231B458
 .public ov00_0231B468
 .public ov00_0231B470

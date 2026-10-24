@@ -12,7 +12,7 @@
 .public SBServerListDisconnect
 .public SBServerListNth
 .public SbServerListConnectAndQuery
-.public gsifree__cfg
+.public gsifree
 .public inet_addr
 .public msleep
 .public ov00_0231CF68

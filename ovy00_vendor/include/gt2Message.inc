@@ -11,7 +11,7 @@
 .public Gti2PingCallback
 .public Gti2UnrecognizedMessageCallback
 .public current_time
-.public gsifree__cfg
+.public gsifree
 .public gti2BufferShorten
 .public gti2BufferWriteData
 .public gti2CheckResponse

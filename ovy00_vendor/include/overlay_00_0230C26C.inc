@@ -5,7 +5,7 @@
 .public SocketRecv
 .public TableLookup
 .public closesocket
-.public gsifree__cfg
+.public gsifree
 .public gsirealloc
 .public memmove
 .public ov00_0231BDDC

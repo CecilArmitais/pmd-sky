@@ -44,7 +44,7 @@ _023021F4:
 	cmp r0, #0
 	bgt _02302260
 	ldr r0, [r1, #0x14]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [sp]
 	mov r1, #0
 	str r1, [r0, #0x14]

@@ -14,7 +14,7 @@ qr2_init_socketA: ; 0x023127EC
 	ldreq r6, _02312998 ; =ov00_0231BF8C
 	beq _0231281C
 	ldr r0, _0231299C ; =0x00000D94
-	bl gsimalloc__cfg
+	bl gsimalloc
 	mov r6, r0
 	str r0, [r5]
 _0231281C:
@@ -372,7 +372,7 @@ _02312CB4:
 	cmp r4, r0
 	ldmeqia sp!, {r4, pc}
 	mov r0, r4
-	bl gsifree__cfg
+	bl gsifree
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02312CCC: .word ov00_0231BF88

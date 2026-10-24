@@ -12,7 +12,7 @@ GpiAddOperation: ; 0x0230703C
 	mov r6, r2
 	mov r5, r3
 	ldr r4, [r8]
-	bl gsimalloc__cfg
+	bl gsimalloc
 	cmp r0, #0
 	bne _02307078
 	ldr r1, _023070F0 ; =ov00_0231B788
@@ -74,20 +74,20 @@ GpiDestroyOperation: ; 0x023070F4
 	ldr r0, [r5, #4]
 	bl closesocket
 	ldr r0, [r5, #0x18]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r5, #0x18]
 	ldr r0, [r5, #8]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r5, #8]
 _02307150:
 	ldr r0, [r4, #4]
-	bl gsifree__cfg
+	bl gsifree
 	mov r1, #0
 	mov r0, r4
 	str r1, [r4, #4]
-	bl gsifree__cfg
+	bl gsifree
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end GpiDestroyOperation
 

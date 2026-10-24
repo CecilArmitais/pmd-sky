@@ -8,7 +8,7 @@
 .public fclose
 .public fseek
 .public ftell
-.public gsifree__cfg
+.public gsifree
 .public ov00_0231A8DC
 .public ov00_0231A8E0
 .public ov00_0231A8F4

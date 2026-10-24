@@ -11,48 +11,48 @@ GpiFreeInfoCache: ; 0x02306620
 	cmp r0, #0
 	ldmeqia sp!, {r4, pc}
 	ldr r0, [r0]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r4, #0x10]
 	mov r1, #0
 	str r1, [r0]
 	ldr r0, [r4, #0x10]
 	ldr r0, [r0, #4]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r4, #0x10]
 	mov r1, #0
 	str r1, [r0, #4]
 	ldr r0, [r4, #0x10]
 	ldr r0, [r0, #8]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r4, #0x10]
 	mov r1, #0
 	str r1, [r0, #8]
 	ldr r0, [r4, #0x10]
 	ldr r0, [r0, #0xc]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r4, #0x10]
 	mov r1, #0
 	str r1, [r0, #0xc]
 	ldr r0, [r4, #0x10]
 	ldr r0, [r0, #0x10]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r4, #0x10]
 	mov r1, #0
 	str r1, [r0, #0x10]
 	ldr r0, [r4, #0x10]
 	ldr r0, [r0, #0x14]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r4, #0x10]
 	mov r1, #0
 	str r1, [r0, #0x14]
 	ldr r0, [r4, #0x10]
 	ldr r0, [r0, #0xc8]
-	bl gsifree__cfg
+	bl gsifree
 	ldr r0, [r4, #0x10]
 	mov r1, #0
 	str r1, [r0, #0xc8]
 	ldr r0, [r4, #0x10]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r4, #0x10]
 	ldmia sp!, {r4, pc}
@@ -63,11 +63,11 @@ GpiStatusInfoKeyFree: ; 0x023066EC
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	ldr r0, [r4]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r4]
 	ldr r0, [r4, #4]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [r4, #4]
 	ldmia sp!, {r4, pc}
@@ -192,13 +192,13 @@ _0230684C:
 	bl ArrayNth
 	mov r4, r0
 	ldr r0, [r4, #4]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, r5
 	bl goastrdup
 	str r0, [r4, #4]
 _023068A4:
 	ldr r0, [sp, #4]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [sp, #4]
 	add sp, sp, #0xc
@@ -242,7 +242,7 @@ _023068F0:
 	str r0, [r4]
 _02306938:
 	ldr r0, [sp, #4]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, #0
 	str r0, [sp, #4]
 	add sp, sp, #0xc
@@ -347,7 +347,7 @@ _02306AA4:
 	bl strlen
 	add r0, r8, r0
 	add r0, r0, #1
-	bl gsimalloc__cfg
+	bl gsimalloc
 	ldr r1, [sp, #4]
 	cmp r0, #0
 	str r0, [r1]
@@ -500,7 +500,7 @@ _02306CC0: ; jump table
 	b _02306FC0 ; case 6
 _02306CDC:
 	mov r0, #0x20
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r5, r0
 	bne _02306D04
 	ldr r1, _02307034 ; =ov00_0231B788
@@ -538,7 +538,7 @@ _02306D38:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _02306D68:
 	mov r0, #8
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r3, r0
 	bne _02306D90
 	ldr r1, _02307034 ; =ov00_0231B788
@@ -571,7 +571,7 @@ _02306D90:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _02306DE4:
 	mov r0, #8
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r3, r0
 	bne _02306E0C
 	ldr r1, _02307034 ; =ov00_0231B788
@@ -604,7 +604,7 @@ _02306E0C:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _02306E60:
 	mov r0, #0x204
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r4, r0
 	bne _02306E88
 	ldr r1, _02307034 ; =ov00_0231B788
@@ -633,7 +633,7 @@ _02306E88:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _02306ECC:
 	mov r0, #0x10
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r3, r0
 	bne _02306EF4
 	ldr r1, _02307034 ; =ov00_0231B788
@@ -670,7 +670,7 @@ _02306F00:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _02306F54:
 	mov r0, #4
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r3, r0
 	bne _02306F7C
 	ldr r1, _02307034 ; =ov00_0231B788
@@ -699,7 +699,7 @@ _02306F7C:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _02306FC0:
 	mov r0, #4
-	bl gsimalloc__cfg
+	bl gsimalloc
 	movs r3, r0
 	bne _02306FE8
 	ldr r1, _02307034 ; =ov00_0231B788

@@ -7,7 +7,7 @@
 .public gpiAppendStringToBuffer
 .public gpiProfileMap
 .public gpiSetErrorString
-.public gsifree__cfg
+.public gsifree
 .public gsirealloc
 .public memcpy
 .public ov00_0231ADE4

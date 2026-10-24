@@ -16,8 +16,8 @@ FreeElement: ; 0x022F4688
 	ldmia sp!, {r4, pc}
 	arm_func_end FreeElement
 
-	arm_func_start ArrayGrow_Gsi
-ArrayGrow_Gsi: ; 0x022F46AC
+	arm_func_start ArrayGrow
+ArrayGrow: ; 0x022F46AC
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #4]
@@ -30,7 +30,7 @@ ArrayGrow_Gsi: ; 0x022F46AC
 	bl gsirealloc
 	str r0, [r4, #0x14]
 	ldmia sp!, {r4, pc}
-	arm_func_end ArrayGrow_Gsi
+	arm_func_end ArrayGrow
 
 	arm_func_start SetElement
 SetElement: ; 0x022F46DC
@@ -52,7 +52,7 @@ ArrayNew: ; 0x022F4700
 	mov r6, r1
 	mov r0, #0x18
 	mov r5, r2
-	bl gsimalloc__cfg
+	bl gsimalloc
 	mov r4, r0
 	cmp r6, #0
 	moveq r6, #8
@@ -65,7 +65,7 @@ ArrayNew: ; 0x022F4700
 	beq _022F474C
 	ldr r0, [r4, #8]
 	mul r0, r1, r0
-	bl gsimalloc__cfg
+	bl gsimalloc
 _022F474C:
 	str r0, [r4, #0x14]
 	mov r0, r4
@@ -90,9 +90,9 @@ _022F4770:
 	blt _022F4770
 _022F478C:
 	ldr r0, [r5, #0x14]
-	bl gsifree__cfg
+	bl gsifree
 	mov r0, r5
-	bl gsifree__cfg
+	bl gsifree
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end ArrayFree
 
@@ -125,12 +125,12 @@ ArrayAppend: ; 0x022F47D4
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	ldr r2, [r0]
-	bl ArrayInsertAt_Gsi
+	bl ArrayInsertAt
 	ldmia sp!, {r3, pc}
 	arm_func_end ArrayAppend
 
-	arm_func_start ArrayInsertAt_Gsi
-ArrayInsertAt_Gsi: ; 0x022F47EC
+	arm_func_start ArrayInsertAt
+ArrayInsertAt: ; 0x022F47EC
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	mov r6, r0
 	ldr r7, [r6]
@@ -139,7 +139,7 @@ ArrayInsertAt_Gsi: ; 0x022F47EC
 	mov r4, r2
 	cmp r7, r3
 	bne _022F4810
-	bl ArrayGrow_Gsi
+	bl ArrayGrow
 _022F4810:
 	ldr r0, [r6]
 	add r0, r0, #1
@@ -166,7 +166,7 @@ _022F485C:
 	mov r2, r4
 	bl SetElement
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end ArrayInsertAt_Gsi
+	arm_func_end ArrayInsertAt
 
 	arm_func_start ArrayInsertSorted
 ArrayInsertSorted: ; 0x022F4870
@@ -188,13 +188,13 @@ ArrayInsertSorted: ; 0x022F4870
 	mov r2, r0
 	mov r0, r5
 	mov r1, r4
-	bl ArrayInsertAt_Gsi
+	bl ArrayInsertAt
 	add sp, sp, #0xc
 	ldmia sp!, {r4, r5, pc}
 	arm_func_end ArrayInsertSorted
 
-	arm_func_start ArrayRemoveAt_Gsi
-ArrayRemoveAt_Gsi: ; 0x022F48C4
+	arm_func_start ArrayRemoveAt
+ArrayRemoveAt: ; 0x022F48C4
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r4, r0
 	ldr r2, [r4]
@@ -218,7 +218,7 @@ _022F490C:
 	sub r0, r0, #1
 	str r0, [r4]
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end ArrayRemoveAt_Gsi
+	arm_func_end ArrayRemoveAt
 
 	arm_func_start ArrayDeleteAt
 ArrayDeleteAt: ; 0x022F491C
@@ -228,12 +228,12 @@ ArrayDeleteAt: ; 0x022F491C
 	bl FreeElement
 	mov r0, r5
 	mov r1, r4
-	bl ArrayRemoveAt_Gsi
+	bl ArrayRemoveAt
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end ArrayDeleteAt
 
-	arm_func_start ArrayReplaceAt_Gsi
-ArrayReplaceAt_Gsi: ; 0x022F493C
+	arm_func_start ArrayReplaceAt
+ArrayReplaceAt: ; 0x022F493C
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r4, r2
 	mov r5, r1
@@ -245,7 +245,7 @@ ArrayReplaceAt_Gsi: ; 0x022F493C
 	mov r2, r4
 	bl SetElement
 	ldmia sp!, {r4, r5, r6, pc}
-	arm_func_end ArrayReplaceAt_Gsi
+	arm_func_end ArrayReplaceAt
 
 	arm_func_start ArraySearch
 ArraySearch: ; 0x022F4968
@@ -299,8 +299,8 @@ _022F49F0:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, pc}
 	arm_func_end ArraySearch
 
-	arm_func_start ArrayMap_Gsi
-ArrayMap_Gsi: ; 0x022F4A20
+	arm_func_start ArrayMapBackwards
+ArrayMapBackwards: ; 0x022F4A20
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	ldr r0, [r7]
@@ -317,10 +317,10 @@ _022F4A3C:
 	subs r4, r4, #1
 	bpl _022F4A3C
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end ArrayMap_Gsi
+	arm_func_end ArrayMapBackwards
 
-	arm_func_start ArrayMapBackwards_Gsi
-ArrayMapBackwards_Gsi: ; 0x022F4A5C
+	arm_func_start ArrayMapBackwards2
+ArrayMapBackwards2: ; 0x022F4A5C
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	ldr r0, [r8]
@@ -343,7 +343,7 @@ _022F4A78:
 _022F4AA4:
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end ArrayMapBackwards_Gsi
+	arm_func_end ArrayMapBackwards2
 
 	arm_func_start ArrayClear
 ArrayClear: ; 0x022F4AAC

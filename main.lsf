@@ -748,9 +748,8 @@ Overlay OVY_0
 	Object ovy00_vendor/overlay_00_0230C26C.o
 	Object ovy00_vendor/gstats.o
 	Object ovy00_vendor/gt2Auth.o
-	Object ovy00_vendor/gt2Buffer.o
-	Object src/overlay_00_0230D388.o
-	Object lib/NitroDWC/asm/overlay_00_0230D398.o
+	Object lib/NitroDWC/gs/gt2/src/gt2Buffer.o
+	Object lib/NitroDWC/asm/overlay_00_0230D480.o
 	Object src/overlay_00_0230E3E8.o
 	Object ovy00_vendor/overlay_00_0230E460.o
 	Object ovy00_vendor/gt2Message.o

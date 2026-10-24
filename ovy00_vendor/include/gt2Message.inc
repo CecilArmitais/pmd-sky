@@ -6,8 +6,8 @@
 .public ArrayNth
 .public CanReceiveOnSocket
 .public GOAGetLastError
-.public Gti2BufferWriteByte
-.public Gti2BufferWriteUShort
+.public gti2BufferWriteByte
+.public gti2BufferWriteUShort
 .public Gti2PingCallback
 .public Gti2UnrecognizedMessageCallback
 .public current_time

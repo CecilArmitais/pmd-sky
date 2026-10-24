@@ -1678,15 +1678,15 @@ _0230FAD4:
 	bl gti2BufferWriteData
 	add r0, r4, #0x50
 	and r1, r7, #0xff
-	bl Gti2BufferWriteByte
+	bl gti2BufferWriteByte
 	ldrh r1, [r4, #0x64]
 	add r0, r4, #0x50
 	add r2, r1, #1
 	strh r2, [r4, #0x64]
-	bl Gti2BufferWriteUShort
+	bl gti2BufferWriteUShort
 	ldrh r1, [r4, #0x66]
 	add r0, r4, #0x50
-	bl Gti2BufferWriteUShort
+	bl gti2BufferWriteUShort
 	mov r0, #0
 	str r0, [r5]
 	mov r0, #1

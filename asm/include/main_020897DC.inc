@@ -34,7 +34,7 @@
 .public _020B3334
 .public _020B3338
 .public _020B333C
-.public _022BCA70
+.public errno
 .public _msl_strnicmp__02086FFC
 .public NotANumber
 .public sub_020895F4

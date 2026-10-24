@@ -468,7 +468,7 @@ _ftell: ; 0x02086CEC
 	cmp r1, #0
 	beq _02086D2C
 _02086D18:
-	ldr r0, _02086D64 ; =_022BCA70
+	ldr r0, _02086D64 ; =errno
 	mov r1, #0x28
 	str r1, [r0]
 	sub r0, r1, #0x29
@@ -489,7 +489,7 @@ _02086D2C:
 	subhs r0, r0, r1
 	bx lr
 	.align 2, 0
-_02086D64: .word _022BCA70
+_02086D64: .word errno
 	arm_func_end _ftell
 
 	arm_func_start ftell
@@ -587,7 +587,7 @@ _fseek: ; 0x02086E84
 	ldreqb r1, [r5, #0xd]
 	cmpeq r1, #0
 	beq _02086ED0
-	ldr r0, _02087068 ; =_022BCA70
+	ldr r0, _02087068 ; =errno
 	mov r1, #0x28
 	str r1, [r0]
 	sub r0, r1, #0x29
@@ -607,7 +607,7 @@ _02086ED0:
 	mov r0, #1
 	strb r0, [r5, #0xd]
 	mov r2, #0
-	ldr r0, _02087068 ; =_022BCA70
+	ldr r0, _02087068 ; =errno
 	mov r1, #0x28
 	str r2, [r5, #0x28]
 	str r1, [r0]
@@ -686,7 +686,7 @@ _02086FE0:
 	mov r0, #1
 	strb r0, [r5, #0xd]
 	mov r2, #0
-	ldr r0, _02087068 ; =_022BCA70
+	ldr r0, _02087068 ; =errno
 	mov r1, #0x28
 	str r2, [r5, #0x28]
 	str r1, [r0]
@@ -706,7 +706,7 @@ _02087058:
 	add sp, sp, #0x10
 	bx lr
 	.align 2, 0
-_02087068: .word _022BCA70
+_02087068: .word errno
 	arm_func_end _fseek
 
 	arm_func_start fseek

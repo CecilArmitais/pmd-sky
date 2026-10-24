@@ -24227,7 +24227,7 @@ Dwc_StartUtility: ; 0x023388B4
 	cmp r0, #0
 	mvneq r0, #0
 	ldmeqia sp!, {r4, r5, r6, pc}
-	bl Dwc_Auth_GetCustomNas
+	bl DWC_Auth_GetCustomNas
 	mov r6, r0
 	ldr r0, _02338954 ; =ov02_023534FC
 	bl DWC_Auth_SetCustomNas

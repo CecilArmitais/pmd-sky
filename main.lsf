@@ -653,13 +653,13 @@ Overlay OVY_0
 	Object ovy00_vendor/dwcac_nintendospot.o
 	Object lib/NitroDWC/account/src/dwc_init.o (.text)
 	Object lib/NitroDWC/account/src/dwc_account.o (.text)
-	Object ovy00_vendor/dwcauth_dwc_auth.o
-	Object ovy00_vendor/dwcauth_dwc_cal.o
-	Object ovy00_vendor/dwcauth_dwc_http.o
-	Object ovy00_vendor/dwcauth_dwc_netcheck.o
-	Object ovy00_vendor/dwcauth_dwc_nastime.o
-	Object ovy00_vendor/dwcauth_dwc_svl.o
-	Object ovy00_vendor/dwcauth_util_base64.o
+	Object lib/NitroDWC/auth/src/dwc_auth.o (.text)
+	Object lib/NitroDWC/auth/src/dwc_cal.o (.text)
+	Object lib/NitroDWC/auth/src/dwc_http.o (.text)
+	Object lib/NitroDWC/auth/src/dwc_netcheck.o (.text)
+	Object lib/NitroDWC/auth/src/dwc_nastime.o (.text)
+	Object lib/NitroDWC/auth/src/dwc_svl.o (.text)
+	Object lib/NitroDWC/auth/src/util_base64.o (.text)
 	Object lib/NitroDWC/base/src/dwc_error.o (.text)
 	Object lib/NitroDWC/base/src/dwc_memfunc.o (.text)
 	Object lib/NitroDWC/base/src/dwc_connectinet.o (.text)
@@ -796,7 +796,25 @@ Overlay OVY_0
 	Object lib/NitroDWC/ac/src/test.o (.data)
 	Object lib/NitroDWC/ac/src/shop_usb.o (.data)
 	Object lib/NitroDWC/account/src/dwc_account.o (.data)
-	Object ovy00_vendor/overlay_00_data_02318BC8.o
+	Object lib/NitroDWC/auth/src/dwc_auth.o (.data)
+	Object lib/NitroDWC/auth/src/dwc_cal.o (.data)
+	Object lib/NitroDWC/auth/src/dwc_http.o (.data)
+	Object lib/NitroDWC/auth/src/dwc_netcheck.o (.data)
+	Object lib/NitroDWC/auth/src/dwc_nastime.o (.data)
+	Object lib/NitroDWC/auth/src/dwc_svl.o (.data)
+	Object lib/NitroDWC/auth/src/util_base64.o (.data)
+	Object lib/NitroDWC/auth/src/dwc_ca_cybertrust_globalsign.o (.data)
+	Object lib/NitroDWC/auth/src/dwc_ca_cybertrust_baltimore.o (.data)
+	Object lib/NitroDWC/auth/src/dwc_ca_cybertrust_gteglroot.o (.data)
+	Object lib/NitroDWC/auth/src/dwc_ca_cybertrust_gteroot.o (.data)
+	Object lib/NitroDWC/auth/src/dwc_ca_nas_self.o (.data)
+	Object lib/NitroDWC/auth/src/dwc_ca_thawte_premiumserver.o (.data)
+	Object lib/NitroDWC/auth/src/dwc_ca_thawte_server.o (.data)
+	Object lib/NitroDWC/auth/src/dwc_ca_verisign_c3pcag2v2.o (.data)
+	Object lib/NitroDWC/auth/src/dwc_ca_verisign_c3pcag3v2.o (.data)
+	Object lib/NitroDWC/auth/src/dwc_ca_verisign_pca3ssv4.o (.data)
+	Object lib/NitroDWC/auth/src/dwc_ca_verisign_secureserver.o (.data)
+	Object lib/NitroDWC/auth/src/dwc_ca_globalsign_rootcar2.o (.data)
 	Object lib/NitroDWC/base/src/dwc_connectinet.o (.data)
 	Object lib/NitroDWC/base/src/dwc_nasfunc.o (.data)
 	Object lib/NitroDWC/base/src/dwc_nd.o (.data)
@@ -829,6 +847,11 @@ Overlay OVY_0
 	Object lib/NitroWiFi/wcm/src/util.o (.bss)
 	Object lib/NitroDWC/ac/src/dwc_ac.o (.bss)
 	Object ovy00_vendor/overlay_00_bss_02326CA4.o
+	Object lib/NitroDWC/auth/src/dwc_auth.o (.bss)
+	Object lib/NitroDWC/auth/src/dwc_http.o (.bss)
+	Object lib/NitroDWC/auth/src/dwc_netcheck.o (.bss)
+	Object lib/NitroDWC/auth/src/dwc_nastime.o (.bss)
+	Object lib/NitroDWC/auth/src/dwc_svl.o (.bss)
 	Object lib/NitroDWC/base/src/dwc_error.o (.bss)
 	Object lib/NitroDWC/base/src/dwc_memfunc.o (.bss)
 	Object lib/NitroDWC/base/src/dwc_connectinet.o (.bss)

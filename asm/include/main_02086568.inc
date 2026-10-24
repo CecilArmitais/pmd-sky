@@ -20,7 +20,7 @@
 .public _022BC650
 .public _022BC674
 .public _022BC698
-.public _022BCA70
+.public errno
 .public _deq
 .public _dls
 .public _flush_all

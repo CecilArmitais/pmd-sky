@@ -15,7 +15,7 @@
 .public DWC_AC_Create
 .public DWC_AC_Destroy
 .public DWC_AC_GetStatus
-.public Dwc_Auth_GetCustomNas
+.public DWC_Auth_GetCustomNas
 .public DWC_Auth_SetCustomNas
 .public DWC_BACKUPlCheckAddress
 .public DWC_BACKUPlCheckIp

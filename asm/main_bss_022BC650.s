@@ -20,8 +20,8 @@ _022BC870:
 	.global _022BC970
 _022BC970:
 	.space 0x100
-	.global _022BCA70
-_022BCA70:
+	.global errno
+errno:
 	.space 0x4
 	.global __global_destructor_chain
 __global_destructor_chain:

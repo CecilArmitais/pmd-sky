@@ -1629,7 +1629,7 @@ strtold: ; 0x0208AD28
 	bl _dgr
 	bls _0208ADEC
 _0208ADE0:
-	ldr r0, _0208AE04 ; =_022BCA70
+	ldr r0, _0208AE04 ; =errno
 	mov r1, #0x22
 	str r1, [r0]
 _0208ADEC:
@@ -1640,7 +1640,7 @@ _0208ADEC:
 	.align 2, 0
 _0208ADFC: .word sub_020895F4
 _0208AE00: .word 0x7FEFFFFF
-_0208AE04: .word _022BCA70
+_0208AE04: .word errno
 	arm_func_end strtold
 
 	arm_func_start atof
@@ -1981,7 +1981,7 @@ strtoul: ; 0x0208B200
 	ldr r1, [sp, #0x14]
 	cmp r1, #0
 	beq _0208B27C
-	ldr r0, _0208B294 ; =_022BCA70
+	ldr r0, _0208B294 ; =errno
 	mov r1, #0x22
 	str r1, [r0]
 	add sp, sp, #0x20
@@ -1995,7 +1995,7 @@ _0208B27C:
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0208B290: .word sub_020895F4
-_0208B294: .word _022BCA70
+_0208B294: .word errno
 	arm_func_end strtoul
 
 	arm_func_start strtol
@@ -2038,7 +2038,7 @@ _0208B314:
 	bls _0208B348
 _0208B324:
 	ldr r0, [sp, #0x18]
-	ldr r1, _0208B35C ; =_022BCA70
+	ldr r1, _0208B35C ; =errno
 	mov r2, #0x22
 	cmp r0, #0
 	movne r0, #0x80000000
@@ -2053,7 +2053,7 @@ _0208B348:
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0208B358: .word sub_020895F4
-_0208B35C: .word _022BCA70
+_0208B35C: .word errno
 	arm_func_end strtol
 
 	arm_func_start atoi
@@ -2354,7 +2354,7 @@ _0208B760:
 	orrs r0, r7, r5
 	bne _0208B798
 	ldr r0, _0208B9C4 ; =_020B2FBC
-	ldr r1, _0208B9C8 ; =_022BCA70
+	ldr r1, _0208B9C8 ; =errno
 	ldr r0, [r0]
 	mov r2, #0x21
 	str r2, [r1]
@@ -2509,7 +2509,7 @@ _0208B9B8: .word 0x43400000
 _0208B9BC: .word 0xFFFFFC01
 _0208B9C0: .word 0x3FE00000
 _0208B9C4: .word _020B2FBC
-_0208B9C8: .word _022BCA70
+_0208B9C8: .word errno
 _0208B9CC: .word 0x41E00000
 _0208B9D0: .word 0x3FEFFFFF
 _0208B9D4: .word 0x3FD00000
@@ -5891,7 +5891,7 @@ _0208E8B8:
 _0208E8C4:
 	ldr r2, _0208E8E4 ; =0x7FF80000
 	orr r1, r1, r2
-	ldr r3, _0208E8E8 ; =_022BCA70
+	ldr r3, _0208E8E8 ; =errno
 	mov r4, #0x21
 	str r4, [r3]
 	ldmia sp!, {r4, r5, r6, lr}
@@ -5899,7 +5899,7 @@ _0208E8C4:
 	.align 2, 0
 _0208E8E0: .word 0x7FF00000
 _0208E8E4: .word 0x7FF80000
-_0208E8E8: .word _022BCA70
+_0208E8E8: .word errno
 	arm_func_end _dsqrt
 _0208E8EC:
 	.byte 0x03, 0x10, 0x21, 0xE0
@@ -7139,14 +7139,14 @@ _0208F9B8:
 _0208F9D4:
 	ldr r2, _0208F9F0 ; =0x7FC00000
 	orr r0, r0, r2
-	ldr r3, _0208F9F4 ; =_022BCA70
+	ldr r3, _0208F9F4 ; =errno
 	mov r4, #0x21
 	str r4, [r3]
 	ldmia sp!, {lr}
 	bx lr
 	.align 2, 0
 _0208F9F0: .word 0x7FC00000
-_0208F9F4: .word _022BCA70
+_0208F9F4: .word errno
 	arm_func_end sqrtf
 _0208F9F8:
 	.byte 0x01, 0x00, 0x20, 0xE0, 0x01, 0x10, 0x20, 0xE0

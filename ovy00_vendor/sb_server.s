@@ -10,7 +10,7 @@ SBRefStrHashCleanup: ; 0x02315128
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
-	bl TableCount_Gsi
+	bl TableCount
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02315164 ; =ov00_023294F4

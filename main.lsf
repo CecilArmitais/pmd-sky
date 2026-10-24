@@ -701,9 +701,9 @@ Overlay OVY_0
 	Object ovy00_vendor/dwcnhttp_nhttp_stdlib_nit.o
 	Object ovy00_vendor/dwcnhttp_nhttp_thread.o
 	Object ovy00_vendor/dwcnhttp_nhttp_token.o
-	Object ovy00_vendor/darray.o
-	Object ovy00_vendor/hashtable.o
-	Object ovy00_vendor/overlay_00_022F4E44.o
+	Object lib/NitroDWC/gs/src/darray.o
+	Object lib/NitroDWC/gs/src/hashtable.o
+	Object ovy00_vendor/overlay_00_022F4EE0.o
 	Object ovy00_vendor/md5c.o
 	Object ovy00_vendor/nonport.o
 	Object ovy00_vendor/overlay_00_022F5AC8.o

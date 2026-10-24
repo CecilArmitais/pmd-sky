@@ -760,7 +760,7 @@ Overlay OVY_0
 	Object ovy00_vendor/natneg.o
 	Object ovy00_vendor/qr2.o
 	Object ovy00_vendor/overlay_00_023141B8.o
-	Object ovy00_vendor/sb_crypt.o
+	Object lib/NitroDWC/gs/serverbrowsing/src/sb_crypt.o (.text)
 	Object ovy00_vendor/overlay_00_02314750.o
 	Object ovy00_vendor/sb_queryengine.o
 	Object ovy00_vendor/overlay_00_02315090.o

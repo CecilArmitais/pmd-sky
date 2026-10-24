@@ -1426,7 +1426,7 @@ _02316FFC:
 	mov r2, r6
 	add r0, r7, #0x6c0
 	strh r4, [r3, #0xd0]
-	bl GOAEncrypt
+	bl GOADecrypt
 _02317088:
 	cmp r6, #6
 	blt _023173B0
@@ -2209,7 +2209,7 @@ _02317B8C:
 	add r0, r6, #0x6c0
 	add r1, r1, r5
 	sub r2, r2, r5
-	bl GOAEncrypt
+	bl GOADecrypt
 _02317BA4:
 	ldr r0, [r6]
 	cmp r0, #3

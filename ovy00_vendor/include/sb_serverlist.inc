@@ -15,7 +15,7 @@
 .public BucketSub
 .public CanReceiveOnSocket
 .public GOACryptInit
-.public GOAEncrypt
+.public GOADecrypt
 .public GsDebugAssert
 .public OS_SPrintf
 .public PlayerOpFloat

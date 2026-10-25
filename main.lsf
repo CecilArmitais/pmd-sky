@@ -747,7 +747,7 @@ Overlay OVY_0
 	Object ovy00_vendor/gbucket.o
 	Object ovy00_vendor/overlay_00_0230C26C.o
 	Object ovy00_vendor/gstats.o
-	Object ovy00_vendor/gt2Auth.o
+	Object lib/NitroDWC/gs/gt2/src/gt2Auth.o (.text)
 	Object lib/NitroDWC/gs/gt2/src/gt2Buffer.o
 	Object lib/NitroDWC/asm/overlay_00_0230D480.o
 	Object src/overlay_00_0230E3E8.o
@@ -825,6 +825,8 @@ Overlay OVY_0
 	Object lib/NitroDWC/base/src/dwc_match.o (.data)
 	Object lib/NitroDWC/base/src/dwc_transport.o (.data)
 	Object ovy00_vendor/overlay_00_data_0231A2C4.o
+	Object lib/NitroDWC/gs/gt2/src/gt2Auth.o (.data)
+	Object ovy00_vendor/overlay_00_data_0231BEF8.o
 	Object lib/NitroSDK/wm/src/wm_system.o (.bss)
 	Object lib/NitroSDK/wm/src/wm_etc.o (.bss)
 	Object lib/NitroSDK/wbt/src/wbt_context.o (.bss)

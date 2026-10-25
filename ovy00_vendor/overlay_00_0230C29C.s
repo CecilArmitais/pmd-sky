@@ -1,24 +1,7 @@
 	.include "asm/macros.inc"
-	.include "include/overlay_00_0230C26C.inc"
+	.include "include/overlay_00_0230C29C.inc"
 
 	.text
-
-	arm_func_start DoFind
-DoFind: ; 0x0230C26C
-	stmdb sp!, {lr}
-	sub sp, sp, #0x14
-	cmp r0, #0
-	ldreq r0, _0230C298 ; =ov00_023289D8
-	str r1, [sp]
-	ldreq r0, [r0]
-	add r1, sp, #0
-	ldr r0, [r0]
-	bl TableLookup
-	add sp, sp, #0x14
-	ldmia sp!, {pc}
-	.align 2, 0
-_0230C298: .word ov00_023289D8
-	arm_func_end DoFind
 
 	arm_func_start CloseStatsConnection
 CloseStatsConnection: ; 0x0230C29C

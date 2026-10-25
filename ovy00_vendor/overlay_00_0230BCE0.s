@@ -43,38 +43,3 @@ _0230BD40:
 	.align 2, 0
 _0230BD64: .word 0x79707367
 	arm_func_end PasswordEncryptString
-
-	arm_func_start BucketNew
-BucketNew: ; 0x0230BD68
-	stmdb sp!, {r4, r5, r6, r7, lr}
-	sub sp, sp, #0x14
-	movs r7, r0
-	ldreq r0, _0230BDD8 ; =ov00_023289D8
-	mov r6, r1
-	ldreq r7, [r0]
-	mov r0, r6
-	mov r5, r2
-	mov r4, r3
-	bl goastrdup
-	mov r3, #0
-	mov r2, #1
-	str r0, [sp]
-	add r0, sp, #0
-	mov r1, r4
-	str r5, [sp, #4]
-	str r3, [sp, #0xc]
-	str r2, [sp, #8]
-	bl DoSet
-	ldr r0, [r7]
-	add r1, sp, #0
-	bl TableEnter
-	mov r0, r7
-	mov r1, r6
-	bl DoFind
-	bl DoGet
-	add sp, sp, #0x14
-	ldmia sp!, {r4, r5, r6, r7, pc}
-	.align 2, 0
-_0230BDD8: .word ov00_023289D8
-	arm_func_end BucketNew
-

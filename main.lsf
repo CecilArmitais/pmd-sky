@@ -745,8 +745,7 @@ Overlay OVY_0
 	Object ovy00_vendor/gpiUtility.o
 	Object ovy00_vendor/overlay_00_0230BCE0.o
 	Object lib/NitroDWC/gs/gstats/src/gbucket.o (.text)
-	Object ovy00_vendor/overlay_00_0230C29C.o
-	Object ovy00_vendor/gstats.o
+	Object lib/NitroDWC/gs/gstats/src/gstats.o (.text)
 	Object lib/NitroDWC/gs/gt2/src/gt2Auth.o (.text)
 	Object lib/NitroDWC/gs/gt2/src/gt2Buffer.o
 	Object lib/NitroDWC/asm/overlay_00_0230D480.o
@@ -781,7 +780,10 @@ Overlay OVY_0
 	Object lib/NitroDWC/bm/src/util_wifiidtool.o (.rodata)
 	Object ovy00_vendor/overlay_00_rodata_02318284.o
 	Object lib/NitroDWC/gs/src/md5c.o (.rodata)
-	Object ovy00_vendor/overlay_00_rodata_02318468.o
+	Object ovy00_vendor/overlay_00_rodata_02318468.o (.rodata)
+	Object lib/NitroDWC/gs/gstats/src/gstats.o (.rodata)
+	Object ovy00_vendor/overlay_00_rodata_02318760.o
+	Object ovy00_vendor/overlay_00_rodata_02318468.o (.data)
 	Object lib/NitroSDK/wm/src/wm_sync.o (.data)
 	Object lib/NitroSDK/mb/src/mb_parent.o (.data)
 	Object lib/NitroSDK/mb/src/mb_fileinfo.o (.data)
@@ -825,6 +827,7 @@ Overlay OVY_0
 	Object lib/NitroDWC/base/src/dwc_match.o (.data)
 	Object lib/NitroDWC/base/src/dwc_transport.o (.data)
 	Object ovy00_vendor/overlay_00_data_0231A2C4.o
+	Object lib/NitroDWC/gs/gstats/src/gstats.o (.data)
 	Object lib/NitroDWC/gs/gt2/src/gt2Auth.o (.data)
 	Object ovy00_vendor/overlay_00_data_0231BEF8.o
 	Object lib/NitroSDK/wm/src/wm_system.o (.bss)
@@ -872,7 +875,8 @@ Overlay OVY_0
 	Object lib/NitroDWC/bm/src/dwc_backup.o (.bss)
 	Object ovy00_vendor/overlay_00_bss_02327720.o
 	Object lib/NitroDWC/gs/gstats/src/gbucket.o (.bss)
-	Object ovy00_vendor/overlay_00_bss_023289E8.o
+	Object lib/NitroDWC/gs/gstats/src/gstats.o (.bss)
+	Object ovy00_vendor/overlay_00_bss_02328E18.o
 }
 Overlay OVY_1
 {

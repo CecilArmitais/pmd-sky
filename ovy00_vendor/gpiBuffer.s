@@ -239,7 +239,7 @@ _02302944:
 	add r1, r4, r5
 	sub r2, r6, r5
 	mov r3, #0
-	bl SocketRecv
+	bl recv
 	mov r7, r0
 	ldr r0, [sp, #8]
 	cmp r7, r0

@@ -320,7 +320,7 @@ _022F9680:
 	mov r1, r6
 	mov r2, r4
 	mov r3, #0
-	bl SocketRecv
+	bl recv
 	mvn r1, #0
 	cmp r0, r1
 	bne _022F9704

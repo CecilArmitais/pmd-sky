@@ -8,7 +8,7 @@
 .public GhiIsPostAutoFree
 .public GhiPostCleanupState
 .public GhiResizeBuffer
-.public SocketRecv
+.public recv
 .public SocketSend
 .public closesocket
 .public current_time

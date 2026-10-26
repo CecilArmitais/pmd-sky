@@ -5,7 +5,7 @@
 .public GsUdpEngineGetPeerState
 .public GsUdpEngineSendMessage
 .public OS_SPrintf
-.public SocketRecv
+.public recv
 .public SocketSend
 .public atoi
 .public gpiAppendStringToBufferLen

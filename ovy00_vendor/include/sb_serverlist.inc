@@ -43,7 +43,7 @@
 .public ServerOpString
 .public SocketConnect
 .public SocketCreate
-.public SocketRecv
+.public recv
 .public SocketSend
 .public TableEnter
 .public TableLookup

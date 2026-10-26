@@ -3,18 +3,6 @@
 
 	.bss
 
-	.global ov00_023289E8
-ov00_023289E8:
-	.space 0x30
-	.global gcd_gamename
-gcd_gamename:
-	.space 0x100
-	.global gcd_secret_key
-gcd_secret_key:
-	.space 0x100
-	.global ov00_02328C18
-ov00_02328C18:
-	.space 0x200
 	.global ov00_02328E18
 ov00_02328E18:
 	.space 0x4

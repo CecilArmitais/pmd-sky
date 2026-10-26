@@ -2184,7 +2184,7 @@ ProcessIncomingData: ; 0x02317B10
 	add r1, r1, r5
 	rsb r2, r5, #0x1000
 	mov r3, #0
-	bl SocketRecv
+	bl recv
 	add r1, r0, #1
 	cmp r1, #1
 	bhi _02317B64

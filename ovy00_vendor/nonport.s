@@ -94,14 +94,14 @@ _022F504C:
 	ldmia sp!, {r4, pc}
 	arm_func_end SocketConnect
 
-	arm_func_start SocketRecv
-SocketRecv: ; 0x022F5088
+	arm_func_start recv
+recv: ; 0x022F5088
 	stmdb sp!, {r3, lr}
 	bl SOC_Recv
 	mvn r1, #0
 	bl CheckRcode
 	ldmia sp!, {r3, pc}
-	arm_func_end SocketRecv
+	arm_func_end recv
 
 	arm_func_start recvfrom
 recvfrom: ; 0x022F509C

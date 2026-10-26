@@ -66,11 +66,11 @@
 .public RC4Encrypt_Gsi
 .public RC4Init_Gsi
 .public SOC_GetHostByName
-.public SHA1Input_Ghi
+.public SHA1Input
 .public SHA1PadMessage
 .public SHA1ProcessMessageBlock
-.public SHA1Reset_Gsi
-.public SHA1Result_Gsi
+.public SHA1Reset
+.public SHA1Result
 .public socket
 .public SocketStartUp_Ghi
 .public Util_RandInt
@@ -105,7 +105,6 @@
 .public memcmp
 .public memcpy
 .public memset
-.public ov00_02318474
 .public ov00_0231A7BC
 .public ov00_0231A7E0
 .public ov00_02328800

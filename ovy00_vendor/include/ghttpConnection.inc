@@ -38,9 +38,9 @@
 .public MD5Update
 .public RC4Encrypt_Gsi
 .public RC4Init_Gsi
-.public SHA1Input_Ghi
-.public SHA1Reset_Gsi
-.public SHA1Result_Gsi
+.public SHA1Input
+.public SHA1Reset
+.public SHA1Result
 .public send
 .public Util_RandInt
 .public Util_RandSeed

@@ -50,11 +50,11 @@
 .public RC4Encrypt_Gsi
 .public RC4Init_Gsi
 .public SendPacket_Gsi
-.public SHA1Input_Ghi
+.public SHA1Input
 .public SHA1PadMessage
 .public SHA1ProcessMessageBlock
-.public SHA1Reset_Gsi
-.public SHA1Result_Gsi
+.public SHA1Reset
+.public SHA1Result
 .public Util_RandInt
 .public Util_RandSeed
 .public _ll_udiv
@@ -86,7 +86,6 @@
 .public memcmp
 .public memcpy
 .public memset
-.public ov00_02318474
 .public ov00_02328800
 .public ov00_02328884
 .public ov00_023288DC

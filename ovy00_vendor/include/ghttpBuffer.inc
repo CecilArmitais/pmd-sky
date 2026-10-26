@@ -75,11 +75,11 @@
 .public RC4Encrypt_Gsi
 .public RC4Init_Gsi
 .public SendPacket_Gsi
-.public SHA1Input_Ghi
+.public SHA1Input
 .public SHA1PadMessage
 .public SHA1ProcessMessageBlock
-.public SHA1Reset_Gsi
-.public SHA1Result_Gsi
+.public SHA1Reset
+.public SHA1Result
 .public send
 .public Util_RandInt
 .public Util_RandSeed
@@ -119,7 +119,6 @@
 .public memcpy
 .public memmove
 .public memset
-.public ov00_02318474
 .public ov00_0231A7E4
 .public ov00_0231A7E8
 .public ov00_0231A7EC

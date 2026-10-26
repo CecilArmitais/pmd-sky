@@ -189,29 +189,29 @@ ghiEncryptorGenerateEncryptionKeys: ; 0x022FA168
 	sub sp, sp, #0x114
 	mov r4, r0
 	add r0, sp, #0xac
-	bl SHA1Reset_Gsi
+	bl SHA1Reset
 	ldr r1, _022FA698 ; =ov00_0231A810
 	add r0, sp, #0xac
 	mov r2, #1
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r1, r4, #0x2a4
 	add r0, sp, #0xac
 	add r1, r1, #0x400
 	mov r2, #0x30
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r1, r4, #0x284
 	add r0, sp, #0xac
 	add r1, r1, #0x400
 	mov r2, #0x20
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r1, r4, #0x264
 	add r0, sp, #0xac
 	add r1, r1, #0x400
 	mov r2, #0x20
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r0, sp, #0xac
 	add r1, sp, #0x40
-	bl SHA1Result_Gsi
+	bl SHA1Result
 	add r0, sp, #0x54
 	bl MD5Init
 	add r1, r4, #0x2a4
@@ -228,29 +228,29 @@ ghiEncryptorGenerateEncryptionKeys: ; 0x022FA168
 	add r1, sp, #0x54
 	bl MD5Final
 	add r0, sp, #0xac
-	bl SHA1Reset_Gsi
+	bl SHA1Reset
 	ldr r1, _022FA69C ; =ov00_0231A814
 	add r0, sp, #0xac
 	mov r2, #2
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r1, r4, #0x2a4
 	add r0, sp, #0xac
 	add r1, r1, #0x400
 	mov r2, #0x30
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r1, r4, #0x284
 	add r0, sp, #0xac
 	add r1, r1, #0x400
 	mov r2, #0x20
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r1, r4, #0x264
 	add r0, sp, #0xac
 	add r1, r1, #0x400
 	mov r2, #0x20
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r0, sp, #0xac
 	add r1, sp, #0x40
-	bl SHA1Result_Gsi
+	bl SHA1Result
 	add r0, sp, #0x54
 	bl MD5Init
 	add r1, r4, #0x2a4
@@ -267,29 +267,29 @@ ghiEncryptorGenerateEncryptionKeys: ; 0x022FA168
 	add r1, sp, #0x54
 	bl MD5Final
 	add r0, sp, #0xac
-	bl SHA1Reset_Gsi
+	bl SHA1Reset
 	ldr r1, _022FA6A0 ; =ov00_0231A818
 	add r0, sp, #0xac
 	mov r2, #3
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r1, r4, #0x2a4
 	add r0, sp, #0xac
 	add r1, r1, #0x400
 	mov r2, #0x30
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r1, r4, #0x284
 	add r0, sp, #0xac
 	add r1, r1, #0x400
 	mov r2, #0x20
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r1, r4, #0x264
 	add r0, sp, #0xac
 	add r1, r1, #0x400
 	mov r2, #0x20
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r0, sp, #0xac
 	add r1, sp, #0x40
-	bl SHA1Result_Gsi
+	bl SHA1Result
 	add r0, sp, #0x54
 	bl MD5Init
 	add r1, r4, #0x2a4
@@ -306,29 +306,29 @@ ghiEncryptorGenerateEncryptionKeys: ; 0x022FA168
 	add r1, sp, #0x54
 	bl MD5Final
 	add r0, sp, #0xac
-	bl SHA1Reset_Gsi
+	bl SHA1Reset
 	ldr r1, _022FA698 ; =ov00_0231A810
 	add r0, sp, #0xac
 	mov r2, #1
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r1, r4, #0x2d4
 	add r0, sp, #0xac
 	add r1, r1, #0x400
 	mov r2, #0x30
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r1, r4, #0x264
 	add r0, sp, #0xac
 	add r1, r1, #0x400
 	mov r2, #0x20
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r1, r4, #0x284
 	add r0, sp, #0xac
 	add r1, r1, #0x400
 	mov r2, #0x20
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r0, sp, #0xac
 	add r1, sp, #0x40
-	bl SHA1Result_Gsi
+	bl SHA1Result
 	add r0, sp, #0x54
 	bl MD5Init
 	add r1, r4, #0x2d4
@@ -344,29 +344,29 @@ ghiEncryptorGenerateEncryptionKeys: ; 0x022FA168
 	add r1, sp, #0x54
 	bl MD5Final
 	add r0, sp, #0xac
-	bl SHA1Reset_Gsi
+	bl SHA1Reset
 	ldr r1, _022FA69C ; =ov00_0231A814
 	add r0, sp, #0xac
 	mov r2, #2
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r1, r4, #0x2d4
 	add r0, sp, #0xac
 	add r1, r1, #0x400
 	mov r2, #0x30
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r1, r4, #0x264
 	add r0, sp, #0xac
 	add r1, r1, #0x400
 	mov r2, #0x20
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r1, r4, #0x284
 	add r0, sp, #0xac
 	add r1, r1, #0x400
 	mov r2, #0x20
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r0, sp, #0xac
 	add r1, sp, #0x40
-	bl SHA1Result_Gsi
+	bl SHA1Result
 	add r0, sp, #0x54
 	bl MD5Init
 	add r1, r4, #0x2d4
@@ -382,29 +382,29 @@ ghiEncryptorGenerateEncryptionKeys: ; 0x022FA168
 	add r1, sp, #0x54
 	bl MD5Final
 	add r0, sp, #0xac
-	bl SHA1Reset_Gsi
+	bl SHA1Reset
 	ldr r1, _022FA6A0 ; =ov00_0231A818
 	add r0, sp, #0xac
 	mov r2, #3
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r0, r4, #0x2d4
 	add r1, r0, #0x400
 	add r0, sp, #0xac
 	mov r2, #0x30
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r1, r4, #0x264
 	add r0, sp, #0xac
 	add r1, r1, #0x400
 	mov r2, #0x20
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r1, r4, #0x284
 	add r0, sp, #0xac
 	add r1, r1, #0x400
 	mov r2, #0x20
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r0, sp, #0xac
 	add r1, sp, #0x40
-	bl SHA1Result_Gsi
+	bl SHA1Result
 	add r0, sp, #0x54
 	bl MD5Init
 	add r1, r4, #0x2d4
@@ -420,29 +420,29 @@ ghiEncryptorGenerateEncryptionKeys: ; 0x022FA168
 	add r1, sp, #0x54
 	bl MD5Final
 	add r0, sp, #0xac
-	bl SHA1Reset_Gsi
+	bl SHA1Reset
 	ldr r1, _022FA6A4 ; =ov00_0231A81C
 	add r0, sp, #0xac
 	mov r2, #4
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r1, r4, #0x2d4
 	add r0, sp, #0xac
 	add r1, r1, #0x400
 	mov r2, #0x30
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r1, r4, #0x264
 	add r0, sp, #0xac
 	add r1, r1, #0x400
 	mov r2, #0x20
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r1, r4, #0x284
 	add r0, sp, #0xac
 	add r1, r1, #0x400
 	mov r2, #0x20
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r0, sp, #0xac
 	add r1, sp, #0x40
-	bl SHA1Result_Gsi
+	bl SHA1Result
 	add r0, sp, #0x54
 	bl MD5Init
 	add r1, r4, #0x2d4
@@ -561,7 +561,7 @@ ghiEncryptorSslInitFunc: ; 0x022FA6A8
 	bl MD5Init
 	add r0, r4, #0x1fc
 	add r0, r0, #0x400
-	bl SHA1Reset_Gsi
+	bl SHA1Reset
 	mov r0, #0x16
 	mov r1, #3
 	mov r2, #0
@@ -650,7 +650,7 @@ _022FA7F0:
 	add r0, r0, #0x400
 	add r1, r1, #5
 	mov r2, #0x2d
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r1, sp, #0
 	add r0, r6, #0x54
 	mov r2, #0x32
@@ -1108,7 +1108,7 @@ _022FAD58:
 	mov r2, r6
 	add r0, r0, #0x400
 	add r1, r3, r1
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	b _022FBCE4
 _022FAF0C:
 	cmp r0, #0xb
@@ -1603,7 +1603,7 @@ _022FB630:
 	mov r2, r6
 	add r0, r0, #0x400
 	add r1, r3, r1
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	b _022FBCE4
 _022FB6A0:
 	cmp r0, #0xe
@@ -1640,7 +1640,7 @@ _022FB6A0:
 	ldr r2, [sp]
 	add r0, r0, #0x400
 	sub r2, r3, r2
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	ldr r0, [r7, #0x108]
 	mov r0, r0, lsl #2
 	add r2, r0, #9
@@ -1732,7 +1732,7 @@ _022FB7A0:
 	add r1, r6, #5
 	add r0, r0, #0x400
 	add r2, r2, #4
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	ldr r2, [r5, #0x58]
 	ldr r1, [r5, #0x60]
 	mov r0, #0x14
@@ -1804,22 +1804,22 @@ _022FB7A0:
 	ldr r1, _022FBD18 ; =ov00_0231A890
 	add r0, r0, #0x400
 	mov r2, #4
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r0, r7, #0x1fc
 	add r1, r7, #0x2d4
 	add r0, r0, #0x400
 	add r1, r1, #0x400
 	mov r2, #0x30
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r0, r7, #0x1fc
 	ldr r1, _022FBD1C ; =ov00_0231A824
 	add r0, r0, #0x400
 	mov r2, #0x28
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r0, r7, #0x1fc
 	add r0, r0, #0x400
 	add r1, sp, #0x2c
-	bl SHA1Result_Gsi
+	bl SHA1Result
 	add r0, r7, #0x1a4
 	add r0, r0, #0x400
 	bl MD5Init
@@ -1845,27 +1845,27 @@ _022FB7A0:
 	bl MD5Final
 	add r0, r7, #0x1fc
 	add r0, r0, #0x400
-	bl SHA1Reset_Gsi
+	bl SHA1Reset
 	add r0, r7, #0x1fc
 	add r1, r7, #0x2d4
 	add r0, r0, #0x400
 	add r1, r1, #0x400
 	mov r2, #0x30
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r0, r7, #0x1fc
 	ldr r1, _022FBD20 ; =ov00_0231A85C
 	add r0, r0, #0x400
 	mov r2, #0x28
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r0, r7, #0x1fc
 	add r0, r0, #0x400
 	add r1, sp, #0x2c
 	mov r2, #0x14
-	bl SHA1Input_Ghi
+	bl SHA1Input
 	add r0, r7, #0x1fc
 	add r0, r0, #0x400
 	add r1, sp, #0x2c
-	bl SHA1Result_Gsi
+	bl SHA1Result
 	ldr r1, [r5, #0x58]
 	ldr r0, [r5, #0x60]
 	add r3, sp, #0x40

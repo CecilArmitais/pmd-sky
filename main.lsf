@@ -709,7 +709,7 @@ Overlay OVY_0
 	Object ovy00_vendor/gsCrypt.o
 	Object ovy00_vendor/gsLargeInt.o
 	Object ovy00_vendor/gsRC4.o
-	Object ovy00_vendor/gsSHA1.o
+	Object lib/NitroDWC/gs/common/src/gsSHA1.o (.text)
 	Object ovy00_vendor/gsUdpEngine.o
 	Object ovy00_vendor/gsXML.o
 	Object ovy00_vendor/ghttpBuffer.o
@@ -769,6 +769,8 @@ Overlay OVY_0
 	Object ovy00_vendor/overlay_00_rodata_02318284.o
 	Object lib/NitroDWC/gs/src/md5c.o (.rodata)
 	Object ovy00_vendor/overlay_00_rodata_02318468.o (.rodata)
+	Object lib/NitroDWC/gs/common/src/gsSHA1.o (.rodata)
+	Object ovy00_vendor/overlay_00_rodata_02318484.o (.rodata)
 	Object lib/NitroDWC/gs/gstats/src/gstats.o (.rodata)
 	Object ovy00_vendor/overlay_00_rodata_02318760.o
 	Object ovy00_vendor/overlay_00_rodata_02318468.o (.data)

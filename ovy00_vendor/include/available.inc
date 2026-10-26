@@ -15,7 +15,6 @@
 .public ghiInitReadOnlyBuffer
 .public ghiResizeBuffer
 .public gsCryptRSAEncryptBuffer
-.public gsCryptRSAPKCS1EncryptBuffer
 .public gsLargeIntDiv
 .public gsLargeIntPowerMod
 .public gsLargeIntReverseBytes
@@ -50,7 +49,6 @@
 .public gsUdpUnrecognizedMsgCB
 .public gsXmlWriterGetData
 .public gsXmlWriterGetDataLength
-.public gsiCryptRSAGeneratePad
 .public gsiLargeIntAdd
 .public gsiLargeIntCompare
 .public gsiLargeIntDiv

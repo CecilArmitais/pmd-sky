@@ -16,7 +16,6 @@
 .public ghiInitReadOnlyBuffer
 .public ghiResizeBuffer
 .public gsCryptRSAEncryptBuffer
-.public gsCryptRSAPKCS1EncryptBuffer
 .public gsUdpClosedRoutingCB
 .public gsUdpConnAttemptCB
 .public gsUdpConnectedRoutingCB
@@ -45,7 +44,6 @@
 .public gsUdpUnrecognizedMsgCB
 .public gsXmlWriterGetData
 .public gsXmlWriterGetDataLength
-.public gsiCryptRSAGeneratePad
 .public HandlePacket
 .public RC4Encrypt_Gsi
 .public RC4Init_Gsi

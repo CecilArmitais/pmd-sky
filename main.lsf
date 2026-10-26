@@ -706,7 +706,7 @@ Overlay OVY_0
 	Object lib/NitroDWC/gs/src/md5c.o (.text)
 	Object ovy00_vendor/nonport.o
 	Object ovy00_vendor/available.o
-	Object ovy00_vendor/gsCrypt.o
+	Object lib/NitroDWC/gs/common/src/gsCrypt.o (.text)
 	Object ovy00_vendor/gsLargeInt.o
 	Object ovy00_vendor/gsRC4.o
 	Object lib/NitroDWC/gs/common/src/gsSHA1.o (.text)

@@ -16,7 +16,6 @@
 .public ghiInitReadOnlyBuffer
 .public ghiResizeBuffer
 .public gsCryptRSAEncryptBuffer
-.public gsCryptRSAPKCS1EncryptBuffer
 .public gsLargeIntDiv
 .public gsLargeIntPowerMod
 .public gsLargeIntReverseBytes
@@ -49,7 +48,6 @@
 .public gsUdpRemotePeerCompare2
 .public gsUdpSocketError
 .public gsUdpUnrecognizedMsgCB
-.public gsiCryptRSAGeneratePad
 .public gsiLargeIntAdd
 .public gsiLargeIntCompare
 .public gsiLargeIntDiv

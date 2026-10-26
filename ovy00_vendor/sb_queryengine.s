@@ -3,6 +3,42 @@
 
 	.text
 
+	arm_func_start FIFOAddRear
+FIFOAddRear: ; 0x02314750
+	ldr r2, [r0, #4]
+	cmp r2, #0
+	strne r1, [r2, #0x24]
+	str r1, [r0, #4]
+	mov r2, #0
+	str r2, [r1, #0x24]
+	ldr r2, [r0]
+	cmp r2, #0
+	streq r1, [r0]
+	ldr r1, [r0, #8]
+	add r1, r1, #1
+	str r1, [r0, #8]
+	bx lr
+	arm_func_end FIFOAddRear
+
+	arm_func_start FIFOGetFirst
+FIFOGetFirst: ; 0x02314784
+	ldr r2, [r0]
+	cmp r2, #0
+	beq _023147B0
+	ldr r1, [r2, #0x24]
+	str r1, [r0]
+	cmp r1, #0
+	moveq r1, #0
+	streq r1, [r0, #4]
+	ldr r1, [r0, #8]
+	sub r1, r1, #1
+	str r1, [r0, #8]
+_023147B0:
+	mov r0, r2
+	bx lr
+	arm_func_end FIFOGetFirst
+
+
 	arm_func_start FIFORemove
 FIFORemove: ; 0x023147B8
 	ldr r2, [r0]
@@ -234,7 +270,7 @@ _02314AD0:
 	ldmeqia sp!, {r3, r4, r5, r6, pc}
 	mov r1, r4
 	add r0, r5, #8
-	bl FifoAddRear
+	bl FIFOAddRear
 	add sp, sp, #0x114
 	ldmia sp!, {r3, r4, r5, r6, pc}
 	.align 2, 0
@@ -354,7 +390,7 @@ _02314C54:
 	mov r0, sb
 	mov r1, r8
 	mov r2, r7
-	bl SbServerParseQR2FullKeysSplit
+	bl SBServerParseQR2FullKeysSplit
 	ldrb r0, [sb, #0x28]
 	cmp r0, #0xff
 	ldmneia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -366,7 +402,7 @@ _02314CA4:
 	mov r0, sb
 	mov r1, r8
 	mov r2, r7
-	bl SbServerParseQR2FullKeysSingle
+	bl SBServerParseQR2FullKeysSingle
 	ldrb r0, [sb, #0x14]
 	orr r0, r0, #0x43
 	strb r0, [sb, #0x14]

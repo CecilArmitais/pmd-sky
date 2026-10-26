@@ -1,6 +1,14 @@
 #pragma once
+.public B64Encode
+.public DoFind
+.public DoGet
+.public DoSet
 .public GSISocketSelect
+.public TableEnter
+.public Util_RandInt
+.public Util_RandSeed
 .public atoi
+.public goastrdup
 .public gpiCallErrorCallback
 .public ov00_0231BD70
 .public ov00_0231BD78
@@ -8,7 +16,8 @@
 .public ov00_0231BD8C
 .public ov00_0231BD94
 .public ov00_0231BDCC
+.public ov00_023289D8
 .public strlen
 .public strncmp
+.public strncpy
 .public strstr
-.public strzcpy

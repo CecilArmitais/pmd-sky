@@ -905,7 +905,7 @@ gt2CreateSocket: ; 0x0230E074
 	mov ip, #0
 	str lr, [sp]
 	str ip, [sp, #4]
-	bl Gti2CreateSocket
+	bl gti2CreateSocket
 	add sp, sp, #8
 	ldmia sp!, {r3, pc}
 	arm_func_end gt2CreateSocket

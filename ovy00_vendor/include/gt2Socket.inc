@@ -6,8 +6,8 @@
 .public ArrayNth
 .public CanSendOnSocket
 .public GOAGetLastError
-.public Gti2HandleHostUnreachable
-.public SocketCreate
+.public gti2HandleHostUnreachable
+.public socket
 .public SocketShutDown
 .public SocketStartUp_Ghi
 .public TableEnter

@@ -107,8 +107,8 @@ _02304A90: .word 0x51EB851F
 _02304A94: .word 0x0000076C
 	arm_func_end gpiIsValidDate
 
-	arm_func_start GpiDateToInt
-GpiDateToInt: ; 0x02304A98
+	arm_func_start gpiDateToInt
+gpiDateToInt: ; 0x02304A98
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov lr, r1, asr #0x18
 	mov ip, r1, asr #0x10
@@ -139,7 +139,7 @@ _02304AEC:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	.align 2, 0
 _02304B04: .word ov00_0231B458
-	arm_func_end GpiDateToInt
+	arm_func_end gpiDateToInt
 
 	arm_func_start gpiInfoCacheToArg
 gpiInfoCacheToArg: ; 0x02304B08
@@ -279,8 +279,8 @@ _02304C74:
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end gpiInfoCacheToArg
 
-	arm_func_start GpiProcessGetInfo
-GpiProcessGetInfo: ; 0x02304D00
+	arm_func_start gpiProcessGetInfo
+gpiProcessGetInfo: ; 0x02304D00
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x268
 	mov r4, r2
@@ -337,7 +337,7 @@ _02304DC0:
 	add r2, sp, #0x10
 	mov r0, sl
 	mov r1, sb
-	bl GpiGetProfile
+	bl gpiGetProfile
 	mov r0, #0
 	add r7, sp, #0x178
 	mov r1, r0
@@ -504,7 +504,7 @@ _02305040:
 	add r3, sp, #0x230
 	mov r0, sl
 	str r5, [sp]
-	bl GpiDateToInt
+	bl gpiDateToInt
 	cmp r0, #0
 	addne sp, sp, #0x268
 	ldmneia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -704,7 +704,7 @@ _02305320:
 	bne _02305350
 	mov r0, sl
 	mov r1, sb
-	bl GpiProfileListAdd
+	bl gpiProfileListAdd
 	str r0, [sp, #0x10]
 _02305350:
 	mov r8, r4
@@ -722,7 +722,7 @@ _02305364:
 	beq _0230538C
 	mov r0, sl
 	mov r1, sb
-	bl GpiProfileListAdd
+	bl gpiProfileListAdd
 	str r0, [sp, #0x10]
 _0230538C:
 	cmp r8, #0
@@ -744,7 +744,7 @@ _023053BC:
 	ldr r1, [sp, #0x10]
 	add r2, sp, #0x178
 	mov r0, sl
-	bl GpiSetInfoCache
+	bl gpiSetInfoCache
 _023053D8:
 	ldr r1, [fp, #0xc]
 	ldr r0, [fp, #0x10]
@@ -818,10 +818,10 @@ _023054DC: .word ov00_0231B58C
 _023054E0: .word ov00_0231B594
 _023054E4: .word ov00_0231B59C
 _023054E8: .word ov00_0231B5A4
-	arm_func_end GpiProcessGetInfo
+	arm_func_end gpiProcessGetInfo
 
-	arm_func_start GpiAddLocalInfo
-GpiAddLocalInfo: ; 0x023054EC
+	arm_func_start gpiAddLocalInfo
+gpiAddLocalInfo: ; 0x023054EC
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r4, [r6]
@@ -883,7 +883,7 @@ _023055C4: .word ov00_0231B5B4
 _023055C8: .word ov00_0231B5CC
 _023055CC: .word ov00_0231B5D8
 _023055D0: .word ov00_0231B5E0
-	arm_func_end GpiAddLocalInfo
+	arm_func_end gpiAddLocalInfo
 
 	arm_func_start gpiSendLocalInfo
 gpiSendLocalInfo: ; 0x023055D4
@@ -1264,8 +1264,8 @@ _02305B1C: .word ov00_0231B584
 _02305B20: .word ov00_0231B6A4
 	arm_func_end gpiSetInfoi
 
-	arm_func_start GpiSetInfos
-GpiSetInfos: ; 0x02305B24
+	arm_func_start gpiSetInfos
+gpiSetInfos: ; 0x02305B24
 	stmdb sp!, {r4, r5, r6, lr}
 	sub sp, sp, #0x130
 	mov r6, r0
@@ -1417,7 +1417,7 @@ _02305D28:
 	add r0, r4, #0x77
 	add r1, sp, #0
 	add r0, r0, #0x100
-	bl PasswordEncryptString
+	bl gpiEncodeString
 	ldr r1, _02306294 ; =ov00_0231B6C4
 	add r2, sp, #0
 	mov r0, r6
@@ -1814,10 +1814,10 @@ _023062FC: .word ov00_0231B574
 _02306300: .word ov00_0231B57C
 _02306304: .word ov00_0231B584
 _02306308: .word ov00_0231B6A4
-	arm_func_end GpiSetInfos
+	arm_func_end gpiSetInfos
 
-	arm_func_start GpiSendGetInfo
-GpiSendGetInfo: ; 0x0230630C
+	arm_func_start gpiSendGetInfo
+gpiSendGetInfo: ; 0x0230630C
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	ldr r4, [r7]
@@ -1857,10 +1857,10 @@ _02306394: .word ov00_0231B720
 _02306398: .word ov00_0231B4A0
 _0230639C: .word ov00_0231B738
 _023063A0: .word ov00_0231B5D8
-	arm_func_end GpiSendGetInfo
+	arm_func_end gpiSendGetInfo
 
-	arm_func_start GpiGetInfo
-GpiGetInfo: ; 0x023063A4
+	arm_func_start gpiGetInfo
+gpiGetInfo: ; 0x023063A4
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x1c
 	mov r8, r0
@@ -1881,7 +1881,7 @@ GpiGetInfo: ; 0x023063A4
 	add r2, sp, #0x18
 	mov r0, r8
 	mov r1, r7
-	bl GpiGetProfile
+	bl gpiGetProfile
 	cmp r0, #0
 	ldrne r0, [sp, #0x18]
 	ldrne r0, [r0, #0x10]
@@ -1913,7 +1913,7 @@ _02306434:
 	str r5, [sp, #0xc]
 	str ip, [sp, #0x10]
 	str ip, [sp, #8]
-	bl GpiAddOperation
+	bl gpiAddOperation
 	cmp r0, #0
 	addne sp, sp, #0x1c
 	ldmneia sp!, {r3, r4, r5, r6, r7, r8, pc}
@@ -1943,7 +1943,7 @@ _023064C4:
 	mov r1, #2
 	mov r2, #0
 	str r4, [sp, #8]
-	bl GpiAddOperation
+	bl gpiAddOperation
 	cmp r0, #0
 	addne sp, sp, #0x1c
 	ldmneia sp!, {r3, r4, r5, r6, r7, r8, pc}
@@ -1952,7 +1952,7 @@ _023064C4:
 	ldr r5, [r1, #0x18]
 	mov r1, r7
 	mov r2, r5
-	bl GpiSendGetInfo
+	bl gpiSendGetInfo
 	cmp r0, #0
 	addne sp, sp, #0x1c
 	ldmneia sp!, {r3, r4, r5, r6, r7, r8, pc}
@@ -1971,10 +1971,10 @@ _02306538:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _02306544: .word ov00_0231B5A4
-	arm_func_end GpiGetInfo
+	arm_func_end gpiGetInfo
 
-	arm_func_start GpiSetInfoCache
-GpiSetInfoCache: ; 0x02306548
+	arm_func_start gpiSetInfoCache
+gpiSetInfoCache: ; 0x02306548
 	stmdb sp!, {r4, r5, r6, lr}
 	ldr r0, [r0]
 	mov r5, r1
@@ -1984,7 +1984,7 @@ GpiSetInfoCache: ; 0x02306548
 	moveq r0, #1
 	ldmeqia sp!, {r4, r5, r6, pc}
 	mov r0, r5
-	bl GpiFreeInfoCache
+	bl gpiFreeInfoCache
 	mov r0, #0xf0
 	bl gsimalloc
 	movs r6, r0
@@ -2031,5 +2031,59 @@ _0230660C:
 	movne r0, #1
 	moveq r0, #0
 	ldmia sp!, {r4, r5, r6, pc}
-	arm_func_end GpiSetInfoCache
+	arm_func_end gpiSetInfoCache
 
+	arm_func_start gpiFreeInfoCache
+gpiFreeInfoCache: ; 0x02306620
+	stmdb sp!, {r4, lr}
+	mov r4, r0
+	ldr r0, [r4, #0x10]
+	cmp r0, #0
+	ldmeqia sp!, {r4, pc}
+	ldr r0, [r0]
+	bl gsifree
+	ldr r0, [r4, #0x10]
+	mov r1, #0
+	str r1, [r0]
+	ldr r0, [r4, #0x10]
+	ldr r0, [r0, #4]
+	bl gsifree
+	ldr r0, [r4, #0x10]
+	mov r1, #0
+	str r1, [r0, #4]
+	ldr r0, [r4, #0x10]
+	ldr r0, [r0, #8]
+	bl gsifree
+	ldr r0, [r4, #0x10]
+	mov r1, #0
+	str r1, [r0, #8]
+	ldr r0, [r4, #0x10]
+	ldr r0, [r0, #0xc]
+	bl gsifree
+	ldr r0, [r4, #0x10]
+	mov r1, #0
+	str r1, [r0, #0xc]
+	ldr r0, [r4, #0x10]
+	ldr r0, [r0, #0x10]
+	bl gsifree
+	ldr r0, [r4, #0x10]
+	mov r1, #0
+	str r1, [r0, #0x10]
+	ldr r0, [r4, #0x10]
+	ldr r0, [r0, #0x14]
+	bl gsifree
+	ldr r0, [r4, #0x10]
+	mov r1, #0
+	str r1, [r0, #0x14]
+	ldr r0, [r4, #0x10]
+	ldr r0, [r0, #0xc8]
+	bl gsifree
+	ldr r0, [r4, #0x10]
+	mov r1, #0
+	str r1, [r0, #0xc8]
+	ldr r0, [r4, #0x10]
+	bl gsifree
+	mov r0, #0
+	str r0, [r4, #0x10]
+	ldmia sp!, {r4, pc}
+	arm_func_end gpiFreeInfoCache

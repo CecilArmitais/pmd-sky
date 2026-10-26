@@ -3,6 +3,19 @@
 
 	.text
 
+	arm_func_start strzcpy
+strzcpy: ; 0x0230B930
+	stmdb sp!, {r3, r4, r5, lr}
+	mov r5, r0
+	mov r4, r2
+	bl strncpy
+	add r0, r5, r4
+	mov r1, #0
+	strb r1, [r0, #-1]
+	ldmia sp!, {r3, r4, r5, pc}
+	arm_func_end strzcpy
+
+
 	arm_func_start gpiCheckForError
 gpiCheckForError: ; 0x0230B950
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
@@ -99,8 +112,8 @@ _0230BA84:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	arm_func_end gpiValueForKey
 
-	arm_func_start GpiCheckSocketConnect
-GpiCheckSocketConnect: ; 0x0230BA94
+	arm_func_start gpiCheckSocketConnect
+gpiCheckSocketConnect: ; 0x0230BA94
 	stmdb sp!, {r3, r4, r5, lr}
 	sub sp, sp, #8
 	mov ip, #0
@@ -154,10 +167,10 @@ _0230BB44:
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0230BB54: .word ov00_0231BD94
-	arm_func_end GpiCheckSocketConnect
+	arm_func_end gpiCheckSocketConnect
 
-	arm_func_start GpiReadKeyAndValue
-GpiReadKeyAndValue: ; 0x0230BB58
+	arm_func_start gpiReadKeyAndValue
+gpiReadKeyAndValue: ; 0x0230BB58
 	stmdb sp!, {r4, r5, r6, lr}
 	ldr ip, [r2]
 	mov r4, r0
@@ -251,7 +264,7 @@ _0230BC70:
 	.align 2, 0
 _0230BCA0: .word ov00_0231BDCC
 _0230BCA4: .word 0x000001FF
-	arm_func_end GpiReadKeyAndValue
+	arm_func_end gpiReadKeyAndValue
 
 	arm_func_start gpiSetError
 gpiSetError: ; 0x0230BCA8
@@ -276,3 +289,44 @@ gpiSetErrorString: ; 0x0230BCCC
 _0230BCDC: .word strzcpy
 	arm_func_end gpiSetErrorString
 
+
+	arm_func_start gpiEncodeString
+gpiEncodeString: ; 0x0230BCE0
+	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
+	sub sp, sp, #0x20
+	mov sl, r0
+	mov sb, r1
+	bl strlen
+	mov r7, r0
+	ldr r0, _0230BD64 ; =0x79707367
+	bl Util_RandSeed
+	cmp r7, #0
+	mov r6, #0
+	bls _0230BD40
+	add r8, sp, #0
+	mov r5, r6
+	mov r4, #0xff
+_0230BD18:
+	mov r0, r5
+	mov r1, r4
+	bl Util_RandInt
+	ldrsb r1, [sl, r6]
+	mov r0, r0, lsl #0x18
+	add r6, r6, #1
+	eor r0, r1, r0, asr #24
+	cmp r6, r7
+	strb r0, [r8], #1
+	blo _0230BD18
+_0230BD40:
+	add r0, sp, #0
+	mov r4, #0
+	mov r1, sb
+	mov r2, r7
+	mov r3, #1
+	strb r4, [r0, r6]
+	bl B64Encode
+	add sp, sp, #0x20
+	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
+	.align 2, 0
+_0230BD64: .word 0x79707367
+	arm_func_end gpiEncodeString

@@ -11,7 +11,7 @@
 .public SBServerListClear
 .public SBServerListDisconnect
 .public SBServerListNth
-.public SbServerListConnectAndQuery
+.public SBServerListConnectAndQuery
 .public gsifree
 .public inet_addr
 .public msleep

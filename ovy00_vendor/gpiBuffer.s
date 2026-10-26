@@ -3,6 +3,89 @@
 
 	.text
 
+	arm_func_start gpiAppendCharToBuffer
+gpiAppendCharToBuffer: ; 0x0230251C
+	stmdb sp!, {r4, r5, r6, r7, r8, lr}
+	mov r4, r1
+	ldr r5, [r4, #8]
+	ldr r6, [r4, #4]
+	mov r8, r0
+	mov r7, r2
+	cmp r6, r5
+	ldr r0, [r4]
+	bne _02302568
+	add r6, r6, #0x800
+	add r1, r6, #1
+	bl gsirealloc
+	cmp r0, #0
+	bne _02302568
+	ldr r1, _02302590 ; =ov00_0231AFB0
+	mov r0, r8
+	bl gpiSetErrorString
+	mov r0, #1
+	ldmia sp!, {r4, r5, r6, r7, r8, pc}
+_02302568:
+	strb r7, [r0, r5]
+	add r1, r5, #1
+	mov r2, #0
+	strb r2, [r0, r1]
+	ldr r1, [r4, #8]
+	add r1, r1, #1
+	str r1, [r4, #8]
+	stmia r4, {r0, r6}
+	mov r0, r2
+	ldmia sp!, {r4, r5, r6, r7, r8, pc}
+	.align 2, 0
+_02302590: .word ov00_0231AFB0
+	arm_func_end gpiAppendCharToBuffer
+
+	arm_func_start gpiAppendStringToBufferLen
+gpiAppendStringToBufferLen: ; 0x02302594
+	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
+	movs r8, r2
+	mov sl, r0
+	mov sb, r1
+	mov r7, r3
+	moveq r0, #0
+	ldmeqia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
+	ldr r4, [sb, #8]
+	ldr r5, [sb, #4]
+	ldr r6, [sb]
+	sub r0, r5, r4
+	cmp r0, r7
+	bge _02302600
+	cmp r7, #0x800
+	movlt r0, #0x800
+	movge r0, r7
+	add r5, r5, r0
+	mov r0, r6
+	add r1, r5, #1
+	bl gsirealloc
+	movs r6, r0
+	bne _02302600
+	ldr r1, _02302634 ; =ov00_0231AFB0
+	mov r0, sl
+	bl gpiSetErrorString
+	mov r0, #1
+	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
+_02302600:
+	mov r1, r8
+	mov r2, r7
+	add r0, r6, r4
+	bl memcpy
+	add r1, r4, r7
+	mov r0, #0
+	strb r0, [r6, r1]
+	ldr r1, [sb, #8]
+	add r1, r1, r7
+	str r1, [sb, #8]
+	str r5, [sb, #4]
+	str r6, [sb]
+	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
+	.align 2, 0
+_02302634: .word ov00_0231AFB0
+	arm_func_end gpiAppendStringToBufferLen
+
 	arm_func_start gpiAppendStringToBuffer
 gpiAppendStringToBuffer: ; 0x02302638
 	stmdb sp!, {r4, r5, r6, lr}
@@ -38,8 +121,8 @@ gpiAppendIntToBuffer: ; 0x02302668
 _0230269C: .word ov00_0231AFC0
 	arm_func_end gpiAppendIntToBuffer
 
-	arm_func_start GpiSendData
-GpiSendData: ; 0x023026A0
+	arm_func_start gpiSendData
+gpiSendData: ; 0x023026A0
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	mov r8, r1
 	mov r7, r0
@@ -50,7 +133,7 @@ GpiSendData: ; 0x023026A0
 	ldr r6, [sp, #0x18]
 	ldr r5, [sp, #0x1c]
 	ldr r4, [sp, #0x20]
-	bl SocketSend
+	bl send
 	mvn r1, #0
 	cmp r0, r1
 	bne _0230274C
@@ -99,16 +182,16 @@ _02302770:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _02302778: .word ov00_0231AFC4
-	arm_func_end GpiSendData
+	arm_func_end gpiSendData
 
-	arm_func_start GpiSendOrBufferChar
-GpiSendOrBufferChar: ; 0x0230277C
+	arm_func_start gpiSendOrBufferChar
+gpiSendOrBufferChar: ; 0x0230277C
 	mov r0, #0
 	bx lr
-	arm_func_end GpiSendOrBufferChar
+	arm_func_end gpiSendOrBufferChar
 
-	arm_func_start gpiSendOrBufferStringLen
-gpiSendOrBufferStringLen: ; 0x02302784
+	arm_func_start gpiSendOrBufferStringLenToPeer
+gpiSendOrBufferStringLenToPeer: ; 0x02302784
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #8
 	mov sb, r0
@@ -130,7 +213,7 @@ gpiSendOrBufferStringLen: ; 0x02302784
 	bne _02302850
 	ldrh r1, [r8, #0xc]
 	ldr r0, [r8, #8]
-	bl GsUdpEngineGetPeerOutBufferFreeSpace
+	bl gsUdpEngineGetPeerOutBufferFreeSpace
 	sub r0, r0, #0x17
 	cmp r6, r0
 	bgt _02302814
@@ -141,14 +224,14 @@ gpiSendOrBufferStringLen: ; 0x02302784
 	ldr r0, [r8, #8]
 	mov r3, r7
 	add r2, r4, #0x220
-	bl GsUdpEngineSendMessage
+	bl gsUdpEngineSendMessage
 	mov r5, r6
 	mov r6, #0
 	b _02302850
 _02302814:
 	ldrh r1, [r8, #0xc]
 	ldr r0, [r8, #8]
-	bl GsUdpEngineGetPeerOutBufferFreeSpace
+	bl gsUdpEngineGetPeerOutBufferFreeSpace
 	cmp r0, #0x17
 	bls _02302850
 	sub r5, r0, #0x17
@@ -159,7 +242,7 @@ _02302814:
 	ldr r0, [r8, #8]
 	mov r3, r7
 	add r2, r4, #0x220
-	bl GsUdpEngineSendMessage
+	bl gsUdpEngineSendMessage
 	sub r6, r6, r5
 _02302850:
 	cmp r6, #0
@@ -176,7 +259,7 @@ _02302878:
 	mov r0, #0
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
-	arm_func_end gpiSendOrBufferStringLen
+	arm_func_end gpiSendOrBufferStringLenToPeer
 
 	arm_func_start gpiSendOrBufferString
 gpiSendOrBufferString: ; 0x02302884
@@ -190,12 +273,12 @@ gpiSendOrBufferString: ; 0x02302884
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl gpiSendOrBufferStringLen
+	bl gpiSendOrBufferStringLenToPeer
 	ldmia sp!, {r4, r5, r6, pc}
 	arm_func_end gpiSendOrBufferString
 
-	arm_func_start GpiRecvToBuffer
-GpiRecvToBuffer: ; 0x023028B4
+	arm_func_start gpiRecvToBuffer
+gpiRecvToBuffer: ; 0x023028B4
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x18
 	str r0, [sp]
@@ -287,10 +370,10 @@ _023029D4:
 	.align 2, 0
 _023029FC: .word ov00_0231AFB0
 _02302A00: .word ov00_0231AFEC
-	arm_func_end GpiRecvToBuffer
+	arm_func_end gpiRecvToBuffer
 
-	arm_func_start GpiSendFromBuffer
-GpiSendFromBuffer: ; 0x02302A04
+	arm_func_start gpiSendFromBuffer
+gpiSendFromBuffer: ; 0x02302A04
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x1c
 	mov sl, r0
@@ -318,7 +401,7 @@ _02302A44:
 	mov r1, sb
 	mov r3, r5
 	str r8, [sp, #8]
-	bl GpiSendData
+	bl gpiSendData
 	cmp r0, #0
 	addne sp, sp, #0x1c
 	ldmneia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -353,10 +436,10 @@ _02302AC8:
 	mov r0, #0
 	add sp, sp, #0x1c
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	arm_func_end GpiSendFromBuffer
+	arm_func_end gpiSendFromBuffer
 
-	arm_func_start GpiSendBufferToPeer
-GpiSendBufferToPeer: ; 0x02302AF0
+	arm_func_start gpiSendBufferToPeer
+gpiSendBufferToPeer: ; 0x02302AF0
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x14
 	str r3, [sp, #8]
@@ -379,7 +462,7 @@ GpiSendBufferToPeer: ; 0x02302AF0
 	ldmeqia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	mov r0, sl
 	mov r1, sb
-	bl GsUdpEngineGetPeerOutBufferFreeSpace
+	bl gsUdpEngineGetPeerOutBufferFreeSpace
 	sub r0, r0, #0x17
 	cmp r4, r0
 	bgt _02302B84
@@ -390,14 +473,14 @@ GpiSendBufferToPeer: ; 0x02302AF0
 	add r2, fp, #0x220
 	add r3, r5, r6
 	str r7, [sp, #4]
-	bl GsUdpEngineSendMessage
+	bl gsUdpEngineSendMessage
 	mov r7, r4
 	mov r4, #0
 	b _02302BD4
 _02302B84:
 	mov r0, sl
 	mov r1, sb
-	bl GsUdpEngineGetPeerOutBufferFreeSpace
+	bl gsUdpEngineGetPeerOutBufferFreeSpace
 	sub r8, r0, #0x17
 	cmp r8, #0x17
 	bls _02302BD4
@@ -409,7 +492,7 @@ _02302B84:
 	mov r0, sl
 	mov r1, sb
 	add r2, fp, #0x220
-	bl GsUdpEngineSendMessage
+	bl gsUdpEngineSendMessage
 	cmp r0, #8
 	beq _02302BD4
 	add r7, r7, r8
@@ -440,7 +523,7 @@ _02302C0C:
 	mov r0, sl
 	mov r1, sb
 	str r6, [r3, #0xc]
-	bl GsUdpEngineGetPeerState
+	bl gsUdpEngineGetPeerState
 	ldr r0, [sp, #0x10]
 	cmp r0, #3
 	ldreq r0, [sp, #0x38]
@@ -451,7 +534,7 @@ _02302C0C:
 	mov r0, #0
 	add sp, sp, #0x14
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	arm_func_end GpiSendBufferToPeer
+	arm_func_end gpiSendBufferToPeer
 
 	arm_func_start gpiReadMessageFromBuffer
 gpiReadMessageFromBuffer: ; 0x02302C58
@@ -565,4 +648,3 @@ _02302DD4:
 	str r0, [r4, #0xc]
 	ldmia sp!, {r4, pc}
 	arm_func_end gpiClipBufferToPosition
-

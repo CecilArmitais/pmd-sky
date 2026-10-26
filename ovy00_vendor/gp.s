@@ -3,6 +3,23 @@
 
 	.text
 
+	arm_func_start gpInitialize
+gpInitialize: ; 0x022FEF28
+	stmdb sp!, {r3, lr}
+	ldr ip, _022FEF54 ; =ov00_02328800
+	ldr ip, [ip]
+	cmp ip, #1
+	movne r0, #2
+	ldmneia sp!, {r3, pc}
+	cmp r0, #0
+	moveq r0, #2
+	ldmeqia sp!, {r3, pc}
+	bl gpiInitialize
+	ldmia sp!, {r3, pc}
+	.align 2, 0
+_022FEF54: .word ov00_02328800
+	arm_func_end gpInitialize
+
 	arm_func_start gpDestroy
 gpDestroy: ; 0x022FEF58
 	stmdb sp!, {r3, lr}
@@ -122,7 +139,7 @@ _022FF0B0:
 	mov r2, lr
 	mov r3, lr
 	str ip, [sp, #0x20]
-	bl GpiConnect
+	bl gpiConnect
 	add sp, sp, #0x44
 	ldmia sp!, {r3, r4, pc}
 	.align 2, 0
@@ -196,7 +213,7 @@ _022FF1B0:
 	ldr lr, [sp, #0x4c]
 	str ip, [sp, #0x14]
 	str lr, [sp, #0x18]
-	bl GpiProfileSearch
+	bl gpiProfileSearch
 	add sp, sp, #0x2c
 	ldmia sp!, {r3, r4, pc}
 	.align 2, 0
@@ -260,7 +277,7 @@ _022FF2B4:
 	ldr ip, [sp, #0x21c]
 	str lr, [sp]
 	str ip, [sp, #4]
-	bl GpiGetInfo
+	bl gpiGetInfo
 	add sp, sp, #0x20c
 	ldmia sp!, {r4, r5, pc}
 	.align 2, 0
@@ -288,7 +305,7 @@ gpSetInfosA: ; 0x022FF2D4
 	mov r0, #2
 	ldmia sp!, {r3, pc}
 _022FF318:
-	bl GpiSetInfos
+	bl gpiSetInfos
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022FF320: .word ov00_0231AC2C
@@ -416,7 +433,7 @@ gpAuthBuddyRequest: ; 0x022FF498
 	mov r0, #2
 	ldmia sp!, {r3, pc}
 _022FF4DC:
-	bl GpiAuthBuddyRequest
+	bl gpiAuthBuddyRequest
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022FF4E4: .word ov00_0231AC2C
@@ -443,7 +460,7 @@ gpDenyBuddyRequest: ; 0x022FF4E8
 	ldmia sp!, {r3, r4, r5, pc}
 _022FF52C:
 	add r2, sp, #0
-	bl GpiGetProfile
+	bl gpiGetProfile
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqia sp!, {r3, r4, r5, pc}
@@ -464,12 +481,12 @@ _022FF52C:
 	mov r1, #0
 	str r1, [r0, #0x14]
 	ldr r0, [sp]
-	bl GpiCanFreeProfile
+	bl gpiCanFreeProfile
 	cmp r0, #0
 	beq _022FF59C
 	ldr r1, [sp]
 	mov r0, r4
-	bl GpiRemoveProfile
+	bl gpiRemoveProfile
 _022FF59C:
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, pc}
@@ -626,7 +643,7 @@ gpGetBuddyIndex: ; 0x022FF768
 	strne r0, [r4]
 	ldmneia sp!, {r3, r4, r5, r6, pc}
 	add r2, sp, #0
-	bl GpiGetProfile
+	bl gpiGetProfile
 	cmp r0, #0
 	ldrne r0, [sp]
 	ldrne r0, [r0, #8]
@@ -637,7 +654,7 @@ gpGetBuddyIndex: ; 0x022FF768
 	add r2, sp, #0
 	mov r0, r6
 	mov r1, r5
-	bl GpiGetProfile
+	bl gpiGetProfile
 	cmp r0, #0
 	ldrne r0, [sp]
 	ldrne r0, [r0, #0xc]
@@ -666,7 +683,7 @@ gpIsBuddy: ; 0x022FF808
 	movne r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
 	add r2, sp, #0
-	bl GpiGetProfile
+	bl gpiGetProfile
 	cmp r0, #0
 	ldrne r0, [sp]
 	ldrne r0, [r0, #8]
@@ -676,7 +693,7 @@ gpIsBuddy: ; 0x022FF808
 	add r2, sp, #0
 	mov r0, r5
 	mov r1, r4
-	bl GpiGetProfile
+	bl gpiGetProfile
 	cmp r0, #0
 	ldrne r0, [sp]
 	ldrne r0, [r0, #0xc]
@@ -707,7 +724,7 @@ gpDeleteBuddy: ; 0x022FF880
 	ldmia sp!, {r3, pc}
 _022FF8C4:
 	mov r2, #1
-	bl GpiDeleteBuddy
+	bl gpiDeleteBuddy
 	cmp r0, #0
 	moveq r0, #0
 	ldmia sp!, {r3, pc}
@@ -869,3 +886,100 @@ _022FFB08: .word ov00_0231AD14
 _022FFB0C: .word ov00_0231ACA0
 	arm_func_end gpSetStatusA
 
+	arm_func_start gpSendBuddyMessageA
+gpSendBuddyMessageA: ; 0x022FFB10
+	stmdb sp!, {r3, lr}
+	sub sp, sp, #8
+	cmp r0, #0
+	ldrne ip, [r0]
+	mov r3, r2
+	cmpne ip, #0
+	addeq sp, sp, #8
+	moveq r0, #2
+	ldmeqia sp!, {r3, pc}
+	ldr r2, [ip, #0x108]
+	cmp r2, #0
+	addne sp, sp, #8
+	movne r0, #0
+	ldmneia sp!, {r3, pc}
+	ldr r2, [ip, #0x1f4]
+	cmp r2, #4
+	bne _022FFB68
+	ldr r1, _022FFBA0 ; =ov00_0231AC2C
+	bl gpiSetErrorString
+	add sp, sp, #8
+	mov r0, #2
+	ldmia sp!, {r3, pc}
+_022FFB68:
+	cmp r3, #0
+	bne _022FFB84
+	ldr r1, _022FFBA4 ; =ov00_0231AD20
+	bl gpiSetErrorString
+	add sp, sp, #8
+	mov r0, #2
+	ldmia sp!, {r3, pc}
+_022FFB84:
+	mov ip, #0
+	str ip, [sp]
+	mov r2, #1
+	str ip, [sp, #4]
+	bl gpiSendBuddyMessage
+	add sp, sp, #8
+	ldmia sp!, {r3, pc}
+	.align 2, 0
+_022FFBA0: .word ov00_0231AC2C
+_022FFBA4: .word ov00_0231AD20
+	arm_func_end gpSendBuddyMessageA
+
+	arm_func_start gpGetReversBuddiesList
+gpGetReversBuddiesList: ; 0x022FFBA8
+	stmdb sp!, {r3, r4, lr}
+	sub sp, sp, #0x14
+	cmp r0, #0
+	ldrne r4, [r0]
+	cmpne r4, #0
+	addeq sp, sp, #0x14
+	moveq r0, #2
+	ldmeqia sp!, {r3, r4, pc}
+	ldr lr, [sp, #0x20]
+	cmp lr, #0
+	bne _022FFBE8
+	ldr r1, _022FFC54 ; =ov00_0231AC18
+	bl gpiSetErrorString
+	add sp, sp, #0x14
+	mov r0, #2
+	ldmia sp!, {r3, r4, pc}
+_022FFBE8:
+	ldr ip, [r4, #0x1f4]
+	cmp ip, #4
+	bne _022FFC08
+	ldr r1, _022FFC58 ; =ov00_0231AC2C
+	bl gpiSetErrorString
+	add sp, sp, #0x14
+	mov r0, #2
+	ldmia sp!, {r3, r4, pc}
+_022FFC08:
+	ldr ip, [r4, #0x108]
+	cmp ip, #0
+	beq _022FFC3C
+	ldr r2, [sp, #0x24]
+	add r1, sp, #8
+	mov r3, #0
+	str r3, [r1]
+	str r3, [r1, #4]
+	str r3, [r1, #8]
+	blx lr
+	add sp, sp, #0x14
+	mov r0, #0
+	ldmia sp!, {r3, r4, pc}
+_022FFC3C:
+	ldr ip, [sp, #0x24]
+	str lr, [sp]
+	str ip, [sp, #4]
+	bl gpiOthersBuddyList
+	add sp, sp, #0x14
+	ldmia sp!, {r3, r4, pc}
+	.align 2, 0
+_022FFC54: .word ov00_0231AC18
+_022FFC58: .word ov00_0231AC2C
+	arm_func_end gpGetReversBuddiesList

@@ -6,10 +6,17 @@
 .public ArrayNth
 .public ArrayRemoveAt
 .public CanReceiveOnSocket
+.public DetermineNatType
+.public GetLocalIP_Gsi
+.public GetLocalPort_Gsi
 .public IsPrivateIP
+.public NNMagicData
+.public NatifyThink
 .public OS_SNPrintf
+.public OutputMapping
 .public SOC_GetHostByName
-.public SocketCreate
+.public socket
+.public Think_NN
 .public abs
 .public closesocket
 .public current_time
@@ -19,7 +26,6 @@
 .public memcmp
 .public memcpy
 .public ov00_0231BF18
-.public NNMagicData
 .public ov00_0231BF2C
 .public ov00_0231BF34
 .public ov00_0231BF50

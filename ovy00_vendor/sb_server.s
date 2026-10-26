@@ -3,6 +3,66 @@
 
 	.text
 
+	arm_func_start RefStringHash
+RefStringHash: ; 0x02315090
+	ldr ip, _0231509C ; =StringHash
+	ldr r0, [r0]
+	bx ip
+	.align 2, 0
+_0231509C: .word StringHash
+	arm_func_end RefStringHash
+
+	arm_func_start RefStringCompare
+RefStringCompare: ; 0x023150A0
+	ldr ip, _023150B0 ; =strcasecmp
+	ldr r0, [r0]
+	ldr r1, [r1]
+	bx ip
+	.align 2, 0
+_023150B0: .word strcasecmp
+	arm_func_end RefStringCompare
+
+	arm_func_start RefStringFree
+RefStringFree: ; 0x023150B4
+	ldr ip, _023150C0 ; =gsifree
+	ldr r0, [r0]
+	bx ip
+	.align 2, 0
+_023150C0: .word gsifree
+	arm_func_end RefStringFree
+
+	arm_func_start SBRefStrHash
+SBRefStrHash: ; 0x023150C4
+	stmdb sp!, {r3, lr}
+	sub sp, sp, #8
+	ldr r0, _02315118 ; =ov00_023294F4
+	ldr r0, [r0, #4]
+	cmp r0, #0
+	bne _02315108
+	ldr r0, _0231511C ; =RefStringCompare
+	ldr ip, _02315120 ; =RefStringFree
+	str r0, [sp]
+	ldr r3, _02315124 ; =RefStringHash
+	mov r0, #8
+	mov r1, #0x64
+	mov r2, #2
+	str ip, [sp, #4]
+	bl TableNew2
+	ldr r1, _02315118 ; =ov00_023294F4
+	str r0, [r1, #4]
+_02315108:
+	ldr r0, _02315118 ; =ov00_023294F4
+	ldr r0, [r0, #4]
+	add sp, sp, #8
+	ldmia sp!, {r3, pc}
+	.align 2, 0
+_02315118: .word ov00_023294F4
+_0231511C: .word RefStringCompare
+_02315120: .word RefStringFree
+_02315124: .word RefStringHash
+	arm_func_end SBRefStrHash
+
+
 	arm_func_start SBRefStrHashCleanup
 SBRefStrHashCleanup: ; 0x02315128
 	stmdb sp!, {r3, lr}
@@ -76,8 +136,8 @@ SBServerAddIntKeyValue: ; 0x023151CC
 _02315200: .word ov00_0231D3A0
 	arm_func_end SBServerAddIntKeyValue
 
-	arm_func_start SbServerGetStringValueA
-SbServerGetStringValueA: ; 0x02315204
+	arm_func_start SBServerGetStringValueA
+SBServerGetStringValueA: ; 0x02315204
 	stmdb sp!, {r3, r4, r5, lr}
 	sub sp, sp, #8
 	cmp r0, #0
@@ -104,7 +164,7 @@ _02315258:
 	mov r0, r4
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end SbServerGetStringValueA
+	arm_func_end SBServerGetStringValueA
 
 	arm_func_start SBServerGetIntValueA
 SBServerGetIntValueA: ; 0x02315264
@@ -125,7 +185,7 @@ SBServerGetIntValueA: ; 0x02315264
 _0231529C:
 	mov r1, r5
 	mov r2, #0
-	bl SbServerGetStringValueA
+	bl SBServerGetStringValueA
 	cmp r0, #0
 	moveq r0, r4
 	ldmeqia sp!, {r4, r5, r6, pc}
@@ -211,17 +271,17 @@ SBServerGetPrivateQueryPort: ; 0x02315360
 	bx lr
 	arm_func_end SBServerGetPrivateQueryPort
 
-	arm_func_start SbServerSetNext
-SbServerSetNext: ; 0x02315384
+	arm_func_start SBServerSetNext
+SBServerSetNext: ; 0x02315384
 	str r1, [r0, #0x24]
 	bx lr
-	arm_func_end SbServerSetNext
+	arm_func_end SBServerSetNext
 
-	arm_func_start SbServerGetNext
-SbServerGetNext: ; 0x0231538C
+	arm_func_start SBServerGetNext
+SBServerGetNext: ; 0x0231538C
 	ldr r0, [r0, #0x24]
 	bx lr
-	arm_func_end SbServerGetNext
+	arm_func_end SBServerGetNext
 
 	arm_func_start CheckValidKey
 CheckValidKey: ; 0x02315394
@@ -328,8 +388,8 @@ _023154CC:
 _023154E4: .word ov00_0231D3AC
 	arm_func_end SBServerParseKeyVals
 
-	arm_func_start SbServerParseQR2FullKeysSingle
-SbServerParseQR2FullKeysSingle: ; 0x023154E8
+	arm_func_start SBServerParseQR2FullKeysSingle
+SBServerParseQR2FullKeysSingle: ; 0x023154E8
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x8c
 	mov sl, r1
@@ -464,10 +524,10 @@ _023156B4:
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
 _023156D0: .word ov00_0231D3B0
-	arm_func_end SbServerParseQR2FullKeysSingle
+	arm_func_end SBServerParseQR2FullKeysSingle
 
-	arm_func_start SbServerParseQR2FullKeysSplit
-SbServerParseQR2FullKeysSplit: ; 0x023156D4
+	arm_func_start SBServerParseQR2FullKeysSplit
+SBServerParseQR2FullKeysSplit: ; 0x023156D4
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x84
 	mov sb, r1
@@ -628,7 +688,7 @@ _02315914:
 	.align 2, 0
 _02315924: .word ov00_0231D3B8
 _02315928: .word ov00_0231D3B0
-	arm_func_end SbServerParseQR2FullKeysSplit
+	arm_func_end SBServerParseQR2FullKeysSplit
 
 	arm_func_start StringHash
 StringHash: ; 0x0231592C
@@ -780,4 +840,17 @@ SBServerGetState: ; 0x02315AB4
 	ldrb r0, [r0, #0x14]
 	bx lr
 	arm_func_end SBServerGetState
+
+
+	arm_func_start SBIsNullServer
+SBIsNullServer: ; 0x02315ABC
+	ldr r1, _02315AD4 ; =ov00_023294F4
+	ldr r1, [r1, #8]
+	cmp r0, r1
+	moveq r0, #1
+	movne r0, #0
+	bx lr
+	.align 2, 0
+_02315AD4: .word ov00_023294F4
+	arm_func_end SBIsNullServer
 

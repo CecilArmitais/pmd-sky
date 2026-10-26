@@ -1,12 +1,10 @@
 #pragma once
 .public CanReceiveOnSocket
-.public FIFOGetFirst
-.public FifoAddRear
 .public NTSLengthSB
 .public SBServerAddKeyValue
 .public SBServerParseKeyVals
-.public SbServerParseQR2FullKeysSingle
-.public SbServerParseQR2FullKeysSplit
+.public SBServerParseQR2FullKeysSingle
+.public SBServerParseQR2FullKeysSplit
 .public atoi
 .public closesocket
 .public current_time

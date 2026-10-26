@@ -20,8 +20,6 @@
 .public _020AECB0
 .public _ll_udiv
 .public _u32_div_f
-.public gsifree
-.public gsimalloc
 .public memset
 .public ov00_02318468
 .public ov00_0231846C

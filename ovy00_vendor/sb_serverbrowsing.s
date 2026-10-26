@@ -70,7 +70,7 @@ _02315BA8:
 	add r1, sp, #8
 	add r0, sl, #0x4c
 	str r4, [sp]
-	bl SbServerListConnectAndQuery
+	bl SBServerListConnectAndQuery
 	cmp r0, #0
 	addne sp, sp, #0x108
 	ldmneia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -223,4 +223,11 @@ ServerBrowserGetServer: ; 0x02315D80
 	.align 2, 0
 _02315D8C: .word SBServerListNth
 	arm_func_end ServerBrowserGetServer
+
+
+	arm_func_start ServerBrowserGetMyPublicIPAddr
+ServerBrowserGetMyPublicIPAddr: ; 0x02315D90
+	ldr r0, [r0, #0x6f0]
+	bx lr
+	arm_func_end ServerBrowserGetMyPublicIPAddr
 

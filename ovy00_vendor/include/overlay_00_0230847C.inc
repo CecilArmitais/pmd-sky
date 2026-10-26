@@ -1,9 +1,0 @@
-#pragma once
-.public GpiAddPeer
-.public GpiGetPeerByAddr
-.public gpiCallErrorCallback
-.public gpiSetErrorString
-.public gsifree
-.public gsirealloc
-.public memcpy
-.public ov00_0231B838

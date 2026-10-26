@@ -14,14 +14,14 @@ CheckRcode: ; 0x022F4F88
 _022F4F9C: .word ov00_02328788
 	arm_func_end CheckRcode
 
-	arm_func_start SocketCreate
-SocketCreate: ; 0x022F4FA0
+	arm_func_start socket
+socket: ; 0x022F4FA0
 	stmdb sp!, {r3, lr}
 	bl SOC_Socket
 	mvn r1, #0
 	bl CheckRcode
 	ldmia sp!, {r3, pc}
-	arm_func_end SocketCreate
+	arm_func_end socket
 
 	arm_func_start closesocket
 closesocket: ; 0x022F4FB4
@@ -70,8 +70,8 @@ _022F5000:
 	ldmia sp!, {r4, pc}
 	arm_func_end bind
 
-	arm_func_start SocketConnect
-SocketConnect: ; 0x022F503C
+	arm_func_start connect
+connect: ; 0x022F503C
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #8
 	add r4, sp, #0
@@ -92,7 +92,7 @@ _022F504C:
 	bl CheckRcode
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
-	arm_func_end SocketConnect
+	arm_func_end connect
 
 	arm_func_start recv
 recv: ; 0x022F5088
@@ -119,14 +119,14 @@ recvfrom: ; 0x022F509C
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end recvfrom
 
-	arm_func_start SocketSend
-SocketSend: ; 0x022F50CC
+	arm_func_start send
+send: ; 0x022F50CC
 	stmdb sp!, {r3, lr}
 	bl SOC_Send
 	mvn r1, #0
 	bl CheckRcode
 	ldmia sp!, {r3, pc}
-	arm_func_end SocketSend
+	arm_func_end send
 
 	arm_func_start sendto
 sendto: ; 0x022F50E0
@@ -435,8 +435,8 @@ time_gsi: ; 0x022F5478
 _022F54A8: .word 0x01FF6210
 	arm_func_end time_gsi
 
-	arm_func_start GsiStartResolvingHostname
-GsiStartResolvingHostname: ; 0x022F54AC
+	arm_func_start gsiStartResolvingHostname
+gsiStartResolvingHostname: ; 0x022F54AC
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r1
 	bl SOC_GetHostByName
@@ -455,24 +455,24 @@ GsiStartResolvingHostname: ; 0x022F54AC
 	str r0, [r5]
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end GsiStartResolvingHostname
+	arm_func_end gsiStartResolvingHostname
 
-	arm_func_start GsiCancelResolvingHostname
-GsiCancelResolvingHostname: ; 0x022F54F4
+	arm_func_start gsiCancelResolvingHostname
+gsiCancelResolvingHostname: ; 0x022F54F4
 	ldr ip, _022F54FC ; =gsifree
 	bx ip
 	.align 2, 0
 _022F54FC: .word gsifree
-	arm_func_end GsiCancelResolvingHostname
+	arm_func_end gsiCancelResolvingHostname
 
-	arm_func_start GsiGetResolvedIP
-GsiGetResolvedIP: ; 0x022F5500
+	arm_func_start gsiGetResolvedIP
+gsiGetResolvedIP: ; 0x022F5500
 	stmdb sp!, {r4, lr}
 	ldr r4, [r0, #4]
 	bl gsifree
 	mov r0, r4
 	ldmia sp!, {r4, pc}
-	arm_func_end GsiGetResolvedIP
+	arm_func_end gsiGetResolvedIP
 
 	arm_func_start goastrdup
 goastrdup: ; 0x022F5514
@@ -942,8 +942,56 @@ _022F5ABC: .word ov00_02318470
 _022F5AC0: .word 0x55555556
 	arm_func_end B64Encode
 
-	arm_func_start GsDebugAssert
-GsDebugAssert: ; 0x022F5AC4
+	arm_func_start gsDebugAssert
+gsDebugAssert: ; 0x022F5AC4
 	bx lr
-	arm_func_end GsDebugAssert
+	arm_func_end gsDebugAssert
+
+
+	arm_func_start gsiMemoryCallbacksSet
+gsiMemoryCallbacksSet: ; 0x022F5AC8
+	ldr ip, _022F5AE0 ; =ov00_02328788
+	str r0, [ip, #8]
+	str r1, [ip, #0xc]
+	str r2, [ip, #0x10]
+	str r3, [ip, #0x14]
+	bx lr
+	.align 2, 0
+_022F5AE0: .word ov00_02328788
+	arm_func_end gsiMemoryCallbacksSet
+
+	arm_func_start gsimalloc
+gsimalloc: ; 0x022F5AE4
+	stmdb sp!, {r3, lr}
+	ldr r1, _022F5AF8 ; =ov00_02328788
+	ldr r1, [r1, #8]
+	blx r1
+	ldmia sp!, {r3, pc}
+	.align 2, 0
+_022F5AF8: .word ov00_02328788
+	arm_func_end gsimalloc
+
+	arm_func_start gsirealloc
+gsirealloc: ; 0x022F5AFC
+	stmdb sp!, {r3, lr}
+	ldr r2, _022F5B10 ; =ov00_02328788
+	ldr r2, [r2, #0x10]
+	blx r2
+	ldmia sp!, {r3, pc}
+	.align 2, 0
+_022F5B10: .word ov00_02328788
+	arm_func_end gsirealloc
+
+	arm_func_start gsifree
+gsifree: ; 0x022F5B14
+	stmdb sp!, {r3, lr}
+	cmp r0, #0
+	ldmeqia sp!, {r3, pc}
+	ldr r1, _022F5B30 ; =ov00_02328788
+	ldr r1, [r1, #0xc]
+	blx r1
+	ldmia sp!, {r3, pc}
+	.align 2, 0
+_022F5B30: .word ov00_02328788
+	arm_func_end gsifree
 

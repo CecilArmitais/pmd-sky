@@ -1,6 +1,6 @@
 #pragma once
 .public ArrayFree
-.public GpiFreeInfoCache
+.public gpiFreeInfoCache
 .public TableEnter
 .public TableLookup
 .public TableMapSafe2

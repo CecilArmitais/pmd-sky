@@ -3,6 +3,46 @@
 
 	.text
 
+	arm_func_start gpiCallErrorCallback
+gpiCallErrorCallback: ; 0x02302DEC
+	stmdb sp!, {r3, r4, r5, r6, r7, lr}
+	sub sp, sp, #0x10
+	mov r4, r0
+	mov r6, r2
+	cmp r6, #1
+	ldr r5, [r4]
+	moveq r0, #1
+	streq r0, [r5, #0x5bc]
+	mov r7, r1
+	ldr r1, [r5, #0x1a8]
+	ldr r0, [r5, #0x1ac]
+	str r1, [sp, #8]
+	str r0, [sp, #0xc]
+	cmp r1, #0
+	addeq sp, sp, #0x10
+	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
+	mov r0, #0x10
+	bl gsimalloc
+	movs r3, r0
+	beq _02302E4C
+	str r7, [r3]
+	str r6, [r3, #0xc]
+	ldr r0, [r5, #0x5b8]
+	stmib r3, {r0, r5}
+_02302E4C:
+	mov r2, #0
+	str r2, [sp]
+	mov r2, #1
+	add r1, sp, #8
+	str r2, [sp, #4]
+	mov r0, r4
+	ldmia r1, {r1, r2}
+	bl gpiAddCallback
+	add sp, sp, #0x10
+	ldmia sp!, {r3, r4, r5, r6, r7, pc}
+	arm_func_end gpiCallErrorCallback
+
+
 	arm_func_start gpiAddCallback
 gpiAddCallback: ; 0x02302E74
 	stmdb sp!, {r0, r1, r2, r3}
@@ -50,8 +90,8 @@ _02302EB4:
 _02302F14: .word ov00_0231B02C
 	arm_func_end gpiAddCallback
 
-	arm_func_start GpiCallCallback
-GpiCallCallback: ; 0x02302F18
+	arm_func_start gpiCallCallback
+gpiCallCallback: ; 0x02302F18
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	mov r4, r1
 	ldr r1, [r4, #8]
@@ -177,7 +217,7 @@ _023030C8:
 	mov r0, r5
 	ldr r1, [r1]
 	mov r2, #0
-	bl GpiDeleteBuddy
+	bl gpiDeleteBuddy
 	b _02303194
 _023030E8:
 	cmp r0, #0xd
@@ -234,10 +274,10 @@ _02303194:
 	str r1, [r4, #8]
 	bl gsifree
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end GpiCallCallback
+	arm_func_end gpiCallCallback
 
-	arm_func_start GpiProcessCallbacks
-GpiProcessCallbacks: ; 0x023031B0
+	arm_func_start gpiProcessCallbacks
+gpiProcessCallbacks: ; 0x023031B0
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov sl, r0
 	movs sb, r1
@@ -264,7 +304,7 @@ _023031E4:
 	moveq r5, r8
 	cmp r6, r1
 	moveq r6, r7
-	bl GpiCallCallback
+	bl gpiCallCallback
 	b _02303220
 _0230321C:
 	mov r7, r1
@@ -294,7 +334,7 @@ _0230325C:
 _0230326C:
 	ldr r6, [r1, #0x14]
 	mov r0, sl
-	bl GpiCallCallback
+	bl gpiCallCallback
 	mov r1, r6
 	cmp r6, #0
 	bne _0230326C
@@ -305,5 +345,5 @@ _02303284:
 _02303290:
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
-	arm_func_end GpiProcessCallbacks
+	arm_func_end gpiProcessCallbacks
 

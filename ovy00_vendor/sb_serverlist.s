@@ -67,10 +67,10 @@ AddServerToDeadlist: ; 0x02315E44
 	cmp r1, #0
 	bne _02315E6C
 	mov r1, #0
-	bl SbServerSetNext
+	bl SBServerSetNext
 	b _02315E70
 _02315E6C:
-	bl SbServerSetNext
+	bl SBServerSetNext
 _02315E70:
 	str r4, [r5, #0x7d8]
 	ldmia sp!, {r3, r4, r5, pc}
@@ -122,7 +122,7 @@ SBFreeDeadList: ; 0x02315ED8
 	add r4, sp, #0
 _02315F00:
 	mov r0, r5
-	bl SbServerGetNext
+	bl SBServerGetNext
 	mov r5, r0
 	mov r0, r4
 	bl SBServerFree
@@ -269,7 +269,7 @@ ErrorDisconnect: ; 0x0231607C
 	mov r1, r0
 	mov r0, r4
 	add r1, r5, r1
-	bl SbSetLastListErrorPtr
+	bl SBSetLastListErrorPtr
 	ldr r0, _02316134 ; =ov00_023294FC
 	ldr r3, [r4, #0x494]
 	ldr r2, [r0]
@@ -379,7 +379,7 @@ _02316240:
 	mov r0, #2
 	mov r1, #1
 	mov r2, #0
-	bl SocketCreate
+	bl socket
 	mvn r1, #0
 	cmp r0, r1
 	str r0, [r4, #0x6b4]
@@ -389,7 +389,7 @@ _02316240:
 _02316278:
 	add r1, sp, #0
 	mov r2, #8
-	bl SocketConnect
+	bl connect
 	cmp r0, #0
 	addeq sp, sp, #0x88
 	moveq r0, #0
@@ -596,7 +596,7 @@ _02316518:
 	mov r2, r8
 	mov r3, r5
 	sub r7, r7, #1
-	bl SocketSend
+	bl send
 	mov r6, r0
 	cmp r6, #0
 	bgt _02316590
@@ -612,7 +612,7 @@ _02316518:
 	mov r0, sl
 	mov r3, fp
 	str r2, [sp]
-	bl SbServerListConnectAndQuery
+	bl SBServerListConnectAndQuery
 	movs r4, r0
 	beq _02316588
 	mov r0, sl
@@ -629,8 +629,8 @@ _02316590:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	arm_func_end SendWithRetry
 
-	arm_func_start SbServerListConnectAndQuery
-SbServerListConnectAndQuery: ; 0x023165A0
+	arm_func_start SBServerListConnectAndQuery
+SBServerListConnectAndQuery: ; 0x023165A0
 	stmdb sp!, {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x30c
 	movs r7, r1
@@ -748,7 +748,7 @@ _02316728:
 	mov r3, #0
 	strb r0, [r1, #1]
 	ldr r0, [r5, #0x6b4]
-	bl SocketSend
+	bl send
 	cmp r0, #0
 	bgt _0231678C
 	mov r0, r5
@@ -779,7 +779,7 @@ _023167CC:
 	ldmia sp!, {r4, r5, r6, r7, pc}
 	.align 2, 0
 _023167D8: .word ov00_0231D3DC
-	arm_func_end SbServerListConnectAndQuery
+	arm_func_end SBServerListConnectAndQuery
 
 	arm_func_start FreePopularValues
 FreePopularValues: ; 0x023167DC
@@ -1368,11 +1368,11 @@ _02316F1C:
 _02316FB8: .word ov00_0231D3FC
 	arm_func_end IncomingListParseServer
 
-	arm_func_start SbSetLastListErrorPtr
-SbSetLastListErrorPtr: ; 0x02316FBC
+	arm_func_start SBSetLastListErrorPtr
+SBSetLastListErrorPtr: ; 0x02316FBC
 	str r1, [r0, #0x6b0]
 	bx lr
-	arm_func_end SbSetLastListErrorPtr
+	arm_func_end SBSetLastListErrorPtr
 
 	arm_func_start ProcessMainListData
 ProcessMainListData: ; 0x02316FC4
@@ -1462,7 +1462,7 @@ _02317088:
 	beq _023173B0
 	mov r0, r7
 	add r1, r5, #6
-	bl SbSetLastListErrorPtr
+	bl SBSetLastListErrorPtr
 	ldr r0, _023173E8 ; =ov00_023294FC
 	ldr r3, [r7, #0x494]
 	ldr r2, [r0]
@@ -2118,7 +2118,7 @@ _02317A48:
 _02317A60:
 	ldr r0, [r7, #0x6b4]
 	mov r3, r4
-	bl SocketSend
+	bl send
 	cmp r0, #0
 	bgt _02317AC0
 	mov r0, #3
@@ -2249,7 +2249,7 @@ SBSendMessageToServer: ; 0x02317BF4
 	mov r2, r1
 	mov r3, #2
 	str r1, [sp]
-	bl SbServerListConnectAndQuery
+	bl SBServerListConnectAndQuery
 _02317C28:
 	ldr r0, [r5]
 	cmp r0, #1
@@ -2304,7 +2304,7 @@ _02317C28:
 	ldr r2, [sp, #0x50]
 	mov r1, r4
 	mov r3, #0
-	bl SocketSend
+	bl send
 	cmp r0, #0
 	movlt r0, #3
 	movge r0, #0

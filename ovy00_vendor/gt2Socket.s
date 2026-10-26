@@ -59,8 +59,8 @@ gti2SocketFindConnection: ; 0x0231032C
 	ldmia sp!, {pc}
 	arm_func_end gti2SocketFindConnection
 
-	arm_func_start Gti2CreateSocket
-Gti2CreateSocket: ; 0x02310364
+	arm_func_start gti2CreateSocket
+gti2CreateSocket: ; 0x02310364
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x1c
 	mov r4, r1
@@ -132,7 +132,7 @@ _0231046C:
 	mov r0, #2
 	mov r1, r0
 	mov r2, #0
-	bl SocketCreate
+	bl socket
 	str r0, [r4]
 	cmp r5, #3
 	str r5, [r4, #0x40]
@@ -211,7 +211,7 @@ _02310550:
 _0231059C: .word gti2ConnectionCompare
 _023105A0: .word gti2ConnectionHash
 _023105A4: .word gti2ConnectionFree
-	arm_func_end Gti2CreateSocket
+	arm_func_end gti2CreateSocket
 
 	arm_func_start gti2CloseSocket
 gti2CloseSocket: ; 0x023105A8
@@ -517,7 +517,7 @@ _023109C4:
 	mov r1, r5
 	mov r2, r4
 	mov r3, #1
-	bl Gti2HandleHostUnreachable
+	bl gti2HandleHostUnreachable
 	cmp r0, #0
 	bne _02310AD8
 	add sp, sp, #0x18

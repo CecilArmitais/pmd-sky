@@ -95,7 +95,7 @@ _022F5C40:
 	mov r0, #2
 	mov r1, r0
 	mov r2, #0
-	bl SocketCreate
+	bl socket
 	ldr r2, _022F5CD8 ; =ov00_02328884
 	mvn r1, #0
 	cmp r0, r1
@@ -181,3 +181,95 @@ _022F5DA0: .word ov00_02328884
 _022F5DA4: .word ov00_0231A7E0
 	arm_func_end HandlePacket
 
+	arm_func_start GSIAvailableCheckThink
+GSIAvailableCheckThink: ; 0x022F5DA8
+	stmdb sp!, {r3, lr}
+	sub sp, sp, #0x58
+	ldr r0, _022F5EE8 ; =ov00_02328884
+	mov r2, #8
+	ldr r0, [r0]
+	sub r1, r2, #9
+	str r2, [sp, #0xc]
+	cmp r0, r1
+	bne _022F5DE0
+	ldr r1, _022F5EEC ; =ov00_02328800
+	mov r0, #1
+	str r0, [r1]
+	add sp, sp, #0x58
+	ldmia sp!, {r3, pc}
+_022F5DE0:
+	bl CanReceiveOnSocket
+	cmp r0, #0
+	beq _022F5E88
+	add r0, sp, #0x10
+	str r0, [sp]
+	add r1, sp, #0xc
+	str r1, [sp, #4]
+	ldr r0, _022F5EE8 ; =ov00_02328884
+	add r1, sp, #0x18
+	ldr r0, [r0]
+	mov r2, #0x40
+	mov r3, #0
+	bl recvfrom
+	mov r1, r0
+	add r0, sp, #0x18
+	add r2, sp, #0x10
+	add r3, sp, #8
+	bl HandlePacket
+	cmp r0, #0
+	bne _022F5E88
+	ldr r0, _022F5EE8 ; =ov00_02328884
+	ldr r0, [r0]
+	bl closesocket
+	ldr r0, [sp, #8]
+	tst r0, #1
+	beq _022F5E58
+	ldr r0, _022F5EEC ; =ov00_02328800
+	mov r1, #2
+	str r1, [r0]
+	b _022F5E78
+_022F5E58:
+	tst r0, #2
+	ldreq r0, _022F5EEC ; =ov00_02328800
+	moveq r1, #1
+	streq r1, [r0]
+	beq _022F5E78
+	ldr r0, _022F5EEC ; =ov00_02328800
+	mov r1, #3
+	str r1, [r0]
+_022F5E78:
+	ldr r0, _022F5EEC ; =ov00_02328800
+	add sp, sp, #0x58
+	ldr r0, [r0]
+	ldmia sp!, {r3, pc}
+_022F5E88:
+	bl current_time
+	ldr r1, _022F5EE8 ; =ov00_02328884
+	ldr r2, [r1, #0x50]
+	add r2, r2, #0x7d0
+	cmp r0, r2
+	bls _022F5EDC
+	ldr r0, [r1, #0x54]
+	cmp r0, #1
+	bne _022F5EC8
+	ldr r0, [r1]
+	bl closesocket
+	ldr r1, _022F5EEC ; =ov00_02328800
+	mov r0, #1
+	str r0, [r1]
+	add sp, sp, #0x58
+	ldmia sp!, {r3, pc}
+_022F5EC8:
+	bl SendPacket_Gsi
+	ldr r0, _022F5EE8 ; =ov00_02328884
+	ldr r1, [r0, #0x54]
+	add r1, r1, #1
+	str r1, [r0, #0x54]
+_022F5EDC:
+	mov r0, #0
+	add sp, sp, #0x58
+	ldmia sp!, {r3, pc}
+	.align 2, 0
+_022F5EE8: .word ov00_02328884
+_022F5EEC: .word ov00_02328800
+	arm_func_end GSIAvailableCheckThink

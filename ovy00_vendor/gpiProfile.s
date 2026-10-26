@@ -20,8 +20,8 @@ gpiProfilesTableCompare: ; 0x023086C0
 	bx lr
 	arm_func_end gpiProfilesTableCompare
 
-	arm_func_start GpiProfilesTableFree
-GpiProfilesTableFree: ; 0x023086D0
+	arm_func_start gpiProfilesTableFree
+gpiProfilesTableFree: ; 0x023086D0
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #8]
@@ -84,7 +84,7 @@ _023087A8:
 	str r0, [r4, #0xc]
 _023087B8:
 	mov r0, r4
-	bl GpiFreeInfoCache
+	bl gpiFreeInfoCache
 	ldr r0, [r4, #0x14]
 	bl gsifree
 	mov r0, #0
@@ -94,17 +94,17 @@ _023087B8:
 	mov r0, #0
 	str r0, [r4, #0x1c]
 	ldmia sp!, {r4, pc}
-	arm_func_end GpiProfilesTableFree
+	arm_func_end gpiProfilesTableFree
 
-	arm_func_start GpiInitProfiles
-GpiInitProfiles: ; 0x023087E4
+	arm_func_start gpiInitProfiles
+gpiInitProfiles: ; 0x023087E4
 	stmdb sp!, {r3, r4, lr}
 	sub sp, sp, #4
 	ldr r4, [r0]
 	mov r0, #0
 	str r0, [r4, #0x5d0]
 	str r0, [r4, #0x5cc]
-	ldr ip, _02308830 ; =GpiProfilesTableFree
+	ldr ip, _02308830 ; =gpiProfilesTableFree
 	ldr r2, _02308834 ; =gpiProfilesTableHash
 	ldr r3, _02308838 ; =gpiProfilesTableCompare
 	mov r0, #0x20
@@ -118,10 +118,10 @@ GpiInitProfiles: ; 0x023087E4
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
 	.align 2, 0
-_02308830: .word GpiProfilesTableFree
+_02308830: .word gpiProfilesTableFree
 _02308834: .word gpiProfilesTableHash
 _02308838: .word gpiProfilesTableCompare
-	arm_func_end GpiInitProfiles
+	arm_func_end gpiInitProfiles
 
 	arm_func_start gpiProcessNewProfile
 gpiProcessNewProfile: ; 0x0230883C
@@ -220,8 +220,8 @@ _02308994: .word ov00_0231B8F8
 _02308998: .word ov00_0231B904
 	arm_func_end gpiProcessNewProfile
 
-	arm_func_start GpiProfileListAdd
-GpiProfileListAdd: ; 0x0230899C
+	arm_func_start gpiProfileListAdd
+gpiProfileListAdd: ; 0x0230899C
 	stmdb sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x24
 	mov r6, r0
@@ -232,7 +232,7 @@ GpiProfileListAdd: ; 0x0230899C
 	movle r0, #0
 	ldmleia sp!, {r3, r4, r5, r6, pc}
 	add r2, sp, #0
-	bl GpiGetProfile
+	bl gpiGetProfile
 	cmp r0, #0
 	ldrne r0, [sp]
 	addne sp, sp, #0x24
@@ -260,16 +260,16 @@ GpiProfileListAdd: ; 0x0230899C
 	mov r0, r6
 	mov r1, r5
 	str r3, [r4, #0x5cc]
-	bl GpiGetProfile
+	bl gpiGetProfile
 	cmp r0, #0
 	ldrne r0, [sp]
 	moveq r0, #0
 	add sp, sp, #0x24
 	ldmia sp!, {r3, r4, r5, r6, pc}
-	arm_func_end GpiProfileListAdd
+	arm_func_end gpiProfileListAdd
 
-	arm_func_start GpiGetProfile
-GpiGetProfile: ; 0x02308A4C
+	arm_func_start gpiGetProfile
+gpiGetProfile: ; 0x02308A4C
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #0x20
 	ldr r0, [r0]
@@ -285,10 +285,10 @@ GpiGetProfile: ; 0x02308A4C
 	moveq r0, #0
 	add sp, sp, #0x20
 	ldmia sp!, {r4, pc}
-	arm_func_end GpiGetProfile
+	arm_func_end gpiGetProfile
 
-	arm_func_start GpiProcessDeleteProfle
-GpiProcessDeleteProfle: ; 0x02308A88
+	arm_func_start gpiProcessDeleteProfle
+gpiProcessDeleteProfle: ; 0x02308A88
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x10
 	mov r7, r2
@@ -361,15 +361,15 @@ _02308B74:
 _02308B8C: .word ov00_0231B914
 _02308B90: .word ov00_0231B8C8
 _02308B94: .word ov00_0231B904
-	arm_func_end GpiProcessDeleteProfle
+	arm_func_end gpiProcessDeleteProfle
 
-	arm_func_start GpiRemoveProfileByID
-GpiRemoveProfileByID: ; 0x02308B98
+	arm_func_start gpiRemoveProfileByID
+gpiRemoveProfileByID: ; 0x02308B98
 	stmdb sp!, {r3, r4, lr}
 	sub sp, sp, #4
 	add r2, sp, #0
 	ldr r4, [r0]
-	bl GpiGetProfile
+	bl gpiGetProfile
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeqia sp!, {r3, r4, pc}
@@ -378,20 +378,20 @@ GpiRemoveProfileByID: ; 0x02308B98
 	bl TableRemove
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
-	arm_func_end GpiRemoveProfileByID
+	arm_func_end gpiRemoveProfileByID
 
-	arm_func_start GpiRemoveProfile
-GpiRemoveProfile: ; 0x02308BCC
+	arm_func_start gpiRemoveProfile
+gpiRemoveProfile: ; 0x02308BCC
 	ldr r0, [r0]
 	ldr ip, _02308BDC ; =TableRemove
 	ldr r0, [r0, #0x5c8]
 	bx ip
 	.align 2, 0
 _02308BDC: .word TableRemove
-	arm_func_end GpiRemoveProfile
+	arm_func_end gpiRemoveProfile
 
-	arm_func_start GpiCheckProfileForUser
-GpiCheckProfileForUser: ; 0x02308BE0
+	arm_func_start gpiCheckProfileForUser
+gpiCheckProfileForUser: ; 0x02308BE0
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r1
 	ldr r4, [r6, #0x10]
@@ -417,7 +417,7 @@ GpiCheckProfileForUser: ; 0x02308BE0
 _02308C38:
 	mov r0, #1
 	ldmia sp!, {r4, r5, r6, pc}
-	arm_func_end GpiCheckProfileForUser
+	arm_func_end gpiCheckProfileForUser
 
 	arm_func_start gpiFindProfileByUser
 gpiFindProfileByUser: ; 0x02308C40
@@ -427,7 +427,7 @@ gpiFindProfileByUser: ; 0x02308C40
 	mov ip, #0
 	str r2, [sp, #4]
 	mov r4, r3
-	ldr r1, _02308C88 ; =GpiCheckProfileForUser
+	ldr r1, _02308C88 ; =gpiCheckProfileForUser
 	add r2, sp, #0
 	str ip, [sp, #0xc]
 	str r4, [sp, #8]
@@ -440,7 +440,7 @@ gpiFindProfileByUser: ; 0x02308C40
 	add sp, sp, #0x10
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_02308C88: .word GpiCheckProfileForUser
+_02308C88: .word gpiCheckProfileForUser
 	arm_func_end gpiFindProfileByUser
 
 	arm_func_start gpiProfileMapCallback
@@ -475,8 +475,8 @@ gpiProfileMap: ; 0x02308CA8
 _02308CE4: .word gpiProfileMapCallback
 	arm_func_end gpiProfileMap
 
-	arm_func_start GpiCheckForBuddy
-GpiCheckForBuddy: ; 0x02308CE8
+	arm_func_start gpiCheckForBuddy
+gpiCheckForBuddy: ; 0x02308CE8
 	ldr r0, [r1, #8]
 	cmp r0, #0
 	beq _02308D0C
@@ -499,7 +499,7 @@ _02308D0C:
 _02308D30:
 	mov r0, #1
 	bx lr
-	arm_func_end GpiCheckForBuddy
+	arm_func_end gpiCheckForBuddy
 
 	arm_func_start gpiFindBuddy
 gpiFindBuddy: ; 0x02308D38
@@ -507,7 +507,7 @@ gpiFindBuddy: ; 0x02308D38
 	sub sp, sp, #8
 	str r1, [sp]
 	mov r3, #0
-	ldr r1, _02308D64 ; =GpiCheckForBuddy
+	ldr r1, _02308D64 ; =gpiCheckForBuddy
 	add r2, sp, #0
 	str r3, [sp, #4]
 	bl gpiProfileMap
@@ -515,6 +515,74 @@ gpiFindBuddy: ; 0x02308D38
 	add sp, sp, #8
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02308D64: .word GpiCheckForBuddy
+_02308D64: .word gpiCheckForBuddy
 	arm_func_end gpiFindBuddy
+
+
+	arm_func_start gpiRemoveBuddyStatus
+gpiRemoveBuddyStatus: ; 0x02308D68
+	stmdb sp!, {r4, lr}
+	mov r4, r0
+	ldr r0, [r4, #0xc]
+	bl gsifree
+	mov r0, #0
+	str r0, [r4, #0xc]
+	ldr r0, [r4, #8]
+	bl gsifree
+	mov r1, #0
+	mov r0, r4
+	str r1, [r4, #8]
+	bl gsifree
+	ldmia sp!, {r4, pc}
+	arm_func_end gpiRemoveBuddyStatus
+
+	arm_func_start gpiRemoveBuddyStatusInfo
+gpiRemoveBuddyStatusInfo: ; 0x02308D9C
+	stmdb sp!, {r4, lr}
+	mov r4, r0
+	ldr r0, [r4, #8]
+	bl gsifree
+	mov r0, #0
+	str r0, [r4, #8]
+	ldr r0, [r4, #0xc]
+	bl gsifree
+	mov r0, #0
+	str r0, [r4, #0xc]
+	ldr r0, [r4, #0x10]
+	bl gsifree
+	mov r0, #0
+	str r0, [r4, #0x10]
+	ldr r0, [r4, #0x14]
+	bl gsifree
+	mov r0, #0
+	str r0, [r4, #0x14]
+	ldr r0, [r4, #0x38]
+	bl ArrayFree
+	mov r1, #0
+	mov r0, r4
+	str r1, [r4, #0x38]
+	bl gsifree
+	ldmia sp!, {r4, pc}
+	arm_func_end gpiRemoveBuddyStatusInfo
+
+	arm_func_start gpiCanFreeProfile
+gpiCanFreeProfile: ; 0x02308E00
+	cmp r0, #0
+	beq _02308E38
+	ldr r1, [r0, #0x10]
+	cmp r1, #0
+	ldreq r1, [r0, #8]
+	cmpeq r1, #0
+	ldreq r1, [r0, #0xc]
+	cmpeq r1, #0
+	ldreq r1, [r0, #0x1c]
+	cmpeq r1, #0
+	ldreq r0, [r0, #0x14]
+	cmpeq r0, #0
+	moveq r0, #1
+	bxeq lr
+_02308E38:
+	mov r0, #0
+	bx lr
+	arm_func_end gpiCanFreeProfile
 

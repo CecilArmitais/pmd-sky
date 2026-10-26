@@ -8,7 +8,7 @@
 .public gsimalloc
 .public gt2StringToAddress
 .public gti2CloseSocket
-.public Gti2CreateSocket
+.public gti2CreateSocket
 .public gti2FreeClosedConnections
 .public gti2FreeSocketConnection
 .public gti2GetChallenge

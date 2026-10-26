@@ -1,5 +1,5 @@
 #pragma once
-.public GpiDeleteBuddy
+.public gpiDeleteBuddy
 .public gpiSetErrorString
 .public gsifree
 .public gsimalloc

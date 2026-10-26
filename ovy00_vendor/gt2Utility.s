@@ -14,10 +14,7 @@ gt2AddressToString: ; 0x02310BF4
 	ldr ip, [r2]
 	mov r1, #0x16
 	eor ip, ip, #1
-	arm_func_end gt2AddressToString
-
-	arm_func_start ov00_02310C18
-ov00_02310C18: ; 0x02310C18
+_02310C18:
 	mla r4, ip, r1, r3
 	str ip, [r2]
 _02310C20:
@@ -58,8 +55,7 @@ _02310C94: .word ov00_02328E20
 _02310C98: .word ov00_0231BF04
 _02310C9C: .word ov00_0231BF0C
 _02310CA0: .word ov00_0231BF10
-	arm_func_end ov00_02310C18
-
+	arm_func_end gt2AddressToString
 	arm_func_start gt2StringToAddress
 gt2StringToAddress: ; 0x02310CA4
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, lr}

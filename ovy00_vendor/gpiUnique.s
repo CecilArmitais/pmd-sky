@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start GpiProcessRegisterUniqueNick
-GpiProcessRegisterUniqueNick: ; 0x0230B728
+	arm_func_start gpiProcessRegisterUniqueNick
+gpiProcessRegisterUniqueNick: ; 0x0230B728
 	stmdb sp!, {r4, r5, r6, lr}
 	sub sp, sp, #0x10
 	mov r4, r2
@@ -74,10 +74,10 @@ _0230B808:
 _0230B820: .word ov00_0231BD20
 _0230B824: .word ov00_0231BD28
 _0230B828: .word ov00_0231BD58
-	arm_func_end GpiProcessRegisterUniqueNick
+	arm_func_end gpiProcessRegisterUniqueNick
 
-	arm_func_start GpiProcessRegisterCdKey
-GpiProcessRegisterCdKey: ; 0x0230B82C
+	arm_func_start gpiProcessRegisterCdKey
+gpiProcessRegisterCdKey: ; 0x0230B82C
 	stmdb sp!, {r4, r5, r6, lr}
 	sub sp, sp, #0x10
 	mov r4, r2
@@ -147,5 +147,5 @@ _0230B90C:
 _0230B924: .word ov00_0231BD68
 _0230B928: .word ov00_0231BD28
 _0230B92C: .word ov00_0231BD58
-	arm_func_end GpiProcessRegisterCdKey
+	arm_func_end gpiProcessRegisterCdKey
 

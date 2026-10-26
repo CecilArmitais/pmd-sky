@@ -824,8 +824,8 @@ gti2SetPendingAck: ; 0x0230EF04
 	ldmia sp!, {r4, pc}
 	arm_func_end gti2SetPendingAck
 
-	arm_func_start Gti2HandleReliableMessage
-Gti2HandleReliableMessage: ; 0x0230EF2C
+	arm_func_start gti2HandleReliableMessage
+gti2HandleReliableMessage: ; 0x0230EF2C
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0xc
 	mov sb, r0
@@ -939,7 +939,7 @@ _0230F0D0:
 	mov r0, #1
 	add sp, sp, #0xc
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, pc}
-	arm_func_end Gti2HandleReliableMessage
+	arm_func_end gti2HandleReliableMessage
 
 	arm_func_start gti2HandleAck
 gti2HandleAck: ; 0x0230F0DC
@@ -1037,8 +1037,8 @@ gti2HandlePing: ; 0x0230F204
 _0230F20C: .word gti2SendPong
 	arm_func_end gti2HandlePing
 
-	arm_func_start Gti2HandlePong
-Gti2HandlePong: ; 0x0230F210
+	arm_func_start gti2HandlePong
+gti2HandlePong: ; 0x0230F210
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x34]
@@ -1077,7 +1077,7 @@ Gti2HandlePong: ; 0x0230F210
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0230F2A0: .word ov00_0231BEF8
-	arm_func_end Gti2HandlePong
+	arm_func_end gti2HandlePong
 
 	arm_func_start gti2HandleClosed
 gti2HandleClosed: ; 0x0230F2A4
@@ -1097,8 +1097,8 @@ gti2HandleClosed: ; 0x0230F2A4
 	ldmia sp!, {r3, pc}
 	arm_func_end gti2HandleClosed
 
-	arm_func_start Gti2HandleUnreliableMessage
-Gti2HandleUnreliableMessage: ; 0x0230F2DC
+	arm_func_start gti2HandleUnreliableMessage
+gti2HandleUnreliableMessage: ; 0x0230F2DC
 	stmdb sp!, {r3, lr}
 	ldr ip, [r0, #8]
 	cmp r1, #0x64
@@ -1138,7 +1138,7 @@ _0230F35C:
 	bne _0230F380
 	add r1, r2, lr
 	mov r2, ip
-	bl Gti2HandlePong
+	bl gti2HandlePong
 	cmp r0, #0
 	bne _0230F398
 	mov r0, #0
@@ -1153,10 +1153,10 @@ _0230F380:
 _0230F398:
 	mov r0, #1
 	ldmia sp!, {r3, pc}
-	arm_func_end Gti2HandleUnreliableMessage
+	arm_func_end gti2HandleUnreliableMessage
 
-	arm_func_start Gti2HandleMessage
-Gti2HandleMessage: ; 0x0230F3A0
+	arm_func_start gti2HandleMessage
+gti2HandleMessage: ; 0x0230F3A0
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x18
 	mov sl, r0
@@ -1234,7 +1234,7 @@ _0230F4B4:
 	mov r0, sl
 	mov r1, r7
 	mov r2, r6
-	bl Gti2SendClosedOnSocket
+	bl gti2SendClosedOnSocket
 	cmp r0, #0
 	addeq sp, sp, #0x18
 	moveq r0, #0
@@ -1261,7 +1261,7 @@ _0230F4E0:
 	mov r0, sl
 	mov r1, r7
 	mov r2, r6
-	bl Gti2SendClosedOnSocket
+	bl gti2SendClosedOnSocket
 	cmp r0, #0
 	addeq sp, sp, #0x18
 	moveq r0, #0
@@ -1348,7 +1348,7 @@ _0230F644:
 	ldr r0, [sp, #0x14]
 	mov r2, sb
 	mov r3, r8
-	bl Gti2HandleReliableMessage
+	bl gti2HandleReliableMessage
 	cmp r0, #0
 	movne r0, #1
 	add sp, sp, #0x18
@@ -1358,7 +1358,7 @@ _0230F674:
 	ldr r0, [sp, #0x14]
 	mov r2, sb
 	mov r3, r8
-	bl Gti2HandleUnreliableMessage
+	bl gti2HandleUnreliableMessage
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -1366,7 +1366,7 @@ _0230F674:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
 _0230F698: .word ov00_0231BF00
-	arm_func_end Gti2HandleMessage
+	arm_func_end gti2HandleMessage
 
 	arm_func_start gti2HandleConnectionReset
 gti2HandleConnectionReset: ; 0x0230F69C
@@ -1441,8 +1441,8 @@ _0230F790:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end gti2HandleConnectionReset
 
-	arm_func_start Gti2HandleHostUnreachable
-Gti2HandleHostUnreachable: ; 0x0230F79C
+	arm_func_start gti2HandleHostUnreachable
+gti2HandleHostUnreachable: ; 0x0230F79C
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x10
 	mov r8, r0
@@ -1483,7 +1483,7 @@ _0230F804:
 	moveq r0, #0
 	add sp, sp, #0x10
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end Gti2HandleHostUnreachable
+	arm_func_end gti2HandleHostUnreachable
 
 	arm_func_start gti2ReceiveMessages
 gti2ReceiveMessages: ; 0x0230F838
@@ -1548,7 +1548,7 @@ _0230F8F0:
 	mov r2, r2, lsl #0x10
 	mov r2, r2, lsr #0x10
 	mov r3, #0
-	bl Gti2HandleHostUnreachable
+	bl gti2HandleHostUnreachable
 	cmp r0, #0
 	bne _0230F99C
 	add sp, sp, #0x5f0
@@ -1575,7 +1575,7 @@ _0230F958:
 	mov r3, r3, lsr #0x10
 	str r3, [sp]
 	ldr r3, [sp, #0x10]
-	bl Gti2HandleMessage
+	bl gti2HandleMessage
 	cmp r0, #0
 	addeq sp, sp, #0x5f0
 	moveq r0, #0
@@ -1593,8 +1593,8 @@ _0230F9AC:
 _0230F9B8: .word 0x000005DC
 	arm_func_end gti2ReceiveMessages
 
-	arm_func_start Gti2StoreOutgoingReliableMessageInfo
-Gti2StoreOutgoingReliableMessageInfo: ; 0x0230F9BC
+	arm_func_start gti2StoreOutgoingReliableMessageInfo
+gti2StoreOutgoingReliableMessageInfo: ; 0x0230F9BC
 	stmdb sp!, {r3, r4, r5, lr}
 	sub sp, sp, #0x10
 	add r4, sp, #0
@@ -1624,7 +1624,7 @@ Gti2StoreOutgoingReliableMessageInfo: ; 0x0230F9BC
 	movne r0, #0
 	add sp, sp, #0x10
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end Gti2StoreOutgoingReliableMessageInfo
+	arm_func_end gti2StoreOutgoingReliableMessageInfo
 
 	arm_func_start gti2BeginReliableMessage
 gti2BeginReliableMessage: ; 0x0230FA30
@@ -1652,7 +1652,7 @@ _0230FA80:
 	ldrh r1, [r4, #0x64]
 	mov r0, r4
 	mov r2, r6
-	bl Gti2StoreOutgoingReliableMessageInfo
+	bl gti2StoreOutgoingReliableMessageInfo
 	cmp r0, #0
 	bne _0230FAB4
 	mov r0, r4
@@ -2167,18 +2167,18 @@ _02310180: .word gti2ConnectionSendData
 
 	arm_func_start gti2SendClosed
 gti2SendClosed: ; 0x02310184
-	ldr ip, _0231019C ; =Gti2SendClosedOnSocket
+	ldr ip, _0231019C ; =gti2SendClosedOnSocket
 	mov r1, r0
 	ldrh r2, [r1, #4]
 	ldr r0, [r1, #8]
 	ldr r1, [r1]
 	bx ip
 	.align 2, 0
-_0231019C: .word Gti2SendClosedOnSocket
+_0231019C: .word gti2SendClosedOnSocket
 	arm_func_end gti2SendClosed
 
-	arm_func_start Gti2SendClosedOnSocket
-Gti2SendClosedOnSocket: ; 0x023101A0
+	arm_func_start gti2SendClosedOnSocket
+gti2SendClosedOnSocket: ; 0x023101A0
 	stmdb sp!, {r4, r5, lr}
 	sub sp, sp, #0xc
 	ldr r3, [r0, #0x40]
@@ -2215,7 +2215,7 @@ _023101DC:
 	ldmia sp!, {r4, r5, pc}
 	.align 2, 0
 _02310224: .word ov00_0231BF00
-	arm_func_end Gti2SendClosedOnSocket
+	arm_func_end gti2SendClosedOnSocket
 
 	arm_func_start gti2ResendMessage
 gti2ResendMessage: ; 0x02310228

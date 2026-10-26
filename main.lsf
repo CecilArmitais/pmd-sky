@@ -705,66 +705,54 @@ Overlay OVY_0
 	Object lib/NitroDWC/gs/src/hashtable.o
 	Object lib/NitroDWC/gs/src/md5c.o (.text)
 	Object ovy00_vendor/nonport.o
-	Object ovy00_vendor/overlay_00_022F5AC8.o
 	Object ovy00_vendor/available.o
-	Object ovy00_vendor/overlay_00_022F5DA8.o
+	Object ovy00_vendor/gsCrypt.o
+	Object ovy00_vendor/gsLargeInt.o
+	Object ovy00_vendor/gsRC4.o
+	Object ovy00_vendor/gsSHA1.o
+	Object ovy00_vendor/gsUdpEngine.o
+	Object ovy00_vendor/gsXML.o
 	Object ovy00_vendor/ghttpBuffer.o
-	Object ovy00_vendor/overlay_00_022F9284.o
+	Object ovy00_vendor/ghttpCallbacks.o
+	Object ovy00_vendor/ghttpCommon.o
 	Object ovy00_vendor/ghttpConnection.o
-	Object ovy00_vendor/overlay_00_022F9D48.o
+	Object ovy00_vendor/ghttpEncryption.o
 	Object ovy00_vendor/ghttpMain.o
-	Object ovy00_vendor/overlay_00_022FC1F0.o
 	Object ovy00_vendor/ghttpPost.o
-	Object ovy00_vendor/overlay_00_022FC8D4.o
 	Object ovy00_vendor/ghttpProcess.o
-	Object ovy00_vendor/overlay_00_022FE6B4.o
 	Object ovy00_vendor/gp.o
-	Object ovy00_vendor/overlay_00_022FFB10.o
 	Object ovy00_vendor/gpi.o
-	Object ovy00_vendor/overlay_00_02300524.o
 	Object ovy00_vendor/gpiBuddy.o
-	Object ovy00_vendor/overlay_00_0230226C.o
 	Object ovy00_vendor/gpiBuffer.o
-	Object ovy00_vendor/overlay_00_02302DEC.o
 	Object ovy00_vendor/gpiCallback.o
 	Object ovy00_vendor/gpiConnect.o
-	Object ovy00_vendor/overlay_00_02303860.o
 	Object ovy00_vendor/gpiInfo.o
-	Object ovy00_vendor/overlay_00_02306620.o
+	Object ovy00_vendor/gpiKeys.o
 	Object ovy00_vendor/gpiOperation.o
-	Object ovy00_vendor/overlay_00_02307208.o
 	Object ovy00_vendor/gpiPeer.o
-	Object ovy00_vendor/overlay_00_0230847C.o
 	Object ovy00_vendor/gpiProfile.o
-	Object ovy00_vendor/overlay_00_02308D68.o
 	Object ovy00_vendor/gpiSearch.o
-	Object ovy00_vendor/overlay_00_023093B4.o
 	Object ovy00_vendor/gpiTransfer.o
 	Object ovy00_vendor/gpiUnique.o
-	Object ovy00_vendor/overlay_00_0230B930.o
 	Object ovy00_vendor/gpiUtility.o
-	Object ovy00_vendor/overlay_00_0230BCE0.o
 	Object lib/NitroDWC/gs/gstats/src/gbucket.o (.text)
 	Object lib/NitroDWC/gs/gstats/src/gstats.o (.text)
 	Object lib/NitroDWC/gs/gt2/src/gt2Auth.o (.text)
 	Object lib/NitroDWC/gs/gt2/src/gt2Buffer.o
 	Object lib/NitroDWC/asm/overlay_00_0230D480.o
 	Object src/overlay_00_0230E3E8.o
-	Object ovy00_vendor/overlay_00_0230E460.o
+	Object ovy00_vendor/gt2Main.o
 	Object ovy00_vendor/gt2Message.o
 	Object ovy00_vendor/gt2Socket.o
 	Object ovy00_vendor/gt2Utility.o
+	Object ovy00_vendor/NATify.o
 	Object ovy00_vendor/natneg.o
 	Object ovy00_vendor/qr2.o
-	Object ovy00_vendor/overlay_00_023141B8.o
+	Object ovy00_vendor/qr2regkeys.o
 	Object lib/NitroDWC/gs/serverbrowsing/src/sb_crypt.o (.text)
-	Object ovy00_vendor/overlay_00_02314750.o
 	Object ovy00_vendor/sb_queryengine.o
-	Object ovy00_vendor/overlay_00_02315090.o
 	Object ovy00_vendor/sb_server.o
-	Object ovy00_vendor/overlay_00_02315ABC.o
 	Object ovy00_vendor/sb_serverbrowsing.o
-	Object ovy00_vendor/overlay_00_02315D90.o
 	Object ovy00_vendor/sb_serverlist.o
 	Object ovy00_vendor/overlay_00_rodata_02317F44.o
 	Object lib/NitroSDK/wbt/src/wbt_context.o (.rodata)

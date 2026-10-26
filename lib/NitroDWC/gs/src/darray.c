@@ -63,7 +63,7 @@ static void ArrayGrow(DArray array)
 	GS_ASSERT(array->elemsize)	// sanity check -mj Oct 31st
 	array->capacity +=  array->growby;
 	array->list = gsirealloc(array->list, (size_t) array->capacity * array->elemsize);
-	assert(array->list);
+	GS_ASSERT(array->list);
 }
 
 /* SetElement
@@ -84,8 +84,8 @@ DArray ArrayNew(int elemSize, int numElemsToAllocate,
 	DArray array;
 
 	array = (DArray) gsimalloc(sizeof(struct DArrayImplementation));
-	assert(array);
-	assert(elemSize);
+	GS_ASSERT(array);
+	GS_ASSERT(elemSize);
 	if (numElemsToAllocate == 0)
 		numElemsToAllocate = DEF_GROWBY;
 	array->count	= 0;
@@ -96,7 +96,7 @@ DArray ArrayNew(int elemSize, int numElemsToAllocate,
 	if (array->capacity != 0)
 	{
 		array->list = gsimalloc((size_t)array->capacity * array->elemsize);
-		assert(array->list);
+		GS_ASSERT(array->list);
 	} else
 		array->list = NULL;
 
@@ -107,7 +107,7 @@ void ArrayFree(DArray array)
 {
 	int i;
 	
-	assert(array);
+	GS_ASSERT(array);
 	for (i = 0; i < array->count; i++)
 	{
 		FreeElement(array, i);
@@ -121,7 +121,7 @@ void ArrayFree(DArray array)
 
 void *ArrayGetDataPtr(DArray array)
 {
-	assert(array);
+	GS_ASSERT(array);
 	return array->list;
 }
 
@@ -129,7 +129,7 @@ void ArraySetDataPtr(DArray array, void *ptr, int count, int capacity)
 {
 	int i;
 	
-	assert(array);
+	GS_ASSERT(array);
 	if (array->list != NULL)
 	{
 		for (i = 0; i < array->count; i++)
@@ -154,7 +154,7 @@ int ArrayLength(const DArray array)
 void *ArrayNth(DArray array, int n)
 {
 	// 2004.Nov.16.JED - modified GS_ASSERT to include "if" to add robustness
-	assert((n >= 0) && (n < array->count));
+	GS_ASSERT( (n >= 0) && (n < array->count));
 	if( ! ((n >= 0) && (n < array->count)) )
 		return NULL;
 	
@@ -166,7 +166,7 @@ void *ArrayNth(DArray array, int n)
  */
 void ArrayAppend(DArray array, const void *newElem)
 {
-	assert(array);
+	GS_ASSERT(array);
 	if(array)
 		ArrayInsertAt(array, newElem, array->count);
 }
@@ -174,7 +174,7 @@ void ArrayAppend(DArray array, const void *newElem)
 void ArrayInsertAt(DArray array, const void *newElem, int n)
 {
 	GS_ASSERT (array)
-	assert((n >= 0) && (n <= array->count));
+	GS_ASSERT ( (n >= 0) && (n <= array->count));
 
 	if (array->count == array->capacity)
 		ArrayGrow(array);
@@ -192,7 +192,7 @@ void ArrayInsertSorted(DArray array, const void *newElem, ArrayCompareFn compara
 	int found;
 
 	GS_ASSERT (array)
-	assert(comparator);
+	GS_ASSERT (comparator);
 
 	res=mybsearch(newElem, array->list,	array->count, array->elemsize, comparator, &found);
 	n = (((char *)res - (char *)array->list) / array->elemsize);
@@ -203,7 +203,7 @@ void ArrayInsertSorted(DArray array, const void *newElem, ArrayCompareFn compara
 void ArrayRemoveAt(DArray array, int n)
 {
  	GS_ASSERT (array)
-  	assert((n >= 0) && (n < array->count));
+  	GS_ASSERT( (n >= 0) && (n < array->count));
 
 	if (n < array->count - 1) //if not last element
 		memmove(ArrayNth(array,n),ArrayNth(array,n+1),
@@ -214,7 +214,7 @@ void ArrayRemoveAt(DArray array, int n)
 void ArrayDeleteAt(DArray array, int n)
 {
  	GS_ASSERT (array)
-   	assert((n >= 0) && (n < array->count));
+   	GS_ASSERT ( (n >= 0) && (n < array->count));
 
 	FreeElement(array,n);
 	ArrayRemoveAt(array, n);
@@ -224,7 +224,7 @@ void ArrayDeleteAt(DArray array, int n)
 void ArrayReplaceAt(DArray array, const void *newElem, int n)
 {
  	GS_ASSERT (array)
-	assert((n >= 0) && (n < array->count));
+	GS_ASSERT ( (n >= 0) && (n < array->count));
 
 	FreeElement(array, n);
 	SetElement(array, newElem,n);
@@ -264,7 +264,7 @@ void ArrayMap(DArray array, ArrayMapFn fn, void *clientData)
 	int i;
 
  	GS_ASSERT (array)
-	assert(fn);
+	GS_ASSERT(fn);
 
 	for (i = 0; i < array->count; i++)
 		fn(ArrayNth(array,i), clientData);
@@ -275,7 +275,7 @@ void ArrayMapBackwards(DArray array, ArrayMapFn fn, void *clientData)
 {
 	int i;
 
-	assert(fn);
+	GS_ASSERT(fn);
 
 	for (i = (array->count - 1) ; i >= 0 ; i--)
 		fn(ArrayNth(array,i), clientData);
@@ -287,8 +287,8 @@ void * ArrayMap2(DArray array, ArrayMapFn2 fn, void *clientData)
 	int i;
 	void * pcurr;
 
-	assert(fn);
-	assert(clientData);
+	GS_ASSERT(fn);
+	GS_ASSERT(clientData);
 
 	for (i = 0; i < array->count; i++)
 	{
@@ -305,7 +305,7 @@ void * ArrayMapBackwards2(DArray array, ArrayMapFn2 fn, void *clientData)
 	int i;
 	void * pcurr;
 
-	assert(fn);
+	GS_ASSERT(fn);
 	GS_ASSERT(clientData);
 
 	for (i = (array->count - 1) ; i >= 0 ; i--)

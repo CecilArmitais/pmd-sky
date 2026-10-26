@@ -325,17 +325,15 @@ static void MD5_memset (POINTER output, int value, unsigned int len)
 
 #endif
 
-static const char hexDigits[] = "0123456789abcdef";
-
 void MD5Print (unsigned char digest[16], char output[33])
 {
+	static const char hex_digits[] = "0123456789abcdef";
 	unsigned int i;
-	unsigned int d;
 
-	for (i = 0; i < 16; i++) {
-		d = digest[i];
-		output[i * 2] = hexDigits[d >> 4];
-		output[i * 2 + 1] = hexDigits[digest[i] % 16];
+	for (i = 0; i < 16; i++)
+	{
+		output[i*2  ] = hex_digits[digest[i] / 16];
+		output[i*2+1] = hex_digits[digest[i] % 16];
 	}
 	output[32] = '\0';
 }

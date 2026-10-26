@@ -132,7 +132,7 @@ VARS
 ********/
 char gcd_gamename[256] = "";
 char gcd_secret_key[256] = "";
-static int rcvmax = 0;
+static statsgame_t g_statsgame = NULL;
 static int connid = 0;
 static int sesskey = 0;
 static SOCKET sock = INVALID_SOCKET;
@@ -143,27 +143,30 @@ static SOCKET sock = INVALID_SOCKET;
 /* A couple vars to help avoid the string table */
 static char enc1[16] = {'\0','a','m','e','S','p','y','3','D','\0'};
 static char enc3[16] = {'\0','r','o','j','e','c','t','A','p','h','e','x','\0'};
+
+#ifdef ALLOW_DISK
 static char statsfile[16] = {'\0','s','t','a','t','s','.','d','a','t','\0'};
+static char enc2[16]= {'\0','n','d','u','s','t','r','i','e','s','\0'};
+#endif
 
 static char finalstr[10] = {'\0','f','i','n','a','l','\\','\0'};
-static gsi_time inittimeout = 20000;  // 20 seconds
-static char *rcvbuffer = NULL;
-static int rcvlen = 0;
+static char *enc = enc1;
 static int internal_init = 0;
-static int stats_initstate = init_none;
+static char *rcvbuffer = NULL;
+static int rcvmax = 0;
+static int rcvlen = 0;
 // Changed By Saad Nader, 09-16-2004
 // Due to confliction with MacOS X
 ///////////////////////////////////////////
-static statsgame_t g_statsgame = NULL;
-static DArray serverreqs = NULL; //for pre-authentication requests
-static char enc2[16]= {'\0','n','d','u','s','t','r','i','e','s','\0'};
-
+static int stats_initstate = init_none;
 static int gameport = 0;
-static char *enc = enc1;
+
+static gsi_time initstart = 0;
+static gsi_time inittimeout = 20000;  // 20 seconds
 
 char StatsServerHostname[64] = SSHOST;
 
-static gsi_time initstart = 0;
+static DArray serverreqs = NULL; //for pre-authentication requests
 
 
 BucketFunc bucketfuncs[NUMOPS] = 
@@ -594,8 +597,11 @@ int SendGameSnapShotA(statsgame_t game, const char *snapshot, int final)
 	if (sock != INVALID_SOCKET)
 	{
 		// Updated response format to contain connid
-		char respformat[] = "\xC\x7\x1F\xE\x2\x2\x19\x24\x2C\x34\x16\x1D\x23\x1\x4\xF\x1C\x3F\x51\x25\x2C\xB\xA\x16\x3E\x1B\xB\x36\x40\x7\x28\x25\x1F\x6\x0\x24\x75\x16\x33\xD\x4\xE\x11\x25\x11\x1C\x4\x24\x75\x1";
+		//char respformat[] = "\xC\x7\x1F\xE\x2\x2\x19\x24\x2C\x34\x16\x1D\x23\x1\x4\xF\x1C\x3F\x51\x25\x2C\xC\xA\x16\x35\x2E\x4A\xE\x39\x4\x15\x2C\x15\xC\x4\xC\x31\x2E\x4A\x19";
+		char respformat[] = "\xC\x7\x1F\xE\x2\x2\x19\x24\x2C\x34\x16\x1D\x23\x1\x4\xF\x1C\x3F\x51\x25\x2C\xB\xA\x16\x3E\x1B\xB\x36\x40\x7\x28\x25\x1F\x6\x00\x24\x75\x16\x33\xD\x4\xE\x11\x25\x11\x1C\x4\x24\x75\x1";
 		//	"\updgame\\sesskey\%d\done\%d\gamedata\%s"
+		// The above string is now: 
+		// "\updgame\\sesskey\%d\connid\%d\done\%d\gamedata\%s"
 		DOXCODE(respformat, sizeof(respformat)-1, enc3);
 		len = sprintf(data, respformat, game->sesskey, game->connid, final, snapcopy);
 		snaplen = DoSend(data, len);
@@ -938,10 +944,13 @@ void InternalInit()
 {
 	internal_init = 1;
 	enc1[0] = 'G';
-	enc2[0] = 'I';
 	enc3[0] = 'P';
-	statsfile[0] = 'g';
 	finalstr[0] = '\\';
+
+#ifdef ALLOW_DISK
+	statsfile[0] = 'g';
+	enc2[0] = 'I';
+#endif
 }
 
 

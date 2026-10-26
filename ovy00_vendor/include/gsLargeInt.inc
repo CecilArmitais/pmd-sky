@@ -84,8 +84,7 @@
 .public memcmp
 .public memcpy
 .public memset
-.public ov00_02328800
-.public ov00_02328884
+.public __GSIACResult
 .public ov00_023288DC
 .public ov00_023288E0
 .public ov00_023288E4

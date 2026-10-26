@@ -971,7 +971,7 @@ _02309C4C:
 	mov r0, sl
 	add r1, r6, #0x18
 	bl gpiAppendStringToBuffer
-	ldr r2, _0230A1D0 ; =ov00_02328804
+	ldr r2, _0230A1D0 ; =__GSIACGamename
 	mov r0, sl
 	add r1, r6, #0x18
 	bl gpiAppendStringToBuffer
@@ -1341,7 +1341,7 @@ _0230A1C0: .word ov00_0231BB94
 _0230A1C4: .word ov00_0231BB98
 _0230A1C8: .word ov00_0231BBA8
 _0230A1CC: .word ov00_0231BBB8
-_0230A1D0: .word ov00_02328804
+_0230A1D0: .word __GSIACGamename
 _0230A1D4: .word ov00_0231BBC4
 _0230A1D8: .word ov00_0231BBCC
 _0230A1DC: .word 0x00000601

@@ -22,7 +22,7 @@
 .public gsUdpEngineNoMoreMsgHandlers
 .public gsUdpEngineRemoveMsgHandler
 .public gsUdpEngineShutdown
-.public SocketStartUp_Ghi
+.public SocketStartUp
 .public TableFree
 .public atoi
 .public current_time

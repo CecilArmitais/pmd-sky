@@ -30,8 +30,8 @@
 .public ov00_0231BF34
 .public ov00_0231BF50
 .public ov00_0231BF6C
-.public ov00_02328800
-.public ov00_02328804
+.public __GSIACResult
+.public __GSIACGamename
 .public ov00_02328E4C
 .public ov00_02328E98
 .public ov00_02329098

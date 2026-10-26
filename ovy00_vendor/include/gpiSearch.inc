@@ -98,7 +98,7 @@
 .public ov00_0231BCDC
 .public ov00_0231BCE4
 .public ov00_0231BCE8
-.public ov00_02328804
+.public __GSIACGamename
 .public strcmp
 .public strcpy
 .public strstr

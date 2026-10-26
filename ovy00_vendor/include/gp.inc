@@ -42,7 +42,7 @@
 .public gsUdpEngineShutdown
 .public OS_SPrintf
 .public STD_TSScanf
-.public SocketStartUp_Ghi
+.public SocketStartUp
 .public TableFree
 .public _020AEDB0
 .public atoi
@@ -108,7 +108,7 @@
 .public ov00_0231AD9C
 .public ov00_0231ADA4
 .public ov00_0231ADCC
-.public ov00_02328800
+.public __GSIACResult
 .public srand
 .public strchr
 .public strcmp

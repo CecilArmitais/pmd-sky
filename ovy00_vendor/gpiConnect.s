@@ -631,7 +631,7 @@ _02303B40:
 	bl gpiAppendStringToBuffer
 	mov r0, r6
 	add r1, r4, #0x210
-	ldr r2, _02303C80 ; =ov00_02328804
+	ldr r2, _02303C80 ; =__GSIACGamename
 	bl gpiAppendStringToBuffer
 	mov r0, r6
 	add r1, r4, #0x210
@@ -689,7 +689,7 @@ _02303C70: .word ov00_0231B2C0
 _02303C74: .word ov00_0231B2CC
 _02303C78: .word ov00_0231B2D4
 _02303C7C: .word ov00_0231B2E0
-_02303C80: .word ov00_02328804
+_02303C80: .word __GSIACGamename
 _02303C84: .word ov00_0231B2EC
 _02303C88: .word ov00_0231B2FC
 _02303C8C: .word ov00_0231B30C
@@ -748,7 +748,7 @@ gpiSendNewuser: ; 0x02303C98
 	mov r0, sl
 	add r1, r5, #0x210
 	bl gpiAppendStringToBuffer
-	ldr r2, _02303EC0 ; =ov00_02328804
+	ldr r2, _02303EC0 ; =__GSIACGamename
 	mov r0, sl
 	add r1, r5, #0x210
 	bl gpiAppendStringToBuffer
@@ -841,7 +841,7 @@ _02303EB0: .word ov00_0231B338
 _02303EB4: .word ov00_0231B340
 _02303EB8: .word ov00_0231B2D4
 _02303EBC: .word ov00_0231B2E0
-_02303EC0: .word ov00_02328804
+_02303EC0: .word __GSIACGamename
 _02303EC4: .word ov00_0231B2EC
 _02303EC8: .word ov00_0231B274
 _02303ECC: .word 0x79707367

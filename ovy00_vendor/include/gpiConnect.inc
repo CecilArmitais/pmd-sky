@@ -102,7 +102,7 @@
 .public ov00_0231B418
 .public ov00_0231B440
 .public ov00_0231B454
-.public ov00_02328804
+.public __GSIACGamename
 .public rand
 .public shutdown
 .public strlen

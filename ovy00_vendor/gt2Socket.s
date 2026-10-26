@@ -68,7 +68,7 @@ gti2CreateSocket: ; 0x02310364
 	mov r6, r0
 	mov r8, r2
 	ldr r5, [sp, #0x3c]
-	bl SocketStartUp_Ghi
+	bl SocketStartUp
 	cmp r7, #0
 	moveq r7, #0x10000
 	cmp r8, #0

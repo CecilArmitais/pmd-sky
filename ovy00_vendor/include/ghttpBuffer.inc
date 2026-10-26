@@ -121,8 +121,7 @@
 .public ov00_0231A7E8
 .public ov00_0231A7EC
 .public ov00_0231A7F0
-.public ov00_02328800
-.public ov00_02328884
+.public __GSIACResult
 .public ov00_023288DC
 .public ov00_023288E0
 .public ov00_023288E4

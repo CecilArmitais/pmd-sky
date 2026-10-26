@@ -9,7 +9,7 @@
 .public gti2HandleHostUnreachable
 .public socket
 .public SocketShutDown
-.public SocketStartUp_Ghi
+.public SocketStartUp
 .public TableEnter
 .public TableFree
 .public TableLookup

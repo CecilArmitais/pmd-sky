@@ -705,7 +705,7 @@ Overlay OVY_0
 	Object lib/NitroDWC/gs/src/hashtable.o
 	Object lib/NitroDWC/gs/src/md5c.o (.text)
 	Object ovy00_vendor/nonport.o
-	Object ovy00_vendor/available.o
+	Object lib/NitroDWC/gs/common/src/gsAvailable.o (.text)
 	Object lib/NitroDWC/gs/common/src/gsCrypt.o (.text)
 	Object ovy00_vendor/gsLargeInt.o
 	Object ovy00_vendor/gsRC4.o
@@ -817,6 +817,8 @@ Overlay OVY_0
 	Object lib/NitroDWC/base/src/dwc_match.o (.data)
 	Object lib/NitroDWC/base/src/dwc_transport.o (.data)
 	Object ovy00_vendor/overlay_00_data_0231A2C4.o
+	Object lib/NitroDWC/gs/common/src/gsAvailable.o (.data)
+	Object ovy00_vendor/overlay_00_data_0231A7E4.o
 	Object lib/NitroDWC/gs/gp/src/gpiTransfer.o (.data)
 	Object lib/NitroDWC/gs/gp/src/gpiUnique.o (.data)
 	Object ovy00_vendor/overlay_00_data_0231BD70.o
@@ -867,6 +869,8 @@ Overlay OVY_0
 	Object ovy00_vendor/overlay_00_bss_023276EE.o
 	Object lib/NitroDWC/bm/src/dwc_backup.o (.bss)
 	Object ovy00_vendor/overlay_00_bss_02327720.o
+	Object lib/NitroDWC/gs/common/src/gsAvailable.o (.bss)
+	Object ovy00_vendor/overlay_00_bss_023288DC.o
 	Object lib/NitroDWC/gs/gstats/src/gbucket.o (.bss)
 	Object lib/NitroDWC/gs/gstats/src/gstats.o (.bss)
 	Object ovy00_vendor/overlay_00_bss_02328E18.o

@@ -517,10 +517,10 @@ _022F5580:
 _022F5588: .word _020AECB0
 	arm_func_end _strlwr
 
-	arm_func_start SocketStartUp_Ghi
-SocketStartUp_Ghi: ; 0x022F558C
+	arm_func_start SocketStartUp
+SocketStartUp: ; 0x022F558C
 	bx lr
-	arm_func_end SocketStartUp_Ghi
+	arm_func_end SocketStartUp
 
 	arm_func_start SocketShutDown
 SocketShutDown: ; 0x022F5590

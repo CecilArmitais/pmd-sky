@@ -75,7 +75,7 @@ _022FFD24:
 	mov r0, r4
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _022FFD68:
-	bl SocketStartUp_Ghi
+	bl SocketStartUp
 	bl current_time
 	bl srand
 	ldr r1, [sp]

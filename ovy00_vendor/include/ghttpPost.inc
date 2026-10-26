@@ -38,7 +38,7 @@
 .public SetSockBlocking
 .public connect
 .public socket
-.public SocketStartUp_Ghi
+.public SocketStartUp
 .public _020AEDB0
 .public atoi
 .public fclose

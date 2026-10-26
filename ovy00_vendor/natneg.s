@@ -270,7 +270,7 @@ SendReportPacket: ; 0x0231171C
 	ldrb sb, [r0, #1]
 	ldrb r8, [r0, #2]
 	ldrb r7, [r0, #3]
-	ldr r0, _02311864 ; =ov00_02328804
+	ldr r0, _02311864 ; =__GSIACGamename
 	strb r6, [sp, #0x12]
 	strb lr, [r5]
 	strb ip, [r5, #1]
@@ -283,7 +283,7 @@ SendReportPacket: ; 0x0231171C
 	bl strlen
 	cmp r0, #0
 	beq _02311830
-	ldr r1, _02311864 ; =ov00_02328804
+	ldr r1, _02311864 ; =__GSIACGamename
 	add r0, sp, #0x1b
 	mov r2, #0x32
 	bl memcpy
@@ -302,7 +302,7 @@ _02311830:
 _02311858: .word NNMagicData
 _0231185C: .word ov00_0231BF18
 _02311860: .word ov00_023290A0
-_02311864: .word ov00_02328804
+_02311864: .word __GSIACGamename
 _02311868: .word ov00_02329098
 _0231186C: .word 0x00006CFD
 	arm_func_end SendReportPacket
@@ -424,13 +424,13 @@ SendInitPackets: ; 0x02311918
 	mov r0, r3, lsr #0x10
 	strb r1, [sp, #0x15]
 	strb r0, [sp, #0x14]
-	ldr r1, _02311B84 ; =ov00_02328804
+	ldr r1, _02311B84 ; =__GSIACGamename
 	add r0, sp, #0x19
 	strb r3, [sp, #0x16]
 	strb r2, [sp, #0x17]
 	strb r2, [sp, #0x18]
 	bl strcpy
-	ldr r0, _02311B84 ; =ov00_02328804
+	ldr r0, _02311B84 ; =__GSIACGamename
 	bl strlen
 	ldrb r1, [r5, #0xe]
 	add r4, r0, #0x16
@@ -518,7 +518,7 @@ _02311B64:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _02311B80: .word NNMagicData
-_02311B84: .word ov00_02328804
+_02311B84: .word __GSIACGamename
 _02311B88: .word ov00_02329098
 _02311B8C: .word 0x00006CFD
 	arm_func_end SendInitPackets
@@ -704,7 +704,7 @@ ResolveServer_NN: ; 0x02311DF8
 	bne _02311E24
 	ldr r2, _02311E30 ; =ov00_0231BF2C
 	str r1, [sp]
-	ldr r3, _02311E34 ; =ov00_02328804
+	ldr r3, _02311E34 ; =__GSIACGamename
 	add r0, sp, #4
 	mov r1, #0x40
 	bl OS_SNPrintf
@@ -715,7 +715,7 @@ _02311E24:
 	ldmia sp!, {pc}
 	.align 2, 0
 _02311E30: .word ov00_0231BF2C
-_02311E34: .word ov00_02328804
+_02311E34: .word __GSIACGamename
 	arm_func_end ResolveServer_NN
 
 	arm_func_start ResolveServers_NN
@@ -771,7 +771,7 @@ _02311EDC: .word ov00_0231BF6C
 	arm_func_start NNBeginNegotiationWithSocket
 NNBeginNegotiationWithSocket: ; 0x02311EE0
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
-	ldr ip, _02311FAC ; =ov00_02328800
+	ldr ip, _02311FAC ; =__GSIACResult
 	mov r8, r0
 	ldr r0, [ip]
 	mov r7, r1
@@ -823,7 +823,7 @@ _02311FA0:
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
-_02311FAC: .word ov00_02328800
+_02311FAC: .word __GSIACResult
 	arm_func_end NNBeginNegotiationWithSocket
 
 	arm_func_start NNCancel

@@ -119,7 +119,7 @@ ghiDoSocketInit: ; 0x022FD924
 	mov r4, r0
 	mov r2, r1
 	bl ghiCallProgressCallback
-	bl SocketStartUp_Ghi
+	bl SocketStartUp
 	mov r0, r4
 	bl ghiParseURL
 	cmp r0, #0

@@ -33,7 +33,7 @@
 .public SetSockBlocking
 .public connect
 .public socket
-.public SocketStartUp_Ghi
+.public SocketStartUp
 .public _020AEDB0
 .public atoi
 .public current_time
@@ -90,7 +90,7 @@
 .public ov00_0231ABCC
 .public ov00_0231ABDC
 .public ov00_0231ABEC
-.public ov00_02328800
+.public __GSIACResult
 .public ov00_023289A8
 .public ov00_023289AC
 .public strchr

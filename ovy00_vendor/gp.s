@@ -6,7 +6,7 @@
 	arm_func_start gpInitialize
 gpInitialize: ; 0x022FEF28
 	stmdb sp!, {r3, lr}
-	ldr ip, _022FEF54 ; =ov00_02328800
+	ldr ip, _022FEF54 ; =__GSIACResult
 	ldr ip, [ip]
 	cmp ip, #1
 	movne r0, #2
@@ -17,7 +17,7 @@ gpInitialize: ; 0x022FEF28
 	bl gpiInitialize
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_022FEF54: .word ov00_02328800
+_022FEF54: .word __GSIACResult
 	arm_func_end gpInitialize
 
 	arm_func_start gpDestroy

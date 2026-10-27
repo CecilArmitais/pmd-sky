@@ -152,7 +152,6 @@
 .public ov00_0231A464
 .public ov00_0231A4B4
 .public ov00_0231BE28
-.public ov00_0231BF8C
 .public ov00_0231CE14
 .public ov00_0231CE18
 .public ov00_0231CE20

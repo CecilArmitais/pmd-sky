@@ -30,24 +30,3 @@ ov00_023290C4:
 	.global ov00_0232919C
 ov00_0232919C:
 	.space 0x200
-	.global ov00_0232939C
-ov00_0232939C:
-	.space 0x4
-	.global ov00_023293A0
-ov00_023293A0:
-	.space 0x14
-	.global ov00_023293B4
-ov00_023293B4:
-	.space 0x40
-	.global ov00_023293F4
-ov00_023293F4:
-	.space 0x100
-	.global ov00_023294F4
-ov00_023294F4:
-	.space 0x8
-	.global ov00_023294FC
-ov00_023294FC:
-	.space 0x4
-	.global ov00_02329500
-ov00_02329500:
-	.space 0x20

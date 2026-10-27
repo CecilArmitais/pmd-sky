@@ -321,6 +321,7 @@ struct _ServerBrowser
 	goa_uint32 triggerIP;
 	unsigned short triggerPort;
 	ServerBrowserCallback BrowserCallback;
+	SBConnectToServerCallback ConnectCallback;
 	void *instance;
 };
 

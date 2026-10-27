@@ -747,7 +747,7 @@ Overlay OVY_0
 	Object ovy00_vendor/gt2Utility.o
 	Object ovy00_vendor/NATify.o
 	Object ovy00_vendor/natneg.o
-	Object ovy00_vendor/qr2.o
+	Object lib/NitroDWC/gs/qr2/src/qr2.o (.text)
 	Object ovy00_vendor/qr2regkeys.o
 	Object lib/NitroDWC/gs/serverbrowsing/src/sb_crypt.o (.text)
 	Object lib/NitroDWC/gs/serverbrowsing/src/sb_queryengine.o (.text)
@@ -772,7 +772,8 @@ Overlay OVY_0
 	Object lib/NitroDWC/gs/common/src/gsSHA1.o (.rodata)
 	Object ovy00_vendor/overlay_00_rodata_02318484.o (.rodata)
 	Object lib/NitroDWC/gs/gstats/src/gstats.o (.rodata)
-	Object ovy00_vendor/overlay_00_rodata_02318760.o
+	Object lib/NitroDWC/gs/qr2/src/qr2.o (.rodata)
+	Object ovy00_vendor/overlay_00_rodata_02318768.o
 	Object ovy00_vendor/overlay_00_rodata_02318468.o (.data)
 	Object lib/NitroSDK/wm/src/wm_sync.o (.data)
 	Object lib/NitroSDK/mb/src/mb_parent.o (.data)
@@ -828,6 +829,8 @@ Overlay OVY_0
 	Object lib/NitroDWC/gs/gstats/src/gstats.o (.data)
 	Object lib/NitroDWC/gs/gt2/src/gt2Auth.o (.data)
 	Object ovy00_vendor/overlay_00_data_0231BEF8.o
+	Object lib/NitroDWC/gs/qr2/src/qr2.o (.data)
+	Object ovy00_vendor/overlay_00_data_0231CE14.o
 	Object lib/NitroDWC/gs/serverbrowsing/src/sb_queryengine.o (.data)
 	Object ovy00_vendor/overlay_00_data_0231D390.o
 	Object lib/NitroSDK/wm/src/wm_system.o (.bss)
@@ -879,6 +882,8 @@ Overlay OVY_0
 	Object lib/NitroDWC/gs/gstats/src/gbucket.o (.bss)
 	Object lib/NitroDWC/gs/gstats/src/gstats.o (.bss)
 	Object ovy00_vendor/overlay_00_bss_02328E18.o
+	Object lib/NitroDWC/gs/qr2/src/qr2.o (.bss)
+	Object ovy00_vendor/overlay_00_bss_023294F4.o
 }
 Overlay OVY_1
 {

@@ -97,12 +97,6 @@
 .public ov00_0231B714
 .public ov00_0231B720
 .public ov00_0231B738
-.public ov00_0231B740
-.public ov00_0231B750
-.public ov00_0231B764
-.public ov00_0231B778
-.public ov00_0231B784
-.public ov00_0231B788
 .public strcat
 .public strcmp
 .public strlen

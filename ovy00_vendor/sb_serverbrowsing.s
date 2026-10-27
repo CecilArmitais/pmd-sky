@@ -41,7 +41,7 @@ _02315B20:
 	str r5, [sl, #0x40]
 	cmp r8, #0
 	ble _02315BA8
-	ldr r4, _02315C24 ; =ov00_0231CF68
+	ldr r4, _02315C24 ; =qr2_registered_key_list
 	add fp, sp, #8
 _02315B5C:
 	ldrb r0, [sb, r6]
@@ -98,7 +98,7 @@ _02315BF8:
 	add sp, sp, #0x108
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_02315C24: .word ov00_0231CF68
+_02315C24: .word qr2_registered_key_list
 _02315C28: .word ov00_0231D3C4
 	arm_func_end ServerBrowserBeginUpdate2
 

@@ -881,7 +881,7 @@ _02313368:
 	cmp r0, #0
 	ble _02313404
 	ldr fp, _02313508 ; =ov00_0231CD98
-	ldr r4, _0231350C ; =ov00_0231CF68
+	ldr r4, _0231350C ; =qr2_registered_key_list
 	add r7, sp, #8
 _023133A0:
 	ldrb r0, [r7]
@@ -986,7 +986,7 @@ _023134EC:
 	.align 2, 0
 _02313504: .word 0x00000578
 _02313508: .word ov00_0231CD98
-_0231350C: .word ov00_0231CF68
+_0231350C: .word qr2_registered_key_list
 _02313510: .word ov00_0231CDA0
 	arm_func_end qr_build_partial_query_reply
 
@@ -1083,7 +1083,7 @@ _02313628:
 	cmp r1, r0
 	bge _023137A8
 	mov r5, #0
-	ldr r6, _0231381C ; =ov00_0231CF68
+	ldr r6, _0231381C ; =qr2_registered_key_list
 	mov fp, r5
 _0231366C:
 	add r0, r8, r1
@@ -1204,7 +1204,7 @@ _023137F8:
 	.align 2, 0
 _02313814: .word 0x00000578
 _02313818: .word ov00_0231CDA4
-_0231381C: .word ov00_0231CF68
+_0231381C: .word qr2_registered_key_list
 	arm_func_end qr_build_split_query_reply
 
 	arm_func_start qr_process_query

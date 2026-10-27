@@ -15,6 +15,6 @@
 .public gsifree
 .public inet_addr
 .public msleep
-.public ov00_0231CF68
+.public qr2_registered_key_list
 .public ov00_0231D3C4
 .public strlen

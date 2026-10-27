@@ -727,14 +727,14 @@ Overlay OVY_0
 	Object ovy00_vendor/gpiCallback.o
 	Object ovy00_vendor/gpiConnect.o
 	Object ovy00_vendor/gpiInfo.o
-	Object ovy00_vendor/gpiKeys.o
-	Object ovy00_vendor/gpiOperation.o
+	Object lib/NitroDWC/gs/gp/src/gpiKeys.o (.text)
+	Object lib/NitroDWC/gs/gp/src/gpiOperation.o (.text)
 	Object ovy00_vendor/gpiPeer.o
 	Object ovy00_vendor/gpiProfile.o
 	Object ovy00_vendor/gpiSearch.o
 	Object lib/NitroDWC/gs/gp/src/gpiTransfer.o (.text)
 	Object lib/NitroDWC/gs/gp/src/gpiUnique.o (.text)
-	Object ovy00_vendor/gpiUtility.o
+	Object lib/NitroDWC/gs/gp/src/gpiUtility.o (.text)
 	Object lib/NitroDWC/gs/gstats/src/gbucket.o (.text)
 	Object lib/NitroDWC/gs/gstats/src/gstats.o (.text)
 	Object lib/NitroDWC/gs/gt2/src/gt2Auth.o (.text)
@@ -750,7 +750,7 @@ Overlay OVY_0
 	Object ovy00_vendor/qr2.o
 	Object ovy00_vendor/qr2regkeys.o
 	Object lib/NitroDWC/gs/serverbrowsing/src/sb_crypt.o (.text)
-	Object ovy00_vendor/sb_queryengine.o
+	Object lib/NitroDWC/gs/serverbrowsing/src/sb_queryengine.o (.text)
 	Object ovy00_vendor/sb_server.o
 	Object ovy00_vendor/sb_serverbrowsing.o
 	Object ovy00_vendor/sb_serverlist.o
@@ -819,12 +819,17 @@ Overlay OVY_0
 	Object ovy00_vendor/overlay_00_data_0231A2C4.o
 	Object lib/NitroDWC/gs/common/src/gsAvailable.o (.data)
 	Object ovy00_vendor/overlay_00_data_0231A7E4.o
+	Object lib/NitroDWC/gs/gp/src/gpiKeys.o (.data)
+	Object lib/NitroDWC/gs/gp/src/gpiOperation.o (.data)
+	Object ovy00_vendor/overlay_00_data_0231B798.o
 	Object lib/NitroDWC/gs/gp/src/gpiTransfer.o (.data)
 	Object lib/NitroDWC/gs/gp/src/gpiUnique.o (.data)
-	Object ovy00_vendor/overlay_00_data_0231BD70.o
+	Object lib/NitroDWC/gs/gp/src/gpiUtility.o (.data)
 	Object lib/NitroDWC/gs/gstats/src/gstats.o (.data)
 	Object lib/NitroDWC/gs/gt2/src/gt2Auth.o (.data)
 	Object ovy00_vendor/overlay_00_data_0231BEF8.o
+	Object lib/NitroDWC/gs/serverbrowsing/src/sb_queryengine.o (.data)
+	Object ovy00_vendor/overlay_00_data_0231D390.o
 	Object lib/NitroSDK/wm/src/wm_system.o (.bss)
 	Object lib/NitroSDK/wm/src/wm_etc.o (.bss)
 	Object lib/NitroSDK/wbt/src/wbt_context.o (.bss)

@@ -12,7 +12,7 @@
 .public ov00_0231CDF0
 .public ov00_0231CDFC
 .public ov00_0231CE08
-.public ov00_0231CF68
+.public qr2_registered_key_list
 .public ov00_0232939C
 .public ov00_023293A0
 .public qr2_buffer_addA

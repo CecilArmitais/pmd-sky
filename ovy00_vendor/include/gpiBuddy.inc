@@ -86,4 +86,4 @@
 .public strlen
 .public strstr
 .public strzcpy
-.public time_gsi
+.public time

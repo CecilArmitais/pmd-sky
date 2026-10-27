@@ -724,12 +724,12 @@ Overlay OVY_0
 	Object ovy00_vendor/gpi.o
 	Object ovy00_vendor/gpiBuddy.o
 	Object ovy00_vendor/gpiBuffer.o
-	Object ovy00_vendor/gpiCallback.o
+	Object lib/NitroDWC/gs/gp/src/gpiCallback.o (.text)
 	Object ovy00_vendor/gpiConnect.o
 	Object ovy00_vendor/gpiInfo.o
 	Object lib/NitroDWC/gs/gp/src/gpiKeys.o (.text)
 	Object lib/NitroDWC/gs/gp/src/gpiOperation.o (.text)
-	Object ovy00_vendor/gpiPeer.o
+	Object lib/NitroDWC/gs/gp/src/gpiPeer.o (.text)
 	Object ovy00_vendor/gpiProfile.o
 	Object ovy00_vendor/gpiSearch.o
 	Object lib/NitroDWC/gs/gp/src/gpiTransfer.o (.text)
@@ -820,9 +820,12 @@ Overlay OVY_0
 	Object ovy00_vendor/overlay_00_data_0231A2C4.o
 	Object lib/NitroDWC/gs/common/src/gsAvailable.o (.data)
 	Object ovy00_vendor/overlay_00_data_0231A7E4.o
+	Object lib/NitroDWC/gs/gp/src/gpiCallback.o (.data)
+	Object ovy00_vendor/overlay_00_data_0231B03C.o
 	Object lib/NitroDWC/gs/gp/src/gpiKeys.o (.data)
 	Object lib/NitroDWC/gs/gp/src/gpiOperation.o (.data)
-	Object ovy00_vendor/overlay_00_data_0231B798.o
+	Object lib/NitroDWC/gs/gp/src/gpiPeer.o (.data)
+	Object ovy00_vendor/overlay_00_data_0231B8C0.o
 	Object lib/NitroDWC/gs/gp/src/gpiTransfer.o (.data)
 	Object lib/NitroDWC/gs/gp/src/gpiUnique.o (.data)
 	Object lib/NitroDWC/gs/gp/src/gpiUtility.o (.data)

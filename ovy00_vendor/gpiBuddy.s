@@ -116,7 +116,7 @@ _02300688:
 	b _023006C4
 _023006BC:
 	mov r0, #0
-	bl time_gsi
+	bl time
 _023006C4:
 	mov r5, r0
 	cmp r8, #0x64
@@ -892,7 +892,7 @@ gpiProcessRecvBuddyStatusInfo: ; 0x023011FC
 	mov r0, #0
 	mov r6, r1
 	ldr r4, [r7]
-	bl time_gsi
+	bl time
 	mov fp, r0
 	ldr r1, _02301A08 ; =ov00_0231AEA8
 	add r2, sp, #0x14

@@ -417,8 +417,8 @@ _022F5464:
 	bx lr
 	arm_func_end IsPrivateIP
 
-	arm_func_start time_gsi
-time_gsi: ; 0x022F5478
+	arm_func_start time
+time: ; 0x022F5478
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	bl OS_GetTick
@@ -433,7 +433,7 @@ time_gsi: ; 0x022F5478
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _022F54A8: .word 0x01FF6210
-	arm_func_end time_gsi
+	arm_func_end time
 
 	arm_func_start gsiStartResolvingHostname
 gsiStartResolvingHostname: ; 0x022F54AC

@@ -8,6 +8,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 // Core task/callback manager
 #include "gsCommon.h"
+#include "../darray.h"
 
 #if defined(__cplusplus)
 extern "C"
@@ -17,6 +18,7 @@ extern "C"
 
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
+#define GSICORE_DYNAMIC_TASK_LIST
 #define GSICORE_MAXTASKS       40
 
 
@@ -91,7 +93,12 @@ typedef struct
 	gsi_bool volatile mIsShuttingDown; // gsi_true when shutting down
 
 	GSICriticalSection mQueueCrit;
-	GSTask* mTaskArray[GSICORE_MAXTASKS];
+	#ifdef GSICORE_DYNAMIC_TASK_LIST
+		DArray mTaskArray;
+	#else
+		GSTask* mTaskArray[GSICORE_MAXTASKS];
+	#endif
+		
 } GSCoreMgr;
 
 

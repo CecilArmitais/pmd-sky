@@ -89,7 +89,7 @@ typedef enum
 // Create a mempool for the given context.  If that context is in use, it will return the next available
 // if none are avaible it will return gsMemMgrContext_Invalid
 // exx use:  gQR2MemContext = gsMemMgrCreate		(0,0,16 * 1024);
-// will find the first available spot, create a mempool of 16k, and return the context handle.
+// will find the first avaiable spot, create a mempool of 16k, and return the context handle.
 // then later in your API
 //	enter an API function
 //		gsMemMgrContextPush(gQR2MemContext);

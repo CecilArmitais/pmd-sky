@@ -3,10 +3,6 @@
 #ifndef __GSPLATFORM_H__
 #define __GSPLATFORM_H__
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 // GameSpy platform definition and headers
 
 // Windows:          _WIN32
@@ -60,6 +56,8 @@ extern "C" {
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include <wchar.h>
+
 
 // XBOX/X360
 #if defined(_XBOX)
@@ -95,6 +93,7 @@ extern "C" {
 		#include <net/if.h>
 		#include <sys/select.h>
 		#include <malloc.h>
+		
 	#endif // EENET
 
 	// Common PS2 headers
@@ -107,11 +106,8 @@ extern "C" {
 	#include <ilink.h>
 	#include <ilsock.h>
 	#include <ilsocksf.h>
-
-	#ifdef GSI_UNICODE
-	#include <wchar.h>
-	#endif
-
+	#include <limits.h>
+	
 	#ifdef SN_SYSTEMS
 		// undefine socket defines from sys/types.h
 		// This is to workaround sony now automatically including sys/types.h
@@ -175,12 +171,12 @@ extern "C" {
 	#define NINET_NWBASE_MD5_H_  // resolves md5 conflicts
 	#include <nitroWiFi.h>
 	#include <extras.h>  // mwerks
-	
+    #include <limits.h>
 	#define GSI_DOMAIN_NAME "gs.nintendowifi.net"
-
+	
 	// Raw sockets are undefined on Nitro
 	#define SB_NO_ICMP_SUPPORT
-	
+
 // Sony PSP
 #elif defined(_PSP)
 	#include <kernel.h>
@@ -218,13 +214,18 @@ extern "C" {
 	#include <netex/ifctl.h>
 //	#include <netex/netset.h>
 	#include <limits.h>
-	#include "time.h"
+	#include <time.h>
 
 // Nintendo Wii
 #elif defined(_REVOLUTION)
 	#include <revolution.h>
-	#include <revolution/so.h>
+	#include <revolution/soex.h>
 	#include <revolution/ncd.h>	
+    #include <limits.h>
+
+	// Raw sockets are undefined on Revolution
+	#define SB_NO_ICMP_SUPPORT
+
 // Unsupported platform or no platform defined!
 #else
 	#error "The GameSpy SDKs do not support this operating system"
@@ -250,10 +251,6 @@ extern "C" {
 #endif
 
 
-
-#if defined(GSI_UNICODE)
-	#include <wchar.h>
-#endif
 
 #include <ctype.h>
 
@@ -322,8 +319,8 @@ typedef int               gsi_bool;
 	typedef long long             gsi_i64;
 	typedef unsigned long long    gsi_u64;
 #elif defined (_PS3)
-	typedef signed long long      gsi_i64;
-	typedef unsigned long long    gsi_u64;
+	typedef int64_t               gsi_i64;
+	typedef uint64_t              gsi_u64;
 #elif defined (_REVOLUTION)
 	typedef signed long long      gsi_i64;
 	typedef unsigned long long    gsi_u64;
@@ -337,23 +334,6 @@ typedef int               gsi_bool;
 #else
 	#define gsi_char  unsigned short
 #endif // goa_char
-
-#ifdef _REVOLUTION
-typedef OSTime time_t;
-struct tm
-{
-	int	tm_sec;
-	int	tm_min;
-	int	tm_hour;
-	int	tm_mday;
-	int	tm_mon;
-	int	tm_year;
-	int	tm_wday;
-	int	tm_yday;
-	int	tm_isdst;
-};
-
-#endif
 
 
 // expected ranges for integer types
@@ -375,6 +355,9 @@ struct tm
 #define GSI_MAX_U64       0xffffffffffffffffui64
 #endif
 
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
@@ -456,6 +439,7 @@ struct tm
 #endif
 
 char * goastrdup(const char *src);
+unsigned short * goawstrdup(const unsigned short *src);
 
 
 // ------ Cross Plat Alignment macros ------------
@@ -492,6 +476,7 @@ float gsiFloatUnswap(unsigned char buf[4]);
 extern gsi_u16 gsiByteOrderSwap16(gsi_u16);
 extern gsi_u32 gsiByteOrderSwap32(gsi_u32);
 extern gsi_u64 gsiByteOrderSwap64(gsi_u64);
+
 
 #ifdef __cplusplus
 }

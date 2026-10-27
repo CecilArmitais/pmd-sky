@@ -154,9 +154,10 @@ char * gsiSecondsToString(const time_t *timp);			//ctime
 	#define time(t) gsiTimeInSec(t)
 	#define gmtime(t) gsiGetGmTime(t)
 	#define ctime(t) gsiCTime(t)
-#elif !defined _PS3
+#else
 	#include <time.h>
 #endif
+
 
 	#ifndef SOMAXCONN
 	#define SOMAXCONN 5
@@ -172,6 +173,9 @@ extern int wprintf(const wchar_t*,...);
 #endif
 
 
+// 64-bit Integer reads and writes
+gsi_i64 gsiStringToInt64(const char *theNumberStr);
+void gsiInt64ToString(char theNumberStr[33], gsi_i64 theNumber);
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
 #ifdef __cplusplus

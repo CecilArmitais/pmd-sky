@@ -104,6 +104,5 @@
 .public ov00_023288E0
 .public ov00_023288E4
 .public ov00_023288E8
-.public ov00_0232896C
 .public recvfrom
 .public strlen

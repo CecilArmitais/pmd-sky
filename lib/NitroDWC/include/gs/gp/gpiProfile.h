@@ -85,7 +85,6 @@ typedef struct
 	HashTable profileTable;
 	int num;
 	int numBuddies;
-    int numBlocked;
 } GPIProfileList;
 
 //FUNCTIONS

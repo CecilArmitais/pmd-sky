@@ -22,7 +22,7 @@ Please see the GameSpy Presence SDK documentation for more information
 /////////
 // Buffer read size.
 ////////////////////
-#define GPI_READ_SIZE                  (16 * 1024)
+#define GPI_READ_SIZE                  (2 * 1024)
 
 //MACROS
 ////////

@@ -1,7 +1,7 @@
 #pragma once
 
 .public __lower_mapC
-.public _020AEDB0
+.public __ctype_mapC
 .public _020B2ED4
 .public _020B2F20
 .public _020B2F6C

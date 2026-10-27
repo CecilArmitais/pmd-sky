@@ -878,7 +878,7 @@ _022FE3C0:
 	mov r3, #0
 	ldr lr, [sp, #8]
 	mov ip, #1
-	ldr r1, _022FE448 ; =_020AEDB0
+	ldr r1, _022FE448 ; =__ctype_mapC
 	mov r2, r3
 	b _022FE3E0
 _022FE3D8:
@@ -914,7 +914,7 @@ _022FE41C:
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
 _022FE444: .word ov00_0231ABA0
-_022FE448: .word _020AEDB0
+_022FE448: .word __ctype_mapC
 	arm_func_end ghiParseStatus
 
 	arm_func_start ghiDoReceivingStatus
@@ -1402,7 +1402,7 @@ _022FEAEC:
 	cmp r0, #0
 	beq _022FEC14
 	add r4, r0, #9
-	ldr r1, _022FEDC4 ; =_020AEDB0
+	ldr r1, _022FEDC4 ; =__ctype_mapC
 	mov r2, #0
 	b _022FEB14
 _022FEB10:
@@ -1424,7 +1424,7 @@ _022FEB3C:
 	cmp r0, #0
 	bne _022FEB10
 	mov r3, r4
-	ldr r1, _022FEDC4 ; =_020AEDB0
+	ldr r1, _022FEDC4 ; =__ctype_mapC
 	mov r2, #0
 	b _022FEB58
 _022FEB54:
@@ -1602,7 +1602,7 @@ _022FEDB4: .word ov00_0231AB3C
 _022FEDB8: .word ov00_0231ABB4
 _022FEDBC: .word ov00_0231ABB8
 _022FEDC0: .word ov00_0231ABC0
-_022FEDC4: .word _020AEDB0
+_022FEDC4: .word __ctype_mapC
 _022FEDC8: .word ov00_0231ABCC
 _022FEDCC: .word ov00_0231ABDC
 _022FEDD0: .word ov00_023184AC

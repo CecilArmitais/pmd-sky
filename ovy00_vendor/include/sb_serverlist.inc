@@ -185,9 +185,6 @@
 .public ov00_0231CF3C
 .public ov00_0231CF48
 .public ov00_0231CF58
-.public ov00_0231D390
-.public ov00_0231D398
-.public SBNullServer
 .public ov08_0233E230
 .public ov08_0233E2BC
 .public ov08_0233E7D8

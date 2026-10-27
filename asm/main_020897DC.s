@@ -382,7 +382,7 @@ _02089CB0:
 	b _02089CC8
 _02089CB8:
 	mov r2, r1, lsl #1
-	ldr r0, _0208AAC4 ; =_020AEDB0
+	ldr r0, _0208AAC4 ; =__ctype_mapC
 	ldrh r0, [r0, r2]
 	and r0, r0, #0x100
 _02089CC8:
@@ -588,7 +588,7 @@ _02089F68:
 	bhi _0208A07C
 	cmp r5, #4
 	bne _0208A020
-	ldr r7, _0208AAC4 ; =_020AEDB0
+	ldr r7, _0208AAC4 ; =__ctype_mapC
 	b _02089FA8
 _02089F84:
 	add r0, sp, #0x56
@@ -688,7 +688,7 @@ _0208A0BC:
 	b _0208A0D4
 _0208A0C4:
 	mov r2, r1, lsl #1
-	ldr r0, _0208AAC4 ; =_020AEDB0
+	ldr r0, _0208AAC4 ; =__ctype_mapC
 	ldrh r0, [r0, r2]
 	and r0, r0, #8
 _0208A0D4:
@@ -739,7 +739,7 @@ _0208A16C:
 	b _0208A184
 _0208A174:
 	mov r2, r1, lsl #1
-	ldr r0, _0208AAC4 ; =_020AEDB0
+	ldr r0, _0208AAC4 ; =__ctype_mapC
 	ldrh r0, [r0, r2]
 	and r0, r0, #8
 _0208A184:
@@ -786,7 +786,7 @@ _0208A210:
 	b _0208A228
 _0208A218:
 	mov r2, r1, lsl #1
-	ldr r0, _0208AAC4 ; =_020AEDB0
+	ldr r0, _0208AAC4 ; =__ctype_mapC
 	ldrh r0, [r0, r2]
 	and r0, r0, #8
 _0208A228:
@@ -804,7 +804,7 @@ _0208A248:
 	b _0208A260
 _0208A250:
 	mov r2, r1, lsl #1
-	ldr r0, _0208AAC4 ; =_020AEDB0
+	ldr r0, _0208AAC4 ; =__ctype_mapC
 	ldrh r0, [r0, r2]
 	and r0, r0, #8
 _0208A260:
@@ -892,7 +892,7 @@ _0208A374:
 	b _0208A38C
 _0208A37C:
 	mov r2, r1, lsl #1
-	ldr r0, _0208AAC4 ; =_020AEDB0
+	ldr r0, _0208AAC4 ; =__ctype_mapC
 	ldrh r0, [r0, r2]
 	and r0, r0, #8
 _0208A38C:
@@ -931,7 +931,7 @@ _0208A3FC:
 	b _0208A414
 _0208A404:
 	mov r2, r1, lsl #1
-	ldr r0, _0208AAC4 ; =_020AEDB0
+	ldr r0, _0208AAC4 ; =__ctype_mapC
 	ldrh r0, [r0, r2]
 	and r0, r0, #8
 _0208A414:
@@ -1031,7 +1031,7 @@ _0208A560:
 	b _0208A578
 _0208A568:
 	mov r2, r1, lsl #1
-	ldr r0, _0208AAC4 ; =_020AEDB0
+	ldr r0, _0208AAC4 ; =__ctype_mapC
 	ldrh r0, [r0, r2]
 	and r0, r0, #0x400
 _0208A578:
@@ -1106,7 +1106,7 @@ _0208A670:
 	b _0208A688
 _0208A678:
 	mov r2, r1, lsl #1
-	ldr r0, _0208AAC4 ; =_020AEDB0
+	ldr r0, _0208AAC4 ; =__ctype_mapC
 	ldrh r0, [r0, r2]
 	and r0, r0, #0x400
 _0208A688:
@@ -1210,7 +1210,7 @@ _0208A7E0:
 	b _0208A7F8
 _0208A7E8:
 	mov r2, r1, lsl #1
-	ldr r0, _0208AAC4 ; =_020AEDB0
+	ldr r0, _0208AAC4 ; =__ctype_mapC
 	ldrh r0, [r0, r2]
 	and r0, r0, #8
 _0208A7F8:
@@ -1249,7 +1249,7 @@ _0208A868:
 	b _0208A880
 _0208A870:
 	mov r2, r1, lsl #1
-	ldr r0, _0208AAC4 ; =_020AEDB0
+	ldr r0, _0208AAC4 ; =__ctype_mapC
 	ldrh r0, [r0, r2]
 	and r0, r0, #8
 _0208A880:
@@ -1413,7 +1413,7 @@ _0208AA64:
 	.align 2, 0
 _0208AABC: .word _020AEEB5
 _0208AAC0: .word _020AEEB0
-_0208AAC4: .word _020AEDB0
+_0208AAC4: .word __ctype_mapC
 _0208AAC8: .word _020AED30
 _0208AACC: .word _020B2FB8
 _0208AAD0: .word 0x00007FFF
@@ -1739,7 +1739,7 @@ _0208AF30:
 	mov r0, #0
 	b _0208AF48
 _0208AF38:
-	ldr r0, _0208B1F8 ; =_020AEDB0
+	ldr r0, _0208B1F8 ; =__ctype_mapC
 	mov r1, r6, lsl #1
 	ldrh r0, [r0, r1]
 	and r0, r0, #0x100
@@ -1840,7 +1840,7 @@ _0208B07C:
 	mov r0, #0
 	b _0208B094
 _0208B084:
-	ldr r0, _0208B1F8 ; =_020AEDB0
+	ldr r0, _0208B1F8 ; =__ctype_mapC
 	mov r1, r6, lsl #1
 	ldrh r0, [r0, r1]
 	and r0, r0, #8
@@ -1864,7 +1864,7 @@ _0208B0CC:
 	mov r0, #0
 	b _0208B0E4
 _0208B0D4:
-	ldr r0, _0208B1F8 ; =_020AEDB0
+	ldr r0, _0208B1F8 ; =__ctype_mapC
 	mov r1, r6, lsl #1
 	ldrh r0, [r0, r1]
 	and r0, r0, #1
@@ -1950,7 +1950,7 @@ _0208B1DC:
 	add sp, sp, #0xc
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_0208B1F8: .word _020AEDB0
+_0208B1F8: .word __ctype_mapC
 _0208B1FC: .word _020AED30
 	arm_func_end sub_0208B008
 
@@ -5130,13 +5130,13 @@ _0208DE84:
 _0208DEAC: .word __lower_mapC
 	arm_func_end sub_0208DE48
 
-	arm_func_start _msl_strnicmp__0208E248
-_msl_strnicmp__0208E248: ; 0x0208DEB0
+	arm_func_start strncasecmp
+strncasecmp: ; 0x0208DEB0
 	ldr ip, _0208DEB8 ; =_msl_strnicmp__02086FFC
 	bx ip
 	.align 2, 0
 _0208DEB8: .word _msl_strnicmp__02086FFC
-	arm_func_end _msl_strnicmp__0208E248
+	arm_func_end strncasecmp
 
 	arm_func_start strcasecmp
 strcasecmp: ; 0x0208DEBC

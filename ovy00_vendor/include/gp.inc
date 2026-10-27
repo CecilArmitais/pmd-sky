@@ -44,7 +44,7 @@
 .public STD_TSScanf
 .public SocketStartUp
 .public TableFree
-.public _020AEDB0
+.public __ctype_mapC
 .public atoi
 .public current_time
 .public ghiAppendDataToBuffer

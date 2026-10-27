@@ -2,7 +2,7 @@
 .public OS_SPrintf
 .public SOC_GetHostByName
 .public SOC_InetNtoA
-.public _020AEDB0
+.public __ctype_mapC
 .public atoi
 .public inet_addr
 .public memcpy

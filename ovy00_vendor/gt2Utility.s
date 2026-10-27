@@ -90,7 +90,7 @@ _02310D10:
 	add r3, r5, #1
 	cmp r0, #0
 	beq _02310D68
-	ldr r1, _02310DF8 ; =_020AEDB0
+	ldr r1, _02310DF8 ; =__ctype_mapC
 	mov r2, #0
 _02310D28:
 	cmp r0, #0
@@ -154,7 +154,7 @@ _02310DDC:
 	add sp, sp, #0x104
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, pc}
 	.align 2, 0
-_02310DF8: .word _020AEDB0
+_02310DF8: .word __ctype_mapC
 _02310DFC: .word 0x0000FFFF
 	arm_func_end gt2StringToAddress
 

@@ -1122,7 +1122,7 @@ _02087574:
 	ldrsb r3, [ip, #1]!
 	b _020875CC
 _0208757C:
-	ldr r4, _020879C0 ; =_020AEDB0
+	ldr r4, _020879C0 ; =__ctype_mapC
 	mov r5, #0
 	mov r0, #0xa
 	b _020875A0
@@ -1179,7 +1179,7 @@ _020875FC:
 	strltb r0, [sp, #2]
 	b _02087690
 _02087640:
-	ldr r2, _020879C0 ; =_020AEDB0
+	ldr r2, _020879C0 ; =__ctype_mapC
 	mov r4, #0
 	mov r0, #0xa
 	b _02087664
@@ -1437,7 +1437,7 @@ _020879A8:
 	add sp, sp, #0x10
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
-_020879C0: .word _020AEDB0
+_020879C0: .word __ctype_mapC
 _020879C4: .word 0x000001FD
 	arm_func_end parse_format
 
@@ -2319,7 +2319,7 @@ _02088610:
 	mov r1, #0
 	b _02088628
 _02088618:
-	ldr r1, _02088C4C ; =_020AEDB0
+	ldr r1, _02088C4C ; =__ctype_mapC
 	mov r2, r6, lsl #1
 	ldrh r1, [r1, r2]
 	and r1, r1, #0x200
@@ -2367,7 +2367,7 @@ _020886BC:
 	mov r1, #0
 	b _020886D4
 _020886C4:
-	ldr r1, _02088C4C ; =_020AEDB0
+	ldr r1, _02088C4C ; =__ctype_mapC
 	mov r2, r6, lsl #1
 	ldrh r1, [r1, r2]
 	and r1, r1, #0x200
@@ -2414,7 +2414,7 @@ _02088764:
 	mov r1, #0
 	b _0208877C
 _0208876C:
-	ldr r1, _02088C4C ; =_020AEDB0
+	ldr r1, _02088C4C ; =__ctype_mapC
 	mov r2, r6, lsl #1
 	ldrh r1, [r1, r2]
 	and r1, r1, #0x200
@@ -2462,7 +2462,7 @@ _02088810:
 	mov r1, #0
 	b _02088828
 _02088818:
-	ldr r1, _02088C4C ; =_020AEDB0
+	ldr r1, _02088C4C ; =__ctype_mapC
 	mov r2, r6, lsl #1
 	ldrh r1, [r1, r2]
 	and r1, r1, #0x200
@@ -2763,7 +2763,7 @@ _02088C34:
 	bx lr
 	.align 2, 0
 _02088C48: .word 0x000001FD
-_02088C4C: .word _020AEDB0
+_02088C4C: .word __ctype_mapC
 _02088C50: .word _020B31EC
 _02088C54: .word _020B31F4
 _02088C58: .word _020B31FC

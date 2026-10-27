@@ -34,7 +34,7 @@
 .public connect
 .public socket
 .public SocketStartUp
-.public _020AEDB0
+.public __ctype_mapC
 .public atoi
 .public current_time
 .public fread

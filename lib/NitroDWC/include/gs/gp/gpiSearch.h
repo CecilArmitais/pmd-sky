@@ -3,12 +3,8 @@ gpiSearch.h
 GameSpy Presence SDK 
 Dan "Mr. Pants" Schoenblum
 
-Copyright 1999-2001 GameSpy Industries, Inc
+Copyright 1999-2007 GameSpy Industries, Inc
 
-18002 Skypark Circle
-Irvine, California 92614
-949.798.4200 (Tel)
-949.798.4299 (Fax)
 devsupport@gamespy.com
 
 ***********************************************************************
@@ -33,6 +29,7 @@ Please see the GameSpy Presence SDK documentation for more information
 #define GPI_SEARCH_OTHERS_BUDDY         7
 #define GPI_SEARCH_SUGGEST_UNIQUE       8
 #define GPI_SEARCH_OTHERS_BUDDY_LIST    9
+#define GPI_SEARCH_PROFILE_UNIQUENICK  10
 
 // A timeout used to abort searches taking too long
 #define GPI_SEARCH_TIMEOUT 60000
@@ -47,6 +44,8 @@ typedef struct
 	GPIBuffer outputBuffer;
 	char nick[GP_NICK_LEN];
 	char uniquenick[GP_UNIQUENICK_LEN];
+	int namespaceIDs[GP_MAX_NAMESPACEIDS];
+	int numNamespaces;
 	char email[GP_EMAIL_LEN];
 	char firstname[GP_FIRSTNAME_LEN];
 	char lastname[GP_LASTNAME_LEN];
@@ -75,6 +74,17 @@ gpiProfileSearch(
   const char lastname[GP_LASTNAME_LEN],
   int icquin,
   int skip,
+  GPEnum blocking,
+  GPCallback callback,
+  void * param
+);
+
+GPResult
+gpiProfileSearchUniquenick(
+  GPConnection * connection,
+  const char uniquenick[GP_UNIQUENICK_LEN],
+  const int namespaceIDs[],
+  int numNamespaces,
   GPEnum blocking,
   GPCallback callback,
   void * param

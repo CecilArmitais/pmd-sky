@@ -3,12 +3,8 @@ gpiUtility.h
 GameSpy Presence SDK 
 Dan "Mr. Pants" Schoenblum
 
-Copyright 1999-2001 GameSpy Industries, Inc
+Copyright 1999-2007 GameSpy Industries, Inc
 
-18002 Skypark Circle
-Irvine, California 92614
-949.798.4200 (Tel)
-949.798.4299 (Fax)
 devsupport@gamespy.com
 
 ***********************************************************************
@@ -26,7 +22,7 @@ Please see the GameSpy Presence SDK documentation for more information
 /////////
 // Buffer read size.
 ////////////////////
-#define GPI_READ_SIZE                  (2 * 1024)
+#define GPI_READ_SIZE                  (16 * 1024)
 
 //MACROS
 ////////
@@ -61,6 +57,15 @@ gpiDebug(
   GPConnection * connection,
   const char * fmt,
   ...
+);
+
+GPIBool
+gpiValueForKeyWithIndex(
+  const char * command,
+  const char * key,
+  int * index,
+  char * value,
+  int len
 );
 
 GPIBool

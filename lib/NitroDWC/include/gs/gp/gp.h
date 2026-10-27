@@ -3,12 +3,8 @@ gp.h
 GameSpy Presence SDK 
 Dan "Mr. Pants" Schoenblum
 
-Copyright 1999-2001 GameSpy Industries, Inc
+Copyright 1999-2007 GameSpy Industries, Inc
 
-18002 Skypark Circle
-Irvine, California 92614
-949.798.4200 (Tel)
-949.798.4299 (Fax)
 devsupport@gamespy.com
 
 ***********************************************************************
@@ -17,12 +13,12 @@ Please see the GameSpy Presence SDK documentation for more information
 #ifndef _GP_H_
 #define _GP_H_
 
+// necessary for gsi_char and UNICODE support
+#include "../common/gsCommon.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-// necessary for gsi_char and UNICODE support
-#include "../common/gsCommon.h"
 
 //ENUMS
 ////////
@@ -44,7 +40,7 @@ typedef enum _GPEnum
 	/////////////////
 	GP_INFO_CACHING = 0x0100,
 	GP_SIMULATION,
-	GP_INFO_CACHING_BUDDY_ONLY,
+	GP_INFO_CACHING_BUDDY_AND_BLOCK_ONLY,
 
 	// Blocking
 	///////////
@@ -360,7 +356,17 @@ typedef enum _GPErrorCode
 	GP_REGISTERCDKEY = 0x1100,
 	GP_REGISTERCDKEY_BAD_KEY,
 	GP_REGISTERCDKEY_ALREADY_SET,
-	GP_REGISTERCDKEY_ALREADY_TAKEN
+	GP_REGISTERCDKEY_ALREADY_TAKEN,
+
+	// AddBlock.
+	////////////
+	GP_ADDBLOCK = 0x1200,
+	GP_ADDBLOCK_ALREADY_BLOCKED,
+
+	// RemoveBlock.
+	///////////////
+	GP_REMOVEBLOCK = 0x1300,
+	GP_REMOVEBLOCK_NOT_BLOCKED
 
 } GPErrorCode;
 
@@ -399,6 +405,9 @@ typedef enum _GPErrorCode
 // Well known values for partner ID.
 #define GP_PARTNERID_GAMESPY		0
 #define GP_PARTNERID_IGN			10
+
+// Maximum number of namespaces that can be searched for a uniquenick
+#define GP_MAX_NAMESPACEIDS         16
 
 //TYPES
 ////////
@@ -565,7 +574,6 @@ typedef struct
   gsi_char reason[GP_REASON_LEN];
 } GPRecvBuddyRequestArg;
 
-//!DEPRECATED
 // GPBuddyStatus
 ////////////////
 typedef struct
@@ -579,6 +587,8 @@ typedef struct
   GPEnum quietModeFlags;
 } GPBuddyStatus;
 
+
+// BETA
 //GPBuddyStatusInfo
 ///////////////////
 typedef struct
@@ -610,6 +620,7 @@ typedef struct
 	int numKeys;
 
 } GPGetBuddyStatusInfoKeysArg;
+
 
 // GPRecvBuddyStatusArg
 ///////////////////////
@@ -730,6 +741,7 @@ typedef struct
 	GPUniqueMatch *matches;
 } GPGetReverseBuddiesListResponseArg;
 
+
 //GLOBALS
 /////////
 /* The hostnames of the connection manager
@@ -739,6 +751,7 @@ the IP(s) can be stored in the string(s) before
 calling gpInitialize */
 extern char GPConnectionManagerHostname[64];
 extern char GPSearchManagerHostname[64];
+
 
 //FUNCTIONS
 ////////////
@@ -755,10 +768,16 @@ extern char GPSearchManagerHostname[64];
 #define gpGetErrorString	gpGetErrorStringA
 #define gpNewProfile		gpNewProfileA
 #define gpProfileSearch		gpProfileSearchA
+#define gpProfileSearchUniquenick	gpProfileSearchUniquenickA
 #define gpSetInfos			gpSetInfosA
 #define gpSendBuddyRequest	gpSendBuddyRequestA
+#ifndef GP_NEW_STATUS_INFO
 #define gpSetStatus			gpSetStatusA
+#endif
+#ifdef GP_NEW_STATUS_INFO
+// BETA
 #define gpSetStatusInfo     gpSetStatusInfoA
+#endif
 #define gpSendBuddyMessage	gpSendBuddyMessageA
 #define gpSendBuddyUTM		gpSendBuddyUTMA
 #define gpIsValidEmail		gpIsValidEmailA
@@ -771,10 +790,13 @@ extern char GPSearchManagerHostname[64];
 #define gpGetFileName		gpGetFileNameA
 #define gpGetFilePath		gpGetFilePathA
 #define gpInvitePlayer      gpInvitePlayerA
+#ifdef GP_NEW_STATUS_INFO
+// BETA
 #define gpAddStatusInfoKey       gpAddStatusInfoKeyA
 #define gpSetStatusInfoKey       gpSetStatusInfoKeyA
 #define gpGetStatusInfoKeyVal    gpGetStatusInfoKeyValA
 #define gpDelStatusInfoKey       gpDelStatusInfoKeyA
+#endif
 #else
 #define gpConnect			gpConnectW
 #define gpConnectNewUser	gpConnectNewUserW
@@ -783,14 +805,21 @@ extern char GPSearchManagerHostname[64];
 #define gpCheckUser			gpCheckUserW
 #define gpNewUser			gpNewUserW
 #define gpSuggestUniqueNick gpSuggestUniqueNickW
+#define gpRegisterUniqueNick       gpRegisterUniqueNickW
 #define gpRegisterCdKey     gpRegisterCdKeyW
 #define gpGetErrorString	gpGetErrorStringW
 #define gpNewProfile		gpNewProfileW
 #define gpProfileSearch		gpProfileSearchW
+#define gpProfileSearchUniquenick	gpProfileSearchUniquenickW
 #define gpSetInfos			gpSetInfosW
 #define gpSendBuddyRequest	gpSendBuddyRequestW
+#ifndef GP_NEW_STATUS_INFO
 #define gpSetStatus			gpSetStatusW
+#endif
+#ifdef GP_NEW_STATUS_INFO
+// BETA
 #define gpSetStatusInfo     gpSetStatusInfoW
+#endif
 #define gpSendBuddyMessage	gpSendBuddyMessageW
 #define gpSendBuddyUTM		gpSendBuddyUTMW
 #define gpIsValidEmail		gpIsValidEmailW
@@ -803,10 +832,13 @@ extern char GPSearchManagerHostname[64];
 #define gpGetFileName		gpGetFileNameW
 #define gpGetFilePath		gpGetFilePathW
 #define gpInvitePlayer      gpInvitePlayerW
-#define gpAddStatusInfoKey       gpAddStatusInfoKeyW
-#define gpSetStatusInfoKey       gpSetStatusInfoKeyW
-#define gpGetStatusInfoKeyVal    gpGetStatusInfoKeyValW
-#define gpDelStatusInfoKey       gpDelStatusInfoKeyW
+// #ifdef GP_NEW_STATUS_INFO
+// BETA
+// #define gpAddStatusInfoKey       gpAddStatusInfoKeyW
+// #define gpSetStatusInfoKey       gpSetStatusInfoKeyW
+// #define gpGetStatusInfoKeyVal    gpGetStatusInfoKeyValW
+// #define gpDelStatusInfoKey       gpDelStatusInfoKeyW
+// #endif
 #endif
 
 // gpInitialize
@@ -1072,6 +1104,18 @@ GPResult gpProfileSearch(
   void * param
 );
 
+// gpProfileSearchUniquenick
+////////////////////////////
+GPResult gpProfileSearchUniquenick(
+  GPConnection * connection,
+  const gsi_char uniquenick[GP_UNIQUENICK_LEN],
+  const int namespaceIDs[GP_MAX_NAMESPACEIDS],
+  int numNamespaces,
+  GPEnum blocking,
+  GPCallback callback,
+  void * param
+);
+
 // gpGetInfo
 ////////////
 GPResult gpGetInfo(
@@ -1154,6 +1198,43 @@ GPResult gpDeleteBuddy(
   GPProfile profile
 );
 
+// gpAddToBlockedList
+/////////////////////
+GPResult gpAddToBlockedList(
+  GPConnection * connection,
+  GPProfile profile
+);
+
+// gpRemoveFromBlockedList
+/////////////////////
+GPResult gpRemoveFromBlockedList(
+  GPConnection * connection,
+  GPProfile profile
+);
+
+// gpGetNumBlocked
+//////////////////
+GPResult gpGetNumBlocked(
+  GPConnection * connection,
+  int * numBlocked
+);
+
+// gpGetBlockedProfile
+/////////////////////
+GPResult gpGetBlockedProfile(
+  GPConnection * connection, 
+  int index,
+  GPProfile * profile
+);
+
+// gpIsBlocked
+// returns gsi_true if blocked, gsi_false if not blocked
+////////////////////////////////////////////////////////
+gsi_bool gpIsBlocked(
+  GPConnection * connection,
+  GPProfile profile
+);
+
 // gpGetNumBuddies
 //////////////////
 GPResult gpGetNumBuddies(
@@ -1163,12 +1244,15 @@ GPResult gpGetNumBuddies(
 
 // gpGetBuddyStatus
 ///////////////////
+#ifndef GP_NEW_STATUS_INFO
 GPResult gpGetBuddyStatus(
   GPConnection * connection,
   int index,
   GPBuddyStatus * status
 );
+#endif
 
+#ifdef GP_NEW_STATUS_INFO
 //
 //////////////////////////////
 GPResult gpGetBuddyStatusInfo(
@@ -1183,7 +1267,7 @@ GPResult gpSetBuddyAddr(
 	unsigned int buddyIp,
 	unsigned short buddyPort
 );
-
+#endif
 // gpGetBuddyIndex
 //////////////////
 GPResult gpGetBuddyIndex(
@@ -1207,13 +1291,16 @@ int gpIsBuddyConnectionOpen(
 
 // gpSetStatus
 //////////////
+#ifndef GP_NEW_STATUS_INFO
 GPResult gpSetStatus(
   GPConnection * connection,
   GPEnum status,
   const gsi_char statusString[GP_STATUS_STRING_LEN],
   const gsi_char locationString[GP_LOCATION_STRING_LEN]
 );
+#endif
 
+#ifdef GP_NEW_STATUS_INFO
 GPResult gpSetStatusInfo(
 	GPConnection *connection, 
 	GPEnum statusState,
@@ -1238,7 +1325,7 @@ GPResult gpGetStatusInfoKeyVal(GPConnection *connection, const gsi_char *keyName
 GPResult gpDelStatusInfoKey(GPConnection *connection, const gsi_char *keyName);
 
 GPResult gpGetBuddyStatusInfoKeys(GPConnection *connection, int index, GPCallback callback, void *userData);
-
+#endif
 // gpSendBuddyMessage
 /////////////////////
 GPResult gpSendBuddyMessage(
@@ -1282,10 +1369,7 @@ GPResult gpGetUserNicks(
   void * param
 );
 
-// PANTS|05.10.00
-// Added invitable game stuff
-/////////////////////////////
-
+// *DEPRECATED*
 // gpSetInvitableGames
 //////////////////////
 GPResult gpSetInvitableGames(
@@ -1294,6 +1378,7 @@ GPResult gpSetInvitableGames(
   const int * productIDs
 );
 
+// *DEPRECATED*
 // gpFindPlayers
 ////////////////
 GPResult gpFindPlayers(

@@ -3,12 +3,8 @@ gpiProfile.h
 GameSpy Presence SDK 
 Dan "Mr. Pants" Schoenblum
 
-Copyright 1999-2001 GameSpy Industries, Inc
+Copyright 1999-2007 GameSpy Industries, Inc
 
-18002 Skypark Circle
-Irvine, California 92614
-949.798.4200 (Tel)
-949.798.4299 (Fax)
 devsupport@gamespy.com
 
 ***********************************************************************
@@ -77,6 +73,9 @@ typedef struct GPIProfile
 	char * authSig;
 	int requestCount;
 	char * peerSig;
+    gsi_bool blocked;
+    int blockIndex;
+    gsi_bool buddyOrBlockCache;
 } GPIProfile;
 
 // A list of profiles.
@@ -86,6 +85,7 @@ typedef struct
 	HashTable profileTable;
 	int num;
 	int numBuddies;
+    int numBlocked;
 } GPIProfileList;
 
 //FUNCTIONS
@@ -199,6 +199,31 @@ gpiCanFreeProfile(
 
 void gpiSetInfoCacheFilename(
   const char filename[FILENAME_MAX + 1]
+);
+
+// BLOCK LIST
+GPResult
+gpiAddToBlockedList(
+  GPConnection * connection,
+  int profileid
+);
+
+GPResult
+gpiRemoveFromBlockedList(
+  GPConnection * connection,
+  int profileid
+);
+
+GPIProfile *
+gpiFindBlockedProfile(
+  GPConnection * connection, 
+  int blockIndex
+);
+
+GPResult
+gpiProcessRecvBlockedList(
+  GPConnection * connection,
+  const char * input
 );
 
 #endif

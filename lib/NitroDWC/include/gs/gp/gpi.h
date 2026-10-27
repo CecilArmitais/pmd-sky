@@ -3,12 +3,8 @@ gpi.h
 GameSpy Presence SDK 
 Dan "Mr. Pants" Schoenblum
 
-Copyright 1999-2001 GameSpy Industries, Inc
+Copyright 1999-2007 GameSpy Industries, Inc
 
-18002 Skypark Circle
-Irvine, California 92614
-949.798.4200 (Tel)
-949.798.4299 (Fax)
 devsupport@gamespy.com
 
 ***********************************************************************
@@ -35,9 +31,16 @@ Please see the GameSpy Presence SDK documentation for more information
 // New Status Info support
 #define GPI_NEW_STATUS_NOTIFICATION (1<<2)
 
+// Buddy List + Block List retrieval on login
+#define GPI_NEW_LIST_RETRIEVAL_ON_LOGIN (1<<3)
+
 // Extended SDK features
 #ifndef GPI_SDKREV
-#define GPI_SDKREV (GPI_NEW_AUTH_NOTIFICATION | GPI_NEW_REVOKE_NOTIFICATION)
+#ifdef GP_NEW_STATUS_INFO
+#define GPI_SDKREV (GPI_NEW_AUTH_NOTIFICATION | GPI_NEW_REVOKE_NOTIFICATION | GPI_NEW_STATUS_NOTIFICATION | GPI_NEW_LIST_RETRIEVAL_ON_LOGIN)
+#else
+#define GPI_SDKREV (GPI_NEW_AUTH_NOTIFICATION | GPI_NEW_REVOKE_NOTIFICATION | GPI_NEW_LIST_RETRIEVAL_ON_LOGIN)
+#endif
 #endif
 
 // New UDP Layer port
@@ -67,13 +70,18 @@ typedef enum _GPIBool
 #include "gpiUnique.h"
 #include "gpiKeys.h"
 
+// For PS3 NP Sync functionality
+#ifdef _PS3
+#include "gpiPS3.h"
+#endif
+
 // Connection data.
 ///////////////////
 typedef struct
 {
   char errorString[GP_ERROR_STRING_LEN];
   GPIBool infoCaching;
-  GPIBool infoCachingBuddyOnly;
+  GPIBool infoCachingBuddyAndBlockOnly;
   GPIBool simulation;
   GPIBool firewall;
   char nick[GP_NICK_LEN];
@@ -151,7 +159,20 @@ typedef struct
   unsigned short gameType_W[GP_STATUS_BASIC_STR_LEN];
   unsigned short gameVariant_W[GP_STATUS_BASIC_STR_LEN];
   unsigned short gameMapName_W[GP_STATUS_BASIC_STR_LEN];
+#endif
 
+#ifdef _PS3
+  // NP sync info
+  gsi_bool  npInitialized;
+  gsi_bool  npStatusRetrieved;
+  gsi_bool  npBasicGameInitialized;
+  gsi_bool  npLookupGameInitialized;
+  gsi_bool  npPerformBuddySync;
+  gsi_bool  npPerformBlockSync;
+  gsi_bool  npSyncLock;
+  int       npLookupTitleCtxId;
+  DArray    npTransactionList;
+  gsi_time  loginTime;
 #endif
 
 } GPIConnection;

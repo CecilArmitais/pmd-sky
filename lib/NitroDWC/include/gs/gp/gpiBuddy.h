@@ -3,12 +3,8 @@ gpiBuddy.h
 GameSpy Presence SDK 
 Dan "Mr. Pants" Schoenblum
 
-Copyright 1999-2001 GameSpy Industries, Inc
+Copyright 1999-2007 GameSpy Industries, Inc
 
-18002 Skypark Circle
-Irvine, California 92614
-949.798.4200 (Tel)
-949.798.4299 (Fax)
 devsupport@gamespy.com
 
 ***********************************************************************
@@ -58,6 +54,12 @@ gpiProcessRecvBuddyMessage(
 
 GPResult gpiProcessRecvBuddyStatusInfo(GPConnection *connection, const char *input);
 
+GPResult 
+gpiProcessRecvBuddyList(
+  GPConnection * connection, 
+  const char * input
+);
+
 GPResult
 gpiSendServerBuddyMessage(
   GPConnection * connection,
@@ -83,6 +85,13 @@ GPResult
 gpiAuthBuddyRequest(
   GPConnection * connection,
   GPProfile profile
+);
+
+GPIBool
+gpiFixBuddyIndices(
+  GPConnection * connection,
+  GPIProfile * profile,
+  void * data
 );
 
 GPResult

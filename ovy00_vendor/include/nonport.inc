@@ -17,7 +17,7 @@
 .public SOC_Shutdown
 .public SOC_Socket
 .public SOC_U32to4U8
-.public _020AECB0
+.public __lower_mapC
 .public _ll_udiv
 .public _u32_div_f
 .public memset

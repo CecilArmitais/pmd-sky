@@ -5099,7 +5099,7 @@ sub_0208DE1C: ; 0x0208DE1C
 	arm_func_start sub_0208DE48
 sub_0208DE48: ; 0x0208DE48
 	stmdb sp!, {r3, lr}
-	ldr r3, _0208DEAC ; =_020AECB0
+	ldr r3, _0208DEAC ; =__lower_mapC
 _0208DE50:
 	ldrb r2, [r0], #1
 	cmp r2, #0
@@ -5127,7 +5127,7 @@ _0208DE84:
 	mov r0, #0
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_0208DEAC: .word _020AECB0
+_0208DEAC: .word __lower_mapC
 	arm_func_end sub_0208DE48
 
 	arm_func_start _msl_strnicmp__0208E248

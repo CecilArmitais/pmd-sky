@@ -498,7 +498,7 @@ _strlwr: ; 0x022F5548
 	mov r2, r0
 	cmp r3, #0
 	beq _022F5580
-	ldr r1, _022F5588 ; =_020AECB0
+	ldr r1, _022F5588 ; =__lower_mapC
 _022F555C:
 	cmp r3, #0
 	blt _022F5570
@@ -514,7 +514,7 @@ _022F5580:
 	mov r0, r2
 	bx lr
 	.align 2, 0
-_022F5588: .word _020AECB0
+_022F5588: .word __lower_mapC
 	arm_func_end _strlwr
 
 	arm_func_start SocketStartUp

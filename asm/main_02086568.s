@@ -417,7 +417,7 @@ _msl_strnicmp__02086FFC: ; 0x02086C64
 	cmp r2, #0
 	mov lr, #0
 	ble _02086CE0
-	ldr ip, _02086CE8 ; =_020AECB0
+	ldr ip, _02086CE8 ; =__lower_mapC
 _02086C78:
 	ldrsb r3, [r0], #1
 	cmp r3, #0
@@ -451,7 +451,7 @@ _02086CE0:
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_02086CE8: .word _020AECB0
+_02086CE8: .word __lower_mapC
 	arm_func_end _msl_strnicmp__02086FFC
 
 	arm_func_start _ftell

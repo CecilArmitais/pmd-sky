@@ -1,6 +1,6 @@
 #pragma once
 
-.public _020AECB0
+.public __lower_mapC
 .public _020AEDB0
 .public _020B2ED4
 .public _020B2F20

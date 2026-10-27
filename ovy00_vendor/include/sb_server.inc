@@ -8,7 +8,7 @@
 .public TableFree
 .public TableLookup
 .public TableNew2
-.public _020AECB0
+.public __lower_mapC
 .public _020AEDB0
 .public _msl_strnicmp__0208E248
 .public _u32_div_f

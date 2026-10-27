@@ -697,7 +697,7 @@ StringHash: ; 0x0231592C
 	mov ip, #0
 	cmp lr, #0
 	beq _0231596C
-	ldr r3, _0231597C ; =_020AECB0
+	ldr r3, _0231597C ; =__lower_mapC
 	ldr r2, _02315980 ; =0x9CCF9319
 _02315948:
 	cmp lr, #0
@@ -716,7 +716,7 @@ _0231596C:
 	mov r0, r1
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_0231597C: .word _020AECB0
+_0231597C: .word __lower_mapC
 _02315980: .word 0x9CCF9319
 	arm_func_end StringHash
 

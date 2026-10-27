@@ -753,7 +753,7 @@ Overlay OVY_0
 	Object lib/NitroDWC/gs/serverbrowsing/src/sb_queryengine.o (.text)
 	Object ovy00_vendor/sb_server.o
 	Object ovy00_vendor/sb_serverbrowsing.o
-	Object ovy00_vendor/sb_serverlist.o
+	Object lib/NitroDWC/gs/serverbrowsing/src/sb_serverlist.o (.text)
 	Object ovy00_vendor/overlay_00_rodata_02317F44.o
 	Object lib/NitroSDK/wbt/src/wbt_context.o (.rodata)
 	Object lib/NitroSDK/mb/src/mb_fileinfo.o (.rodata)
@@ -833,6 +833,7 @@ Overlay OVY_0
 	Object ovy00_vendor/overlay_00_data_0231CE14.o
 	Object lib/NitroDWC/gs/serverbrowsing/src/sb_queryengine.o (.data)
 	Object ovy00_vendor/overlay_00_data_0231D390.o
+	Object lib/NitroDWC/gs/serverbrowsing/src/sb_serverlist.o (.data)
 	Object lib/NitroSDK/wm/src/wm_system.o (.bss)
 	Object lib/NitroSDK/wm/src/wm_etc.o (.bss)
 	Object lib/NitroSDK/wbt/src/wbt_context.o (.bss)
@@ -884,6 +885,7 @@ Overlay OVY_0
 	Object ovy00_vendor/overlay_00_bss_02328E18.o
 	Object lib/NitroDWC/gs/qr2/src/qr2.o (.bss)
 	Object ovy00_vendor/overlay_00_bss_023294F4.o
+	Object lib/NitroDWC/gs/serverbrowsing/src/sb_serverlist.o (.bss)
 }
 Overlay OVY_1
 {

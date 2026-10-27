@@ -51,7 +51,7 @@
 .public TeamOpFloat
 .public TeamOpInt
 .public TeamOpString
-.public _020AECB0
+.public __lower_mapC
 .public _s32_div_f
 .public _u32_div_f
 .public closesocket
@@ -187,13 +187,7 @@
 .public ov00_0231CF58
 .public ov00_0231D390
 .public ov00_0231D398
-.public ov00_0231D3C8
-.public ov00_0231D3CC
-.public ov00_0231D3DC
-.public ov00_0231D3E0
-.public ov00_0231D3FC
-.public ov00_023294FC
-.public ov00_02329500
+.public SBNullServer
 .public ov08_0233E230
 .public ov08_0233E2BC
 .public ov08_0233E7D8

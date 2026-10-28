@@ -209,12 +209,12 @@ ghttpCleanup: ; 0x022FBF9C
 	str r1, [r0]
 	bne _022FBFE8
 	bl ghiCleanupConnections
-	ldr r0, _022FBFF4 ; =ov00_023289AC
+	ldr r0, _022FBFF4 ; =ghiProxyAddress
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _022FBFDC
 	bl gsifree
-	ldr r0, _022FBFF4 ; =ov00_023289AC
+	ldr r0, _022FBFF4 ; =ghiProxyAddress
 	mov r1, #0
 	str r1, [r0]
 _022FBFDC:
@@ -226,7 +226,7 @@ _022FBFE8:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022FBFF0: .word ov00_023289C0
-_022FBFF4: .word ov00_023289AC
+_022FBFF4: .word ghiProxyAddress
 	arm_func_end ghttpCleanup
 
 	arm_func_start ghttpGetExA

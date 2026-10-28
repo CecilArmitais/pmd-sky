@@ -719,7 +719,7 @@ Overlay OVY_0
 	Object ovy00_vendor/ghttpEncryption.o
 	Object ovy00_vendor/ghttpMain.o
 	Object ovy00_vendor/ghttpPost.o
-	Object ovy00_vendor/ghttpProcess.o
+	Object lib/NitroDWC/gs/ghttp/src/ghttpProcess.o (.text)
 	Object ovy00_vendor/gp.o
 	Object ovy00_vendor/gpi.o
 	Object ovy00_vendor/gpiBuddy.o
@@ -771,6 +771,7 @@ Overlay OVY_0
 	Object ovy00_vendor/overlay_00_rodata_02318468.o (.rodata)
 	Object lib/NitroDWC/gs/common/src/gsSHA1.o (.rodata)
 	Object ovy00_vendor/overlay_00_rodata_02318484.o (.rodata)
+	Object lib/NitroDWC/gs/ghttp/src/ghttpProcess.o (.rodata)
 	Object lib/NitroDWC/gs/gstats/src/gstats.o (.rodata)
 	Object lib/NitroDWC/gs/qr2/src/qr2.o (.rodata)
 	Object lib/NitroDWC/gs/serverbrowsing/src/sb_server.o (.rodata)
@@ -823,6 +824,8 @@ Overlay OVY_0
 	Object lib/NitroDWC/gs/ghttp/src/ghttpCommon.o (.data)
 	Object lib/NitroDWC/gs/ghttp/src/ghttpConnection.o (.data)
 	Object ovy00_vendor/overlay_00_data_0231A804.o
+	Object lib/NitroDWC/gs/ghttp/src/ghttpProcess.o (.data)
+	Object ovy00_vendor/overlay_00_data_0231AC08.o
 	Object lib/NitroDWC/gs/gp/src/gpiCallback.o (.data)
 	Object ovy00_vendor/overlay_00_data_0231B03C.o
 	Object lib/NitroDWC/gs/gp/src/gpiKeys.o (.data)
@@ -889,7 +892,7 @@ Overlay OVY_0
 	Object lib/NitroDWC/gs/common/src/gsAvailable.o (.bss)
 	Object lib/NitroDWC/gs/common/src/gsLargeInt.o (.bss)
 	Object lib/NitroDWC/gs/common/src/gsUdpEngine.o (.bss)
-	Object ovy00_vendor/overlay_00_bss_023289A8.o
+	Object lib/NitroDWC/gs/ghttp/src/ghttpCommon.o (.bss)
 	Object lib/NitroDWC/gs/ghttp/src/ghttpConnection.o (.bss)
 	Object ovy00_vendor/overlay_00_bss_023289C0.o
 	Object lib/NitroDWC/gs/gstats/src/gbucket.o (.bss)

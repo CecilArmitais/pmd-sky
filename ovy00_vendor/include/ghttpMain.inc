@@ -30,5 +30,5 @@
 .public msleep
 .public ghiThrottleTimeDelay
 .public ghiThrottleBufferSize
-.public ov00_023289AC
+.public ghiProxyAddress
 .public ov00_023289C0

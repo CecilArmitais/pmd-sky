@@ -743,7 +743,7 @@ Overlay OVY_0
 	Object src/overlay_00_0230E3E8.o
 	Object ovy00_vendor/gt2Main.o
 	Object ovy00_vendor/gt2Message.o
-	Object ovy00_vendor/gt2Socket.o
+	Object lib/NitroDWC/gs/gt2/src/gt2Socket.o (.text)
 	Object ovy00_vendor/gt2Utility.o
 	Object ovy00_vendor/NATify.o
 	Object lib/NitroDWC/gs/natneg/src/natneg.o (.text)

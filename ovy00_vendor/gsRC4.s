@@ -12,8 +12,8 @@ swap_byte_gsi: ; 0x022F75CC
 	bx lr
 	arm_func_end swap_byte_gsi
 
-	arm_func_start RC4Init_Gsi
-RC4Init_Gsi: ; 0x022F75E0
+	arm_func_start RC4Init
+RC4Init: ; 0x022F75E0
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov r4, #0
 	movs r8, r1
@@ -51,10 +51,10 @@ _022F7628:
 	and r5, r1, #0xff
 	blt _022F7628
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
-	arm_func_end RC4Init_Gsi
+	arm_func_end RC4Init
 
-	arm_func_start RC4Encrypt_Gsi
-RC4Encrypt_Gsi: ; 0x022F766C
+	arm_func_start RC4Encrypt
+RC4Encrypt: ; 0x022F766C
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r6, r3
 	mov sb, r0
@@ -96,4 +96,4 @@ _022F7690:
 	cmp r5, r6
 	blt _022F7690
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
-	arm_func_end RC4Encrypt_Gsi
+	arm_func_end RC4Encrypt

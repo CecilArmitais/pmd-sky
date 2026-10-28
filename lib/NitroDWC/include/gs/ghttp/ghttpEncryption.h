@@ -41,7 +41,7 @@ typedef GHIEncryptionResult (*GHTTPEncryptorEncryptFunc)(
     struct GHIConnection *theConnection,
     struct GHIEncryptor *theEncryptor,
     const char *thePlainTextBuffer,
-    int *thePlainTextLength,
+    int thePlainTextLength,
     char *theEncryptedBuffer,
     int *theEncryptedLength
 );
@@ -68,6 +68,23 @@ typedef struct GHIEncryptor {
     GHTTPEncryptorEncryptFunc mEncryptFunc;
     GHTTPEncryptorDecryptFunc mDecryptFunc;
 } GHIEncryptor;
+
+GHIEncryptionResult ghiEncryptorSslInitFunc(struct GHIConnection * connection,
+									struct GHIEncryptor  * theEncryptor);
+GHIEncryptionResult ghiEncryptorSslCleanupFunc(struct GHIConnection * connection,
+									   struct GHIEncryptor  * theEncryptor);
+GHIEncryptionResult ghiEncryptorSslEncryptFunc(struct GHIConnection * connection,
+									   struct GHIEncryptor  * theEncryptor,
+									   const char * thePlainTextBuffer,
+									   int          thePlainTextLength,
+									   char *       theEncryptedBuffer,
+									   int *        theEncryptedLength);
+GHIEncryptionResult ghiEncryptorSslDecryptFunc(struct GHIConnection * connection,
+									   struct GHIEncryptor  * theEncryptor,
+									   const char * theEncryptedBuffer,
+									   int *        theEncryptedLength,
+									   char *       theDecryptedBuffer,
+									   int *        theDecryptedLength);
 
 #ifdef MATRIXSSL
 ///////////////////////////////////////////////////////////////////////////////

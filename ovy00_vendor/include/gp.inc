@@ -4,7 +4,6 @@
 .public ghiCallProgressCallback
 .public ghiDecryptReceivedData
 .public ghiDeliverIncomingFileData
-.public ghiDoReceive
 .public ghiDoReceivingFile
 .public ghiDoReceivingHeaders
 .public ghiParseChunkSize

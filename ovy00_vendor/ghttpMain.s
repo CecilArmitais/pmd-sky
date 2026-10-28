@@ -183,9 +183,9 @@ ghttpStartup: ; 0x022FBF48
 	cmp r1, #1
 	bne _022FBF88
 	bl ghiCreateLock
-	ldr r0, _022FBF94 ; =ov00_0231A7F0
+	ldr r0, _022FBF94 ; =ghiThrottleTimeDelay
 	mov r2, #0xfa
-	ldr r1, _022FBF98 ; =ov00_0231A7F4
+	ldr r1, _022FBF98 ; =ghiThrottleBufferSize
 	mov r3, #0x7d
 	str r2, [r0]
 	str r3, [r1]
@@ -195,8 +195,8 @@ _022FBF88:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022FBF90: .word ov00_023289C0
-_022FBF94: .word ov00_0231A7F0
-_022FBF98: .word ov00_0231A7F4
+_022FBF94: .word ghiThrottleTimeDelay
+_022FBF98: .word ghiThrottleBufferSize
 	arm_func_end ghttpStartup
 
 	arm_func_start ghttpCleanup

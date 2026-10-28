@@ -15,11 +15,9 @@
 .public ghiCallPostCallback
 .public ghiCallProgressCallback
 .public ghiDecryptReceivedData
-.public ghiDoReceive
 .public ghiDoSend
 .public ghiIsPostAutoFree
 .public ghiPostCleanupState
-.public ghiTrySendThenBuffer
 .public gsCryptRSAEncryptBuffer
 .public gsLargeIntDiv
 .public gsLargeIntPowerMod
@@ -86,8 +84,6 @@
 .public ghiCreateLock
 .public ghiFreeLock
 .public ghiFreePost
-.public ghiLock
-.public ghiUnlock
 .public gsifree
 .public gsimalloc
 .public gsirealloc
@@ -115,7 +111,6 @@
 .public ov00_0231A7E4
 .public ov00_0231A7E8
 .public ov00_0231A7EC
-.public ov00_0231A7F0
 .public __GSIACResult
 .public recv
 .public recvfrom

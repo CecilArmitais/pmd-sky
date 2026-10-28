@@ -302,7 +302,7 @@ _022FDBA8:
 	ldr r0, [r4, #0x158]
 	cmp r0, #0
 	beq _022FDBC4
-	ldr r1, _022FDD70 ; =ov00_0231A7F4
+	ldr r1, _022FDD70 ; =ghiThrottleBufferSize
 	ldr r0, [r4, #0x4c]
 	ldr r1, [r1]
 	bl SetReceiveBufferSize
@@ -422,7 +422,7 @@ _022FDD28:
 	add sp, sp, #0x10
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_022FDD70: .word ov00_0231A7F4
+_022FDD70: .word ghiThrottleBufferSize
 _022FDD74: .word ov00_023289AC
 _022FDD78: .word ov00_023289A8
 	arm_func_end ghiDoConnecting

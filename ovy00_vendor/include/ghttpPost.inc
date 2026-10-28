@@ -14,7 +14,6 @@
 .public ghiDoHostLookup
 .public ghiDoLookupPending
 .public ghiDoPosting
-.public ghiDoReceive
 .public ghiDoReceivingStatus
 .public ghiDoSecuringSession
 .public ghiDoSend
@@ -52,7 +51,6 @@
 .public gsifree
 .public inet_addr
 .public ov00_023184A0
-.public ov00_0231A7F4
 .public ov00_0231A898
 .public ov00_0231A8DC
 .public ov00_0231A8E0

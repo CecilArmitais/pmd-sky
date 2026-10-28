@@ -28,7 +28,7 @@
 .public goastrdup
 .public gsifree
 .public msleep
-.public ov00_0231A7F0
-.public ov00_0231A7F4
+.public ghiThrottleTimeDelay
+.public ghiThrottleBufferSize
 .public ov00_023289AC
 .public ov00_023289C0

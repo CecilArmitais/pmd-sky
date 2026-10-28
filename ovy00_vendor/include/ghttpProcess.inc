@@ -8,7 +8,6 @@
 .public ghiCallProgressCallback
 .public ghiDecryptReceivedData
 .public ghiDoReceive
-.public ghiDoSend
 .public ghiEncryptDataToBuffer
 .public ghiPostCleanupState
 .public ghiPostDoPosting
@@ -20,7 +19,6 @@
 .public ghiPostXmlStateDoPosting
 .public ghiResetBuffer
 .public ghiSendBufferedData
-.public ghiTrySendThenBuffer
 .public ghttpSetRequestEncryptionEngine
 .public gpiInitialize
 .public gsXmlWriterGetData
@@ -50,7 +48,7 @@
 .public memmove
 .public ov00_023184A0
 .public ov00_023184AC
-.public ov00_0231A7F4
+.public ghiThrottleBufferSize
 .public ov00_0231A898
 .public ov00_0231A990
 .public ov00_0231A998

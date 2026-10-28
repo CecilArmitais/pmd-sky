@@ -339,6 +339,10 @@ static gsi_bool CheckNatifyStatus(SOCKET sock)
 	return(active);
 }
 
+NegotiateError NNBeginNegotiation(int cookie, int clientindex, NegotiateProgressFunc progresscallback, NegotiateCompletedFunc completedcallback, void *userdata)
+{
+	return NNBeginNegotiationWithSocket(INVALID_SOCKET, cookie, clientindex, progresscallback, completedcallback, userdata);
+}
 
 static unsigned int NameToIp(const char *name)
 {
@@ -398,6 +402,41 @@ static int ResolveServers()
 	return 1;
 }
 
+NegotiateError NNStartNatDetection(NatDetectionResultsFunc resultscallback)
+{
+	// check if the backend is available
+	if(__GSIACResult != GSIACAvailable)
+		return ne_socketerror;
+	if (!ResolveServers())
+		return ne_dnserror;
+	
+	activeNatify = gsi_true;
+	natifyCallback = resultscallback;
+	natifyStartTime = current_time();
+
+	// Assume this for now.
+	nat.ipRestricted = gsi_true;
+	nat.portRestricted = gsi_true;
+
+	// Socket to use for external reach tests.
+	ertSock = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
+
+	// Socket to use for determining how traffic is mapped. 
+	mappingSock = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
+
+	// Send reachability packets.
+	DiscoverReachability(ertSock, matchup1ip, MATCHUP_PORT1, NN_PT_NN1);
+	DiscoverReachability(ertSock, matchup1ip, MATCHUP_PORT1, NN_PT_NN2);
+	DiscoverReachability(ertSock, matchup2ip, MATCHUP_PORT2, NN_PT_NN3);
+
+	// Send mapping packets.
+	DiscoverMapping(mappingSock, matchup1ip, MATCHUP_PORT1, NN_PT_NN1, packet_map1a);
+	DiscoverMapping(mappingSock, matchup1ip, MATCHUP_PORT1, NN_PT_NN1, packet_map1b);
+	DiscoverMapping(mappingSock, matchup2ip, MATCHUP_PORT2, NN_PT_NN2, packet_map2);
+	DiscoverMapping(mappingSock, matchup3ip, MATCHUP_PORT3, NN_PT_NN3, packet_map3);
+
+	return ne_noerror;
+}
 
 NegotiateError NNBeginNegotiationWithSocket(SOCKET gamesocket, int cookie, int clientindex, NegotiateProgressFunc progresscallback, NegotiateCompletedFunc completedcallback, void *userdata)
 {

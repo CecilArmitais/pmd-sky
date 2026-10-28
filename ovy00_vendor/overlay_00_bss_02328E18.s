@@ -18,15 +18,3 @@ ov00_02328E4C:
 	.global ov00_02328E98
 ov00_02328E98:
 	.space 0x200
-	.global ov00_02329098
-ov00_02329098:
-	.space 0x8
-	.global ov00_023290A0
-ov00_023290A0:
-	.space 0x24
-	.global ov00_023290C4
-ov00_023290C4:
-	.space 0xD8
-	.global ov00_0232919C
-ov00_0232919C:
-	.space 0x200

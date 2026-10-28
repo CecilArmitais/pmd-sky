@@ -746,7 +746,7 @@ Overlay OVY_0
 	Object ovy00_vendor/gt2Socket.o
 	Object ovy00_vendor/gt2Utility.o
 	Object ovy00_vendor/NATify.o
-	Object ovy00_vendor/natneg.o
+	Object lib/NitroDWC/gs/natneg/src/natneg.o (.text)
 	Object lib/NitroDWC/gs/qr2/src/qr2.o (.text)
 	Object ovy00_vendor/qr2regkeys.o
 	Object lib/NitroDWC/gs/serverbrowsing/src/sb_crypt.o (.text)
@@ -832,6 +832,7 @@ Overlay OVY_0
 	Object lib/NitroDWC/gs/gstats/src/gstats.o (.data)
 	Object lib/NitroDWC/gs/gt2/src/gt2Auth.o (.data)
 	Object ovy00_vendor/overlay_00_data_0231BEF8.o
+	Object lib/NitroDWC/gs/natneg/src/natneg.o (.data)
 	Object lib/NitroDWC/gs/qr2/src/qr2.o (.data)
 	Object ovy00_vendor/overlay_00_data_0231CE14.o
 	Object lib/NitroDWC/gs/serverbrowsing/src/sb_queryengine.o (.data)
@@ -889,6 +890,7 @@ Overlay OVY_0
 	Object lib/NitroDWC/gs/gstats/src/gbucket.o (.bss)
 	Object lib/NitroDWC/gs/gstats/src/gstats.o (.bss)
 	Object ovy00_vendor/overlay_00_bss_02328E18.o
+	Object lib/NitroDWC/gs/natneg/src/natneg.o (.bss)
 	Object lib/NitroDWC/gs/qr2/src/qr2.o (.bss)
 	Object lib/NitroDWC/gs/serverbrowsing/src/sb_server.o (.bss)
 	Object lib/NitroDWC/gs/serverbrowsing/src/sb_serverlist.o (.bss)

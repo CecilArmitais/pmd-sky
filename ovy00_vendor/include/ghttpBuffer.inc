@@ -85,7 +85,6 @@
 .public _s32_div_f
 .public closesocket
 .public current_time
-.public current_time_hires_gsi
 .public ghiCreateLock
 .public ghiFreeConnection
 .public ghiFreeLock
@@ -122,10 +121,6 @@
 .public ov00_0231A7EC
 .public ov00_0231A7F0
 .public __GSIACResult
-.public ov00_023288DC
-.public ov00_023288E0
-.public ov00_023288E4
-.public ov00_023288E8
 .public ov00_023289B0
 .public recv
 .public recvfrom

@@ -542,8 +542,8 @@ current_time: ; 0x022F5594
 _022F55B8: .word 0x000082EA
 	arm_func_end current_time
 
-	arm_func_start current_time_hires_gsi
-current_time_hires_gsi: ; 0x022F55BC
+	arm_func_start current_time_hires
+current_time_hires: ; 0x022F55BC
 	stmdb sp!, {r3, lr}
 	bl OS_GetTick
 	mov r2, #0xfa00
@@ -557,7 +557,7 @@ current_time_hires_gsi: ; 0x022F55BC
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022F55E8: .word 0x000082EA
-	arm_func_end current_time_hires_gsi
+	arm_func_end current_time_hires
 
 	arm_func_start msleep
 msleep: ; 0x022F55EC

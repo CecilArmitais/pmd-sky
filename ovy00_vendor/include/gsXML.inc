@@ -74,7 +74,6 @@
 .public _s32_div_f
 .public closesocket
 .public current_time
-.public current_time_hires_gsi
 .public ghiAppendDataToBuffer
 .public gsifree
 .public gsimalloc
@@ -100,10 +99,6 @@
 .public memcpy
 .public memset
 .public __GSIACResult
-.public ov00_023288DC
-.public ov00_023288E0
-.public ov00_023288E4
-.public ov00_023288E8
 .public recvfrom
 .public strlen
 .public swap_byte_gsi

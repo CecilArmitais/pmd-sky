@@ -231,8 +231,8 @@ _0230D7A4:
 	ldmia sp!, {r4, pc}
 	arm_func_end gti2ClosedCallback
 
-	arm_func_start Gti2PingCallback
-Gti2PingCallback: ; 0x0230D7AC
+	arm_func_start gti2PingCallback
+gti2PingCallback: ; 0x0230D7AC
 	stmdb sp!, {r4, lr}
 	movs r4, r0
 	moveq r0, #1
@@ -270,7 +270,7 @@ Gti2PingCallback: ; 0x0230D7AC
 _0230D834:
 	mov r0, #1
 	ldmia sp!, {r4, pc}
-	arm_func_end Gti2PingCallback
+	arm_func_end gti2PingCallback
 
 	arm_func_start Gti2SendFilterCallback
 Gti2SendFilterCallback: ; 0x0230D83C
@@ -450,8 +450,8 @@ _0230DAAC:
 	ldmia sp!, {r4, r5, pc}
 	arm_func_end gti2DumpCallback
 
-	arm_func_start Gti2UnrecognizedMessageCallback
-Gti2UnrecognizedMessageCallback: ; 0x0230DAB8
+	arm_func_start gti2UnrecognizedMessageCallback
+gti2UnrecognizedMessageCallback: ; 0x0230DAB8
 	stmdb sp!, {r3, r4, r5, lr}
 	ldr r4, [sp, #0x14]
 	movs r5, r0
@@ -493,7 +493,7 @@ Gti2UnrecognizedMessageCallback: ; 0x0230DAB8
 _0230DB50:
 	mov r0, #1
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end Gti2UnrecognizedMessageCallback
+	arm_func_end gti2UnrecognizedMessageCallback
 
 	arm_func_start gti2NewOutgoingConnection
 gti2NewOutgoingConnection: ; 0x0230DB58

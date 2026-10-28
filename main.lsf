@@ -742,7 +742,7 @@ Overlay OVY_0
 	Object lib/NitroDWC/asm/overlay_00_0230D480.o
 	Object src/overlay_00_0230E3E8.o
 	Object ovy00_vendor/gt2Main.o
-	Object ovy00_vendor/gt2Message.o
+	Object lib/NitroDWC/gs/gt2/src/gt2Message.o (.text)
 	Object lib/NitroDWC/gs/gt2/src/gt2Socket.o (.text)
 	Object ovy00_vendor/gt2Utility.o
 	Object ovy00_vendor/NATify.o
@@ -837,7 +837,8 @@ Overlay OVY_0
 	Object lib/NitroDWC/gs/gp/src/gpiUtility.o (.data)
 	Object lib/NitroDWC/gs/gstats/src/gstats.o (.data)
 	Object lib/NitroDWC/gs/gt2/src/gt2Auth.o (.data)
-	Object ovy00_vendor/overlay_00_data_0231BEF8.o
+	Object lib/NitroDWC/gs/gt2/src/gt2Message.o (.data)
+	Object ovy00_vendor/overlay_00_data_0231BF04.o
 	Object lib/NitroDWC/gs/natneg/src/natneg.o (.data)
 	Object lib/NitroDWC/gs/qr2/src/qr2.o (.data)
 	Object ovy00_vendor/overlay_00_data_0231CE14.o

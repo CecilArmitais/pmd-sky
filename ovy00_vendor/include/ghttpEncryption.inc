@@ -1,8 +1,6 @@
 #pragma once
-.public ghiEnumConnections
 .public ghiInitReadOnlyBuffer
 .public ghiReadDataFromBufferFixed
-.public ghiRedirectConnection
 .public ghiResetBuffer
 .public ghiResizeBuffer
 .public gsCryptRSAEncryptBuffer
@@ -21,8 +19,6 @@
 .public closesocket
 .public current_time
 .public ghiAppendDataToBuffer
-.public ghiCleanupConnections
-.public ghiFreeConnection
 .public ghiRequestToConnection
 .public gsifree
 .public gsimalloc
@@ -31,7 +27,6 @@
 .public memset
 .public ov00_02318484
 .public ov00_02318490
-.public ov00_0231A7F8
 .public ov00_0231A804
 .public ov00_0231A810
 .public ov00_0231A814
@@ -41,6 +36,5 @@
 .public ov00_0231A858
 .public ov00_0231A85C
 .public ov00_0231A890
-.public ov00_023289B0
 .public shutdown
 .public strncmp

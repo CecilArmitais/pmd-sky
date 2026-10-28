@@ -17,9 +17,7 @@
 .public ghiDecryptReceivedData
 .public ghiDoReceive
 .public ghiDoSend
-.public ghiFindFreeSlot
 .public ghiIsPostAutoFree
-.public ghiNewConnection
 .public ghiPostCleanupState
 .public ghiTrySendThenBuffer
 .public gsCryptRSAEncryptBuffer
@@ -86,11 +84,9 @@
 .public closesocket
 .public current_time
 .public ghiCreateLock
-.public ghiFreeConnection
 .public ghiFreeLock
 .public ghiFreePost
 .public ghiLock
-.public ghiRequestToConnection
 .public ghiUnlock
 .public gsifree
 .public gsimalloc
@@ -121,7 +117,6 @@
 .public ov00_0231A7EC
 .public ov00_0231A7F0
 .public __GSIACResult
-.public ov00_023289B0
 .public recv
 .public recvfrom
 .public shutdown

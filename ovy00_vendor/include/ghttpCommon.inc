@@ -6,11 +6,9 @@
 .public ghiCallPostCallback
 .public ghiCallProgressCallback
 .public ghiEncryptDataToBuffer
-.public ghiFindFreeSlot
 .public ghiFreeBuffer
 .public ghiInitBuffer
 .public ghiIsPostAutoFree
-.public ghiNewConnection
 .public ghiPostCleanupState
 .public ghiReadDataFromBufferFixed
 .public ghiResetBuffer
@@ -20,9 +18,7 @@
 .public closesocket
 .public current_time
 .public ghiAppendDataToBuffer
-.public ghiFreeConnection
 .public ghiFreePost
-.public ghiRequestToConnection
 .public gsifree
 .public gsimalloc
 .public gsirealloc
@@ -30,6 +26,5 @@
 .public memmove
 .public memset
 .public ov00_0231A7F0
-.public ov00_023289B0
 .public recv
 .public shutdown

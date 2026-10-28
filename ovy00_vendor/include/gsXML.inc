@@ -9,12 +9,6 @@
 .public ArraySearch
 .public CanReceiveOnSocket
 .public GSIAvailableCheckThink
-.public ghiEncryptDataToBuffer
-.public ghiFreeBuffer
-.public ghiInitBuffer
-.public ghiInitFixedBuffer
-.public ghiInitReadOnlyBuffer
-.public ghiResizeBuffer
 .public gsCryptRSAEncryptBuffer
 .public gsLargeIntDiv
 .public gsLargeIntPowerMod
@@ -74,7 +68,6 @@
 .public _s32_div_f
 .public closesocket
 .public current_time
-.public ghiAppendDataToBuffer
 .public gsifree
 .public gsimalloc
 .public gsirealloc

@@ -1,7 +1,6 @@
 #pragma once
 .public ghiInitReadOnlyBuffer
 .public ghiReadDataFromBufferFixed
-.public ghiResetBuffer
 .public ghiResizeBuffer
 .public gsCryptRSAEncryptBuffer
 .public gsLargeIntSetFromMemoryStream

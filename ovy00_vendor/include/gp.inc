@@ -8,7 +8,6 @@
 .public ghiDoReceivingHeaders
 .public ghiParseChunkSize
 .public ghiProcessIncomingFileData
-.public ghiResetBuffer
 .public gpiAddLocalInfo
 .public gpiAuthBuddyRequest
 .public gpiCanFreeProfile
@@ -46,7 +45,6 @@
 .public __ctype_mapC
 .public atoi
 .public current_time
-.public ghiAppendDataToBuffer
 .public goastrdup
 .public gpiAppendIntToBuffer
 .public gpiAppendStringToBuffer

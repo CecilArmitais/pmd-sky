@@ -45,8 +45,6 @@
 .public fseek
 .public ftell
 .public ghiAppendDataToBuffer
-.public ghiAppendHeaderToBuffer
-.public ghiAppendIntToBuffer
 .public goastrdup
 .public gsifree
 .public inet_addr

@@ -713,7 +713,7 @@ Overlay OVY_0
 	Object lib/NitroDWC/gs/common/src/gsUdpEngine.o (.text)
 	Object ovy00_vendor/gsXML.o
 	Object ovy00_vendor/ghttpBuffer.o
-	Object ovy00_vendor/ghttpCallbacks.o
+	Object lib/NitroDWC/gs/ghttp/src/ghttpCallbacks.o (.text)
 	Object ovy00_vendor/ghttpCommon.o
 	Object ovy00_vendor/ghttpConnection.o
 	Object ovy00_vendor/ghttpEncryption.o

@@ -22,11 +22,6 @@
 .public gsirealloc
 .public memcpy
 .public memmove
-.public ov00_0231ADE4
-.public ov00_0231AE08
-.public ov00_0231AF54
-.public ov00_0231AF94
-.public ov00_0231AFA0
 .public ov00_0231AFB0
 .public ov00_0231AFC0
 .public ov00_0231AFC4

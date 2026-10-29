@@ -1,11 +1,6 @@
 	.include "asm/macros.inc"
 	.include "include/sb_serverlist.inc"
 
-	.data
-
-	.global ov00_0231D3C4
-ov00_0231D3C4:
-	.byte 0x5c, 0x25, 0x73, 0x00
 	.bss
 	.global ov00_0231D420
 ov00_0231D420:
@@ -28,4 +23,5 @@ ov00_0231E2B8:
 	.global ov00_0231E2FC
 ov00_0231E2FC:
 	.space 0x44
+
 

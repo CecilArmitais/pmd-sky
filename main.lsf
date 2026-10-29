@@ -723,7 +723,7 @@ Overlay OVY_0
 	Object ovy00_vendor/gp.o
 	Object ovy00_vendor/gpi.o
 	Object lib/NitroDWC/gs/gp/src/gpiBuddy.o (.text)
-	Object ovy00_vendor/gpiBuffer.o
+	Object lib/NitroDWC/gs/gp/src/gpiBuffer.o (.text)
 	Object lib/NitroDWC/gs/gp/src/gpiCallback.o (.text)
 	Object ovy00_vendor/gpiConnect.o
 	Object ovy00_vendor/gpiInfo.o
@@ -828,7 +828,7 @@ Overlay OVY_0
 	Object lib/NitroDWC/gs/ghttp/src/ghttpProcess.o (.data)
 	Object ovy00_vendor/overlay_00_data_0231AC08.o
 	Object lib/NitroDWC/gs/gp/src/gpiBuddy.o (.data)
-	Object ovy00_vendor/overlay_00_data_0231AFB0.o
+	Object lib/NitroDWC/gs/gp/src/gpiBuffer.o (.data)
 	Object lib/NitroDWC/gs/gp/src/gpiCallback.o (.data)
 	Object ovy00_vendor/overlay_00_data_0231B03C.o
 	Object lib/NitroDWC/gs/gp/src/gpiKeys.o (.data)

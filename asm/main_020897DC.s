@@ -406,7 +406,7 @@ _02089D04:
 	mov r0, r1
 	b _02089D14
 _02089D0C:
-	ldr r0, _0208AAC8 ; =_020AED30
+	ldr r0, _0208AAC8 ; =__upper_mapC
 	ldrb r0, [r0, r1]
 _02089D14:
 	cmp r0, #0x49
@@ -474,7 +474,7 @@ _02089DD0:
 	bne _02089DD0
 	ldrb r2, [r7]
 	add r6, sp, #0x77
-	ldr r7, _0208AAC8 ; =_020AED30
+	ldr r7, _0208AAC8 ; =__upper_mapC
 	strb r2, [r0]
 	b _02089E24
 _02089E04:
@@ -576,7 +576,7 @@ _02089F4C:
 	mov r2, r1
 	b _02089F5C
 _02089F54:
-	ldr r0, _0208AAC8 ; =_020AED30
+	ldr r0, _0208AAC8 ; =__upper_mapC
 	ldrb r2, [r0, r1]
 _02089F5C:
 	ldrsb r0, [r7]
@@ -707,7 +707,7 @@ _0208A0D4:
 	blt _0208A118
 	cmp r0, #0x80
 	bge _0208A118
-	ldr r2, _0208AAC8 ; =_020AED30
+	ldr r2, _0208AAC8 ; =__upper_mapC
 	ldrb r0, [r2, r0]
 _0208A118:
 	cmp r0, #0x58
@@ -844,7 +844,7 @@ _0208A2D4:
 	mov r0, r1
 	b _0208A2E4
 _0208A2DC:
-	ldr r0, _0208AAC8 ; =_020AED30
+	ldr r0, _0208AAC8 ; =__upper_mapC
 	ldrb r0, [r0, r1]
 _0208A2E4:
 	cmp r0, #0x45
@@ -1063,7 +1063,7 @@ _0208A5AC:
 	blt _0208A5EC
 	cmp r1, #0x80
 	bge _0208A5EC
-	ldr r2, _0208AAC8 ; =_020AED30
+	ldr r2, _0208AAC8 ; =__upper_mapC
 	ldrb r1, [r2, r1]
 _0208A5EC:
 	cmp r1, #0x41
@@ -1124,7 +1124,7 @@ _0208A688:
 	blt _0208A6C8
 	cmp r1, #0x80
 	bge _0208A6C8
-	ldr r2, _0208AAC8 ; =_020AED30
+	ldr r2, _0208AAC8 ; =__upper_mapC
 	ldrb r1, [r2, r1]
 _0208A6C8:
 	cmp r1, #0x41
@@ -1166,7 +1166,7 @@ _0208A74C:
 	mov r0, r1
 	b _0208A75C
 _0208A754:
-	ldr r0, _0208AAC8 ; =_020AED30
+	ldr r0, _0208AAC8 ; =__upper_mapC
 	ldrb r0, [r0, r1]
 _0208A75C:
 	cmp r0, #0x50
@@ -1414,7 +1414,7 @@ _0208AA64:
 _0208AABC: .word _020AEEB5
 _0208AAC0: .word _020AEEB0
 _0208AAC4: .word __ctype_mapC
-_0208AAC8: .word _020AED30
+_0208AAC8: .word __upper_mapC
 _0208AACC: .word _020B2FB8
 _0208AAD0: .word 0x00007FFF
 _0208AAD4: .word 0x00000E2C
@@ -1879,7 +1879,7 @@ _0208B0FC:
 	mov r0, r6
 	b _0208B10C
 _0208B104:
-	ldr r0, _0208B1FC ; =_020AED30
+	ldr r0, _0208B1FC ; =__upper_mapC
 	ldrb r0, [r0, r6]
 _0208B10C:
 	sub r0, r0, #0x37
@@ -1895,7 +1895,7 @@ _0208B128:
 	blt _0208B140
 	cmp r6, #0x80
 	bge _0208B140
-	ldr r0, _0208B1FC ; =_020AED30
+	ldr r0, _0208B1FC ; =__upper_mapC
 	ldrb r6, [r0, r6]
 _0208B140:
 	sub r6, r6, #0x37
@@ -1951,7 +1951,7 @@ _0208B1DC:
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
 _0208B1F8: .word __ctype_mapC
-_0208B1FC: .word _020AED30
+_0208B1FC: .word __upper_mapC
 	arm_func_end sub_0208B008
 
 	arm_func_start strtoul

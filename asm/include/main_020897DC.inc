@@ -1,6 +1,6 @@
 #pragma once
 .public __lower_mapC
-.public _020AED30
+.public __upper_mapC
 .public __ctype_mapC
 .public _020AEEB0
 .public _020AEEB5

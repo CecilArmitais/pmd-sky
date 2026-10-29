@@ -44,9 +44,6 @@
 .public memmove
 .public memset
 .public msleep
-.public ov00_0231AC18
-.public ov00_0231AC2C
-.public ov00_0231AD20
 .public ov00_0231AD34
 .public ov00_0231AD38
 .public ov00_0231AD64

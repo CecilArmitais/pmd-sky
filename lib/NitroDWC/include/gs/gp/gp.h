@@ -1198,43 +1198,6 @@ GPResult gpDeleteBuddy(
   GPProfile profile
 );
 
-// gpAddToBlockedList
-/////////////////////
-GPResult gpAddToBlockedList(
-  GPConnection * connection,
-  GPProfile profile
-);
-
-// gpRemoveFromBlockedList
-/////////////////////
-GPResult gpRemoveFromBlockedList(
-  GPConnection * connection,
-  GPProfile profile
-);
-
-// gpGetNumBlocked
-//////////////////
-GPResult gpGetNumBlocked(
-  GPConnection * connection,
-  int * numBlocked
-);
-
-// gpGetBlockedProfile
-/////////////////////
-GPResult gpGetBlockedProfile(
-  GPConnection * connection, 
-  int index,
-  GPProfile * profile
-);
-
-// gpIsBlocked
-// returns gsi_true if blocked, gsi_false if not blocked
-////////////////////////////////////////////////////////
-gsi_bool gpIsBlocked(
-  GPConnection * connection,
-  GPProfile profile
-);
-
 // gpGetNumBuddies
 //////////////////
 GPResult gpGetNumBuddies(

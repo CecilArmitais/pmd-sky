@@ -353,10 +353,7 @@
 .public StartExChannel
 .public StartTrack
 .public StopBeaconFrame
-.public TP_AnalyzeCommand
 .public TP_ExecSampling
-.public TP_ExecuteProcess
-.public TP_Init
 .public TPi_DetectPos
 .public TPi_DetectTouch
 .public TakeoutRxFrame
@@ -576,7 +573,6 @@
 .public sub_03803824
 .public sub_03803828
 .public sub_0380382C
-.public sub_03803E3C
 .public sub_03804498
 .public sub_038050F0
 .public sub_03805B10

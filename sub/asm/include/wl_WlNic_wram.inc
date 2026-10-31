@@ -379,7 +379,6 @@
 .public WM_sp_init
 .public WSetPowerState
 .public WShutdown
-.public WStart
 .public WUpdateCounter
 .public WVR_Begin
 .public WVR_Shutdown

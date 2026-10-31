@@ -1,5 +1,5 @@
 	.include "asm/macros.inc"
-	.include "asm/include/main_frag_WMSP_SetLifeTime.inc"
+	.include "asm/include/wm_req_SetLifeTime.inc"
 
 	.text
 

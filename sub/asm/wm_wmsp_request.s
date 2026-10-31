@@ -53,3 +53,8 @@ _027E1D58: .word _027F8878
 _027E1D5C: .word _027F7878
 _027E1D60: .word _027F7184
 	arm_func_end WMSP_RequestThread
+
+	arm_func_start sub_027E1D64
+sub_027E1D64: ; 0x027E1D64
+	bx lr
+	arm_func_end sub_027E1D64

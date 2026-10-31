@@ -400,7 +400,6 @@
 .public WMSP_GetLinkLevel
 .public WMSP_GetWirelessCounter
 .public WMSP_IndicateDisconnectionFromMyself
-.public WMSP_IndicateThread
 .public WMSP_InitSendQueue
 .public WMSP_InitVAlarm
 .public WMSP_InitWirelessCounter

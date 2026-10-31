@@ -1,5 +1,5 @@
 	.include "asm/macros.inc"
-	.include "asm/include/wram_frag_OS_InitReset.inc"
+	.include "asm/include/os_os_reset.inc"
 
 	.text
 

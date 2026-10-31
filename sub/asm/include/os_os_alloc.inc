@@ -108,7 +108,6 @@
 .public OS_CancelAlarm
 .public OS_CancelVAlarm
 .public OS_CancelVAlarms
-.public OS_CheckHeap
 .public OS_CreateThread
 .public OS_CreateVAlarm
 .public OS_DisableInterrupts

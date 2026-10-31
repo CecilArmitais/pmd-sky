@@ -1,5 +1,5 @@
 	.include "asm/macros.inc"
-	.include "asm/include/wram_frag_sub_038037B4.inc"
+	.include "asm/include/syscall_subpsyscall.inc"
 
 	.text
 

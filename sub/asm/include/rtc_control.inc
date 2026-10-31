@@ -268,7 +268,6 @@
 .public RND_init
 .public RND_rand
 .public RND_seed
-.public RTC_Init
 .public RTC_ReadAdjust
 .public RTC_ReadAlarm1
 .public RTC_ReadAlarm2
@@ -306,7 +305,6 @@
 .public RtcChangeAlarmFormat12to24
 .public RtcChangeAlarmFormat24to12
 .public RtcGpioTransfer
-.public RtcPxiCallback
 .public RxAssReqFrame
 .public RxAuthFrame
 .public RxBeaconFrame

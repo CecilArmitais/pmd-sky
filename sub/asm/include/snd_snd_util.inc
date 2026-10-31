@@ -259,8 +259,6 @@
 .public SND_AlarmInit
 .public SND_AllocExChannel
 .public SND_BeginSleep
-.public SND_CalcChannelVolume
-.public SND_CalcTimer
 .public SND_CommandInit
 .public SND_CommandProc
 .public SND_EndSleep
@@ -540,8 +538,6 @@
 .public sub_037FE754
 .public sub_037FE7B0
 .public sub_037FE7BC
-.public sub_037FEDCC
-.public sub_037FEE4C
 .public sub_037FEFB4
 .public sub_037FEFC8
 .public sub_037FEFE4

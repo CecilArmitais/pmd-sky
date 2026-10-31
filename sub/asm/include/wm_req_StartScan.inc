@@ -447,7 +447,6 @@
 .public WMSP_StartDCF
 .public WMSP_StartMP
 .public WMSP_StartParent
-.public WMSP_StartScan
 .public WMSP_StartTestMode
 .public WMSP_StartTestRxMode
 .public WMSP_StopTestMode

@@ -229,7 +229,6 @@
 .public PMi_ResetControl
 .public PMi_SendPxiCommand
 .public PMi_SetControl
-.public PMi_SetLED
 .public PMi_SetRegister
 .public PXI_InitFifo
 .public PXI_IsCallbackReady

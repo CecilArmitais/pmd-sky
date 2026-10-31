@@ -617,7 +617,6 @@
 .public _s32_div_f
 .public _u32_div_f
 .public calc_NextCRC
-.public sub_027E1D64
 .public sub_027E283C
 .public sub_027E2854
 .public sub_027E286C

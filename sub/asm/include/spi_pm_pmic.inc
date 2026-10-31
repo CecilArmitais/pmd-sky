@@ -225,10 +225,8 @@
 .public PM_SelfBlinkProc
 .public PM_SetLEDPattern
 .public PMi_DoSleep
-.public PMi_GetRegister
 .public PMi_SendPxiCommand
 .public PMi_SetLED
-.public PMi_SetRegister
 .public PMi_SwitchUtilityProc
 .public PXI_InitFifo
 .public PXI_IsCallbackReady
@@ -329,7 +327,6 @@
 .public SPI_DummyWaitReceive
 .public SPI_Init
 .public SPI_Lock
-.public SPI_SendWait
 .public SPI_Unlock
 .public SPIi_CheckEntry
 .public SPIi_CheckException

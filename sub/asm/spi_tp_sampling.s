@@ -1,5 +1,5 @@
 	.include "asm/macros.inc"
-	.include "asm/include/wram_frag_TPi_DetectTouch.inc"
+	.include "asm/include/spi_tp_sampling.inc"
 
 	.text
 

@@ -1,5 +1,5 @@
 	.include "asm/macros.inc"
-	.include "asm/include/wram_frag_PAD_InitXYButton.inc"
+	.include "asm/include/pad_pad_xyButton.inc"
 
 	.text
 

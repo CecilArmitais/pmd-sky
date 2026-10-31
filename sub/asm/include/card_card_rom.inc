@@ -7,7 +7,6 @@
 .public AllocateHeapBuf
 .public CARD_CheckPullOut_Polling
 .public CARD_CompareCardID
-.public CARD_Init
 .public CARD_InitPulledOutCallback
 .public CARD_IsCardIreqLo
 .public CARD_IsPulledOut

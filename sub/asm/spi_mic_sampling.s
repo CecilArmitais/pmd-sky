@@ -1,5 +1,5 @@
 	.include "asm/macros.inc"
-	.include "asm/include/wram_frag_sub_03805B10.inc"
+	.include "asm/include/spi_mic_sampling.inc"
 
 	.text
 

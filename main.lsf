@@ -922,6 +922,29 @@ Overlay OVY_1
 Overlay OVY_2
 {
 	After OVY_0
+	Object asm/overlay_02_frag_InitWfcSettingsOverlay.o
+	Object asm/fnd_list.o
+	Object asm/fnd_heapcommon.o
+	Object asm/fnd_expheap.o
+	Object asm/fnd_frameheap.o
+	Object asm/g2d_g2d_Load.o
+	Object asm/g2d_g2d_Font.o
+	Object asm/g2d_g2d_CharCanvas.o
+	Object asm/g2d_g2d_TextCanvas.o
+	Object asm/g2d_g2d_NFT_load.o
+	Object asm/g2d_g2di_BitReader.o
+	Object asm/overlay_02_frag_Nnsi_G2dSplitCharUtf16.o
+	Object asm/snd_resource_mgr.o
+	Object asm/snd_player.o
+	Object asm/snd_stream.o
+	Object asm/snd_capture.o
+	Object asm/snd_sndarc.o
+	Object asm/snd_heap.o
+	Object asm/snd_sndarc_loader.o
+	Object asm/snd_sndarc_player.o
+	Object asm/snd_sndarc_stream.o
+	Object asm/snd_seqdata.o
+	Object asm/snd_fader.o
 	Object asm/overlay_02.o
 }
 Overlay OVY_3

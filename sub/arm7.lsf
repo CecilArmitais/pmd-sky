@@ -9,6 +9,9 @@ Autoload WRAM
 	Address 0x037F8000
 	Object asm/wram.o
 	Object asm/wram.o (.wram)
+	Object asm/ctrdg_ARM7_ctrdg.o
+	Object asm/wram_frag_CTRDGi_CallbackForSetPhi.o
+	Object asm/wm_wmsp_system_wram.o
 }
 
 Autoload MAIN

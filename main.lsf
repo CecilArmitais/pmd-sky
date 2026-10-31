@@ -740,6 +740,9 @@ Overlay OVY_0
 	Object lib/NitroDWC/gs/gt2/src/gt2Auth.o (.text)
 	Object lib/NitroDWC/gs/gt2/src/gt2Buffer.o
 	Object lib/NitroDWC/asm/overlay_00_0230D480.o
+	Object lib/NitroDWC/asm/gs_gt2Connection.o
+	Object lib/NitroDWC/asm/overlay_00_0230D480_frag_gt2CreateSocket.o
+	Object lib/NitroDWC/asm/gs_gt2Main.o
 	Object src/overlay_00_0230E3E8.o
 	Object ovy00_vendor/gt2Main.o
 	Object lib/NitroDWC/gs/gt2/src/gt2Message.o (.text)

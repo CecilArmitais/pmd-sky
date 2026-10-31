@@ -63,8 +63,8 @@ SetFirstObject: ; 0x02329578
 	bx lr
 	arm_func_end SetFirstObject
 
-	arm_func_start Nns_FndAppendListObject
-Nns_FndAppendListObject: ; 0x023295A4
+	arm_func_start NNS_FndAppendListObject
+NNS_FndAppendListObject: ; 0x023295A4
 	stmdb sp!, {r3, lr}
 	ldr r2, [r0]
 	cmp r2, #0
@@ -87,10 +87,10 @@ _023295BC:
 	add r1, r1, #1
 	strh r1, [r0, #8]
 	ldmia sp!, {r3, pc}
-	arm_func_end Nns_FndAppendListObject
+	arm_func_end NNS_FndAppendListObject
 
-	arm_func_start Nns_FndPrependListObject
-Nns_FndPrependListObject: ; 0x023295F8
+	arm_func_start NNS_FndPrependListObject
+NNS_FndPrependListObject: ; 0x023295F8
 	stmdb sp!, {r3, lr}
 	ldr r2, [r0]
 	cmp r2, #0
@@ -112,22 +112,22 @@ _02329610:
 	add r1, r1, #1
 	strh r1, [r0, #8]
 	ldmia sp!, {r3, pc}
-	arm_func_end Nns_FndPrependListObject
+	arm_func_end NNS_FndPrependListObject
 
-	arm_func_start Nns_FndInsertListObject
-Nns_FndInsertListObject: ; 0x02329648
+	arm_func_start NNS_FndInsertListObject
+NNS_FndInsertListObject: ; 0x02329648
 	stmdb sp!, {r3, lr}
 	cmp r1, #0
 	bne _02329660
 	mov r1, r2
-	bl Nns_FndAppendListObject
+	bl NNS_FndAppendListObject
 	ldmia sp!, {r3, pc}
 _02329660:
 	ldr r3, [r0]
 	cmp r1, r3
 	bne _02329678
 	mov r1, r2
-	bl Nns_FndPrependListObject
+	bl NNS_FndPrependListObject
 	ldmia sp!, {r3, pc}
 _02329678:
 	ldrh lr, [r0, #0xa]
@@ -143,10 +143,10 @@ _02329678:
 	add r1, r1, #1
 	strh r1, [r0, #8]
 	ldmia sp!, {r3, pc}
-	arm_func_end Nns_FndInsertListObject
+	arm_func_end NNS_FndInsertListObject
 
-	arm_func_start Nns_FndRemoveListObject
-Nns_FndRemoveListObject: ; 0x023296AC
+	arm_func_start NNS_FndRemoveListObject
+NNS_FndRemoveListObject: ; 0x023296AC
 	stmdb sp!, {r3, lr}
 	ldrh ip, [r0, #0xa]
 	ldr r3, [r1, ip]
@@ -171,7 +171,7 @@ Nns_FndRemoveListObject: ; 0x023296AC
 	sub r1, r1, #1
 	strh r1, [r0, #8]
 	ldmia sp!, {r3, pc}
-	arm_func_end Nns_FndRemoveListObject
+	arm_func_end NNS_FndRemoveListObject
 
 	arm_func_start Nns_FndGetNextListObject
 Nns_FndGetNextListObject: ; 0x0232970C
@@ -240,8 +240,8 @@ FindListContainHeap: ; 0x023297A0
 _023297C4: .word ov02_023544C4
 	arm_func_end FindListContainHeap
 
-	arm_func_start Nnsi_FndInitHeapHead
-Nnsi_FndInitHeapHead: ; 0x023297C8
+	arm_func_start NNSi_FndInitHeapHead
+NNSi_FndInitHeapHead: ; 0x023297C8
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	ldrh r0, [sp, #8]
@@ -270,12 +270,12 @@ _02329828:
 	mov r0, r4
 	bl FindListContainHeap
 	mov r1, r4
-	bl Nns_FndAppendListObject
+	bl NNS_FndAppendListObject
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0232983C: .word ov02_023544C0
 _02329840: .word ov02_023544C4
-	arm_func_end Nnsi_FndInitHeapHead
+	arm_func_end NNSi_FndInitHeapHead
 
 	arm_func_start Nnsi_FndFinalizeHeap
 Nnsi_FndFinalizeHeap: ; 0x02329844
@@ -283,7 +283,7 @@ Nnsi_FndFinalizeHeap: ; 0x02329844
 	mov r4, r0
 	bl FindListContainHeap
 	mov r1, r4
-	bl Nns_FndRemoveListObject
+	bl NNS_FndRemoveListObject
 	ldmia sp!, {r4, pc}
 	arm_func_end Nnsi_FndFinalizeHeap
 
@@ -356,7 +356,7 @@ InitExpHeap: ; 0x0232990C
 	str r2, [sp]
 	ldr r1, _02329978 ; =0x45585048
 	add r2, r4, #0x38
-	bl Nnsi_FndInitHeapHead
+	bl NNSi_FndInitHeapHead
 	mov r0, #0
 	strh r0, [r4, #0x34]
 	bic r0, r0, #1
@@ -657,8 +657,8 @@ _02329D0C:
 _02329D50: .word 0x00004652
 	arm_func_end RecycleRegion
 
-	arm_func_start Nns_FndCreateExpHeapEx
-Nns_FndCreateExpHeapEx: ; 0x02329D54
+	arm_func_start NNS_FndCreateExpHeapEx
+NNS_FndCreateExpHeapEx: ; 0x02329D54
 	stmdb sp!, {r3, lr}
 	add r1, r1, r0
 	add r0, r0, #3
@@ -675,18 +675,18 @@ _02329D7C:
 _02329D84:
 	bl InitExpHeap
 	ldmia sp!, {r3, pc}
-	arm_func_end Nns_FndCreateExpHeapEx
+	arm_func_end NNS_FndCreateExpHeapEx
 
-	arm_func_start Nns_FndDestroyExpHeap
-Nns_FndDestroyExpHeap: ; 0x02329D8C
+	arm_func_start NNS_FndDestroyExpHeap
+NNS_FndDestroyExpHeap: ; 0x02329D8C
 	ldr ip, _02329D94 ; =Nnsi_FndFinalizeHeap
 	bx ip
 	.align 2, 0
 _02329D94: .word Nnsi_FndFinalizeHeap
-	arm_func_end Nns_FndDestroyExpHeap
+	arm_func_end NNS_FndDestroyExpHeap
 
-	arm_func_start Nns_FndAllocFromExpHeapEx
-Nns_FndAllocFromExpHeapEx: ; 0x02329D98
+	arm_func_start NNS_FndAllocFromExpHeapEx
+NNS_FndAllocFromExpHeapEx: ; 0x02329D98
 	stmdb sp!, {r3, lr}
 	cmp r1, #0
 	moveq r1, #1
@@ -700,10 +700,10 @@ _02329DBC:
 	rsb r2, r2, #0
 	bl ExpHeap_AllocFromTail
 	ldmia sp!, {r3, pc}
-	arm_func_end Nns_FndAllocFromExpHeapEx
+	arm_func_end NNS_FndAllocFromExpHeapEx
 
-	arm_func_start Nns_FndFreeToExpHeap
-Nns_FndFreeToExpHeap: ; 0x02329DC8
+	arm_func_start NNS_FndFreeToExpHeap
+NNS_FndFreeToExpHeap: ; 0x02329DC8
 	stmdb sp!, {r3, r4, r5, lr}
 	sub sp, sp, #8
 	sub r4, r1, #0x10
@@ -719,7 +719,7 @@ Nns_FndFreeToExpHeap: ; 0x02329DC8
 	bl RecycleRegion
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end Nns_FndFreeToExpHeap
+	arm_func_end NNS_FndFreeToExpHeap
 
 	arm_func_start InitFrameHeap
 InitFrameHeap: ; 0x02329E04
@@ -730,7 +730,7 @@ InitFrameHeap: ; 0x02329E04
 	str r2, [sp]
 	ldr r1, _02329E48 ; =0x46524D48
 	add r2, r4, #0x30
-	bl Nnsi_FndInitHeapHead
+	bl NNSi_FndInitHeapHead
 	ldr r0, [r4, #0x18]
 	mov r1, #0
 	str r0, [r4, #0x24]
@@ -825,8 +825,8 @@ _02329F34:
 	bx lr
 	arm_func_end FrmHeap_FreeTail
 
-	arm_func_start Nns_FndCreateFrmHeapEx
-Nns_FndCreateFrmHeapEx: ; 0x02329F40
+	arm_func_start NNS_FndCreateFrmHeapEx
+NNS_FndCreateFrmHeapEx: ; 0x02329F40
 	stmdb sp!, {r3, lr}
 	add r1, r1, r0
 	add r0, r0, #3
@@ -843,18 +843,18 @@ _02329F68:
 _02329F70:
 	bl InitFrameHeap
 	ldmia sp!, {r3, pc}
-	arm_func_end Nns_FndCreateFrmHeapEx
+	arm_func_end NNS_FndCreateFrmHeapEx
 
-	arm_func_start Nns_FndDestroyFrmHeap
-Nns_FndDestroyFrmHeap: ; 0x02329F78
+	arm_func_start NNS_FndDestroyFrmHeap
+NNS_FndDestroyFrmHeap: ; 0x02329F78
 	ldr ip, _02329F80 ; =Nnsi_FndFinalizeHeap
 	bx ip
 	.align 2, 0
 _02329F80: .word Nnsi_FndFinalizeHeap
-	arm_func_end Nns_FndDestroyFrmHeap
+	arm_func_end NNS_FndDestroyFrmHeap
 
-	arm_func_start Nns_FndAllocFromFrmHeapEx
-Nns_FndAllocFromFrmHeapEx: ; 0x02329F84
+	arm_func_start NNS_FndAllocFromFrmHeapEx
+NNS_FndAllocFromFrmHeapEx: ; 0x02329F84
 	stmdb sp!, {r3, lr}
 	cmp r1, #0
 	moveq r1, #1
@@ -869,7 +869,7 @@ _02329FAC:
 	rsb r2, r2, #0
 	bl FrmHeap_AllocFromTail
 	ldmia sp!, {r3, pc}
-	arm_func_end Nns_FndAllocFromFrmHeapEx
+	arm_func_end NNS_FndAllocFromFrmHeapEx
 
 	arm_func_start Nns_FndFreeToFrmHeap
 Nns_FndFreeToFrmHeap: ; 0x02329FB8
@@ -887,8 +887,8 @@ _02329FD0:
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end Nns_FndFreeToFrmHeap
 
-	arm_func_start Nns_G2dFindBinaryBlock
-Nns_G2dFindBinaryBlock: ; 0x02329FE4
+	arm_func_start NNS_G2dFindBinaryBlock
+NNS_G2dFindBinaryBlock: ; 0x02329FE4
 	ldrh r2, [r0, #0xc]
 	ldrh ip, [r0, #0xe]
 	mov r3, #0
@@ -909,7 +909,7 @@ _02329FFC:
 _0232A024:
 	mov r0, #0
 	bx lr
-	arm_func_end Nns_G2dFindBinaryBlock
+	arm_func_end NNS_G2dFindBinaryBlock
 
 	arm_func_start GetGlyphIndex
 GetGlyphIndex: ; 0x0232A02C
@@ -978,7 +978,7 @@ Nns_G2dFontInitUtf16: ; 0x0232A0F4
 	mov r4, r0
 	mov r0, r1
 	mov r1, r4
-	bl Nnsi_G2dGetUnpackedFont
+	bl NNSi_G2dGetUnpackedFont
 	ldr r0, _0232A114 ; =Nnsi_G2dSplitCharUtf16
 	str r0, [r4, #4]
 	ldmia sp!, {r4, pc}
@@ -986,8 +986,8 @@ Nns_G2dFontInitUtf16: ; 0x0232A0F4
 _0232A114: .word Nnsi_G2dSplitCharUtf16
 	arm_func_end Nns_G2dFontInitUtf16
 
-	arm_func_start Nns_G2dFontFindGlyphIndex
-Nns_G2dFontFindGlyphIndex: ; 0x0232A118
+	arm_func_start NNS_G2dFontFindGlyphIndex
+NNS_G2dFontFindGlyphIndex: ; 0x0232A118
 	stmdb sp!, {r3, lr}
 	ldr r0, [r0]
 	ldr r0, [r0, #0x10]
@@ -1010,10 +1010,10 @@ _0232A154:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0232A15C: .word 0x0000FFFF
-	arm_func_end Nns_G2dFontFindGlyphIndex
+	arm_func_end NNS_G2dFontFindGlyphIndex
 
-	arm_func_start Nns_G2dFontGetCharWidthsFromIndex
-Nns_G2dFontGetCharWidthsFromIndex: ; 0x0232A160
+	arm_func_start NNS_G2dFontGetCharWidthsFromIndex
+NNS_G2dFontGetCharWidthsFromIndex: ; 0x0232A160
 	ldr ip, [r0]
 	ldr r3, [ip, #0xc]
 	cmp r3, #0
@@ -1036,10 +1036,10 @@ _0232A198:
 _0232A1A4:
 	add r0, ip, #4
 	bx lr
-	arm_func_end Nns_G2dFontGetCharWidthsFromIndex
+	arm_func_end NNS_G2dFontGetCharWidthsFromIndex
 
-	arm_func_start Nnsi_G2dFontGetStringWidth
-Nnsi_G2dFontGetStringWidth: ; 0x0232A1AC
+	arm_func_start NNSi_G2dFontGetStringWidth
+NNSi_G2dFontGetStringWidth: ; 0x0232A1AC
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #4
 	mov r8, r0
@@ -1058,13 +1058,13 @@ _0232A1E4:
 	cmp r1, #0xa
 	beq _0232A228
 	mov r0, r8
-	bl Nns_G2dFontFindGlyphIndex
+	bl NNS_G2dFontFindGlyphIndex
 	mov r1, r0
 	cmp r1, sb
 	ldreq r0, [r8]
 	ldreqh r1, [r0, #2]
 	mov r0, r8
-	bl Nns_G2dFontGetCharWidthsFromIndex
+	bl NNS_G2dFontGetCharWidthsFromIndex
 	ldrsb r1, [r0, #2]
 	mov r0, sl
 	add r1, r7, r1
@@ -1087,10 +1087,10 @@ _0232A240:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, pc}
 	.align 2, 0
 _0232A254: .word 0x0000FFFF
-	arm_func_end Nnsi_G2dFontGetStringWidth
+	arm_func_end NNSi_G2dFontGetStringWidth
 
-	arm_func_start Nnsi_G2dFontGetTextHeight
-Nnsi_G2dFontGetTextHeight: ; 0x0232A258
+	arm_func_start NNSi_G2dFontGetTextHeight
+NNSi_G2dFontGetTextHeight: ; 0x0232A258
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0xc
 	add r4, sp, #0
@@ -1122,7 +1122,7 @@ _0232A2B0:
 	sub r0, r0, r4
 	add sp, sp, #0xc
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, pc}
-	arm_func_end Nnsi_G2dFontGetTextHeight
+	arm_func_end NNSi_G2dFontGetTextHeight
 
 	arm_func_start NNSi_G2dFontGetTextRect
 NNSi_G2dFontGetTextRect: ; 0x0232A2CC
@@ -1145,7 +1145,7 @@ _0232A308:
 	mov r0, r7
 	mov r1, r6
 	mov r3, sb
-	bl Nnsi_G2dFontGetStringWidth
+	bl NNSi_G2dFontGetStringWidth
 	ldr r1, [sp]
 	ldr r2, [sp, #0x28]
 	cmp r0, r1
@@ -1408,7 +1408,7 @@ _0232A680:
 	strb r0, [sp, #0x25]
 	mov r0, r5
 	add r1, r1, r2, ror #29
-	bl Nnsi_G2dBitReaderRead
+	bl NNSi_G2dBitReaderRead
 	ldr r6, [sp]
 	mov r0, r6
 	cmp r0, sl
@@ -1416,7 +1416,7 @@ _0232A680:
 _0232A6C4:
 	mov r0, r5
 	mov r1, r8
-	bl Nnsi_G2dBitReaderRead
+	bl NNSi_G2dBitReaderRead
 	cmp r0, #0
 	beq _0232A6E8
 	add r0, r7, r0
@@ -1458,7 +1458,7 @@ _0232A738:
 	add r0, sp, #0x18
 	strb r2, [sp, #0x1c]
 	strb r2, [sp, #0x1d]
-	bl Nnsi_G2dBitReaderRead
+	bl NNSi_G2dBitReaderRead
 	ldr sb, [sp]
 	mov r0, sb
 	cmp r0, sl
@@ -1466,7 +1466,7 @@ _0232A738:
 _0232A778:
 	add r0, sp, #0x18
 	mov r1, r8
-	bl Nnsi_G2dBitReaderRead
+	bl NNSi_G2dBitReaderRead
 	cmp r0, #0
 	beq _0232A7BC
 	add r1, r5, r0
@@ -2065,8 +2065,8 @@ InitCharCanvas: ; 0x0232AFF4
 	bx lr
 	arm_func_end InitCharCanvas
 
-	arm_func_start Nns_G2dCharCanvasDrawChar
-Nns_G2dCharCanvasDrawChar: ; 0x0232B01C
+	arm_func_start NNS_G2dCharCanvasDrawChar
+NNS_G2dCharCanvasDrawChar: ; 0x0232B01C
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x10
 	mov r7, r1
@@ -2075,7 +2075,7 @@ Nns_G2dCharCanvasDrawChar: ; 0x0232B01C
 	mov r0, r7
 	mov r6, r2
 	mov r5, r3
-	bl Nns_G2dFontFindGlyphIndex
+	bl NNS_G2dFontFindGlyphIndex
 	ldr r1, _0232B13C ; =0x0000FFFF
 	mov r4, r0
 	cmp r4, r1
@@ -2083,7 +2083,7 @@ Nns_G2dCharCanvasDrawChar: ; 0x0232B01C
 	ldreqh r4, [r0, #2]
 	mov r0, r7
 	mov r1, r4
-	bl Nns_G2dFontGetCharWidthsFromIndex
+	bl NNS_G2dFontGetCharWidthsFromIndex
 	str r0, [sp, #8]
 	ldr r1, [r7]
 	ldr r2, [r1, #8]
@@ -2147,10 +2147,10 @@ _0232B100:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _0232B13C: .word 0x0000FFFF
-	arm_func_end Nns_G2dCharCanvasDrawChar
+	arm_func_end NNS_G2dCharCanvasDrawChar
 
-	arm_func_start Nns_G2dCharCanvasInitForBG
-Nns_G2dCharCanvasInitForBG: ; 0x0232B140
+	arm_func_start NNS_G2dCharCanvasInitForBG
+NNS_G2dCharCanvasInitForBG: ; 0x0232B140
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr lr, [sp, #0x10]
@@ -2163,10 +2163,10 @@ Nns_G2dCharCanvasInitForBG: ; 0x0232B140
 	ldmia sp!, {pc}
 	.align 2, 0
 _0232B168: .word ov02_0234FBE0
-	arm_func_end Nns_G2dCharCanvasInitForBG
+	arm_func_end NNS_G2dCharCanvasInitForBG
 
-	arm_func_start Nns_G2dCharCanvasInitForObj1D
-Nns_G2dCharCanvasInitForObj1D: ; 0x0232B16C
+	arm_func_start NNS_G2dCharCanvasInitForOBJ1D
+NNS_G2dCharCanvasInitForOBJ1D: ; 0x0232B16C
 	stmdb sp!, {r3, r4, r5, lr}
 	sub sp, sp, #0x10
 	cmp r2, #8
@@ -2202,10 +2202,10 @@ Nns_G2dCharCanvasInitForObj1D: ; 0x0232B16C
 	.align 2, 0
 _0232B1EC: .word ov02_0234FBF8
 _0232B1F0: .word ov02_0234FBEC
-	arm_func_end Nns_G2dCharCanvasInitForObj1D
+	arm_func_end NNS_G2dCharCanvasInitForOBJ1D
 
-	arm_func_start Nns_G2dMapScrToCharText
-Nns_G2dMapScrToCharText: ; 0x0232B1F4
+	arm_func_start NNS_G2dMapScrToCharText
+NNS_G2dMapScrToCharText: ; 0x0232B1F4
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
 	ldr r5, [sp, #0x24]
@@ -2218,7 +2218,7 @@ Nns_G2dMapScrToCharText: ; 0x0232B1F4
 	mov r3, r5
 	add r0, r0, r4, lsl #1
 	stmia sp, {ip, lr}
-	bl Nns_G2dMapScrToChar256x16Pltt
+	bl NNS_G2dMapScrToChar256x16Pltt
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 _0232B230:
@@ -2254,10 +2254,10 @@ _0232B290:
 	blt _0232B24C
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end Nns_G2dMapScrToCharText
+	arm_func_end NNS_G2dMapScrToCharText
 
-	arm_func_start Nns_G2dMapScrToChar256x16Pltt
-Nns_G2dMapScrToChar256x16Pltt: ; 0x0232B2A4
+	arm_func_start NNS_G2dMapScrToChar256x16Pltt
+NNS_G2dMapScrToChar256x16Pltt: ; 0x0232B2A4
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r4, [sp, #0x1c]
 	ldr r8, [sp, #0x18]
@@ -2284,10 +2284,10 @@ _0232B2EC:
 	add r0, r0, r3, lsl #1
 	blt _0232B2C4
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end Nns_G2dMapScrToChar256x16Pltt
+	arm_func_end NNS_G2dMapScrToChar256x16Pltt
 
-	arm_func_start Nnsi_G2dCalcRequiredObj
-Nnsi_G2dCalcRequiredObj: ; 0x0232B300
+	arm_func_start NNSi_G2dCalcRequiredOBJ
+NNSi_G2dCalcRequiredOBJ: ; 0x0232B300
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r3, r0, lsr #3
 	mov r5, r1, lsr #3
@@ -2311,10 +2311,10 @@ Nnsi_G2dCalcRequiredObj: ; 0x0232B300
 	add r0, r4, lr, lsr #2
 	mla r0, r1, r0, ip
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end Nnsi_G2dCalcRequiredObj
+	arm_func_end NNSi_G2dCalcRequiredOBJ
 
-	arm_func_start Nns_G2dArrangeObj1D
-Nns_G2dArrangeObj1D: ; 0x0232B35C
+	arm_func_start NNS_G2dArrangeOBJ1D
+NNS_G2dArrangeOBJ1D: ; 0x0232B35C
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x38
 	mov r7, r0
@@ -2439,7 +2439,7 @@ _0232B4DC:
 	mov r0, r7
 	mov r1, r8
 	str r4, [sp, #0xc]
-	bl Nns_G2dArrangeObj1D
+	bl NNS_G2dArrangeOBJ1D
 	ldr r1, [sp, #0x18]
 	add r7, r7, r0, lsl #3
 	mul r2, r1, r8
@@ -2467,7 +2467,7 @@ _0232B564:
 	ldr r1, [sp, #0x2c]
 	mov r0, r7
 	mov r2, r8
-	bl Nns_G2dArrangeObj1D
+	bl NNS_G2dArrangeOBJ1D
 	ldr r2, [sp, #0x18]
 	ldr r1, [sp, #0x2c]
 	add r7, r7, r0, lsl #3
@@ -2501,7 +2501,7 @@ _0232B5D0:
 	mov r0, r7
 	add r3, r3, r5, lsl #3
 	str r4, [sp, #0xc]
-	bl Nns_G2dArrangeObj1D
+	bl NNS_G2dArrangeOBJ1D
 	ldr r1, [sp, #0x24]
 	add r0, r1, r0
 	str r0, [sp, #0x24]
@@ -2513,10 +2513,10 @@ _0232B63C:
 _0232B648: .word ov02_0234FBF8
 _0232B64C: .word 0xFE00FF00
 _0232B650: .word 0x3FFF3FFF
-	arm_func_end Nns_G2dArrangeObj1D
+	arm_func_end NNS_G2dArrangeOBJ1D
 
-	arm_func_start Nnsi_G2dTextCanvasDrawString
-Nnsi_G2dTextCanvasDrawString: ; 0x0232B654
+	arm_func_start NNSi_G2dTextCanvasDrawString
+NNSi_G2dTextCanvasDrawString: ; 0x0232B654
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x10
 	mov fp, r0
@@ -2544,7 +2544,7 @@ _0232B698:
 	ldr r0, [fp]
 	mov r1, r5
 	mov r3, sb
-	bl Nns_G2dCharCanvasDrawChar
+	bl NNS_G2dCharCanvasDrawChar
 	add r0, r4, r0
 	mla sl, r0, r7, sl
 	mla sb, r0, r8, sb
@@ -2564,10 +2564,10 @@ _0232B6DC:
 	str r1, [r0]
 	add sp, sp, #0x10
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	arm_func_end Nnsi_G2dTextCanvasDrawString
+	arm_func_end NNSi_G2dTextCanvasDrawString
 
-	arm_func_start Nnsi_G2dTextCanvasDrawTextAlign
-Nnsi_G2dTextCanvasDrawTextAlign: ; 0x0232B708
+	arm_func_start NNSi_G2dTextCanvasDrawTextAlign
+NNSi_G2dTextCanvasDrawTextAlign: ; 0x0232B708
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x34
 	mov sl, r0
@@ -2618,7 +2618,7 @@ _0232B7A4:
 	ldr r2, [sp, #0x30]
 	mov r3, #0
 	ldmib sl, {r0, r1}
-	bl Nnsi_G2dFontGetStringWidth
+	bl NNSi_G2dFontGetStringWidth
 	sub r0, fp, r0
 	mla r4, r0, sb, r4
 	mla r5, r0, r8, r5
@@ -2630,7 +2630,7 @@ _0232B7E0:
 	ldr r2, [sp, #0x30]
 	mov r3, #0
 	ldmib sl, {r0, r1}
-	bl Nnsi_G2dFontGetStringWidth
+	bl NNSi_G2dFontGetStringWidth
 	add r0, r0, #1
 	add r0, r0, r0, lsr #31
 	mov r1, r0, asr #1
@@ -2651,7 +2651,7 @@ _0232B818:
 	mov r0, sl
 	strb r3, [sp, #9]
 	ldr r3, [sp, #0x58]
-	bl Nnsi_G2dTextCanvasDrawString
+	bl NNSi_G2dTextCanvasDrawString
 	ldr r0, [sp, #0x20]
 	add r6, r6, r0
 	ldr r0, [sp, #0x1c]
@@ -2661,10 +2661,10 @@ _0232B818:
 	bne _0232B7A4
 	add sp, sp, #0x34
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	arm_func_end Nnsi_G2dTextCanvasDrawTextAlign
+	arm_func_end NNSi_G2dTextCanvasDrawTextAlign
 
-	arm_func_start Nnsi_G2dTextCanvasDrawText
-Nnsi_G2dTextCanvasDrawText: ; 0x0232B870
+	arm_func_start NNSi_G2dTextCanvasDrawText
+NNSi_G2dTextCanvasDrawText: ; 0x0232B870
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x28
 	ldr r4, [sp, #0x44]
@@ -2739,13 +2739,13 @@ _0232B958:
 	mov r1, r7
 	mov r2, r6
 	strb r4, [sp, #0xd]
-	bl Nnsi_G2dTextCanvasDrawTextAlign
+	bl NNSi_G2dTextCanvasDrawTextAlign
 	add sp, sp, #0x28
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end Nnsi_G2dTextCanvasDrawText
+	arm_func_end NNSi_G2dTextCanvasDrawText
 
-	arm_func_start Nnsi_G2dTextCanvasDrawTextRect
-Nnsi_G2dTextCanvasDrawTextRect: ; 0x0232B994
+	arm_func_start NNSi_G2dTextCanvasDrawTextRect
+NNSi_G2dTextCanvasDrawTextRect: ; 0x0232B994
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x10
 	ldr ip, [sp, #0x30]
@@ -2758,7 +2758,7 @@ Nnsi_G2dTextCanvasDrawTextRect: ; 0x0232B994
 	ldr r0, [r7, #4]
 	ldr r1, [r7, #0xc]
 	ldr r2, [sp, #0x34]
-	bl Nnsi_G2dFontGetTextHeight
+	bl NNSi_G2dFontGetTextHeight
 	ldrsb r2, [sp, #0x39]
 	ldr r3, [sp, #0x28]
 	ldrsb r1, [sp, #0x38]
@@ -2773,7 +2773,7 @@ _0232B9E8:
 	ldr r0, [r7, #4]
 	ldr r1, [r7, #0xc]
 	ldr r2, [sp, #0x34]
-	bl Nnsi_G2dFontGetTextHeight
+	bl NNSi_G2dFontGetTextHeight
 	ldr r1, [sp, #0x28]
 	add r0, r0, #1
 	ldrsb r3, [sp, #0x39]
@@ -2801,13 +2801,13 @@ _0232BA30:
 	mov r2, r5
 	mov r3, r4
 	strb ip, [sp, #0xd]
-	bl Nnsi_G2dTextCanvasDrawTextAlign
+	bl NNSi_G2dTextCanvasDrawTextAlign
 	add sp, sp, #0x10
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end Nnsi_G2dTextCanvasDrawTextRect
+	arm_func_end NNSi_G2dTextCanvasDrawTextRect
 
-	arm_func_start Nnsi_G2dGetUnpackedFont
-Nnsi_G2dGetUnpackedFont: ; 0x0232BA74
+	arm_func_start NNSi_G2dGetUnpackedFont
+NNSi_G2dGetUnpackedFont: ; 0x0232BA74
 	stmdb sp!, {r4, r5, r6, lr}
 	movs r6, r0
 	mov r5, r1
@@ -2886,10 +2886,10 @@ _0232BB6C:
 	mov r4, #1
 _0232BB70:
 	mov r0, r6
-	bl Nnsi_G2dUnpackNft
+	bl NNSi_G2dUnpackNFT
 	ldr r1, _0232BBC4 ; =0x46494E46
 	mov r0, r6
-	bl Nns_G2dFindBinaryBlock
+	bl NNS_G2dFindBinaryBlock
 	cmp r0, #0
 	moveq r0, #0
 	streq r0, [r5]
@@ -2909,10 +2909,10 @@ _0232BBB4:
 _0232BBBC: .word 0x4E465452
 _0232BBC0: .word 0x00000101
 _0232BBC4: .word 0x46494E46
-	arm_func_end Nnsi_G2dGetUnpackedFont
+	arm_func_end NNSi_G2dGetUnpackedFont
 
-	arm_func_start Nnsi_G2dUnpackNft
-Nnsi_G2dUnpackNft: ; 0x0232BBC8
+	arm_func_start NNSi_G2dUnpackNFT
+NNSi_G2dUnpackNFT: ; 0x0232BBC8
 	stmdb sp!, {r4, r5, r6, lr}
 	ldrh r1, [r0, #0xc]
 	ldrh r3, [r0, #0xe]
@@ -2975,10 +2975,10 @@ _0232BC94: .word 0x46494E46
 _0232BC98: .word 0x43574448
 _0232BC9C: .word 0x434D4150
 _0232BCA0: .word 0x43474C50
-	arm_func_end Nnsi_G2dUnpackNft
+	arm_func_end NNSi_G2dUnpackNFT
 
-	arm_func_start Nnsi_G2dBitReaderRead
-Nnsi_G2dBitReaderRead: ; 0x0232BCA4
+	arm_func_start NNSi_G2dBitReaderRead
+NNSi_G2dBitReaderRead: ; 0x0232BCA4
 	stmdb sp!, {r4, r5, r6, lr}
 	ldrsb r3, [r0, #4]
 	ldrb r4, [r0, #5]
@@ -2997,14 +2997,14 @@ Nnsi_G2dBitReaderRead: ; 0x0232BCA4
 	mov r2, #8
 	strb r3, [r0, #5]
 	strb r2, [r0, #4]
-	bl Nnsi_G2dBitReaderRead
+	bl NNSi_G2dBitReaderRead
 	orr r2, r0, r4, lsl r6
 _0232BCF4:
 	rsb r0, r5, #8
 	mov r1, #0xff
 	and r0, r2, r1, asr r0
 	ldmia sp!, {r4, r5, r6, pc}
-	arm_func_end Nnsi_G2dBitReaderRead
+	arm_func_end NNSi_G2dBitReaderRead
 
 	arm_func_start Nnsi_G2dSplitCharUtf16
 Nnsi_G2dSplitCharUtf16: ; 0x0232BD04
@@ -3015,8 +3015,8 @@ Nnsi_G2dSplitCharUtf16: ; 0x0232BD04
 	bx lr
 	arm_func_end Nnsi_G2dSplitCharUtf16
 
-	arm_func_start Nns_SndInit
-Nns_SndInit: ; 0x0232BD18
+	arm_func_start NNS_SndInit
+NNS_SndInit: ; 0x0232BD18
 	stmdb sp!, {r3, lr}
 	ldr r0, _0232BD8C ; =ov02_023544E0
 	ldr r1, [r0, #0xc]
@@ -3039,7 +3039,7 @@ Nns_SndInit: ; 0x0232BD18
 	bl PM_AppendPostSleepCallback
 	bl Nnsi_SndInitResourceMgr
 	bl Nnsi_SndCaptureInit
-	bl Nnsi_SndPlayerInit
+	bl NNSi_SndPlayerInit
 	ldr r0, _0232BD8C ; =ov02_023544E0
 	mvn r1, #0
 	strb r1, [r0]
@@ -3052,10 +3052,10 @@ _0232BD90: .word BeginSleep
 _0232BD94: .word EndSleep
 _0232BD98: .word ov02_023544F0
 _0232BD9C: .word ov02_023544FC
-	arm_func_end Nns_SndInit
+	arm_func_end NNS_SndInit
 
-	arm_func_start Nns_SndMain
-Nns_SndMain: ; 0x0232BDA0
+	arm_func_start NNS_SndMain
+NNS_SndMain: ; 0x0232BDA0
 	stmdb sp!, {r4, lr}
 	mov r4, #0
 _0232BDA8:
@@ -3063,18 +3063,18 @@ _0232BDA8:
 	bl SND_RecvCommandReply
 	cmp r0, #0
 	bne _0232BDA8
-	bl Nnsi_SndPlayerMain
-	bl Nnsi_SndCaptureMain
-	bl Nnsi_SndArcStrmMain
+	bl NNSi_SndPlayerMain
+	bl NNSi_SndCaptureMain
+	bl NNSi_SndArcStrmMain
 	mov r0, #0
 	bl SND_FlushCommand
 	ldmia sp!, {r4, pc}
-	arm_func_end Nns_SndMain
+	arm_func_end NNS_SndMain
 
 	arm_func_start BeginSleep
 BeginSleep: ; 0x0232BDD0
 	stmdb sp!, {r4, lr}
-	bl Nnsi_SndCaptureBeginSleep
+	bl NNSi_SndCaptureBeginSleep
 	mov r0, #0
 	mov r1, r0
 	mov r2, r0
@@ -3091,14 +3091,14 @@ BeginSleep: ; 0x0232BDD0
 
 	arm_func_start EndSleep
 EndSleep: ; 0x0232BE08
-	ldr ip, _0232BE10 ; =Nnsi_SndCaptureEndSleep
+	ldr ip, _0232BE10 ; =NNSi_SndCaptureEndSleep
 	bx ip
 	.align 2, 0
-_0232BE10: .word Nnsi_SndCaptureEndSleep
+_0232BE10: .word NNSi_SndCaptureEndSleep
 	arm_func_end EndSleep
 
-	arm_func_start Nns_SndUnlockChannel
-Nns_SndUnlockChannel: ; 0x0232BE14
+	arm_func_start NNS_SndUnlockChannel
+NNS_SndUnlockChannel: ; 0x0232BE14
 	stmdb sp!, {r4, lr}
 	movs r4, r0
 	ldmeqia sp!, {r4, pc}
@@ -3112,7 +3112,7 @@ Nns_SndUnlockChannel: ; 0x0232BE14
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0232BE40: .word ov02_023568E0
-	arm_func_end Nns_SndUnlockChannel
+	arm_func_end NNS_SndUnlockChannel
 
 	arm_func_start Nns_SndUnlockCapture
 Nns_SndUnlockCapture: ; 0x0232BE44
@@ -3175,8 +3175,8 @@ Nns_SndPlayerSetAllocatableChannel: ; 0x0232BEBC
 _0232BED0: .word ov02_02356D60
 	arm_func_end Nns_SndPlayerSetAllocatableChannel
 
-	arm_func_start Nns_SndPlayerCreateHeap
-Nns_SndPlayerCreateHeap: ; 0x0232BED4
+	arm_func_start NNS_SndPlayerCreateHeap
+NNS_SndPlayerCreateHeap: ; 0x0232BED4
 	stmdb sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	mov r5, r2
@@ -3186,7 +3186,7 @@ Nns_SndPlayerCreateHeap: ; 0x0232BED4
 	ldr r2, _0232BF60 ; =PlayerHeapDisposeCallback
 	add r1, r5, #0x14
 	str r3, [sp]
-	bl Nns_SndHeapAlloc
+	bl NNS_SndHeapAlloc
 	movs r4, r0
 	addeq sp, sp, #4
 	moveq r0, #0
@@ -3197,7 +3197,7 @@ Nns_SndPlayerCreateHeap: ; 0x0232BED4
 	mov r1, r5
 	add r0, r4, #0x14
 	str r2, [r4, #8]
-	bl Nns_SndHeapCreate
+	bl NNS_SndHeapCreate
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
@@ -3208,22 +3208,22 @@ Nns_SndPlayerCreateHeap: ; 0x0232BED4
 	str r0, [r4, #8]
 	mov r1, r4
 	add r0, r2, #0xc
-	bl Nns_FndAppendListObject
+	bl NNS_FndAppendListObject
 	mov r0, #1
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, r5, r6, pc}
 	.align 2, 0
 _0232BF60: .word PlayerHeapDisposeCallback
 _0232BF64: .word ov02_02356D44
-	arm_func_end Nns_SndPlayerCreateHeap
+	arm_func_end NNS_SndPlayerCreateHeap
 
 	arm_func_start Nns_SndPlayerStopSeq
 Nns_SndPlayerStopSeq: ; 0x0232BF68
-	ldr ip, _0232BF74 ; =Nnsi_SndPlayerStopSeq
+	ldr ip, _0232BF74 ; =NNSi_SndPlayerStopSeq
 	ldr r0, [r0]
 	bx ip
 	.align 2, 0
-_0232BF74: .word Nnsi_SndPlayerStopSeq
+_0232BF74: .word NNSi_SndPlayerStopSeq
 	arm_func_end Nns_SndPlayerStopSeq
 
 	arm_func_start Nns_SndHandleInit
@@ -3302,8 +3302,8 @@ Nns_SndPlayerSetSeqArcNo: ; 0x0232C00C
 	bx lr
 	arm_func_end Nns_SndPlayerSetSeqArcNo
 
-	arm_func_start Nnsi_SndPlayerInit
-Nnsi_SndPlayerInit: ; 0x0232C038
+	arm_func_start NNSi_SndPlayerInit
+NNSi_SndPlayerInit: ; 0x0232C038
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
 	ldr r0, _0232C0DC ; =ov02_023568F8
 	mov r1, #0x14
@@ -3320,7 +3320,7 @@ _0232C064:
 	mov r0, r4
 	mov r1, r7
 	strb r6, [r7, #0x3c]
-	bl Nns_FndAppendListObject
+	bl NNS_FndAppendListObject
 	add r6, r6, #1
 	cmp r6, #0x10
 	add r7, r7, #0x44
@@ -3352,10 +3352,10 @@ _0232C0DC: .word ov02_023568F8
 _0232C0E0: .word ov02_023568EC
 _0232C0E4: .word ov02_02356904
 _0232C0E8: .word ov02_02356D44
-	arm_func_end Nnsi_SndPlayerInit
+	arm_func_end NNSi_SndPlayerInit
 
-	arm_func_start Nnsi_SndPlayerMain
-Nnsi_SndPlayerMain: ; 0x0232C0EC
+	arm_func_start NNSi_SndPlayerMain
+NNSi_SndPlayerMain: ; 0x0232C0EC
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	bl SND_GetPlayerStatus
 	mov fp, r0
@@ -3405,7 +3405,7 @@ _0232C170:
 	add r0, r6, #0x1c
 	ldrsh r8, [r5, r2]
 	ldrsh sb, [r5, r1]
-	bl Nnsi_SndFaderGet
+	bl NNSi_SndFaderGet
 	mov r0, r0, asr #8
 	mov r0, r0, lsl #1
 	add r1, sb, r8
@@ -3450,13 +3450,13 @@ _0232C234:
 	bne _0232C118
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-	arm_func_end Nnsi_SndPlayerMain
+	arm_func_end NNSi_SndPlayerMain
 _0232C244: .word ov02_023568F8
 _0232C248: .word _020AE224
 _0232C24C: .word 0x00007FFF
 
-	arm_func_start Nnsi_SndPlayerAllocSeqPlayer
-Nnsi_SndPlayerAllocSeqPlayer: ; 0x0232C250
+	arm_func_start NNSi_SndPlayerAllocSeqPlayer
+NNSi_SndPlayerAllocSeqPlayer: ; 0x0232C250
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	ldr ip, _0232C2E4 ; =ov02_02356D44
 	mov r3, #0x24
@@ -3498,18 +3498,18 @@ _0232C2B4:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
 _0232C2E4: .word ov02_02356D44
-	arm_func_end Nnsi_SndPlayerAllocSeqPlayer
+	arm_func_end NNSi_SndPlayerAllocSeqPlayer
 
-	arm_func_start Nnsi_SndPlayerFreeSeqPlayer__0232CB14
-Nnsi_SndPlayerFreeSeqPlayer__0232CB14: ; 0x0232C2E8
+	arm_func_start NNSi_SndPlayerFreeSeqPlayer__0232CB14
+NNSi_SndPlayerFreeSeqPlayer__0232CB14: ; 0x0232C2E8
 	ldr ip, _0232C2F0 ; =ShutdownPlayer__0232CD9C
 	bx ip
 	.align 2, 0
 _0232C2F0: .word ShutdownPlayer__0232CD9C
-	arm_func_end Nnsi_SndPlayerFreeSeqPlayer__0232CB14
+	arm_func_end NNSi_SndPlayerFreeSeqPlayer__0232CB14
 
-	arm_func_start Nnsi_SndPlayerStartSeq
-Nnsi_SndPlayerStartSeq: ; 0x0232C2F4
+	arm_func_start NNSi_SndPlayerStartSeq
+NNSi_SndPlayerStartSeq: ; 0x0232C2F4
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	ldrb r0, [r5, #0x3c]
@@ -3532,10 +3532,10 @@ _0232C320:
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0232C340: .word 0x0000FFFF
-	arm_func_end Nnsi_SndPlayerStartSeq
+	arm_func_end NNSi_SndPlayerStartSeq
 
-	arm_func_start Nnsi_SndPlayerStopSeq
-Nnsi_SndPlayerStopSeq: ; 0x0232C344
+	arm_func_start NNSi_SndPlayerStopSeq
+NNSi_SndPlayerStopSeq: ; 0x0232C344
 	stmdb sp!, {r4, lr}
 	movs r4, r0
 	mov r2, r1
@@ -3556,10 +3556,10 @@ _0232C36C:
 	mov r0, #2
 	strb r0, [r4, #0x2c]
 	ldmia sp!, {r4, pc}
-	arm_func_end Nnsi_SndPlayerStopSeq
+	arm_func_end NNSi_SndPlayerStopSeq
 
-	arm_func_start Nnsi_SndPlayerAllocHeap
-Nnsi_SndPlayerAllocHeap: ; 0x0232C390
+	arm_func_start NNSi_SndPlayerAllocHeap
+NNSi_SndPlayerAllocHeap: ; 0x0232C390
 	stmdb sp!, {r4, r5, r6, lr}
 	ldr r3, _0232C3E0 ; =ov02_02356D44
 	mov r2, #0x24
@@ -3573,16 +3573,16 @@ Nnsi_SndPlayerAllocHeap: ; 0x0232C390
 	ldmeqia sp!, {r4, r5, r6, pc}
 	mov r1, r4
 	add r0, r5, #0xc
-	bl Nns_FndRemoveListObject
+	bl NNS_FndRemoveListObject
 	str r6, [r4, #0xc]
 	str r4, [r6, #8]
 	ldr r0, [r4, #8]
-	bl Nns_SndHeapClear
+	bl NNS_SndHeapClear
 	ldr r0, [r4, #8]
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
 _0232C3E0: .word ov02_02356D44
-	arm_func_end Nnsi_SndPlayerAllocHeap
+	arm_func_end NNSi_SndPlayerAllocHeap
 
 	arm_func_start InitPlayer
 InitPlayer: ; 0x0232C3E4
@@ -3627,7 +3627,7 @@ _0232C448:
 _0232C468:
 	mov r0, r5
 	mov r2, r4
-	bl Nns_FndInsertListObject
+	bl NNS_FndInsertListObject
 	str r5, [r4, #4]
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end InsertPlayerList
@@ -3654,7 +3654,7 @@ _0232C49C:
 _0232C4BC:
 	ldr r0, _0232C4CC ; =ov02_023568F8
 	mov r2, r5
-	bl Nns_FndInsertListObject
+	bl NNS_FndInsertListObject
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0232C4CC: .word ov02_023568F8
@@ -3701,7 +3701,7 @@ AllocSeqPlayer: ; 0x0232C508
 _0232C548:
 	ldr r0, _0232C568 ; =ov02_023568EC
 	mov r1, r4
-	bl Nns_FndRemoveListObject
+	bl NNS_FndRemoveListObject
 	mov r0, r4
 	strb r5, [r4, #0x3d]
 	bl InsertPrioList
@@ -3724,14 +3724,14 @@ ShutdownPlayer__0232CD9C: ; 0x0232C570
 	ldr r5, [r4, #4]
 	mov r1, r4
 	mov r0, r5
-	bl Nns_FndRemoveListObject
+	bl NNS_FndRemoveListObject
 	mov r0, #0
 	str r0, [r4, #4]
 	ldr r1, [r4, #8]
 	cmp r1, #0
 	beq _0232C5C8
 	add r0, r5, #0xc
-	bl Nns_FndAppendListObject
+	bl NNS_FndAppendListObject
 	ldr r0, [r4, #8]
 	mov r1, #0
 	str r1, [r0, #0xc]
@@ -3739,10 +3739,10 @@ ShutdownPlayer__0232CD9C: ; 0x0232C570
 _0232C5C8:
 	ldr r0, _0232C5EC ; =ov02_023568F8
 	mov r1, r4
-	bl Nns_FndRemoveListObject
+	bl NNS_FndRemoveListObject
 	ldr r0, _0232C5F0 ; =ov02_023568EC
 	mov r1, r4
-	bl Nns_FndAppendListObject
+	bl NNS_FndAppendListObject
 	mov r0, #0
 	strb r0, [r4, #0x2c]
 	ldmia sp!, {r3, r4, r5, pc}
@@ -3758,7 +3758,7 @@ PlayerHeapDisposeCallback: ; 0x0232C5F4
 	ldr r0, [r4, #8]
 	cmp r0, #0
 	ldmeqia sp!, {r4, pc}
-	bl Nns_SndHeapDestroy
+	bl NNS_SndHeapDestroy
 	ldr r1, [r4, #0xc]
 	cmp r1, #0
 	movne r0, #0
@@ -3770,7 +3770,7 @@ PlayerHeapDisposeCallback: ; 0x0232C5F4
 	mla r0, r1, r0, r2
 	mov r1, r4
 	add r0, r0, #0xc
-	bl Nns_FndRemoveListObject
+	bl NNS_FndRemoveListObject
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0232C640: .word ov02_02356D44
@@ -3786,13 +3786,13 @@ SetPlayerPriority: ; 0x0232C644
 	beq _0232C670
 	mov r0, r4
 	mov r1, r6
-	bl Nns_FndRemoveListObject
+	bl NNS_FndRemoveListObject
 	mov r0, #0
 	str r0, [r6, #4]
 _0232C670:
 	ldr r0, _0232C6A0 ; =ov02_023568F8
 	mov r1, r6
-	bl Nns_FndRemoveListObject
+	bl NNS_FndRemoveListObject
 	strb r5, [r6, #0x3d]
 	cmp r4, #0
 	beq _0232C694
@@ -3814,15 +3814,15 @@ Nns_SndStrmFreeChannel: ; 0x0232C6A4
 	ldr r0, [r4, #0x44]
 	cmp r0, #0
 	ldmeqia sp!, {r4, pc}
-	bl Nns_SndUnlockChannel
+	bl NNS_SndUnlockChannel
 	mov r0, #0
 	str r0, [r4, #0x44]
 	str r0, [r4, #0x48]
 	ldmia sp!, {r4, pc}
 	arm_func_end Nns_SndStrmFreeChannel
 
-	arm_func_start Nns_SndStrmStart
-Nns_SndStrmStart: ; 0x0232C6CC
+	arm_func_start NNS_SndStrmStart
+NNS_SndStrmStart: ; 0x0232C6CC
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x40]
@@ -3844,10 +3844,10 @@ Nns_SndStrmStart: ; 0x0232C6CC
 	orr r0, r0, #2
 	str r0, [r4, #0x24]
 	ldmia sp!, {r4, pc}
-	arm_func_end Nns_SndStrmStart
+	arm_func_end NNS_SndStrmStart
 
-	arm_func_start Nns_SndStrmStop
-Nns_SndStrmStop: ; 0x0232C720
+	arm_func_start NNS_SndStrmStop
+NNS_SndStrmStop: ; 0x0232C720
 	stmdb sp!, {r3, lr}
 	ldr r1, [r0, #0x24]
 	mov r1, r1, lsl #0x1f
@@ -3855,10 +3855,10 @@ Nns_SndStrmStop: ; 0x0232C720
 	ldmeqia sp!, {r3, pc}
 	bl ForceStopStrm
 	ldmia sp!, {r3, pc}
-	arm_func_end Nns_SndStrmStop
+	arm_func_end NNS_SndStrmStop
 
-	arm_func_start Nns_SndStrmSetVolume
-Nns_SndStrmSetVolume: ; 0x0232C73C
+	arm_func_start NNS_SndStrmSetVolume
+NNS_SndStrmSetVolume: ; 0x0232C73C
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	mov r7, r0
 	str r1, [r7, #0x3c]
@@ -3888,7 +3888,7 @@ _0232C760:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _0232C7A4: .word ov02_02357214
-	arm_func_end Nns_SndStrmSetVolume
+	arm_func_end NNS_SndStrmSetVolume
 
 	arm_func_start ForceStopStrm
 ForceStopStrm: ; 0x0232C7A8
@@ -3932,7 +3932,7 @@ ShutdownStrm: ; 0x0232C81C
 	bl Nns_SndFreeAlarm
 	ldr r0, _0232C848 ; =ov02_023571C8
 	mov r1, r4
-	bl Nns_FndRemoveListObject
+	bl NNS_FndRemoveListObject
 	ldr r0, [r4, #0x24]
 	bic r0, r0, #1
 	str r0, [r4, #0x24]
@@ -3952,8 +3952,8 @@ Nnsi_SndCaptureInit: ; 0x0232C84C
 _0232C860: .word ov02_02357294
 	arm_func_end Nnsi_SndCaptureInit
 
-	arm_func_start Nnsi_SndCaptureMain
-Nnsi_SndCaptureMain: ; 0x0232C864
+	arm_func_start NNSi_SndCaptureMain
+NNSi_SndCaptureMain: ; 0x0232C864
 	stmdb sp!, {r3, r4, r5, lr}
 	ldr r0, _0232C8E4 ; =ov02_02357294
 	ldr r4, _0232C8E8 ; =ov02_023572DC
@@ -3972,11 +3972,11 @@ Nnsi_SndCaptureMain: ; 0x0232C864
 	bl Nnsi_SndFaderIsFinished
 	cmp r0, #0
 	beq _0232C8B4
-	bl Nnsi_SndCaptureStop
+	bl NNSi_SndCaptureStop
 	ldmia sp!, {r3, r4, r5, pc}
 _0232C8B4:
 	add r0, r4, #0x3c
-	bl Nnsi_SndFaderGet
+	bl NNSi_SndFaderGet
 	ldr r1, [r4, #0x50]
 	mov r5, r0, asr #8
 	cmp r5, r1
@@ -3990,10 +3990,10 @@ _0232C8B4:
 	.align 2, 0
 _0232C8E4: .word ov02_02357294
 _0232C8E8: .word ov02_023572DC
-	arm_func_end Nnsi_SndCaptureMain
+	arm_func_end NNSi_SndCaptureMain
 
-	arm_func_start Nnsi_SndCaptureStop
-Nnsi_SndCaptureStop: ; 0x0232C8EC
+	arm_func_start NNSi_SndCaptureStop
+NNSi_SndCaptureStop: ; 0x0232C8EC
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r0, _0232C9D0 ; =ov02_02357294
 	ldr r4, _0232C9D4 ; =ov02_023572DC
@@ -4038,7 +4038,7 @@ _0232C984:
 	ldr r0, [r4, #0x20]
 	cmp r0, #0
 	beq _0232C994
-	bl Nns_SndUnlockChannel
+	bl NNS_SndUnlockChannel
 _0232C994:
 	cmp r7, #0
 	beq _0232C9A4
@@ -4061,10 +4061,10 @@ _0232C9C4:
 _0232C9D0: .word ov02_02357294
 _0232C9D4: .word ov02_023572DC
 _0232C9D8: .word ov02_0235729C
-	arm_func_end Nnsi_SndCaptureStop
+	arm_func_end NNSi_SndCaptureStop
 
-	arm_func_start Nnsi_SndCaptureBeginSleep
-Nnsi_SndCaptureBeginSleep: ; 0x0232C9DC
+	arm_func_start NNSi_SndCaptureBeginSleep
+NNSi_SndCaptureBeginSleep: ; 0x0232C9DC
 	stmdb sp!, {r4, lr}
 	ldr r0, _0232CA34 ; =ov02_02357294
 	ldr r3, _0232CA38 ; =ov02_023572DC
@@ -4090,10 +4090,10 @@ Nnsi_SndCaptureBeginSleep: ; 0x0232C9DC
 	.align 2, 0
 _0232CA34: .word ov02_02357294
 _0232CA38: .word ov02_023572DC
-	arm_func_end Nnsi_SndCaptureBeginSleep
+	arm_func_end NNSi_SndCaptureBeginSleep
 
-	arm_func_start Nnsi_SndCaptureEndSleep
-Nnsi_SndCaptureEndSleep: ; 0x0232CA3C
+	arm_func_start NNSi_SndCaptureEndSleep
+NNSi_SndCaptureEndSleep: ; 0x0232CA3C
 	stmdb sp!, {r4, lr}
 	ldr r0, _0232CAB8 ; =ov02_02357294
 	ldr r4, _0232CABC ; =ov02_023572DC
@@ -4128,10 +4128,10 @@ Nnsi_SndCaptureEndSleep: ; 0x0232CA3C
 	.align 2, 0
 _0232CAB8: .word ov02_02357294
 _0232CABC: .word ov02_023572DC
-	arm_func_end Nnsi_SndCaptureEndSleep
+	arm_func_end NNSi_SndCaptureEndSleep
 
-	arm_func_start Nns_SndArcInitOnMemory
-Nns_SndArcInitOnMemory: ; 0x0232CAC0
+	arm_func_start NNS_SndArcInitOnMemory
+NNS_SndArcInitOnMemory: ; 0x0232CAC0
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
@@ -4184,7 +4184,7 @@ _0232CB6C:
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0232CB80: .word ov02_02357890
-	arm_func_end Nns_SndArcInitOnMemory
+	arm_func_end NNS_SndArcInitOnMemory
 
 	arm_func_start Nns_SndArcSetCurrent
 Nns_SndArcSetCurrent: ; 0x0232CB84
@@ -4206,8 +4206,8 @@ Nns_SndArcGetCurrent: ; 0x0232CB9C
 _0232CBA8: .word ov02_02357890
 	arm_func_end Nns_SndArcGetCurrent
 
-	arm_func_start Nns_SndArcGetSeqArcInfo
-Nns_SndArcGetSeqArcInfo: ; 0x0232CBAC
+	arm_func_start NNS_SndArcGetSeqArcInfo
+NNS_SndArcGetSeqArcInfo: ; 0x0232CBAC
 	ldr r1, _0232CC0C ; =ov02_02357890
 	ldr r3, [r1]
 	ldr r2, [r3, #0x8c]
@@ -4234,10 +4234,10 @@ Nns_SndArcGetSeqArcInfo: ; 0x0232CBAC
 	bx lr
 	.align 2, 0
 _0232CC0C: .word ov02_02357890
-	arm_func_end Nns_SndArcGetSeqArcInfo
+	arm_func_end NNS_SndArcGetSeqArcInfo
 
-	arm_func_start Nns_SndArcGetBankInfo
-Nns_SndArcGetBankInfo: ; 0x0232CC10
+	arm_func_start NNS_SndArcGetBankInfo
+NNS_SndArcGetBankInfo: ; 0x0232CC10
 	ldr r1, _0232CC70 ; =ov02_02357890
 	ldr r3, [r1]
 	ldr r2, [r3, #0x8c]
@@ -4264,10 +4264,10 @@ Nns_SndArcGetBankInfo: ; 0x0232CC10
 	bx lr
 	.align 2, 0
 _0232CC70: .word ov02_02357890
-	arm_func_end Nns_SndArcGetBankInfo
+	arm_func_end NNS_SndArcGetBankInfo
 
-	arm_func_start Nns_SndArcGetWaveArcInfo
-Nns_SndArcGetWaveArcInfo: ; 0x0232CC74
+	arm_func_start NNS_SndArcGetWaveArcInfo
+NNS_SndArcGetWaveArcInfo: ; 0x0232CC74
 	ldr r1, _0232CCD4 ; =ov02_02357890
 	ldr r3, [r1]
 	ldr r2, [r3, #0x8c]
@@ -4294,10 +4294,10 @@ Nns_SndArcGetWaveArcInfo: ; 0x0232CC74
 	bx lr
 	.align 2, 0
 _0232CCD4: .word ov02_02357890
-	arm_func_end Nns_SndArcGetWaveArcInfo
+	arm_func_end NNS_SndArcGetWaveArcInfo
 
-	arm_func_start Nns_SndArcGetPlayerInfo
-Nns_SndArcGetPlayerInfo: ; 0x0232CCD8
+	arm_func_start NNS_SndArcGetPlayerInfo
+NNS_SndArcGetPlayerInfo: ; 0x0232CCD8
 	ldr r1, _0232CD38 ; =ov02_02357890
 	ldr r3, [r1]
 	ldr r2, [r3, #0x8c]
@@ -4324,7 +4324,7 @@ Nns_SndArcGetPlayerInfo: ; 0x0232CCD8
 	bx lr
 	.align 2, 0
 _0232CD38: .word ov02_02357890
-	arm_func_end Nns_SndArcGetPlayerInfo
+	arm_func_end NNS_SndArcGetPlayerInfo
 
 	arm_func_start Nns_SndArcGetFileSize
 Nns_SndArcGetFileSize: ; 0x0232CD3C
@@ -4341,8 +4341,8 @@ Nns_SndArcGetFileSize: ; 0x0232CD3C
 _0232CD60: .word ov02_02357890
 	arm_func_end Nns_SndArcGetFileSize
 
-	arm_func_start Nns_SndArcReadFile
-Nns_SndArcReadFile: ; 0x0232CD64
+	arm_func_start NNS_SndArcReadFile
+NNS_SndArcReadFile: ; 0x0232CD64
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r4, _0232CE28 ; =ov02_02357890
 	mov sb, r2
@@ -4396,7 +4396,7 @@ _0232CE20:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
 _0232CE28: .word ov02_02357890
-	arm_func_end Nns_SndArcReadFile
+	arm_func_end NNS_SndArcReadFile
 
 	arm_func_start Nns_SndArcGetFileAddress
 Nns_SndArcGetFileAddress: ; 0x0232CE2C
@@ -4425,8 +4425,8 @@ Nns_SndArcSetFileAddress: ; 0x0232CE54
 _0232CE6C: .word ov02_02357890
 	arm_func_end Nns_SndArcSetFileAddress
 
-	arm_func_start Nns_SndHeapCreate
-Nns_SndHeapCreate: ; 0x0232CE70
+	arm_func_start NNS_SndHeapCreate
+NNS_SndHeapCreate: ; 0x0232CE70
 	stmdb sp!, {r3, r4, r5, lr}
 	add r2, r0, #3
 	add r0, r0, r1
@@ -4441,7 +4441,7 @@ Nns_SndHeapCreate: ; 0x0232CE70
 	add r0, r5, #0x10
 	sub r1, r1, #0x10
 	mov r2, #0
-	bl Nns_FndCreateFrmHeapEx
+	bl NNS_FndCreateFrmHeapEx
 	movs r4, r0
 	moveq r0, #0
 	ldmeqia sp!, {r3, r4, r5, pc}
@@ -4452,23 +4452,23 @@ Nns_SndHeapCreate: ; 0x0232CE70
 	movne r0, r5
 	ldmneia sp!, {r3, r4, r5, pc}
 	mov r0, r4
-	bl Nns_FndDestroyFrmHeap
+	bl NNS_FndDestroyFrmHeap
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end Nns_SndHeapCreate
+	arm_func_end NNS_SndHeapCreate
 
-	arm_func_start Nns_SndHeapDestroy
-Nns_SndHeapDestroy: ; 0x0232CEE0
+	arm_func_start NNS_SndHeapDestroy
+NNS_SndHeapDestroy: ; 0x0232CEE0
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl Nns_SndHeapClear
+	bl NNS_SndHeapClear
 	ldr r0, [r4]
-	bl Nns_FndDestroyFrmHeap
+	bl NNS_FndDestroyFrmHeap
 	ldmia sp!, {r4, pc}
-	arm_func_end Nns_SndHeapDestroy
+	arm_func_end NNS_SndHeapDestroy
 
-	arm_func_start Nns_SndHeapClear
-Nns_SndHeapClear: ; 0x0232CEF8
+	arm_func_start NNS_SndHeapClear
+NNS_SndHeapClear: ; 0x0232CEF8
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov r8, r0
 	mov r6, #0
@@ -4505,7 +4505,7 @@ _0232CF5C:
 _0232CF70:
 	mov r1, r5
 	add r0, r8, #4
-	bl Nns_FndRemoveListObject
+	bl NNS_FndRemoveListObject
 	mov r1, sb
 	add r0, r8, #4
 	bl Nns_FndGetPrevListObject
@@ -4522,10 +4522,10 @@ _0232CFA8:
 	mov r0, r8
 	bl NewSection
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
-	arm_func_end Nns_SndHeapClear
+	arm_func_end NNS_SndHeapClear
 
-	arm_func_start Nns_SndHeapAlloc
-Nns_SndHeapAlloc: ; 0x0232CFB4
+	arm_func_start NNS_SndHeapAlloc
+NNS_SndHeapAlloc: ; 0x0232CFB4
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	mov r7, r1
 	mov r8, r0
@@ -4536,7 +4536,7 @@ Nns_SndHeapAlloc: ; 0x0232CFB4
 	add r1, r1, #0x20
 	mov r2, #0x20
 	mov r5, r3
-	bl Nns_FndAllocFromFrmHeapEx
+	bl NNS_FndAllocFromFrmHeapEx
 	movs r4, r0
 	moveq r0, #0
 	ldmeqia sp!, {r4, r5, r6, r7, r8, pc}
@@ -4549,10 +4549,10 @@ Nns_SndHeapAlloc: ; 0x0232CFB4
 	str r5, [r4, #0x10]
 	mov r1, r4
 	str r2, [r4, #0x14]
-	bl Nns_FndAppendListObject
+	bl NNS_FndAppendListObject
 	add r0, r4, #0x20
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end Nns_SndHeapAlloc
+	arm_func_end NNS_SndHeapAlloc
 
 	arm_func_start InitHeapSection
 InitHeapSection: ; 0x0232D01C
@@ -4587,14 +4587,14 @@ NewSection: ; 0x0232D060
 	ldr r0, [r5]
 	mov r1, #0x14
 	mov r2, #4
-	bl Nns_FndAllocFromFrmHeapEx
+	bl NNS_FndAllocFromFrmHeapEx
 	movs r4, r0
 	moveq r0, #0
 	ldmeqia sp!, {r3, r4, r5, pc}
 	bl InitHeapSection
 	mov r1, r4
 	add r0, r5, #4
-	bl Nns_FndAppendListObject
+	bl NNS_FndAppendListObject
 	mov r0, #1
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end NewSection
@@ -4611,14 +4611,14 @@ EraseSync: ; 0x0232D09C
 	ldmia sp!, {r4, pc}
 	arm_func_end EraseSync
 
-	arm_func_start Nnsi_SndArcLoadBank
-Nnsi_SndArcLoadBank: ; 0x0232D0BC
+	arm_func_start NNSi_SndArcLoadBank
+NNSi_SndArcLoadBank: ; 0x0232D0BC
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
 	mov sl, r1
 	mov sb, r2
 	mov fp, r3
-	bl Nns_SndArcGetBankInfo
+	bl NNS_SndArcGetBankInfo
 	movs r5, r0
 	addeq sp, sp, #8
 	moveq r0, #4
@@ -4646,7 +4646,7 @@ _0232D120:
 	ldr r1, _0232D1F8 ; =0x0000FFFF
 	cmp r0, r1
 	beq _0232D1D4
-	bl Nns_SndArcGetWaveArcInfo
+	bl NNS_SndArcGetWaveArcInfo
 	movs r4, r0
 	addeq sp, sp, #8
 	moveq r0, #5
@@ -4658,7 +4658,7 @@ _0232D120:
 	mov r1, sl
 	mov r2, sb
 	mov r3, fp
-	bl Nnsi_SndArcLoadWaveArc
+	bl NNSi_SndArcLoadWaveArc
 	cmp r0, #0
 	addne sp, sp, #8
 	ldmneia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -4699,15 +4699,15 @@ _0232D1D4:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
 _0232D1F8: .word 0x0000FFFF
-	arm_func_end Nnsi_SndArcLoadBank
+	arm_func_end NNSi_SndArcLoadBank
 
-	arm_func_start Nnsi_SndArcLoadWaveArc
-Nnsi_SndArcLoadWaveArc: ; 0x0232D1FC
+	arm_func_start NNSi_SndArcLoadWaveArc
+NNSi_SndArcLoadWaveArc: ; 0x0232D1FC
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r1
 	mov r5, r2
 	mov r4, r3
-	bl Nns_SndArcGetWaveArcInfo
+	bl NNS_SndArcGetWaveArcInfo
 	cmp r0, #0
 	moveq r0, #5
 	ldmeqia sp!, {r4, r5, r6, pc}
@@ -4742,10 +4742,10 @@ _0232D274:
 	strne r0, [r1]
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, pc}
-	arm_func_end Nnsi_SndArcLoadWaveArc
+	arm_func_end NNSi_SndArcLoadWaveArc
 
-	arm_func_start Nnsi_SndArcLoadFile
-Nnsi_SndArcLoadFile: ; 0x0232D288
+	arm_func_start NNSi_SndArcLoadFile
+NNSi_SndArcLoadFile: ; 0x0232D288
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #4
 	mov r8, r0
@@ -4766,7 +4766,7 @@ Nnsi_SndArcLoadFile: ; 0x0232D288
 	mov r3, r6
 	add r1, r5, #0x20
 	str r4, [sp]
-	bl Nns_SndHeapAlloc
+	bl NNS_SndHeapAlloc
 	movs r4, r0
 	addeq sp, sp, #4
 	moveq r0, #0
@@ -4775,7 +4775,7 @@ Nnsi_SndArcLoadFile: ; 0x0232D288
 	mov r1, r4
 	mov r2, r5
 	mov r3, #0
-	bl Nns_SndArcReadFile
+	bl NNS_SndArcReadFile
 	cmp r5, r0
 	addne sp, sp, #4
 	movne r0, #0
@@ -4786,7 +4786,7 @@ Nnsi_SndArcLoadFile: ; 0x0232D288
 	mov r0, r4
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, pc}
-	arm_func_end Nnsi_SndArcLoadFile
+	arm_func_end NNSi_SndArcLoadFile
 
 	arm_func_start LoadBank
 LoadBank: ; 0x0232D328
@@ -4807,7 +4807,7 @@ _0232D358:
 	mov r0, r7
 	mov r3, r7
 	str r6, [sp]
-	bl Nnsi_SndArcLoadFile
+	bl NNSi_SndArcLoadFile
 	mov r4, r0
 	cmp r5, #0
 	cmpne r4, #0
@@ -4841,7 +4841,7 @@ _0232D3C4:
 	mov r0, r7
 	mov r3, r7
 	str r6, [sp]
-	bl Nnsi_SndArcLoadFile
+	bl NNSi_SndArcLoadFile
 	mov r4, r0
 	cmp r5, #0
 	cmpne r4, #0
@@ -4869,7 +4869,7 @@ LoadWaveArcTable: ; 0x0232D400
 	mov r0, sb
 	mov r2, #0x3c
 	mov r3, #0
-	bl Nns_SndArcReadFile
+	bl NNS_SndArcReadFile
 	cmp r0, #0x3c
 	movne r0, #0
 	ldmneia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
@@ -4890,7 +4890,7 @@ _0232D46C:
 	mov r0, r8
 	add r1, r4, #0x5c
 	str sb, [sp]
-	bl Nns_SndHeapAlloc
+	bl NNS_SndHeapAlloc
 	movs r5, r0
 	moveq r0, #0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
@@ -4898,7 +4898,7 @@ _0232D46C:
 	mov r1, r5
 	add r2, r6, #0x3c
 	mov r3, #0
-	bl Nns_SndArcReadFile
+	bl NNS_SndArcReadFile
 	add r1, r6, #0x3c
 	cmp r0, r1
 	movne r0, #0
@@ -5053,7 +5053,7 @@ LoadSingleWave: ; 0x0232D628
 	mov r3, r8
 	add r1, sb, #0x20
 	str r7, [sp]
-	bl Nns_SndHeapAlloc
+	bl NNS_SndHeapAlloc
 	movs r5, r0
 	moveq r0, #0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
@@ -5061,7 +5061,7 @@ LoadSingleWave: ; 0x0232D628
 	mov r1, r5
 	mov r2, sb
 	mov r3, r4
-	bl Nns_SndArcReadFile
+	bl NNS_SndArcReadFile
 	cmp sb, r0
 	movne r0, #0
 	ldmneia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
@@ -5133,8 +5133,8 @@ _0232D7A4:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, pc}
 	arm_func_end LoadSingleWaves
 
-	arm_func_start Nns_SndArcPlayerSetup
-Nns_SndArcPlayerSetup: ; 0x0232D7B0
+	arm_func_start NNS_SndArcPlayerSetup
+NNS_SndArcPlayerSetup: ; 0x0232D7B0
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	mov r4, r0
 	bl Nns_SndArcGetCurrent
@@ -5142,7 +5142,7 @@ Nns_SndArcPlayerSetup: ; 0x0232D7B0
 	mov r5, r6
 _0232D7C4:
 	mov r0, r6
-	bl Nns_SndArcGetPlayerInfo
+	bl NNS_SndArcGetPlayerInfo
 	movs r7, r0
 	beq _0232D838
 	ldrb r1, [r7]
@@ -5163,7 +5163,7 @@ _0232D80C:
 	ldr r2, [r7, #4]
 	mov r0, r6
 	mov r1, r4
-	bl Nns_SndPlayerCreateHeap
+	bl NNS_SndPlayerCreateHeap
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqia sp!, {r4, r5, r6, r7, r8, pc}
@@ -5177,17 +5177,17 @@ _0232D838:
 	blt _0232D7C4
 	mov r0, #1
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end Nns_SndArcPlayerSetup
+	arm_func_end NNS_SndArcPlayerSetup
 
-	arm_func_start Nns_SndArcPlayerStartSeqArc
-Nns_SndArcPlayerStartSeqArc: ; 0x0232D84C
+	arm_func_start NNS_SndArcPlayerStartSeqArc
+NNS_SndArcPlayerStartSeqArc: ; 0x0232D84C
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x10
 	mov r6, r1
 	mov r7, r0
 	mov r0, r6
 	mov r5, r2
-	bl Nns_SndArcGetSeqArcInfo
+	bl NNS_SndArcGetSeqArcInfo
 	cmp r0, #0
 	addeq sp, sp, #0x10
 	moveq r0, #0
@@ -5199,7 +5199,7 @@ Nns_SndArcPlayerStartSeqArc: ; 0x0232D84C
 	moveq r0, #0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
 	mov r1, r5
-	bl Nnsi_SndSeqArcGetSeqInfo
+	bl NNSi_SndSeqArcGetSeqInfo
 	cmp r0, #0
 	addeq sp, sp, #0x10
 	moveq r0, #0
@@ -5213,7 +5213,7 @@ Nns_SndArcPlayerStartSeqArc: ; 0x0232D84C
 	bl StartSeqArc
 	add sp, sp, #0x10
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end Nns_SndArcPlayerStartSeqArc
+	arm_func_end NNS_SndArcPlayerStartSeqArc
 
 	arm_func_start StartSeqArc
 StartSeqArc: ; 0x0232D8CC
@@ -5224,25 +5224,25 @@ StartSeqArc: ; 0x0232D8CC
 	ldr r6, [sp, #0x20]
 	mov r4, r0
 	mov r8, r1
-	bl Nnsi_SndPlayerAllocSeqPlayer
+	bl NNSi_SndPlayerAllocSeqPlayer
 	movs r5, r0
 	addeq sp, sp, #8
 	moveq r0, #0
 	ldmeqia sp!, {r4, r5, r6, r7, r8, pc}
 	mov r0, r8
 	mov r1, r5
-	bl Nnsi_SndPlayerAllocHeap
+	bl NNSi_SndPlayerAllocHeap
 	add ip, sp, #4
 	mov r2, r0
 	mov r0, r7
 	mov r1, #6
 	mov r3, #0
 	str ip, [sp]
-	bl Nnsi_SndArcLoadBank
+	bl NNSi_SndArcLoadBank
 	cmp r0, #0
 	beq _0232D940
 	mov r0, r5
-	bl Nnsi_SndPlayerFreeSeqPlayer__0232CB14
+	bl NNSi_SndPlayerFreeSeqPlayer__0232CB14
 	add sp, sp, #8
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
@@ -5253,7 +5253,7 @@ _0232D940:
 	ldr r3, [sp, #4]
 	mov r0, r5
 	add r1, ip, r1
-	bl Nnsi_SndPlayerStartSeq
+	bl NNSi_SndPlayerStartSeq
 	ldrb r1, [r6, #6]
 	mov r0, r4
 	bl Nns_SndPlayerSetInitialVolume
@@ -5269,8 +5269,8 @@ _0232D940:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	arm_func_end StartSeqArc
 
-	arm_func_start Nnsi_SndArcStrmMain
-Nnsi_SndArcStrmMain: ; 0x0232D990
+	arm_func_start NNSi_SndArcStrmMain
+NNSi_SndArcStrmMain: ; 0x0232D990
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r7, _0232DA98 ; =ov02_02357F6C
 	ldr r4, _0232DA9C ; =_020AE224
@@ -5293,7 +5293,7 @@ _0232D9C8:
 	cmpne r0, #0
 	beq _0232D9F4
 	mov r0, r7
-	bl Nns_SndStrmStart
+	bl NNS_SndStrmStart
 	ldr r0, [r7, #0x110]
 	orr r0, r0, #2
 	bic r0, r0, #4
@@ -5309,7 +5309,7 @@ _0232D9F4:
 	add r0, r7, #0xe8
 	mov r1, r1, lsl #1
 	ldrsh r6, [r4, r1]
-	bl Nnsi_SndFaderGet
+	bl NNSi_SndFaderGet
 	mov r0, r0, asr #8
 	ldr r1, [r7, #0x158]
 	mov r0, r0, lsl #1
@@ -5323,7 +5323,7 @@ _0232D9F4:
 	beq _0232DA5C
 	mov r0, r7
 	mov r1, r6
-	bl Nns_SndStrmSetVolume
+	bl NNS_SndStrmSetVolume
 	str r6, [r7, #0x15c]
 _0232DA5C:
 	ldr r0, [r7, #0x110]
@@ -5345,7 +5345,7 @@ _0232DA84:
 	.align 2, 0
 _0232DA98: .word ov02_02357F6C
 _0232DA9C: .word _020AE224
-	arm_func_end Nnsi_SndArcStrmMain
+	arm_func_end NNSi_SndArcStrmMain
 
 	arm_func_start FreePlayer
 FreePlayer: ; 0x0232DAA0
@@ -5381,7 +5381,7 @@ _0232DAF8:
 	movs r0, r0, asr #0x1f
 	beq _0232DB10
 	mov r0, r4
-	bl Nns_SndStrmStop
+	bl NNS_SndStrmStop
 _0232DB10:
 	ldr r0, [r4, #0x110]
 	mov r0, r0, lsl #0x1f
@@ -5474,7 +5474,7 @@ _0232DC14:
 	bne _0232DC44
 	mov r0, r8
 	mov r1, r5
-	bl Nns_FndRemoveListObject
+	bl NNS_FndRemoveListObject
 	mov r0, r5
 	bl FreeCommandBuffer
 _0232DC44:
@@ -5495,7 +5495,7 @@ FreeCommandBuffer: ; 0x0232DC5C
 	mov r4, r0
 	ldr r0, _0232DC84 ; =ov02_023578DC
 	mov r1, r5
-	bl Nns_FndAppendListObject
+	bl NNS_FndAppendListObject
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
@@ -5503,8 +5503,8 @@ FreeCommandBuffer: ; 0x0232DC5C
 _0232DC84: .word ov02_023578DC
 	arm_func_end FreeCommandBuffer
 
-	arm_func_start Nnsi_SndSeqArcGetSeqInfo
-Nnsi_SndSeqArcGetSeqInfo: ; 0x0232DC88
+	arm_func_start NNSi_SndSeqArcGetSeqInfo
+NNSi_SndSeqArcGetSeqInfo: ; 0x0232DC88
 	cmp r1, #0
 	movlt r0, #0
 	bxlt lr
@@ -5521,7 +5521,7 @@ Nnsi_SndSeqArcGetSeqInfo: ; 0x0232DC88
 	add r0, ip, r3
 	moveq r0, #0
 	bx lr
-	arm_func_end Nnsi_SndSeqArcGetSeqInfo
+	arm_func_end NNSi_SndSeqArcGetSeqInfo
 
 	arm_func_start Nnsi_SndFaderInit
 Nnsi_SndFaderInit: ; 0x0232DCC8
@@ -5539,7 +5539,7 @@ Nnsi_SndFaderSet: ; 0x0232DCE0
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl Nnsi_SndFaderGet
+	bl NNSi_SndFaderGet
 	stmia r6, {r0, r5}
 	str r4, [r6, #0xc]
 	mov r0, #0
@@ -5547,8 +5547,8 @@ Nnsi_SndFaderSet: ; 0x0232DCE0
 	ldmia sp!, {r4, r5, r6, pc}
 	arm_func_end Nnsi_SndFaderSet
 
-	arm_func_start Nnsi_SndFaderGet
-Nnsi_SndFaderGet: ; 0x0232DD08
+	arm_func_start NNSi_SndFaderGet
+NNSi_SndFaderGet: ; 0x0232DD08
 	stmdb sp!, {r4, lr}
 	ldr r1, [r0, #0xc]
 	ldr r2, [r0, #8]
@@ -5562,7 +5562,7 @@ Nnsi_SndFaderGet: ; 0x0232DD08
 	bl _s32_div_f
 	add r0, r4, r0
 	ldmia sp!, {r4, pc}
-	arm_func_end Nnsi_SndFaderGet
+	arm_func_end NNSi_SndFaderGet
 
 	arm_func_start Nnsi_SndFaderUpdate
 Nnsi_SndFaderUpdate: ; 0x0232DD3C
@@ -43618,13 +43618,13 @@ Dwci_SndlInit: ; 0x02348024
 	ldr r1, _023480A8 ; =ov02_0235AB4C
 	ldr r1, [r1]
 	str r0, [r1, #0x98]
-	bl Nns_SndInit
+	bl NNS_SndInit
 	ldr r0, _023480A8 ; =ov02_0235AB4C
 	ldr r0, [r0]
 	ldr r1, [r0, #0x98]
-	bl Nns_SndArcInitOnMemory
+	bl NNS_SndArcInitOnMemory
 	mov r0, #0
-	bl Nns_SndArcPlayerSetup
+	bl NNS_SndArcPlayerSetup
 	ldr r0, _023480A8 ; =ov02_0235AB4C
 	ldr r0, [r0]
 	add r0, r0, #0x94
@@ -43665,13 +43665,13 @@ Dwci_SndlPlay: ; 0x023480E0
 	ldr r1, _023480FC ; =ov02_0235AB4C
 	mov r2, r0
 	ldr r0, [r1]
-	ldr ip, _02348100 ; =Nns_SndArcPlayerStartSeqArc
+	ldr ip, _02348100 ; =NNS_SndArcPlayerStartSeqArc
 	mov r1, #0
 	add r0, r0, #0x94
 	bx ip
 	.align 2, 0
 _023480FC: .word ov02_0235AB4C
-_02348100: .word Nns_SndArcPlayerStartSeqArc
+_02348100: .word NNS_SndArcPlayerStartSeqArc
 	arm_func_end Dwci_SndlPlay
 
 	arm_func_start Dwci_SndlSetVolume
@@ -43716,10 +43716,10 @@ _02348164: .word Nns_SndPlayerStopSeq
 
 	arm_func_start Sound_TaskSound
 Sound_TaskSound: ; 0x02348168
-	ldr ip, _02348170 ; =Nns_SndMain
+	ldr ip, _02348170 ; =NNS_SndMain
 	bx ip
 	.align 2, 0
-_02348170: .word Nns_SndMain
+_02348170: .word NNS_SndMain
 	arm_func_end Sound_TaskSound
 
 	arm_func_start Dwci_SteplBegin
@@ -50686,7 +50686,7 @@ Dwci_FntlFormEx: ; 0x0234DCC0
 	mov r0, r6
 	strh r1, [r4, #0x2c]
 	mov r1, r5
-	bl Nnsi_G2dCalcRequiredObj
+	bl NNSi_G2dCalcRequiredOBJ
 	ldr r1, [sp, #0x20]
 	cmp r7, #1
 	str r0, [r1]
@@ -50699,7 +50699,7 @@ Dwci_FntlFormEx: ; 0x0234DCC0
 	mov r2, r6
 	mov r3, r5
 	add r1, ip, r7, lsl #7
-	bl Nns_G2dCharCanvasInitForObj1D
+	bl NNS_G2dCharCanvasInitForOBJ1D
 	ldr r1, [r4, #0x14]
 	mov r0, r4
 	ldr r2, [r1, #4]
@@ -50785,7 +50785,7 @@ _0234DE60:
 	mov r0, r4
 	mov r2, r6
 	mov r3, r5
-	bl Nns_G2dCharCanvasInitForBG
+	bl NNS_G2dCharCanvasInitForBG
 	ldr r0, _0234DF24 ; =ov02_0235AB84
 	mov r1, #1
 	ldr r0, [r0]
@@ -50813,7 +50813,7 @@ _0234DEB0:
 	str r7, [sp, #8]
 	mov r5, #0xf
 	str r5, [sp, #0xc]
-	bl Nns_G2dMapScrToCharText
+	bl NNS_G2dMapScrToCharText
 	mov r0, r4
 	mov r1, #0
 	bl Dwci_FntlClear
@@ -50976,7 +50976,7 @@ _0234E0D0:
 	add r0, r0, #0x18
 	strb lr, [sp, #8]
 	strb ip, [sp, #9]
-	bl Nnsi_G2dTextCanvasDrawText
+	bl NNSi_G2dTextCanvasDrawText
 	add sp, sp, #0x10
 	ldmia sp!, {r4, pc}
 	arm_func_end Dwci_FntlDraw
@@ -50994,7 +50994,7 @@ Dwci_FntlDrawCharEx: ; 0x0234E100
 	mov r3, r2
 	mov r2, r1
 	add r1, lr, ip, lsl #3
-	bl Nns_G2dCharCanvasDrawChar
+	bl NNS_G2dCharCanvasDrawChar
 	add sp, sp, #8
 	ldmia sp!, {r3, pc}
 	.align 2, 0
@@ -51021,14 +51021,14 @@ _0234E170:
 	ldr r0, [r0]
 	add r4, r0, r5, lsl #3
 	mov r0, r4
-	bl Nns_G2dFontFindGlyphIndex
+	bl NNS_G2dFontFindGlyphIndex
 	mov r1, r0
 	ldr r0, _0234E1E4 ; =0x0000FFFF
 	cmp r1, r0
 	ldreq r0, [r4]
 	ldreqh r1, [r0, #2]
 	mov r0, r4
-	bl Nns_G2dFontGetCharWidthsFromIndex
+	bl NNS_G2dFontGetCharWidthsFromIndex
 	ldrh r1, [r6]
 	mov r2, r0
 	mov r0, sl
@@ -51103,7 +51103,7 @@ _0234E268:
 	add r0, r0, #0x18
 	strb lr, [sp, #0x10]
 	strb ip, [sp, #0x11]
-	bl Nnsi_G2dTextCanvasDrawTextRect
+	bl NNSi_G2dTextCanvasDrawTextRect
 	add sp, sp, #0x18
 	ldmia sp!, {r4, pc}
 	arm_func_end Dwci_FntlDrawRect
@@ -51154,7 +51154,7 @@ Dwci_FntlDisp: ; 0x0234E2BC
 	str r1, [sp, #0xc]
 	ldrb r1, [r4, #0x2e]
 	ldrb r2, [r4, #0x2f]
-	bl Nns_G2dArrangeObj1D
+	bl NNS_G2dArrangeOBJ1D
 	add sp, sp, #0x10
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	arm_func_end Dwci_FntlDisp
@@ -51456,7 +51456,7 @@ Dwci_HeaplInit: ; 0x0234E704
 	mov r0, r4
 	mov r1, #0x40000
 	mov r2, #0
-	bl Nns_FndCreateExpHeapEx
+	bl NNS_FndCreateExpHeapEx
 	ldr r1, _0234E740 ; =ov02_0235AB88
 	cmp r0, #0
 	str r0, [r1]
@@ -51472,7 +51472,7 @@ Dwci_HeaplEnd: ; 0x0234E744
 	stmdb sp!, {r3, lr}
 	ldr r0, _0234E764 ; =ov02_0235AB88
 	ldr r0, [r0]
-	bl Nns_FndDestroyExpHeap
+	bl NNS_FndDestroyExpHeap
 	ldr r0, _0234E764 ; =ov02_0235AB88
 	mov r1, #0
 	str r1, [r0]
@@ -51493,7 +51493,7 @@ Dwci_HeaplAlloc: ; 0x0234E768
 	ldr r0, [r1]
 	mov r1, r6
 	mov r2, r4
-	bl Nns_FndAllocFromExpHeapEx
+	bl NNS_FndAllocFromExpHeapEx
 	movs r4, r0
 	bne _0234E7A0
 	bl OS_Terminate
@@ -51531,7 +51531,7 @@ Dwci_HeaplFree: ; 0x0234E7D8
 	ldmeqia sp!, {r3, r4, r5, pc}
 	ldr r0, _0234E818 ; =ov02_0235AB88
 	ldr r0, [r0]
-	bl Nns_FndFreeToExpHeap
+	bl NNS_FndFreeToExpHeap
 	mov r0, r4
 	bl OS_EnableIrqMask
 	mov r0, #0
@@ -51553,7 +51553,7 @@ Dwci_HeaplFree2: ; 0x0234E81C
 	ldr r0, _0234E854 ; =ov02_0235AB88
 	mov r1, r5
 	ldr r0, [r0]
-	bl Nns_FndFreeToExpHeap
+	bl NNS_FndFreeToExpHeap
 	mov r0, r4
 	bl OS_EnableIrqMask
 	ldmia sp!, {r3, r4, r5, pc}

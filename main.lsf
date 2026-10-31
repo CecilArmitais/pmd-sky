@@ -934,6 +934,7 @@ Overlay OVY_2
 	Object asm/g2d_g2d_NFT_load.o
 	Object asm/g2d_g2di_BitReader.o
 	Object asm/overlay_02_frag_Nnsi_G2dSplitCharUtf16.o
+	Object asm/nns_snd_main.o
 	Object asm/snd_resource_mgr.o
 	Object asm/snd_player.o
 	Object asm/snd_stream.o

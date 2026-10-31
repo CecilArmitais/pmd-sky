@@ -77,6 +77,7 @@
 .public AutoConfigThread
 .public AutoConfigThreadEx
 .public BankDisposeCallback
+.public BeginSleep
 .public Button_Disp
 .public Button_TaskEnd
 .public Button_TaskEnd1
@@ -499,6 +500,7 @@
 .public Effect_TaskWait
 .public Encode
 .public EncodeRC4
+.public EndSleep
 .public EraseSync
 .public ExpHeap_AllocFromHead
 .public ExpHeap_AllocFromTail
@@ -756,6 +758,8 @@
 .public NNS_SndHeapClear
 .public NNS_SndHeapCreate
 .public NNS_SndHeapDestroy
+.public NNS_SndInit
+.public NNS_SndMain
 .public NNS_SndPlayerCreateHeap
 .public NNS_SndStrmSetVolume
 .public NNS_SndStrmStart

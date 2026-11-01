@@ -135,15 +135,3 @@ ov00_02328388:
 	.global ov00_02328391
 ov00_02328391:
 	.space 0x3F7
-	.global ov00_02328788
-ov00_02328788:
-	.space 0x18
-	.global ov00_023287A0
-ov00_023287A0:
-	.space 0x10
-	.global ov00_023287B0
-ov00_023287B0:
-	.space 0x14
-	.global ov00_023287C4
-ov00_023287C4:
-	.space 0x3C

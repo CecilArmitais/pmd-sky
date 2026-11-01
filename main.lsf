@@ -427,6 +427,8 @@ Static main
 	Object lib/DSE/asm/dc_lfo_1.o
 	Object lib/DSE/src/dc_lfo_2.o
 	Object asm/main_02075600.o
+	Object asm/crypto_rc4.o
+	Object asm/crypto_rc4s_arm4cw.o
 
     ### NitroSDK ###
     Object lib/NitroSDK/fx/src/fx_mtx43.o

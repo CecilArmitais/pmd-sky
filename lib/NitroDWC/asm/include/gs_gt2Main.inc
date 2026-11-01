@@ -3,13 +3,11 @@
 .public ArrayFree
 .public ArrayLength
 .public ArrayNth
-.public Gti2SendFilterCallback
 .public TableMapSafe
 .public TableRemove
 .public current_time
 .public gsifree
 .public gsimalloc
-.public gt2CreateSocket
 .public gt2StringToAddress
 .public gti2AcceptConnection
 .public gti2CheckKeepAlive
@@ -47,6 +45,7 @@
 .public gti2SendClientChallenge
 .public gti2SendClose
 .public gti2SendClosed
+.public gti2SendFilterCallback
 .public gti2SendKeepAlive
 .public gti2SendReject
 .public gti2SendRetries
@@ -58,6 +57,5 @@
 .public memcpy
 .public memmove
 .public msleep
-.public ov00_0230D92C
 .public ov00_02328E18
 .public strlen

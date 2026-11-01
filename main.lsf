@@ -741,9 +741,8 @@ Overlay OVY_0
 	Object lib/NitroDWC/gs/gstats/src/gstats.o (.text)
 	Object lib/NitroDWC/gs/gt2/src/gt2Auth.o (.text)
 	Object lib/NitroDWC/gs/gt2/src/gt2Buffer.o
-	Object lib/NitroDWC/asm/overlay_00_0230D480.o
+	Object lib/NitroDWC/asm/gs_gt2Callback.o
 	Object lib/NitroDWC/asm/gs_gt2Connection.o
-	Object lib/NitroDWC/asm/overlay_00_0230D480_frag_gt2CreateSocket.o
 	Object lib/NitroDWC/asm/gs_gt2Main.o
 	Object src/overlay_00_0230E3E8.o
 	Object ovy00_vendor/gt2Main.o
@@ -938,7 +937,7 @@ Overlay OVY_2
 	Object asm/g2d_g2d_TextCanvas.o
 	Object asm/g2d_g2d_NFT_load.o
 	Object asm/g2d_g2di_BitReader.o
-	Object asm/overlay_02_frag_Nnsi_G2dSplitCharUtf16.o
+	Object asm/g2d_g2di_SplitChar.o
 	Object asm/nns_snd_main.o
 	Object asm/snd_resource_mgr.o
 	Object asm/snd_player.o

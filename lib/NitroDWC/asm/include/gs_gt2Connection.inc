@@ -3,7 +3,7 @@
 .public ArrayFree
 .public ArrayLength
 .public ArrayNth
-.public Gti2SendFilterCallback
+.public gti2SendFilterCallback
 .public TableMapSafe
 .public TableRemove
 .public current_time
@@ -54,6 +54,5 @@
 .public memcpy
 .public memmove
 .public msleep
-.public ov00_0230D92C
 .public ov00_02328E18
 .public strlen

@@ -1,5 +1,5 @@
 	.include "asm/macros.inc"
-	.include "include/overlay_00_0230D480.inc"
+	.include "include/gs_gt2Callback.inc"
 
 	.text
 
@@ -272,8 +272,8 @@ _0230D834:
 	ldmia sp!, {r4, pc}
 	arm_func_end gti2PingCallback
 
-	arm_func_start Gti2SendFilterCallback
-Gti2SendFilterCallback: ; 0x0230D83C
+	arm_func_start gti2SendFilterCallback
+gti2SendFilterCallback: ; 0x0230D83C
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	movs r7, r0
 	mov r6, r1
@@ -325,7 +325,7 @@ Gti2SendFilterCallback: ; 0x0230D83C
 _0230D8FC:
 	mov r0, #1
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end Gti2SendFilterCallback
+	arm_func_end gti2SendFilterCallback
 
 	arm_func_start gti2ReceiveFilterCallback
 gti2ReceiveFilterCallback: ; 0x0230D904
@@ -339,10 +339,6 @@ gti2ReceiveFilterCallback: ; 0x0230D904
 	ldr r0, [r7, #0x9c]
 	bl ArrayNth
 	movs lr, r0
-	arm_func_end gti2ReceiveFilterCallback
-
-	arm_func_start ov00_0230D92C
-ov00_0230D92C: ; 0x0230D92C
 	moveq r0, #1
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, [r7, #0x24]
@@ -384,7 +380,7 @@ ov00_0230D92C: ; 0x0230D92C
 _0230D9C4:
 	mov r0, #1
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end ov00_0230D92C
+	arm_func_end gti2ReceiveFilterCallback
 
 	arm_func_start gti2DumpCallback
 gti2DumpCallback: ; 0x0230D9CC

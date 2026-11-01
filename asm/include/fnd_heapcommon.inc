@@ -814,7 +814,7 @@
 .public Nns_SndPlayerStopSeq
 .public Nns_SndStrmFreeChannel
 .public Nns_SndUnlockCapture
-.public Nnsi_G2dSplitCharUtf16
+.public NNSi_G2dSplitCharUTF16
 .public Nnsi_SndCaptureInit
 .public Nnsi_SndFaderInit
 .public Nnsi_SndFaderIsFinished

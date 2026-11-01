@@ -71,11 +71,11 @@ Nns_G2dFontInitUtf16: ; 0x0232A0F4
 	mov r0, r1
 	mov r1, r4
 	bl NNSi_G2dGetUnpackedFont
-	ldr r0, _0232A114 ; =Nnsi_G2dSplitCharUtf16
+	ldr r0, _0232A114 ; =NNSi_G2dSplitCharUTF16
 	str r0, [r4, #4]
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_0232A114: .word Nnsi_G2dSplitCharUtf16
+_0232A114: .word NNSi_G2dSplitCharUTF16
 	arm_func_end Nns_G2dFontInitUtf16
 
 	arm_func_start NNS_G2dFontFindGlyphIndex

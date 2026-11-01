@@ -3,6 +3,19 @@
 
 	.text
 
+	arm_func_start gt2CreateSocket
+gt2CreateSocket: ; 0x0230E074
+	stmdb sp!, {r3, lr}
+	sub sp, sp, #8
+	ldr lr, [sp, #0x10]
+	mov ip, #0
+	str lr, [sp]
+	str ip, [sp, #4]
+	bl gti2CreateSocket
+	add sp, sp, #8
+	ldmia sp!, {r3, pc}
+	arm_func_end gt2CreateSocket
+
 	arm_func_start gt2CloseSocket
 gt2CloseSocket: ; 0x0230E098
 	stmdb sp!, {r4, lr}
@@ -206,7 +219,7 @@ _0230E318:
 	ldr r3, [sp, #0x20]
 	mov r0, r5
 	mov r1, #0
-	bl Gti2SendFilterCallback
+	bl gti2SendFilterCallback
 	add sp, sp, #8
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, lr}

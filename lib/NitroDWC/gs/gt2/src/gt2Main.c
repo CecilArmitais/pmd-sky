@@ -1,5 +1,12 @@
+/*
+GameSpy GT2 SDK
+Dan "Mr. Pants" Schoenblum
+dan@gamespy.com
 
+Copyright 2002 GameSpy Industries, Inc
 
+devsupport@gamespy.com
+*/
 
 #include "gs/gt2/gt2Main.h"
 #include "gs/gt2/gt2Socket.h"
@@ -11,7 +18,11 @@
 
 #define GTI2_INVALID_IP_MASK     0xE0000000
 
+/*********************
+** SOCKET FUNCTIONS **
+*********************/
 
+// Xbox VDP socket function(s).
 #ifdef _XBOX
 GT2Result gt2CreateVDPSocket
 (
@@ -54,19 +65,24 @@ GT2Result gt2CreateAdHocSocket
 
 void gt2CloseSocket(GT2Socket socket)
 {
+	// hard close the connections
 	gt2CloseAllConnectionsHard(socket);
 
+	// close the socket
 	gti2CloseSocket(socket);
 }
 
 void gt2Think(GT2Socket socket)
 {
+	// check for incoming messages
 	if(!gti2ReceiveMessages(socket))
 		return;
 
+	// let the connections think
 	if(!gti2SocketConnectionsThink(socket))
 		return;
 	
+	// free closed connections
 	gti2FreeClosedConnections(socket);
 }
 
@@ -81,14 +97,19 @@ GT2Result gt2SendRawUDP
 	unsigned int ip;
 	unsigned short port;
 
+	// get the ip and port
 	if(!gt2StringToAddress(remoteAddress, &ip, &port) || !port)
 		return GT2AddressError;
 
+	// check for invalid IP ranges
+	// class D (224-239.*, multicast) and class E (240-255.*, experimental)
 	if((ntohl(ip) & GTI2_INVALID_IP_MASK) == GTI2_INVALID_IP_MASK)
 		return GT2AddressError;
 
+	// check if this is for broadcast
 	if(!ip)
 	{
+		// check if broadcast is enable
 		if(!socket->broadcastEnabled)
 		{
 			if(!SetSockBroadcast(socket->socket))
@@ -96,14 +117,19 @@ GT2Result gt2SendRawUDP
 			socket->broadcastEnabled = GT2True;
 		}
 
+		// set the broadcast ip
 		ip = gsiGetBroadcastIP();
 	}
 
+	// send the datagram
 	gti2SocketSend(socket, ip, port, message, len);
 
 	return GT2Success;
 }
 
+/*********************
+** LISTEN FUNCTIONS **
+*********************/
 
 void gt2Listen(GT2Socket socket, gt2ConnectAttemptCallback callback)
 {
@@ -120,6 +146,9 @@ void gt2Reject(GT2Connection connection, const GT2Byte * message, int len)
 	gti2RejectConnection(connection, message, len);
 }
 
+/*************************
+** CONNECTION FUNCTIONS **
+*************************/
 
 GT2Result gt2Connect
 (
@@ -140,19 +169,25 @@ GT2Result gt2Connect
 	unsigned short port;
 
 	{
+		// get the ip and port
 		if(!gt2StringToAddress(remoteAddress, &ip, &port) || !ip || !port)
 			return GT2AddressError;
 	}
 
+	// check for invalid IP ranges
+	// class D (224-239.*, multicast) and class E (240-255.*, experimental)
 	if((ntohl(ip) & GTI2_INVALID_IP_MASK) == GTI2_INVALID_IP_MASK)
 		return GT2AddressError;
 
+	// create the connection object
 	result = gti2NewOutgoingConnection(socket, &connectionTemp, ip, port);
 	if(result)
 		return result;
 
+	// save the timeout value
 	connectionTemp->timeout = (unsigned int)timeout;
 
+	// initiate the connection attempt
 	result = gti2StartConnectionAttempt(connectionTemp, message, len, callbacks);
 	if(result)
 	{
@@ -160,6 +195,7 @@ GT2Result gt2Connect
 		return result;
 	}
 
+	// if not blocking, return now
 	if(!blocking)
 	{
 		if(connection)
@@ -167,20 +203,28 @@ GT2Result gt2Connect
 		return GT2Success;
 	}
 
+	// we're not really in a callback, but this will prevent the connection
+	// from being freed before the loop finishes.
 	connectionTemp->callbackLevel++;
 
+	// if blocking, loop until the connect attempt is done
 	do
 	{
+		// think
 		gt2Think(socket);
 
+		// check if we're done
 		done = (connectionTemp->state >= GTI2Connected);
 
+		// if we're not done, take a rest
 		if(!done)
 			msleep(1);
 	} while(!done);
 
+	// bring the callback level back down
 	connectionTemp->callbackLevel--;
 
+	// is it success?
 	if(connectionTemp->state == GTI2Connected)
 		*connection = connectionTemp;
 
@@ -195,11 +239,14 @@ GT2Result gt2Send
 	GT2Bool reliable
 )
 {
+	// used to check for voice data in reliable messages
 	unsigned short vdpDataLength;
 	
+	// can't send a message if not connected
 	if(connection->state != GTI2Connected)
 		return GT2InvalidConnection;
 
+	// check the message and len
 	gti2MessageCheck(&message, &len);
 	
 	if (reliable && connection->socket->protocolType == GTI2VdpProtocol)
@@ -210,6 +257,7 @@ GT2Result gt2Send
 			return GT2InvalidMessage;
 	}
 		
+	// do we need to filter it?
 	if(ArrayLength(connection->sendFilters))
 	{
 		gti2SendFilterCallback(connection, 0, message, len, reliable);
@@ -267,6 +315,9 @@ void gt2CloseAllConnectionsHard(GT2Socket socket)
 	ov00_02328E18 = 0;
 }
 
+/*************************
+** MESSAGE CONFIRMATION **
+*************************/
 GT2MessageID gt2GetLastSentMessageID(GT2Connection connection)
 {
 	return (GT2MessageID)(connection->serialNumber - 1);
@@ -277,6 +328,9 @@ GT2Bool gt2WasMessageIDConfirmed(GT2Connection connection, GT2MessageID messageI
 	return gti2WasMessageIDConfirmed(connection, messageID);
 }
 
+/*********************
+** FILTER FUNCTIONS **
+*********************/
 
 GT2Bool gt2AddSendFilter(GT2Connection connection, gt2SendFilterCallback callback)
 {
@@ -308,6 +362,9 @@ void gt2FilteredReceive(GT2Connection connection, int filterID, GT2Byte * messag
 	gti2FilteredReceive(connection, filterID, message, len, reliable);
 }
 
+/*******************
+** INFO FUNCTIONS **
+*******************/
 
 GT2Socket gt2GetConnectionSocket(GT2Connection connection)
 {
@@ -365,6 +422,9 @@ int gt2GetOutgoingBufferFreeSpace(GT2Connection connection)
 	return (connection->outgoingBuffer.size - connection->outgoingBuffer.len);
 }
 
+/*****************************
+** SOCKET SHARING FUNCTIONS **
+*****************************/
 
 SOCKET gt2GetSocketSOCKET(GT2Socket socket)
 {
@@ -376,6 +436,9 @@ void gt2SetUnrecognizedMessageCallback(GT2Socket socket, gt2UnrecognizedMessageC
 	socket->unrecognizedMessageCallback = callback;
 }
 
+/************************
+** USER DATA FUNCTIONS **
+************************/
 
 void gt2SetSocketData(GT2Socket socket, void * data)
 {
@@ -405,6 +468,9 @@ void * gt2GetConnectionData(GT2Connection connection)
 	return connection->data;
 }
 
+/*******************
+** DUMP FUNCTIONS **
+*******************/
 
 void gt2SetSendDump(GT2Socket socket, gt2DumpCallback callback)
 {

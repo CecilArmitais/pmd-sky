@@ -1,5 +1,12 @@
+/*
+GameSpy GHTTP SDK 
+Dan "Mr. Pants" Schoenblum
+dan@gamespy.com
 
+Copyright 1999-2007 GameSpy Industries, Inc
 
+devsupport@gamespy.com
+*/
 
 #include "gs/ghttp/ghttpPost.h"
 #include "gs/ghttp/ghttpMain.h"
@@ -11,6 +18,8 @@
 #include "gs/common/gsXML.h"
 
 
+// The border between parts in a file send.
+///////////////////////////////////////////
 #define GHI_MULTIPART_BOUNDARY          "Qr4G823s23d---<<><><<<>--7d118e0536"
 #define GHI_MULTIPART_BOUNDARY_BASE     "--" GHI_MULTIPART_BOUNDARY
 #define GHI_MULTIPART_BOUNDARY_FIRST    GHI_MULTIPART_BOUNDARY_BASE CRLF
@@ -20,16 +29,20 @@
 #define GHI_LEGAL_URLENCODED_CHARS      "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_@-.*"
 #define GHI_DIGITS                      "0123456789ABCDEF"
 
-#define GHI_DIME_VERSION         (0x1<<3)
+// DIME header settings
+    // first byte is a combination of VERSION + first/last/chunked
+#define GHI_DIME_VERSION         (0x1<<3) // 5th bit (from the left)
 #define GHI_DIMEFLAG_FIRSTRECORD (1<<2)
 #define GHI_DIMEFLAG_LASTRECORD  (1<<1)
 #define GHI_DIMEFLAG_CHUNKED     (1<<0)
+    // second byte is combination of TYPE_T and reserved (4bits = 0)
 #define GHI_DIMETYPE_T_UNCHANGED (0x0 << 4)
 #define GHI_DIMETYPE_T_MEDIA     (0x1 << 4)
 #define GHI_DIMETYPE_T_URI       (0x2 << 4)
 #define GHI_DIMETYPE_T_UNKNOWN   (0x3 << 4)
-#define GHI_DIMETYPE_T_EMPTY     (0x4 << 4)
+#define GHI_DIMETYPE_T_EMPTY     (0x4 << 4) // lengths must be set to 0
 
+//#define GHI_DIME_SOAPID "gsi:soap"
 #define GHI_DIME_SOAPID "cid:id0"
 #define GHI_DIME_SOAPTYPE "http://schemas.xmlsoap.org/soap/envelope/"
 
@@ -41,16 +54,24 @@ typedef struct GSIDimeHeader
 	gsi_u16 mIdLength;
 	gsi_u16 mTypeLength;
 	gsi_u32 mDataLength;
+	// gsi_u8 mOptions[mOptionsLength];
+	// gsi_u8 mId[mIdLength];
+	// gsi_u8 mType[mTypeLength];
+	// gsi_u8 mData[mDataLength];
 } GHIDimeHeader;
 
+// POST TYPES.
+//////////////
 typedef enum
 {
-	GHIString,
-	GHIFileDisk,
-	GHIFileMemory,
-	GHIXmlData
+	GHIString,      // A regular string.
+	GHIFileDisk,    // A file from disk.
+	GHIFileMemory,  // A file from memory.
+	GHIXmlData      // XML Soap. (long string)
 } GHIPostDataType;
 
+// POST OBJECT.
+///////////////
 typedef struct GHIPost
 {
 	DArray data;
@@ -62,6 +83,8 @@ typedef struct GHIPost
 	GHTTPBool autoFree;
 } GHIPost;
 
+// POST DATA.
+/////////////
 typedef struct GHIPostStringData
 {
 	char * string;
@@ -103,6 +126,11 @@ typedef struct GHIPostData
 	} data;
 } GHIPostData;
 
+// POST STATE.
+//////////////
+//typedef struct GHIPostStringState
+//{
+//} GHIPostStringState;
 
 typedef struct GHIPostFileDiskState
 {
@@ -110,8 +138,14 @@ typedef struct GHIPostFileDiskState
 	long len;
 } GHIPostFileDiskState;
 
+//typedef struct GHIPostFileMemoryState
+//{
+//} GHIPostFileMemoryState;
 
 
+//typedef struct GHIPostSoapState
+//{
+//} GHIPostSoapState;
 
 typedef struct GHIPostState
 {
@@ -119,10 +153,15 @@ typedef struct GHIPostState
 	int pos;
 	union
 	{
+		//GHIPostStringState string;
 		GHIPostFileDiskState fileDisk;
+		//GHIPostFileMemoryState fileMemory;
+		//GHIPostSoapState soap;
 	} state;
 } GHIPostState;
 
+// FUNCTIONS.
+/////////////
 static void ghiPostDataFree
 (
 	void * elem
@@ -130,21 +169,31 @@ static void ghiPostDataFree
 {
 	GHIPostData * data = (GHIPostData *)elem;
 
+	// Free the name.
+	/////////////////
 	if (data->type != GHIXmlData)
 		gsifree(data->name);
 
+	// Free based on type.
+	//////////////////////
 	if(data->type == GHIString)
 	{
+		// Free the string string.
+		/////////////////////////
 		gsifree(data->data.string.string);
 	}
 	else if(data->type == GHIFileDisk)
 	{
+		// Free the strings.
+		////////////////////
 		gsifree(data->data.fileDisk.filename);
 		gsifree(data->data.fileDisk.reportFilename);
 		gsifree(data->data.fileDisk.contentType);
 	}
 	else if(data->type == GHIFileMemory)
 	{
+		// Free the strings.
+		////////////////////
 		gsifree(data->data.fileMemory.reportFilename);
 		gsifree(data->data.fileMemory.contentType);
 	}
@@ -154,6 +203,8 @@ static void ghiPostDataFree
 	}
 	else
 	{
+		// The type didn't match any known types.
+		/////////////////////////////////////////
 		assert(0);
 	}
 }
@@ -165,13 +216,19 @@ GHTTPPost ghiNewPost
 {
 	GHIPost * post;
 
+	// Allocate the post object.
+	////////////////////////////
 	post = (GHIPost *)gsimalloc(sizeof(GHIPost));
 	if(!post)
 		return NULL;
 
+	// Initialize it.
+	/////////////////
 	memset(post, 0, sizeof(GHIPost));
 	post->autoFree = GHTTPTrue;
 
+	// Create the array of data objects.
+	////////////////////////////////////
 	post->data = ArrayNew(sizeof(GHIPostData), 0, ghiPostDataFree);
 	if(!post->data)
 	{
@@ -210,8 +267,12 @@ void ghiFreePost
 {
 	GHIPost * post = (GHIPost *)_post;
 
+	// Free the array of data objects.
+	//////////////////////////////////
 	ArrayFree(post->data);
 
+	// Free the post object.
+	////////////////////////
 	gsifree(post);
 }
 
@@ -227,6 +288,8 @@ GHTTPBool ghiPostAddString
 	int len;
 	int rcode;
 
+	// Copy the strings.
+	////////////////////
 	name = goastrdup(name);
 	string = goastrdup(string);
 	if(!name || !string)
@@ -236,6 +299,8 @@ GHTTPBool ghiPostAddString
 		return GHTTPFalse;
 	}
 
+	// Set the data.
+	////////////////
 	memset(&data, 0, sizeof(GHIPostData));
 	data.type = GHIString;
 	data.name = (char *)name;
@@ -244,6 +309,8 @@ GHTTPBool ghiPostAddString
 	data.data.string.len = len;
 	data.data.string.invalidChars = GHTTPFalse;
 
+	// Are there any invalid characters?
+	////////////////////////////////////
 	rcode = (int)strspn(string, GHI_LEGAL_URLENCODED_CHARS);
 	if(rcode != len)
 	{
@@ -252,6 +319,8 @@ GHTTPBool ghiPostAddString
 
 		data.data.string.invalidChars = GHTTPTrue;
 
+		// Count the number, not including spaces.
+		//////////////////////////////////////////
 		for(i = 0 ; string[i] ; i++)
 			if(!strchr(GHI_LEGAL_URLENCODED_CHARS, string[i]) && (string[i] != ' '))
 				count++;
@@ -259,6 +328,8 @@ GHTTPBool ghiPostAddString
 		data.data.string.extendedChars = count;
 	}
 
+	// Add it.
+	//////////
 	ArrayAppend(post->data, &data);
 
 	return GHTTPTrue;
@@ -276,6 +347,8 @@ GHTTPBool ghiPostAddFileFromDisk
 	GHIPost * post = (GHIPost *)_post;
 	GHIPostData data;
 
+	// Copy the strings.
+	////////////////////
 	name = goastrdup(name);
 	filename = goastrdup(filename);
 	reportFilename = goastrdup(reportFilename);
@@ -289,6 +362,8 @@ GHTTPBool ghiPostAddFileFromDisk
 		return GHTTPFalse;
 	}
 
+	// Set the data.
+	////////////////
 	memset(&data, 0, sizeof(GHIPostData));
 	data.type = GHIFileDisk;
 	data.name = (char *)name;
@@ -296,10 +371,15 @@ GHTTPBool ghiPostAddFileFromDisk
 	data.data.fileDisk.reportFilename = (char *)reportFilename;
 	data.data.fileDisk.contentType = (char *)contentType;
 
+	// Add it.
+	//////////
 	ArrayAppend(post->data, &data);
 
+	// We have files.
+	/////////////////
 	post->hasFiles = GHTTPTrue;
 
+	// if we have both soap and a file we MUST use DIME
 	if (post->hasSoap == GHTTPTrue)
 		post->useDIME = GHTTPTrue;
 
@@ -319,6 +399,8 @@ GHTTPBool ghiPostAddFileFromMemory
 	GHIPost * post = (GHIPost *)_post;
 	GHIPostData data;
 
+	// Copy the strings.
+	////////////////////
 	name = goastrdup(name);
 	reportFilename = goastrdup(reportFilename);
 	contentType = goastrdup(contentType);
@@ -330,6 +412,8 @@ GHTTPBool ghiPostAddFileFromMemory
 		return GHTTPFalse;
 	}
 
+	// Set it.
+	//////////
 	memset(&data, 0, sizeof(GHIPostData));
 	data.type = GHIFileMemory;
 	data.name = (char *)name;
@@ -338,10 +422,15 @@ GHTTPBool ghiPostAddFileFromMemory
 	data.data.fileMemory.reportFilename = (char *)reportFilename;
 	data.data.fileMemory.contentType = (char *)contentType;
 
+	// Add it.
+	//////////
 	ArrayAppend(post->data, &data);
 
+	// We have a file.
+	//////////////////
 	post->hasFiles = GHTTPTrue;
 
+	// if we have both soap and a file we MUST use DIME
 	if (post->hasSoap == GHTTPTrue)
 		post->useDIME = GHTTPTrue;
 
@@ -355,6 +444,7 @@ GHTTPBool ghiPostAddXml
 )
 {
 	GHIPostData data;
+	//unsigned int rcode = 0;
 
 	GHIPost * post = (GHIPost *)_post;
 
@@ -363,6 +453,7 @@ GHTTPBool ghiPostAddXml
 	ArrayAppend(post->data, &data);
 	post->hasSoap = GHTTPTrue;
 
+	// if we have both soap and a file we MUST use DIME
 	if (post->hasFiles == GHTTPTrue)
 		post->useDIME = GHTTPTrue;
 
@@ -378,6 +469,8 @@ void ghiPostSetCallback
 {
 	GHIPost * post = (GHIPost *)_post;
 
+	// Set the callback and param.
+	//////////////////////////////
 	post->callback = callback;
 	post->param = param;
 }
@@ -393,6 +486,8 @@ const char * ghiPostGetContentType
 	if(!post)
 		return "";
 
+	// Report content-type based on if we are sending files or not.
+	///////////////////////////////////////////////////////////////
 	if(post->useDIME)
 		return ("application/dime");
 	else if (post->hasFiles)
@@ -440,17 +535,17 @@ static int ghiPostGetNoFilesContentLength
 			total += (int)strlen(data->name);
 			total += data->data.string.len;
 			total += (data->data.string.extendedChars * 2);
-			total++;
+			total++;  // '='
 		}
 		else if (data->type == GHIXmlData)
 		{
-			GS_ASSERT(foundSoapAlready == 0);
+			GS_ASSERT(foundSoapAlready == 0); // only support one soap object per request
 			foundSoapAlready = 1;
 			total += gsXmlWriterGetDataLength(data->data.xml.xml);
 		}
 	}
 
-	total += (num - 1);
+	total += (num - 1);  // '&'
 
 	GSI_UNUSED(foundSoapAlready);
 	return total;
@@ -489,9 +584,9 @@ static int ghiPostGetHasFilesContentLength
 		{
 			GS_ASSERT(!post->hasSoap);
 			boundaryLen = (int)strlen(GHI_MULTIPART_BOUNDARY_BASE);
-			stringBaseLen = (boundaryLen + 47);
-			fileBaseLen = (boundaryLen + 76);
-			xmlBaseLen = 0;
+			stringBaseLen = (boundaryLen + 47);  // + name + string
+			fileBaseLen = (boundaryLen + 76);  // + name + filename + content-type + file
+			xmlBaseLen = 0; // no boundaries for text/xml type soap
 			endLen = (boundaryLen + 4);
 		}
 	}
@@ -524,6 +619,7 @@ static int ghiPostGetHasFilesContentLength
 
 			if (post->useDIME)
 			{
+				// have to include padding bytes!
 				int padBytes = 0;
 
 				padBytes = 4-(int)strlen(data->name)%4;
@@ -549,6 +645,7 @@ static int ghiPostGetHasFilesContentLength
 
 			if (post->useDIME)
 			{
+				// have to include padding bytes!
 				int padBytes = 0;
 
 				padBytes = 4-(int)strlen(data->name)%4;
@@ -566,12 +663,13 @@ static int ghiPostGetHasFilesContentLength
 		{
 			int padBytes = 0;
 
-			GS_ASSERT(foundSoapAlready == 0);
-			GS_ASSERT(post->useDIME);
+			GS_ASSERT(foundSoapAlready == 0); // only one soap envelope per request
+			GS_ASSERT(post->useDIME); // soap+file = use DIME
 			foundSoapAlready = 1;
 			total += xmlBaseLen;
 			total += gsXmlWriterGetDataLength(data->data.xml.xml);
 
+			// have to include padding bytes!
 			padBytes = 4-(int)gsXmlWriterGetDataLength(data->data.xml.xml)%4;
 			if (padBytes != 4)
 				total += padBytes;
@@ -591,6 +689,8 @@ static int ghiPostGetHasFilesContentLength
 		}
 	}
 
+	// Add the end.
+	///////////////
 	total += endLen;
 
 	GSI_UNUSED(foundSoapAlready);
@@ -621,21 +721,31 @@ static GHTTPBool ghiPostStateInit
 {
 	GHIPostDataType type;
 
+	// The type.
+	////////////
 	type = state->data->type;
 
+	// Set the position to sending header.
+	//////////////////////////////////////
 	state->pos = -1;
 
+	// Init based on type.
+	//////////////////////
 	if(type == GHIString)
 	{
 	}
 	else if(type == GHIFileDisk)
 	{
+		// Open the file.
+		/////////////////
 #ifndef NOFILE
 		state->state.fileDisk.file = fopen(state->data->data.fileDisk.filename, "rb");
 #endif
 		if(!state->state.fileDisk.file)
 			return GHTTPFalse;
 
+		// Get the file length.
+		///////////////////////
 		if(fseek(state->state.fileDisk.file, 0, SEEK_END) != 0)
 			return GHTTPFalse;
 		state->state.fileDisk.len = ftell(state->state.fileDisk.file);
@@ -651,6 +761,8 @@ static GHTTPBool ghiPostStateInit
 	}
 	else
 	{
+		// The type didn't match any known types.
+		/////////////////////////////////////////
 		assert(0);
 
 		return GHTTPFalse;
@@ -666,8 +778,12 @@ static void ghiPostStateCleanup
 {
 	GHIPostDataType type;
 
+	// The type.
+	////////////
 	type = state->data->type;
 
+	// Init based on type.
+	//////////////////////
 	if(type == GHIString)
 	{
 	}
@@ -685,6 +801,8 @@ static void ghiPostStateCleanup
 	}
 	else
 	{
+		// The type didn't match any known types.
+		/////////////////////////////////////////
 		assert(0);
 	}
 }
@@ -704,6 +822,8 @@ GHTTPBool ghiPostInitState
 	if(!connection->post)
 		return GHTTPFalse;
 
+	// Create an array for the states.
+	//////////////////////////////////
 	connection->postingState.index = 0;
 	connection->postingState.bytesPosted = 0;
 	connection->postingState.totalBytes = 0;
@@ -715,34 +835,57 @@ GHTTPBool ghiPostInitState
 	if(!connection->postingState.states)
 		return GHTTPFalse;
 
+	// Setup all the states.
+	////////////////////////
 	for(i = 0 ; i < len ; i++)
 	{
+		// Get the data object for this index.
+		//////////////////////////////////////
 		data = (GHIPostData *)ArrayNth(connection->post->data, i);
 
+		// Initialize the state's members.
+		//////////////////////////////////
 		memset(&state, 0, sizeof(GHIPostState));
 		state.data = data;
 
+		// Call the init function.
+		//////////////////////////
 		if(!ghiPostStateInit(&state))
 		{
+			// We need to cleanup everything we just initialized.
+			/////////////////////////////////////////////////////
 			for(i-- ; i >= 0 ; i--)
 			{
 				pState = (GHIPostState *)ArrayNth(connection->postingState.states, i);
 				ghiPostStateCleanup(pState);
 			}
 
+			// Free the array.
+			//////////////////
 			ArrayFree(connection->postingState.states);
 			connection->postingState.states = NULL;
 
 			return GHTTPFalse;
 		}
 
+		// Add it to the array.
+		///////////////////////
 		ArrayAppend(connection->postingState.states, &state);
 	}
 
+	// If this asserts, there aren't the same number of state objects as data objects.
+	// There should be a 1-to-1 mapping between data and states.
+	//////////////////////////////////////////////////////////////////////////////////
 	assert(ArrayLength(connection->post->data) == ArrayLength(connection->postingState.states));
 
+	// Get the total number of bytes.
+	/////////////////////////////////
 	connection->postingState.totalBytes = ghiPostGetContentLength(connection);
 
+	// Wait for continue before posting.
+	//	  -- Enabled for Soap messages only
+	//    -- Disabled for all other content because many web servers do not support it
+	//////////////////////////////////////////////////////
 	if (connection->post->hasSoap == GHTTPTrue)
 		connection->postingState.waitPostContinue = GHTTPTrue;
 	else
@@ -760,6 +903,8 @@ void ghiPostCleanupState
 	int len;
 	GHIPostState * state;
 
+	// Loop through and call the cleanup function.
+	//////////////////////////////////////////////
 	if(connection->postingState.states)
 	{
 		len = ArrayLength(connection->postingState.states);
@@ -769,10 +914,14 @@ void ghiPostCleanupState
 			ghiPostStateCleanup(state);
 		}
 
+		// Free the array.
+		//////////////////
 		ArrayFree(connection->postingState.states);
 		connection->postingState.states = NULL;
 	}
 
+	// Free the post.
+	/////////////////
 	if(connection->post && connection->post->autoFree)
 	{
 		ghiFreePost(connection->post);
@@ -786,14 +935,20 @@ static GHIPostingResult ghiPostStringStateDoPosting
 	GHIConnection * connection
 )
 {
+	//GHTTPBool result;
 	
 	assert(state->pos >= 0);
 
+	// Is this an empty string?
+	///////////////////////////
 	if(state->data->data.string.len == 0)
 		return GHIPostingDone;
 
 	assert(state->pos < state->data->data.string.len);
 
+	// If we're doing a simple post, we need to fix invalid characters.
+	//   - only applies to simple posts
+	///////////////////////////////////////////////////////////////////
 	if(!connection->post->hasFiles && !connection->post->hasSoap && state->data->data.string.invalidChars)
 	{
 		int i;
@@ -802,32 +957,45 @@ static GHIPostingResult ghiPostStringStateDoPosting
 		char hex[4] = "%00";
 		GHIBuffer *writeBuffer;
 
+		// When encrypting, we need space for two copies
 		if (connection->encryptor.mEngine == GHTTPEncryptionEngine_None)
 			writeBuffer = &connection->sendBuffer; 
 		else
 			writeBuffer = &connection->encodeBuffer;
 
+		// This could probably be done a lot better.
+		////////////////////////////////////////////
 		for(i = 0 ; (c = string[i]) != 0 ; i++)
 		{
 			if(strchr(GHI_LEGAL_URLENCODED_CHARS, c))
 			{
+				// Legal.
+				/////////
+				//result = ghiAppendCharToBuffer(writeBuffer, c);
 				ghiAppendCharToBuffer(writeBuffer, c);
 			}
 			else if(c == ' ')
 			{
+				// Space.
+				/////////
+				//result = ghiAppendCharToBuffer(writeBuffer, '+');
 				ghiAppendCharToBuffer(writeBuffer, '+');
 			}
 			else
 			{
+				// To hex.
+				//////////
 				assert((c / 16) < 16);
 				hex[1] = GHI_DIGITS[c / 16];
 				hex[2] = GHI_DIGITS[c % 16];
+				//result = ghiAppendDataToBuffer(writeBuffer, hex, 3);
 				ghiAppendDataToBuffer(writeBuffer, hex, 3);
 			}
 		}
 	}
 	else
 	{
+		// copy the string as-is, encrypting if necessary
 		GHITrySendResult result = ghiTrySendThenBuffer(connection, 
 			state->data->data.string.string, state->data->data.string.len);
 		if (result == GHITrySendError)
@@ -836,8 +1004,11 @@ static GHIPostingResult ghiPostStringStateDoPosting
 			return GHIPostingDone;
 	}
 
+	// Send the URL fixed string
+	////////////////////////////
 	if (connection->encryptor.mEngine == GHTTPEncryptionEngine_None)
 	{
+		// The URL fixed string was written to the send buffer, so send it!
 		if (!ghiSendBufferedData(connection))
 			return GHIPostingError;
 
@@ -847,6 +1018,8 @@ static GHIPostingResult ghiPostStringStateDoPosting
 	}
 	else
 	{
+		// SSL data is in the "to be encrypted" buffer, so wait until
+		// we have the full MIME form before encrypting (for efficiency)
 		return GHIPostingDone;
 	}
 }
@@ -861,9 +1034,11 @@ static GHIPostingResult ghiPostXmlStateDoPosting
 	char pad[3] = { '\0', '\0', '\0' };
 	int padlen = 0;
 	
+	// make sure state is valid
 	GS_ASSERT(state->pos >= 0);
 	GS_ASSERT(connection->post != NULL);
 
+	// when using a DIME, we have to pad to multiple of 4
 	if (connection->post->useDIME)
 	{
 		padlen = 4-(gsXmlWriterGetDataLength(xml)%4);
@@ -875,6 +1050,7 @@ static GHIPostingResult ghiPostXmlStateDoPosting
 	{
 		GHITrySendResult result;
 
+		// plain text - send immediately
 		result = ghiTrySendThenBuffer(connection, gsXmlWriterGetData(xml), gsXmlWriterGetDataLength(xml));
 		if (result == GHITrySendError)
 			return GHIPostingError;
@@ -885,7 +1061,8 @@ static GHIPostingResult ghiPostXmlStateDoPosting
 	}
 	else
 	{
-		GS_ASSERT(connection->encodeBuffer.len >= 0);
+		// Copy to encode buffer before encrypting
+		GS_ASSERT(connection->encodeBuffer.len >= 0); // there must be a header for this soap data!
 		if (!ghiAppendDataToBuffer(&connection->encodeBuffer, gsXmlWriterGetData(xml), gsXmlWriterGetDataLength(xml)) ||
 			!ghiAppendDataToBuffer(&connection->encodeBuffer, pad, padlen) ||
 			!ghiEncryptDataToBuffer(&connection->sendBuffer, connection->encodeBuffer.data, connection->encodeBuffer.len)
@@ -894,11 +1071,14 @@ static GHIPostingResult ghiPostXmlStateDoPosting
 			return GHIPostingError;
 		}
 
+		// Clear out our temporary buffer
 		ghiResetBuffer(&connection->encodeBuffer);
 
+		// Send what we can now
 		if (GHTTPFalse == ghiSendBufferedData(connection))
 			return GHIPostingError;
 
+		// is there more to send?
 		if (connection->sendBuffer.pos == connection->sendBuffer.len)
 			ghiResetBuffer(&connection->sendBuffer);
 
@@ -920,8 +1100,12 @@ static GHIPostingResult ghiPostFileDiskStateDoPosting
 	assert(state->pos < state->state.fileDisk.len);
 	assert(state->pos == (int)ftell(state->state.fileDisk.file));
 
+	// Loop while data is being sent.
+	/////////////////////////////////
 	do
 	{
+		// Read some data from the file.
+		////////////////////////////////
 		len = (int)fread(buffer, 1, sizeof(buffer), state->state.fileDisk.file);
 		if(len <= 0)
 		{
@@ -930,8 +1114,12 @@ static GHIPostingResult ghiPostFileDiskStateDoPosting
 			return GHIPostingError;
 		}
 
+		// Update our position.
+		///////////////////////
 		state->pos += len;
 
+		// Check for too much.
+		//////////////////////
 		if(state->pos > state->state.fileDisk.len)
 		{
 			connection->completed = GHTTPTrue;
@@ -939,12 +1127,17 @@ static GHIPostingResult ghiPostFileDiskStateDoPosting
 			return GHIPostingError;
 		}
 
+		// Send.
+		////////
 		result = ghiTrySendThenBuffer(connection, buffer, len);
 		if(result == GHITrySendError)
 			return GHIPostingError;
 
+		// Check if we've handled everything.
+		/////////////////////////////////////
 		if(state->pos == state->state.fileDisk.len)
 		{
+			// when using a DIME, we have to pad to multiple of 4
 			if (connection->post->useDIME)
 			{
 				char pad[3] = { '\0', '\0', '\0' };
@@ -974,13 +1167,18 @@ static GHIPostingResult ghiPostFileMemoryStateDoPosting
 
 	assert(state->pos >= 0);
 
+	// Is this an empty file?
+	/////////////////////////
 	if(state->data->data.fileMemory.len == 0)
 		return GHIPostingDone;
 
 	assert(state->pos < state->data->data.fileMemory.len);
 
+	// Send what we can.
+	////////////////////
 	if (connection->encryptor.mEngine == GHTTPEncryptionEngine_None)
 	{
+		// Plain text: Send directly from memory
 		do
 		{
 			len = (state->data->data.fileMemory.len - state->pos);
@@ -988,10 +1186,15 @@ static GHIPostingResult ghiPostFileMemoryStateDoPosting
 			if(gsiSocketIsError(rcode))
 				return GHIPostingError;
 
+			// Update the pos.
+			//////////////////
 			state->pos += rcode;
 
+			// Did we send it all?
+			//////////////////////
 			if(state->data->data.fileMemory.len == state->pos)
 			{
+				// when using a DIME, we have to pad to multiple of 4
 				if (connection->post->useDIME)
 				{
 					char pad[3] = { '\0', '\0', '\0' };
@@ -1006,10 +1209,11 @@ static GHIPostingResult ghiPostFileMemoryStateDoPosting
 			}
 		}
 		while(rcode);
-		return GHIPostingPosting;
+		return GHIPostingPosting; // (rcode == 0) ?
 	}
 	else
 	{
+		// Encrypted: can't avoid the copy due to encryption+MAC
 		GHITrySendResult result;
 		do 
 		{
@@ -1019,10 +1223,15 @@ static GHIPostingResult ghiPostFileMemoryStateDoPosting
 			if (result == GHITrySendError)
 				return GHIPostingError;
 			
+			// Update the pos.
+			//////////////////
 			state->pos += len;
 
+			// Did we send it all?
+			//////////////////////
 			if(state->data->data.fileMemory.len == state->pos)
 			{
+				// when using a DIME, we have to pad to multiple of 4
 				if (connection->post->useDIME)
 				{
 					char pad[3] = { '\0', '\0', '\0' };
@@ -1052,16 +1261,26 @@ static GHIPostingResult ghiPostStateDoPosting
 	int len = 0;
 	GHITrySendResult result;
 
+	// Check for sending the header.
+	////////////////////////////////
 	if(state->pos == -1)
 	{
 		char buffer[2048];
 		
+		// Bump up the position so we only send the header once.
+		////////////////////////////////////////////////////////
 		state->pos = 0;
 
+		// Check if this is a simple post.
+		//////////////////////////////////
 		if(!connection->post->hasFiles && !connection->post->hasSoap)
 		{
+			// Simple post only supports strings.
+			/////////////////////////////////////
 			assert(state->data->type == GHIString);
 
+			// Format the header.
+			/////////////////////
 			if(first)
 				sprintf(buffer, "%s=", state->data->name);
 			else
@@ -1069,6 +1288,8 @@ static GHIPostingResult ghiPostStateDoPosting
 		}
 		else
 		{
+			// Format the header based on string or file.
+			/////////////////////////////////////////////
 			if(state->data->type == GHIString)
 			{
 				sprintf(buffer,
@@ -1083,6 +1304,8 @@ static GHIPostingResult ghiPostStateDoPosting
 			{
 				if (connection->post->useDIME)
 				{
+					// use DIME header
+					//    Copy from a temp struct to circumvent alignment issues
 					int writePos = 0;
 					int padBytes = 0;
 					GHIDimeHeader header;
@@ -1101,6 +1324,7 @@ static GHIPostingResult ghiPostStateDoPosting
 					memcpy(&buffer[writePos], &header, sizeof(GHIDimeHeader));
 					writePos += sizeof(GHIDimeHeader);
 
+					// id
 					memcpy(&buffer[writePos], GHI_DIME_SOAPID, sizeof(GHI_DIME_SOAPID));
 					writePos += strlen(GHI_DIME_SOAPID);
 					padBytes = (int)(4-strlen(GHI_DIME_SOAPID)%4);
@@ -1110,6 +1334,7 @@ static GHIPostingResult ghiPostStateDoPosting
 							buffer[writePos++] = '\0';
 					}
 
+					// type
 					{
 						unsigned int copyPairs;
 						const unsigned char * copySrc;
@@ -1160,6 +1385,8 @@ static GHIPostingResult ghiPostStateDoPosting
 
 				if (connection->post->useDIME)
 				{
+					// use DIME header
+					//    Copy from a temp struct to circumvent alignment issues
 					int writePos = 0;
 					int padBytes = 0;
 					GHIDimeHeader header;
@@ -1178,6 +1405,7 @@ static GHIPostingResult ghiPostStateDoPosting
 					memcpy(&buffer[writePos], &header, sizeof(GHIDimeHeader));
 					writePos += sizeof(GHIDimeHeader);
 
+					// id
 					strcpy(&buffer[writePos], state->data->name);
 					writePos += strlen(state->data->name);
 					padBytes = (int)(4-strlen(state->data->name)%4);
@@ -1187,6 +1415,7 @@ static GHIPostingResult ghiPostStateDoPosting
 							buffer[writePos++] = '\0';
 					}
 
+					// type
 					strcpy(&buffer[writePos], contentType);
 					writePos += strlen(contentType);
 					padBytes = (int)(4-strlen(contentType)%4);
@@ -1200,6 +1429,7 @@ static GHIPostingResult ghiPostStateDoPosting
 				}
 				else
 				{
+					// use MIME header
 					sprintf(buffer,
 						"%s"
 						"Content-Disposition: form-data; "
@@ -1218,19 +1448,26 @@ static GHIPostingResult ghiPostStateDoPosting
 			}
 		}
 
+		// If sending plain text, send right away
 		if (connection->encryptor.mEngine == GHTTPEncryptionEngine_None)
 		{
+			// Try sending. (the one-time header)
+			/////////////////////////////////////
 			if (len == 0)
 				len = (int)strlen(buffer);
 			result = ghiTrySendThenBuffer(connection, buffer, len);
 			if(result == GHITrySendError)
 				return GHIPostingError;
 
+			// If it was buffered, don't try anymore.
+			/////////////////////////////////////////
 			if(result == GHITrySendBuffered)
 				return GHIPostingPosting;
 
+			// We sent everything, reset the send buffer to conserve space
 			ghiResetBuffer(&connection->sendBuffer);
 		}
+		// SSL: encrypt and send
 		else
 		{
 			if (len == 0)
@@ -1240,13 +1477,17 @@ static GHIPostingResult ghiPostStateDoPosting
 			if (GHTTPFalse == ghiSendBufferedData(connection))
 				return GHIPostingError;
 
+			// any data remaining?
 			if (connection->sendBuffer.pos < connection->sendBuffer.len)
 				return GHIPostingPosting;
 
+			// We sent everything, reset the send buffer to conserve space
 			ghiResetBuffer(&connection->sendBuffer);
 		}
 	}
 
+	// Post based on type.
+	//////////////////////
 	if(state->data->type == GHIString)
 		return ghiPostStringStateDoPosting(state, connection);
 
@@ -1278,30 +1519,48 @@ GHIPostingResult ghiPostDoPosting
 	assert(connection->postingState.index >= 0);
 	assert(connection->postingState.index <= ArrayLength(connection->postingState.states));
 
+	// Cache some stuff.
+	////////////////////
 	postingState = &connection->postingState;
 	len = ArrayLength(postingState->states);
 
+	// Check for buffered data.
+	///////////////////////////
 	if(connection->sendBuffer.pos < connection->sendBuffer.len)
 	{
+		// Send the buffered data.
+		//////////////////////////
 		if(!ghiSendBufferedData(connection))
 			return GHIPostingError;
 
+		// Check if we couldn't send it all.
+		////////////////////////////////////
 		if(connection->sendBuffer.pos < connection->sendBuffer.len)
 			return GHIPostingPosting;
 
+		// We sent it all, so reset the buffer.
+		///////////////////////////////////////
 		ghiResetBuffer(&connection->sendBuffer);
 
+		// If uploading a DIME attachment, wait for HTTP continue.
+		//////////////////////////////////////////////////////////
 		if (connection->postingState.waitPostContinue)
 			return GHIPostingWaitForContinue;
 
+		// Was that all that's left?
+		////////////////////////////
 		if(connection->postingState.index == len)
 			return GHIPostingDone;
 	}
 
+	// When posting soap and DIME attachments, we should terminate the
+	// header and wait for a response.  This will either be a continue or
+	// a server error.
 	if (connection->postingState.waitPostContinue)
 	{
 		if (connection->post->hasFiles || connection->post->hasSoap)
 		{
+			// terminate the header and wait for a response
 		  	GS_ASSERT(connection->encodeBuffer.len == 0);
 			trySendResult = ghiTrySendThenBuffer(connection, CRLF, (int)strlen(CRLF));
 			if(trySendResult == GHITrySendError)
@@ -1312,41 +1571,61 @@ GHIPostingResult ghiPostDoPosting
 			{
 				if (connection->postingState.waitPostContinue == GHTTPTrue)
 					return GHIPostingWaitForContinue;
+				//else
+				//	fall through
 			}
 		}
 		else
 		{
+			// simple posts don't have to wait
 			connection->postingState.waitPostContinue = GHTTPFalse;
+			// fall through
 		}
 	}
 
+	// Loop while there's data to upload.
+	/////////////////////////////////////
 	while(postingState->index < len)
 	{
+		// Get the current data state.
+		//////////////////////////////
 		postState = (GHIPostState *)ArrayNth(postingState->states, postingState->index);
 		assert(postState);
 
+		// Upload the current data.
+		///////////////////////////
 		postingResult = ghiPostStateDoPosting(postState, connection, 
 			(postingState->index == 0)?GHTTPTrue:GHTTPFalse,
 			(postingState->index == (ArrayLength(postingState->states)-1))?GHTTPTrue:GHTTPFalse);
 
+		// Check for error.
+		///////////////////
 		if(postingResult == GHIPostingError)
 		{
+			// Make sure we already set the error stuff.
+			////////////////////////////////////////////
 			assert(connection->completed && connection->result);
 
 			return GHIPostingError;
 		}
 
+		// Check for still posting.
+		///////////////////////////
 		if(postingResult == GHIPostingPosting)
 			return GHIPostingPosting;
 
+		// One more done.
+		/////////////////
 		postingState->index++;
 	}
 
+	// Encrypt and send anything left in the encode buffer
+	//   -- for example, when posting string data we don't encrypt until we have the entire string (for efficiency only)
 	if (connection->encryptor.mEngine != GHTTPEncryptionEngine_None)
 	{
 		if (connection->encodeBuffer.len > 0)
 		{
-			GS_ASSERT(connection->encodeBuffer.pos == 0);
+			GS_ASSERT(connection->encodeBuffer.pos == 0); // if you hit this, it means you forgot the clear the buffer
 			if (GHTTPFalse == ghiEncryptDataToBuffer(&connection->sendBuffer, 
 						connection->encodeBuffer.data, connection->encodeBuffer.len))
 			{
@@ -1356,15 +1635,20 @@ GHIPostingResult ghiPostDoPosting
 		}
 	}
 
+	// Send or buffer the end marker.
+	/////////////////////////////////
 	if(connection->post->hasFiles && !connection->post->useDIME)
 	{
 		GS_ASSERT(!connection->post->hasSoap);
 
+		// send MIME boundary end
 		trySendResult = ghiTrySendThenBuffer(connection, GHI_MULTIPART_BOUNDARY_END, (int)strlen(GHI_MULTIPART_BOUNDARY_END));
 		if(trySendResult == GHITrySendError)
 			return GHIPostingError;
 	}
 
+	// We're not done if there's stuff in the buffer.
+	/////////////////////////////////////////////////
 	if(connection->sendBuffer.pos < connection->sendBuffer.len)
 		return GHIPostingPosting;
 

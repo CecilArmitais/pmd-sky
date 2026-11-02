@@ -1,12 +1,19 @@
+///////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////
 #include "gs/common/gsPlatformThread.h"
 
 
+///////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////
 gsi_u32 gsiInterlockedIncrement(gsi_u32 * value)
 {
 	OSIntrMode state = OS_DisableInterrupts_IrqAndFiq();
 	gsi_u32 ret = ++(*value);
 	OS_RestoreInterrupts_IrqAndFiq(state);
 
+	// return "ret" rather than "value" here b/c
+	// value may be modified by another thread 
+	// before we can return it
 	return ret;
 }
 
@@ -16,10 +23,15 @@ gsi_u32 gsiInterlockedDecrement(gsi_u32 * value)
 	gsi_u32 ret = --(*value);
 	OS_RestoreInterrupts_IrqAndFiq(state);
 
+	// return "ret" rather than "value" here b/c
+	// value may be modified by another thread 
+	// before we can return it
 	return ret;
 }
 
 
+///////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////
 int gsiStartThread(GSThreadFunc aThreadFunc, gsi_u32 theStackSize, void *arg, GSIThreadID* theThreadIdOut)
 {
 	if(theStackSize & 0x3)

@@ -1,8 +1,14 @@
+///////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////
 #include "gs/common/gsPlatformSocket.h"
 #include "gs/common/gsPlatformUtil.h"
 #include "gs/common/gsMemory.h"
 
+// mj-ToDo: remove these and include the files int the linker instead. 
+// removing reference to other platforms.
+// remove all plat specific code from here, move it to the platspecific files.
 
+// Include platform separated functions
 #if defined(_X360)
 	#include "x360/gsSocketX360.c"
 #elif defined(_XBOX)
@@ -10,7 +16,9 @@
 #elif defined(_WIN32)
 	#include "win32/gsSocketWin32.c"
 #elif defined(_LINUX)
+	//#include "linux/gsSocketLinux.c"
 #elif defined(_MACOSX)
+	//#include "macosx/gsSocketMacOSX.c"
 #elif defined(_NITRO)
 	#include "nitro/gsSocketNitro.c"
 #elif defined(_PS2)
@@ -27,12 +35,18 @@
 #endif
 
 
-#if defined(_MSC_VER)
+// Disable compiler warnings for issues that are unavoidable.
+/////////////////////////////////////////////////////////////
+#if defined(_MSC_VER) // DevStudio
+	// Level4, "conditional expression is constant". 
+	// Occurs with use of the MS provided macro FD_SET
 	#pragma warning ( disable: 4127 )
-#endif
+#endif // _MSC_VER
 
 
 
+///////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////
 int SetSockBlocking(SOCKET sock, int isblocking)
 {
 	int rcode;
@@ -61,6 +75,10 @@ int SetSockBlocking(SOCKET sock, int isblocking)
 	rcode = SOC_Fcntl(sock, SOC_F_SETFL, val);
 #else
 	#if defined(_PS2) || defined(_PS3)
+		// EENet requires int
+		// SNSystems requires int
+		// Insock requires int
+		// PS3 requires int
 		gsi_i32 argp;
 	#else
 		unsigned long argp;
@@ -84,7 +102,7 @@ int SetSockBlocking(SOCKET sock, int isblocking)
 			if (isblocking)
 				argp = -1;
 			else
-				argp = 5;
+				argp = 5; //added longer timeout to 5ms
 			sceInsockSetRecvTimeout(sock, argp);
 			sceInsockSetSendTimeout(sock, argp);
 			sceInsockSetShutdownTimeout(sock, argp);
@@ -136,8 +154,9 @@ int DisableNagle(SOCKET sock)
 #else
 	GSI_UNUSED(sock);
 
+	// not supported
 	return 0;
-#endif
+#endif // moved this to here to silence VC warning
 }
 
 
@@ -188,6 +207,7 @@ int DisableNagle(SOCKET sock)
 		return size;
 	}
 	
+	// Formerly known as ghiSocketSelect
 #ifdef SN_SYSTEMS
 	#undef FD_SET
 	#define FD_SET(s,p)   ((p)->array[((s) - 1) >> SN_FD_SHR] |= \
@@ -206,6 +226,9 @@ int DisableNagle(SOCKET sock)
 		fd_set * aWriteFds  = NULL;
 		fd_set * aExceptFds = NULL;
 		int aResult;
+// 04-13-2005, Saad Nader
+// Added case for SN Systems that would 
+// handle errors after performing selects.
 #ifdef SN_SYSTEMS
 		int aOut, aOutLen = sizeof(aOut);
 #endif
@@ -215,6 +238,8 @@ int DisableNagle(SOCKET sock)
 		if (theSocket == INVALID_SOCKET)
 			return -1;
 
+		// Setup the parameters.
+		////////////////////////
 		if(theReadFlag != NULL)
 		{
 			FD_ZERO(&aReadSet);
@@ -234,13 +259,19 @@ int DisableNagle(SOCKET sock)
 			aExceptFds = &aExceptSet;
 		}
 #ifdef _PS3
+		// to do, port what is below in the else
+//int socketselect(int nfds, fd_set *readfds, fd_set *writefds,fd_set *exceptfds, struct timeval *timeout);
 	aResult = socketselect(FD_SETSIZE, aReadFds, aWriteFds, aExceptFds, &aTimeout);
 #else
+	// Perform the select
 	aResult = select(FD_SETSIZE, aReadFds, aWriteFds, aExceptFds, &aTimeout);
 #endif
 	if(gsiSocketIsError(aResult))
 		return -1;
 
+// 04-13-2005, Saad Nader
+// Added case for SN Systems that would 
+// handle errors after performing selects.
 #ifdef SN_SYSTEMS
 		getsockopt(theSocket, SOL_SOCKET, SO_ERROR, (char *)&aOut, &aOutLen);
 		if (aOut != 0)
@@ -248,6 +279,8 @@ int DisableNagle(SOCKET sock)
 			return 0;
 		}		
 #endif
+		// Check results.
+		/////////////////
 		if(theReadFlag != NULL)
 		{
 			if((aResult > 0) && FD_ISSET(theSocket, aReadFds))
@@ -269,26 +302,30 @@ int DisableNagle(SOCKET sock)
 			else
 				*theExceptFlag = 0;
 		}
-		return aResult;
+		return aResult; // 0 or 1 at this point
 	}
-#endif
+#endif // !nitro && !revolution && !insock
 	
 
+// Return 1 for immediate recv, otherwise 0
 int CanReceiveOnSocket(SOCKET sock)
 {
 	int aReadFlag = 0;
 	if (1 == GSISocketSelect(sock, &aReadFlag, NULL, NULL))
 		return aReadFlag;
 
+	// SDKs expect 0 on SOCKET_ERROR
 	return 0;
 }
 
+// Return 1 for immediate send, otherwise 0
 int CanSendOnSocket(SOCKET sock)
 {
 	int aWriteFlag = 0;
 	if (1 == GSISocketSelect(sock, NULL, &aWriteFlag, NULL))
 		return aWriteFlag;
 
+	// SDKs expect 0 on SOCKET_ERROR
 	return 0;
 }
 
@@ -348,72 +385,94 @@ HOSTENT * getlocalhost(void)
 	u_short flags;
 	IN_ADDR address;
 
+	// initialize the host
 	localhost.h_name = "localhost";
 	localhost.h_aliases = &aliases;
 	localhost.h_addrtype = AF_INET;
 	localhost.h_length = 0;
 	localhost.h_addr_list = ipPtrs;
 
+	// get the local interfaces
 	sceEENetGetIfnames(NULL, &num);
 	interfaces = (struct sceEENetIfname *)gsimalloc(num * sizeof(struct sceEENetIfname));
 	if(!interfaces)
 		return NULL;
 	sceEENetGetIfnames(interfaces, &num);
 
+	// loop through the interfaces
 	count = 0;
 	for(i = 0 ; i < num ; i++)
 	{
+		// the next interface
 		interface = &interfaces[i];
+		//printf("eenet%d: %s\n", i, interface->ifn_name);
 
+		// get the flags
 		len = sizeof(flags);
 		if(sceEENetGetIfinfo(interface->ifn_name, sceEENET_IFINFO_IFFLAGS, &flags, &len) != 0)
 			continue;
+		//printf("eenet%d flags: 0x%X\n", i, flags);
 
+		// check for up, running, and non-loopback
 		if(!(flags & (IFF_UP|IFF_RUNNING)) || (flags & IFF_LOOPBACK))
 			continue;
+		//printf("eenet%d: up and running, non-loopback\n", i);
 
+		// get the address
 		len = sizeof(address);
 		if(sceEENetGetIfinfo(interface->ifn_name, sceEENET_IFINFO_ADDR, &address, &len) != 0)
 			continue;
+		//printf("eenet%d: %s\n", i, inet_ntoa(address));
 
+		// add this address
 		ips[count] = address.s_addr;
 		ipPtrs[count] = (char *)&ips[count];
 		count++;
 	}
 
+	// free the interfaces
 	gsifree(interfaces);
 
+	// check that we got at least one IP
 	if(!count)
 		return NULL;
 
+	// finish filling in the host struct
 	localhost.h_length = (gsi_u16)sizeof(ips[0]);
 	ipPtrs[count] = NULL;
 
 	return &localhost;
 
+	////////////////////
+	// INSOCK
 #elif defined(INSOCK)
+	// Global storage
 	#define MAX_IPS  sceLIBNET_MAX_INTERFACE
 	static HOSTENT   localhost;
 	static char    * aliases = NULL;
 	static char    * ipPtrs[MAX_IPS + 1];
 	static unsigned int ips[MAX_IPS];
 
+	// Temp storage
 	int aInterfaceIdArray[MAX_IPS];
 	int aNumInterfaces = 0;
 	int aInterfaceNum = 0;
 	int aCount = 0;
 	
+	// Get the list of interfaces
 	aNumInterfaces = sceInetGetInterfaceList(&gGSIInsockClientData, 
 		                 &gGSIInsockSocketBuffer, aInterfaceIdArray, MAX_IPS);
 	if (aNumInterfaces < 1)
 		return NULL;
 
+	// initialize the HOSTENT
 	localhost.h_name      = "localhost";
 	localhost.h_aliases   = &aliases;
 	localhost.h_addrtype  = AF_INET;
 	localhost.h_addr_list = ipPtrs;
 
-	aCount = 0;
+	// Look up each address and copy into the HOSTENT structure
+	aCount = 0; // count of valid interfaces
 	for (aInterfaceNum = 0; aInterfaceNum < aNumInterfaces; aInterfaceNum++)
 	{
 		sceInetAddress_t anAddr;
@@ -422,6 +481,7 @@ HOSTENT * getlocalhost(void)
 								&anAddr, sizeof(anAddr));
 		if (result == 0)
 		{
+			// Add this interface to the array
 			memcpy(&ips[aCount], anAddr.data, sizeof(ips[aCount]));
 			ips[aCount] = htonl(ips[aCount]);
 			ipPtrs[aCount] = (char*)&ips[aCount];
@@ -429,6 +489,7 @@ HOSTENT * getlocalhost(void)
 		}
 	}
 
+	// Set the final hostent data, then return
 	localhost.h_length = (gsi_u16)sizeof(ips[0]);
 	ipPtrs[aCount]     = NULL;
 	return &localhost;
@@ -539,8 +600,10 @@ HOSTENT * getlocalhost(void)
 #else
 	char hostname[256] = "";
 
+	// get the local host's name
 	gethostname(hostname, sizeof(hostname));
 
+	// return the host for that name
 	return gethostbyname(hostname);
 #endif
 }
@@ -552,16 +615,20 @@ int IsPrivateIP(IN_ADDR * addr)
 	int b2;
 	unsigned int ip;
 
+	// get the first 2 bytes
 	ip = ntohl(addr->s_addr);
 	b1 = (int)((ip >> 24) & 0xFF);
 	b2 = (int)((ip >> 16) & 0xFF);
 
+	// 10.X.X.X
 	if(b1 == 10)
 		return 1;
 
+	// 172.16-31.X.X
 	if((b1 == 172) && ((b2 >= 16) && (b2 <= 31)))
 		return 1;
 
+	// 192.168.X.X
 	if((b1 == 192) && (b2 == 168))
 		return 1;
 
@@ -576,7 +643,16 @@ gsi_u32 gsiGetBroadcastIP(void)
 	return ip;
 
 #elif defined(_REVOLUTION)
+	/*
+	int length;
+	gsi_u32 ip;
+	
+	length = (gsi_u32)sizeof(ip);
 
+	// IP_GetBroadcastAddr replaced by SOGetInterfaceOpt
+	// IP_GetBroadcastAddr(NULL, (u8*)&ip);
+	SOGetInterfaceOpt(NULL, SO_SOL_IP, SO_INADDR_BROADCAST, (u8*)&ip, &length);
+	*/
 	 IPAddrEntry* addrtbl; 
     int addrnum;
     int ret;
@@ -630,8 +706,12 @@ gsi_u32 gsiGetBroadcastIP(void)
 }
 
 
+///////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////
 
+// Re-enable previously disabled compiler warnings
+///////////////////////////////////////////////////
 #if defined(_MSC_VER)
 #pragma warning ( default: 4127 )
-#endif
+#endif // _MSC_VER
 

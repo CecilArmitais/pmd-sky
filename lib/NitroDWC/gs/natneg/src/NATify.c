@@ -5,6 +5,7 @@
 gsi_bool gotERT1, gotERT2, gotERT3;
 gsi_bool gotADDRESS1a, gotADDRESS1b, gotADDRESS2, gotADDRESS3;
 
+// prototypes for compilers that complain
 const char * AddressToString(unsigned int ip, unsigned short port, char string[22]);
 unsigned int NameToIp(const char *name);
 
@@ -63,7 +64,7 @@ static unsigned int GetLocalIP()
 		if(IsPrivateIP(addr))
 			return localip;
 	}
-	return localip;
+	return localip; //else a specific private address wasn't found - return what we've got
 }
 
 static unsigned short GetLocalPort(SOCKET sock)
@@ -184,14 +185,18 @@ static int Think(SOCKET sock, NAT * nat)
 	unsigned int localip;
 	unsigned short localport;
 
+	// Is natification complete?
 	if(gotERT1 && gotERT2 && gotERT3 && 
 		gotADDRESS1a && gotADDRESS1b && gotADDRESS2 && gotADDRESS3)
 	{
+		// Don't need to wait any longer, got all the stuff.
 		return(gsi_false);
 	}
 
+	// Process incoming data if there is any.
 	if(sock != INVALID_SOCKET)
 	{
+		// Check if there is data.
 		while(CanReceiveOnSocket(sock))
 		{
 			length = recvfrom(sock, data, NNINBUF_LEN, 0, (struct sockaddr *)&saddr, &saddrlen);
@@ -218,17 +223,20 @@ static int Think(SOCKET sock, NAT * nat)
 				switch(p.Packet.Init.porttype)
 				{
 				case NN_PT_NN1:
+					// Got the solicited ERT reply.
 					gotERT1 = gsi_true;
 					gsDebugFormat(GSIDebugCat_NatNeg, GSIDebugType_Network, GSIDebugLevel_Comment,
 						"(1) Got the solicited ERT from: %s\n", AddressToString(saddr.sin_addr.s_addr, ntohs(saddr.sin_port), NULL));
 					break;
 				case NN_PT_NN2:
+					// Got the unsolicited IP ERT reply.
 					nat->ipRestricted = gsi_false;
 					gotERT2 = gsi_true;
 					gsDebugFormat(GSIDebugCat_NatNeg, GSIDebugType_Network, GSIDebugLevel_Comment,
 						"(2) Got the unsolicited (address) ERT from: %s\n", AddressToString(saddr.sin_addr.s_addr, ntohs(saddr.sin_port), NULL));
 					break;
 				case NN_PT_NN3:
+					// Got the unsolicited IP&Port ERT reply.
 					nat->portRestricted = gsi_false;
 					gotERT3 = gsi_true;
 					gsDebugFormat(GSIDebugCat_NatNeg, GSIDebugType_Network, GSIDebugLevel_Comment,
@@ -282,15 +290,19 @@ int NatifyThink(SOCKET sock, NAT * nat)
 
 gsi_bool DetermineNatType(NAT * nat)
 {
+	// Initialize.
 	nat->natType = unknown;
 	nat->promiscuity = promiscuity_not_applicable;
 	nat->qr2Compatible = gsi_true;
 
+	// Some of the address mappings are crucial in determining the NAT type.
+	// If we don't have them, then we should not proceed.
 	if(nat->mappings[packet_map1a].publicIp == 0 ||
 	   nat->mappings[packet_map2].publicIp == 0 ||
 	   nat->mappings[packet_map3].publicIp == 0)
 	   return(gsi_false);
 
+	// Is there a NAT?
 	if(!nat->portRestricted && 
        !nat->ipRestricted &&
 	   (nat->mappings[packet_map1a].publicIp == nat->mappings[packet_map1a].privateIp))
@@ -303,6 +315,7 @@ gsi_bool DetermineNatType(NAT * nat)
 	}
 	else
 	{
+		// What type of NAT is it?
 		if(!nat->ipRestricted && 
 		   !nat->portRestricted &&
 		   (abs(nat->mappings[packet_map3].publicPort - nat->mappings[packet_map2].publicPort) >= 1))
@@ -341,23 +354,32 @@ gsi_bool DetermineNatType(NAT * nat)
 			nat->natType = unknown;
 	}
 
+	// What is the port mapping behavior?
 	if(nat->mappings[packet_map1a].publicPort == nat->mappings[packet_map1a].privatePort &&
 	   nat->mappings[packet_map2].publicPort == nat->mappings[packet_map2].privatePort &&
 	   nat->mappings[packet_map3].publicPort == nat->mappings[packet_map3].privatePort)
+		// Using private port as the public port.
 		nat->mappingScheme = private_as_public;
 	else if(nat->mappings[packet_map1a].publicPort == nat->mappings[packet_map2].publicPort &&
 			nat->mappings[packet_map2].publicPort == nat->mappings[packet_map3].publicPort)
+		// Using the same public port for all requests from the same private port.
 		nat->mappingScheme = consistent_port;
 	else if(nat->mappings[packet_map1a].publicPort == nat->mappings[packet_map1a].privatePort && 
 			nat->mappings[packet_map3].publicPort - nat->mappings[packet_map2].publicPort == 1)
+		// Using private port as the public port for the first mapping.
+		// Using an incremental (+1) port mapping scheme there after.
 		nat->mappingScheme = mixed;
 	else if(nat->mappings[packet_map3].publicPort - nat->mappings[packet_map2].publicPort == 1)
+		// Using an incremental (+1) port mapping scheme.
 		nat->mappingScheme = incremental;
 	else
+		// Unrecognized port mapping scheme.
 		nat->mappingScheme = unrecognized;
 
 	if(nat->mappings[packet_map1b].publicPort != 0 && nat->mappings[packet_map1a].publicPort != nat->mappings[packet_map1b].publicPort)
 	{
+		// NOTE: The NAT maps different ports for the same destination.
+		// Game servers may not be properly reported to the GameSpy backend.
 		nat->qr2Compatible = gsi_false;
 	}
 

@@ -1,9 +1,19 @@
+/*
+GameSpy GT2 SDK
+Dan "Mr. Pants" Schoenblum
+dan@gamespy.com
 
+Copyright 2002 GameSpy Industries, Inc
 
+devsupport@gamespy.com
+*/
 
 #include "gs/gt2/gt2Callback.h"
 #include "gs/gt2/gt2Socket.h"
 
+/*********************
+** SOCKET CALLBACKS **
+*********************/
 
 GT2Bool gti2SocketErrorCallback
 (
@@ -23,6 +33,7 @@ GT2Bool gti2SocketErrorCallback
 
 	socket->callbackLevel--;
 
+	// check if the socket should be closed
 	if(socket->close && !socket->callbackLevel)
 	{
 		gti2CloseSocket(socket);
@@ -50,6 +61,7 @@ GT2Bool gti2ConnectAttemptCallback
 	if(!socket->connectAttemptCallback)
 		return GT2True;
 
+	// check for an empty message
 	if(!len || !message)
 	{
 		message = NULL;
@@ -64,6 +76,7 @@ GT2Bool gti2ConnectAttemptCallback
 	socket->callbackLevel--;
 	connection->callbackLevel--;
 
+	// check if the socket should be closed
 	if(socket->close && !socket->callbackLevel)
 	{
 		gti2CloseSocket(socket);
@@ -73,6 +86,9 @@ GT2Bool gti2ConnectAttemptCallback
 	return GT2True;
 }
 
+/*************************
+** CONNECTION CALLBACKS **
+*************************/
 
 GT2Bool gti2ConnectedCallback
 (
@@ -86,11 +102,13 @@ GT2Bool gti2ConnectedCallback
 	if(!connection)
 		return GT2True;
 	
+	// store the result
 	connection->connectionResult = result;
 
 	if(!connection->callbacks.connected)
 		return GT2True;
 
+	// check for an empty message
 	if(!len || !message)
 	{
 		message = NULL;
@@ -105,6 +123,7 @@ GT2Bool gti2ConnectedCallback
 	connection->callbackLevel--;
 	connection->socket->callbackLevel--;
 
+	// check if the socket should be closed
 	if(connection->socket->close && !connection->socket->callbackLevel)
 	{
 		gti2CloseSocket(connection->socket);
@@ -129,6 +148,7 @@ GT2Bool gti2ReceivedCallback
 	if(!connection->callbacks.received)
 		return GT2True;
 
+	// check for an empty message
 	if(!len || !message)
 	{
 		message = NULL;
@@ -143,6 +163,7 @@ GT2Bool gti2ReceivedCallback
 	connection->callbackLevel--;
 	connection->socket->callbackLevel--;
 
+	// check if the socket should be closed
 	if(connection->socket->close && !connection->socket->callbackLevel)
 	{
 		gti2CloseSocket(connection->socket);
@@ -173,6 +194,7 @@ GT2Bool gti2ClosedCallback
 	connection->callbackLevel--;
 	connection->socket->callbackLevel--;
 
+	// check if the socket should be closed
 	if(connection->socket->close && !connection->socket->callbackLevel)
 	{
 		gti2CloseSocket(connection->socket);
@@ -203,6 +225,7 @@ GT2Bool gti2PingCallback
 	connection->callbackLevel--;
 	connection->socket->callbackLevel--;
 
+	// check if the socket should be closed
 	if(connection->socket->close && !connection->socket->callbackLevel)
 	{
 		gti2CloseSocket(connection->socket);
@@ -212,6 +235,9 @@ GT2Bool gti2PingCallback
 	return GT2True;
 }
 
+/*********************
+** FILTER CALLBACKS **
+*********************/
 
 GT2Bool gti2SendFilterCallback
 (
@@ -232,6 +258,7 @@ GT2Bool gti2SendFilterCallback
 	if(!callback)
 		return GT2True;
 
+	// check for an empty message
 	if(!len || !message)
 	{
 		message = NULL;
@@ -246,6 +273,7 @@ GT2Bool gti2SendFilterCallback
 	connection->callbackLevel--;
 	connection->socket->callbackLevel--;
 
+	// check if the socket should be closed
 	if(connection->socket->close && !connection->socket->callbackLevel)
 	{
 		gti2CloseSocket(connection->socket);
@@ -274,6 +302,7 @@ GT2Bool gti2ReceiveFilterCallback
 	if(!callback)
 		return GT2True;
 
+	// check for an empty message
 	if(!len || !message)
 	{
 		message = NULL;
@@ -288,6 +317,7 @@ GT2Bool gti2ReceiveFilterCallback
 	connection->callbackLevel--;
 	connection->socket->callbackLevel--;
 
+	// check if the socket should be closed
 	if(connection->socket->close && !connection->socket->callbackLevel)
 	{
 		gti2CloseSocket(connection->socket);
@@ -297,6 +327,9 @@ GT2Bool gti2ReceiveFilterCallback
 	return GT2True;
 }
 
+/*******************
+** DUMP CALLBACKS **
+*******************/
 
 GT2Bool gti2DumpCallback
 (
@@ -324,6 +357,7 @@ GT2Bool gti2DumpCallback
 	if(!callback)
 		return GT2True;
 
+	// check for an empty message
 	if(!len || !message)
 	{
 		message = NULL;
@@ -340,6 +374,7 @@ GT2Bool gti2DumpCallback
 	if(connection)
 		connection->callbackLevel--;
 
+	// check if the socket should be closed
 	if(socket->close && !socket->callbackLevel)
 	{
 		gti2CloseSocket(socket);
@@ -349,6 +384,9 @@ GT2Bool gti2DumpCallback
 	return GT2True;
 }
 
+/*****************************
+** SOCKET SHARING CALLBACKS **
+*****************************/
 
 GT2Bool gti2UnrecognizedMessageCallback
 (
@@ -369,6 +407,7 @@ GT2Bool gti2UnrecognizedMessageCallback
 	if(!socket->unrecognizedMessageCallback)
 		return GT2True;
 
+	// check for an empty message
 	if(!len || !message)
 	{
 		message = NULL;
@@ -381,6 +420,7 @@ GT2Bool gti2UnrecognizedMessageCallback
 
 	socket->callbackLevel--;
 
+	// check if the socket should be closed
 	if(socket->close && !socket->callbackLevel)
 	{
 		gti2CloseSocket(socket);

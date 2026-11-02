@@ -1,5 +1,12 @@
+/*
+GameSpy GT2 SDK
+Dan "Mr. Pants" Schoenblum
+dan@gamespy.com
 
+Copyright 2002 GameSpy Industries, Inc
 
+devsupport@gamespy.com
+*/
 
 #include "gs/gt2/gt2Main.h"
 #include "gs/gt2/gt2Utility.h"
@@ -13,6 +20,9 @@
 #define GTI2_STACK_HOSTLEN_MAX       256
 
 
+/*************************
+** BYTE ORDER FUNCTIONS **
+*************************/
 
 unsigned int gt2NetworkToHostInt(unsigned int i)
 {
@@ -34,6 +44,9 @@ unsigned short gt2HostToNetworkShort(unsigned short s)
 	return htons(s);
 }
 
+/*******************************
+** INTERNET ADDRESS FUNCTIONS **
+*******************************/
 
 const char * gt2AddressToString(unsigned int ip, unsigned short port, char string[22])
 {
@@ -70,7 +83,7 @@ const char * gt2AddressToString(unsigned int ip, unsigned short port, char strin
 
 GT2Bool gt2StringToAddress(const char * string, unsigned int * ip, unsigned short * port)
 {
-	unsigned int srcIP		= 0;
+	unsigned int srcIP		= 0;	// avoid use uninit condition
 	unsigned short srcPort	= 0;
 
 	if(!string || !string[0])
@@ -84,11 +97,14 @@ GT2Bool gt2StringToAddress(const char * string, unsigned int * ip, unsigned shor
 		const char * colon;
 		const char * host;
 
+		// Is there a port?
 		colon = strchr(string, ':');
 		if(!colon)
 		{
+			// The string is the host.
 			host = string;
 
+			// No port.
 			srcPort = 0;
 		}
 		else
@@ -97,6 +113,7 @@ GT2Bool gt2StringToAddress(const char * string, unsigned int * ip, unsigned shor
 			const char * check;
 			int temp;
 
+			// Is it just a port?
 			if(colon == string)
 			{
 				host = NULL;
@@ -104,6 +121,7 @@ GT2Bool gt2StringToAddress(const char * string, unsigned int * ip, unsigned shor
 			}
 			else
 			{
+				// Copy the host portion into the array on the stack.
 				len = (colon - string);
 				assert(len < GTI2_STACK_HOSTLEN_MAX);
 				memcpy(stackHost, string, (unsigned int)len);
@@ -111,18 +129,23 @@ GT2Bool gt2StringToAddress(const char * string, unsigned int * ip, unsigned shor
 				host = stackHost;
 			}
 
+			// Check the port.
 			for(check = (colon + 1) ; *check ; check++)
 				if(!isdigit(*check))
 					return GT2False;
 
+			// Get the port.
 			temp = atoi(colon + 1);
 			if((temp < 0) || (temp > 0xFFFF))
 				return GT2False;
 			srcPort = (unsigned short)temp;
 		}
 
+		// Is there a host?
 		if(host)
 		{
+			// Try dotted IP.
+			/////////////////
 			srcIP = inet_addr(host);
 			if(srcIP == INADDR_NONE)
 			{
@@ -151,22 +174,29 @@ GT2Bool gt2StringToAddress(const char * string, unsigned int * ip, unsigned shor
 
 #ifdef GSI_ADHOC
 gsi_u32 gti2MacToIp(const char *mac)
+// change mac ethernet to IP address
 {
+	// Mac (48 bit)<---> IP (32 bit) convertion.
+	// horrible hack.  But the chances of a conflict are less then getting struck by lightning
+	// but in order to translate back, we will need to keep a table
+	// stick real value in table.
 	GTI2MacEntry *entry;
 	int i;
 	gsi_u32 ip;
-	memcpy(&ip,mac,4);
+	memcpy(&ip,mac,4);		// store rest in table
 
 
+	// find match in table 
 	for (i=0;i< MAC_TABLE_SIZE;i++)
 	{
 		if(MacTable[i].ip == ip)
 		{
-			return ip;
+			return ip;	// already there, don't add to the table.
 		}
 	}
 
 
+	// if not found match, add it, overwriting oldest entry
 	entry = &MacTable[lastmactableentry];
 	lastmactableentry = (lastmactableentry +1 ) & (MAC_TABLE_SIZE-1);
 	entry->ip			= ip;
@@ -176,8 +206,10 @@ gsi_u32 gti2MacToIp(const char *mac)
 }
 
 void gti2IpToMac(gsi_u32 ip,char *mac)
+// change IP address to mac ethernet
 {
 	int i;
+	// find match in table 
 	for (i=0;i< MAC_TABLE_SIZE;i++)
 	{
 		if(MacTable[i].ip == ip)
@@ -186,6 +218,7 @@ void gti2IpToMac(gsi_u32 ip,char *mac)
 			return;
 		}
 	}
+	// error, can not find mac address
 	memset(mac,0,6);
 	GS_FAIL();
 }
@@ -193,12 +226,14 @@ void gti2IpToMac(gsi_u32 ip,char *mac)
 
 #if defined(_XBOX)
 
+// XBox doesn't support the address functions
 static const char * gti2HandleHostInfo(HOSTENT * host, char *** aliases, unsigned int *** ips) { return NULL; }
 const char * gt2IPToHostInfo(unsigned int ip, char *** aliases, unsigned int *** ips) { return NULL; }
 const char * gt2StringToHostInfo(const char * string, char *** aliases, unsigned int *** ips) { return NULL; }
 
 unsigned int gt2XnAddrToIP(XNADDR theAddr, XNKID theKeyId)
 {
+	// String to fit ip address + : + port
 	IN_ADDR anAddr;
 	if (XNetXnAddrToInAddr(&theAddr, &theKeyId, &anAddr)== 0)
 		return anAddr.s_addr;
@@ -252,6 +287,7 @@ const char * gt2StringToHostInfo(const char * string, char *** aliases, unsigned
 	if(!string || !string[0])
 		return NULL;
 
+	// Is the string actually a dotted IP?
 	ip = inet_addr(string);
 	if(ip != INADDR_NONE)
 		return gt2IPToHostInfo(ip, aliases, ips);
@@ -313,18 +349,24 @@ unsigned int ** gt2StringToIPs(const char * string)
 	return ips;
 }
 
+/***********************
+** INTERNAL FUNCTIONS **
+***********************/
 
-#ifdef __MWERKS__
+#ifdef __MWERKS__ // CodeWarrior will warn if not prototyped
 void gti2MessageCheck(const GT2Byte ** message, int * len);
 #endif
 
+// Used from gt2main.c
 void gti2MessageCheck(const GT2Byte ** message, int * len)
 {
+	// check for an empty message
 	if(!*message)
 	{
 		*message = (const GT2Byte *)"";
 		*len = 0;
 	}
+	// check for calculating the message length
 	else if(*len == -1)
 	{
 		*len = (int)(strlen((const char *)*message) + 1);
@@ -351,6 +393,7 @@ void gti2LogMessage
 	if(!file)
 		return;
 
+	// date-time
 #ifdef WIN32
 	_ftime(&utcTime);
 	now = localtime(&utcTime.time);
@@ -359,12 +402,15 @@ void gti2LogMessage
 		now->tm_hour, now->tm_min, now->tm_sec, utcTime.millitm);
 #endif
 
+	// from
 	ip.s_addr = fromIP;
 	fprintf(file, "%s:%d -> ", inet_ntoa(ip), fromPort);
 
+	// to
 	ip.s_addr = toIP;
 	fprintf(file, "%s:%d\n", inet_ntoa(ip), toPort);
 
+	// data
 	fprintf(file, "%d: ", len);
 	for(i = 0 ; i < len ; i++)
 		fprintf(file, "%02X ", message[i]);

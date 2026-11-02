@@ -121,7 +121,6 @@
 .public GX_VBlankIntr
 .public GXx_SetMasterBrightness_
 .public GetCharIndex1D
-.public GetGlyphIndex
 .public GetLanguage
 .public InitCharCanvas
 .public InitPlayer
@@ -231,7 +230,7 @@
 .public NNS_FndGetNextListObject
 .public NNS_FndGetPrevListObject
 .public NNS_FndInitList
-.public Nns_G2dFontInitUtf16
+.public NNS_G2dFontInitUTF16
 .public Nns_SndArcGetCurrent
 .public Nns_SndArcGetFileAddress
 .public Nns_SndArcGetFileSize

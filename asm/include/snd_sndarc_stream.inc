@@ -590,7 +590,6 @@
 .public GetElementData
 .public GetFirstElement
 .public GetFrameData
-.public GetGlyphIndex
 .public GetLanguage
 .public GetMacEncKey
 .public GetProductInfo
@@ -778,7 +777,7 @@
 .public NNS_FndGetNextListObject
 .public NNS_FndGetPrevListObject
 .public NNS_FndInitList
-.public Nns_G2dFontInitUtf16
+.public NNS_G2dFontInitUTF16
 .public Nns_SndArcGetCurrent
 .public Nns_SndArcGetFileAddress
 .public Nns_SndArcGetFileSize

@@ -35,7 +35,7 @@ typedef struct WDSBriefApInfo {
 } WDSBriefApInfo;
 
 u32 WDS_GetWorkAreaSize(void);
-int WDS_Initialize(void *wdsWork, WMCallbackFunc callback, u16 dmaNo);
+int WDS_Initialize(void *wdsWork, WMCallbackFunc callback, u16 dmaNo, BOOL blink);
 int WDS_InitializeEx(void *wdsWork, WMCallbackFunc callback, u16 dmaNo, WDSBriefApInfo *apinfo);
 int WDS_End(WMCallbackFunc callback);
 int WDS_StartScan(WMCallbackFunc callback);

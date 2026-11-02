@@ -643,7 +643,7 @@ Overlay OVY_0
 	Object lib/NitroDWC/ac/src/beacon.o (.text)
 	Object lib/NitroDWC/ac/src/callback.o (.text)
 	Object lib/NitroDWC/ac/src/connect.o (.text)
-	Object ovy00_vendor/dwcac_close.o
+	Object lib/NitroDWC/ac/src/close.o (.text)
 	Object lib/NitroDWC/ac/src/error.o (.text)
 	Object lib/NitroDWC/ac/src/makelist.o (.text)
 	Object lib/NitroDWC/ac/src/retry.o (.text)
@@ -651,8 +651,8 @@ Overlay OVY_0
 	Object lib/NitroDWC/ac/src/start.o (.text)
 	Object lib/NitroDWC/ac/src/test.o (.text)
 	Object lib/NitroDWC/ac/src/shop_usb.o (.text)
-	Object ovy00_vendor/dwcac_wds.o
-	Object ovy00_vendor/dwcac_nintendospot.o
+	Object lib/NitroDWC/ac/src/WDS.o (.text)
+	Object lib/NitroDWC/ac/src/nintendospot.o (.text)
 	Object lib/NitroDWC/account/src/dwc_init.o (.text)
 	Object lib/NitroDWC/account/src/dwc_account.o (.text)
 	Object lib/NitroDWC/auth/src/dwc_auth.o (.text)
@@ -765,7 +765,7 @@ Overlay OVY_0
 	Object lib/NitroDWC/ac/src/search.o (.rodata)
 	Object lib/NitroDWC/ac/src/test.o (.rodata)
 	Object lib/NitroDWC/ac/src/shop_usb.o (.rodata)
-	Object ovy00_vendor/overlay_00_rodata_02318264.o
+	Object lib/NitroDWC/ac/src/WDS.o (.rodata)
 	Object lib/NitroDWC/bm/src/dwc_bm_init.o (.rodata)
 	Object lib/NitroDWC/bm/src/util_wifiidtool.o (.rodata)
 	Object ovy00_vendor/overlay_00_rodata_02318284.o
@@ -878,7 +878,8 @@ Overlay OVY_0
 	Object lib/NitroWiFi/wcm/src/cpsif.o (.bss)
 	Object lib/NitroWiFi/wcm/src/util.o (.bss)
 	Object lib/NitroDWC/ac/src/dwc_ac.o (.bss)
-	Object ovy00_vendor/overlay_00_bss_02326CA4.o
+	Object lib/NitroDWC/ac/src/WDS.o (.bss)
+	Object lib/NitroDWC/ac/src/nintendospot.o (.bss)
 	Object lib/NitroDWC/auth/src/dwc_auth.o (.bss)
 	Object lib/NitroDWC/auth/src/dwc_http.o (.bss)
 	Object lib/NitroDWC/auth/src/dwc_netcheck.o (.bss)

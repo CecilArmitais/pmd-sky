@@ -4,7 +4,7 @@
 .public CPi_RestoreContext
 .public CRYPTO_RC4Init
 .public CTRDG_Init
-.public Crypto_RC4Encrypt
+.public CRYPTO_RC4Encrypt
 .public DseMem_Free
 .public FX_AtanIdxTable_
 .public GXi_DmaId

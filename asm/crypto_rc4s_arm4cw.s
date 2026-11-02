@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Crypto_RC4Encrypt
-Crypto_RC4Encrypt: ; 0x020757B0
+	arm_func_start CRYPTO_RC4Encrypt
+CRYPTO_RC4Encrypt: ; 0x020757B0
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, lr}
 	ldrb r7, [r0]
 	ldrb r6, [r0, #1]
@@ -37,4 +37,4 @@ _02075810:
 	strb r7, [r0, #-4]
 	strb r6, [r0, #-3]
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, pc}
-	arm_func_end Crypto_RC4Encrypt
+	arm_func_end CRYPTO_RC4Encrypt

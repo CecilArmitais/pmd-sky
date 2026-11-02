@@ -498,7 +498,6 @@
 .public Effect_TaskWait
 .public Encode
 .public EncodeRC4
-.public EraseSync
 .public FS_ChangeDir
 .public FS_CloseFile
 .public FS_Init
@@ -608,8 +607,6 @@
 .public Icon_TaskRenew
 .public InitAtermApcNetwork
 .public InitCharCanvas
-.public InitHeap
-.public InitHeapSection
 .public InitPlayer
 .public InitScrollBar
 .public InitWfcSettingsOverlay
@@ -778,7 +775,6 @@
 .public NNSi_SndPlayerStartSeq
 .public NNSi_SndPlayerStopSeq
 .public NNSi_SndSeqArcGetSeqInfo
-.public NewSection
 .public NNS_FndFreeToFrmHeap
 .public NNS_FndGetNextListObject
 .public NNS_FndGetPrevListObject

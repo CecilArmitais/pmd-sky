@@ -37,7 +37,6 @@
 .public DrawGlyph1D
 .public DrawGlyphLine
 .public EndSleep
-.public EraseSync
 .public FS_ChangeDir
 .public FS_CloseFile
 .public FS_Init
@@ -125,8 +124,6 @@
 .public GetGlyphIndex
 .public GetLanguage
 .public InitCharCanvas
-.public InitHeap
-.public InitHeapSection
 .public InitPlayer
 .public InitWfcSettingsOverlay
 .public InsertPlayerList
@@ -230,7 +227,6 @@
 .public NNSi_SndPlayerStartSeq
 .public NNSi_SndPlayerStopSeq
 .public NNSi_SndSeqArcGetSeqInfo
-.public NewSection
 .public NNS_FndFreeToFrmHeap
 .public NNS_FndGetNextListObject
 .public NNS_FndGetPrevListObject

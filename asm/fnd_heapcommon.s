@@ -88,12 +88,12 @@ _0232983C: .word ov02_023544C0
 _02329840: .word ov02_023544C4
 	arm_func_end NNSi_FndInitHeapHead
 
-	arm_func_start Nnsi_FndFinalizeHeap
-Nnsi_FndFinalizeHeap: ; 0x02329844
+	arm_func_start NNSi_FndFinalizeHeap
+NNSi_FndFinalizeHeap: ; 0x02329844
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	bl FindListContainHeap
 	mov r1, r4
 	bl NNS_FndRemoveListObject
 	ldmia sp!, {r4, pc}
-	arm_func_end Nnsi_FndFinalizeHeap
+	arm_func_end NNSi_FndFinalizeHeap

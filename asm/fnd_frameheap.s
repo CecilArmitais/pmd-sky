@@ -129,10 +129,10 @@ _02329F70:
 
 	arm_func_start NNS_FndDestroyFrmHeap
 NNS_FndDestroyFrmHeap: ; 0x02329F78
-	ldr ip, _02329F80 ; =Nnsi_FndFinalizeHeap
+	ldr ip, _02329F80 ; =NNSi_FndFinalizeHeap
 	bx ip
 	.align 2, 0
-_02329F80: .word Nnsi_FndFinalizeHeap
+_02329F80: .word NNSi_FndFinalizeHeap
 	arm_func_end NNS_FndDestroyFrmHeap
 
 	arm_func_start NNS_FndAllocFromFrmHeapEx

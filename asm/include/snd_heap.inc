@@ -5,7 +5,6 @@
 .public AlarmCallback__023308B8
 .public AlarmCallback__02331B84
 .public AllocSeqPlayer
-.public AllocUsedBlockFromFreeBlock
 .public AossAlloc
 .public AossFree
 .public Aoss_Bind
@@ -501,8 +500,6 @@
 .public Encode
 .public EncodeRC4
 .public EndSleep
-.public ExpHeap_AllocFromHead
-.public ExpHeap_AllocFromTail
 .public FS_ChangeDir
 .public FS_CloseFile
 .public FS_Init
@@ -605,7 +602,6 @@
 .public GetLanguage
 .public GetMacEncKey
 .public GetProductInfo
-.public GetRegionOfMBlock
 .public GetSecurityData
 .public GetSecurityType
 .public GetTickCount
@@ -617,16 +613,13 @@
 .public Icon_TaskRenew
 .public InitAtermApcNetwork
 .public InitCharCanvas
-.public InitExpHeap
 .public InitFrameHeap
-.public InitMBlock
 .public InitPlayer
 .public InitScrollBar
 .public InitWfcSettingsOverlay
 .public InputWinButton
 .public Input_ReadKey
 .public Input_ReadTouch
-.public InsertMBlock
 .public InsertPlayerList
 .public InsertPrioList
 .public IntrVBlank
@@ -809,7 +802,7 @@
 .public Nns_SndPlayerStopSeq
 .public Nns_SndStrmFreeChannel
 .public Nns_SndUnlockCapture
-.public Nnsi_FndFinalizeHeap
+.public NNSi_FndFinalizeHeap
 .public NNSi_G2dSplitCharUTF16
 .public Nnsi_SndCaptureInit
 .public Nnsi_SndFaderInit
@@ -882,9 +875,7 @@
 .public RakuRaku_MemAlloc
 .public RakuRaku_MemFree
 .public RecvMessage
-.public RecycleRegion
 .public RemoveCommandByPlayer
-.public RemoveMBlock
 .public RijndaelDecrypt
 .public RijndaelEncrypt
 .public RijndaelKeySetupDec

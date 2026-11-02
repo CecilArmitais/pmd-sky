@@ -1,6 +1,5 @@
 #pragma once
 .public AllocSeqPlayer
-.public AllocUsedBlockFromFreeBlock
 .public BankDisposeCallback
 .public BeginSleep
 .public CARD_LockRom
@@ -39,8 +38,6 @@
 .public DrawGlyphLine
 .public EndSleep
 .public EraseSync
-.public ExpHeap_AllocFromHead
-.public ExpHeap_AllocFromTail
 .public FS_ChangeDir
 .public FS_CloseFile
 .public FS_Init
@@ -131,16 +128,12 @@
 .public GetCharIndex1D
 .public GetGlyphIndex
 .public GetLanguage
-.public GetRegionOfMBlock
 .public InitCharCanvas
-.public InitExpHeap
 .public InitFrameHeap
 .public InitHeap
 .public InitHeapSection
-.public InitMBlock
 .public InitPlayer
 .public InitWfcSettingsOverlay
-.public InsertMBlock
 .public InsertPlayerList
 .public InsertPrioList
 .public LetterChar
@@ -265,7 +258,7 @@
 .public Nns_SndPlayerStopSeq
 .public Nns_SndStrmFreeChannel
 .public Nns_SndUnlockCapture
-.public Nnsi_FndFinalizeHeap
+.public NNSi_FndFinalizeHeap
 .public NNSi_G2dSplitCharUTF16
 .public Nnsi_SndCaptureInit
 .public Nnsi_SndFaderInit
@@ -319,9 +312,7 @@
 .public PlayerHeapDisposeCallback
 .public RTC_GetTime
 .public RTC_Init
-.public RecycleRegion
 .public RemoveCommandByPlayer
-.public RemoveMBlock
 .public SND_AssignWaveArc
 .public SND_CalcChannelVolume
 .public SND_DestroyBank

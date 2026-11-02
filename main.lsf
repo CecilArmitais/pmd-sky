@@ -934,7 +934,7 @@ Overlay OVY_2
 	Object lib/NitroSystem/fnd/src/list.o (.text)
 	Object asm/fnd_heapcommon.o
 	Object lib/NitroSystem/fnd/src/expheap.o (.text)
-	Object asm/fnd_frameheap.o
+	Object lib/NitroSystem/fnd/src/frameheap.o (.text)
 	Object asm/g2d_g2d_Load.o
 	Object asm/g2d_g2d_Font.o
 	Object asm/g2d_g2d_CharCanvas.o

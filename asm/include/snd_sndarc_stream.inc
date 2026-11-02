@@ -527,10 +527,6 @@
 .public ForceStopStrm
 .public Free
 .public FreeAtermApcNetwork
-.public FrmHeap_AllocFromHead
-.public FrmHeap_AllocFromTail
-.public FrmHeap_FreeHead
-.public FrmHeap_FreeTail
 .public G2S_GetBG0ScrPtr
 .public G2_GetBG0CharPtr
 .public G2_GetBG0ScrPtr
@@ -610,7 +606,6 @@
 .public Icon_TaskRenew
 .public InitAtermApcNetwork
 .public InitCharCanvas
-.public InitFrameHeap
 .public InitHeap
 .public InitHeapSection
 .public InitPlayer
@@ -783,7 +778,7 @@
 .public NNSi_SndPlayerStopSeq
 .public NNSi_SndSeqArcGetSeqInfo
 .public NewSection
-.public Nns_FndFreeToFrmHeap
+.public NNS_FndFreeToFrmHeap
 .public NNS_FndGetNextListObject
 .public NNS_FndGetPrevListObject
 .public NNS_FndInitList

@@ -92,7 +92,7 @@ _0232CF70:
 _0232CF90:
 	ldr r0, [r8]
 	mov r1, #3
-	bl Nns_FndFreeToFrmHeap
+	bl NNS_FndFreeToFrmHeap
 	cmp r6, #0
 	beq _0232CFA8
 	bl EraseSync

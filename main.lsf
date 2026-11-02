@@ -938,7 +938,7 @@ Overlay OVY_2
 	Object asm/g2d_g2d_Load.o
 	Object lib/NitroSystem/g2d/src/g2d_Font.o (.text)
 	Object asm/g2d_g2d_CharCanvas.o
-	Object asm/g2d_g2d_TextCanvas.o
+	Object lib/NitroSystem/g2d/src/g2d_TextCanvas.o (.text)
 	Object asm/g2d_g2d_NFT_load.o
 	Object asm/g2d_g2di_BitReader.o
 	Object asm/g2d_g2di_SplitChar.o

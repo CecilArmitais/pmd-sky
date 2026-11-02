@@ -195,13 +195,13 @@ RemoveCommandByPlayer: ; 0x0232DBEC
 	mov r4, r0
 	mov r0, r8
 	mov r1, #0
-	bl Nns_FndGetNextListObject
+	bl NNS_FndGetNextListObject
 	movs r5, r0
 	beq _0232DC50
 _0232DC14:
 	mov r0, r8
 	mov r1, r5
-	bl Nns_FndGetNextListObject
+	bl NNS_FndGetNextListObject
 	ldr r1, [r5, #8]
 	mov r6, r0
 	cmp r1, r7

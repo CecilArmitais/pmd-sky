@@ -790,9 +790,9 @@
 .public NNSi_SndSeqArcGetSeqInfo
 .public NewSection
 .public Nns_FndFreeToFrmHeap
-.public Nns_FndGetNextListObject
-.public Nns_FndGetPrevListObject
-.public Nns_FndInitList
+.public NNS_FndGetNextListObject
+.public NNS_FndGetPrevListObject
+.public NNS_FndInitList
 .public Nns_G2dFontInitUtf16
 .public Nns_SndFreeAlarm
 .public Nns_SndHandleInit
@@ -1394,7 +1394,6 @@
 .public SendNotify
 .public SendPacketUdp
 .public SetElementData
-.public SetFirstObject
 .public SetFrameData
 .public SetPacketHeader
 .public SetPlayerPriority

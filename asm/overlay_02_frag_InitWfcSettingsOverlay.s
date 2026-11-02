@@ -37,28 +37,3 @@ _0232955C: .word 0x00040020
 _02329D88: .word ov02_023503F4_EU
 #endif
 	arm_func_end InitWfcSettingsOverlay
-
-	arm_func_start Nns_FndInitList
-Nns_FndInitList: ; 0x02329560
-	mov r2, #0
-	str r2, [r0]
-	str r2, [r0, #4]
-	strh r2, [r0, #8]
-	strh r1, [r0, #0xa]
-	bx lr
-	arm_func_end Nns_FndInitList
-
-	arm_func_start SetFirstObject
-SetFirstObject: ; 0x02329578
-	ldrh r3, [r0, #0xa]
-	mov r2, #0
-	add ip, r1, r3
-	str r2, [ip, #4]
-	str r2, [r1, r3]
-	str r1, [r0]
-	str r1, [r0, #4]
-	ldrh r1, [r0, #8]
-	add r1, r1, #1
-	strh r1, [r0, #8]
-	bx lr
-	arm_func_end SetFirstObject

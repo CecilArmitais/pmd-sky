@@ -795,8 +795,8 @@
 .public NNSi_SndSeqArcGetSeqInfo
 .public NewSection
 .public Nns_FndFreeToFrmHeap
-.public Nns_FndGetNextListObject
-.public Nns_FndGetPrevListObject
+.public NNS_FndGetNextListObject
+.public NNS_FndGetPrevListObject
 .public Nns_G2dFontInitUtf16
 .public Nns_SndArcGetCurrent
 .public Nns_SndArcGetFileAddress

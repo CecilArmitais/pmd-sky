@@ -931,7 +931,7 @@ Overlay OVY_2
 {
 	After OVY_0
 	Object asm/overlay_02_frag_InitWfcSettingsOverlay.o
-	Object asm/fnd_list.o
+	Object lib/NitroSystem/fnd/src/list.o (.text)
 	Object asm/fnd_heapcommon.o
 	Object asm/fnd_expheap.o
 	Object asm/fnd_frameheap.o

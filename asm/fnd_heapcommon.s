@@ -9,7 +9,7 @@ FindContainHeap: ; 0x02329738
 	mov r5, r1
 	mov r1, #0
 	mov r6, r0
-	bl Nns_FndGetNextListObject
+	bl NNS_FndGetNextListObject
 	movs r4, r0
 	beq _02329798
 _02329754:
@@ -28,7 +28,7 @@ _02329754:
 _02329784:
 	mov r0, r6
 	mov r1, r4
-	bl Nns_FndGetNextListObject
+	bl NNS_FndGetNextListObject
 	movs r4, r0
 	bne _02329754
 _02329798:
@@ -66,14 +66,14 @@ NNSi_FndInitHeapHead: ; 0x023297C8
 	add r0, r4, #0xc
 	mov r1, #4
 	str r2, [r4, #0x20]
-	bl Nns_FndInitList
+	bl NNS_FndInitList
 	ldr r0, _0232983C ; =ov02_023544C0
 	ldr r0, [r0]
 	cmp r0, #0
 	bne _02329828
 	ldr r0, _02329840 ; =ov02_023544C4
 	mov r1, #4
-	bl Nns_FndInitList
+	bl NNS_FndInitList
 	ldr r0, _0232983C ; =ov02_023544C0
 	mov r1, #1
 	str r1, [r0]

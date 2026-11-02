@@ -52,7 +52,7 @@ NNS_SndHeapClear: ; 0x0232CEF8
 	mov r6, #0
 	mov r1, r6
 	add r0, r8, #4
-	bl Nns_FndGetPrevListObject
+	bl NNS_FndGetPrevListObject
 	movs r5, r0
 	beq _0232CF90
 	mov sl, #1
@@ -61,7 +61,7 @@ NNS_SndHeapClear: ; 0x0232CEF8
 _0232CF24:
 	mov r0, r5
 	mov r1, r4
-	bl Nns_FndGetPrevListObject
+	bl NNS_FndGetPrevListObject
 	movs r7, r0
 	beq _0232CF70
 _0232CF38:
@@ -77,7 +77,7 @@ _0232CF38:
 _0232CF5C:
 	mov r0, r5
 	mov r1, r7
-	bl Nns_FndGetPrevListObject
+	bl NNS_FndGetPrevListObject
 	movs r7, r0
 	bne _0232CF38
 _0232CF70:
@@ -86,7 +86,7 @@ _0232CF70:
 	bl NNS_FndRemoveListObject
 	mov r1, sb
 	add r0, r8, #4
-	bl Nns_FndGetPrevListObject
+	bl NNS_FndGetPrevListObject
 	movs r5, r0
 	bne _0232CF24
 _0232CF90:
@@ -120,7 +120,7 @@ NNS_SndHeapAlloc: ; 0x0232CFB4
 	ldmeqia sp!, {r4, r5, r6, r7, r8, pc}
 	add r0, r8, #4
 	mov r1, #0
-	bl Nns_FndGetPrevListObject
+	bl NNS_FndGetPrevListObject
 	str r7, [r4, #8]
 	str r6, [r4, #0xc]
 	ldr r2, [sp, #0x18]
@@ -134,11 +134,11 @@ NNS_SndHeapAlloc: ; 0x0232CFB4
 
 	arm_func_start InitHeapSection
 InitHeapSection: ; 0x0232D01C
-	ldr ip, _0232D028 ; =Nns_FndInitList
+	ldr ip, _0232D028 ; =NNS_FndInitList
 	mov r1, #0
 	bx ip
 	.align 2, 0
-_0232D028: .word Nns_FndInitList
+_0232D028: .word NNS_FndInitList
 	arm_func_end InitHeapSection
 
 	arm_func_start InitHeap
@@ -148,7 +148,7 @@ InitHeap: ; 0x0232D02C
 	mov r4, r1
 	add r0, r5, #4
 	mov r1, #0xc
-	bl Nns_FndInitList
+	bl NNS_FndInitList
 	mov r0, r5
 	str r4, [r5]
 	bl NewSection

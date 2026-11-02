@@ -244,9 +244,9 @@
 .public NNSi_SndSeqArcGetSeqInfo
 .public NewSection
 .public Nns_FndFreeToFrmHeap
-.public Nns_FndGetNextListObject
-.public Nns_FndGetPrevListObject
-.public Nns_FndInitList
+.public NNS_FndGetNextListObject
+.public NNS_FndGetPrevListObject
+.public NNS_FndInitList
 .public Nns_G2dFontInitUtf16
 .public Nns_SndArcGetCurrent
 .public Nns_SndArcGetFileAddress
@@ -362,7 +362,6 @@
 .public SOC_Socket
 .public SOC_Startup
 .public SOC_U32to4U8
-.public SetFirstObject
 .public SetPlayerPriority
 .public ShutdownPlayer__0232CD9C
 .public ShutdownPlayer__0232E390

@@ -159,10 +159,10 @@ NNSi_SndPlayerInit: ; 0x0232C038
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
 	ldr r0, _0232C0DC ; =ov02_023568F8
 	mov r1, #0x14
-	bl Nns_FndInitList
+	bl NNS_FndInitList
 	ldr r0, _0232C0E0 ; =ov02_023568EC
 	mov r1, #0x14
-	bl Nns_FndInitList
+	bl NNS_FndInitList
 	mov r6, #0
 	ldr r7, _0232C0E4 ; =ov02_02356904
 	ldr r4, _0232C0E0 ; =ov02_023568EC
@@ -187,10 +187,10 @@ _0232C064:
 _0232C0A4:
 	mov r0, sb
 	mov r1, r8
-	bl Nns_FndInitList
+	bl NNS_FndInitList
 	mov r1, r7
 	add r0, sb, #0xc
-	bl Nns_FndInitList
+	bl NNS_FndInitList
 	strb r6, [sb, #0x20]
 	str r5, [sb, #0x18]
 	add sl, sl, #1
@@ -213,7 +213,7 @@ NNSi_SndPlayerMain: ; 0x0232C0EC
 	mov fp, r0
 	ldr r0, _0232C244 ; =ov02_023568F8
 	mov r1, #0
-	bl Nns_FndGetNextListObject
+	bl NNS_FndGetNextListObject
 	movs r6, r0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	mov r4, #0x8000
@@ -222,7 +222,7 @@ NNSi_SndPlayerMain: ; 0x0232C0EC
 _0232C118:
 	ldr r0, _0232C244 ; =ov02_023568F8
 	mov r1, r6
-	bl Nns_FndGetNextListObject
+	bl NNS_FndGetNextListObject
 	ldrb r1, [r6, #0x2d]
 	mov r7, r0
 	cmp r1, #0
@@ -326,7 +326,7 @@ _0232C278:
 	blo _0232C2B4
 	mov r0, r6
 	mov r1, #0
-	bl Nns_FndGetNextListObject
+	bl NNS_FndGetNextListObject
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
@@ -419,7 +419,7 @@ NNSi_SndPlayerAllocHeap: ; 0x0232C390
 	mov r6, r1
 	add r0, r5, #0xc
 	mov r1, #0
-	bl Nns_FndGetNextListObject
+	bl NNS_FndGetNextListObject
 	movs r4, r0
 	moveq r0, #0
 	ldmeqia sp!, {r4, r5, r6, pc}
@@ -464,7 +464,7 @@ InsertPlayerList: ; 0x0232C42C
 	mov r4, r1
 	mov r1, #0
 	mov r5, r0
-	bl Nns_FndGetNextListObject
+	bl NNS_FndGetNextListObject
 	movs r1, r0
 	beq _0232C468
 _0232C448:
@@ -473,7 +473,7 @@ _0232C448:
 	cmp r2, r0
 	blo _0232C468
 	mov r0, r5
-	bl Nns_FndGetNextListObject
+	bl NNS_FndGetNextListObject
 	movs r1, r0
 	bne _0232C448
 _0232C468:
@@ -490,7 +490,7 @@ InsertPrioList: ; 0x0232C47C
 	mov r5, r0
 	ldr r0, _0232C4CC ; =ov02_023568F8
 	mov r1, #0
-	bl Nns_FndGetNextListObject
+	bl NNS_FndGetNextListObject
 	movs r1, r0
 	beq _0232C4BC
 	ldr r4, _0232C4CC ; =ov02_023568F8
@@ -500,7 +500,7 @@ _0232C49C:
 	cmp r2, r0
 	blo _0232C4BC
 	mov r0, r4
-	bl Nns_FndGetNextListObject
+	bl NNS_FndGetNextListObject
 	movs r1, r0
 	bne _0232C49C
 _0232C4BC:
@@ -538,12 +538,12 @@ AllocSeqPlayer: ; 0x0232C508
 	mov r5, r0
 	ldr r0, _0232C568 ; =ov02_023568EC
 	mov r1, #0
-	bl Nns_FndGetNextListObject
+	bl NNS_FndGetNextListObject
 	movs r4, r0
 	bne _0232C548
 	ldr r0, _0232C56C ; =ov02_023568F8
 	mov r1, #0
-	bl Nns_FndGetNextListObject
+	bl NNS_FndGetNextListObject
 	mov r4, r0
 	ldrb r1, [r4, #0x3d]
 	cmp r5, r1

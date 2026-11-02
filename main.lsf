@@ -747,7 +747,7 @@ Overlay OVY_0
 	Object lib/NitroDWC/gs/gt2/src/gt2Message.o (.text)
 	Object lib/NitroDWC/gs/gt2/src/gt2Socket.o (.text)
 	Object lib/NitroDWC/gs/gt2/src/gt2Utility.o (.text)
-	Object ovy00_vendor/NATify.o
+	Object lib/NitroDWC/gs/natneg/src/NATify.o (.text)
 	Object lib/NitroDWC/gs/natneg/src/natneg.o (.text)
 	Object lib/NitroDWC/gs/qr2/src/qr2.o (.text)
 	Object lib/NitroDWC/gs/qr2/src/qr2regkeys.o (.text)
@@ -913,7 +913,7 @@ Overlay OVY_0
 	Object lib/NitroDWC/gs/gstats/src/gstats.o (.bss)
 	Object lib/NitroDWC/gs/gt2/src/gt2Main.o (.bss)
 	Object lib/NitroDWC/gs/gt2/src/gt2Utility.o (.bss)
-	Object ovy00_vendor/overlay_00_bss_02328E4C.o
+	Object lib/NitroDWC/gs/natneg/src/NATify.o (.bss)
 	Object lib/NitroDWC/gs/natneg/src/natneg.o (.bss)
 	Object lib/NitroDWC/gs/qr2/src/qr2.o (.bss)
 	Object lib/NitroDWC/gs/serverbrowsing/src/sb_server.o (.bss)

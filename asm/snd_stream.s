@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Nns_SndStrmFreeChannel
-Nns_SndStrmFreeChannel: ; 0x0232C6A4
+	arm_func_start NNS_SndStrmFreeChannel
+NNS_SndStrmFreeChannel: ; 0x0232C6A4
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x44]
@@ -15,7 +15,7 @@ Nns_SndStrmFreeChannel: ; 0x0232C6A4
 	str r0, [r4, #0x44]
 	str r0, [r4, #0x48]
 	ldmia sp!, {r4, pc}
-	arm_func_end Nns_SndStrmFreeChannel
+	arm_func_end NNS_SndStrmFreeChannel
 
 	arm_func_start NNS_SndStrmStart
 NNS_SndStrmStart: ; 0x0232C6CC
@@ -125,7 +125,7 @@ ShutdownStrm: ; 0x0232C81C
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x40]
-	bl Nns_SndFreeAlarm
+	bl NNS_SndFreeAlarm
 	ldr r0, _0232C848 ; =ov02_023571C8
 	mov r1, r4
 	bl NNS_FndRemoveListObject

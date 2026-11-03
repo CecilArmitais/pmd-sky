@@ -76,8 +76,8 @@ _0232A450:
 _0232A454: .word ov02_0234FBF8
 	arm_func_end GetCharIndex1D
 
-	arm_func_start ObjSizeToShape
-ObjSizeToShape: ; 0x0232A458
+	arm_func_start OBJSizeToShape
+OBJSizeToShape: ; 0x0232A458
 	ldrb r3, [r0, #1]
 	ldr r2, _0232A470 ; =ov02_0234FC18
 	ldrb r1, [r0]
@@ -86,7 +86,7 @@ ObjSizeToShape: ; 0x0232A458
 	bx lr
 	.align 2, 0
 _0232A470: .word ov02_0234FC18
-	arm_func_end ObjSizeToShape
+	arm_func_end OBJSizeToShape
 
 	arm_func_start ClearChar
 ClearChar: ; 0x0232A474
@@ -1195,7 +1195,7 @@ NNS_G2dArrangeOBJ1D: ; 0x0232B35C
 	strne r1, [sp, #0x18]
 	mov r1, #0
 	str r1, [sp, #0x24]
-	bl ObjSizeToShape
+	bl OBJSizeToShape
 	ldr r1, [sp, #0x10]
 	ldr r2, [sp, #0x14]
 	mov sb, r1, asr fp

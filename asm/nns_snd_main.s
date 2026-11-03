@@ -25,8 +25,8 @@ NNS_SndInit: ; 0x0232BD18
 	bl PM_PrependPreSleepCallback
 	ldr r0, _0232BD9C ; =ov02_023544FC
 	bl PM_AppendPostSleepCallback
-	bl Nnsi_SndInitResourceMgr
-	bl Nnsi_SndCaptureInit
+	bl NNSi_SndInitResourceMgr
+	bl NNSi_SndCaptureInit
 	bl NNSi_SndPlayerInit
 	ldr r0, _0232BD8C ; =ov02_023544E0
 	mvn r1, #0

@@ -27,7 +27,7 @@ NNSi_SndArcLoadBank: ; 0x0232D0BC
 	mov r0, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _0232D110:
-	bl Nns_SndArcGetFileAddress
+	bl NNS_SndArcGetFileAddress
 	mov r6, r0
 _0232D118:
 	and r8, sl, #4
@@ -127,7 +127,7 @@ _0232D258:
 _0232D268:
 	mov r0, r0, lsl #8
 	mov r0, r0, lsr #8
-	bl Nns_SndArcGetFileAddress
+	bl NNS_SndArcGetFileAddress
 _0232D274:
 	ldr r1, [sp, #0x10]
 	cmp r1, #0
@@ -144,7 +144,7 @@ NNSi_SndArcLoadFile: ; 0x0232D288
 	mov r7, r1
 	mov r6, r2
 	mov r4, r3
-	bl Nns_SndArcGetFileSize
+	bl NNS_SndArcGetFileSize
 	movs r5, r0
 	addeq sp, sp, #4
 	moveq r0, #0
@@ -186,13 +186,13 @@ LoadBank: ; 0x0232D328
 	mov r7, r0
 	mov r6, r1
 	mov r5, r2
-	bl Nns_SndArcGetFileAddress
+	bl NNS_SndArcGetFileAddress
 	movs r4, r0
 	bne _0232D388
 	cmp r5, #0
 	moveq r2, #0
 	beq _0232D358
-	bl Nns_SndArcGetCurrent
+	bl NNS_SndArcGetCurrent
 	mov r2, r0
 _0232D358:
 	ldr r1, _0232D390 ; =BankDisposeCallback
@@ -206,7 +206,7 @@ _0232D358:
 	beq _0232D388
 	mov r0, r7
 	mov r1, r4
-	bl Nns_SndArcSetFileAddress
+	bl NNS_SndArcSetFileAddress
 _0232D388:
 	mov r0, r4
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
@@ -220,13 +220,13 @@ LoadWaveArc: ; 0x0232D394
 	mov r7, r0
 	mov r6, r1
 	mov r5, r2
-	bl Nns_SndArcGetFileAddress
+	bl NNS_SndArcGetFileAddress
 	movs r4, r0
 	bne _0232D3F4
 	cmp r5, #0
 	moveq r2, #0
 	beq _0232D3C4
-	bl Nns_SndArcGetCurrent
+	bl NNS_SndArcGetCurrent
 	mov r2, r0
 _0232D3C4:
 	ldr r1, _0232D3FC ; =WaveArcDisposeCallback
@@ -240,7 +240,7 @@ _0232D3C4:
 	beq _0232D3F4
 	mov r0, r7
 	mov r1, r4
-	bl Nns_SndArcSetFileAddress
+	bl NNS_SndArcSetFileAddress
 _0232D3F4:
 	mov r0, r4
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
@@ -254,7 +254,7 @@ LoadWaveArcTable: ; 0x0232D400
 	mov sb, r0
 	mov r8, r1
 	mov r7, r2
-	bl Nns_SndArcGetFileAddress
+	bl NNS_SndArcGetFileAddress
 	movs r5, r0
 	bne _0232D4F4
 	ldr r1, _0232D4FC ; =ov02_02357894
@@ -275,7 +275,7 @@ LoadWaveArcTable: ; 0x0232D400
 	cmp r7, #0
 	moveq r3, #0
 	beq _0232D46C
-	bl Nns_SndArcGetCurrent
+	bl NNS_SndArcGetCurrent
 	mov r3, r0
 _0232D46C:
 	ldr r2, _0232D504 ; =WaveArcTableDisposeCallback
@@ -311,7 +311,7 @@ _0232D46C:
 	beq _0232D4F4
 	mov r0, sb
 	mov r1, r5
-	bl Nns_SndArcSetFileAddress
+	bl NNS_SndArcSetFileAddress
 _0232D4F4:
 	mov r0, r5
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
@@ -331,18 +331,18 @@ DisposeCallback: ; 0x0232D508
 	bl OS_DisableInterrupts
 	mov r5, r0
 	mov r0, r4
-	bl Nns_SndArcSetCurrent
+	bl NNS_SndArcSetCurrent
 	mov r4, r0
 	mov r0, r6
-	bl Nns_SndArcGetFileAddress
+	bl NNS_SndArcGetFileAddress
 	cmp r7, r0
 	bne _0232D54C
 	mov r0, r6
 	mov r1, #0
-	bl Nns_SndArcSetFileAddress
+	bl NNS_SndArcSetFileAddress
 _0232D54C:
 	mov r0, r4
-	bl Nns_SndArcSetCurrent
+	bl NNS_SndArcSetCurrent
 	mov r0, r5
 	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}

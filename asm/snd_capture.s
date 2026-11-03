@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Nnsi_SndCaptureInit
-Nnsi_SndCaptureInit: ; 0x0232C84C
+	arm_func_start NNSi_SndCaptureInit
+NNSi_SndCaptureInit: ; 0x0232C84C
 	ldr r0, _0232C860 ; =ov02_02357294
 	mov r1, #0
 	str r1, [r0]
@@ -12,7 +12,7 @@ Nnsi_SndCaptureInit: ; 0x0232C84C
 	bx lr
 	.align 2, 0
 _0232C860: .word ov02_02357294
-	arm_func_end Nnsi_SndCaptureInit
+	arm_func_end NNSi_SndCaptureInit
 
 	arm_func_start NNSi_SndCaptureMain
 NNSi_SndCaptureMain: ; 0x0232C864
@@ -26,12 +26,12 @@ NNSi_SndCaptureMain: ; 0x0232C864
 	cmp r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
 	add r0, r4, #0x3c
-	bl Nnsi_SndFaderUpdate
+	bl NNSi_SndFaderUpdate
 	ldr r0, [r4, #0x4c]
 	cmp r0, #0
 	beq _0232C8B4
 	add r0, r4, #0x3c
-	bl Nnsi_SndFaderIsFinished
+	bl NNSi_SndFaderIsFinished
 	cmp r0, #0
 	beq _0232C8B4
 	bl NNSi_SndCaptureStop
@@ -95,7 +95,7 @@ _0232C974:
 	ldr r0, [r4, #0x28]
 	cmp r0, #0
 	beq _0232C984
-	bl Nns_SndUnlockCapture
+	bl NNS_SndUnlockCapture
 _0232C984:
 	ldr r0, [r4, #0x20]
 	cmp r0, #0
@@ -105,7 +105,7 @@ _0232C994:
 	cmp r7, #0
 	beq _0232C9A4
 	ldr r0, [r4, #0x2c]
-	bl Nns_SndFreeAlarm
+	bl NNS_SndFreeAlarm
 _0232C9A4:
 	ldr r0, [r4, #4]
 	cmp r0, #1

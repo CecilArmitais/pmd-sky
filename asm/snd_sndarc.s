@@ -59,8 +59,8 @@ _0232CB6C:
 _0232CB80: .word ov02_02357890
 	arm_func_end NNS_SndArcInitOnMemory
 
-	arm_func_start Nns_SndArcSetCurrent
-Nns_SndArcSetCurrent: ; 0x0232CB84
+	arm_func_start NNS_SndArcSetCurrent
+NNS_SndArcSetCurrent: ; 0x0232CB84
 	ldr r1, _0232CB98 ; =ov02_02357890
 	ldr r2, [r1]
 	str r0, [r1]
@@ -68,16 +68,16 @@ Nns_SndArcSetCurrent: ; 0x0232CB84
 	bx lr
 	.align 2, 0
 _0232CB98: .word ov02_02357890
-	arm_func_end Nns_SndArcSetCurrent
+	arm_func_end NNS_SndArcSetCurrent
 
-	arm_func_start Nns_SndArcGetCurrent
-Nns_SndArcGetCurrent: ; 0x0232CB9C
+	arm_func_start NNS_SndArcGetCurrent
+NNS_SndArcGetCurrent: ; 0x0232CB9C
 	ldr r0, _0232CBA8 ; =ov02_02357890
 	ldr r0, [r0]
 	bx lr
 	.align 2, 0
 _0232CBA8: .word ov02_02357890
-	arm_func_end Nns_SndArcGetCurrent
+	arm_func_end NNS_SndArcGetCurrent
 
 	arm_func_start NNS_SndArcGetSeqArcInfo
 NNS_SndArcGetSeqArcInfo: ; 0x0232CBAC
@@ -199,8 +199,8 @@ NNS_SndArcGetPlayerInfo: ; 0x0232CCD8
 _0232CD38: .word ov02_02357890
 	arm_func_end NNS_SndArcGetPlayerInfo
 
-	arm_func_start Nns_SndArcGetFileSize
-Nns_SndArcGetFileSize: ; 0x0232CD3C
+	arm_func_start NNS_SndArcGetFileSize
+NNS_SndArcGetFileSize: ; 0x0232CD3C
 	ldr r1, _0232CD60 ; =ov02_02357890
 	ldr r1, [r1]
 	ldr r2, [r1, #0x84]
@@ -212,7 +212,7 @@ Nns_SndArcGetFileSize: ; 0x0232CD3C
 	bx lr
 	.align 2, 0
 _0232CD60: .word ov02_02357890
-	arm_func_end Nns_SndArcGetFileSize
+	arm_func_end NNS_SndArcGetFileSize
 
 	arm_func_start NNS_SndArcReadFile
 NNS_SndArcReadFile: ; 0x0232CD64
@@ -271,8 +271,8 @@ _0232CE20:
 _0232CE28: .word ov02_02357890
 	arm_func_end NNS_SndArcReadFile
 
-	arm_func_start Nns_SndArcGetFileAddress
-Nns_SndArcGetFileAddress: ; 0x0232CE2C
+	arm_func_start NNS_SndArcGetFileAddress
+NNS_SndArcGetFileAddress: ; 0x0232CE2C
 	ldr r1, _0232CE50 ; =ov02_02357890
 	ldr r1, [r1]
 	ldr r2, [r1, #0x84]
@@ -284,10 +284,10 @@ Nns_SndArcGetFileAddress: ; 0x0232CE2C
 	bx lr
 	.align 2, 0
 _0232CE50: .word ov02_02357890
-	arm_func_end Nns_SndArcGetFileAddress
+	arm_func_end NNS_SndArcGetFileAddress
 
-	arm_func_start Nns_SndArcSetFileAddress
-Nns_SndArcSetFileAddress: ; 0x0232CE54
+	arm_func_start NNS_SndArcSetFileAddress
+NNS_SndArcSetFileAddress: ; 0x0232CE54
 	ldr r2, _0232CE6C ; =ov02_02357890
 	ldr r2, [r2]
 	ldr r2, [r2, #0x84]
@@ -296,4 +296,4 @@ Nns_SndArcSetFileAddress: ; 0x0232CE54
 	bx lr
 	.align 2, 0
 _0232CE6C: .word ov02_02357890
-	arm_func_end Nns_SndArcSetFileAddress
+	arm_func_end NNS_SndArcSetFileAddress

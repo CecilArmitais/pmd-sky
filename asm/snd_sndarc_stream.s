@@ -38,7 +38,7 @@ _0232D9F4:
 	movs r0, r0, asr #0x1f
 	beq _0232DA84
 	add r0, r7, #0xe8
-	bl Nnsi_SndFaderUpdate
+	bl NNSi_SndFaderUpdate
 	ldr r1, [r7, #0x154]
 	add r0, r7, #0xe8
 	mov r1, r1, lsl #1
@@ -65,7 +65,7 @@ _0232DA5C:
 	movs r0, r0, asr #0x1f
 	beq _0232DA84
 	add r0, r7, #0xe8
-	bl Nnsi_SndFaderIsFinished
+	bl NNSi_SndFaderIsFinished
 	cmp r0, #0
 	beq _0232DA84
 	mov r0, r7
@@ -182,7 +182,7 @@ FreeChannel: ; 0x0232DBC8
 	subs r1, r1, #1
 	str r1, [r0, #0x120]
 	ldmneia sp!, {r3, pc}
-	bl Nns_SndStrmFreeChannel
+	bl NNS_SndStrmFreeChannel
 	ldmia sp!, {r3, pc}
 	arm_func_end FreeChannel
 

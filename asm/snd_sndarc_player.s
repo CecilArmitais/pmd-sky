@@ -7,7 +7,7 @@
 NNS_SndArcPlayerSetup: ; 0x0232D7B0
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	mov r4, r0
-	bl Nns_SndArcGetCurrent
+	bl NNS_SndArcGetCurrent
 	mov r6, #0
 	mov r5, r6
 _0232D7C4:
@@ -17,10 +17,10 @@ _0232D7C4:
 	beq _0232D838
 	ldrb r1, [r7]
 	mov r0, r6
-	bl Nns_SndPlayerSetPlayableSeqCount
+	bl NNS_SndPlayerSetPlayableSeqCount
 	ldrh r1, [r7, #2]
 	mov r0, r6
-	bl Nns_SndPlayerSetAllocatableChannel
+	bl NNS_SndPlayerSetAllocatableChannel
 	ldr r0, [r7, #4]
 	cmp r0, #0
 	cmpne r4, #0
@@ -63,7 +63,7 @@ NNS_SndArcPlayerStartSeqArc: ; 0x0232D84C
 	moveq r0, #0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, [r0]
-	bl Nns_SndArcGetFileAddress
+	bl NNS_SndArcGetFileAddress
 	movs r4, r0
 	addeq sp, sp, #0x10
 	moveq r0, #0
@@ -112,7 +112,7 @@ StartSeqArc: ; 0x0232D8CC
 	cmp r0, #0
 	beq _0232D940
 	mov r0, r5
-	bl NNSi_SndPlayerFreeSeqPlayer__0232CB14
+	bl NNSi_SndPlayerFreeSeqPlayer
 	add sp, sp, #8
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
@@ -126,14 +126,14 @@ _0232D940:
 	bl NNSi_SndPlayerStartSeq
 	ldrb r1, [r6, #6]
 	mov r0, r4
-	bl Nns_SndPlayerSetInitialVolume
+	bl NNS_SndPlayerSetInitialVolume
 	ldrb r1, [r6, #7]
 	mov r0, r4
-	bl Nns_SndPlayerSetChannelPriority
+	bl NNS_SndPlayerSetChannelPriority
 	ldr r1, [sp, #0x28]
 	ldr r2, [sp, #0x2c]
 	mov r0, r4
-	bl Nns_SndPlayerSetSeqArcNo
+	bl NNS_SndPlayerSetSeqArcNo
 	mov r0, #1
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}

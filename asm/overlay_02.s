@@ -3,25 +3,25 @@
 
 	.text
 
-	arm_func_start Nnsi_SndFaderUpdate
-Nnsi_SndFaderUpdate: ; 0x0232DD3C
+	arm_func_start NNSi_SndFaderUpdate
+NNSi_SndFaderUpdate: ; 0x0232DD3C
 	ldr r2, [r0, #8]
 	ldr r1, [r0, #0xc]
 	cmp r2, r1
 	addlt r1, r2, #1
 	strlt r1, [r0, #8]
 	bx lr
-	arm_func_end Nnsi_SndFaderUpdate
+	arm_func_end NNSi_SndFaderUpdate
 
-	arm_func_start Nnsi_SndFaderIsFinished
-Nnsi_SndFaderIsFinished: ; 0x0232DD54
+	arm_func_start NNSi_SndFaderIsFinished
+NNSi_SndFaderIsFinished: ; 0x0232DD54
 	ldr r1, [r0, #8]
 	ldr r0, [r0, #0xc]
 	cmp r1, r0
 	movge r0, #1
 	movlt r0, #0
 	bx lr
-	arm_func_end Nnsi_SndFaderIsFinished
+	arm_func_end NNSi_SndFaderIsFinished
 
 	thumb_func_start Aoss_Malloc
 Aoss_Malloc: ; 0x0232DD6C
@@ -38067,7 +38067,7 @@ Dwci_SndlInit: ; 0x02348024
 	ldr r0, _023480A8 ; =ov02_0235AB4C
 	ldr r0, [r0]
 	add r0, r0, #0x94
-	bl Nns_SndHandleInit
+	bl NNS_SndHandleInit
 	mov r0, #0
 	ldr r1, _023480B0 ; =Sound_TaskSound
 	mov r2, r0
@@ -38129,7 +38129,7 @@ _02348120: .word ov02_0232BFA4
 	arm_func_start Dwci_SndlSetPitch
 Dwci_SndlSetPitch: ; 0x02348124
 	ldr r2, _02348140 ; =ov02_0235AB4C
-	ldr ip, _02348144 ; =Nns_SndPlayerSetTrackPitch
+	ldr ip, _02348144 ; =NNS_SndPlayerSetTrackPitch
 	ldr r3, [r2]
 	mov r2, r1
 	mov r1, r0
@@ -38137,20 +38137,20 @@ Dwci_SndlSetPitch: ; 0x02348124
 	bx ip
 	.align 2, 0
 _02348140: .word ov02_0235AB4C
-_02348144: .word Nns_SndPlayerSetTrackPitch
+_02348144: .word NNS_SndPlayerSetTrackPitch
 	arm_func_end Dwci_SndlSetPitch
 
 	arm_func_start Dwci_SndlStop
 Dwci_SndlStop: ; 0x02348148
 	ldr r0, _02348160 ; =ov02_0235AB4C
-	ldr ip, _02348164 ; =Nns_SndPlayerStopSeq
+	ldr ip, _02348164 ; =NNS_SndPlayerStopSeq
 	ldr r0, [r0]
 	mov r1, #0
 	add r0, r0, #0x94
 	bx ip
 	.align 2, 0
 _02348160: .word ov02_0235AB4C
-_02348164: .word Nns_SndPlayerStopSeq
+_02348164: .word NNS_SndPlayerStopSeq
 	arm_func_end Dwci_SndlStop
 
 	arm_func_start Sound_TaskSound

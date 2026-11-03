@@ -3,18 +3,18 @@
 
 	.text
 
-	arm_func_start Nnsi_SndFaderInit
-Nnsi_SndFaderInit: ; 0x0232DCC8
+	arm_func_start NNSi_SndFaderInit
+NNSi_SndFaderInit: ; 0x0232DCC8
 	mov r1, #0
 	str r1, [r0, #4]
 	str r1, [r0]
 	str r1, [r0, #0xc]
 	str r1, [r0, #8]
 	bx lr
-	arm_func_end Nnsi_SndFaderInit
+	arm_func_end NNSi_SndFaderInit
 
-	arm_func_start Nnsi_SndFaderSet
-Nnsi_SndFaderSet: ; 0x0232DCE0
+	arm_func_start NNSi_SndFaderSet
+NNSi_SndFaderSet: ; 0x0232DCE0
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -25,7 +25,7 @@ Nnsi_SndFaderSet: ; 0x0232DCE0
 	mov r0, #0
 	str r0, [r6, #8]
 	ldmia sp!, {r4, r5, r6, pc}
-	arm_func_end Nnsi_SndFaderSet
+	arm_func_end NNSi_SndFaderSet
 
 	arm_func_start NNSi_SndFaderGet
 NNSi_SndFaderGet: ; 0x0232DD08

@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Nns_SndPlayerSetPlayableSeqCount
-Nns_SndPlayerSetPlayableSeqCount: ; 0x0232BE9C
+	arm_func_start NNS_SndPlayerSetPlayableSeqCount
+NNS_SndPlayerSetPlayableSeqCount: ; 0x0232BE9C
 	mov r2, #0x24
 	mul r2, r0, r2
 	mov r0, r1, lsl #0x10
@@ -14,10 +14,10 @@ Nns_SndPlayerSetPlayableSeqCount: ; 0x0232BE9C
 	bx lr
 	.align 2, 0
 _0232BEB8: .word ov02_02356D5C
-	arm_func_end Nns_SndPlayerSetPlayableSeqCount
+	arm_func_end NNS_SndPlayerSetPlayableSeqCount
 
-	arm_func_start Nns_SndPlayerSetAllocatableChannel
-Nns_SndPlayerSetAllocatableChannel: ; 0x0232BEBC
+	arm_func_start NNS_SndPlayerSetAllocatableChannel
+NNS_SndPlayerSetAllocatableChannel: ; 0x0232BEBC
 	mov r2, #0x24
 	mul r2, r0, r2
 	ldr r0, _0232BED0 ; =ov02_02356D60
@@ -25,7 +25,7 @@ Nns_SndPlayerSetAllocatableChannel: ; 0x0232BEBC
 	bx lr
 	.align 2, 0
 _0232BED0: .word ov02_02356D60
-	arm_func_end Nns_SndPlayerSetAllocatableChannel
+	arm_func_end NNS_SndPlayerSetAllocatableChannel
 
 	arm_func_start NNS_SndPlayerCreateHeap
 NNS_SndPlayerCreateHeap: ; 0x0232BED4
@@ -69,24 +69,24 @@ _0232BF60: .word PlayerHeapDisposeCallback
 _0232BF64: .word ov02_02356D44
 	arm_func_end NNS_SndPlayerCreateHeap
 
-	arm_func_start Nns_SndPlayerStopSeq
-Nns_SndPlayerStopSeq: ; 0x0232BF68
+	arm_func_start NNS_SndPlayerStopSeq
+NNS_SndPlayerStopSeq: ; 0x0232BF68
 	ldr ip, _0232BF74 ; =NNSi_SndPlayerStopSeq
 	ldr r0, [r0]
 	bx ip
 	.align 2, 0
 _0232BF74: .word NNSi_SndPlayerStopSeq
-	arm_func_end Nns_SndPlayerStopSeq
+	arm_func_end NNS_SndPlayerStopSeq
 
-	arm_func_start Nns_SndHandleInit
-Nns_SndHandleInit: ; 0x0232BF78
+	arm_func_start NNS_SndHandleInit
+NNS_SndHandleInit: ; 0x0232BF78
 	mov r1, #0
 	str r1, [r0]
 	bx lr
-	arm_func_end Nns_SndHandleInit
+	arm_func_end NNS_SndHandleInit
 
-	arm_func_start Nns_SndHandleReleaseSeq
-Nns_SndHandleReleaseSeq: ; 0x0232BF84
+	arm_func_start NNS_SndHandleReleaseSeq
+NNS_SndHandleReleaseSeq: ; 0x0232BF84
 	ldr r1, [r0]
 	cmp r1, #0
 	bxeq lr
@@ -95,7 +95,7 @@ Nns_SndHandleReleaseSeq: ; 0x0232BF84
 	str r2, [r1]
 	str r2, [r0]
 	bx lr
-	arm_func_end Nns_SndHandleReleaseSeq
+	arm_func_end NNS_SndHandleReleaseSeq
 
 	arm_func_start ov02_0232BFA4
 ov02_0232BFA4: ; 0x0232BFA4
@@ -106,17 +106,17 @@ ov02_0232BFA4: ; 0x0232BFA4
 	bx lr
 	arm_func_end ov02_0232BFA4
 
-	arm_func_start Nns_SndPlayerSetInitialVolume
-Nns_SndPlayerSetInitialVolume: ; 0x0232BFB8
+	arm_func_start NNS_SndPlayerSetInitialVolume
+NNS_SndPlayerSetInitialVolume: ; 0x0232BFB8
 	ldr r2, [r0]
 	cmp r2, #0
 	ldrne r0, [r0]
 	strneb r1, [r0, #0x40]
 	bx lr
-	arm_func_end Nns_SndPlayerSetInitialVolume
+	arm_func_end NNS_SndPlayerSetInitialVolume
 
-	arm_func_start Nns_SndPlayerSetChannelPriority
-Nns_SndPlayerSetChannelPriority: ; 0x0232BFCC
+	arm_func_start NNS_SndPlayerSetChannelPriority
+NNS_SndPlayerSetChannelPriority: ; 0x0232BFCC
 	stmdb sp!, {r3, lr}
 	ldr r2, [r0]
 	cmp r2, #0
@@ -125,10 +125,10 @@ Nns_SndPlayerSetChannelPriority: ; 0x0232BFCC
 	ldrb r0, [r0, #0x3c]
 	bl SND_SetPlayerChannelPriority
 	ldmia sp!, {r3, pc}
-	arm_func_end Nns_SndPlayerSetChannelPriority
+	arm_func_end NNS_SndPlayerSetChannelPriority
 
-	arm_func_start Nns_SndPlayerSetTrackPitch
-Nns_SndPlayerSetTrackPitch: ; 0x0232BFEC
+	arm_func_start NNS_SndPlayerSetTrackPitch
+NNS_SndPlayerSetTrackPitch: ; 0x0232BFEC
 	stmdb sp!, {r3, lr}
 	ldr r3, [r0]
 	cmp r3, #0
@@ -137,10 +137,10 @@ Nns_SndPlayerSetTrackPitch: ; 0x0232BFEC
 	ldrb r0, [r0, #0x3c]
 	bl SND_SetTrackPitch
 	ldmia sp!, {r3, pc}
-	arm_func_end Nns_SndPlayerSetTrackPitch
+	arm_func_end NNS_SndPlayerSetTrackPitch
 
-	arm_func_start Nns_SndPlayerSetSeqArcNo
-Nns_SndPlayerSetSeqArcNo: ; 0x0232C00C
+	arm_func_start NNS_SndPlayerSetSeqArcNo
+NNS_SndPlayerSetSeqArcNo: ; 0x0232C00C
 	ldr r3, [r0]
 	cmp r3, #0
 	bxeq lr
@@ -152,7 +152,7 @@ Nns_SndPlayerSetSeqArcNo: ; 0x0232C00C
 	ldr r0, [r0]
 	strh r2, [r0, #0x3a]
 	bx lr
-	arm_func_end Nns_SndPlayerSetSeqArcNo
+	arm_func_end NNS_SndPlayerSetSeqArcNo
 
 	arm_func_start NNSi_SndPlayerInit
 NNSi_SndPlayerInit: ; 0x0232C038
@@ -245,7 +245,7 @@ _0232C148:
 	b _0232C234
 _0232C170:
 	add r0, r6, #0x1c
-	bl Nnsi_SndFaderUpdate
+	bl NNSi_SndFaderUpdate
 	ldr r0, [r6, #4]
 	ldrb r2, [r6, #0x41]
 	ldrb r0, [r0, #0x20]
@@ -283,7 +283,7 @@ _0232C1F4:
 	cmp r0, #2
 	bne _0232C218
 	add r0, r6, #0x1c
-	bl Nnsi_SndFaderIsFinished
+	bl NNSi_SndFaderIsFinished
 	cmp r0, #0
 	beq _0232C218
 	mov r0, r6
@@ -318,7 +318,7 @@ NNSi_SndPlayerAllocSeqPlayer: ; 0x0232C250
 	mov r7, r2
 	cmp r5, #0
 	beq _0232C278
-	bl Nns_SndHandleReleaseSeq
+	bl NNS_SndHandleReleaseSeq
 _0232C278:
 	ldrh r1, [r6, #8]
 	ldr r0, [r6, #0x18]
@@ -352,13 +352,13 @@ _0232C2B4:
 _0232C2E4: .word ov02_02356D44
 	arm_func_end NNSi_SndPlayerAllocSeqPlayer
 
-	arm_func_start NNSi_SndPlayerFreeSeqPlayer__0232CB14
-NNSi_SndPlayerFreeSeqPlayer__0232CB14: ; 0x0232C2E8
+	arm_func_start NNSi_SndPlayerFreeSeqPlayer
+NNSi_SndPlayerFreeSeqPlayer: ; 0x0232C2E8
 	ldr ip, _0232C2F0 ; =ShutdownPlayer__0232CD9C
 	bx ip
 	.align 2, 0
 _0232C2F0: .word ShutdownPlayer__0232CD9C
-	arm_func_end NNSi_SndPlayerFreeSeqPlayer__0232CB14
+	arm_func_end NNSi_SndPlayerFreeSeqPlayer
 
 	arm_func_start NNSi_SndPlayerStartSeq
 NNSi_SndPlayerStartSeq: ; 0x0232C2F4
@@ -401,7 +401,7 @@ NNSi_SndPlayerStopSeq: ; 0x0232C344
 _0232C36C:
 	add r0, r4, #0x1c
 	mov r1, #0
-	bl Nnsi_SndFaderSet
+	bl NNSi_SndFaderSet
 	mov r0, r4
 	mov r1, #0
 	bl SetPlayerPriority
@@ -450,11 +450,11 @@ InitPlayer: ; 0x0232C3E4
 	strb r1, [r4, #0x40]
 	add r0, r4, #0x1c
 	strb r1, [r4, #0x41]
-	bl Nnsi_SndFaderInit
+	bl NNSi_SndFaderInit
 	add r0, r4, #0x1c
 	mov r1, #0x7f00
 	mov r2, #1
-	bl Nnsi_SndFaderSet
+	bl NNSi_SndFaderSet
 	ldmia sp!, {r4, pc}
 	arm_func_end InitPlayer
 

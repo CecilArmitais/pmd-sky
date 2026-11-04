@@ -743,10 +743,6 @@
 .public NNSi_G2dTextCanvasDrawTextRect
 .public NNSi_G2dUnpackNFT
 .public NNSi_SndArcStrmMain
-.public NNSi_SndCaptureBeginSleep
-.public NNSi_SndCaptureEndSleep
-.public NNSi_SndCaptureMain
-.public NNSi_SndCaptureStop
 .public NNSi_SndFaderGet
 .public NNSi_SndPlayerAllocHeap
 .public NNSi_SndPlayerAllocSeqPlayer
@@ -773,7 +769,6 @@
 .public NNS_SndPlayerStopSeq
 .public NNSi_FndFinalizeHeap
 .public NNSi_G2dSplitCharUTF16
-.public NNSi_SndCaptureInit
 .public NNSi_SndFaderInit
 .public NNSi_SndFaderIsFinished
 .public NNSi_SndFaderSet
@@ -1884,9 +1879,6 @@
 .public ov02_02356D60
 .public ov02_023571C8
 .public ov02_02357214
-.public ov02_02357294
-.public ov02_0235729C
-.public ov02_023572DC
 .public ov02_023578D0
 .public ov02_023578DC
 .public ov02_02357F48

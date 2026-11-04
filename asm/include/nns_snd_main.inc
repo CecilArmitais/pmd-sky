@@ -745,7 +745,6 @@
 .public NNSi_SndCaptureBeginSleep
 .public NNSi_SndCaptureEndSleep
 .public NNSi_SndCaptureMain
-.public NNSi_SndCaptureStop
 .public NNSi_SndFaderGet
 .public NNSi_SndPlayerAllocHeap
 .public NNSi_SndPlayerAllocSeqPlayer
@@ -1885,9 +1884,6 @@
 .public ov02_02356D60
 .public ov02_023571C8
 .public ov02_02357214
-.public ov02_02357294
-.public ov02_0235729C
-.public ov02_023572DC
 .public ov02_023578D0
 .public ov02_023578DC
 .public ov02_02357F48

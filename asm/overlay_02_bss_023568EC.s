@@ -32,6 +32,3 @@ ov02_0235729C:
 	.global ov02_023572DC
 ov02_023572DC:
 	.space 0x5B4
-	.global ov02_02357890
-ov02_02357890:
-	.space 0x4

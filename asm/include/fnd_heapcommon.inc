@@ -721,12 +721,6 @@
 .public NNS_G2dFontGetCharWidthsFromIndex
 .public NNS_G2dMapScrToChar256x16Pltt
 .public NNS_G2dMapScrToCharText
-.public NNS_SndArcGetBankInfo
-.public NNS_SndArcGetPlayerInfo
-.public NNS_SndArcGetSeqArcInfo
-.public NNS_SndArcGetWaveArcInfo
-.public NNS_SndArcInitOnMemory
-.public NNS_SndArcReadFile
 .public NNS_SndHeapAlloc
 .public NNS_SndHeapClear
 .public NNS_SndHeapCreate
@@ -767,11 +761,6 @@
 .public NNS_FndGetPrevListObject
 .public NNS_FndInitList
 .public NNS_G2dFontInitUTF16
-.public NNS_SndArcGetCurrent
-.public NNS_SndArcGetFileAddress
-.public NNS_SndArcGetFileSize
-.public NNS_SndArcSetCurrent
-.public NNS_SndArcSetFileAddress
 .public NNS_SndHandleInit
 .public NNS_SndHandleReleaseSeq
 .public NNS_SndPlayerSetAllocatableChannel
@@ -1898,7 +1887,6 @@
 .public ov02_02357294
 .public ov02_0235729C
 .public ov02_023572DC
-.public ov02_02357890
 .public ov02_023578D0
 .public ov02_023578DC
 .public ov02_02357F48

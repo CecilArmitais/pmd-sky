@@ -947,7 +947,7 @@ Overlay OVY_2
 	Object asm/snd_player.o
 	Object asm/snd_stream.o
 	Object asm/snd_capture.o
-	Object asm/snd_sndarc.o
+	Object lib/NitroSystem/snd/src/sndarc.o (.text)
 	Object lib/NitroSystem/snd/src/heap.o (.text)
 	Object lib/NitroSystem/snd/src/sndarc_loader.o (.text)
 	Object lib/NitroSystem/snd/src/sndarc_player.o (.text)
@@ -958,6 +958,7 @@ Overlay OVY_2
 	Object asm/overlay_02.o
 	Object lib/NitroSystem/snd/src/resource_mgr.o (.bss)
 	Object asm/overlay_02_bss_023568EC.o
+	Object lib/NitroSystem/snd/src/sndarc.o (.bss)
 	Object lib/NitroSystem/snd/src/sndarc_loader.o (.bss)
 	Object asm/overlay_02_bss_023578D0.o
 }

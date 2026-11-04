@@ -730,8 +730,6 @@
 .public NNS_G2dFontGetCharWidthsFromIndex
 .public NNS_G2dMapScrToChar256x16Pltt
 .public NNS_G2dMapScrToCharText
-.public NNS_SndArcPlayerSetup
-.public NNS_SndArcPlayerStartSeqArc
 .public NNS_SndHeapAlloc
 .public NNS_SndHeapClear
 .public NNS_SndHeapCreate
@@ -1392,7 +1390,6 @@
 .public SoAlloc
 .public SoFree
 .public Sound_TaskSound
-.public StartSeqArc
 .public Step_TaskBegin0
 .public Step_TaskBegin1
 .public Step_TaskBegin2

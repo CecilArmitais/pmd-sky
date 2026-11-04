@@ -950,7 +950,7 @@ Overlay OVY_2
 	Object asm/snd_sndarc.o
 	Object lib/NitroSystem/snd/src/heap.o (.text)
 	Object asm/snd_sndarc_loader.o
-	Object asm/snd_sndarc_player.o
+	Object lib/NitroSystem/snd/src/sndarc_player.o (.text)
 	Object asm/snd_sndarc_stream.o
 	Object lib/NitroSystem/snd/src/seqdata.o (.text)
 	Object lib/NitroSystem/snd/src/fader.o (.text)

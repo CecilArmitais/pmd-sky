@@ -730,8 +730,6 @@
 .public NNS_SndArcGetSeqArcInfo
 .public NNS_SndArcGetWaveArcInfo
 .public NNS_SndArcInitOnMemory
-.public NNS_SndArcPlayerSetup
-.public NNS_SndArcPlayerStartSeqArc
 .public NNS_SndArcReadFile
 .public NNS_SndHeapAlloc
 .public NNS_SndHeapClear
@@ -1378,7 +1376,6 @@
 .public SoAlloc
 .public SoFree
 .public Sound_TaskSound
-.public StartSeqArc
 .public Step_TaskBegin0
 .public Step_TaskBegin1
 .public Step_TaskBegin2

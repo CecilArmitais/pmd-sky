@@ -16,10 +16,4 @@ ov02_02356D5C:
 	.space 0x4
 	.global ov02_02356D60
 ov02_02356D60:
-	.space 0x468
-	.global ov02_023571C8
-ov02_023571C8:
-	.space 0x4C
-	.global ov02_02357214
-ov02_02357214:
-	.space 0x80
+	.space 0x464

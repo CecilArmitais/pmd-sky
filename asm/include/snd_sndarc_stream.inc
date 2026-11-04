@@ -521,7 +521,6 @@
 .public FindListContainHeap
 .public Font_TaskLoad
 .public ForceStopSeq
-.public ForceStopStrm
 .public Free
 .public FreeAtermApcNetwork
 .public G2S_GetBG0ScrPtr
@@ -1359,7 +1358,6 @@
 .public Setting_Ascii2Hex
 .public Setting_Write
 .public ShutdownPlayer__0232CD9C
-.public ShutdownStrm
 .public SoAlloc
 .public SoFree
 .public Sound_TaskSound
@@ -1874,8 +1872,6 @@
 .public ov02_02356D44
 .public ov02_02356D5C
 .public ov02_02356D60
-.public ov02_023571C8
-.public ov02_02357214
 .public ov02_023578D0
 .public ov02_023578DC
 .public ov02_02357F48

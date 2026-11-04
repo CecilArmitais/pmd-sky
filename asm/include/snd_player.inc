@@ -519,7 +519,6 @@
 .public FindContainHeap
 .public FindListContainHeap
 .public Font_TaskLoad
-.public ForceStopStrm
 .public ForceStopStrm_Arc
 .public Free
 .public FreeAtermApcNetwork
@@ -724,9 +723,6 @@
 .public NNS_SndHeapDestroy
 .public NNS_SndInit
 .public NNS_SndMain
-.public NNS_SndStrmSetVolume
-.public NNS_SndStrmStart
-.public NNS_SndStrmStop
 .public NNSi_FndInitHeapHead
 .public NNSi_G2dBitReaderRead
 .public NNSi_G2dCalcRequiredOBJ
@@ -747,7 +743,6 @@
 .public NNS_FndGetPrevListObject
 .public NNS_FndInitList
 .public NNS_G2dFontInitUTF16
-.public NNS_SndStrmFreeChannel
 .public NNSi_FndFinalizeHeap
 .public NNSi_G2dSplitCharUTF16
 .public NNSi_SndFaderInit
@@ -1341,7 +1336,6 @@
 .public Setting_Ascii2Hex
 .public Setting_Write
 .public ShutdownPlayer__0232E390
-.public ShutdownStrm
 .public SoAlloc
 .public SoFree
 .public Sound_TaskSound
@@ -1855,8 +1849,6 @@
 .public ov02_02356D44
 .public ov02_02356D5C
 .public ov02_02356D60
-.public ov02_023571C8
-.public ov02_02357214
 .public ov02_023578D0
 .public ov02_023578DC
 .public ov02_02357F48

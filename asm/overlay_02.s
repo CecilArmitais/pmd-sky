@@ -36341,9 +36341,4 @@ ov02_02354494:
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 
 	.bss
-	.global ov02_023544C0
-ov02_023544C0:
-	.space 0x4
-	.global ov02_023544C4
-ov02_023544C4:
-	.space 0x1C
+	.space 0x10

@@ -508,8 +508,6 @@
 .public FX_DivS32
 .public FX_Init
 .public FX_ModS32
-.public FindContainHeap
-.public FindListContainHeap
 .public Font_TaskLoad
 .public ForceStopSeq
 .public ForceStopStrm_Arc
@@ -709,7 +707,6 @@
 .public NNS_SndHeapCreate
 .public NNS_SndHeapDestroy
 .public NNS_SndPlayerCreateHeap
-.public NNSi_FndInitHeapHead
 .public NNSi_G2dBitReaderRead
 .public NNSi_G2dFontGetStringWidth
 .public NNSi_G2dFontGetTextHeight
@@ -744,7 +741,6 @@
 .public NNS_SndPlayerSetSeqArcNo
 .public NNS_SndPlayerSetTrackPitch
 .public NNS_SndPlayerStopSeq
-.public NNSi_FndFinalizeHeap
 .public NNSi_G2dSplitCharUTF16
 .public NNSi_SndFaderInit
 .public NNSi_SndFaderIsFinished
@@ -1840,8 +1836,6 @@
 .public ov02_02354474
 .public ov02_02354484
 .public ov02_02354494
-.public ov02_023544C0
-.public ov02_023544C4
 .public ov02_023578D0
 .public ov02_023578DC
 .public ov02_02357F48

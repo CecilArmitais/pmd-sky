@@ -1713,14 +1713,14 @@ _022BDAC4: .word ov00_023187D8
 _022BDAC8: .word ov00_0231D420
 	arm_func_end ov00_022BDA94
 
-	arm_func_start NNSi_GetLockedChannel
-NNSi_GetLockedChannel: ; 0x022BDACC
+	arm_func_start ov00_022BDACC
+ov00_022BDACC: ; 0x022BDACC
 	ldr r0, _022BDAD8 ; =ov00_0231D420
 	ldr r0, [r0, #8]
 	bx lr
 	.align 2, 0
 _022BDAD8: .word ov00_0231D420
-	arm_func_end NNSi_GetLockedChannel
+	arm_func_end ov00_022BDACC
 
 	arm_func_start ov00_022BDADC
 ov00_022BDADC: ; 0x022BDADC

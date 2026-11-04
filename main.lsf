@@ -943,7 +943,7 @@ Overlay OVY_2
 	Object lib/NitroSystem/g2d/src/g2di_BitReader.o (.text)
 	Object lib/NitroSystem/g2d/src/g2di_SplitChar.o (.text)
 	Object asm/nns_snd_main.o
-	Object asm/snd_resource_mgr.o
+	Object lib/NitroSystem/snd/src/resource_mgr.o (.text)
 	Object asm/snd_player.o
 	Object asm/snd_stream.o
 	Object asm/snd_capture.o
@@ -956,6 +956,8 @@ Overlay OVY_2
 	Object lib/NitroSystem/snd/src/fader.o (.text)
 	Object asm/overlay_02_aoss.o
 	Object asm/overlay_02.o
+	Object lib/NitroSystem/snd/src/resource_mgr.o (.bss)
+	Object asm/overlay_02_bss.o
 }
 Overlay OVY_3
 {

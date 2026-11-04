@@ -53,7 +53,7 @@
 .public ov00_022BDA68
 .public ov00_022BDA74
 .public ov00_022BDA94
-.public NNSi_GetLockedChannel
+.public ov00_022BDACC
 .public ov00_022BDADC
 .public ov00_022BDB04
 .public ov00_022BDB38

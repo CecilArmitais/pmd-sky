@@ -800,7 +800,6 @@
 .public NNSi_SndFaderIsFinished
 .public NNSi_SndFaderSet
 .public NNSi_SndFaderUpdate
-.public NNSi_SndInitResourceMgr
 .public OS_CancelAlarm
 .public OS_CreateAlarm
 .public OS_CreateThread
@@ -1903,7 +1902,6 @@
 .public ov02_023544E0
 .public ov02_023544F0
 .public ov02_023544FC
-.public ov02_023568E0
 .public ov02_023568EC
 .public ov02_023568F8
 .public ov02_02356904

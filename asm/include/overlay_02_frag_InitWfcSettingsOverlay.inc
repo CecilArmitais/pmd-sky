@@ -745,7 +745,6 @@
 .public NNS_SndStrmSetVolume
 .public NNS_SndStrmStart
 .public NNS_SndStrmStop
-.public NNS_SndUnlockChannel
 .public NNSi_FndInitHeapHead
 .public NNSi_G2dBitReaderRead
 .public NNSi_G2dCalcRequiredOBJ
@@ -784,7 +783,6 @@
 .public NNS_SndArcGetFileSize
 .public NNS_SndArcSetCurrent
 .public NNS_SndArcSetFileAddress
-.public NNS_SndFreeAlarm
 .public NNS_SndHandleInit
 .public NNS_SndHandleReleaseSeq
 .public NNS_SndPlayerSetAllocatableChannel
@@ -795,7 +793,6 @@
 .public NNS_SndPlayerSetTrackPitch
 .public NNS_SndPlayerStopSeq
 .public NNS_SndStrmFreeChannel
-.public NNS_SndUnlockCapture
 .public NNSi_FndFinalizeHeap
 .public NNSi_G2dSplitCharUTF16
 .public NNSi_SndCaptureInit
@@ -803,7 +800,6 @@
 .public NNSi_SndFaderIsFinished
 .public NNSi_SndFaderSet
 .public NNSi_SndFaderUpdate
-.public NNSi_SndInitResourceMgr
 .public OS_CancelAlarm
 .public OS_CreateAlarm
 .public OS_CreateThread
@@ -1906,7 +1902,6 @@
 .public ov02_023544E0
 .public ov02_023544F0
 .public ov02_023544FC
-.public ov02_023568E0
 .public ov02_023568EC
 .public ov02_023568F8
 .public ov02_02356904

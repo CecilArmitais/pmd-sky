@@ -75,7 +75,6 @@
 .public Atermi_ApConfigStart
 .public AutoConfigThread
 .public AutoConfigThreadEx
-.public BeginSleep
 .public Button_Disp
 .public Button_TaskEnd
 .public Button_TaskEnd1
@@ -497,7 +496,6 @@
 .public Effect_TaskWait
 .public Encode
 .public EncodeRC4
-.public EndSleep
 .public FS_ChangeDir
 .public FS_CloseFile
 .public FS_Init
@@ -725,8 +723,6 @@
 .public NNS_SndHeapClear
 .public NNS_SndHeapCreate
 .public NNS_SndHeapDestroy
-.public NNS_SndInit
-.public NNS_SndMain
 .public NNS_SndPlayerCreateHeap
 .public NNSi_FndInitHeapHead
 .public NNSi_G2dBitReaderRead
@@ -1864,9 +1860,6 @@
 .public ov02_02354494
 .public ov02_023544C0
 .public ov02_023544C4
-.public ov02_023544E0
-.public ov02_023544F0
-.public ov02_023544FC
 .public ov02_023568EC
 .public ov02_023568F8
 .public ov02_02356904

@@ -36347,12 +36347,3 @@ ov02_023544C0:
 	.global ov02_023544C4
 ov02_023544C4:
 	.space 0x1C
-	.global ov02_023544E0
-ov02_023544E0:
-	.space 0x10
-	.global ov02_023544F0
-ov02_023544F0:
-	.space 0xC
-	.global ov02_023544FC
-ov02_023544FC:
-	.space 0x23E4

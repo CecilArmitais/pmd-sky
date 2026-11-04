@@ -74,7 +74,6 @@
 .public Atermi_ApConfigStart
 .public AutoConfigThread
 .public AutoConfigThreadEx
-.public BankDisposeCallback
 .public BeginSleep
 .public Button_Disp
 .public Button_TaskEnd
@@ -137,7 +136,6 @@
 .public DecodePacket
 .public DecodeRC4
 .public DisconnectAP
-.public DisposeCallback
 .public DrapApObj
 .public DrawAp
 .public DrawApInfo
@@ -660,11 +658,6 @@
 .public Keyboard_TouchRelease
 .public Keyboard_TouchTriger
 .public LetterChar
-.public LoadBank
-.public LoadSingleWave
-.public LoadSingleWaves
-.public LoadWaveArc
-.public LoadWaveArcTable
 .public MATH_CalcCRC16
 .public MATHi_CRC16InitTableRev
 .public MB_CommGetChildUser
@@ -752,9 +745,6 @@
 .public NNSi_G2dTextCanvasDrawTextAlign
 .public NNSi_G2dTextCanvasDrawTextRect
 .public NNSi_G2dUnpackNFT
-.public NNSi_SndArcLoadBank
-.public NNSi_SndArcLoadFile
-.public NNSi_SndArcLoadWaveArc
 .public NNSi_SndArcStrmMain
 .public NNSi_SndCaptureBeginSleep
 .public NNSi_SndCaptureEndSleep
@@ -1368,7 +1358,6 @@
 .public Setting_Write
 .public ShutdownPlayer__0232E390
 .public ShutdownStrm
-.public SingleWaveDisposeCallback
 .public SoAlloc
 .public SoFree
 .public Sound_TaskSound
@@ -1443,8 +1432,6 @@
 .public WM_StartParent
 .public WM_StartScanEx
 .public WM_StepDataSharing
-.public WaveArcDisposeCallback
-.public WaveArcTableDisposeCallback
 .public WindowTaskEnd2
 .public Window_Disp
 .public Window_DispCell
@@ -1890,7 +1877,6 @@
 .public ov02_0235729C
 .public ov02_023572DC
 .public ov02_02357890
-.public ov02_02357894
 .public ov02_023578D0
 .public ov02_023578DC
 .public ov02_02357F48

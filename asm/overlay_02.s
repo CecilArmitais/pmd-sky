@@ -24609,12 +24609,12 @@ Dwci_SndlSetVolume: ; 0x02348104
 	ldr r2, _0234811C ; =ov02_0235AB4C
 	mov r1, r0
 	ldr r0, [r2]
-	ldr ip, _02348120 ; =ov02_0232BFA4
+	ldr ip, _02348120 ; =NNS_SndPlayerSetVolume
 	add r0, r0, #0x94
 	bx ip
 	.align 2, 0
 _0234811C: .word ov02_0235AB4C
-_02348120: .word ov02_0232BFA4
+_02348120: .word NNS_SndPlayerSetVolume
 	arm_func_end Dwci_SndlSetVolume
 
 	arm_func_start Dwci_SndlSetPitch

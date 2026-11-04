@@ -319,6 +319,8 @@ $(NITROWIFI_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITROSDK) -c -o
 $(NITROSYSTEM_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITROSYSTEM) -c -o
 $(NITRODWC_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITRODWC) -I$(WORK_DIR)/lib/NitroDWC/include/base -I$(WORK_DIR)/lib/NitroDWC/include/gs -c -o
 
+$(BUILD_DIR)/lib/NitroSDK/snd/src/snd_util.o: BUILD_C_LIB := $(subst -ipa file,,$(MW_COMPILE_LIB_NITROSDK)) -c -o
+
 $(PRECOMPILE_DEPFILE):
 $(DEPFILES):
 

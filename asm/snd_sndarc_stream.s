@@ -7,7 +7,7 @@
 NNSi_SndArcStrmMain: ; 0x0232D990
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r7, _0232DA98 ; =ov02_02357F6C
-	ldr r4, _0232DA9C ; =_020AE224
+	ldr r4, _0232DA9C ; =SNDi_DecibelTable
 	mov r5, #0
 _0232D9A0:
 	ldr r1, [r7, #0x110]
@@ -78,7 +78,7 @@ _0232DA84:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
 _0232DA98: .word ov02_02357F6C
-_0232DA9C: .word _020AE224
+_0232DA9C: .word SNDi_DecibelTable
 	arm_func_end NNSi_SndArcStrmMain
 
 	arm_func_start FreePlayer

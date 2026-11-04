@@ -1351,7 +1351,6 @@
 .public Set_Wlla_Link_Stat
 .public Setting_Ascii2Hex
 .public Setting_Write
-.public ShutdownPlayer__0232CD9C
 .public ShutdownPlayer__0232E390
 .public SoAlloc
 .public SoFree
@@ -1438,7 +1437,7 @@
 .public Window_TaskMain1
 .public Window_TaskMove
 .public Window_TaskV
-.public _020AE224
+.public SNDi_DecibelTable
 .public _ll_mul
 .public _ll_udiv
 .public _s32_div_f
@@ -1464,7 +1463,6 @@
 .public memcpy
 .public memset
 .public ov00_022BDC5C
-.public ov02_0232BFA4
 .public ov02_0232FD28
 .public ov02_0232FD40
 .public ov02_02335B18
@@ -1858,12 +1856,6 @@
 .public ov02_02354494
 .public ov02_023544C0
 .public ov02_023544C4
-.public ov02_023568EC
-.public ov02_023568F8
-.public ov02_02356904
-.public ov02_02356D44
-.public ov02_02356D5C
-.public ov02_02356D60
 .public ov02_023578D0
 .public ov02_023578DC
 .public ov02_02357F48

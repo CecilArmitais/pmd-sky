@@ -223,7 +223,7 @@
 .public atoi
 .public memcmp
 .public memset
-.public ov02_0232BFA4
+.public NNS_SndPlayerSetVolume
 .public ov02_0232FD28
 .public ov02_0232FD40
 .public ov02_02359A0C

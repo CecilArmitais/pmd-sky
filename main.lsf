@@ -552,7 +552,6 @@ Static main
 	Object asm/main_rodata_020A2808.o
 	Object lib/NitroSDK/fx/src/fx_atanidx.o (.rodata)
 	Object lib/NitroSDK/gx/src/gx_load3d.o (.rodata)
-	Object asm/main_rodata_020AE124.o
 	Object lib/NitroSDK/snd/src/snd_util.o (.rodata)
 	Object lib/NitroSDK/fs/src/fs_command_default.o (.rodata)
 	Object lib/NitroSDK/fs/src/fs_overlay.o (.rodata)
@@ -944,7 +943,7 @@ Overlay OVY_2
 	Object lib/NitroSystem/g2d/src/g2di_SplitChar.o (.text)
 	Object lib/NitroSystem/snd/src/main.o (.text)
 	Object lib/NitroSystem/snd/src/resource_mgr.o (.text)
-	Object asm/snd_player.o
+	Object lib/NitroSystem/snd/src/player.o (.text)
 	Object lib/NitroSystem/snd/src/stream.o (.text)
 	Object lib/NitroSystem/snd/src/capture.o (.text)
 	Object lib/NitroSystem/snd/src/sndarc.o (.text)
@@ -958,7 +957,7 @@ Overlay OVY_2
 	Object asm/overlay_02.o
 	Object lib/NitroSystem/snd/src/main.o (.bss)
 	Object lib/NitroSystem/snd/src/resource_mgr.o (.bss)
-	Object asm/overlay_02_bss_023568EC.o
+	Object lib/NitroSystem/snd/src/player.o (.bss)
 	Object lib/NitroSystem/snd/src/stream.o (.bss)
 	Object lib/NitroSystem/snd/src/capture.o (.bss)
 	Object lib/NitroSystem/snd/src/sndarc.o (.bss)

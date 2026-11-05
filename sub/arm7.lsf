@@ -60,7 +60,7 @@ Autoload WRAM
 	Object asm/card_card_request.o
 	Object asm/card_card_pullOut.o
 	Object asm/syscall_subpsyscall.o
-	Object asm/math_math.o
+	Object lib/NitroSDK/math/src/math.o
 	Object asm/spi_spi.o
 	Object asm/spi_tp.o
 	Object asm/spi_tp_sampling.o

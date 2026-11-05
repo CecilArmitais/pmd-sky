@@ -79,7 +79,6 @@
 .public InitTxCtrl
 .public IntrCarrierSuppresionSignal
 .public LowestIdleTask
-.public MATH_CountPopulation
 .public MIC_DisableMultipleInterrupt
 .public MIC_EnableMultipleInterrupt
 .public MIC_SetIrqFunction

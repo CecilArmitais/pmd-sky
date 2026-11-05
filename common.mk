@@ -149,7 +149,7 @@ $(FX_CONST_H): $(MKFXCONST) $(TOOLSDIR)/gen_fx_consts/fx_const.csv
 
 
 PRECOMPILE_SRC := include/global.pch
-PRECOMPILE_SRC_NITROSDK := lib/include/pch/nitro_pch.pch
+PRECOMPILE_SRC_NITROSDK ?= lib/include/pch/nitro_pch.pch
 PRECOMPILE_OBJ := $(BUILD_DIR)/precompile/global.mch
 PRECOMPILE_OBJ_BASENAME := global.mch
 PRECOMPILE_OBJ_DIR := $(dir $(PRECOMPILE_OBJ))
@@ -187,17 +187,19 @@ ASM_BUILDDIR              := $(addprefix $(BUILD_DIR)/,$(ASM_SUBDIR))
 LIB_SRC_BUILDDIR          := $(addprefix $(BUILD_DIR)/,$(LIB_SRC_SUBDIR))
 LIB_ASM_BUILDDIR          := $(addprefix $(BUILD_DIR)/,$(LIB_ASM_SUBDIR))
 
+LIB_SRC_PREFIX            ?=
+LIB_C_SRCS_LIST           ?=
 C_SRCS                    := $(call rwildcard,src,*.c)
 ASM_SRCS                  := $(foreach dname,$(ASM_SUBDIR),$(wildcard $(dname)/*.s))
 GLOBAL_ASM_SRCS           != grep -rl 'GLOBAL_ASM(' $(C_SRCS)
-LIB_C_SRCS                := $(foreach dname,$(LIB_SRC_SUBDIR),$(wildcard $(dname)/*.c))
+LIB_C_SRCS                := $(if $(LIB_C_SRCS_LIST),$(LIB_C_SRCS_LIST),$(foreach dname,$(LIB_SRC_SUBDIR),$(wildcard $(dname)/*.c)))
 LIB_ASM_SRCS              := $(foreach dname,$(LIB_ASM_SUBDIR),$(wildcard $(dname)/*.s))
 ALL_SRCS                  := $(C_SRCS) $(ASM_SRCS) $(GLOBAL_ASM_SRCS) $(LIB_C_SRCS) $(LIB_ASM_SRCS)
 
 C_OBJS                    = $(C_SRCS:%.c=$(BUILD_DIR)/%.o)
 ASM_OBJS                  = $(ASM_SRCS:%.s=$(BUILD_DIR)/%.o)
 GLOBAL_ASM_OBJS           = $(GLOBAL_ASM_SRCS:%.c=$(BUILD_DIR)/%.o)
-LIB_C_OBJS                = $(LIB_C_SRCS:%.c=$(BUILD_DIR)/%.o)
+LIB_C_OBJS                = $(LIB_C_SRCS:$(LIB_SRC_PREFIX)%.c=$(BUILD_DIR)/%.o)
 LIB_ASM_OBJS              = $(LIB_ASM_SRCS:%.s=$(BUILD_DIR)/%.o)
 ALL_GAME_OBJS             = $(C_OBJS) $(ASM_OBJS) $(GLOBAL_ASM_OBJS)
 ALL_LIB_OBJS              = $(LIB_C_OBJS) $(LIB_ASM_OBJS)
@@ -226,8 +228,9 @@ XMAP              := $(NEF).xMAP
 EXCCFLAGS         := -Cpp_exceptions off
 
 MWCFLAGS           = $(DEFINES) -enum min -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -i ./include -i ./include/library -i $(WORK_DIR)/files -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -W all -W pedantic -W noimpl_signedunsigned -W noimplicitconv -W nounusedarg -W nomissingreturn -W error
-MWCFLAGS_LIB       = $(DEFINES) -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -i ./include -i ./include/library -i $(WORK_DIR)/files -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -W all -W pedantic -W noimpl_signedunsigned -W noimplicitconv -W nounusedarg -W nomissingreturn -W error -stdinc
-MWCFLAGS_NITROSDK  = $(DEFINES) -DSDK_PATCH3 -DSP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -i ./include -i ./include/library -i $(WORK_DIR)/files -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -nosyspath -stdinc
+MWCFLAGS_C_EXTRA  ?=
+MWCFLAGS_LIB       = $(DEFINES) -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -i ./include -i ./include/library -i $(WORK_DIR)/files -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -W all -W pedantic -W noimpl_signedunsigned -W noimplicitconv -W nounusedarg -W nomissingreturn -W error -stdinc $(MWCFLAGS_C_EXTRA)
+MWCFLAGS_NITROSDK  = $(DEFINES) -DSDK_PATCH3 -DSP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -i ./include -i ./include/library -i $(WORK_DIR)/files -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -nosyspath -stdinc $(MWCFLAGS_C_EXTRA)
 
 MWCFLAGS_NITROSYSTEM = $(DEFINES) -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -i ./include -i ./include/library -i $(WORK_DIR)/files -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -nosyspath -stdinc
 MWASFLAGS          = $(DEFINES) -proc $(PROC_S) -gccinc -i . -i ./include -i $(WORK_DIR)/asm/include -i $(WORK_DIR)/files -i $(WORK_DIR)/lib/asm/include -i $(WORK_DIR)/lib/syscall/asm/include -I$(WORK_DIR)/lib/include -DSDK_ASM
@@ -347,8 +350,8 @@ $(PRECOMPILE_OBJ_NITRODWC): $(PRECOMPILE_SRC_NITROSDK) $(FX_CONST_H)
 $(PRECOMPILE_OBJ_LIBOTHER): $(PRECOMPILE_SRC) $(FX_CONST_H)
 	$(MW_COMPILE_NITROSDK_PRECOMPILE) $(PRECOMPILE_SRC) -precompile $(PRECOMPILE_OBJ_LIBOTHER)
 
-$(BUILD_DIR)/lib/%.o: lib/%.c $(PRECOMPILE_OBJ) $(PRECOMPILE_OBJ_NITROSDK) $(PRECOMPILE_OBJ_NITRODWC) $(PRECOMPILE_OBJ_NITROSYSTEM)
-$(BUILD_DIR)/lib/%.o: lib/%.c $(BUILD_DIR)/lib/%.d $(PRECOMPILE_OBJ) $(PRECOMPILE_OBJ_NITROSDK) $(PRECOMPILE_OBJ_NITRODWC) $(PRECOMPILE_OBJ_NITROSYSTEM) $(PRECOMPILE_OBJ_LIBOTHER)
+$(BUILD_DIR)/lib/%.o: $(LIB_SRC_PREFIX)lib/%.c $(PRECOMPILE_OBJ) $(PRECOMPILE_OBJ_NITROSDK) $(PRECOMPILE_OBJ_NITRODWC) $(PRECOMPILE_OBJ_NITROSYSTEM)
+$(BUILD_DIR)/lib/%.o: $(LIB_SRC_PREFIX)lib/%.c $(BUILD_DIR)/lib/%.d $(PRECOMPILE_OBJ) $(PRECOMPILE_OBJ_NITROSDK) $(PRECOMPILE_OBJ_NITRODWC) $(PRECOMPILE_OBJ_NITROSYSTEM) $(PRECOMPILE_OBJ_LIBOTHER)
 	$(BUILD_C_LIB) $@ $< -I$(dir $<) -I$(dir $<)../include
 	@$(call fixdep,$(BUILD_DIR)/lib/$*.d)
 

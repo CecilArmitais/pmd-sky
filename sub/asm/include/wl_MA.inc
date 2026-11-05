@@ -97,7 +97,6 @@
 .public IsExistManFrame
 .public IssueMlmeConfirm
 .public LowestIdleTask
-.public MATH_CountPopulation
 .public MI_CpuCopy8
 .public MI_CpuFill8
 .public MI_WaitDma

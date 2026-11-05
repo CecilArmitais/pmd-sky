@@ -75,7 +75,6 @@
 .public InitTrack
 .public InitTxCtrl
 .public IntrCarrierSuppresionSignal
-.public MATH_CountPopulation
 .public MIC_AnalyzeCommand
 .public MIC_DisableMultipleInterrupt
 .public MIC_EnableMultipleInterrupt

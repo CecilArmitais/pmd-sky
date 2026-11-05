@@ -79,7 +79,6 @@
 .public InitTxCtrl
 .public IntrCarrierSuppresionSignal
 .public LowestIdleTask
-.public MATH_CountPopulation
 .public MIC_AnalyzeCommand
 .public MIC_ExecuteProcess
 .public MIC_Init

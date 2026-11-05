@@ -78,7 +78,6 @@
 .public InitTrack
 .public IntrCarrierSuppresionSignal
 .public LowestIdleTask
-.public MATH_CountPopulation
 .public MIC_AnalyzeCommand
 .public MIC_DisableMultipleInterrupt
 .public MIC_EnableMultipleInterrupt

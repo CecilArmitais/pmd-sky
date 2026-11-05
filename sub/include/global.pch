@@ -1,0 +1,7 @@
+#ifndef PMDSKY_SUB_GLOBAL_H
+#define PMDSKY_SUB_GLOBAL_H
+
+#include <nitro/types.h>
+#include <nitro.h>
+
+#endif

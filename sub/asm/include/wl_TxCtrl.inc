@@ -86,7 +86,6 @@
 .public IssueMaDataConfirm
 .public IssueMlmeConfirm
 .public LowestIdleTask
-.public MATH_CountPopulation
 .public MA_ClrDataReqCmd
 .public MA_DataReqCmd
 .public MA_KeyDataReqCmd

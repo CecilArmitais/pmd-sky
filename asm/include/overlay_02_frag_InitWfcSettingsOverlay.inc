@@ -581,7 +581,6 @@
 .public GXx_SetMasterBrightness_
 .public GetAdapterMac
 .public GetBssidData
-.public GetCharIndex1D
 .public GetCharName
 .public GetCommandElement
 .public GetElementData
@@ -708,10 +707,7 @@
 .public NNS_FndInsertListObject
 .public NNS_FndPrependListObject
 .public NNS_FndRemoveListObject
-.public NNS_G2dArrangeOBJ1D
 .public NNS_G2dCharCanvasDrawChar
-.public NNS_G2dCharCanvasInitForBG
-.public NNS_G2dCharCanvasInitForOBJ1D
 .public NNS_G2dFindBinaryBlock
 .public NNS_G2dFontFindGlyphIndex
 .public NNS_G2dFontGetCharWidthsFromIndex
@@ -797,7 +793,6 @@
 .public OS_UnlockMutex
 .public OS_WaitVBlankIntr
 .public OS_WakeupThreadDirect
-.public OBJSizeToShape
 .public Obj_TaskTransfer
 .public PM_AppendPostSleepCallback
 .public PM_DeletePostSleepCallback
@@ -1464,10 +1459,6 @@
 .public ov02_0232FD28
 .public ov02_0232FD40
 .public ov02_02335B18
-.public ov02_0234FBE0
-.public ov02_0234FBEC
-.public ov02_0234FBF8
-.public ov02_0234FC18
 .public ov02_0234FC58
 .public ov02_0234FC5C
 .public ov02_0234FC64

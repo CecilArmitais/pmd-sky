@@ -254,7 +254,7 @@ _038066AC:
 	b _038066D4
 _038066CC:
 	ldr r0, _03806838 ; =0x000080E8
-	bl sub_037FDD64
+	bl OS_SpinWait
 _038066D4:
 	cmp sl, #0
 	beq _0380668C

@@ -43,7 +43,7 @@ _037FE344:
 	mov r0, r5, lsl #8
 	strh r0, [r8]
 	mov r0, r7
-	bl sub_037FDD64
+	bl OS_SpinWait
 	ldrh r0, [r8]
 	and r0, r0, #0xf
 	cmp r0, r5

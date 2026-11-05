@@ -51,7 +51,7 @@ SND_BeginSleep: ; 0x037FE708
 	strb r1, [r2]
 	bl sub_037FE754
 	mov r0, #0x40000
-	bl sub_037FDD64
+	bl OS_SpinWait
 	mov r0, #1
 	bl PMi_ResetControl
 	ldr r1, _037FE750 ; =0x04000304
@@ -85,7 +85,7 @@ SND_EndSleep: ; 0x037FE760
 	mov r0, #0x100
 	bl sub_037FE7B0
 	ldr r0, _037FE7A8 ; =0x0007AB80
-	bl sub_037FDD64
+	bl OS_SpinWait
 	ldr r1, _037FE7AC ; =0x04000501
 	ldrb r0, [r1]
 	orr r0, r0, #0x80

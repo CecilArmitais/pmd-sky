@@ -32,7 +32,7 @@ Autoload WRAM
 	Object asm/os_os_tick.o
 	Object asm/os_os_alarm.o
 	Object asm/os_os_valarm.o
-	Object asm/os_os_system.o
+	Object lib/NitroSDK/os/src/os_system.o
 	Object asm/os_os_reset.o
 	Object asm/os_os_terminate.o
 	Object asm/mi_mi_dma.o

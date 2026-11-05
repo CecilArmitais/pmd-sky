@@ -109,10 +109,8 @@
 .public OS_CreateHeap
 .public OS_CreateVAlarm
 .public OS_DisableInterrupts
-.public OS_DisableInterrupts_IrqAndFiq
 .public OS_DisableIrq
 .public OS_DisableIrqMask
-.public OS_EnableInterrupts
 .public OS_EnableIrqMask
 .public OS_FreeToHeap
 .public OS_GetInitArenaHi
@@ -147,7 +145,6 @@
 .public OS_ResetRequestIrqMask
 .public OS_ResetSystem
 .public OS_RestoreInterrupts
-.public OS_RestoreInterrupts_IrqAndFiq
 .public OS_SaveContext
 .public OS_SendMessage
 .public OS_SetAlarm
@@ -503,7 +500,6 @@
 .public sub_037FD390
 .public sub_037FD3A0
 .public sub_037FD798
-.public sub_037FDD64
 .public sub_037FDE70
 .public MIi_CpuClear32
 .public sub_037FE2AC
@@ -524,7 +520,7 @@
 .public sub_03802720
 .public sub_03803090
 .public sub_038037B4
-.public sub_038037B8
+.public SVC_WaitByLoop
 .public sub_038037BC
 .public sub_038037CC
 .public sub_038037D2

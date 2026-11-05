@@ -9,11 +9,11 @@ sub_038037B4: ; 0x038037B4
 	bx lr
 	thumb_func_end sub_038037B4
 
-	thumb_func_start sub_038037B8
-sub_038037B8: ; 0x038037B8
+	thumb_func_start SVC_WaitByLoop
+SVC_WaitByLoop: ; 0x038037B8
 	swi 3
 	bx lr
-	thumb_func_end sub_038037B8
+	thumb_func_end SVC_WaitByLoop
 
 	thumb_func_start sub_038037BC
 sub_038037BC: ; 0x038037BC

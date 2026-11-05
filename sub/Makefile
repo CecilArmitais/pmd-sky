@@ -19,7 +19,8 @@ PRECOMPILE_SRC_NITROSDK := ../lib/include/pch/nitro_pch.pch
 
 LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/math/src/math.c \
-	../lib/NitroSDK/mi/src/mi_memory.c
+	../lib/NitroSDK/mi/src/mi_memory.c \
+	../lib/NitroSDK/os/src/os_system.c
 MWCFLAGS_C_EXTRA := -DSDK_TS -DSDK_CODE_ARM -DSDK_FINALROM -DSDK_CW -DSDK_CW_FORCE_EXPORT_SUPPORT -DNNS_FINALROM -DSDK_WIRELESS_IN_VRAM -DSDK_NOINIT -fp soft -sym on
 
 include ../common.mk

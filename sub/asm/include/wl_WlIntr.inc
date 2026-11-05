@@ -173,7 +173,6 @@
 .public OS_CancelVAlarm
 .public OS_CreateThread
 .public OS_CreateVAlarm
-.public OS_DisableInterrupts
 .public OS_DisableIrqMask
 .public OS_DisableScheduler
 .public OS_EnableIrqMask
@@ -187,7 +186,6 @@
 .public OS_InitVAlarm
 .public OS_LockMutex
 .public OS_ReceiveMessage
-.public OS_RestoreInterrupts
 .public OS_SendMessage
 .public OS_SetAlarm
 .public OS_SetIrqFunction

@@ -42,10 +42,10 @@ _037FBA08: .word 0x027FFFB8
 
 	arm_func_start sub_037FBA0C
 sub_037FBA0C: ; 0x037FBA0C
-	ldr ip, _037FBA14 ; =sub_038037B8
+	ldr ip, _037FBA14 ; =SVC_WaitByLoop
 	bx ip
 	.align 2, 0
-_037FBA14: .word sub_038037B8
+_037FBA14: .word SVC_WaitByLoop
 	arm_func_end sub_037FBA0C
 
 	arm_func_start OSi_DoUnlockByWord

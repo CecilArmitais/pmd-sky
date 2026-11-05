@@ -114,14 +114,12 @@
 .public OS_DisableIrq
 .public OS_DisableIrqMask
 .public OS_DisableScheduler
-.public OS_EnableInterrupts
 .public OS_EnableIrqMask
 .public OS_EnableScheduler
 .public OS_ExitThread
 .public OS_FreeToHeap
 .public OS_GetInitArenaHi
 .public OS_GetInitArenaLo
-.public OS_GetProcMode
 .public OS_GetTick
 .public OS_Init
 .public OS_InitAlarm
@@ -508,7 +506,6 @@
 .public sub_037FD390
 .public sub_037FD3A0
 .public sub_037FD798
-.public sub_037FDD64
 .public sub_037FDE70
 .public sub_037FE2AC
 .public sub_037FE2B4
@@ -528,7 +525,7 @@
 .public sub_03802720
 .public sub_03803090
 .public sub_038037B4
-.public sub_038037B8
+.public SVC_WaitByLoop
 .public sub_038037BC
 .public sub_038037CC
 .public sub_038037D2

@@ -1,19 +1,4 @@
 	.bss
-	.global ov02_023578D0
-ov02_023578D0:
-	.space 0xC
-	.global ov02_023578DC
-ov02_023578DC:
-	.space 0x66C
-	.global ov02_02357F48
-ov02_02357F48:
-	.space 0x18
-	.global ov02_02357F60
-ov02_02357F60:
-	.space 0xC
-	.global ov02_02357F6C
-ov02_02357F6C:
-	.space 0x5D0
 	.global ov02_0235853C
 ov02_0235853C:
 	.space 0x4

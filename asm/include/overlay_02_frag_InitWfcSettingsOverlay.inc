@@ -517,12 +517,8 @@
 .public FX_ModS32
 .public Font_TaskLoad
 .public ForceStopSeq
-.public ForceStopStrm_Arc
 .public Free
 .public FreeAtermApcNetwork
-.public FreeChannel
-.public FreeCommandBuffer
-.public FreePlayer
 .public G2S_GetBG0ScrPtr
 .public G2_GetBG0CharPtr
 .public G2_GetBG0ScrPtr
@@ -729,7 +725,6 @@
 .public NNSi_G2dTextCanvasDrawTextAlign
 .public NNSi_G2dTextCanvasDrawTextRect
 .public NNSi_G2dUnpackNFT
-.public NNSi_SndArcStrmMain
 .public NNSi_SndFaderGet
 .public NNSi_SndPlayerAllocHeap
 .public NNSi_SndPlayerAllocSeqPlayer
@@ -821,7 +816,6 @@
 .public RakuRaku_MemAlloc
 .public RakuRaku_MemFree
 .public RecvMessage
-.public RemoveCommandByPlayer
 .public RijndaelDecrypt
 .public RijndaelEncrypt
 .public RijndaelKeySetupDec
@@ -1344,7 +1338,6 @@
 .public Set_Wlla_Link_Stat
 .public Setting_Ascii2Hex
 .public Setting_Write
-.public ShutdownPlayer__0232E390
 .public SoAlloc
 .public SoFree
 .public Sound_TaskSound
@@ -1843,11 +1836,6 @@
 .public ov02_02354474
 .public ov02_02354484
 .public ov02_02354494
-.public ov02_023578D0
-.public ov02_023578DC
-.public ov02_02357F48
-.public ov02_02357F60
-.public ov02_02357F6C
 .public ov02_0235853C
 .public ov02_02358540
 .public ov02_0235855C

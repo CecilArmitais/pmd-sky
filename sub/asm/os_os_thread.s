@@ -320,7 +320,7 @@ OS_CreateThread: ; 0x037FC054
 	add r1, r5, #4
 	mov r0, #0
 	sub r2, r2, #8
-	bl sub_037FDFD0
+	bl MIi_CpuClear32
 	mov r0, #0
 	str r0, [r8, #0x68]
 	str r0, [r8, #0x6c]
@@ -331,7 +331,7 @@ OS_CreateThread: ; 0x037FC054
 	str r0, [r8, #0x60]
 	add r1, r8, #0x88
 	mov r2, #0xc
-	bl sub_037FDFD0
+	bl MIi_CpuClear32
 	mov r1, #0
 	mov r0, r4
 	str r1, [r8, #0x94]

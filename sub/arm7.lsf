@@ -36,7 +36,7 @@ Autoload WRAM
 	Object asm/os_os_reset.o
 	Object asm/os_os_terminate.o
 	Object asm/mi_mi_dma.o
-	Object asm/mi_mi_memory.o
+	Object lib/NitroSDK/mi/src/mi_memory.o
 	Object asm/mi_mi_swap.o
 	Object asm/wram_frag_sub_037FE2B4.o
 	Object asm/pxi_pxi_fifo.o

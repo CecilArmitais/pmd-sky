@@ -14,7 +14,7 @@ InitRxCtrl: ; 0x037FB1E0
 	add r5, r1, #0x400
 	mov r1, r5
 	add r4, r3, #0x344
-	bl sub_037FDFD0
+	bl MIi_CpuClear32
 	ldr r1, _037FB2DC ; =0x04808030
 	mov r2, #0x8000
 	ldr r0, _037FB2D8 ; =0x0380FFF4

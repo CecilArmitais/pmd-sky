@@ -1562,7 +1562,7 @@ WInitCounter: ; 0x027EA17C
 	mov r2, #0xb4
 	add r1, r1, #0x13c
 	add r1, r1, #0x400
-	bl sub_037FDFD0
+	bl MIi_CpuClear32
 	ldmia sp!, {r3, lr}
 	bx lr
 	.align 2, 0

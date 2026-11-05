@@ -144,7 +144,7 @@ _037F81F0:
 	ldr r1, _037F8458 ; =0x027FFC80
 	mvn r0, #0
 	mov r2, #0x74
-	bl sub_037FDFD0
+	bl MIi_CpuClear32
 	b _037F82C8
 _037F820C:
 	cmp r6, #0
@@ -194,13 +194,13 @@ _037F829C:
 	sub r0, r6, #1
 	add r0, r2, r0, lsl #8
 	mov r2, #0x74
-	bl sub_037FDFEC
+	bl MIi_CpuCopy32
 	b _037F82C8
 _037F82B8:
 	ldr r1, _037F8458 ; =0x027FFC80
 	mov r0, #0
 	mov r2, #0x74
-	bl sub_037FDFD0
+	bl MIi_CpuClear32
 _037F82C8:
 	add r2, sp, #8
 	mov r0, #0x36

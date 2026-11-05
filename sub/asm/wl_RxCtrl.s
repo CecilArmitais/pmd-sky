@@ -518,7 +518,7 @@ RxBeaconFrame: ; 0x027F2840
 	add r1, sp, #0x18
 	mov r0, #0
 	mov r2, #0x2c
-	bl sub_037FDFD0
+	bl MIi_CpuClear32
 	add r2, sl, #0x38
 	sub r1, sb, #0xc
 	mov r0, #2
@@ -1041,7 +1041,7 @@ _027F303C:
 	add r1, sp, #0
 	mov r0, #0
 	mov r2, #0x2c
-	bl sub_037FDFD0
+	bl MIi_CpuClear32
 	add r2, r7, #0x30
 	sub r1, r5, #4
 	str r2, [sp]
@@ -1130,7 +1130,7 @@ _027F3174:
 	add r1, sp, #0
 	mov r0, #0
 	mov r2, #0x2c
-	bl sub_037FDFD0
+	bl MIi_CpuClear32
 	add r0, r4, #0x2c
 	str r0, [sp]
 	ldrh r1, [r4, #6]
@@ -1226,7 +1226,7 @@ _027F329C:
 	add r1, sp, #4
 	mov r0, #0
 	mov r2, #0x2c
-	bl sub_037FDFD0
+	bl MIi_CpuClear32
 	add r3, r7, #0x38
 	sub r2, r8, #0xc
 	mov r0, #0x38
@@ -2279,7 +2279,7 @@ _027F41B8:
 	add r1, sp, #0
 	mov r0, #0
 	mov r2, #0x2c
-	bl sub_037FDFD0
+	bl MIi_CpuClear32
 	add r3, r6, #0x46
 	sub r2, r4, #0xa
 	mov r1, #0x800

@@ -479,7 +479,7 @@ _03802520:
 	ldr r0, _038025C4 ; =_03807E70
 	mov r1, r5
 	mov r2, #0x1180
-	bl sub_037FDFEC
+	bl MIi_CpuCopy32
 	ldr r0, _038025C4 ; =_03807E70
 	add r1, r5, #0x1000
 	str r0, [r1, #0x1c0]

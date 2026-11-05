@@ -106,9 +106,6 @@
 .public MI_CpuCopy8
 .public MI_CpuFill8
 .public MI_WaitDma
-.public MIi_CpuClear16
-.public MIi_CpuClearFast
-.public MIi_CpuCopy16
 .public MLME_AssReqCmd
 .public MLME_AssTask
 .public MLME_AssTimeOut
@@ -636,8 +633,6 @@
 .public sub_037FD3A0
 .public sub_037FD798
 .public sub_037FDE70
-.public sub_037FDFD0
-.public sub_037FDFEC
 .public sub_037FE2B4
 .public sub_037FE5A8
 .public sub_03806B80

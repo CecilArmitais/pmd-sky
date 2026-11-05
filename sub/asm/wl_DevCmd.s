@@ -191,7 +191,7 @@ DEV_GetWlInfoReqCmd: ; 0x027EF0E0
 	mov r2, #0xb4
 	add r0, r0, #0x13c
 	add r0, r0, #0x400
-	bl sub_037FDFEC
+	bl MIi_CpuCopy32
 	mov r0, #0
 _027EF130:
 	ldmia sp!, {r4, lr}

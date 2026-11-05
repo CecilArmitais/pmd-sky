@@ -15,7 +15,7 @@ InitTxCtrl: ; 0x037FAEC0
 	mov r1, r4
 	add r5, r7, #0x344
 	add r6, r7, #0x31c
-	bl sub_037FDFD0
+	bl MIi_CpuClear32
 	add r0, r7, #0x400
 	mov r1, #0
 	strh r1, [r0, #0x2c]

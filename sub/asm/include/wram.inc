@@ -89,9 +89,6 @@
 .public MI_CpuFill8
 .public MI_StopDma
 .public MI_WaitDma
-.public MIi_CpuClear16
-.public MIi_CpuClearFast
-.public MIi_CpuCopy16
 .public MLME_IssueBeaconSendIndication
 .public MacBugTxMp
 .public MainTaskRoutine
@@ -527,8 +524,8 @@
 .public sub_037FD798
 .public sub_037FDD64
 .public sub_037FDE70
-.public sub_037FDFD0
-.public sub_037FDFEC
+.public MIi_CpuClear32
+.public MIi_CpuCopy32
 .public sub_037FE2AC
 .public sub_037FE2B4
 .public sub_037FE5A8

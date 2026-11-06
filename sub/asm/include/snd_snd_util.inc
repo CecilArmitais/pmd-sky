@@ -2,7 +2,6 @@
 .public AddHeapBuf
 .public AddTask
 .public AdjustRingPointer
-.public AlarmHandler
 .public AllocTrack
 .public AllocateHeapBuf
 .public CARD_CheckPullOut_Polling
@@ -228,7 +227,6 @@
 .public RxMpFrame
 .public SDK_SUBPRIV_ARENA_LO
 .public SDK_WRAM_ARENA_LO
-.public SND_AlarmInit
 .public SND_AllocExChannel
 .public SND_BeginSleep
 .public SND_CommandInit
@@ -253,7 +251,6 @@
 .public SND_NoteOn
 .public SND_PauseSeq
 .public SND_PrepareSeq
-.public SND_ReadInstData
 .public SND_ReleaseExChannel
 .public SND_SeqInit
 .public SND_SeqMain
@@ -270,21 +267,18 @@
 .public SND_SetPlayerLocalVariable
 .public SND_SetTrackAllocatableChannel
 .public SND_SetTrackMute
-.public SND_SetupAlarm
 .public SND_SetupCapture
 .public SND_SetupChannelNoise
 .public SND_SetupChannelPcm
 .public SND_SetupChannelPsg
 .public SND_Shutdown
 .public SND_SkipSeq
-.public SND_StartAlarm
 .public SND_StartExChannelNoise
 .public SND_StartExChannelPcm
 .public SND_StartExChannelPsg
 .public SND_StartIntervalTimer
 .public SND_StartPreparedSeq
 .public SND_StartSeq
-.public SND_StopAlarm
 .public SND_StopChannel
 .public SND_StopSeq
 .public SND_StopUnlockedChannel
@@ -439,7 +433,7 @@
 .public _03807E50
 .public _03807E5C
 .public _03807E6C
-.public _03807E70
+.public SNDi_Work
 .public _038083B0
 .public _038085F0
 .public _03808DF0
@@ -497,10 +491,9 @@
 .public sub_037FCAA8
 .public sub_037FD10C
 .public sub_037FD390
-.public sub_037FD3A0
+.public OS_CreateAlarm
 .public sub_037FD798
 .public sub_037FDE70
-.public sub_037FE2AC
 .public sub_037FE5A8
 .public sub_037FE69C
 .public sub_037FE754
@@ -508,8 +501,8 @@
 .public sub_037FE7BC
 .public sub_037FEFB4
 .public sub_037FEFC8
-.public sub_037FEFE4
-.public sub_037FEFE8
+.public SNDi_LockMutex
+.public SNDi_UnlockMutex
 .public sub_037FEFEC
 .public sub_03802618
 .public sub_03802720

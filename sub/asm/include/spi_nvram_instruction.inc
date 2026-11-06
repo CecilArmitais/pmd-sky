@@ -608,7 +608,7 @@
 .public sub_027EB830
 .public sub_027EC67C
 .public sub_037FD390
-.public sub_037FD3A0
+.public OS_CreateAlarm
 .public sub_037FD798
 .public sub_037FDE70
 .public sub_037FE5A8

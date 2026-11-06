@@ -476,11 +476,11 @@ _03802510:
 	b _03802574
 _03802520:
 	ldr r5, [sp, #0x24]
-	ldr r0, _038025C4 ; =_03807E70
+	ldr r0, _038025C4 ; =SNDi_Work
 	mov r1, r5
 	mov r2, #0x1180
 	bl MIi_CpuCopy32
-	ldr r0, _038025C4 ; =_03807E70
+	ldr r0, _038025C4 ; =SNDi_Work
 	add r1, r5, #0x1000
 	str r0, [r1, #0x1c0]
 	mov r6, #0
@@ -521,7 +521,7 @@ _03802594:
 _038025B8: .word 0x04000509
 _038025BC: .word 0x003FFFFF
 _038025C0: .word _03807E6C
-_038025C4: .word _03807E70
+_038025C4: .word SNDi_Work
 _038025C8: .word _03808FF0
 	arm_func_end SND_CommandProc
 

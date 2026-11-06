@@ -83,15 +83,15 @@ _037FEFDC: .word OS_SendMessage
 _037FEFE0: .word _03807958
 	arm_func_end sub_037FEFC8
 
-	arm_func_start sub_037FEFE4
-sub_037FEFE4: ; 0x037FEFE4
+	arm_func_start SNDi_LockMutex
+SNDi_LockMutex: ; 0x037FEFE4
 	bx lr
-	arm_func_end sub_037FEFE4
+	arm_func_end SNDi_LockMutex
 
-	arm_func_start sub_037FEFE8
-sub_037FEFE8: ; 0x037FEFE8
+	arm_func_start SNDi_UnlockMutex
+SNDi_UnlockMutex: ; 0x037FEFE8
 	bx lr
-	arm_func_end sub_037FEFE8
+	arm_func_end SNDi_UnlockMutex
 
 	arm_func_start sub_037FEFEC
 sub_037FEFEC: ; 0x037FEFEC
@@ -114,7 +114,7 @@ SndThread: ; 0x037FF008
 	mov r2, #8
 	bl OS_InitMessageQueue
 	ldr r0, _037FF0F0 ; =_03807978
-	bl sub_037FD3A0
+	bl OS_CreateAlarm
 	bl SND_ExChannelInit
 	bl SND_SeqInit
 	bl SND_AlarmInit

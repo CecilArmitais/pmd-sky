@@ -76,13 +76,13 @@ sub_037FD390: ; 0x037FD390
 _037FD39C: .word _03807838
 	arm_func_end sub_037FD390
 
-	arm_func_start sub_037FD3A0
-sub_037FD3A0: ; 0x037FD3A0
+	arm_func_start OS_CreateAlarm
+OS_CreateAlarm: ; 0x037FD3A0
 	mov r1, #0
 	str r1, [r0]
 	str r1, [r0, #8]
 	bx lr
-	arm_func_end sub_037FD3A0
+	arm_func_end OS_CreateAlarm
 
 	arm_func_start OSi_InsertAlarm
 OSi_InsertAlarm: ; 0x037FD3B0

@@ -23,7 +23,7 @@ _037FE5E8:
 	movne r0, #0
 	bne _037FE640
 	ldr r0, _037FE650 ; =_038078E4
-	bl sub_037FD3A0
+	bl OS_CreateAlarm
 	bl OS_GetTick
 	ldr r2, _037FE654 ; =PADi_XYButton_Callback
 	ldr r3, _037FE658 ; =0x0000082E

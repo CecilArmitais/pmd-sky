@@ -619,7 +619,7 @@
 .public sub_027F54E4
 .public sub_027F56BC
 .public sub_037FD390
-.public sub_037FD3A0
+.public OS_CreateAlarm
 .public sub_037FD798
 .public sub_037FDE70
 .public sub_037FE5A8

@@ -314,8 +314,8 @@ _03807E5C:
 	.global _03807E6C
 _03807E6C:
 	.space 0x4
-	.global _03807E70
-_03807E70:
+	.global SNDi_Work
+SNDi_Work:
 	.space 0x540
 	.global _038083B0
 _038083B0:

@@ -37,7 +37,7 @@ Autoload WRAM
 	Object asm/os_os_terminate.o
 	Object lib/NitroSDK/mi/src/mi_dma.o
 	Object lib/NitroSDK/mi/src/mi_memory.o
-	Object asm/mi_mi_swap.o
+	Object lib/NitroSDK/mi/src/mi_swap.o
 	Object lib/NitroSDK/pxi/src/pxi_init.o
 	Object asm/pxi_pxi_fifo.o
 	Object asm/exi_gpio.o
@@ -49,9 +49,9 @@ Autoload WRAM
 	Object asm/snd_snd_capture.o
 	Object asm/snd_snd_exchannel.o
 	Object asm/snd_snd_seq.o
-	Object asm/snd_snd_bank.o
+	Object lib/NitroSDK/snd/src/snd_bank.o
 	Object asm/snd_snd_work.o
-	Object asm/snd_snd_alarm.o
+	Object lib/NitroSDK/snd/src/snd_alarm.o
 	Object asm/snd_snd_command.o
 	Object asm/wram_frag_sub_03802618.o
 	Object asm/card_card_common.o

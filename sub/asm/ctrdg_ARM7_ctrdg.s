@@ -9,7 +9,7 @@ CTRDG_Init: ; 0x03806388
 	bl OS_InitTick
 	bl OS_InitAlarm
 	ldr r0, _03806410 ; =_0380B294
-	bl sub_037FD3A0
+	bl OS_CreateAlarm
 	ldr r0, _03806414 ; =_0380B264
 	ldr r1, [r0, #0x14]
 	cmp r1, #0

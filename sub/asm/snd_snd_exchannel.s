@@ -6,7 +6,7 @@
 	arm_func_start SND_ExChannelInit
 SND_ExChannelInit: ; 0x037FF164
 	stmdb sp!, {r3, lr}
-	ldr r3, _037FF1B8 ; =_03807E70
+	ldr r3, _037FF1B8 ; =SNDi_Work
 	mov lr, #0
 	mov r0, #0x54
 _037FF174:
@@ -28,7 +28,7 @@ _037FF174:
 	ldmia sp!, {r3, lr}
 	bx lr
 	.align 2, 0
-_037FF1B8: .word _03807E70
+_037FF1B8: .word SNDi_Work
 _037FF1BC: .word _03807E48
 	arm_func_end SND_ExChannelInit
 
@@ -36,7 +36,7 @@ _037FF1BC: .word _03807E48
 SND_UpdateExChannel: ; 0x037FF1C0
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x18
-	ldr r7, _037FF3A8 ; =_03807E70
+	ldr r7, _037FF3A8 ; =SNDi_Work
 	mov sb, #0
 	mov r4, #2
 	mov r5, #1
@@ -142,7 +142,7 @@ _037FF340:
 	add sb, sb, #1
 	cmp sb, #0x10
 	blt _037FF1E0
-	ldr r3, _037FF3A8 ; =_03807E70
+	ldr r3, _037FF3A8 ; =SNDi_Work
 	mov r4, #0
 	mov r1, #0x54
 _037FF358:
@@ -168,7 +168,7 @@ _037FF390:
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
 	bx lr
 	.align 2, 0
-_037FF3A8: .word _03807E70
+_037FF3A8: .word SNDi_Work
 	arm_func_end SND_UpdateExChannel
 
 	arm_func_start SND_ExChannelMain
@@ -179,7 +179,7 @@ SND_ExChannelMain: ; 0x037FF3AC
 	mov r5, #0
 	rsb fp, fp, #0
 _037FF3C0:
-	ldr r0, _037FF750 ; =_03807E70
+	ldr r0, _037FF750 ; =SNDi_Work
 	mov r1, #0x54
 	mla r4, r5, r1, r0
 	ldrb r2, [r4, #3]
@@ -426,7 +426,7 @@ _037FF73C:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	bx lr
 	.align 2, 0
-_037FF750: .word _03807E70
+_037FF750: .word SNDi_Work
 _037FF754: .word _03806FDC
 _037FF758: .word 0xFFFFFD2D
 _037FF75C: .word 0x0000FFFC
@@ -630,7 +630,7 @@ _037FF994:
 	ldrb ip, [r8, sb]
 	tst r0, fp, lsl ip
 	beq _037FFA14
-	ldr r2, _037FFB14 ; =_03807E70
+	ldr r2, _037FFB14 ; =SNDi_Work
 	mov r7, #0x54
 	mla sl, ip, r7, r2
 	cmp r4, #0
@@ -730,7 +730,7 @@ _037FFB00:
 _037FFB08: .word _03807E48
 _037FFB0C: .word _038071DC
 _037FFB10: .word _038071E0
-_037FFB14: .word _03807E70
+_037FFB14: .word SNDi_Work
 _037FFB18: .word 0x0000FFFF
 	arm_func_end SND_AllocExChannel
 
@@ -747,7 +747,7 @@ SND_FreeExChannel: ; 0x037FFB1C
 SND_StopUnlockedChannel: ; 0x037FFB30
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sb, #0
-	ldr r7, _037FFBD8 ; =_03807E70
+	ldr r7, _037FFBD8 ; =SNDi_Work
 	ldr r4, _037FFBDC ; =_03807E48
 	mov sl, r0
 	mov r5, sb
@@ -793,7 +793,7 @@ _037FFBD0:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	bx lr
 	.align 2, 0
-_037FFBD8: .word _03807E70
+_037FFBD8: .word SNDi_Work
 _037FFBDC: .word _03807E48
 	arm_func_end SND_StopUnlockedChannel
 
@@ -802,7 +802,7 @@ SND_LockChannel: ; 0x037FFBE0
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	mov r8, #0
-	ldr r5, _037FFCB8 ; =_03807E70
+	ldr r5, _037FFCB8 ; =SNDi_Work
 	mov sb, r1
 	mov r7, sl
 	mov fp, r8
@@ -859,7 +859,7 @@ _037FFC8C:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	bx lr
 	.align 2, 0
-_037FFCB8: .word _03807E70
+_037FFCB8: .word SNDi_Work
 _037FFCBC: .word _03807E48
 	arm_func_end SND_LockChannel
 
@@ -897,7 +897,7 @@ _037FFD10: .word _03807E48
 	arm_func_start SND_InvalidateWave
 SND_InvalidateWave: ; 0x037FFD14
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
-	ldr r5, _037FFD8C ; =_03807E70
+	ldr r5, _037FFD8C ; =SNDi_Work
 	mov r6, #0
 	mov r8, r0
 	mov r7, r1
@@ -929,7 +929,7 @@ _037FFD74:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
 	bx lr
 	.align 2, 0
-_037FFD8C: .word _03807E70
+_037FFD8C: .word SNDi_Work
 	arm_func_end SND_InvalidateWave
 
 	arm_func_start SND_InitLfoParam

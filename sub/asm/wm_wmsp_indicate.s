@@ -1405,9 +1405,9 @@ _027E1C98: .word _027F7878
 WMSP_InitAlarm: ; 0x027E1C9C
 	stmdb sp!, {r3, lr}
 	ldr r0, _027E1CB8 ; =_0380B434
-	bl sub_037FD3A0
+	bl OS_CreateAlarm
 	ldr r0, _027E1CBC ; =_0380B408
-	bl sub_037FD3A0
+	bl OS_CreateAlarm
 	ldmia sp!, {r3, lr}
 	bx lr
 	.align 2, 0

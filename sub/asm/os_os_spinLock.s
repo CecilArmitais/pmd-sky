@@ -105,7 +105,7 @@ _037FBAB8:
 	mov r5, r0
 	mov r0, sb
 	mov r1, r8
-	bl sub_037FE2AC
+	bl MI_SwapWord
 	movs r4, r0
 	bne _037FBAE4
 	cmp r7, #0

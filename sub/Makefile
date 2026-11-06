@@ -21,12 +21,15 @@ LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/math/src/math.c \
 	../lib/NitroSDK/mi/src/mi_dma.c \
 	../lib/NitroSDK/mi/src/mi_memory.c \
+	../lib/NitroSDK/mi/src/mi_swap.c \
 	../lib/NitroSDK/os/src/os_context.c \
 	../lib/NitroSDK/os/src/os_init.c \
 	../lib/NitroSDK/os/src/os_message.c \
 	../lib/NitroSDK/os/src/os_mutex.c \
 	../lib/NitroSDK/os/src/os_system.c \
-	../lib/NitroSDK/pxi/src/pxi_init.c
+	../lib/NitroSDK/pxi/src/pxi_init.c \
+	../lib/NitroSDK/snd/src/snd_alarm.c \
+	../lib/NitroSDK/snd/src/snd_bank.c
 MWCFLAGS_C_EXTRA := -DSDK_TS -DSDK_CODE_ARM -DSDK_FINALROM -DSDK_CW -DSDK_CW_FORCE_EXPORT_SUPPORT -DNNS_FINALROM -DSDK_WIRELESS_IN_VRAM -DSDK_NOINIT -fp soft -sym on
 
 include ../common.mk

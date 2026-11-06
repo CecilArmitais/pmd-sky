@@ -2160,12 +2160,12 @@ InitializeAlarm: ; 0x027EA948
 	beq _027EA990
 	add r0, r4, #0x208
 	add r0, r0, #0x400
-	bl sub_037FD3A0
+	bl OS_CreateAlarm
 	add r0, r4, #0x234
 	add r0, r0, #0x400
-	bl sub_037FD3A0
+	bl OS_CreateAlarm
 	add r0, r4, #0x660
-	bl sub_037FD3A0
+	bl OS_CreateAlarm
 _027EA990:
 	ldmia sp!, {r4, lr}
 	bx lr

@@ -606,7 +606,7 @@ OS_Sleep: ; 0x037FC468
 	sub sp, sp, #0x34
 	mov r4, r0
 	add r0, sp, #8
-	bl sub_037FD3A0
+	bl OS_CreateAlarm
 	ldr r0, _037FC500 ; =_03807680
 	ldr r0, [r0, #8]
 	ldr r0, [r0]

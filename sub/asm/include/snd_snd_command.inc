@@ -202,12 +202,7 @@
 .public PMi_SetLED
 .public PMi_SetRegister
 .public PMi_SwitchUtilityProc
-.public PXI_InitFifo
-.public PXI_IsCallbackReady
-.public PXI_SendWordByFifo
 .public PXI_SetFifoRecvCallback
-.public PXIi_HandlerRecvFifoNotEmpty
-.public PXIi_SetToFifo
 .public PlayerSeqMain
 .public RND_init
 .public RTC_Init
@@ -237,7 +232,6 @@
 .public SND_GetChannelControl
 .public SND_GetLfoValue
 .public SND_GetLockedChannel
-.public SND_GetWaveDataAddress
 .public SND_Init
 .public SND_InitLfoParam
 .public SND_InvalidateBank
@@ -434,7 +428,7 @@
 .public _03807E48
 .public _03807E50
 .public _03807E5C
-.public _03807E6C
+.public SNDi_SharedWork
 .public SNDi_Work
 .public _038083B0
 .public _038085F0

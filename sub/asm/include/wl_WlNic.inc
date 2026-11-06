@@ -233,8 +233,6 @@
 .public PARAMSET_WepKeyReqCmd
 .public PARAMSET_WepModeReqCmd
 .public PM_SetLEDPattern
-.public PXI_SendWordByFifo
-.public PXI_SetFifoRecvCallback
 .public RTC_Init
 .public RTC_ReadAdjust
 .public RTC_ReadAlarm1

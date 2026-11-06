@@ -191,8 +191,6 @@
 .public OS_Sleep
 .public OS_WakeupThreadDirect
 .public PM_SetLEDPattern
-.public PXI_SendWordByFifo
-.public PXI_SetFifoRecvCallback
 .public RF_Write
 .public RND_init
 .public RND_rand

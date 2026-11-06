@@ -41,7 +41,8 @@ Autoload WRAM
 	Object lib/NitroSDK/mi/src/mi_memory.o
 	Object lib/NitroSDK/mi/src/mi_swap.o
 	Object lib/NitroSDK/pxi/src/pxi_init.o
-	Object asm/pxi_pxi_fifo.o
+	Object lib/NitroSDK/pxi/src/pxi_fifo.o
+	Object asm/wram_bss_038078E0.o
 	Object asm/exi_gpio.o
 	Object asm/pad_pad_xyButton.o
 	Object asm/snd_snd_global.o
@@ -52,7 +53,8 @@ Autoload WRAM
 	Object asm/snd_snd_exchannel.o
 	Object asm/snd_snd_seq.o
 	Object lib/NitroSDK/snd/src/snd_bank.o
-	Object asm/snd_snd_work.o
+	Object lib/NitroSDK/snd/src/snd_work.o
+	Object asm/wram_bss_03808FF0.o
 	Object lib/NitroSDK/snd/src/snd_alarm.o
 	Object asm/snd_snd_command.o
 	Object asm/wram_frag_sub_03802618.o

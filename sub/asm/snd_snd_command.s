@@ -13,7 +13,7 @@ SND_CommandInit: ; 0x03801ED8
 	ldr r1, _03801F14 ; =PxiFifoCallback
 	mov r0, #7
 	bl PXI_SetFifoRecvCallback
-	ldr r0, _03801F18 ; =_03807E6C
+	ldr r0, _03801F18 ; =SNDi_SharedWork
 	mov r1, #0
 	str r1, [r0]
 	ldmia sp!, {r3, lr}
@@ -22,7 +22,7 @@ SND_CommandInit: ; 0x03801ED8
 _03801F0C: .word _03808FF0
 _03801F10: .word _03809010
 _03801F14: .word PxiFifoCallback
-_03801F18: .word _03807E6C
+_03801F18: .word SNDi_SharedWork
 	arm_func_end SND_CommandInit
 
 	arm_func_start SND_CommandProc
@@ -471,7 +471,7 @@ _03802500:
 	b _03802574
 _03802510:
 	ldr r1, [sp, #0x24]
-	ldr r0, _038025C0 ; =_03807E6C
+	ldr r0, _038025C0 ; =SNDi_SharedWork
 	str r1, [r0]
 	b _03802574
 _03802520:
@@ -502,7 +502,7 @@ _03802574:
 _03802578:
 	cmp r6, #0
 	bne _03801F38
-	ldr r0, _038025C0 ; =_03807E6C
+	ldr r0, _038025C0 ; =SNDi_SharedWork
 	ldr r1, [r0]
 	ldr r0, [r1]
 	add r0, r0, #1
@@ -520,7 +520,7 @@ _03802594:
 	.align 2, 0
 _038025B8: .word 0x04000509
 _038025BC: .word 0x003FFFFF
-_038025C0: .word _03807E6C
+_038025C0: .word SNDi_SharedWork
 _038025C4: .word SNDi_Work
 _038025C8: .word _03808FF0
 	arm_func_end SND_CommandProc

@@ -6,7 +6,7 @@
 	arm_func_start SND_SeqInit
 SND_SeqInit: ; 0x037FFEF0
 	stmdb sp!, {r3, lr}
-	ldr r3, _037FFF4C ; =_038083B0
+	ldr r3, _037FFF4C
 	mov lr, #0
 	mov r0, #0x24
 _037FFF00:
@@ -19,7 +19,7 @@ _037FFF00:
 	add lr, lr, #1
 	cmp lr, #0x10
 	blt _037FFF00
-	ldr r1, _037FFF50 ; =_038085F0
+	ldr r1, _037FFF50
 	mov r2, #0
 _037FFF2C:
 	ldrb r0, [r1, r2, lsl #6]
@@ -31,8 +31,8 @@ _037FFF2C:
 	ldmia sp!, {r3, lr}
 	bx lr
 	.align 2, 0
-_037FFF4C: .word _038083B0
-_037FFF50: .word _038085F0
+_037FFF4C: .word SNDi_Work + 0x540
+_037FFF50: .word SNDi_Work + 0x780
 	arm_func_end SND_SeqInit
 
 	arm_func_start SND_SeqMain
@@ -44,7 +44,7 @@ SND_SeqMain: ; 0x037FFF54
 _037FFF64:
 	mov r0, #0x24
 	mul r0, r5, r0
-	ldr r2, _038000AC ; =_038083B0
+	ldr r2, _038000AC
 	ldrb r1, [r2, r0]
 	add r4, r2, r0
 	mov r0, r1, lsl #0x1f
@@ -87,7 +87,7 @@ _037FFFF8:
 	cmp r7, r8
 	blt _037FFFD4
 _03800000:
-	ldr r0, _038000B0 ; =_03807E6C
+	ldr r0, _038000B0 ; =SNDi_SharedWork
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _03800028
@@ -130,15 +130,15 @@ _03800088:
 	add r5, r5, #1
 	cmp r5, #0x10
 	blt _037FFF64
-	ldr r0, _038000B0 ; =_03807E6C
+	ldr r0, _038000B0 ; =SNDi_SharedWork
 	ldr r0, [r0]
 	cmp r0, #0
 	strne r6, [r0, #4]
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
 	bx lr
 	.align 2, 0
-_038000AC: .word _038083B0
-_038000B0: .word _03807E6C
+_038000AC: .word SNDi_Work + 0x540
+_038000B0: .word SNDi_SharedWork
 	arm_func_end SND_SeqMain
 
 	arm_func_start SND_PrepareSeq
@@ -147,7 +147,7 @@ SND_PrepareSeq: ; 0x038000B4
 	mov sb, r0
 	mov r0, #0x24
 	mul r5, sb, r0
-	ldr r6, _03800284 ; =_038083B0
+	ldr r6, _03800284
 	mov r8, r1
 	ldrb r0, [r6, r5]
 	mov r7, r2
@@ -182,7 +182,7 @@ _03800134:
 	strb r1, [r0, #8]
 	cmp r2, #0x10
 	blt _03800134
-	ldr r1, _03800288 ; =_03807E6C
+	ldr r1, _03800288 ; =SNDi_SharedWork
 	ldr r3, [r1]
 	cmp r3, #0
 	beq _03800194
@@ -206,7 +206,7 @@ _03800194:
 	bl AllocTrack
 	movs r4, r0
 	bmi _0380027C
-	ldr r0, _0380028C ; =_038085F0
+	ldr r0, _0380028C
 	add r6, r0, r4, lsl #6
 	mov r0, r6
 	bl InitTrack
@@ -230,7 +230,7 @@ _03800194:
 	bl ReadByte
 	orr r0, r4, r0, lsl #8
 	mov r0, r0, lsl #0x10
-	ldr r4, _0380028C ; =_038085F0
+	ldr r4, _0380028C
 	mov r8, r0, lsr #0x11
 	mov r7, #1
 	b _03800240
@@ -253,7 +253,7 @@ _03800240:
 	bne _03800210
 _03800248:
 	ldrb r1, [r5]
-	ldr r0, _03800288 ; =_03807E6C
+	ldr r0, _03800288 ; =SNDi_SharedWork
 	bic r1, r1, #1
 	ldr r2, [r0]
 	orr r1, r1, #1
@@ -269,9 +269,9 @@ _0380027C:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
 	bx lr
 	.align 2, 0
-_03800284: .word _038083B0
-_03800288: .word _03807E6C
-_0380028C: .word _038085F0
+_03800284: .word SNDi_Work + 0x540
+_03800288: .word SNDi_SharedWork
+_0380028C: .word SNDi_Work + 0x780
 	arm_func_end SND_PrepareSeq
 
 	arm_func_start ReadByte
@@ -309,13 +309,13 @@ _038002EC: .word _03807E5C
 SND_StartPreparedSeq: ; 0x038002F0
 	mov r1, #0x24
 	mul r1, r0, r1
-	ldr r2, _0380030C ; =_038083B0
+	ldr r2, _0380030C
 	ldrb r0, [r2, r1]
 	orr r0, r0, #2
 	strb r0, [r2, r1]
 	bx lr
 	.align 2, 0
-_0380030C: .word _038083B0
+_0380030C: .word SNDi_Work + 0x540
 	arm_func_end SND_StartPreparedSeq
 
 	arm_func_start SND_StartSeq
@@ -325,14 +325,14 @@ SND_StartSeq: ; 0x03800310
 	bl SND_PrepareSeq
 	mov r0, #0x24
 	mul r1, r4, r0
-	ldr r2, _0380033C ; =_038083B0
+	ldr r2, _0380033C
 	ldrb r0, [r2, r1]
 	orr r0, r0, #2
 	strb r0, [r2, r1]
 	ldmia sp!, {r4, lr}
 	bx lr
 	.align 2, 0
-_0380033C: .word _038083B0
+_0380033C: .word SNDi_Work + 0x540
 	arm_func_end SND_StartSeq
 
 	arm_func_start SND_StopSeq
@@ -341,14 +341,14 @@ SND_StopSeq: ; 0x03800340
 	mov r4, r0
 	mov r0, #0x24
 	mul r1, r4, r0
-	ldr r2, _03800394 ; =_038083B0
+	ldr r2, _03800394
 	ldrb r0, [r2, r1]
 	mov r0, r0, lsl #0x1f
 	movs r0, r0, lsr #0x1f
 	beq _0380038C
 	add r0, r2, r1
 	bl FinishPlayer
-	ldr r0, _03800398 ; =_03807E6C
+	ldr r0, _03800398 ; =SNDi_SharedWork
 	ldr r2, [r0]
 	cmp r2, #0
 	movne r0, #1
@@ -360,8 +360,8 @@ _0380038C:
 	ldmia sp!, {r4, lr}
 	bx lr
 	.align 2, 0
-_03800394: .word _038083B0
-_03800398: .word _03807E6C
+_03800394: .word SNDi_Work + 0x540
+_03800398: .word SNDi_SharedWork
 	arm_func_end SND_StopSeq
 
 	arm_func_start SND_PauseSeq
@@ -369,7 +369,7 @@ SND_PauseSeq: ; 0x0380039C
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	mov r2, #0x24
 	mul r4, r0, r2
-	ldr r5, _03800410 ; =_038083B0
+	ldr r5, _03800410
 	and r0, r1, #0xff
 	ldrb r2, [r5, r4]
 	mov r0, r0, lsl #0x1f
@@ -399,13 +399,13 @@ _03800408:
 	ldmia sp!, {r4, r5, r6, r7, r8, lr}
 	bx lr
 	.align 2, 0
-_03800410: .word _038083B0
+_03800410: .word SNDi_Work + 0x540
 	arm_func_end SND_PauseSeq
 
 	arm_func_start SND_SkipSeq
 SND_SkipSeq: ; 0x03800414
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
-	ldr r3, _038004D8 ; =_038083B0
+	ldr r3, _038004D8
 	mov r2, #0x24
 	mla r6, r0, r2, r3
 	mov r8, r1
@@ -446,7 +446,7 @@ _03800498:
 	blo _03800474
 _038004A0:
 	bl SND_StartIntervalTimer
-	ldr r0, _038004DC ; =_03807E6C
+	ldr r0, _038004DC ; =SNDi_SharedWork
 	ldr r3, [r0]
 	cmp r3, #0
 	beq _038004D0
@@ -461,8 +461,8 @@ _038004D0:
 	ldmia sp!, {r4, r5, r6, r7, r8, lr}
 	bx lr
 	.align 2, 0
-_038004D8: .word _038083B0
-_038004DC: .word _03807E6C
+_038004D8: .word SNDi_Work + 0x540
+_038004DC: .word SNDi_SharedWork
 	arm_func_end SND_SkipSeq
 
 	arm_func_start SND_SetTrackMute
@@ -470,7 +470,7 @@ SND_SetTrackMute: ; 0x038004E0
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	mov r3, #0x24
 	mul r4, r0, r3
-	ldr r5, _03800548 ; =_038083B0
+	ldr r5, _03800548
 	mov r8, r1
 	mov r7, r2
 	mov r6, #0
@@ -498,7 +498,7 @@ _03800540:
 	ldmia sp!, {r4, r5, r6, r7, r8, lr}
 	bx lr
 	.align 2, 0
-_03800548: .word _038083B0
+_03800548: .word SNDi_Work + 0x540
 	arm_func_end SND_SetTrackMute
 
 	arm_func_start SND_SetTrackAllocatableChannel
@@ -507,7 +507,7 @@ SND_SetTrackAllocatableChannel: ; 0x0380054C
 	mov r3, #0x24
 	mul r4, r0, r3
 	mov r0, r2, lsl #0x10
-	ldr r5, _038005B8 ; =_038083B0
+	ldr r5, _038005B8
 	mov r7, r1
 	mov r6, #0
 	mov r8, r0, lsr #0x10
@@ -535,13 +535,13 @@ _038005B0:
 	ldmia sp!, {r4, r5, r6, r7, r8, lr}
 	bx lr
 	.align 2, 0
-_038005B8: .word _038083B0
+_038005B8: .word SNDi_Work + 0x540
 	arm_func_end SND_SetTrackAllocatableChannel
 
 	arm_func_start SND_InvalidateSeq
 SND_InvalidateSeq: ; 0x038005BC
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
-	ldr r6, _03800644 ; =_038083B0
+	ldr r6, _03800644
 	mov r7, #0
 	mov sl, r0
 	mov sb, r1
@@ -580,13 +580,13 @@ _03800630:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	bx lr
 	.align 2, 0
-_03800644: .word _038083B0
+_03800644: .word SNDi_Work + 0x540
 	arm_func_end SND_InvalidateSeq
 
 	arm_func_start SND_InvalidateBank
 SND_InvalidateBank: ; 0x03800648
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
-	ldr r4, _038006A0 ; =_038083B0
+	ldr r4, _038006A0
 	mov r7, r0
 	mov r6, r1
 	mov r5, #0
@@ -610,13 +610,13 @@ _0380068C:
 	ldmia sp!, {r4, r5, r6, r7, r8, lr}
 	bx lr
 	.align 2, 0
-_038006A0: .word _038083B0
+_038006A0: .word SNDi_Work + 0x540
 	arm_func_end SND_InvalidateBank
 
 	arm_func_start SNDi_SetPlayerParam
 SNDi_SetPlayerParam: ; 0x038006A4
 	stmdb sp!, {r3, lr}
-	ldr lr, _038006E4 ; =_038083B0
+	ldr lr, _038006E4
 	mov ip, #0x24
 	mla ip, r0, ip, lr
 	cmp r3, #1
@@ -635,7 +635,7 @@ _038006DC:
 	ldmia sp!, {r3, lr}
 	bx lr
 	.align 2, 0
-_038006E4: .word _038083B0
+_038006E4: .word SNDi_Work + 0x540
 	arm_func_end SNDi_SetPlayerParam
 
 	arm_func_start SNDi_SetTrackParam
@@ -655,7 +655,7 @@ SNDi_SetTrackParam: ; 0x038006E8
 _03800718:
 	tst sl, #1
 	beq _03800760
-	ldr r0, _03800780 ; =_038083B0
+	ldr r0, _03800780
 	mov r1, r6
 	add r0, r0, r5
 	bl GetPlayerTrack
@@ -685,7 +685,7 @@ _03800778:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	bx lr
 	.align 2, 0
-_03800780: .word _038083B0
+_03800780: .word SNDi_Work + 0x540
 	arm_func_end SNDi_SetTrackParam
 
 	arm_func_start InitCache
@@ -930,11 +930,11 @@ GetPlayerTrack: ; 0x03800A7C
 	ldrb r1, [r0, #8]
 	cmp r1, #0xff
 	moveq r0, #0
-	ldrne r0, _03800AA4 ; =_038085F0
+	ldrne r0, _03800AA4
 	addne r0, r0, r1, lsl #6
 	bx lr
 	.align 2, 0
-_03800AA4: .word _038085F0
+_03800AA4: .word SNDi_Work + 0x780
 	arm_func_end GetPlayerTrack
 
 	arm_func_start ClosePlayerTrack
@@ -952,7 +952,7 @@ ClosePlayerTrack: ; 0x03800AA8
 	bl FreeTrackChannelAll
 	add ip, r6, #8
 	ldrb r2, [ip, r4]
-	ldr r3, _03800AFC ; =_038085F0
+	ldr r3, _03800AFC
 	mov r0, #0xff
 	ldrb r1, [r3, r2, lsl #6]
 	bic r1, r1, #1
@@ -962,7 +962,7 @@ _03800AF4:
 	ldmia sp!, {r4, r5, r6, lr}
 	bx lr
 	.align 2, 0
-_03800AFC: .word _038085F0
+_03800AFC: .word SNDi_Work + 0x780
 	arm_func_end ClosePlayerTrack
 
 	arm_func_start FinishPlayer
@@ -1933,7 +1933,7 @@ _0380183C: .word _03807E50
 
 	arm_func_start GetVariablePtr
 GetVariablePtr: ; 0x03801840
-	ldr r2, _03801880 ; =_03807E6C
+	ldr r2, _03801880 ; =SNDi_SharedWork
 	ldr r3, [r2]
 	cmp r3, #0
 	moveq r0, #0
@@ -1950,12 +1950,12 @@ GetVariablePtr: ; 0x03801840
 	add r0, r0, r1, lsl #1
 	bx lr
 	.align 2, 0
-_03801880: .word _03807E6C
+_03801880: .word SNDi_SharedWork
 	arm_func_end GetVariablePtr
 
 	arm_func_start AllocTrack
 AllocTrack: ; 0x03801884
-	ldr ip, _038018C4 ; =_038085F0
+	ldr ip, _038018C4
 	mov r0, #0
 	b _038018B4
 _03801890:
@@ -1974,7 +1974,7 @@ _038018B4:
 	mvn r0, #0
 	bx lr
 	.align 2, 0
-_038018C4: .word _038085F0
+_038018C4: .word SNDi_Work + 0x780
 	arm_func_end AllocTrack
 
 	arm_func_start SetTrackMute

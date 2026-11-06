@@ -140,7 +140,6 @@
 .public OS_IsTickAvailable
 .public OS_LoadContext
 .public OS_LockCartridge
-.public OS_ReadMessage
 .public OS_ReceiveMessage
 .public OS_ReleaseLockID
 .public OS_ResetRequestIrqMask

@@ -124,7 +124,6 @@
 .public OS_InitArenaHiAndLo
 .public OS_InitContext
 .public OS_InitLock
-.public OS_InitMessageQueue
 .public OS_InitReset
 .public OS_InitThread
 .public OS_InitTick
@@ -136,13 +135,10 @@
 .public OS_IsTickAvailable
 .public OS_LoadContext
 .public OS_LockCartridge
-.public OS_ReadMessage
-.public OS_ReceiveMessage
 .public OS_ReleaseLockID
 .public OS_ResetSystem
 .public OS_SaveContext
 .public OS_SelectThread
-.public OS_SendMessage
 .public OS_SetAlarm
 .public OS_SetArenaHi
 .public OS_SetCurrentHeap

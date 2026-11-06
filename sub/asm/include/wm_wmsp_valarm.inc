@@ -184,9 +184,7 @@
 .public OS_FreeToHeap
 .public OS_GetLockID
 .public OS_GetTick
-.public OS_InitMessageQueue
 .public OS_InitVAlarm
-.public OS_ReceiveMessage
 .public OS_RestoreInterrupts
 .public OS_SendMessage
 .public OS_SetAlarm

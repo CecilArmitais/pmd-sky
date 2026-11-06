@@ -126,7 +126,6 @@
 .public OS_InitContext
 .public OS_InitIrqTable
 .public OS_InitLock
-.public OS_InitMessageQueue
 .public OS_InitReset
 .public OS_InitTick
 .public OS_InitVAlarm
@@ -137,14 +136,11 @@
 .public OS_IsTickAvailable
 .public OS_LoadContext
 .public OS_LockCartridge
-.public OS_ReadMessage
-.public OS_ReceiveMessage
 .public OS_ReleaseLockID
 .public OS_ResetRequestIrqMask
 .public OS_ResetSystem
 .public OS_RestoreInterrupts
 .public OS_SaveContext
-.public OS_SendMessage
 .public OS_SetAlarm
 .public OS_SetArenaHi
 .public OS_SetCurrentHeap

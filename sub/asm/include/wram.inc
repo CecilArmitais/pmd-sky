@@ -87,8 +87,6 @@
 .public MIC_TimerHandler
 .public MI_CpuCopy8
 .public MI_CpuFill8
-.public MI_StopDma
-.public MI_WaitDma
 .public MLME_IssueBeaconSendIndication
 .public MacBugTxMp
 .public MainTaskRoutine

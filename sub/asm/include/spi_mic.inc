@@ -82,8 +82,6 @@
 .public MIC_DisableMultipleInterrupt
 .public MIC_EnableMultipleInterrupt
 .public MIC_SetIrqFunction
-.public MI_StopDma
-.public MI_WaitDma
 .public MLME_IssueBeaconSendIndication
 .public MacBugTxMp
 .public MainTaskRoutine
@@ -115,7 +113,6 @@
 .public OS_GetInitArenaLo
 .public OS_GetLockID
 .public OS_GetTick
-.public OS_Init
 .public OS_InitAlarm
 .public OS_InitAlloc
 .public OS_InitArena

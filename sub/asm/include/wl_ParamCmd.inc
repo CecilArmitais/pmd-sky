@@ -103,7 +103,6 @@
 .public MA_KeyDataReqCmd
 .public MA_MpReqCmd
 .public MA_TestDataReqCmd
-.public MI_WaitDma
 .public MIi_CpuCopy16
 .public MLME_AssReqCmd
 .public MLME_AssTask

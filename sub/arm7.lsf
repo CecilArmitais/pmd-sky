@@ -25,7 +25,7 @@ Autoload WRAM
 	Object lib/NitroSDK/os/src/os_context.o
 	Object lib/NitroSDK/os/src/os_message.o
 	Object lib/NitroSDK/os/src/os_mutex.o
-	Object asm/os_os_init.o
+	Object lib/NitroSDK/os/src/os_init.o
 	Object asm/os_os_arena.o
 	Object asm/os_os_alloc.o
 	Object asm/os_os_timer.o
@@ -35,7 +35,7 @@ Autoload WRAM
 	Object lib/NitroSDK/os/src/os_system.o
 	Object asm/os_os_reset.o
 	Object asm/os_os_terminate.o
-	Object asm/mi_mi_dma.o
+	Object lib/NitroSDK/mi/src/mi_dma.o
 	Object lib/NitroSDK/mi/src/mi_memory.o
 	Object asm/mi_mi_swap.o
 	Object lib/NitroSDK/pxi/src/pxi_init.o

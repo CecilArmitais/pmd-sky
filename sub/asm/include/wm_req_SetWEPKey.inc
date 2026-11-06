@@ -105,7 +105,6 @@
 .public MA_TestDataReqCmd
 .public MI_CpuCopy8
 .public MI_CpuFill8
-.public MI_WaitDma
 .public MLME_AssReqCmd
 .public MLME_AssTask
 .public MLME_AssTimeOut

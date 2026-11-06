@@ -97,7 +97,6 @@
 .public IsExistManFrame
 .public IssueMlmeConfirm
 .public LowestIdleTask
-.public MI_WaitDma
 .public MLME_AssReqCmd
 .public MLME_AssTask
 .public MLME_AssTimeOut

@@ -112,9 +112,9 @@ Autoload MAIN
 	Object asm/wm_req_EndDCF.o
 	Object asm/wm_req_SetWEPKey.o
 	Object asm/wm_req_SetGameInfo.o
-	Object asm/wm_req_SetBeaconTxRxInd.o
-	Object asm/wm_req_StartTestMode.o
-	Object asm/wm_req_StopTestMode.o
+	Object lib/NitroSDK/wm/src/ARM7/req_SetBeaconTxRxInd.o
+	Object lib/NitroSDK/wm/src/ARM7/req_StartTestMode.o
+	Object lib/NitroSDK/wm/src/ARM7/req_StopTestMode.o
 	Object asm/wm_req_SetLifeTime.o
 	Object asm/wm_req_MeasureChannel.o
 	Object asm/wm_req_InitWirelessCounter.o
@@ -123,18 +123,18 @@ Autoload MAIN
 	Object asm/wm_valarm_SetMPData.o
 	Object asm/wm_wmsp_port.o
 	Object asm/wm_req_SetEntry.o
-	Object asm/wm_req_AutoDeAuth.o
+	Object lib/NitroSDK/wm/src/ARM7/req_AutoDeAuth.o
 	Object asm/wm_req_Enable.o
 	Object asm/wm_req_Disable.o
 	Object asm/wm_req_PowerOn.o
 	Object asm/wm_req_PowerOff.o
 	Object asm/wm_req_SetMPParameter.o
 	Object asm/main_frag_WMSP_SetMPParameterCore.o
-	Object asm/wm_req_SetBeaconPeriod.o
-	Object asm/wm_req_AutoDisconnect.o
+	Object lib/NitroSDK/wm/src/ARM7/req_SetBeaconPeriod.o
+	Object lib/NitroSDK/wm/src/ARM7/req_AutoDisconnect.o
 	Object asm/wm_req_SetPowerSaveMode.o
-	Object asm/wm_req_StartTestRxMode.o
-	Object asm/wm_req_StopTestRxMode.o
+	Object lib/NitroSDK/wm/src/ARM7/req_StartTestRxMode.o
+	Object lib/NitroSDK/wm/src/ARM7/req_StopTestRxMode.o
 	Object asm/wl_WlSys.o
 	Object asm/wl_TaskMan.o
 	Object asm/wl_BufMan.o

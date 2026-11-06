@@ -363,8 +363,6 @@
 .public WL_WriteByte
 .public WMSP_AddRssiToList
 .public WMSP_AddRssiToRandomPool
-.public WMSP_AutoDeAuth
-.public WMSP_AutoDisconnect
 .public WMSP_CancelVAlarm
 .public WMSP_CheckMacAddress
 .public WMSP_CleanSendQueue
@@ -411,8 +409,6 @@
 .public WMSP_SendMaKeyData
 .public WMSP_SendMaMP
 .public WMSP_SetAllParams
-.public WMSP_SetBeaconPeriod
-.public WMSP_SetBeaconTxRxInd
 .public WMSP_SetChildMaxSize
 .public WMSP_SetChildSize
 .public WMSP_SetDCFData
@@ -420,7 +416,6 @@
 .public WMSP_SetGameInfo
 .public WMSP_SetLifeTime
 .public WMSP_SetMPData
-.public WMSP_SetMPParameter
 .public WMSP_SetMPParameterCore
 .public WMSP_SetParentMaxSize
 .public WMSP_SetParentParam
@@ -436,10 +431,6 @@
 .public WMSP_StartParent
 .public WMSP_StartScan
 .public WMSP_StartScanEx
-.public WMSP_StartTestMode
-.public WMSP_StartTestRxMode
-.public WMSP_StopTestMode
-.public WMSP_StopTestRxMode
 .public WMSP_VAlarmSetMPData
 .public WMSP_WL_DevTestSignal
 .public WMSP_WL_MaClearData

@@ -218,7 +218,6 @@
 .public SND_Init
 .public SND_InitLfoParam
 .public SND_InvalidateWave
-.public SND_IsCaptureActive
 .public SND_IsChannelActive
 .public SND_IsExChannelActive
 .public SND_LockChannel
@@ -236,7 +235,6 @@
 .public SND_SetOutputSelector
 .public SND_SetPlayerGlobalVariable
 .public SND_SetPlayerLocalVariable
-.public SND_SetupCapture
 .public SND_SetupChannelNoise
 .public SND_SetupChannelPcm
 .public SND_SetupChannelPsg

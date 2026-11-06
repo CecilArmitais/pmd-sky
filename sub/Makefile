@@ -32,6 +32,14 @@ LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/os/src/os_system.c \
 	../lib/NitroSDK/pxi/src/pxi_init.c \
 	../lib/NitroSDK/pxi/src/pxi_fifo.c \
+	../lib/NitroSDK/wm/src/ARM7/req_AutoDeAuth.c \
+	../lib/NitroSDK/wm/src/ARM7/req_AutoDisconnect.c \
+	../lib/NitroSDK/wm/src/ARM7/req_SetBeaconPeriod.c \
+	../lib/NitroSDK/wm/src/ARM7/req_SetBeaconTxRxInd.c \
+	../lib/NitroSDK/wm/src/ARM7/req_StartTestMode.c \
+	../lib/NitroSDK/wm/src/ARM7/req_StartTestRxMode.c \
+	../lib/NitroSDK/wm/src/ARM7/req_StopTestMode.c \
+	../lib/NitroSDK/wm/src/ARM7/req_StopTestRxMode.c \
 	../lib/NitroSDK/snd/src/snd_alarm.c \
 	../lib/NitroSDK/snd/src/snd_bank.c \
 	../lib/NitroSDK/snd/src/snd_work.c

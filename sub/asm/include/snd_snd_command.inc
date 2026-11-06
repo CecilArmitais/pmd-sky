@@ -237,7 +237,6 @@
 .public SND_InvalidateBank
 .public SND_InvalidateSeq
 .public SND_InvalidateWave
-.public SND_IsCaptureActive
 .public SND_IsChannelActive
 .public SND_IsExChannelActive
 .public SND_LockChannel

@@ -232,7 +232,6 @@
 .public SND_InvalidateBank
 .public SND_InvalidateSeq
 .public SND_InvalidateWave
-.public SND_IsCaptureActive
 .public SND_IsChannelActive
 .public SND_IsExChannelActive
 .public SND_LockChannel
@@ -254,7 +253,6 @@
 .public SND_SetPlayerLocalVariable
 .public SND_SetTrackAllocatableChannel
 .public SND_SetTrackMute
-.public SND_SetupCapture
 .public SND_SetupChannelNoise
 .public SND_SetupChannelPcm
 .public SND_SetupChannelPsg

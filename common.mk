@@ -352,7 +352,7 @@ $(PRECOMPILE_OBJ_LIBOTHER): $(PRECOMPILE_SRC) $(FX_CONST_H)
 
 $(BUILD_DIR)/lib/%.o: $(LIB_SRC_PREFIX)lib/%.c $(PRECOMPILE_OBJ) $(PRECOMPILE_OBJ_NITROSDK) $(PRECOMPILE_OBJ_NITRODWC) $(PRECOMPILE_OBJ_NITROSYSTEM)
 $(BUILD_DIR)/lib/%.o: $(LIB_SRC_PREFIX)lib/%.c $(BUILD_DIR)/lib/%.d $(PRECOMPILE_OBJ) $(PRECOMPILE_OBJ_NITROSDK) $(PRECOMPILE_OBJ_NITRODWC) $(PRECOMPILE_OBJ_NITROSYSTEM) $(PRECOMPILE_OBJ_LIBOTHER)
-	$(BUILD_C_LIB) $@ $< -I$(dir $<) -I$(dir $<)../include
+	$(BUILD_C_LIB) $@ $< -I$(dir $<) -I$(dir $<)../include -I$(dir $<)../../include
 	@$(call fixdep,$(BUILD_DIR)/lib/$*.d)
 
 $(BUILD_DIR)/%.o: %.s

@@ -120,7 +120,6 @@
 .public OS_GetInitArenaHi
 .public OS_GetInitArenaLo
 .public OS_GetLockID
-.public OS_GetTick
 .public OS_InitAlarm
 .public OS_InitAlloc
 .public OS_InitArena
@@ -129,11 +128,9 @@
 .public OS_InitLock
 .public OS_InitReset
 .public OS_InitThread
-.public OS_InitTick
 .public OS_InitVAlarm
 .public OS_IrqDummy
 .public OS_IsResetOccurred
-.public OS_IsTickAvailable
 .public OS_LockCartridge
 .public OS_ReleaseLockID
 .public OS_ResetRequestIrqMask
@@ -157,7 +154,6 @@
 .public OSi_AlarmHandler
 .public OSi_ArrangeTimer
 .public OSi_CommonCallback
-.public OSi_CountUpTick
 .public OSi_DetachVAlarm
 .public OSi_DoTryLockByWord
 .public OSi_DoUnlockByWord
@@ -492,7 +488,6 @@
 .public sub_037FBBF4
 .public sub_037FCA94
 .public sub_037FCAA8
-.public sub_037FD10C
 .public sub_037FD390
 .public OS_CreateAlarm
 .public sub_037FD798

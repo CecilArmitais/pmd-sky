@@ -181,7 +181,6 @@
 .public OS_ExitThread
 .public OS_FreeToHeap
 .public OS_GetLockID
-.public OS_GetTick
 .public OS_InitVAlarm
 .public OS_ReceiveMessage
 .public OS_SetAlarm

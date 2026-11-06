@@ -124,11 +124,9 @@
 .public OS_InitLock
 .public OS_InitReset
 .public OS_InitThread
-.public OS_InitTick
 .public OS_InitVAlarm
 .public OS_IrqDummy
 .public OS_IsResetOccurred
-.public OS_IsTickAvailable
 .public OS_LockCartridge
 .public OS_ReleaseLockID
 .public OS_ResetRequestIrqMask
@@ -149,7 +147,6 @@
 .public OS_WakeupThread
 .public OS_WakeupThreadDirect
 .public OSi_CommonCallback
-.public OSi_CountUpTick
 .public OSi_DetachVAlarm
 .public OSi_DoBoot
 .public OSi_DoTryLockByWord
@@ -484,7 +481,7 @@
 .public sub_037FBBF4
 .public sub_037FCA94
 .public sub_037FCAA8
-.public sub_037FD10C
+.public OSi_SetTimerReserved
 .public sub_037FD798
 .public sub_037FDE70
 .public sub_037FE5A8

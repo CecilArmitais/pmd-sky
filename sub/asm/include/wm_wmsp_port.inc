@@ -185,7 +185,6 @@
 .public OS_ExitThread
 .public OS_FreeToHeap
 .public OS_GetLockID
-.public OS_GetTick
 .public OS_InitVAlarm
 .public OS_LockMutex
 .public OS_RestoreInterrupts

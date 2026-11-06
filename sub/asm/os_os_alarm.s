@@ -53,7 +53,7 @@ OS_InitAlarm: ; 0x037FD34C
 	bne _037FD384
 	mov r0, #1
 	strh r0, [r1]
-	bl sub_037FD10C
+	bl OSi_SetTimerReserved
 	ldr r1, _037FD38C ; =_03807838
 	mov r2, #0
 	str r2, [r1, #4]

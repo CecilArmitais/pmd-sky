@@ -18,6 +18,7 @@ Autoload WRAM
 	Object asm/wl_RxCtrl_wram.o
 	Object asm/wl_WaitLoop.o
 	Object lib/NitroSDK/os/src/os_irqHandler.o
+	Object asm/wm_wmsp_system_wram.o (.bss)
 	Object asm/os_os_irqTable.o
 	Object asm/os_os_interrupt.o
 	Object asm/os_os_spinLock.o
@@ -28,8 +29,9 @@ Autoload WRAM
 	Object lib/NitroSDK/os/src/os_init.o
 	Object asm/os_os_arena.o
 	Object asm/os_os_alloc.o
-	Object asm/os_os_timer.o
-	Object asm/os_os_tick.o
+	Object lib/NitroSDK/os/src/os_timer.o
+	Object lib/NitroSDK/os/src/os_tick.o
+	Object asm/wram_bss_03807838.o
 	Object asm/os_os_alarm.o
 	Object asm/os_os_valarm.o
 	Object lib/NitroSDK/os/src/os_system.o
@@ -80,7 +82,7 @@ Autoload WRAM
 	Object asm/wram.o (.wram)
 	Object asm/ctrdg_ARM7_ctrdg.o
 	Object asm/wram_frag_CTRDGi_CallbackForSetPhi.o
-	Object asm/wm_wmsp_system_wram.o
+	Object asm/wm_wmsp_system_wram.o (.text)
 }
 
 Autoload MAIN

@@ -12,7 +12,7 @@ CARD_InitPulledOutCallback: ; 0x038034EC
 	bne _03803534
 	mov r1, #1
 	str r1, [r0, #8]
-	bl sub_037FE2B4
+	bl PXI_Init
 	mov r5, #0xe
 	mov r4, #0
 _03803514:

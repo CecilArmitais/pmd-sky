@@ -508,7 +508,7 @@
 .public MIi_CpuClear32
 .public MIi_CpuCopy32
 .public sub_037FE2AC
-.public sub_037FE2B4
+.public PXI_Init
 .public sub_037FE5A8
 .public sub_037FE69C
 .public sub_037FE754

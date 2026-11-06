@@ -23,7 +23,7 @@ CTRDG_Init: ; 0x03806388
 	beq _03806408
 	ldr r1, _03806414 ; =_0380B264
 	strh r0, [r1]
-	bl sub_037FE2B4
+	bl PXI_Init
 	ldr r1, _03806418 ; =CTRDGi_CallbackForInitModuleInfo
 	mov r0, #0xd
 	bl PXI_SetFifoRecvCallback

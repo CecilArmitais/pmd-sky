@@ -511,7 +511,6 @@
 .public sub_037FDE70
 .public MIi_CpuCopy32
 .public sub_037FE2AC
-.public sub_037FE2B4
 .public sub_037FE5A8
 .public sub_037FE69C
 .public sub_037FE754

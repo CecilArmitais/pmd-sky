@@ -7,7 +7,7 @@
 OS_Init: ; 0x037FC9EC
 	stmdb sp!, {r3, lr}
 	bl OS_InitArena
-	bl sub_037FE2B4
+	bl PXI_Init
 	bl OS_InitLock
 	bl OS_InitIrqTable
 	bl OS_InitTick

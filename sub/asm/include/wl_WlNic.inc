@@ -542,6 +542,5 @@
 .public sub_037FD798
 .public sub_037FDE70
 .public MIi_CpuClear32
-.public sub_037FE2B4
 .public sub_037FE5A8
 .public sub_03806B80

@@ -220,7 +220,7 @@ _037F82C8:
 	mov r0, r0, lsr #0x10
 	bl WMSP_GetAllowedChannel
 	strh r0, [r4, #0x7a]
-	bl sub_037FE2B4
+	bl PXI_Init
 	mov r0, #8
 	bl sub_037FCA94
 	mov r4, r0

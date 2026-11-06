@@ -116,7 +116,7 @@ _027F5E58:
 	ldr r0, _027F5F00 ; =_027F8E28
 	mov r1, #0
 	str r1, [r0, #0x1d8]
-	bl sub_037FE2B4
+	bl PXI_Init
 	ldr r1, _027F5F08 ; =RtcPxiCallback
 	mov r0, #5
 	bl PXI_SetFifoRecvCallback

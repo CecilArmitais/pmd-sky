@@ -93,7 +93,7 @@ _027E0128:
 	bne _027E0158
 	bl OS_InitVAlarm
 _027E0158:
-	bl sub_037FE2B4
+	bl PXI_Init
 	ldr r1, _027E01C8 ; =WmspPxiCallback
 	mov r0, #0xa
 	bl PXI_SetFifoRecvCallback

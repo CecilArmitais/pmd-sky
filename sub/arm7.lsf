@@ -38,7 +38,7 @@ Autoload WRAM
 	Object asm/mi_mi_dma.o
 	Object lib/NitroSDK/mi/src/mi_memory.o
 	Object asm/mi_mi_swap.o
-	Object asm/wram_frag_sub_037FE2B4.o
+	Object lib/NitroSDK/pxi/src/pxi_init.o
 	Object asm/pxi_pxi_fifo.o
 	Object asm/exi_gpio.o
 	Object asm/pad_pad_xyButton.o

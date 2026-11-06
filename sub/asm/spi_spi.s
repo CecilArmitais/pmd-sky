@@ -22,7 +22,7 @@ SPI_Init: ; 0x03803874
 	bl NVRAM_Init
 	bl MIC_Init
 	bl PM_Init
-	bl sub_037FE2B4
+	bl PXI_Init
 	ldr r1, _03803974 ; =SpiPxiCallback
 	mov r0, #6
 	bl PXI_SetFifoRecvCallback

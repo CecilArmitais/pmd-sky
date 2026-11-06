@@ -20,6 +20,7 @@ PRECOMPILE_SRC_NITROSDK := ../lib/include/pch/nitro_pch.pch
 LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/math/src/math.c \
 	../lib/NitroSDK/mi/src/mi_memory.c \
+	../lib/NitroSDK/os/src/os_context.c \
 	../lib/NitroSDK/os/src/os_message.c \
 	../lib/NitroSDK/os/src/os_mutex.c \
 	../lib/NitroSDK/os/src/os_system.c

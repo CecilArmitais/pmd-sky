@@ -125,7 +125,6 @@
 .public OS_InitAlloc
 .public OS_InitArena
 .public OS_InitArenaHiAndLo
-.public OS_InitContext
 .public OS_InitIrqTable
 .public OS_InitLock
 .public OS_InitReset
@@ -135,12 +134,10 @@
 .public OS_IrqDummy
 .public OS_IsResetOccurred
 .public OS_IsTickAvailable
-.public OS_LoadContext
 .public OS_LockCartridge
 .public OS_ReleaseLockID
 .public OS_ResetRequestIrqMask
 .public OS_ResetSystem
-.public OS_SaveContext
 .public OS_SelectThread
 .public OS_SetAlarm
 .public OS_SetArenaHi

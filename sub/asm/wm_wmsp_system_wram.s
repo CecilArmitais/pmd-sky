@@ -233,8 +233,8 @@ _0380767C:
 	.global _03807680
 _03807680:
 	.space 0x24
-	.global _038076A4
-_038076A4:
+	.global OSi_ThreadInfo
+OSi_ThreadInfo:
 	.space 0x4
 	.global _038076A8
 _038076A8:

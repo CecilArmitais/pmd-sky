@@ -184,9 +184,7 @@
 .public OS_GetLockID
 .public OS_GetTick
 .public OS_InitMessageQueue
-.public OS_InitMutex
 .public OS_InitVAlarm
-.public OS_LockMutex
 .public OS_ReceiveMessage
 .public OS_SendMessage
 .public OS_SetAlarm
@@ -195,7 +193,6 @@
 .public OS_SetThreadPriority
 .public OS_SetVAlarm
 .public OS_Sleep
-.public OS_UnlockMutex
 .public OS_WakeupThreadDirect
 .public PARAMGET_ActiveZoneReqCmd
 .public PARAMGET_AllReqCmd

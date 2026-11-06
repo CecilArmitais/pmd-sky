@@ -41,7 +41,7 @@ _03805EB8:
 	sub sp, sp, #8
 	mov r0, #0x9f
 	msr cpsr_c, r0
-	ldr r1, _03806084 ; =_038076A4
+	ldr r1, _03806084 ; =OSi_ThreadInfo
 	ldrh r0, [r1, #2]
 	add r0, r0, #1
 	strh r0, [r1, #2]
@@ -102,7 +102,7 @@ _03805F6C:
 	ldr r2, [r0, #4]
 	ldr r3, _03806090 ; =_038074F4
 	ldr r0, [r3, r2, lsl #2]
-	ldr r2, _03806084 ; =_038076A4
+	ldr r2, _03806084 ; =OSi_ThreadInfo
 	ldrh r3, [r2, #2]
 	cmp r3, #1
 	beq _03805F98
@@ -145,7 +145,7 @@ sub_03805FD0: ; 0x03805FD0
 	orr r3, r3, r1
 	bic r3, r3, r0
 	str r3, [ip, #0x210]
-	ldr r2, _03806084 ; =_038076A4
+	ldr r2, _03806084 ; =OSi_ThreadInfo
 	ldr r3, _03806088 ; =_0380B24C
 	ldrh r0, [r2, #2]
 	subs r1, r0, #1
@@ -191,7 +191,7 @@ _0380607C:
 	ldmia sp!, {pc}
 	.align 2, 0
 _03806080: .word 0x01DF3FFF
-_03806084: .word _038076A4
+_03806084: .word OSi_ThreadInfo
 _03806088: .word _0380B24C
 _0380608C: .word _03807210
 _03806090: .word _038074F4

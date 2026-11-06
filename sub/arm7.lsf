@@ -24,7 +24,7 @@ Autoload WRAM
 	Object asm/os_os_thread.o
 	Object asm/os_os_context.o
 	Object asm/os_os_message.o
-	Object asm/os_os_mutex.o
+	Object lib/NitroSDK/os/src/os_mutex.o
 	Object asm/os_os_init.o
 	Object asm/os_os_arena.o
 	Object asm/os_os_alloc.o

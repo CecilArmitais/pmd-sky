@@ -62,11 +62,11 @@ _037FB50C:
 	ldr ip, _037FB630 ; =_03807608
 	str r3, [ip]
 	str r3, [ip, #4]
-	ldr ip, _037FB634 ; =_038076A4
+	ldr ip, _037FB634 ; =OSi_ThreadInfo
 	mov r1, #1
 	strh r1, [ip]
 _037FB544:
-	ldr ip, _037FB634 ; =_038076A4
+	ldr ip, _037FB634 ; =OSi_ThreadInfo
 	ldrh r1, [ip]
 	cmp r1, #0
 	beq _037FB558
@@ -140,5 +140,5 @@ _037FB5DC:
 	ldmia sp!, {pc}
 	.align 2, 0
 _037FB630: .word _03807608
-_037FB634: .word _038076A4
+_037FB634: .word OSi_ThreadInfo
 	arm_func_end OS_IrqHandler_ThreadSwitch

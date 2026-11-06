@@ -152,7 +152,7 @@ OSi_RescheduleThread: ; 0x037FBE90
 	cmp r1, #0
 	bne _037FBF54
 	ldrh r0, [r0, #0x26]
-	ldr r4, _037FBF60 ; =_038076A4
+	ldr r4, _037FBF60 ; =OSi_ThreadInfo
 	cmp r0, #0
 	bne _037FBEC0
 	bl OS_GetProcMode
@@ -205,7 +205,7 @@ _037FBF54:
 	bx lr
 	.align 2, 0
 _037FBF5C: .word _03807680
-_037FBF60: .word _038076A4
+_037FBF60: .word OSi_ThreadInfo
 	arm_func_end OSi_RescheduleThread
 
 	arm_func_start OS_InitThread
@@ -248,7 +248,7 @@ OS_InitThread: ; 0x037FBF64
 	str r2, [r3, #-4]
 	ldr r2, [r1, #0x14c]
 	ldr ip, _037FC048 ; =0xFBDD37BB
-	ldr r3, _037FC04C ; =_038076A4
+	ldr r3, _037FC04C ; =OSi_ThreadInfo
 	str ip, [r2]
 	str r0, [r1, #0x15c]
 	str r0, [r1, #0x158]
@@ -270,7 +270,7 @@ _037FC03C: .word 0x00000400
 _037FC040: .word 0x0380FF80
 _037FC044: .word 0xD73BFDF7
 _037FC048: .word 0xFBDD37BB
-_037FC04C: .word _038076A4
+_037FC04C: .word OSi_ThreadInfo
 _037FC050: .word 0x027FFFA4
 	arm_func_end OS_InitThread
 

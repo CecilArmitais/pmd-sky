@@ -134,7 +134,6 @@
 .public OS_InitIrqTable
 .public OS_InitLock
 .public OS_InitMessageQueue
-.public OS_InitMutex
 .public OS_InitReset
 .public OS_InitThread
 .public OS_InitTick
@@ -175,12 +174,10 @@
 .public OSi_ArrangeTimer
 .public OSi_CommonCallback
 .public OSi_CountUpTick
-.public OSi_DequeueItem
 .public OSi_DetachVAlarm
 .public OSi_DoBoot
 .public OSi_DoTryLockByWord
 .public OSi_DoUnlockByWord
-.public OSi_EnqueueTail
 .public OSi_EnterTimerCallback
 .public OSi_ExitThread
 .public OSi_ExitThread_ArgSpecified
@@ -207,7 +204,6 @@
 .public OSi_SetNextVAlarm
 .public OSi_SetTimer
 .public OSi_SleepAlarmCallback
-.public OSi_UnlockAllMutex
 .public OSi_VAlarmHandler
 .public PAD_InitXYButton
 .public PADi_XYButton_Callback

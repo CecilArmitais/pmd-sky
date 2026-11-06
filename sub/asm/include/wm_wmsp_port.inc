@@ -188,7 +188,6 @@
 .public OS_GetLockID
 .public OS_GetTick
 .public OS_InitMessageQueue
-.public OS_InitMutex
 .public OS_InitVAlarm
 .public OS_LockMutex
 .public OS_ReceiveMessage

@@ -133,7 +133,6 @@
 .public OS_InitIrqTable
 .public OS_InitLock
 .public OS_InitMessageQueue
-.public OS_InitMutex
 .public OS_InitReset
 .public OS_InitThread
 .public OS_InitTick
@@ -145,7 +144,6 @@
 .public OS_IsTickAvailable
 .public OS_LoadContext
 .public OS_LockCartridge
-.public OS_LockMutex
 .public OS_ReadMessage
 .public OS_ReceiveMessage
 .public OS_ReleaseLockID
@@ -167,18 +165,15 @@
 .public OS_SetVAlarmTag
 .public OS_Sleep
 .public OS_SleepThread
-.public OS_UnlockMutex
 .public OS_WakeupThread
 .public OS_WakeupThreadDirect
 .public OSi_AlarmHandler
 .public OSi_ArrangeTimer
 .public OSi_CommonCallback
 .public OSi_CountUpTick
-.public OSi_DequeueItem
 .public OSi_DetachVAlarm
 .public OSi_DoTryLockByWord
 .public OSi_DoUnlockByWord
-.public OSi_EnqueueTail
 .public OSi_EnterTimerCallback
 .public OSi_ExitThread
 .public OSi_ExitThread_ArgSpecified
@@ -205,7 +200,6 @@
 .public OSi_SetNextVAlarm
 .public OSi_SetTimer
 .public OSi_SleepAlarmCallback
-.public OSi_UnlockAllMutex
 .public OSi_VAlarmHandler
 .public PAD_InitXYButton
 .public PADi_XYButton_Callback
@@ -429,7 +423,7 @@
 .public _03807670
 .public _0380767C
 .public _03807680
-.public _038076A4
+.public OSi_ThreadInfo
 .public _038076A8
 .public _038076B4
 .public _03807758

@@ -55,7 +55,7 @@ PADi_XYButton_Callback: ; 0x037FE65C
 	stmdb sp!, {r4, lr}
 	mov r0, #0x8000
 	mov r4, #0
-	bl sub_037FE5A8
+	bl EXIi_SelectRcnt
 	ldr r0, _037FE694 ; =0x04000136
 	ldrh r1, [r0]
 	ldr r0, _037FE698 ; =0x027FFFA8

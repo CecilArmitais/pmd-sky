@@ -480,7 +480,7 @@
 .public sub_037FD390
 .public OS_CreateAlarm
 .public sub_037FD798
-.public sub_037FE5A8
+.public EXIi_SelectRcnt
 .public sub_037FE69C
 .public sub_037FE754
 .public sub_037FE7B0

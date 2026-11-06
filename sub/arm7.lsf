@@ -49,7 +49,7 @@ Autoload WRAM
 	Object asm/snd_snd_channel.o
 	Object asm/snd_snd_util.o
 	Object asm/snd_snd_main.o
-	Object asm/snd_snd_capture.o
+	Object lib/NitroSDK/snd/src/ARM7/snd_capture.o
 	Object asm/snd_snd_exchannel.o
 	Object asm/snd_snd_seq.o
 	Object lib/NitroSDK/snd/src/snd_bank.o
@@ -85,6 +85,7 @@ Autoload WRAM
 	Object asm/ctrdg_ARM7_ctrdg.o
 	Object asm/wram_frag_CTRDGi_CallbackForSetPhi.o
 	Object asm/wm_wmsp_system_wram.o (.text)
+	Object lib/NitroSDK/wm/src/ARM7/wmsp_valarm.o (.wram)
 }
 
 Autoload MAIN
@@ -94,24 +95,24 @@ Autoload MAIN
 	Object asm/wm_wmsp_indicate.o
 	Object asm/wm_wmsp_request.o
 	Object asm/wm_wmsp_wl_control.o
-	Object asm/wm_req_Initialize.o
+	Object lib/NitroSDK/wm/src/ARM7/req_Initialize.o
 	Object asm/wm_req_Reset.o
 	Object asm/wm_req_End.o
-	Object asm/wm_req_SetParentParam.o
+	Object lib/NitroSDK/wm/src/ARM7/req_SetParentParam.o
 	Object asm/wm_req_StartParent.o
 	Object asm/wm_req_EndParent.o
 	Object asm/wm_req_StartScan.o
 	Object asm/wm_req_EndScan.o
 	Object asm/wm_req_StartConnect.o
 	Object asm/wm_req_Disconnect.o
-	Object asm/wm_req_StartMP.o
-	Object asm/wm_req_SetMPData.o
+	Object lib/NitroSDK/wm/src/ARM7/req_StartMP.o
+	Object lib/NitroSDK/wm/src/ARM7/req_SetMPData.o
 	Object asm/wm_req_EndMP.o
-	Object asm/wm_req_StartDCF.o
-	Object asm/wm_req_SetDCFData.o
-	Object asm/wm_req_EndDCF.o
-	Object asm/wm_req_SetWEPKey.o
-	Object asm/wm_req_SetGameInfo.o
+	Object lib/NitroSDK/wm/src/ARM7/req_StartDCF.o
+	Object lib/NitroSDK/wm/src/ARM7/req_SetDCFData.o
+	Object lib/NitroSDK/wm/src/ARM7/req_EndDCF.o
+	Object lib/NitroSDK/wm/src/ARM7/req_SetWEPKey.o
+	Object lib/NitroSDK/wm/src/ARM7/req_SetGameInfo.o
 	Object lib/NitroSDK/wm/src/ARM7/req_SetBeaconTxRxInd.o
 	Object lib/NitroSDK/wm/src/ARM7/req_StartTestMode.o
 	Object lib/NitroSDK/wm/src/ARM7/req_StopTestMode.o
@@ -119,20 +120,20 @@ Autoload MAIN
 	Object asm/wm_req_MeasureChannel.o
 	Object asm/wm_req_InitWirelessCounter.o
 	Object asm/wm_req_GetWirelessCounter.o
-	Object asm/wm_wmsp_valarm.o
-	Object asm/wm_valarm_SetMPData.o
-	Object asm/wm_wmsp_port.o
-	Object asm/wm_req_SetEntry.o
+	Object lib/NitroSDK/wm/src/ARM7/wmsp_valarm.o (.text)
+	Object lib/NitroSDK/wm/src/ARM7/valarm_SetMPData.o
+	Object lib/NitroSDK/wm/src/ARM7/wmsp_port.o
+	Object lib/NitroSDK/wm/src/ARM7/req_SetEntry.o
 	Object lib/NitroSDK/wm/src/ARM7/req_AutoDeAuth.o
-	Object asm/wm_req_Enable.o
-	Object asm/wm_req_Disable.o
+	Object lib/NitroSDK/wm/src/ARM7/req_Enable.o
+	Object lib/NitroSDK/wm/src/ARM7/req_Disable.o
 	Object asm/wm_req_PowerOn.o
 	Object asm/wm_req_PowerOff.o
 	Object asm/wm_req_SetMPParameter.o
 	Object asm/main_frag_WMSP_SetMPParameterCore.o
 	Object lib/NitroSDK/wm/src/ARM7/req_SetBeaconPeriod.o
 	Object lib/NitroSDK/wm/src/ARM7/req_AutoDisconnect.o
-	Object asm/wm_req_SetPowerSaveMode.o
+	Object lib/NitroSDK/wm/src/ARM7/req_SetPowerSaveMode.o
 	Object lib/NitroSDK/wm/src/ARM7/req_StartTestRxMode.o
 	Object lib/NitroSDK/wm/src/ARM7/req_StopTestRxMode.o
 	Object asm/wl_WlSys.o
@@ -154,6 +155,6 @@ Autoload MAIN
 	Object asm/spi_nvram.o
 	Object asm/spi_nvram_instruction.o
 	Object asm/rtc_control.o
-	Object asm/rtc_instruction.o
+	Object lib/NitroSDK/rtc/src/ARM7/instruction.o
 	Object asm/rtc_gpio.o
 }

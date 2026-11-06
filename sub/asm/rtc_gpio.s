@@ -576,8 +576,8 @@ _027F7870:
 	.byte 0x08, 0x00, 0x00, 0x00
 
 	.bss
-	.global _027F7878
-_027F7878:
+	.global wmspW
+wmspW:
 	.space 0x20
 	.global _027F7898
 _027F7898:

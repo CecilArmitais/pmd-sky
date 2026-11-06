@@ -54,7 +54,7 @@ _03804FB8:
 	mov r0, #0x8000
 	ldrh r7, [r1]
 	mov r8, #1
-	bl sub_037FE5A8
+	bl EXIi_SelectRcnt
 	mov r0, #0x40
 	mov r1, #0
 	bl EXIi_SetBitRcnt0L

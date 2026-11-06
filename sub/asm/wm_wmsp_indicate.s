@@ -8,7 +8,7 @@ WMSP_IndicateThread: ; 0x027E0898
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x20
 _027E08A0:
-	ldr r0, _027E16F0 ; =_027F7878
+	ldr r0, _027E16F0 ; =wmspW
 	add r1, sp, #0x1c
 	add r0, r0, #0x28
 	mov r2, #1
@@ -974,7 +974,7 @@ _027E16D4:
 	bl OS_RestoreInterrupts
 	b _027E19CC
 	.align 2, 0
-_027E16F0: .word _027F7878
+_027E16F0: .word wmspW
 _027E16F4: .word _027F8878
 _027E16F8: .word 0x00000182
 _027E16FC: .word _027F7900
@@ -1174,7 +1174,7 @@ _027E19CC:
 	bl WmspFreeBufOfWL
 	b _027E08A0
 _027E19D8:
-	ldr r0, _027E16F0 ; =_027F7878
+	ldr r0, _027E16F0 ; =wmspW
 	mov r1, sb
 	add r0, r0, #0x58
 	mov r2, #1
@@ -1273,7 +1273,7 @@ WmspKickMPParent: ; 0x027E1AE8
 	mov r5, r0
 	bl WMSP_GetInternalRequestBuf
 	movs r1, r0
-	ldr r4, _027E1B64 ; =_027F7878
+	ldr r4, _027E1B64 ; =wmspW
 	moveq r0, #0
 	beq _027E1B1C
 	mov r0, #0x2b
@@ -1303,7 +1303,7 @@ _027E1B5C:
 	ldmia sp!, {r3, r4, r5, lr}
 	bx lr
 	.align 2, 0
-_027E1B64: .word _027F7878
+_027E1B64: .word wmspW
 	arm_func_end WmspKickMPParent
 
 	arm_func_start WmspMaMultiPollAckAlarmCallback
@@ -1313,7 +1313,7 @@ WmspMaMultiPollAckAlarmCallback: ; 0x027E1B68
 	mov r2, #0x40
 	ldr r0, [r1, #0x544]
 	ldr r1, [r1, #0x548]
-	ldr r5, _027E1BF4 ; =_027F7878
+	ldr r5, _027E1BF4 ; =wmspW
 	bl OS_AllocFromHeap
 	mov r4, r0
 	ldr r1, _027E1BF8 ; =0x00000185
@@ -1345,7 +1345,7 @@ _027E1BE8:
 	bx lr
 	.align 2, 0
 _027E1BF0: .word _027F8878
-_027E1BF4: .word _027F7878
+_027E1BF4: .word wmspW
 _027E1BF8: .word 0x00000185
 _027E1BFC: .word _027F78A0
 	arm_func_end WmspMaMultiPollAckAlarmCallback
@@ -1368,7 +1368,7 @@ WmspKickMPChild: ; 0x027E1C0C
 	mov r2, #0
 	strh r2, [r0, #0x5e]
 	strh r2, [r0, #0x60]
-	ldr r4, _027E1C98 ; =_027F7878
+	ldr r4, _027E1C98 ; =wmspW
 	strh r2, [r0, #0x88]
 	beq _027E1C4C
 	mov r3, #0x2c
@@ -1398,7 +1398,7 @@ _027E1C8C:
 	bx lr
 	.align 2, 0
 _027E1C94: .word _027F8878
-_027E1C98: .word _027F7878
+_027E1C98: .word wmspW
 	arm_func_end WmspKickMPChild
 
 	arm_func_start WMSP_InitAlarm

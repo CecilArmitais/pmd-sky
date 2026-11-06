@@ -469,7 +469,6 @@
 .public _0380B364
 .public _0380B408
 .public _0380B434
-.public _0380B460
 .public _s32_div_f
 .public _u32_div_f
 .public _u32_div_not_0_f
@@ -495,7 +494,7 @@
 .public OS_SpinWait
 .public sub_037FDE70
 .public PXI_Init
-.public sub_037FE5A8
+.public EXIi_SelectRcnt
 .public sub_037FE69C
 .public sub_037FE754
 .public sub_037FE7B0

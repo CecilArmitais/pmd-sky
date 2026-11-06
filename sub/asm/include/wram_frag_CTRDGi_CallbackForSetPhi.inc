@@ -462,7 +462,6 @@
 .public _0380B364
 .public _0380B408
 .public _0380B434
-.public _0380B460
 .public sub_027EB830
 .public sub_037F846C
 .public sub_037F8478
@@ -483,7 +482,7 @@
 .public OS_CreateAlarm
 .public sub_037FD798
 .public sub_037FDE70
-.public sub_037FE5A8
+.public EXIi_SelectRcnt
 .public sub_037FE69C
 .public sub_037FE754
 .public sub_037FE7B0

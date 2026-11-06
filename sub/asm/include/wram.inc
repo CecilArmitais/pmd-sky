@@ -482,7 +482,7 @@
 .public MIi_CpuClear32
 .public MIi_CpuCopy32
 .public PXI_Init
-.public sub_037FE5A8
+.public EXIi_SelectRcnt
 .public sub_037FE69C
 .public sub_037FE754
 .public sub_037FE7B0

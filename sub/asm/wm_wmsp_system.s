@@ -13,7 +13,7 @@ WM_sp_init: ; 0x027E0000
 	mov r5, r0
 	str r1, [r3, #0x540]
 	ldr r1, [r5, #0x24]
-	ldr r0, _027E0190 ; =_027F7878
+	ldr r0, _027E0190 ; =wmspW
 	str r1, [r3, #0x544]
 	ldr r2, [r5, #0x28]
 	ldr r1, _027E0194 ; =_027F7898
@@ -35,7 +35,7 @@ WM_sp_init: ; 0x027E0000
 	ldr r1, _027E01AC ; =_027F7920
 	mov r2, #0x20
 	bl OS_InitMessageQueue
-	ldr r1, _027E0190 ; =_027F7878
+	ldr r1, _027E0190 ; =wmspW
 	ldr r0, _027E0198 ; =_027F78A0
 	str r1, [r5, #0x10]
 	str r0, [r5, #0x14]
@@ -77,7 +77,7 @@ WM_sp_init: ; 0x027E0000
 	ldr r0, _027E01BC ; =_0380B2C0
 	bl OS_WakeupThreadDirect
 	mov r3, #0
-	ldr r1, _027E0190 ; =_027F7878
+	ldr r1, _027E0190 ; =wmspW
 	mov r2, r3
 _027E0128:
 	add r0, r1, r3
@@ -108,7 +108,7 @@ _027E0158:
 	bx lr
 	.align 2, 0
 _027E018C: .word _027F8878
-_027E0190: .word _027F7878
+_027E0190: .word wmspW
 _027E0194: .word _027F7898
 _027E0198: .word _027F78A0
 _027E019C: .word _027F78C0
@@ -129,7 +129,7 @@ _027E01C8: .word WmspPxiCallback
 WMSP_WlRequest: ; 0x027E01CC
 	stmdb sp!, {r3, lr}
 	mov r1, r0
-	ldr r0, _027E023C ; =_027F7878
+	ldr r0, _027E023C ; =wmspW
 	mov r2, #1
 	bl OS_SendMessage
 	ldr r0, _027E0240 ; =_027F78D0
@@ -157,7 +157,7 @@ _027E0230:
 	ldmia sp!, {r3, lr}
 	bx lr
 	.align 2, 0
-_027E023C: .word _027F7878
+_027E023C: .word wmspW
 _027E0240: .word _027F78D0
 	arm_func_end WMSP_WlRequest
 
@@ -396,7 +396,7 @@ _027E0560: .word 0x027FFF98
 
 	arm_func_start WMSP_FillRssiIntoList
 WMSP_FillRssiIntoList: ; 0x027E0564
-	ldr r2, _027E0594 ; =_027F7878
+	ldr r2, _027E0594 ; =wmspW
 	mov r3, #0
 _027E056C:
 	add r1, r2, r3
@@ -410,13 +410,13 @@ _027E056C:
 	str r1, [r0, #0x574]
 	bx lr
 	.align 2, 0
-_027E0594: .word _027F7878
+_027E0594: .word wmspW
 _027E0598: .word _027F8878
 	arm_func_end WMSP_FillRssiIntoList
 
 	arm_func_start WMSP_GetAverageLinkLevel
 WMSP_GetAverageLinkLevel: ; 0x027E059C
-	ldr r1, _027E05D0 ; =_027F7878
+	ldr r1, _027E05D0 ; =wmspW
 	mov r3, #0
 	mov r2, r3
 _027E05A8:
@@ -431,7 +431,7 @@ _027E05A8:
 	mov r0, r3, lsr #5
 	bx ip
 	.align 2, 0
-_027E05D0: .word _027F7878
+_027E05D0: .word wmspW
 _027E05D4: .word WMSP_GetLinkLevel
 	arm_func_end WMSP_GetAverageLinkLevel
 

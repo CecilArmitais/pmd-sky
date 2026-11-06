@@ -16,8 +16,8 @@ EXIi_SetBitRcnt0L: ; 0x037FE588
 _037FE5A4: .word 0x04000134
 	arm_func_end EXIi_SetBitRcnt0L
 
-	arm_func_start sub_037FE5A8
-sub_037FE5A8: ; 0x037FE5A8
+	arm_func_start EXIi_SelectRcnt
+EXIi_SelectRcnt: ; 0x037FE5A8
 	ldr ip, _037FE5BC ; =EXIi_SetBitRcnt0L
 	mov r0, r0, lsl #0x10
 	mov r1, r0, lsr #0x10
@@ -25,4 +25,4 @@ sub_037FE5A8: ; 0x037FE5A8
 	bx ip
 	.align 2, 0
 _037FE5BC: .word EXIi_SetBitRcnt0L
-	arm_func_end sub_037FE5A8
+	arm_func_end EXIi_SelectRcnt

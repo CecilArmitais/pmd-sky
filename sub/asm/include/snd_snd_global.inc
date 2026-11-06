@@ -477,7 +477,7 @@
 .public sub_037FD798
 .public OS_SpinWait
 .public sub_037FDE70
-.public sub_037FE5A8
+.public EXIi_SelectRcnt
 .public sub_037FEDCC
 .public sub_037FEE4C
 .public sub_037FEFB4

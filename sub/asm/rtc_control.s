@@ -134,7 +134,7 @@ _027F5E58:
 	ldr r0, _027F5F14 ; =_027F8E5C
 	bl OS_WakeupThreadDirect
 	mov r0, #0x8000
-	bl sub_037FE5A8
+	bl EXIi_SelectRcnt
 	mov r0, #0x40
 	mov r1, #0
 	bl EXIi_SetBitRcnt0L

@@ -288,9 +288,6 @@
 .public RestoreTxFrame
 .public RtcAlarmIntr
 .public RtcBCD2HEX
-.public RtcChangeAlarmFormat12to24
-.public RtcChangeAlarmFormat24to12
-.public RtcGpioTransfer
 .public RtcPxiCallback
 .public RtcReturnResult
 .public RtcThread
@@ -513,10 +510,6 @@
 .public WlIntrTxBeaconTask
 .public WlIntrTxEndTask
 .public WlessLibReboot
-.public WmspChildAdjustVSync1
-.public WmspChildAdjustVSync2
-.public WmspChildVAlarmMP
-.public WmspError
 .public WmspError_EndMP__dup
 .public WmspError_EndParent__dup
 .public WmspError_EndScan__dup
@@ -526,16 +519,12 @@
 .public WmspError_StartParent__dup
 .public WmspError_StartScan__dup
 .public WmspFreeBufOfWL
-.public WmspFromVAlarmToWmspThread
-.public WmspGetTmptt
 .public WmspIndError
 .public WmspKickMPChild
 .public WmspKickMPParent
 .public WmspMPChildIntervalAlarmCallback
 .public WmspMPParentIntervalAlarmCallback
 .public WmspMaMultiPollAckAlarmCallback
-.public WmspParentAdjustVSync
-.public WmspParentVAlarmMP
 .public WmspPxiCallback
 .public _027F7184
 .public _027F723C

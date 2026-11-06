@@ -8,7 +8,7 @@ WMSP_RequestThread: ; 0x027E1CC0
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r0, _027E1D58 ; =_027F8878
 	mov r6, #1
-	ldr r8, _027E1D5C ; =_027F7878
+	ldr r8, _027E1D5C ; =wmspW
 	ldr sb, [r0, #0x550]
 	ldr r5, _027E1D60 ; =_027F7184
 	add r7, sp, #0
@@ -50,7 +50,7 @@ _027E1D50:
 	bx lr
 	.align 2, 0
 _027E1D58: .word _027F8878
-_027E1D5C: .word _027F7878
+_027E1D5C: .word wmspW
 _027E1D60: .word _027F7184
 	arm_func_end WMSP_RequestThread
 

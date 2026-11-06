@@ -42,7 +42,25 @@ LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/wm/src/ARM7/req_StopTestRxMode.c \
 	../lib/NitroSDK/snd/src/snd_alarm.c \
 	../lib/NitroSDK/snd/src/snd_bank.c \
-	../lib/NitroSDK/snd/src/snd_work.c
+	../lib/NitroSDK/snd/src/snd_work.c \
+	../lib/NitroSDK/wm/src/ARM7/req_Disable.c \
+	../lib/NitroSDK/wm/src/ARM7/req_Enable.c \
+	../lib/NitroSDK/wm/src/ARM7/req_EndDCF.c \
+	../lib/NitroSDK/wm/src/ARM7/req_Initialize.c \
+	../lib/NitroSDK/wm/src/ARM7/req_SetDCFData.c \
+	../lib/NitroSDK/wm/src/ARM7/req_SetEntry.c \
+	../lib/NitroSDK/wm/src/ARM7/req_SetGameInfo.c \
+	../lib/NitroSDK/wm/src/ARM7/req_SetMPData.c \
+	../lib/NitroSDK/wm/src/ARM7/req_SetParentParam.c \
+	../lib/NitroSDK/wm/src/ARM7/req_SetPowerSaveMode.c \
+	../lib/NitroSDK/wm/src/ARM7/req_SetWEPKey.c \
+	../lib/NitroSDK/wm/src/ARM7/req_StartDCF.c \
+	../lib/NitroSDK/wm/src/ARM7/req_StartMP.c \
+	../lib/NitroSDK/wm/src/ARM7/valarm_SetMPData.c \
+	../lib/NitroSDK/wm/src/ARM7/wmsp_valarm.c \
+	../lib/NitroSDK/wm/src/ARM7/wmsp_port.c \
+	../lib/NitroSDK/rtc/src/ARM7/instruction.c \
+	../lib/NitroSDK/snd/src/ARM7/snd_capture.c
 MWCFLAGS_C_EXTRA := -DSDK_TS -DSDK_CODE_ARM -DSDK_FINALROM -DSDK_CW -DSDK_CW_FORCE_EXPORT_SUPPORT -DNNS_FINALROM -DSDK_WIRELESS_IN_VRAM -DSDK_NOINIT -fp soft -sym on
 
 include ../common.mk

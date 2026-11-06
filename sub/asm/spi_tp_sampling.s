@@ -7,7 +7,7 @@
 TPi_DetectTouch: ; 0x038043A4
 	stmdb sp!, {r3, lr}
 	mov r0, #0x8000
-	bl sub_037FE5A8
+	bl EXIi_SelectRcnt
 	ldr r2, _03804480 ; =0x040001C0
 _038043B4:
 	ldrh r0, [r2]

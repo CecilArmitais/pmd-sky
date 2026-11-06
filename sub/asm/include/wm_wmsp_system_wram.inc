@@ -133,8 +133,6 @@
 .public OS_InitTick
 .public OS_InitVAlarm
 .public OS_IrqDummy
-.public OS_IrqHandler
-.public OS_IrqHandler_ThreadSwitch
 .public OS_IsResetOccurred
 .public OS_IsTickAvailable
 .public OS_LockCartridge

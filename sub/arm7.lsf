@@ -17,7 +17,7 @@ Autoload WRAM
 	Object asm/wl_TxCtrl_wram.o
 	Object asm/wl_RxCtrl_wram.o
 	Object asm/wl_WaitLoop.o
-	Object asm/os_os_irqHandler.o
+	Object lib/NitroSDK/os/src/os_irqHandler.o
 	Object asm/os_os_irqTable.o
 	Object asm/os_os_interrupt.o
 	Object asm/os_os_spinLock.o

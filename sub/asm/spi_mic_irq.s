@@ -5,7 +5,7 @@
 
 	arm_func_start MIC_SetIrqFunction
 MIC_SetIrqFunction: ; 0x03805D98
-	ldr r2, _03805DBC ; =_038074F4
+	ldr r2, _03805DBC ; =OS_IRQTable
 	mov r3, #0
 _03805DA0:
 	tst r0, #1
@@ -16,7 +16,7 @@ _03805DA0:
 	blt _03805DA0
 	bx lr
 	.align 2, 0
-_03805DBC: .word _038074F4
+_03805DBC: .word OS_IRQTable
 	arm_func_end MIC_SetIrqFunction
 
 	arm_func_start MIC_EnableMultipleInterrupt

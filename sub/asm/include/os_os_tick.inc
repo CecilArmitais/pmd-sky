@@ -127,8 +127,6 @@
 .public OS_InitThread
 .public OS_InitVAlarm
 .public OS_IrqDummy
-.public OS_IrqHandler
-.public OS_IrqHandler_ThreadSwitch
 .public OS_IsResetOccurred
 .public OS_LockCartridge
 .public OS_ReleaseLockID
@@ -391,14 +389,13 @@
 .public _0380720C
 .public _03807210
 .public _038074E0
-.public _038074F4
+.public OS_IRQTable
 .public _03807558
 .public _0380755C
 .public _03807560
 .public _03807564
 .public _0380756C
 .public _03807570
-.public _03807608
 .public _03807610
 .public _03807614
 .public _03807618

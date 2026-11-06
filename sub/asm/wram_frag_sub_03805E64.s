@@ -79,7 +79,7 @@ _03805F38:
 	bne _03805F40
 	b _03805F44
 _03805F40:
-	ldr r3, _03806090 ; =_038074F4
+	ldr r3, _03806090 ; =OS_IRQTable
 _03805F44:
 	bne _03805F4C
 	b _03805F50
@@ -100,7 +100,7 @@ _03805F6C:
 	str r0, [ip, #0x214]
 	add r0, r1, r3, lsl #3
 	ldr r2, [r0, #4]
-	ldr r3, _03806090 ; =_038074F4
+	ldr r3, _03806090 ; =OS_IRQTable
 	ldr r0, [r3, r2, lsl #2]
 	ldr r2, _03806084 ; =OSi_ThreadInfo
 	ldrh r3, [r2, #2]
@@ -194,6 +194,6 @@ _03806080: .word 0x01DF3FFF
 _03806084: .word OSi_ThreadInfo
 _03806088: .word _0380B24C
 _0380608C: .word _03807210
-_03806090: .word _038074F4
+_03806090: .word OS_IRQTable
 	arm_func_end sub_03805FD0
 _03806094: .word OS_IrqHandler_ThreadSwitch

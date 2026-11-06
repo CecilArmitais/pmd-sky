@@ -5,7 +5,7 @@
 
 	arm_func_start OS_InitIrqTable
 OS_InitIrqTable: ; 0x037FB798
-	ldr r0, _037FB7B4 ; =_03807608
+	ldr r0, _037FB7B4 ; =OSi_IrqThreadQueue
 	mov r2, #0
 	str r2, [r0, #4]
 	ldr r1, _037FB7B8 ; =0x027FFC3C
@@ -13,14 +13,14 @@ OS_InitIrqTable: ; 0x037FB798
 	str r2, [r1]
 	bx lr
 	.align 2, 0
-_037FB7B4: .word _03807608
+_037FB7B4: .word OSi_IrqThreadQueue
 _037FB7B8: .word 0x027FFC3C
 	arm_func_end OS_InitIrqTable
 
 	arm_func_start OS_SetIrqFunction
 OS_SetIrqFunction: ; 0x037FB7BC
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
-	ldr r4, _037FB84C ; =_038074F4
+	ldr r4, _037FB84C ; =OS_IRQTable
 	mov sb, #0
 	mov r2, #0xc
 	ldr r5, _037FB850 ; =_03807670
@@ -61,7 +61,7 @@ _037FB834:
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
 	bx lr
 	.align 2, 0
-_037FB84C: .word _038074F4
+_037FB84C: .word OS_IRQTable
 _037FB850: .word _03807670
 _037FB854: .word _03807610
 	arm_func_end OS_SetIrqFunction

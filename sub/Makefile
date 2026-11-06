@@ -60,7 +60,20 @@ LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/wm/src/ARM7/wmsp_valarm.c \
 	../lib/NitroSDK/wm/src/ARM7/wmsp_port.c \
 	../lib/NitroSDK/rtc/src/ARM7/instruction.c \
-	../lib/NitroSDK/snd/src/ARM7/snd_capture.c
+	../lib/NitroSDK/snd/src/ARM7/snd_capture.c \
+	../lib/NitroSDK/wm/src/ARM7/wmsp_wl_control.c \
+	../lib/NitroSDK/exi/src/ARM7/gpio.c \
+	../lib/NitroSDK/wm/src/ARM7/req_Disconnect.c \
+	../lib/NitroSDK/wm/src/ARM7/req_End.c \
+	../lib/NitroSDK/wm/src/ARM7/req_PowerOff.c \
+	../lib/NitroSDK/wm/src/ARM7/req_PowerOn.c \
+	../lib/NitroSDK/wm/src/ARM7/req_GetWirelessCounter.c \
+	../lib/NitroSDK/wm/src/ARM7/req_InitWirelessCounter.c \
+	../lib/NitroSDK/wm/src/ARM7/req_EndMP.c \
+	../lib/NitroSDK/wm/src/ARM7/req_EndParent.c \
+	../lib/NitroSDK/wm/src/ARM7/req_EndScan.c \
+	../lib/NitroSDK/wm/src/ARM7/req_StartConnect.c \
+	../lib/NitroSDK/wm/src/ARM7/req_StartParent.c
 MWCFLAGS_C_EXTRA := -DSDK_TS -DSDK_CODE_ARM -DSDK_FINALROM -DSDK_CW -DSDK_CW_FORCE_EXPORT_SUPPORT -DNNS_FINALROM -DSDK_WIRELESS_IN_VRAM -DSDK_NOINIT -fp soft -sym on
 
 include ../common.mk

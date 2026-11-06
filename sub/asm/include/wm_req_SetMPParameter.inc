@@ -1,7 +1,6 @@
 #pragma once
 .public AddTask
 .public AllocateHeapBuf
-.public BBP_Read
 .public BBP_Write
 .public CAM_AddBcFrame
 .public CAM_AllocateAID
@@ -462,7 +461,6 @@
 .public WMSP_WlRequest
 .public WMSPi_CommonInit
 .public WMSPi_CommonWlIdle
-.public WMSPi_WL_NoArg
 .public WM_sp_init
 .public WSetActiveZoneTime
 .public WSetAids
@@ -519,16 +517,10 @@
 .public WlIntrTxBeaconTask
 .public WlIntrTxEndTask
 .public WlessLibReboot
-.public WmspError_EndMP__dup
-.public WmspError_EndParent__dup
-.public WmspError_EndScan__dup
 .public WmspError_MeasureChannel__dup
 .public WmspError_Reset__dup
-.public WmspError_StartConnect__dup
-.public WmspError_StartParent__dup
 .public WmspError_StartScan__dup
 .public WmspFreeBufOfWL
-.public WmspIndError
 .public WmspKickMPChild
 .public WmspKickMPParent
 .public WmspMPChildIntervalAlarmCallback

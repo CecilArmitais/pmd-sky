@@ -73,7 +73,7 @@ _027E35C4:
 	mov r0, #2
 	strh r0, [r7, #0xe6]
 	mov r0, r4
-	bl sub_027E2924
+	bl WMSP_WL_DevGetStationState
 	ldrh r1, [r0, #4]
 	cmp r1, #0
 	beq _027E35F0
@@ -91,7 +91,7 @@ _027E35F0:
 	cmp r0, #0
 	beq _027E3814
 	mov r0, r4
-	bl sub_027E28B0
+	bl WMSP_WL_DevClass1
 	ldrh r1, [r0, #4]
 	mov r2, #0
 	cmp r1, #0
@@ -355,7 +355,7 @@ _027E39B0:
 	mov r0, #2
 	strh r0, [r8, #0xe6]
 	add r0, sp, #0x70
-	bl sub_027E2924
+	bl WMSP_WL_DevGetStationState
 	ldrh r1, [r0, #4]
 	cmp r1, #0
 	beq _027E39DC
@@ -373,7 +373,7 @@ _027E39DC:
 	cmp r0, #0
 	beq _027E3D50
 	add r0, sp, #0x70
-	bl sub_027E28B0
+	bl WMSP_WL_DevClass1
 	ldrh r1, [r0, #4]
 	cmp r1, #0
 	beq _027E3A20

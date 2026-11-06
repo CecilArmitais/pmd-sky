@@ -91,7 +91,7 @@ _027E2BB8:
 	mov r2, #0x5a
 	bl MI_CpuFill8
 	add r0, sp, #0x10
-	bl sub_027E2924
+	bl WMSP_WL_DevGetStationState
 	ldrh r1, [r0, #4]
 	cmp r1, #0
 	beq _027E2BE8
@@ -101,7 +101,7 @@ _027E2BB8:
 _027E2BE8:
 	ldrh r4, [r0, #6]
 	add r0, sp, #0x10
-	bl sub_027E286C
+	bl WMSP_WL_ParamGetMode
 	ldrh r1, [r0, #4]
 	cmp r1, #0
 	beq _027E2C0C
@@ -200,7 +200,7 @@ _027E2D24:
 	b _027E2E50
 _027E2D48:
 	add r0, sp, #0x10
-	bl sub_027E2898
+	bl WMSP_WL_DevIdle
 	ldrh r1, [r0, #4]
 	cmp r1, #0
 	beq _027E2D68
@@ -250,7 +250,7 @@ _027E2DC0:
 	b _027E2E50
 _027E2DFC:
 	add r0, sp, #0x10
-	bl sub_027E2898
+	bl WMSP_WL_DevIdle
 	ldrh r1, [r0, #4]
 	cmp r1, #0
 	beq _027E2E1C

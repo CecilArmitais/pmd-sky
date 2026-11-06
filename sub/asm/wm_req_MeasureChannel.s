@@ -23,7 +23,7 @@ WMSP_MeasureChannel: ; 0x027E58B0
 	b _027E5A40
 _027E58F0:
 	mov r0, r4
-	bl sub_027E2924
+	bl WMSP_WL_DevGetStationState
 	ldrh r1, [r0, #4]
 	cmp r1, #0
 	beq _027E5910
@@ -42,7 +42,7 @@ _027E5910:
 	cmp r0, #0
 	beq _027E5A40
 	mov r0, r4
-	bl sub_027E28B0
+	bl WMSP_WL_DevClass1
 	ldrh r1, [r0, #4]
 	cmp r1, #0
 	beq _027E5958
@@ -94,7 +94,7 @@ _027E59E8:
 	and r4, r1, #0xff
 	mov r1, r1, lsl #8
 	mov r5, r1, lsr #0x10
-	bl sub_027E2898
+	bl WMSP_WL_DevIdle
 	ldrh r1, [r0, #4]
 	cmp r1, #0
 	beq _027E5A18

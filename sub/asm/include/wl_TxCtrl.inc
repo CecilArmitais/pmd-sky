@@ -481,13 +481,6 @@
 .public WmspPxiCallback
 .public _027F7184
 .public _027F723C
-.public _027F729C
-.public _027F72A0
-.public _027F72C0
-.public _027F72E0
-.public _027F7300
-.public _027F7350
-.public _027F73B4
 .public BC_ADRS
 .public MPKEY_ADRS
 .public NULL_ADRS
@@ -546,7 +539,7 @@
 .public WMSP_WL_DevGetStationState
 .public WMSP_GetRssi8
 .public WSetMacAdrs1
-.public sub_027EA99C
+.public TimeoutDummy
 .public WWaitus
 .public WlIntrRfWakeup
 .public CMD_ReservedReqCmd

@@ -98,7 +98,8 @@ LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/os/src/os_alarm.c \
 	../lib/NitroSDK/wl_arm7/src/Diag.c \
 	../lib/NitroSDK/wl_arm7/src/DevCmd.c \
-	../lib/NitroSDK/card/src/card_rom.c
+	../lib/NitroSDK/card/src/card_rom.c \
+	../lib/NitroSDK/wl_arm7/src/WlNic.c
 MWCFLAGS_C_EXTRA := -DSDK_TS -DSDK_CODE_ARM -DSDK_FINALROM -DSDK_CW -DSDK_CW_FORCE_EXPORT_SUPPORT -DNNS_FINALROM -DSDK_WIRELESS_IN_VRAM -DSDK_NOINIT -fp soft -sym on
 
 include ../common.mk

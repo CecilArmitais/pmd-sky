@@ -11,7 +11,9 @@ Autoload WRAM
 	Object asm/wl_TaskMan_wram.o
 	Object asm/wl_BufMan_wram.o
 	Object asm/wl_WlCmdIf_wram.o
-	Object asm/wl_WlNic_wram.o
+	Object OBJECT(WStart,WlNic.o) (.text)
+	Object OBJECT(WStop,WlNic.o) (.text)
+	Object OBJECT(WSetStaState,WlNic.o) (.text)
 	Object asm/wl_WlIntr_wram.o
 	Object lib/NitroSDK/wl_arm7/src/WlIntrTask.o
 	Object asm/wl_TxCtrl_wram.o
@@ -152,7 +154,7 @@ Autoload MAIN
 	Object lib/NitroSDK/wl_arm7/src/WlSys.o
 	Object asm/wl_TaskMan.o
 	Object asm/wl_BufMan.o
-	Object asm/wl_WlNic.o
+	Object lib/NitroSDK/wl_arm7/src/WlNic.o (.text)
 	Object lib/NitroSDK/wl_arm7/src/Diag.o (.text)
 	Object asm/wl_WlIntr.o
 	Object lib/NitroSDK/wl_arm7/src/CAM.o
@@ -172,6 +174,7 @@ Autoload MAIN
 	Object lib/NitroSDK/rtc/src/ARM7/gpio_1.o
 	Object lib/NitroSDK/wm/src/ARM7/wmsp_request.o (.rodata)
 	Object asm/main_rodata_027F723C.o
+	Object lib/NitroSDK/wl_arm7/src/WlNic.o (.rodata)
 	Object lib/NitroSDK/wl_arm7/src/Diag.o (.rodata)
 	Object asm/main_rodata_027F75C0.o
 	Object lib/NitroSDK/wl_arm7/src/DevCmd.o (.rodata)

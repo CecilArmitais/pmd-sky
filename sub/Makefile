@@ -12,7 +12,7 @@ LCF_TEMPLATE := ARM7-TS.lcf.template
 OPTFLAGS     := -O4,s
 GLB_DEFINES  := -DSDK_ARM7
 
-MWCCVER_NITROSDK := 2.0/sp2p3
+MWCCVER_NITROSDK := 2.0/sp1p2
 OPTFLAGS_SDK     := -O4,s
 LIB_SRC_PREFIX   := ../
 PRECOMPILE_SRC_NITROSDK := ../lib/include/pch/nitro_pch.pch

@@ -112,7 +112,7 @@ _027F22C0:
 	beq _027F23AC
 	add r0, r5, #0x28
 	add r1, r5, #0x34
-	bl sub_027EA0E0
+	bl WSetMacAdrs1
 	mov sb, #0
 	b _027F23AC
 _027F230C:
@@ -156,7 +156,7 @@ _027F2378:
 	beq _027F23AC
 	add r0, r5, #0x2e
 	add r1, r5, #0x34
-	bl sub_027EA0E0
+	bl WSetMacAdrs1
 	mov sb, #0
 _027F23AC:
 	cmp sb, #0
@@ -664,7 +664,7 @@ _027F2AD8:
 	ldr r0, [r5, #0x1c]
 	add r1, sl, #0x1e
 	add r0, r0, #8
-	bl sub_027EA0E0
+	bl WSetMacAdrs1
 	mov r2, #0x25
 	mov r0, #2
 	mov r1, #1
@@ -1271,7 +1271,7 @@ _027F333C:
 	add r0, r6, #4
 	strh r1, [r6, #0x2c]
 	add r1, r7, #0x24
-	bl sub_027EA0E0
+	bl WSetMacAdrs1
 	ldrh r0, [r7, #0x34]
 	strh r0, [r6, #0x32]
 	ldrh r0, [r7, #0x12]
@@ -1423,16 +1423,16 @@ _027F354C:
 	bl AddTask
 	b _027F35AC
 _027F35A0:
-	ldr r1, _027F35BC ; =_027F74B4
+	ldr r1, _027F35BC ; =NULL_ADRS
 	add r0, r6, #4
-	bl sub_027EA0E0
+	bl WSetMacAdrs1
 _027F35AC:
 	add sp, sp, #0x30
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	bx lr
 	.align 2, 0
 _027F35B8: .word 0x0380FFF4
-_027F35BC: .word _027F74B4
+_027F35BC: .word NULL_ADRS
 	arm_func_end RxProbeResFrame
 
 	arm_func_start RxAuthFrame
@@ -2435,7 +2435,7 @@ _027F437C:
 	bl MakePsPollFrame
 	add r0, r5, #0x82
 	add r1, r6, #0x2e
-	bl sub_027EA0E0
+	bl WSetMacAdrs1
 	add r0, r6, #0x2e
 	bl CAM_Search
 	strh r0, [r5, #0x88]
@@ -2501,7 +2501,7 @@ _027F4478:
 	bl MakePsPollFrame
 	add r0, r5, #0x82
 	add r1, r6, #0x2e
-	bl sub_027EA0E0
+	bl WSetMacAdrs1
 	add r0, r6, #0x2e
 	bl CAM_Search
 	strh r0, [r5, #0x88]
@@ -2597,25 +2597,25 @@ DefragTask: ; 0x027F45E8
 	tst r4, #0x100
 	beq _027F4660
 	add r1, r5, #0x34
-	bl sub_027EA0E0
+	bl WSetMacAdrs1
 	tst r4, #0x200
 	bne _027F4AC8
 	add r0, sp, #0xe
 	add r1, r5, #0x2e
-	bl sub_027EA0E0
+	bl WSetMacAdrs1
 	b _027F4688
 _027F4660:
 	add r1, r5, #0x28
-	bl sub_027EA0E0
+	bl WSetMacAdrs1
 	tst r4, #0x200
 	add r0, sp, #0xe
 	beq _027F4680
 	add r1, r5, #0x34
-	bl sub_027EA0E0
+	bl WSetMacAdrs1
 	b _027F4688
 _027F4680:
 	add r1, r5, #0x2e
-	bl sub_027EA0E0
+	bl WSetMacAdrs1
 _027F4688:
 	ldrh r0, [r5, #0x3a]
 	tst r4, #0x400

@@ -445,11 +445,11 @@
 .public _027F7300
 .public _027F7350
 .public _027F73B4
-.public _027F74A4
-.public _027F74AC
-.public _027F74B4
-.public _027F74BC
-.public _027F74C4
+.public BC_ADRS
+.public MPKEY_ADRS
+.public NULL_ADRS
+.public MP_ADRS
+.public RateBit2Element
 .public _027F74E4
 .public _027F74EA
 .public _027F751C

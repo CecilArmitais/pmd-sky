@@ -150,15 +150,15 @@ Autoload MAIN
 	Object asm/wl_WlNic.o
 	Object asm/wl_Diag.o
 	Object asm/wl_WlIntr.o
-	Object asm/wl_CAM.o
+	Object lib/NitroSDK/wl_arm7/src/CAM.o
 	Object asm/wl_WlCmdIf.o
-	Object asm/wl_MLME.o
-	Object asm/wl_ParamCmd.o
+	Object lib/NitroSDK/wl_arm7/src/MLME.o
+	Object lib/NitroSDK/wl_arm7/src/ParamCmd.o
 	Object asm/wl_DevCmd.o
-	Object asm/wl_MA.o
+	Object lib/NitroSDK/wl_arm7/src/MA.o
 	Object asm/wl_TxCtrl.o
 	Object asm/wl_RxCtrl.o
-	Object asm/wl_ApList.o
+	Object lib/NitroSDK/wl_arm7/src/ApList.o
 	Object lib/NitroSDK/wl_arm7/src/Flash.o
 	Object asm/spi_nvram.o
 	Object asm/spi_nvram_instruction.o

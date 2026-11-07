@@ -1443,7 +1443,7 @@ MakeBeaconFrame: ; 0x027F1204
 	mov r0, #0
 	add r2, r5, #8
 	strh r0, [r8, #0xe]
-	ldr r1, _027F1564 ; =_027F74A4
+	ldr r1, _027F1564 ; =BC_ADRS
 	add r0, r8, #0x10
 	mov r3, r2
 	bl WSetMacAdrs3
@@ -1654,7 +1654,7 @@ _027F1544:
 	bx lr
 	.align 2, 0
 _027F1560: .word 0x0380FFF4
-_027F1564: .word _027F74A4
+_027F1564: .word BC_ADRS
 _027F1568: .word 0x04808084
 _027F156C: .word 0x0380FFF0
 _027F1570: .word 0x0000B6B8
@@ -1864,7 +1864,7 @@ _027F1800:
 	ldrh r2, [r5, #0x70]
 	add r1, r5, #0x82
 	strh r2, [r4, #0x3e]
-	bl sub_027EA0E0
+	bl WSetMacAdrs1
 	add r0, r4, #0x46
 	bl SetSSIDElement
 	mov r5, r0
@@ -2517,7 +2517,7 @@ SetSupRateSet: ; 0x027F20D0
 	add r6, r2, #0x344
 	mov r7, #0
 	bl WL_WriteByte
-	ldr r4, _027F2170 ; =_027F74C4
+	ldr r4, _027F2170 ; =RateBit2Element
 	add r7, r7, #2
 	mov r8, #0
 	mov r5, #1
@@ -2554,5 +2554,5 @@ _027F2144:
 	bx lr
 	.align 2, 0
 _027F216C: .word 0x0380FFF4
-_027F2170: .word _027F74C4
+_027F2170: .word RateBit2Element
 	arm_func_end SetSupRateSet

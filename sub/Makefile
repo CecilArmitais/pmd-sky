@@ -89,7 +89,12 @@ LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/wm/src/ARM7/wmsp_request.c \
 	../lib/NitroSDK/wl_arm7/src/WlIntrTask.c \
 	../lib/NitroSDK/wl_arm7/src/Flash.c \
-	../lib/NitroSDK/wl_arm7/src/WlSys.c
+	../lib/NitroSDK/wl_arm7/src/WlSys.c \
+	../lib/NitroSDK/wl_arm7/src/ParamCmd.c \
+	../lib/NitroSDK/wl_arm7/src/ApList.c \
+	../lib/NitroSDK/wl_arm7/src/MLME.c \
+	../lib/NitroSDK/wl_arm7/src/CAM.c \
+	../lib/NitroSDK/wl_arm7/src/MA.c
 MWCFLAGS_C_EXTRA := -DSDK_TS -DSDK_CODE_ARM -DSDK_FINALROM -DSDK_CW -DSDK_CW_FORCE_EXPORT_SUPPORT -DNNS_FINALROM -DSDK_WIRELESS_IN_VRAM -DSDK_NOINIT -fp soft -sym on
 
 include ../common.mk

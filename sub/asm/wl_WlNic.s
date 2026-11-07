@@ -52,10 +52,10 @@ WSetMacAdrs: ; 0x027E8E5C
 	mov r1, r4
 	ldr r0, [r0]
 	add r0, r0, #0x324
-	bl sub_027EA0E0
+	bl WSetMacAdrs1
 	ldr r0, _027E8EB8 ; =0x04808018
 	mov r1, r4
-	bl sub_027EA0E0
+	bl WSetMacAdrs1
 	ldr r1, _027E8EB4 ; =0x0380FFF4
 	mov r0, #0
 	ldr r2, [r1]
@@ -611,10 +611,10 @@ WSetBssid: ; 0x027E956C
 	ldr r0, [r1]
 	mov r1, r4
 	add r0, r0, #0x3a8
-	bl sub_027EA0E0
+	bl WSetMacAdrs1
 	ldr r0, _027E95C8 ; =0x04808020
 	mov r1, r4
-	bl sub_027EA0E0
+	bl WSetMacAdrs1
 	ldrh r0, [r4]
 	ldr r1, _027E95CC ; =0x048080D0
 	tst r0, #1
@@ -1501,8 +1501,8 @@ _027EA0D4:
 _027EA0DC: .word 0x04808094
 	arm_func_end WClearKSID
 
-	arm_func_start sub_027EA0E0
-sub_027EA0E0: ; 0x027EA0E0
+	arm_func_start WSetMacAdrs1
+WSetMacAdrs1: ; 0x027EA0E0
 	ldrh r2, [r1]
 	strh r2, [r0]
 	ldrh r2, [r1, #2]
@@ -1510,7 +1510,7 @@ sub_027EA0E0: ; 0x027EA0E0
 	ldrh r1, [r1, #4]
 	strh r1, [r0, #4]
 	bx lr
-	arm_func_end sub_027EA0E0
+	arm_func_end WSetMacAdrs1
 
 	arm_func_start WSetMacAdrs2
 WSetMacAdrs2: ; 0x027EA0FC
@@ -2180,15 +2180,15 @@ sub_027EA99C: ; 0x027EA99C
 	bx lr
 	arm_func_end sub_027EA99C
 
-	arm_func_start sub_027EA9A8
-sub_027EA9A8: ; 0x027EA9A8
+	arm_func_start WWaitus
+WWaitus: ; 0x027EA9A8
 	ldr ip, _027EA9B4 ; =WaitLoop_Waitus
 	ldr r1, _027EA9B8 ; =sub_027EA99C
 	bx ip
 	.align 2, 0
 _027EA9B4: .word WaitLoop_Waitus
 _027EA9B8: .word sub_027EA99C
-	arm_func_end sub_027EA9A8
+	arm_func_end WWaitus
 
 	arm_func_start SetupPeriodicTimeOut
 SetupPeriodicTimeOut: ; 0x027EA9BC

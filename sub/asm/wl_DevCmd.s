@@ -271,7 +271,7 @@ DEV_TestSignalReqCmd: ; 0x027EF164
 	mov r0, #1
 	bl BBP_Write
 	ldr r0, _027EF490 ; =0x00001388
-	bl sub_027EA9A8
+	bl WWaitus
 _027EF240:
 	ldrh r0, [r5, #0x12]
 	cmp r0, #4
@@ -293,7 +293,7 @@ _027EF264:
 	mov r2, #0x8000
 	ldr r0, _027EF498 ; =0x000005DC
 	strh r2, [r1]
-	bl sub_027EA9A8
+	bl WWaitus
 	ldrh r1, [r5, #0x14]
 	mov r0, #2
 	strh r1, [r4, #0x16]
@@ -373,7 +373,7 @@ _027EF368:
 	mov r2, #0x8000
 	ldr r0, _027EF498 ; =0x000005DC
 	strh r2, [r1]
-	bl sub_027EA9A8
+	bl WWaitus
 	mov r2, #1
 	ldr r3, _027EF4B8 ; =0x04808012
 	mov r0, #2

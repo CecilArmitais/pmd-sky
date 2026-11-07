@@ -282,7 +282,6 @@
 .public ResetTxqPri
 .public RestoreTxFrame
 .public RtcAlarmIntr
-.public RtcBCD2HEX
 .public RtcPxiCallback
 .public RtcReturnResult
 .public RtcThread
@@ -568,7 +567,7 @@
 .public _s32_div_f
 .public _u32_div_f
 .public calc_NextCRC
-.public sub_027E1D64
+.public WmspRequestFuncDummy
 .public WMSP_WL_ParamGetMacAddress
 .public WMSP_WL_ParamGetEnableChannel
 .public WMSP_WL_ParamGetMode
@@ -580,7 +579,7 @@
 .public WMSP_WL_DevGetVersion
 .public WMSP_WL_DevGetWirelessCounter
 .public WMSP_WL_DevGetStationState
-.public sub_027E3830
+.public WMSP_GetRssi8
 .public sub_027EA0E0
 .public sub_027EA99C
 .public sub_027EA9A8
@@ -588,9 +587,9 @@
 .public sub_027EC67C
 .public sub_027F54E4
 .public sub_027F56BC
-.public sub_037FD390
+.public OS_IsAlarmAvailable
 .public OS_CreateAlarm
-.public sub_037FD798
-.public sub_037FDE70
+.public OS_IsVAlarmAvailable
+.public OS_Terminate
 .public EXIi_SelectRcnt
 .public sub_03806B80

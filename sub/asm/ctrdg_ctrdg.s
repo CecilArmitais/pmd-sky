@@ -25,10 +25,10 @@ _038060D0: .word _0380B25C
 
 	arm_func_start sub_038060D4
 sub_038060D4: ; 0x038060D4
-	ldr ip, _038060DC ; =sub_038037F8
+	ldr ip, _038060DC ; =SVC_CpuSet
 	bx ip
 	.align 2, 0
-_038060DC: .word sub_038037F8
+_038060DC: .word SVC_CpuSet
 	arm_func_end sub_038060D4
 
 	arm_func_start CTRDG_IsPulledOut

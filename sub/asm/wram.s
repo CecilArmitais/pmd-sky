@@ -252,7 +252,7 @@ _037F82C8:
 	bl OS_CreateHeap
 	movs r4, r0
 	bpl _037F8394
-	bl sub_037FDE70
+	bl OS_Terminate
 _037F8394:
 	mov r1, r4
 	mov r0, #8
@@ -262,7 +262,7 @@ _037F8394:
 	bl OS_CheckHeap
 	cmp r0, #0x2100
 	bhs _037F83B8
-	bl sub_037FDE70
+	bl OS_Terminate
 _037F83B8:
 	mov r0, #6
 	bl SND_Init
@@ -316,18 +316,18 @@ _037F8468: .word 0x04000004
 
 	arm_func_start sub_037F846C
 sub_037F846C: ; 0x037F846C
-	ldr ip, _037F8474 ; =sub_03803804
+	ldr ip, _037F8474 ; =SVC_GetCRC16
 	bx ip
 	.align 2, 0
-_037F8474: .word sub_03803804
+_037F8474: .word SVC_GetCRC16
 	arm_func_end sub_037F846C
 
 	arm_func_start sub_037F8478
 sub_037F8478: ; 0x037F8478
-	ldr ip, _037F8480 ; =sub_038037D2
+	ldr ip, _037F8480 ; =SVC_Halt
 	bx ip
 	.align 2, 0
-_037F8480: .word sub_038037D2
+_037F8480: .word SVC_Halt
 	arm_func_end sub_037F8478
 
 	arm_func_start GetRomValidLanguage

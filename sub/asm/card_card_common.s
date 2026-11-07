@@ -7,7 +7,7 @@
 CARDi_InitCommon: ; 0x03802624
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #8
-	ldr r4, _038026C8 ; =_03809060
+	ldr r4, _038026C8 ; =cardi_common
 	mov r2, #0
 	mvn r1, #2
 	str r1, [r4, #0xc]
@@ -47,7 +47,7 @@ CARDi_InitCommon: ; 0x03802624
 	ldmia sp!, {r4, lr}
 	bx lr
 	.align 2, 0
-_038026C8: .word _03809060
+_038026C8: .word cardi_common
 _038026CC: .word CARDi_TaskThread
 _038026D0: .word _03809660
 _038026D4: .word CARDi_OnFifoRecv
@@ -58,7 +58,7 @@ _038026DC: .word _03809040
 	arm_func_start CARD_SetThreadPriority
 CARD_SetThreadPriority: ; 0x038026E0
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
-	ldr r5, _0380271C ; =_03809060
+	ldr r5, _0380271C ; =cardi_common
 	mov r7, r0
 	bl OS_DisableInterrupts
 	ldr r6, [r5, #0xf0]
@@ -73,13 +73,13 @@ CARD_SetThreadPriority: ; 0x038026E0
 	ldmia sp!, {r3, r4, r5, r6, r7, lr}
 	bx lr
 	.align 2, 0
-_0380271C: .word _03809060
+_0380271C: .word cardi_common
 	arm_func_end CARD_SetThreadPriority
 
-	arm_func_start sub_03802720
-sub_03802720: ; 0x03802720
+	arm_func_start CARD_GetRomHeader
+CARD_GetRomHeader: ; 0x03802720
 	ldr r0, _03802728 ; =0x027FFA80
 	bx lr
 	.align 2, 0
 _03802728: .word 0x027FFA80
-	arm_func_end sub_03802720
+	arm_func_end CARD_GetRomHeader

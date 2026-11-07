@@ -440,7 +440,7 @@ _037FC250:
 	bl OSi_RescheduleThread
 	mov r0, r4
 	bl OS_RestoreInterrupts
-	bl sub_037FDE70
+	bl OS_Terminate
 	ldmia sp!, {r4, lr}
 	bx lr
 	.align 2, 0

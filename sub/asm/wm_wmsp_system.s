@@ -88,7 +88,7 @@ _027E0128:
 	blt _027E0128
 	ldr r0, _027E018C ; =_027F8878
 	str r2, [r0, #0x574]
-	bl sub_037FD798
+	bl OS_IsVAlarmAvailable
 	cmp r0, #0
 	bne _027E0158
 	bl OS_InitVAlarm
@@ -151,7 +151,7 @@ WMSP_WlRequest: ; 0x027E01CC
 	strh r1, [r0, #4]
 	bl WMSP_ReturnResult2Wm9
 	bl SND_BeginSleep
-	bl sub_037FDE70
+	bl OS_Terminate
 _027E0230:
 	ldr r0, [sp]
 	ldmia sp!, {r3, lr}

@@ -123,7 +123,7 @@ _03804EF0:
 	bl PMi_SetControl
 	b _03804F08
 _03804F04:
-	bl sub_037FDE70
+	bl OS_Terminate
 _03804F08:
 	ldr r0, _03804F18 ; =_0380756C
 	str r4, [r0]

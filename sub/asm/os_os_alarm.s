@@ -67,14 +67,14 @@ _037FD384:
 _037FD38C: .word _03807838
 	arm_func_end OS_InitAlarm
 
-	arm_func_start sub_037FD390
-sub_037FD390: ; 0x037FD390
+	arm_func_start OS_IsAlarmAvailable
+OS_IsAlarmAvailable: ; 0x037FD390
 	ldr r0, _037FD39C ; =_03807838
 	ldrh r0, [r0]
 	bx lr
 	.align 2, 0
 _037FD39C: .word _03807838
-	arm_func_end sub_037FD390
+	arm_func_end OS_IsAlarmAvailable
 
 	arm_func_start OS_CreateAlarm
 OS_CreateAlarm: ; 0x037FD3A0
@@ -181,7 +181,7 @@ OS_SetAlarm: ; 0x037FD4DC
 	cmp r0, #0
 	beq _037FD504
 _037FD500:
-	bl sub_037FDE70
+	bl OS_Terminate
 _037FD504:
 	bl OS_DisableInterrupts
 	mov r1, #0
@@ -216,7 +216,7 @@ OS_SetPeriodicAlarm: ; 0x037FD54C
 	cmp r0, #0
 	beq _037FD578
 _037FD574:
-	bl sub_037FDE70
+	bl OS_Terminate
 _037FD578:
 	bl OS_DisableInterrupts
 	str r6, [r4, #0x1c]

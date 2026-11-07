@@ -230,7 +230,7 @@ _037FF474:
 	ldrb r0, [r4, #9]
 	ldrb r1, [r4, #8]
 	mov r2, r0, lsl #1
-	ldr r0, _037FF754 ; =_03806FDC
+	ldr r0, _037FF754 ; =SNDi_DecibelSquareTable
 	ldrsh r2, [r0, r2]
 	ldrb r0, [r4, #5]
 	add r6, r6, r2
@@ -427,7 +427,7 @@ _037FF73C:
 	bx lr
 	.align 2, 0
 _037FF750: .word SNDi_Work
-_037FF754: .word _03806FDC
+_037FF754: .word SNDi_DecibelSquareTable
 _037FF758: .word 0xFFFFFD2D
 _037FF75C: .word 0x0000FFFC
 	arm_func_end SND_ExChannelMain
@@ -525,7 +525,7 @@ _037FF854:
 	b _037FF8C4
 _037FF87C:
 	ldrb r2, [r0, #0x1d]
-	ldr r1, _037FF8D0 ; =_03806FDC
+	ldr r1, _037FF8D0 ; =SNDi_DecibelSquareTable
 	mov r2, r2, lsl #1
 	ldrsh r3, [r1, r2]
 	ldr r2, [r0, #0x10]
@@ -548,7 +548,7 @@ _037FF8C4:
 	mov r0, r0, asr #7
 	bx lr
 	.align 2, 0
-_037FF8D0: .word _03806FDC
+_037FF8D0: .word SNDi_DecibelSquareTable
 	arm_func_end SND_UpdateExChannelEnvelope
 
 	arm_func_start SND_SetExChannelAttack

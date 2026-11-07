@@ -54,10 +54,10 @@ CARDi_CallbackForPulledOut: ; 0x03803544
 	bl WVR_Shutdown
 	mov r0, r4
 	bl OS_RestoreInterrupts
-	bl sub_037FDE70
+	bl OS_Terminate
 	b _038035A0
 _0380359C:
-	bl sub_037FDE70
+	bl OS_Terminate
 _038035A0:
 	ldmia sp!, {r4, lr}
 	bx lr
@@ -182,7 +182,7 @@ CARD_CheckPullOut_Polling: ; 0x038036BC
 	ldr r0, _038037A8 ; =_038098C0
 	mov r1, #1
 	str r1, [r0, #4]
-	bl sub_03802720
+	bl CARD_GetRomHeader
 	ldr r0, [r0, #0xc]
 	cmp r0, #0
 	bne _03803750

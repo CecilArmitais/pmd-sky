@@ -360,7 +360,7 @@ _03804864:
 	strh r1, [r0]
 	b _03804884
 _03804880:
-	bl sub_037FDE70
+	bl OS_Terminate
 _03804884:
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, lr}

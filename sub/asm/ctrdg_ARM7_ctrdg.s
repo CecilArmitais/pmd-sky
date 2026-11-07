@@ -164,7 +164,7 @@ CTRDGi_CallbackForInitModuleInfo: ; 0x0380659C
 	streq r1, [r0, #0x18]
 	streq r2, [r0, #0x28]
 	beq _038065C0
-	bl sub_037FDE70
+	bl OS_Terminate
 _038065C0:
 	ldmia sp!, {r3, lr}
 	bx lr
@@ -182,10 +182,10 @@ CTRDGi_CallbackForPulledOut: ; 0x038065CC
 	bl CTRDG_VibPulseEdgeUpdate
 	bl SND_BeginSleep
 	bl WVR_Shutdown
-	bl sub_037FDE70
+	bl OS_Terminate
 	b _038065F8
 _038065F4:
-	bl sub_037FDE70
+	bl OS_Terminate
 _038065F8:
 	ldmia sp!, {r3, lr}
 	bx lr

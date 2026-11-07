@@ -36,7 +36,7 @@ _03802FF8: .word 0x040001A1
 	arm_func_start CARDi_ReadEnd
 CARDi_ReadEnd: ; 0x03802FFC
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
-	ldr r4, _0380306C ; =_03809060
+	ldr r4, _0380306C ; =cardi_common
 	mov r1, #0
 	ldr r0, [r4]
 	str r1, [r0]
@@ -66,7 +66,7 @@ _03803064:
 	ldmia sp!, {r3, r4, r5, r6, r7, lr}
 	bx lr
 	.align 2, 0
-_0380306C: .word _03809060
+_0380306C: .word cardi_common
 	arm_func_end CARDi_ReadEnd
 
 	arm_func_start CARDi_GetRomFlag
@@ -116,7 +116,7 @@ _038030E0: .word 0x04100010
 	arm_func_start CARDi_ReadRomID
 CARDi_ReadRomID: ; 0x038030E4
 	stmdb sp!, {r4, lr}
-	ldr r0, _03803110 ; =_03809060
+	ldr r0, _03803110 ; =cardi_common
 	mov r1, #0
 	mov r2, r1
 	bl CARDi_WaitTask
@@ -127,7 +127,7 @@ CARDi_ReadRomID: ; 0x038030E4
 	ldmia sp!, {r4, lr}
 	bx lr
 	.align 2, 0
-_03803110: .word _03809060
+_03803110: .word cardi_common
 	arm_func_end CARDi_ReadRomID
 
 	arm_func_start CARDi_WaitTask
@@ -160,7 +160,7 @@ _03803138:
 	arm_func_start CARD_Init
 CARD_Init: ; 0x03803168
 	stmdb sp!, {r3, lr}
-	ldr ip, _038031C8 ; =_03809060
+	ldr ip, _038031C8 ; =cardi_common
 	ldr r0, [ip, #0xfc]
 	cmp r0, #0
 	bne _038031C0
@@ -185,7 +185,7 @@ _038031C0:
 	ldmia sp!, {r3, lr}
 	bx lr
 	.align 2, 0
-_038031C8: .word _03809060
+_038031C8: .word cardi_common
 _038031CC: .word _03809680
 _038031D0: .word sub_03803090
 	arm_func_end CARD_Init

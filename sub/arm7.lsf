@@ -19,6 +19,7 @@ Autoload WRAM
 	Object asm/wl_WaitLoop.o
 	Object lib/NitroSDK/os/src/os_irqHandler.o
 	Object asm/wm_wmsp_system_wram.o (.bss)
+	Object lib/NitroSDK/os/src/os_alloc.o (.bss)
 	Object asm/os_os_irqTable.o
 	Object asm/os_os_interrupt.o
 	Object asm/os_os_spinLock.o
@@ -28,12 +29,14 @@ Autoload WRAM
 	Object lib/NitroSDK/os/src/os_mutex.o
 	Object lib/NitroSDK/os/src/os_init.o
 	Object asm/os_os_arena.o
-	Object asm/os_os_alloc.o
+	Object lib/NitroSDK/os/src/os_alloc.o (.text)
 	Object lib/NitroSDK/os/src/os_timer.o
 	Object lib/NitroSDK/os/src/os_tick.o
 	Object asm/wram_bss_03807838.o
+	Object lib/NitroSDK/os/src/os_valarm.o (.bss)
+	Object asm/wram_bss_03807858.o
 	Object asm/os_os_alarm.o
-	Object asm/os_os_valarm.o
+	Object lib/NitroSDK/os/src/os_valarm.o (.text)
 	Object lib/NitroSDK/os/src/os_system.o
 	Object asm/os_os_reset.o
 	Object asm/os_os_terminate.o
@@ -42,26 +45,31 @@ Autoload WRAM
 	Object lib/NitroSDK/mi/src/mi_swap.o
 	Object lib/NitroSDK/pxi/src/pxi_init.o
 	Object lib/NitroSDK/pxi/src/pxi_fifo.o
-	Object asm/wram_bss_038078E0.o
+	Object lib/NitroSDK/pad/src/ARM7/pad_xyButton.o (.bss)
+	Object asm/wram_bss_03807910.o
+	Object lib/NitroSDK/snd/src/snd_main.o (.bss)
+	Object asm/wram_bss_03807E48.o
+	Object lib/NitroSDK/snd/src/ARM7/snd_seq.o (.bss)
 	Object lib/NitroSDK/exi/src/ARM7/gpio.o
-	Object asm/pad_pad_xyButton.o
-	Object asm/snd_snd_global.o
+	Object lib/NitroSDK/pad/src/ARM7/pad_xyButton.o (.text)
+	Object lib/NitroSDK/snd/src/ARM7/snd_global.o
 	Object asm/snd_snd_channel.o
 	Object asm/snd_snd_util.o
-	Object asm/snd_snd_main.o
+	Object lib/NitroSDK/snd/src/snd_main.o (.text)
 	Object lib/NitroSDK/snd/src/ARM7/snd_capture.o
 	Object asm/snd_snd_exchannel.o
-	Object asm/snd_snd_seq.o
+	Object lib/NitroSDK/snd/src/ARM7/snd_seq.o (.text)
 	Object lib/NitroSDK/snd/src/snd_bank.o
 	Object lib/NitroSDK/snd/src/snd_work.o
-	Object asm/wram_bss_03808FF0.o
+	Object lib/NitroSDK/snd/src/snd_command.o (.bss)
+	Object asm/wram_bss_03809030.o
 	Object lib/NitroSDK/snd/src/snd_alarm.o
-	Object asm/snd_snd_command.o
+	Object lib/NitroSDK/snd/src/snd_command.o (.text)
 	Object asm/wram_frag_sub_03802618.o
 	Object asm/card_card_common.o
 	Object asm/card_card_spi.o
 	Object asm/card_card_rom.o
-	Object asm/card_card_request.o
+	Object lib/NitroSDK/card/src/ARM7/card_request.o
 	Object asm/card_card_pullOut.o
 	Object asm/syscall_subpsyscall.o
 	Object lib/NitroSDK/math/src/math.o
@@ -96,12 +104,12 @@ Autoload MAIN
 	Object asm/wm_wmsp_request.o
 	Object lib/NitroSDK/wm/src/ARM7/wmsp_wl_control.o
 	Object lib/NitroSDK/wm/src/ARM7/req_Initialize.o
-	Object asm/wm_req_Reset.o
+	Object lib/NitroSDK/wm/src/ARM7/req_Reset.o
 	Object lib/NitroSDK/wm/src/ARM7/req_End.o
 	Object lib/NitroSDK/wm/src/ARM7/req_SetParentParam.o
 	Object lib/NitroSDK/wm/src/ARM7/req_StartParent.o
 	Object lib/NitroSDK/wm/src/ARM7/req_EndParent.o
-	Object asm/wm_req_StartScan.o
+	Object lib/NitroSDK/wm/src/ARM7/req_StartScan.o
 	Object lib/NitroSDK/wm/src/ARM7/req_EndScan.o
 	Object lib/NitroSDK/wm/src/ARM7/req_StartConnect.o
 	Object lib/NitroSDK/wm/src/ARM7/req_Disconnect.o
@@ -117,7 +125,7 @@ Autoload MAIN
 	Object lib/NitroSDK/wm/src/ARM7/req_StartTestMode.o
 	Object lib/NitroSDK/wm/src/ARM7/req_StopTestMode.o
 	Object asm/wm_req_SetLifeTime.o
-	Object asm/wm_req_MeasureChannel.o
+	Object lib/NitroSDK/wm/src/ARM7/req_MeasureChannel.o
 	Object lib/NitroSDK/wm/src/ARM7/req_InitWirelessCounter.o
 	Object lib/NitroSDK/wm/src/ARM7/req_GetWirelessCounter.o
 	Object lib/NitroSDK/wm/src/ARM7/wmsp_valarm.o (.text)
@@ -156,5 +164,7 @@ Autoload MAIN
 	Object asm/spi_nvram_instruction.o
 	Object asm/rtc_control.o
 	Object lib/NitroSDK/rtc/src/ARM7/instruction.o
-	Object asm/rtc_gpio.o
+	Object lib/NitroSDK/rtc/src/ARM7/gpio_1.o
+	Object asm/main_rodata_027F7184.o
+	Object asm/main_bss_027F7878.o
 }

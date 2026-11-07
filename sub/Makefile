@@ -73,7 +73,19 @@ LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/wm/src/ARM7/req_EndParent.c \
 	../lib/NitroSDK/wm/src/ARM7/req_EndScan.c \
 	../lib/NitroSDK/wm/src/ARM7/req_StartConnect.c \
-	../lib/NitroSDK/wm/src/ARM7/req_StartParent.c
+	../lib/NitroSDK/wm/src/ARM7/req_StartParent.c \
+	../lib/NitroSDK/rtc/src/ARM7/gpio_1.c \
+	../lib/NitroSDK/card/src/ARM7/card_request.c \
+	../lib/NitroSDK/wm/src/ARM7/req_MeasureChannel.c \
+	../lib/NitroSDK/wm/src/ARM7/req_Reset.c \
+	../lib/NitroSDK/wm/src/ARM7/req_StartScan.c \
+	../lib/NitroSDK/os/src/os_alloc.c \
+	../lib/NitroSDK/pad/src/ARM7/pad_xyButton.c \
+	../lib/NitroSDK/snd/src/ARM7/snd_global.c \
+	../lib/NitroSDK/snd/src/ARM7/snd_seq.c \
+	../lib/NitroSDK/snd/src/snd_command.c \
+	../lib/NitroSDK/os/src/os_valarm.c \
+	../lib/NitroSDK/snd/src/snd_main.c
 MWCFLAGS_C_EXTRA := -DSDK_TS -DSDK_CODE_ARM -DSDK_FINALROM -DSDK_CW -DSDK_CW_FORCE_EXPORT_SUPPORT -DNNS_FINALROM -DSDK_WIRELESS_IN_VRAM -DSDK_NOINIT -fp soft -sym on
 
 include ../common.mk

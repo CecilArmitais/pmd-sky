@@ -91,10 +91,10 @@ _037FEDC8: .word 0x0000FFFF
 
 	arm_func_start sub_037FEDCC
 sub_037FEDCC: ; 0x037FEDCC
-	ldr ip, _037FEDD4 ; =sub_03803828
+	ldr ip, _037FEDD4 ; =SVC_GetPitchTable
 	bx ip
 	.align 2, 0
-_037FEDD4: .word sub_03803828
+_037FEDD4: .word SVC_GetPitchTable
 	arm_func_end sub_037FEDCC
 
 	arm_func_start SND_CalcChannelVolume
@@ -135,10 +135,10 @@ _037FEE48: .word 0xFFFFFD2D
 
 	arm_func_start sub_037FEE4C
 sub_037FEE4C: ; 0x037FEE4C
-	ldr ip, _037FEE54 ; =sub_0380382C
+	ldr ip, _037FEE54 ; =SVC_GetVolumeTable
 	bx ip
 	.align 2, 0
-_037FEE54: .word sub_0380382C
+_037FEE54: .word SVC_GetVolumeTable
 	arm_func_end sub_037FEE4C
 
 	arm_func_start SND_SinIdx

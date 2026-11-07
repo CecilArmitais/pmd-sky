@@ -2151,7 +2151,7 @@ InitializeAlarm: ; 0x027EA948
 	stmdb sp!, {r4, lr}
 	ldr r0, _027EA998 ; =0x0380FFF4
 	ldr r4, [r0]
-	bl sub_037FD390
+	bl OS_IsAlarmAvailable
 	cmp r0, #0
 	addeq r0, r4, #0x300
 	ldreqh r1, [r0, #0x3e]

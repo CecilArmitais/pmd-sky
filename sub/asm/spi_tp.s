@@ -20,7 +20,7 @@ _03803D74:
 	strh r2, [r0, r1]
 	cmp r3, #0x10
 	blt _03803D74
-	bl sub_037FD798
+	bl OS_IsVAlarmAvailable
 	cmp r0, #0
 	bne _03803D98
 	bl OS_InitVAlarm

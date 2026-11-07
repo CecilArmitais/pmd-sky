@@ -596,7 +596,6 @@
 .public Icon_TaskRenew
 .public InitAtermApcNetwork
 .public InitCharCanvas
-.public InitPlayer
 .public InitScrollBar
 .public InputWinButton
 .public Input_ReadKey

@@ -43,7 +43,7 @@ OSi_CommonCallback: ; 0x037FDDC4
 	moveq r1, #1
 	streqh r1, [r0, #2]
 	beq _037FDDEC
-	bl sub_037FDE70
+	bl OS_Terminate
 _037FDDEC:
 	ldmia sp!, {r3, lr}
 	bx lr

@@ -43,7 +43,7 @@ _038027A0:
 	moveq r0, #1
 	movne r0, #0
 	cmp r0, #0
-	ldreq r0, _038027CC ; =_03809060
+	ldreq r0, _038027CC ; =cardi_common
 	moveq r1, #4
 	ldreq r0, [r0]
 	streq r1, [r0]
@@ -51,7 +51,7 @@ _038027C4:
 	ldmia sp!, {r4, r5, r6, r7, r8, lr}
 	bx lr
 	.align 2, 0
-_038027CC: .word _03809060
+_038027CC: .word cardi_common
 	arm_func_end CARDi_CommandEnd
 
 	arm_func_start CARDi_CommandReadStatus
@@ -86,7 +86,7 @@ CARDi_WaitPrevCommand: ; 0x03802824
 	mov r0, #0
 	mov r1, #0x32
 	bl CARDi_CommandEnd
-	ldr r0, _0380285C ; =_03809060
+	ldr r0, _0380285C ; =cardi_common
 	ldr r1, [r0]
 	ldr r0, [r1]
 	cmp r0, #4
@@ -97,7 +97,7 @@ CARDi_WaitPrevCommand: ; 0x03802824
 	ldmia sp!, {r3, lr}
 	bx lr
 	.align 2, 0
-_0380285C: .word _03809060
+_0380285C: .word cardi_common
 	arm_func_end CARDi_WaitPrevCommand
 
 	arm_func_start CARDi_CommArray
@@ -243,7 +243,7 @@ _03802A08: .word CARDi_CommWriteCore
 	arm_func_start CARDi_SendSpiAddressingCommand
 CARDi_SendSpiAddressingCommand: ; 0x03802A0C
 	stmdb sp!, {r3, lr}
-	ldr r2, _03802AA4 ; =_03809060
+	ldr r2, _03802AA4 ; =cardi_common
 	ldr r2, [r2]
 	ldr r2, [r2, #0x28]
 	cmp r2, #1
@@ -285,14 +285,14 @@ _03802A88:
 	ldmia sp!, {r3, lr}
 	bx lr
 	.align 2, 0
-_03802AA4: .word _03809060
+_03802AA4: .word cardi_common
 _03802AA8: .word CARDi_CommWriteCore
 	arm_func_end CARDi_SendSpiAddressingCommand
 
 	arm_func_start CARDi_InitStatusRegister
 CARDi_InitStatusRegister: ; 0x03802AAC
 	stmdb sp!, {r4, lr}
-	ldr r0, _03802AFC ; =_03809060
+	ldr r0, _03802AFC ; =cardi_common
 	ldr r0, [r0]
 	ldrb r4, [r0, #0x54]
 	cmp r4, #0xff
@@ -314,7 +314,7 @@ _03802AF4:
 	ldmia sp!, {r4, lr}
 	bx lr
 	.align 2, 0
-_03802AFC: .word _03809060
+_03802AFC: .word cardi_common
 _03802B00: .word _03809660
 	arm_func_end CARDi_InitStatusRegister
 
@@ -327,7 +327,7 @@ CARDi_ReadBackupCore: ; 0x03802B04
 	bl CARDi_WaitPrevCommand
 	cmp r0, #0
 	beq _03802B5C
-	ldr r0, _03802B64 ; =_03809060
+	ldr r0, _03802B64 ; =cardi_common
 	ldr r2, _03802B68 ; =_03809660
 	ldr r1, [r0]
 	mov r0, r6
@@ -346,7 +346,7 @@ _03802B5C:
 	ldmia sp!, {r4, r5, r6, lr}
 	bx lr
 	.align 2, 0
-_03802B64: .word _03809060
+_03802B64: .word cardi_common
 _03802B68: .word _03809660
 _03802B6C: .word CARDi_CommReadCore
 	arm_func_end CARDi_ReadBackupCore
@@ -360,7 +360,7 @@ CARDi_ProgramBackupCore: ; 0x03802B70
 	bl CARDi_WaitPrevCommand
 	cmp r0, #0
 	beq _03802C14
-	ldr r0, _03802C1C ; =_03809060
+	ldr r0, _03802C1C ; =cardi_common
 	ldr fp, _03802C20 ; =_03809660
 	ldr r5, [r0]
 	ldr r6, [r5, #0x24]
@@ -400,7 +400,7 @@ _03802C14:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	bx lr
 	.align 2, 0
-_03802C1C: .word _03809060
+_03802C1C: .word cardi_common
 _03802C20: .word _03809660
 _03802C24: .word CARDi_CommWriteCore
 	arm_func_end CARDi_ProgramBackupCore
@@ -414,7 +414,7 @@ CARDi_WriteBackupCore: ; 0x03802C28
 	bl CARDi_WaitPrevCommand
 	cmp r0, #0
 	beq _03802CCC
-	ldr r0, _03802CD4 ; =_03809060
+	ldr r0, _03802CD4 ; =cardi_common
 	ldr fp, _03802CD8 ; =_03809660
 	ldr r5, [r0]
 	ldr r6, [r5, #0x24]
@@ -454,7 +454,7 @@ _03802CCC:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	bx lr
 	.align 2, 0
-_03802CD4: .word _03809060
+_03802CD4: .word cardi_common
 _03802CD8: .word _03809660
 _03802CDC: .word CARDi_CommWriteCore
 	arm_func_end CARDi_WriteBackupCore
@@ -468,7 +468,7 @@ CARDi_VerifyBackupCore: ; 0x03802CE0
 	bl CARDi_WaitPrevCommand
 	cmp r0, #0
 	beq _03802D5C
-	ldr r0, _03802D64 ; =_03809060
+	ldr r0, _03802D64 ; =cardi_common
 	ldr r2, _03802D68 ; =_03809660
 	ldr r4, [r0]
 	mov r0, #1
@@ -496,7 +496,7 @@ _03802D5C:
 	ldmia sp!, {r3, r4, r5, r6, r7, lr}
 	bx lr
 	.align 2, 0
-_03802D64: .word _03809060
+_03802D64: .word cardi_common
 _03802D68: .word _03809660
 _03802D6C: .word CARDi_CommVerifyCore
 	arm_func_end CARDi_VerifyBackupCore
@@ -504,7 +504,7 @@ _03802D6C: .word CARDi_CommVerifyCore
 	arm_func_start CARDi_EraseBackupSectorCore
 CARDi_EraseBackupSectorCore: ; 0x03802D70
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
-	ldr r2, _03802E04 ; =_03809060
+	ldr r2, _03802E04 ; =cardi_common
 	mov r7, r0
 	ldr r4, [r2]
 	mov r6, r1
@@ -544,14 +544,14 @@ _03802DFC:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
 	bx lr
 	.align 2, 0
-_03802E04: .word _03809060
+_03802E04: .word cardi_common
 _03802E08: .word _03809660
 	arm_func_end CARDi_EraseBackupSectorCore
 
 	arm_func_start CARDi_EraseBackupSubSectorCore
 CARDi_EraseBackupSubSectorCore: ; 0x03802E0C
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
-	ldr r2, _03802EA0 ; =_03809060
+	ldr r2, _03802EA0 ; =cardi_common
 	mov r7, r0
 	ldr r4, [r2]
 	mov r6, r1
@@ -591,7 +591,7 @@ _03802E98:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
 	bx lr
 	.align 2, 0
-_03802EA0: .word _03809060
+_03802EA0: .word cardi_common
 _03802EA4: .word _03809660
 	arm_func_end CARDi_EraseBackupSubSectorCore
 
@@ -601,7 +601,7 @@ CARDi_EraseChipCore: ; 0x03802EA8
 	bl CARDi_WaitPrevCommand
 	cmp r0, #0
 	beq _03802EEC
-	ldr r0, _03802EF4 ; =_03809060
+	ldr r0, _03802EF4 ; =cardi_common
 	ldr r4, [r0]
 	bl CARDi_WriteEnable
 	ldr r1, _03802EF8 ; =_03809660
@@ -618,7 +618,7 @@ _03802EEC:
 	ldmia sp!, {r4, lr}
 	bx lr
 	.align 2, 0
-_03802EF4: .word _03809060
+_03802EF4: .word cardi_common
 _03802EF8: .word _03809660
 _03802EFC: .word _03807208
 _03802F00: .word CARDi_CommWriteCore
@@ -631,7 +631,7 @@ CARDi_SetWriteProtectCore: ; 0x03802F04
 	bl CARDi_WaitPrevCommand
 	cmp r0, #0
 	beq _03802F88
-	ldr r0, _03802F90 ; =_03809060
+	ldr r0, _03802F90 ; =cardi_common
 	strb r4, [sp, #1]
 	mov r1, #1
 	ldr sb, [r0]
@@ -664,7 +664,7 @@ _03802F88:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	bx lr
 	.align 2, 0
-_03802F90: .word _03809060
+_03802F90: .word cardi_common
 _03802F94: .word CARDi_CommWriteCore
 _03802F98: .word _03809660
 	arm_func_end CARDi_SetWriteProtectCore

@@ -16,7 +16,7 @@ Autoload WRAM
 	Object OBJECT(WSetStaState,WlNic.o) (.text)
 	Object asm/wl_WlIntr_wram.o
 	Object lib/NitroSDK/wl_arm7/src/WlIntrTask.o
-	Object asm/wl_TxCtrl_wram.o
+	Object OBJECT(InitTxCtrl,TxCtrl.o) (.text)
 	Object asm/wl_RxCtrl_wram.o
 	Object asm/wl_WaitLoop.o
 	Object lib/NitroSDK/os/src/os_irqHandler.o
@@ -163,7 +163,7 @@ Autoload MAIN
 	Object lib/NitroSDK/wl_arm7/src/ParamCmd.o
 	Object lib/NitroSDK/wl_arm7/src/DevCmd.o (.text)
 	Object lib/NitroSDK/wl_arm7/src/MA.o
-	Object asm/wl_TxCtrl.o
+	Object lib/NitroSDK/wl_arm7/src/TxCtrl.o (.text)
 	Object asm/wl_RxCtrl.o
 	Object lib/NitroSDK/wl_arm7/src/ApList.o
 	Object lib/NitroSDK/wl_arm7/src/Flash.o
@@ -178,6 +178,6 @@ Autoload MAIN
 	Object lib/NitroSDK/wl_arm7/src/Diag.o (.rodata)
 	Object asm/main_rodata_027F75C0.o
 	Object lib/NitroSDK/wl_arm7/src/DevCmd.o (.rodata)
-	Object asm/main_rodata_027F7870.o
+	Object lib/NitroSDK/wl_arm7/src/TxCtrl.o (.rodata)
 	Object asm/main_bss_027F7878.o
 }

@@ -536,7 +536,6 @@
 .public _027F76F8
 .public _027F77B0
 .public _027F7868
-.public _027F7870
 .public _027F7878
 .public _027F7898
 .public _027F78A0

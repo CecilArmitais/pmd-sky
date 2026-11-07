@@ -370,7 +370,7 @@
 .public SndAlarmCallback
 .public sub_03802618
 .public CARD_GetRomHeader
-.public sub_03803090
+.public CARDi_ReadCard
 .public SVC_SoftReset
 .public SVC_WaitByLoop
 .public SVC_WaitIntr

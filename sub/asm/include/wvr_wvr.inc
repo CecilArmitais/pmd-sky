@@ -329,7 +329,6 @@
 .public OS_IRQTable
 .public _03807558
 .public _0380755C
-.public _03807560
 .public _03807564
 .public _0380756C
 .public _03807570
@@ -366,7 +365,6 @@
 .public cardi_common
 .public _03809660
 .public _03809664
-.public _03809680
 .public _038098C0
 .public _038098D0
 .public _038098D4
@@ -430,7 +428,7 @@
 .public SndAlarmCallback
 .public sub_03802618
 .public CARD_GetRomHeader
-.public sub_03803090
+.public CARDi_ReadCard
 .public SVC_SoftReset
 .public SVC_WaitByLoop
 .public SVC_WaitIntr

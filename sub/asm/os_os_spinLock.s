@@ -199,41 +199,41 @@ sub_037FBBA8: ; 0x037FBBA8
 	bx lr
 	arm_func_end sub_037FBBA8
 
-	arm_func_start sub_037FBBAC
-sub_037FBBAC: ; 0x037FBBAC
+	arm_func_start OS_UnlockCard
+OS_UnlockCard: ; 0x037FBBAC
 	ldr ip, _037FBBC0 ; =OSi_DoUnlockByWord
 	ldr r1, _037FBBC4 ; =0x027FFFE0
-	ldr r2, _037FBBC8 ; =sub_037FBBF0
+	ldr r2, _037FBBC8 ; =OSi_FreeCardBus
 	mov r3, #0
 	bx ip
 	.align 2, 0
 _037FBBC0: .word OSi_DoUnlockByWord
 _037FBBC4: .word 0x027FFFE0
-_037FBBC8: .word sub_037FBBF0
-	arm_func_end sub_037FBBAC
+_037FBBC8: .word OSi_FreeCardBus
+	arm_func_end OS_UnlockCard
 
-	arm_func_start sub_037FBBCC
-sub_037FBBCC: ; 0x037FBBCC
+	arm_func_start OS_TryLockCard
+OS_TryLockCard: ; 0x037FBBCC
 	ldr ip, _037FBBE0 ; =OSi_DoTryLockByWord
 	ldr r1, _037FBBE4 ; =0x027FFFE0
-	ldr r2, _037FBBE8 ; =sub_037FBBEC
+	ldr r2, _037FBBE8 ; =OSi_AllocateCardBus
 	mov r3, #0
 	bx ip
 	.align 2, 0
 _037FBBE0: .word OSi_DoTryLockByWord
 _037FBBE4: .word 0x027FFFE0
-_037FBBE8: .word sub_037FBBEC
-	arm_func_end sub_037FBBCC
+_037FBBE8: .word OSi_AllocateCardBus
+	arm_func_end OS_TryLockCard
 
-	arm_func_start sub_037FBBEC
-sub_037FBBEC: ; 0x037FBBEC
+	arm_func_start OSi_AllocateCardBus
+OSi_AllocateCardBus: ; 0x037FBBEC
 	bx lr
-	arm_func_end sub_037FBBEC
+	arm_func_end OSi_AllocateCardBus
 
-	arm_func_start sub_037FBBF0
-sub_037FBBF0: ; 0x037FBBF0
+	arm_func_start OSi_FreeCardBus
+OSi_FreeCardBus: ; 0x037FBBF0
 	bx lr
-	arm_func_end sub_037FBBF0
+	arm_func_end OSi_FreeCardBus
 
 	arm_func_start sub_037FBBF4
 sub_037FBBF4: ; 0x037FBBF4

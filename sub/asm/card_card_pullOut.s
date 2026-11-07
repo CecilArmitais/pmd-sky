@@ -99,7 +99,7 @@ CARD_CompareCardID: ; 0x038035F0
 	beq _03803668
 	mov r0, r4, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl sub_037FBBCC
+	bl OS_TryLockCard
 	cmp r0, #0
 	bne _0380365C
 	ldr r1, _03803688 ; =0x027FFC10
@@ -116,7 +116,7 @@ CARD_CompareCardID: ; 0x038035F0
 	moveq r5, #1
 	mov r0, r0, lsr #0x10
 	movne r5, #0
-	bl sub_037FBBAC
+	bl OS_UnlockCard
 _0380365C:
 	mov r0, r4, lsl #0x10
 	mov r0, r0, lsr #0x10

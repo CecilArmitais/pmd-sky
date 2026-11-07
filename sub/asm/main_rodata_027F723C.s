@@ -1,56 +1,8 @@
 	.include "asm/macros.inc"
 
-	.include "asm/include/main_rodata_027F7184.inc"
+	.include "asm/include/main_rodata_027F723C.inc"
 
 	.rodata
-	.global _027F7184
-_027F7184:
-	.word WMSP_Initialize
-	.word WMSP_Reset
-	.word WMSP_End
-	.word WMSP_Enable
-	.word WMSP_Disable
-	.word WMSP_PowerOn
-	.word WMSP_PowerOff
-	.word WMSP_SetParentParam
-	.word WMSP_StartParent
-	.word WMSP_EndParent
-	.word WMSP_StartScan
-	.word WMSP_EndScan
-	.word WMSP_StartConnectEx
-	.word WMSP_Disconnect
-	.word WMSP_StartMP
-	.word WMSP_SetMPData
-	.word WMSP_EndMP
-	.word WMSP_StartDCF
-	.word WMSP_SetDCFData
-	.word WMSP_EndDCF
-	.word WMSP_SetWEPKey
-	.word WmspRequestFuncDummy
-	.word WmspRequestFuncDummy
-	.word WmspRequestFuncDummy
-	.word WMSP_SetGameInfo
-	.word WMSP_SetBeaconTxRxInd
-	.word WMSP_StartTestMode
-	.word WMSP_StopTestMode
-	.word WMSP_VAlarmSetMPData
-	.word WMSP_SetLifeTime
-	.word WMSP_MeasureChannel
-	.word WMSP_InitWirelessCounter
-	.word WMSP_GetWirelessCounter
-	.word WMSP_SetEntry
-	.word WMSP_AutoDeAuth
-	.word WMSP_SetMPParameter
-	.word WMSP_SetBeaconPeriod
-	.word WMSP_AutoDisconnect
-	.word WMSP_StartScanEx
-	.word WMSP_SetWEPKeyEx
-	.word WMSP_SetPowerSaveMode
-	.word WMSP_StartTestRxMode
-	.word WMSP_StopTestRxMode
-	.word WMSP_KickNextMP_Parent
-	.word WMSP_KickNextMP_Child
-	.word WMSP_KickNextMP_Resume
 	.global _027F723C
 _027F723C:
 	.word MLME_ScanTask

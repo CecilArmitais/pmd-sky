@@ -401,10 +401,10 @@
 .public sub_037FBB84
 .public sub_037FBBA4
 .public sub_037FBBA8
-.public sub_037FBBAC
-.public sub_037FBBCC
-.public sub_037FBBEC
-.public sub_037FBBF0
+.public OS_UnlockCard
+.public OS_TryLockCard
+.public OSi_AllocateCardBus
+.public OSi_FreeCardBus
 .public sub_037FBBF4
 .public sub_037FCA94
 .public sub_037FCAA8

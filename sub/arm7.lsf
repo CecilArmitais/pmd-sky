@@ -13,7 +13,7 @@ Autoload WRAM
 	Object asm/wl_WlCmdIf_wram.o
 	Object asm/wl_WlNic_wram.o
 	Object asm/wl_WlIntr_wram.o
-	Object asm/wl_WlIntrTask.o
+	Object lib/NitroSDK/wl_arm7/src/WlIntrTask.o
 	Object asm/wl_TxCtrl_wram.o
 	Object asm/wl_RxCtrl_wram.o
 	Object asm/wl_WaitLoop.o
@@ -144,7 +144,7 @@ Autoload MAIN
 	Object lib/NitroSDK/wm/src/ARM7/req_SetPowerSaveMode.o
 	Object lib/NitroSDK/wm/src/ARM7/req_StartTestRxMode.o
 	Object lib/NitroSDK/wm/src/ARM7/req_StopTestRxMode.o
-	Object asm/wl_WlSys.o
+	Object lib/NitroSDK/wl_arm7/src/WlSys.o
 	Object asm/wl_TaskMan.o
 	Object asm/wl_BufMan.o
 	Object asm/wl_WlNic.o
@@ -159,7 +159,7 @@ Autoload MAIN
 	Object asm/wl_TxCtrl.o
 	Object asm/wl_RxCtrl.o
 	Object asm/wl_ApList.o
-	Object asm/wl_Flash.o
+	Object lib/NitroSDK/wl_arm7/src/Flash.o
 	Object asm/spi_nvram.o
 	Object asm/spi_nvram_instruction.o
 	Object asm/rtc_control.o

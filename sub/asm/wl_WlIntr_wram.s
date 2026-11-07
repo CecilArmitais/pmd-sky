@@ -35,7 +35,7 @@ _037F9328:
 _037F9334:
 	tst r6, #0x800
 	beq _037F9340
-	bl sub_027EB830
+	bl WlIntrRfWakeup
 _037F9340:
 	tst r6, #8
 	beq _037F934C
@@ -917,7 +917,7 @@ _037F9F20:
 	mla r8, ip, r1, r8
 	mov r1, r8, lsr #6
 	orr r0, r0, r8, lsl #26
-	bl sub_03806B80
+	bl _ll_udiv
 	mov r2, #0
 	str r2, [sp]
 	mov r2, r1

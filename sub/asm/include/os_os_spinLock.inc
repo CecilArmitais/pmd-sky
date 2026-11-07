@@ -398,7 +398,7 @@
 .public _0380B260
 .public _s32_div_f
 .public _u32_div_f
-.public sub_027EB830
+.public WlIntrRfWakeup
 .public sub_037F846C
 .public sub_037F8478
 .public sub_037FCA94
@@ -456,7 +456,7 @@
 .public sub_03805E64
 .public sub_03805FD0
 .public sub_038060D4
-.public sub_03806298
-.public sub_038062B4
-.public sub_038069D0
-.public sub_03806B80
+.public MI_SetCartridgeRomCycle1st
+.public MI_SetCartridgeRomCycle2nd
+.public _ll_sdiv
+.public _ll_udiv

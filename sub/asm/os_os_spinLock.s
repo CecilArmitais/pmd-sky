@@ -132,7 +132,7 @@ _037FBAFC:
 OS_LockCartridge: ; 0x037FBB08
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r6, _037FBB50 ; =0x027FFFE8
-	ldr r5, _037FBB54 ; =sub_037FBBA4
+	ldr r5, _037FBB54 ; =OSi_AllocateCartridgeBus
 	mov r8, r0
 	mov r7, #0x400
 	mov r4, #1
@@ -152,52 +152,52 @@ _037FBB2C:
 	bx lr
 	.align 2, 0
 _037FBB50: .word 0x027FFFE8
-_037FBB54: .word sub_037FBBA4
+_037FBB54: .word OSi_AllocateCartridgeBus
 	arm_func_end OS_LockCartridge
 
-	arm_func_start sub_037FBB58
-sub_037FBB58: ; 0x037FBB58
+	arm_func_start OS_UnlockCartridge
+OS_UnlockCartridge: ; 0x037FBB58
 	ldr ip, _037FBB6C ; =OSi_DoUnlockByWord
 	ldr r1, _037FBB70 ; =0x027FFFE8
-	ldr r2, _037FBB74 ; =sub_037FBBA8
+	ldr r2, _037FBB74 ; =OSi_FreeCartridgeBus
 	mov r3, #1
 	bx ip
 	.align 2, 0
 _037FBB6C: .word OSi_DoUnlockByWord
 _037FBB70: .word 0x027FFFE8
-_037FBB74: .word sub_037FBBA8
-	arm_func_end sub_037FBB58
+_037FBB74: .word OSi_FreeCartridgeBus
+	arm_func_end OS_UnlockCartridge
 
-	arm_func_start sub_037FBB78
-sub_037FBB78: ; 0x037FBB78
-	ldr r1, _037FBB80 ; =sub_037FBB58
+	arm_func_start OS_UnLockCartridge
+OS_UnLockCartridge: ; 0x037FBB78
+	ldr r1, _037FBB80 ; =OS_UnlockCartridge
 	bx r1
 	.align 2, 0
-_037FBB80: .word sub_037FBB58
-	arm_func_end sub_037FBB78
+_037FBB80: .word OS_UnlockCartridge
+	arm_func_end OS_UnLockCartridge
 
-	arm_func_start sub_037FBB84
-sub_037FBB84: ; 0x037FBB84
+	arm_func_start OS_TryLockCartridge
+OS_TryLockCartridge: ; 0x037FBB84
 	ldr ip, _037FBB98 ; =OSi_DoTryLockByWord
 	ldr r1, _037FBB9C ; =0x027FFFE8
-	ldr r2, _037FBBA0 ; =sub_037FBBA4
+	ldr r2, _037FBBA0 ; =OSi_AllocateCartridgeBus
 	mov r3, #1
 	bx ip
 	.align 2, 0
 _037FBB98: .word OSi_DoTryLockByWord
 _037FBB9C: .word 0x027FFFE8
-_037FBBA0: .word sub_037FBBA4
-	arm_func_end sub_037FBB84
+_037FBBA0: .word OSi_AllocateCartridgeBus
+	arm_func_end OS_TryLockCartridge
 
-	arm_func_start sub_037FBBA4
-sub_037FBBA4: ; 0x037FBBA4
+	arm_func_start OSi_AllocateCartridgeBus
+OSi_AllocateCartridgeBus: ; 0x037FBBA4
 	bx lr
-	arm_func_end sub_037FBBA4
+	arm_func_end OSi_AllocateCartridgeBus
 
-	arm_func_start sub_037FBBA8
-sub_037FBBA8: ; 0x037FBBA8
+	arm_func_start OSi_FreeCartridgeBus
+OSi_FreeCartridgeBus: ; 0x037FBBA8
 	bx lr
-	arm_func_end sub_037FBBA8
+	arm_func_end OSi_FreeCartridgeBus
 
 	arm_func_start OS_UnlockCard
 OS_UnlockCard: ; 0x037FBBAC
@@ -235,11 +235,11 @@ OSi_FreeCardBus: ; 0x037FBBF0
 	bx lr
 	arm_func_end OSi_FreeCardBus
 
-	arm_func_start sub_037FBBF4
-sub_037FBBF4: ; 0x037FBBF4
+	arm_func_start OS_ReadOwnerOfLockWord
+OS_ReadOwnerOfLockWord: ; 0x037FBBF4
 	ldrh r0, [r0, #4]
 	bx lr
-	arm_func_end sub_037FBBF4
+	arm_func_end OS_ReadOwnerOfLockWord
 
 	arm_func_start OS_GetLockID
 OS_GetLockID: ; 0x037FBBFC

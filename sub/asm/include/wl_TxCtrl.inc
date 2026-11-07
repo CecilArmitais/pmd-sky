@@ -548,8 +548,8 @@
 .public WSetMacAdrs1
 .public sub_027EA99C
 .public WWaitus
-.public sub_027EB830
-.public sub_027EC67C
+.public WlIntrRfWakeup
+.public CMD_ReservedReqCmd
 .public sub_027F54E4
 .public sub_027F56BC
 .public OS_IsAlarmAvailable
@@ -557,4 +557,4 @@
 .public OS_IsVAlarmAvailable
 .public OS_Terminate
 .public EXIi_SelectRcnt
-.public sub_03806B80
+.public _ll_udiv

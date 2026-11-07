@@ -3,15 +3,15 @@
 
 	.text
 
-	arm_func_start sub_027EB830
-sub_027EB830: ; 0x027EB830
+	arm_func_start WlIntrRfWakeup
+WlIntrRfWakeup: ; 0x027EB830
 	ldr r0, _027EB840 ; =0x04808010
 	mov r1, #0x800
 	strh r1, [r0]
 	bx lr
 	.align 2, 0
 _027EB840: .word 0x04808010
-	arm_func_end sub_027EB830
+	arm_func_end WlIntrRfWakeup
 
 	arm_func_start CheckKeyTxEndMain
 CheckKeyTxEndMain: ; 0x027EB844

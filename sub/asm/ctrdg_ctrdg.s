@@ -123,9 +123,9 @@ _03806204:
 	strb r0, [r1, #5]
 _03806218:
 	ldr r0, [sp]
-	bl sub_03806298
+	bl MI_SetCartridgeRomCycle1st
 	ldr r0, [sp, #4]
-	bl sub_038062B4
+	bl MI_SetCartridgeRomCycle2nd
 	ldr r0, _0380624C ; =_0380B25C
 	add r1, sp, #8
 	ldrh r0, [r0, #6]
@@ -154,17 +154,17 @@ CTRDGi_ChangeLatestAccessCycle: ; 0x03806254
 	mov r1, r1, asr #4
 	str r1, [r0, #4]
 	mov r0, #3
-	bl sub_03806298
+	bl MI_SetCartridgeRomCycle1st
 	mov r0, #0
-	bl sub_038062B4
+	bl MI_SetCartridgeRomCycle2nd
 	ldmia sp!, {r3, lr}
 	bx lr
 	.align 2, 0
 _03806294: .word 0x04000204
 	arm_func_end CTRDGi_ChangeLatestAccessCycle
 
-	arm_func_start sub_03806298
-sub_03806298: ; 0x03806298
+	arm_func_start MI_SetCartridgeRomCycle1st
+MI_SetCartridgeRomCycle1st: ; 0x03806298
 	ldr r2, _038062B0 ; =0x04000204
 	ldrh r1, [r2]
 	bic r1, r1, #0xc
@@ -173,10 +173,10 @@ sub_03806298: ; 0x03806298
 	bx lr
 	.align 2, 0
 _038062B0: .word 0x04000204
-	arm_func_end sub_03806298
+	arm_func_end MI_SetCartridgeRomCycle1st
 
-	arm_func_start sub_038062B4
-sub_038062B4: ; 0x038062B4
+	arm_func_start MI_SetCartridgeRomCycle2nd
+MI_SetCartridgeRomCycle2nd: ; 0x038062B4
 	ldr r2, _038062CC ; =0x04000204
 	ldrh r1, [r2]
 	bic r1, r1, #0x10
@@ -185,7 +185,7 @@ sub_038062B4: ; 0x038062B4
 	bx lr
 	.align 2, 0
 _038062CC: .word 0x04000204
-	arm_func_end sub_038062B4
+	arm_func_end MI_SetCartridgeRomCycle2nd
 
 	arm_func_start CTRDGi_LockByProcessor
 CTRDGi_LockByProcessor: ; 0x038062D0
@@ -195,12 +195,12 @@ CTRDGi_LockByProcessor: ; 0x038062D0
 	bl OS_DisableInterrupts
 	str r0, [r4, #4]
 	ldr r0, _0380631C ; =0x027FFFE8
-	bl sub_037FBBF4
+	bl OS_ReadOwnerOfLockWord
 	ands r0, r0, #0x80
 	str r0, [r4]
 	bne _03806308
 	mov r0, r5
-	bl sub_037FBB84
+	bl OS_TryLockCartridge
 	cmp r0, #0
 	bne _03806310
 _03806308:
@@ -222,7 +222,7 @@ CTRDGi_UnlockByProcessor: ; 0x03806320
 	ldr r1, [r4]
 	cmp r1, #0
 	bne _03806338
-	bl sub_037FBB78
+	bl OS_UnLockCartridge
 _03806338:
 	ldr r0, [r4, #4]
 	bl OS_RestoreInterrupts

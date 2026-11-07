@@ -51,8 +51,8 @@ sub_038069C0: ; 0x038069C0
 	b _038069E0
 	arm_func_end sub_038069C0
 
-	arm_func_start sub_038069D0
-sub_038069D0: ; 0x038069D0
+	arm_func_start _ll_sdiv
+_ll_sdiv: ; 0x038069D0
 	stmdb sp!, {r4, r5, r6, r7, fp, ip, lr}
 	eor r4, r1, r3
 	mov r4, r4, asr #1
@@ -180,10 +180,10 @@ _03806B6C:
 	blt _03806B58
 	ldmia sp!, {r4, r5, r6, r7, fp, ip, lr}
 	bx lr
-	arm_func_end sub_038069D0
+	arm_func_end _ll_sdiv
 
-	arm_func_start sub_03806B80
-sub_03806B80: ; 0x03806B80
+	arm_func_start _ll_udiv
+_ll_udiv: ; 0x03806B80
 	stmdb sp!, {r4, r5, r6, r7, fp, ip, lr}
 	mov r4, #0
 	b _03806B94
@@ -205,7 +205,7 @@ _03806BA4:
 	mov r1, #0
 	ldmia sp!, {r4, r5, r6, r7, fp, ip, lr}
 	bx lr
-	arm_func_end sub_03806B80
+	arm_func_end _ll_udiv
 
 	arm_func_start _s32_div_f
 _s32_div_f: ; 0x03806BC8

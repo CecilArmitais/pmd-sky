@@ -99,7 +99,7 @@
 .public SendFatalErrMsgTask
 .public SendMessageToWmTask
 .public SetParentTbttTxqTask
-.public sub_027EC67C
+.public CMD_ReservedReqCmd
 .public TerminateWlTask
 .public UpdateApListTask
 .public WlIntrMpEndTask

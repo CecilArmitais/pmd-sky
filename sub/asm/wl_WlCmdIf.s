@@ -3,11 +3,11 @@
 
 	.text
 
-	arm_func_start sub_027EC67C
-sub_027EC67C: ; 0x027EC67C
+	arm_func_start CMD_ReservedReqCmd
+CMD_ReservedReqCmd: ; 0x027EC67C
 	mov r0, #3
 	bx lr
-	arm_func_end sub_027EC67C
+	arm_func_end CMD_ReservedReqCmd
 
 	arm_func_start SendMessageToWmTask
 SendMessageToWmTask: ; 0x027EC684

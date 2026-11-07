@@ -252,7 +252,7 @@ _037FF474:
 	sub r0, r2, r0
 	smull r0, r1, r3, r0
 	mov r3, r2, asr #0x1f
-	bl sub_038069D0
+	bl _ll_sdiv
 	cmp sl, #0
 	beq _037FF4FC
 	ldrb r1, [r4, #3]

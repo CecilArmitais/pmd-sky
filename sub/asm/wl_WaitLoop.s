@@ -38,7 +38,7 @@ WaitLoop_Waitus: ; 0x037FB32C
 	orr r0, r0, ip, lsl #26
 	mov r2, #0x3e8
 	str r4, [sp, #4]
-	bl sub_03806B80
+	bl _ll_udiv
 	add r3, sp, #4
 	str r3, [sp]
 	ldr r2, _037FB3B0 ; =0x0380FFF4

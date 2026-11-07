@@ -2336,7 +2336,7 @@ SetupUsTimeOut: ; 0x027EAB5C
 	mov r1, r2, lsr #6
 	orr r0, r0, r2, lsl #26
 	mov r2, #0x3e8
-	bl sub_03806B80
+	bl _ll_udiv
 	mov r2, r1
 	mov r1, r0
 	mov r0, #0

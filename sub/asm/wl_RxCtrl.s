@@ -741,7 +741,7 @@ _027F2BCC:
 	ldr r1, [sp, #0x14]
 	mov r2, r8
 	mov r3, r5
-	bl sub_03806B80
+	bl _ll_udiv
 	adds fp, r0, #1
 	umull r3, r0, fp, r8
 	adc sb, r1, #0

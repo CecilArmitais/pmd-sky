@@ -123,7 +123,7 @@ _037F8F38:
 	ldr r1, [sp, #4]
 	mov r5, r2, lsl #0xa
 	mov r2, r5
-	bl sub_03806B80
+	bl _ll_udiv
 	adds r3, r0, #1
 	umull r2, r0, r3, r5
 	mla r0, r3, r4, r0

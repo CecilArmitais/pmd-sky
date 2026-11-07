@@ -125,7 +125,7 @@ _0380652C:
 	blt _038064F0
 _03806534:
 	mov r0, r7
-	bl sub_037FBB78
+	bl OS_UnLockCartridge
 	mov r0, r7
 	bl OS_ReleaseLockID
 	ldr r2, _03806598 ; =0x027FFC30
@@ -236,11 +236,11 @@ _0380664C:
 	b _038066D4
 _0380668C:
 	mov r0, r7
-	bl sub_037FBBF4
+	bl OS_ReadOwnerOfLockWord
 	ands r8, r0, #0x80
 	bne _038066AC
 	ldrh r0, [r4]
-	bl sub_037FBB84
+	bl OS_TryLockCartridge
 	cmp r0, #0
 	bne _038066CC
 _038066AC:
@@ -250,7 +250,7 @@ _038066AC:
 	cmp r8, #0
 	bne _038066D4
 	ldrh r0, [r4]
-	bl sub_037FBB58
+	bl OS_UnlockCartridge
 	b _038066D4
 _038066CC:
 	ldr r0, _03806838 ; =0x000080E8
@@ -268,12 +268,12 @@ _038066F0:
 	cmp r5, #0
 	beq _03806824
 	ldr r0, _03806830 ; =0x027FFFE8
-	bl sub_037FBBF4
+	bl OS_ReadOwnerOfLockWord
 	ands r4, r0, #0x80
 	bne _0380671C
 	ldr r0, _0380682C ; =_0380B264
 	ldrh r0, [r0]
-	bl sub_037FBB84
+	bl OS_TryLockCartridge
 	cmp r0, #0
 	bne _0380680C
 _0380671C:
@@ -338,7 +338,7 @@ _038067F4:
 	bne _03806824
 	ldr r0, _0380682C ; =_0380B264
 	ldrh r0, [r0]
-	bl sub_037FBB58
+	bl OS_UnlockCartridge
 	b _03806824
 _0380680C:
 	ldr r0, _0380683C ; =_0380B294

@@ -157,7 +157,7 @@ Autoload MAIN
 	Object lib/NitroSDK/wm/src/ARM7/req_SetBeaconTxRxInd.o
 	Object lib/NitroSDK/wm/src/ARM7/req_StartTestMode.o
 	Object lib/NitroSDK/wm/src/ARM7/req_StopTestMode.o
-	Object asm/wm_req_SetLifeTime.o
+	Object lib/NitroSDK/wm/src/ARM7/req_SetLifeTime.o
 	Object lib/NitroSDK/wm/src/ARM7/req_MeasureChannel.o
 	Object lib/NitroSDK/wm/src/ARM7/req_InitWirelessCounter.o
 	Object lib/NitroSDK/wm/src/ARM7/req_GetWirelessCounter.o

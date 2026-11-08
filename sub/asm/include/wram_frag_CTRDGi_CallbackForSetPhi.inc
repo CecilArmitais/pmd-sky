@@ -345,7 +345,6 @@
 .public _03807910
 .public _03807914
 .public _03807924
-.public _03807E48
 .public SNDi_SharedWork
 .public SNDi_Work
 .public _038083B0

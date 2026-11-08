@@ -1,7 +1,7 @@
 	.include "asm/macros.inc"
 	.include "asm/include/wm_wmsp_system_wram.inc"
 
-.text
+	.section .wram, 4, 1, 6
 
 	arm_func_start WMSP_ReturnResult2Wm9
 WMSP_ReturnResult2Wm9: ; 0x03807334

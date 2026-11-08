@@ -78,7 +78,7 @@ Autoload WRAM
 	Object lib/NitroSDK/pad/src/ARM7/pad_xyButton.o (.bss)
 	Object asm/wram_bss_03807910.o
 	Object lib/NitroSDK/snd/src/snd_main.o (.bss)
-	Object asm/wram_bss_03807E48.o
+	Object lib/NitroSDK/snd/src/ARM7/snd_exchannel.o (.bss)
 	Object lib/NitroSDK/snd/src/ARM7/snd_seq.o (.bss)
 	Object lib/NitroSDK/exi/src/ARM7/gpio.o
 	Object lib/NitroSDK/pad/src/ARM7/pad_xyButton.o (.text)
@@ -87,7 +87,7 @@ Autoload WRAM
 	Object asm/snd_snd_util.o
 	Object lib/NitroSDK/snd/src/snd_main.o (.text)
 	Object lib/NitroSDK/snd/src/ARM7/snd_capture.o
-	Object asm/snd_snd_exchannel.o
+	Object lib/NitroSDK/snd/src/ARM7/snd_exchannel.o (.text)
 	Object lib/NitroSDK/snd/src/ARM7/snd_seq.o (.text)
 	Object lib/NitroSDK/snd/src/snd_bank.o
 	Object lib/NitroSDK/snd/src/snd_work.o
@@ -124,7 +124,10 @@ Autoload WRAM
 	Object asm/wram.o (.wram)
 	Object asm/ctrdg_ARM7_ctrdg.o
 	Object asm/wram_frag_CTRDGi_CallbackForSetPhi.o
-	Object asm/wm_wmsp_system_wram.o (.text)
+	Object lib/NitroSDK/snd/src/ARM7/snd_exchannel.o (.rodata)
+	Object asm/wram_frag_rodata_03807204.o (.rodata)
+	Object asm/wram_frag_OSi_DoBoot.o (.wram)
+	Object asm/wm_wmsp_system_wram.o (.wram)
 	Object asm/wm_wmsp_system_wram_data.o
 	Object lib/NitroSDK/card/src/card_rom.o (.data)
 	Object asm/wm_wmsp_system_wram_data_03807564.o

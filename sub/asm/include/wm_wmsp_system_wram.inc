@@ -319,9 +319,6 @@
 .public _027F8878
 .public _027F8DA0
 .public SNDi_DecibelSquareTable
-.public _038071DC
-.public _038071E0
-.public _038071F0
 .public _03807204
 .public _03807208
 .public _0380720C

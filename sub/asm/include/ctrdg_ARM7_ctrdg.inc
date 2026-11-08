@@ -317,9 +317,6 @@
 .public _027F8878
 .public _027F8DA0
 .public SNDi_DecibelSquareTable
-.public _03807204
-.public _03807208
-.public _0380720C
 .public _03807210
 .public _038074E0
 .public OS_IRQTable
@@ -356,7 +353,6 @@
 .public _03809040
 .public cardi_common
 .public _03809660
-.public _03809664
 .public _038098C0
 .public _038098D0
 .public _038098D4

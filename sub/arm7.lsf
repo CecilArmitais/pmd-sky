@@ -93,13 +93,15 @@ Autoload WRAM
 	Object lib/NitroSDK/snd/src/snd_work.o
 	Object lib/NitroSDK/snd/src/snd_command.o (.bss)
 	Object asm/wram_bss_03809030.o
+	Object lib/NitroSDK/card/src/card_spi.o (.bss)
+	Object asm/wram_bss_03809674.o
 	Object lib/NitroSDK/card/src/card_rom.o (.bss)
 	Object asm/wram_bss_038098C0.o
 	Object lib/NitroSDK/snd/src/snd_alarm.o
 	Object lib/NitroSDK/snd/src/snd_command.o (.text)
 	Object asm/wram_frag_sub_03802618.o
 	Object asm/card_card_common.o
-	Object asm/card_card_spi.o
+	Object lib/NitroSDK/card/src/card_spi.o (.text)
 	Object lib/NitroSDK/card/src/card_rom.o (.text)
 	Object lib/NitroSDK/card/src/ARM7/card_request.o
 	Object asm/card_card_pullOut.o
@@ -125,7 +127,8 @@ Autoload WRAM
 	Object asm/ctrdg_ARM7_ctrdg.o
 	Object asm/wram_frag_CTRDGi_CallbackForSetPhi.o
 	Object lib/NitroSDK/snd/src/ARM7/snd_exchannel.o (.rodata)
-	Object asm/wram_frag_rodata_03807204.o (.rodata)
+	Object lib/NitroSDK/card/src/card_spi.o (.rodata)
+	Object asm/wram_frag_rodata_03807210.o (.rodata)
 	Object asm/wram_frag_OSi_DoBoot.o (.wram)
 	Object asm/wm_wmsp_system_wram.o (.wram)
 	Object asm/wm_wmsp_system_wram_data.o

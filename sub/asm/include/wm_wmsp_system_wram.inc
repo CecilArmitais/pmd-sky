@@ -319,9 +319,6 @@
 .public _027F8878
 .public _027F8DA0
 .public SNDi_DecibelSquareTable
-.public _03807204
-.public _03807208
-.public _0380720C
 .public _03807210
 .public _s32_div_f
 .public _u32_div_f

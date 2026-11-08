@@ -10,7 +10,3 @@ cardi_common:
 	.space 0x600
 	.global _03809660
 _03809660:
-	.space 0x4
-	.global _03809664
-_03809664:
-	.space 0x1C

@@ -353,7 +353,6 @@
 .public _03809040
 .public cardi_common
 .public _03809660
-.public _03809664
 .public _038098C0
 .public _038098D0
 .public _038098D4

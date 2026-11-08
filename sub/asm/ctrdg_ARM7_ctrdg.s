@@ -74,7 +74,7 @@ CTRDGi_InitModuleInfo: ; 0x03806428
 	b _03806484
 _0380647C:
 	mov r0, r6
-	bl sub_037FBA0C
+	bl SVC_WaitByLoop
 _03806484:
 	ldr r0, [r5, #0x28]
 	cmp r0, #1

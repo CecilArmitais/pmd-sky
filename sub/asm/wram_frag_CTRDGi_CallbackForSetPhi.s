@@ -24,7 +24,7 @@ CTRDGi_CallbackForSetPhi: ; 0x03806944
 	b _03806990
 _03806988:
 	mov r0, r7
-	bl sub_037FBA0C
+	bl SVC_WaitByLoop
 _03806990:
 	mov r0, r6
 	mov r1, r5

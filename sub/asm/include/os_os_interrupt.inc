@@ -306,7 +306,6 @@
 .public _03806FB8
 .public SNDi_DecibelSquareTable
 .public _03807210
-.public _038074E0
 .public OS_IRQTable
 .public _03807558
 .public _0380755C
@@ -314,14 +313,6 @@
 .public _0380756C
 .public _03807570
 .public OSi_IrqThreadQueue
-.public _03807610
-.public _03807614
-.public _03807618
-.public _03807640
-.public _03807644
-.public _03807648
-.public _03807670
-.public _0380767C
 .public OSi_ThreadInfo
 .public _038077FC
 .public _03807824
@@ -373,7 +364,6 @@
 .public WlIntrRfWakeup
 .public sub_037F846C
 .public sub_037F8478
-.public sub_037FBA0C
 .public OS_UnlockCartridge
 .public OS_UnLockCartridge
 .public OS_TryLockCartridge
@@ -442,3 +432,4 @@
 .public MI_SetCartridgeRomCycle2nd
 .public _ll_sdiv
 .public _ll_udiv
+.public OSi_IrqCallbackInfo

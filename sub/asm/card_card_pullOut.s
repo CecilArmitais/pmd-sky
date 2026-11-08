@@ -205,7 +205,7 @@ _03803750:
 	b _03803788
 _03803780:
 	mov r0, r7
-	bl sub_037FBA0C
+	bl SVC_WaitByLoop
 _03803788:
 	mov r0, r6
 	mov r1, r5

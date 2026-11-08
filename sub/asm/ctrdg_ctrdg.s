@@ -240,7 +240,7 @@ CTRDGi_SendtoPxi: ; 0x03806348
 	b _03806368
 _03806360:
 	mov r0, r6
-	bl sub_037FBA0C
+	bl SVC_WaitByLoop
 _03806368:
 	mov r0, r5
 	mov r1, r7

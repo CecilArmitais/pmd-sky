@@ -13,7 +13,7 @@ WMSP_ReturnResult2Wm9: ; 0x03807334
 	b _03807354
 _0380734C:
 	mov r0, r6
-	bl sub_037FBA0C
+	bl SVC_WaitByLoop
 _03807354:
 	mov r0, r5
 	mov r1, r7
@@ -39,7 +39,7 @@ WMSP_GetBuffer4Callback2Wm9: ; 0x03807380
 	b _038073A0
 _03807398:
 	mov r0, r5
-	bl sub_037FBA0C
+	bl SVC_WaitByLoop
 _038073A0:
 	ldrh r1, [r4]
 	tst r1, #1
@@ -139,29 +139,3 @@ _038074D4:
 	.align 2, 0
 _038074DC: .word 0x00001FFF
 	arm_func_end WMSP_GetAllowedChannel
-
-	.bss
-	.global _03807610
-_03807610:
-	.space 0x4
-	.global _03807614
-_03807614:
-	.space 0x4
-	.global _03807618
-_03807618:
-	.space 0x28
-	.global _03807640
-_03807640:
-	.space 0x4
-	.global _03807644
-_03807644:
-	.space 0x4
-	.global _03807648
-_03807648:
-	.space 0x28
-	.global _03807670
-_03807670:
-	.space 0xC
-	.global _0380767C
-_0380767C:
-	.space 0x4

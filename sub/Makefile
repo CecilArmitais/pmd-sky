@@ -29,6 +29,8 @@ LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/os/src/os_timer.c \
 	../lib/NitroSDK/os/src/os_message.c \
 	../lib/NitroSDK/os/src/os_mutex.c \
+	../lib/NitroSDK/os/src/os_irqTable.c \
+	../lib/NitroSDK/os/src/os_spinLock.c \
 	../lib/NitroSDK/os/src/os_system.c \
 	../lib/NitroSDK/pxi/src/pxi_init.c \
 	../lib/NitroSDK/pxi/src/pxi_fifo.c \

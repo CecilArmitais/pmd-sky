@@ -23,8 +23,8 @@ OS_SetIrqFunction: ; 0x037FB7BC
 	ldr r4, _037FB84C ; =OS_IRQTable
 	mov sb, #0
 	mov r2, #0xc
-	ldr r5, _037FB850 ; =_03807670
-	ldr r7, _037FB854 ; =_03807610
+	ldr r5, _037FB850 ; =OSi_IrqCallbackInfo + 0x60
+	ldr r7, _037FB854 ; =OSi_IrqCallbackInfo + 0x0
 	mov r8, sb
 	mov lr, sb
 	mov ip, #1
@@ -62,8 +62,8 @@ _037FB834:
 	bx lr
 	.align 2, 0
 _037FB84C: .word OS_IRQTable
-_037FB850: .word _03807670
-_037FB854: .word _03807610
+_037FB850: .word OSi_IrqCallbackInfo + 0x60
+_037FB854: .word OSi_IrqCallbackInfo + 0x0
 	arm_func_end OS_SetIrqFunction
 
 	arm_func_start OSi_EnterTimerCallback
@@ -71,23 +71,23 @@ OSi_EnterTimerCallback: ; 0x037FB858
 	stmdb sp!, {r4, lr}
 	mov r3, #0xc
 	mul r4, r0, r3
-	ldr ip, _037FB898 ; =_03807640
-	ldr r3, _037FB89C ; =_03807648
+	ldr ip, _037FB898 ; =OSi_IrqCallbackInfo + 0x30
+	ldr r3, _037FB89C ; =OSi_IrqCallbackInfo + 0x38
 	str r1, [ip, r4]
 	add r0, r0, #3
 	mov r1, #1
 	mov r0, r1, lsl r0
 	str r2, [r3, r4]
 	bl OS_EnableIrqMask
-	ldr r0, _037FB8A0 ; =_03807644
+	ldr r0, _037FB8A0 ; =OSi_IrqCallbackInfo + 0x34
 	mov r1, #1
 	str r1, [r0, r4]
 	ldmia sp!, {r4, lr}
 	bx lr
 	.align 2, 0
-_037FB898: .word _03807640
-_037FB89C: .word _03807648
-_037FB8A0: .word _03807644
+_037FB898: .word OSi_IrqCallbackInfo + 0x30
+_037FB89C: .word OSi_IrqCallbackInfo + 0x38
+_037FB8A0: .word OSi_IrqCallbackInfo + 0x34
 	arm_func_end OSi_EnterTimerCallback
 
 	arm_func_start OS_SetIrqMask

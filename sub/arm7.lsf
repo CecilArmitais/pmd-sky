@@ -128,6 +128,7 @@ Autoload WRAM
 	Object asm/wm_wmsp_system_wram_data.o
 	Object lib/NitroSDK/card/src/card_rom.o (.data)
 	Object asm/wm_wmsp_system_wram_data_03807564.o
+	Object lib/NitroSDK/wm/src/ARM7/wmsp_indicate.o (.wram)
 	Object lib/NitroSDK/wm/src/ARM7/wmsp_valarm.o (.wram)
 }
 
@@ -135,7 +136,7 @@ Autoload MAIN
 {
 	Address 0x027E0000
 	Object asm/wm_wmsp_system.o
-	Object asm/wm_wmsp_indicate.o
+	Object lib/NitroSDK/wm/src/ARM7/wmsp_indicate.o (.text)
 	Object lib/NitroSDK/wm/src/ARM7/wmsp_request.o (.text)
 	Object lib/NitroSDK/wm/src/ARM7/wmsp_wl_control.o
 	Object lib/NitroSDK/wm/src/ARM7/req_Initialize.o

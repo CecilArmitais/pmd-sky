@@ -94,9 +94,3 @@ _0380B2C0:
 	.global _0380B364
 _0380B364:
 	.space 0xA4
-	.global _0380B408
-_0380B408:
-	.space 0x2C
-	.global _0380B434
-_0380B434:
-	.space 0x2C

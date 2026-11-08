@@ -386,8 +386,6 @@
 .public _0380B294
 .public _0380B2C0
 .public _0380B364
-.public _0380B408
-.public _0380B434
 .public WlIntrRfWakeup
 .public sub_037F846C
 .public sub_037F8478

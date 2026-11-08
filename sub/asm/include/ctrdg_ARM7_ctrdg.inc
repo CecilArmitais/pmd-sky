@@ -392,8 +392,6 @@
 .public _0380B294
 .public _0380B2C0
 .public _0380B364
-.public _0380B408
-.public _0380B434
 .public _s32_div_f
 .public _u32_div_f
 .public _u32_div_not_0_f

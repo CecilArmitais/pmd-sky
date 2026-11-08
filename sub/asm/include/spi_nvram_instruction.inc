@@ -535,8 +535,6 @@
 .public _027F9000
 .public _0380B2C0
 .public _0380B364
-.public _0380B408
-.public _0380B434
 .public _s32_div_f
 .public _u32_div_f
 .public calc_NextCRC

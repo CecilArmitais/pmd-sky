@@ -8,17 +8,43 @@ Autoload WRAM
 {
 	Address 0x037F8000
 	Object asm/wram.o
-	Object asm/wl_TaskMan_wram.o
-	Object asm/wl_BufMan_wram.o
-	Object asm/wl_WlCmdIf_wram.o
+	Object OBJECT(MainTaskRoutine,TaskMan.o) (.text)
+	Object OBJECT(AddTask,TaskMan.o) (.text)
+	Object OBJECT(DeleteTask,TaskMan.o) (.text)
+	Object OBJECT(LowestIdleTask,TaskMan.o) (.text)
+	Object OBJECT(ExecuteMessage,TaskMan.o) (.text)
+	Object OBJECT(NewHeapBuf,BufMan.o) (.text)
+	Object OBJECT(DeleteHeapBuf,BufMan.o) (.text)
+	Object OBJECT(AllocateHeapBuf,BufMan.o) (.text)
+	Object OBJECT(ReleaseHeapBuf,BufMan.o) (.text)
+	Object OBJECT(MoveHeapBuf,BufMan.o) (.text)
+	Object OBJECT(AddHeapBuf,BufMan.o) (.text)
+	Object OBJECT(GetHeapBufNextAdrs,BufMan.o) (.text)
+	Object OBJECT(RequestCmdTask,WlCmdIf.o) (.text)
+	Object OBJECT(SendMessageToWmDirect,WlCmdIf.o) (.text)
 	Object OBJECT(WStart,WlNic.o) (.text)
 	Object OBJECT(WStop,WlNic.o) (.text)
 	Object OBJECT(WSetStaState,WlNic.o) (.text)
-	Object asm/wl_WlIntr_wram.o
+	Object OBJECT(WlIntr,WlIntr.o) (.text)
+	Object OBJECT(WlIntrPreTbtt,WlIntr.o) (.text)
+	Object OBJECT(WlIntrTbtt,WlIntr.o) (.text)
+	Object OBJECT(WlIntrActEnd,WlIntr.o) (.text)
+	Object OBJECT(WlIntrCntOvf,WlIntr.o) (.text)
+	Object OBJECT(WlIntrTxErr,WlIntr.o) (.text)
+	Object OBJECT(WlIntrRxCntup,WlIntr.o) (.text)
+	Object OBJECT(WlIntrTxEnd,WlIntr.o) (.text)
+	Object OBJECT(WlIntrRxEnd,WlIntr.o) (.text)
+	Object OBJECT(WlIntrMpEnd,WlIntr.o) (.text)
+	Object OBJECT(WlIntrStartTx,WlIntr.o) (.text)
+	Object OBJECT(WlIntrStartRx,WlIntr.o) (.text)
+	Object OBJECT(SetParentTbttTxq,WlIntr.o) (.text)
+	Object OBJECT(MacBugTxMp,WlIntr.o) (.text)
+	Object OBJECT(AdjustRingPointer,WlIntr.o) (.text)
+	Object OBJECT(CheckKeyTxEnd,WlIntr.o) (.text)
 	Object lib/NitroSDK/wl_arm7/src/WlIntrTask.o
 	Object OBJECT(InitTxCtrl,TxCtrl.o) (.text)
-	Object asm/wl_RxCtrl_wram.o
-	Object asm/wl_WaitLoop.o
+	Object OBJECT(InitRxCtrl,RxCtrl.o) (.text)
+	Object lib/NitroSDK/wl_arm7/src/WaitLoop.o
 	Object lib/NitroSDK/os/src/os_irqHandler.o
 	Object asm/wm_wmsp_system_wram.o (.bss)
 	Object lib/NitroSDK/os/src/os_alloc.o (.bss)
@@ -152,19 +178,19 @@ Autoload MAIN
 	Object lib/NitroSDK/wm/src/ARM7/req_StartTestRxMode.o
 	Object lib/NitroSDK/wm/src/ARM7/req_StopTestRxMode.o
 	Object lib/NitroSDK/wl_arm7/src/WlSys.o
-	Object asm/wl_TaskMan.o
-	Object asm/wl_BufMan.o
+	Object lib/NitroSDK/wl_arm7/src/TaskMan.o (.text)
+	Object lib/NitroSDK/wl_arm7/src/BufMan.o (.text)
 	Object lib/NitroSDK/wl_arm7/src/WlNic.o (.text)
 	Object lib/NitroSDK/wl_arm7/src/Diag.o (.text)
-	Object asm/wl_WlIntr.o
+	Object lib/NitroSDK/wl_arm7/src/WlIntr.o (.text)
 	Object lib/NitroSDK/wl_arm7/src/CAM.o
-	Object asm/wl_WlCmdIf.o
+	Object lib/NitroSDK/wl_arm7/src/WlCmdIf.o (.text)
 	Object lib/NitroSDK/wl_arm7/src/MLME.o
 	Object lib/NitroSDK/wl_arm7/src/ParamCmd.o
 	Object lib/NitroSDK/wl_arm7/src/DevCmd.o (.text)
 	Object lib/NitroSDK/wl_arm7/src/MA.o
 	Object lib/NitroSDK/wl_arm7/src/TxCtrl.o (.text)
-	Object asm/wl_RxCtrl.o
+	Object lib/NitroSDK/wl_arm7/src/RxCtrl.o (.text)
 	Object lib/NitroSDK/wl_arm7/src/ApList.o
 	Object lib/NitroSDK/wl_arm7/src/Flash.o
 	Object asm/spi_nvram.o
@@ -173,10 +199,10 @@ Autoload MAIN
 	Object lib/NitroSDK/rtc/src/ARM7/instruction.o
 	Object lib/NitroSDK/rtc/src/ARM7/gpio_1.o
 	Object lib/NitroSDK/wm/src/ARM7/wmsp_request.o (.rodata)
-	Object asm/main_rodata_027F723C.o
+	Object lib/NitroSDK/wl_arm7/src/TaskMan.o (.rodata)
 	Object lib/NitroSDK/wl_arm7/src/WlNic.o (.rodata)
 	Object lib/NitroSDK/wl_arm7/src/Diag.o (.rodata)
-	Object asm/main_rodata_027F75C0.o
+	Object lib/NitroSDK/wl_arm7/src/WlCmdIf.o (.rodata)
 	Object lib/NitroSDK/wl_arm7/src/DevCmd.o (.rodata)
 	Object lib/NitroSDK/wl_arm7/src/TxCtrl.o (.rodata)
 	Object asm/main_bss_027F7878.o

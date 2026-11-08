@@ -518,7 +518,6 @@
 .public WmspMaMultiPollAckAlarmCallback
 .public WmspPxiCallback
 .public _027F7184
-.public _027F723C
 .public BC_ADRS
 .public MPKEY_ADRS
 .public NULL_ADRS
@@ -528,13 +527,6 @@
 .public _027F74EA
 .public _027F751C
 .public _027F7554
-.public _027F75C0
-.public _027F75E8
-.public _027F7618
-.public _027F7648
-.public _027F76A0
-.public _027F76F8
-.public _027F77B0
 .public _027F7868
 .public _027F7878
 .public _027F7898

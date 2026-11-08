@@ -284,13 +284,6 @@
 .public WlIntrTxEndTask
 .public WlIntrTxErr
 .public WvrBegin
-.public _027F75C0
-.public _027F75E8
-.public _027F7618
-.public _027F7648
-.public _027F76A0
-.public _027F76F8
-.public _027F77B0
 .public _027F8878
 .public _027F8DA0
 .public _03806FB8

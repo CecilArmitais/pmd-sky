@@ -165,21 +165,3 @@ _03807670:
 	.global _0380767C
 _0380767C:
 	.space 0x4
-	.global _03807680
-_03807680:
-	.space 0x24
-	.global OSi_ThreadInfo
-OSi_ThreadInfo:
-	.space 0x4
-	.global _038076A8
-_038076A8:
-	.space 0xC
-	.global _038076B4
-_038076B4:
-	.space 0xA4
-	.global _03807758
-_03807758:
-	.space 0xA4
-	.global _038077FC
-_038077FC:
-	.space 0x4

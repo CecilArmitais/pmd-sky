@@ -47,11 +47,13 @@ Autoload WRAM
 	Object lib/NitroSDK/wl_arm7/src/WaitLoop.o
 	Object lib/NitroSDK/os/src/os_irqHandler.o
 	Object asm/wm_wmsp_system_wram.o (.bss)
+	Object lib/NitroSDK/os/src/os_thread.o (.bss)
+	Object asm/wram_bss_038077FC.o
 	Object lib/NitroSDK/os/src/os_alloc.o (.bss)
 	Object asm/os_os_irqTable.o
 	Object asm/os_os_interrupt.o
 	Object asm/os_os_spinLock.o
-	Object asm/os_os_thread.o
+	Object lib/NitroSDK/os/src/os_thread.o (.text)
 	Object lib/NitroSDK/os/src/os_context.o
 	Object lib/NitroSDK/os/src/os_message.o
 	Object lib/NitroSDK/os/src/os_mutex.o

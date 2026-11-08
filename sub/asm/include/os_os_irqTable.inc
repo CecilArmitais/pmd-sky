@@ -324,11 +324,7 @@
 .public _03807648
 .public _03807670
 .public _0380767C
-.public _03807680
 .public OSi_ThreadInfo
-.public _038076A8
-.public _038076B4
-.public _03807758
 .public _038077FC
 .public _03807824
 .public _03807828

@@ -313,7 +313,7 @@ void SetParentTbttTxqTask(void)
     }
 }
 
-static LPRXFRM TakeoutRxFrame(LPRXFRM_MAC pMFrm, u32 length)
+static LPRXFRM TakeoutRxFrame(LPRXFRM_MAC pMFrm, u32 length) __attribute__((never_inline))
 {
     LPRXPACKET pPacket;
     LPRXFRM pFrm;

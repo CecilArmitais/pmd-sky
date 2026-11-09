@@ -234,7 +234,6 @@
 .public SNDi_SetTrackParam
 .public SPI_Init
 .public SPI_Lock
-.public SPI_SendWait
 .public SPI_Unlock
 .public SPIi_CheckEntry
 .public SPIi_CheckException

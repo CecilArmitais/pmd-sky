@@ -114,7 +114,7 @@ Autoload WRAM
 	Object asm/spi_tp_sampling.o
 	Object lib/NitroSDK/spi/src/ARM7/pm/pm.o (.text)
 	Object lib/NitroSDK/spi/src/ARM7/pm/pm_send.o
-	Object asm/spi_pm_pmic.o
+	Object lib/NitroSDK/spi/src/ARM7/pm/pm_pmic.o
 	Object lib/NitroSDK/spi/src/ARM7/pm/pm_utility.o (.text)
 	Object lib/NitroSDK/spi/src/ARM7/pm/pm_sleep.o
 	Object lib/NitroSDK/spi/src/ARM7/pm/pm_selfBlink.o (.text)

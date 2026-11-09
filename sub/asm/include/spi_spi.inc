@@ -242,7 +242,6 @@
 .public SNDi_SetSurroundDecay
 .public SNDi_SetTrackParam
 .public SPI_DummyWaitReceive
-.public SPI_SendWait
 .public SendMessageToWmDirect
 .public SetFatalErr
 .public SetParentTbttTxq

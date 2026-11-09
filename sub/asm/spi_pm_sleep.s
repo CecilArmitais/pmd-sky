@@ -27,11 +27,11 @@ PMi_DoSleep: ; 0x03804F1C
 	bl SND_BeginSleep
 	mov r0, #1
 	bl PMi_ResetControl
-	ldr r0, _038050DC ; =_03809E4E
+	ldr r0, _038050DC ; =PMi_TriggerBL
 	ldrh r0, [r0]
 	tst r0, #1
 	beq _03804FA0
-	ldr r0, _038050E0 ; =_03809E4C
+	ldr r0, _038050E0 ; =PMi_KeyPattern
 	ldr r1, _038050E4 ; =0x04000132
 	ldrh r2, [r0]
 	mov r0, #0x1000
@@ -39,14 +39,14 @@ PMi_DoSleep: ; 0x03804F1C
 	strh r2, [r1]
 	bl OS_EnableIrqMask
 _03804FA0:
-	ldr r0, _038050DC ; =_03809E4E
+	ldr r0, _038050DC ; =PMi_TriggerBL
 	ldrh r0, [r0]
 	tst r0, #4
 	beq _03804FB8
 	mov r0, #0x400000
 	bl OS_EnableIrqMask
 _03804FB8:
-	ldr r0, _038050DC ; =_03809E4E
+	ldr r0, _038050DC ; =PMi_TriggerBL
 	ldrh r0, [r0]
 	tst r0, #2
 	beq _03804FFC
@@ -64,14 +64,14 @@ _03804FB8:
 	mov r0, #0x80
 	bl OS_EnableIrqMask
 _03804FFC:
-	ldr r0, _038050DC ; =_03809E4E
+	ldr r0, _038050DC ; =PMi_TriggerBL
 	ldrh r0, [r0]
 	tst r0, #8
 	beq _03805014
 	mov r0, #0x100000
 	bl OS_EnableIrqMask
 _03805014:
-	ldr r0, _038050DC ; =_03809E4E
+	ldr r0, _038050DC ; =PMi_TriggerBL
 	ldrh r0, [r0]
 	tst r0, #0x10
 	beq _0380502C
@@ -88,7 +88,7 @@ _0380502C:
 	mov r1, r6
 	mov r0, #0
 	bl PMi_SetRegister
-	ldr r0, _038050DC ; =_03809E4E
+	ldr r0, _038050DC ; =PMi_TriggerBL
 	ldrh r1, [r0]
 	tst r1, #0x20
 	movne r0, #6
@@ -106,7 +106,7 @@ _0380502C:
 	bl PMi_SetControl
 	bl SND_EndSleep
 	mov r1, #0
-	ldr r3, _038050EC ; =_03809E54
+	ldr r3, _038050EC ; =PMi_Work
 	mov r2, r1
 	mov r0, #0x62
 	str r1, [r3, #0x20]
@@ -123,9 +123,9 @@ _0380502C:
 	bx lr
 	.align 2, 0
 _038050D8: .word 0x04000208
-_038050DC: .word _03809E4E
-_038050E0: .word _03809E4C
+_038050DC: .word PMi_TriggerBL
+_038050E0: .word PMi_KeyPattern
 _038050E4: .word 0x04000132
 _038050E8: .word 0x04000134
-_038050EC: .word _03809E54
+_038050EC: .word PMi_Work
 	arm_func_end PMi_DoSleep

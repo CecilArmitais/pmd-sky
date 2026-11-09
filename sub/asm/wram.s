@@ -352,7 +352,7 @@ _037F84B8: .word 0x027FFE1D
 	arm_func_start VBlankIntr
 VBlankIntr: ; 0x037F84BC
 	stmdb sp!, {r3, lr}
-	ldr r0, _037F84DC ; =_03809E50
+	ldr r0, _037F84DC ; =PMi_Initialized
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _037F84D4
@@ -361,5 +361,5 @@ _037F84D4:
 	ldmia sp!, {r3, lr}
 	bx lr
 	.align 2, 0
-_037F84DC: .word _03809E50
+_037F84DC: .word PMi_Initialized
 	arm_func_end VBlankIntr

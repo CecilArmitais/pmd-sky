@@ -347,10 +347,10 @@
 .public _03809D74
 .public _03809DA0
 .public _03809E48
-.public _03809E4C
-.public _03809E4E
-.public _03809E50
-.public _03809E54
+.public PMi_KeyPattern
+.public PMi_TriggerBL
+.public PMi_Initialized
+.public PMi_Work
 .public _03809E80
 .public _03809E88
 .public _03809E98

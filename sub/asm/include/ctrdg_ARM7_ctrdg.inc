@@ -86,7 +86,6 @@
 .public OS_CreateThread
 .public OS_CreateVAlarm
 .public OS_DisableInterrupts
-.public OS_DisableIrq
 .public OS_DisableIrqMask
 .public OS_DisableScheduler
 .public OS_EnableIrqMask

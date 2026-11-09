@@ -1,9 +1,6 @@
 	.include "asm/macros.inc"
 
 	.bss
-	.global _03809E80
-_03809E80:
-	.space 0x8
 	.global _03809E88
 _03809E88:
 	.space 0x10

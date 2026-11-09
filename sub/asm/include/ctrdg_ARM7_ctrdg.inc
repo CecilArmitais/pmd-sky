@@ -323,7 +323,6 @@
 .public _0380755C
 .public _03807564
 .public PMi_LEDStatus
-.public _03807570
 .public _03807600
 .public OSi_ThreadInfo
 .public _038077FC
@@ -361,7 +360,6 @@
 .public PMi_TriggerBL
 .public PMi_Initialized
 .public PMi_Work
-.public _03809E80
 .public _03809E88
 .public _03809E98
 .public _03809F3C

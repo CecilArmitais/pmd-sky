@@ -97,7 +97,8 @@ Autoload WRAM
 	Object lib/NitroSDK/card/src/card_rom.o (.bss)
 	Object asm/wram_bss_038098C0.o
 	Object lib/NitroSDK/spi/src/ARM7/pm/pm.o (.bss)
-	Object asm/wram_bss_03809E80.o
+	Object lib/NitroSDK/spi/src/ARM7/pm/pm_selfBlink.o (.bss)
+	Object asm/wram_bss_03809E88.o
 	Object lib/NitroSDK/snd/src/snd_alarm.o
 	Object lib/NitroSDK/snd/src/snd_command.o (.text)
 	Object asm/wram_frag_sub_03802618.o
@@ -116,7 +117,7 @@ Autoload WRAM
 	Object asm/spi_pm_pmic.o
 	Object lib/NitroSDK/spi/src/ARM7/pm/pm_utility.o (.text)
 	Object lib/NitroSDK/spi/src/ARM7/pm/pm_sleep.o
-	Object asm/spi_pm_selfBlink.o
+	Object lib/NitroSDK/spi/src/ARM7/pm/pm_selfBlink.o (.text)
 	Object asm/wvr_wvr.o
 	Object asm/spi_mic.o
 	Object asm/spi_mic_sampling.o
@@ -135,7 +136,8 @@ Autoload WRAM
 	Object lib/NitroSDK/card/src/card_rom.o (.data)
 	Object asm/wm_wmsp_system_wram_data_03807564.o
 	Object lib/NitroSDK/spi/src/ARM7/pm/pm_utility.o (.data)
-	Object asm/wm_wmsp_system_wram_data_03807570.o
+	Object lib/NitroSDK/spi/src/ARM7/pm/pm_selfBlink.o (.data)
+	Object asm/wm_wmsp_system_wram_data_03807600.o
 	Object lib/NitroSDK/wm/src/ARM7/wmsp_indicate.o (.wram)
 	Object lib/NitroSDK/wm/src/ARM7/wmsp_valarm.o (.wram)
 }

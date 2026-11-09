@@ -131,7 +131,7 @@ Autoload WRAM
 	Object lib/NitroSDK/ctrdg/src/ctrdg.o (.text)
 	Object asm/wram.o (.wram)
 	Object lib/NitroSDK/ctrdg/src/ARM7/ctrdg_ARM7.o (.text)
-	Object asm/wram_frag_sub_038069C0.o
+	Object asm/wram_frag__ll_mod.o
 	Object lib/NitroSDK/snd/src/ARM7/snd_exchannel.o (.rodata)
 	Object lib/NitroSDK/card/src/card_spi.o (.rodata)
 	Object asm/wram_frag_rodata_03807210.o (.rodata)

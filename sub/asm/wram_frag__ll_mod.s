@@ -3,13 +3,13 @@
 
 	.text
 
-	arm_func_start sub_038069C0
-sub_038069C0: ; 0x038069C0
+	arm_func_start _ll_mod
+_ll_mod: ; 0x038069C0
 	stmdb sp!, {r4, r5, r6, r7, fp, ip, lr}
 	mov r4, r1
 	orr r4, r4, #1
 	b _038069E0
-	arm_func_end sub_038069C0
+	arm_func_end _ll_mod
 
 	arm_func_start _ll_sdiv
 _ll_sdiv: ; 0x038069D0
@@ -147,7 +147,7 @@ _ll_udiv: ; 0x03806B80
 	stmdb sp!, {r4, r5, r6, r7, fp, ip, lr}
 	mov r4, #0
 	b _03806B94
-_03806B8C:
+_ull_mod:
 	stmdb sp!, {r4, r5, r6, r7, fp, ip, lr}
 	mov r4, #1
 _03806B94:

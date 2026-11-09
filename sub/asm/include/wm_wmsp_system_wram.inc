@@ -381,6 +381,6 @@
 .public sub_038060D4
 .public MI_SetCartridgeRomCycle1st
 .public MI_SetCartridgeRomCycle2nd
-.public sub_038069C0
+.public _ll_mod
 .public _ll_sdiv
 .public _ll_udiv

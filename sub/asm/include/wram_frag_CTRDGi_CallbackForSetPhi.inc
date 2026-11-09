@@ -30,17 +30,10 @@
 .public CARDi_VerifyBackupCore
 .public CARDi_WaitTask
 .public CARDi_WriteBackupCore
-.public CTRDG_CheckPullOut_Polling
-.public CTRDG_Init
 .public CTRDG_IsExisting
 .public CTRDG_IsPulledOut
-.public CTRDG_VibPulseEdgeUpdate
-.public CTRDGi_CallbackForCTREx
-.public CTRDGi_CallbackForInitModuleInfo
-.public CTRDGi_CallbackForPulledOut
 .public CTRDGi_ChangeLatestAccessCycle
 .public CTRDGi_InitCommon
-.public CTRDGi_InitModuleInfo
 .public CTRDGi_LockByProcessor
 .public CTRDGi_SendtoPxi
 .public CTRDGi_UnlockByProcessor
@@ -321,7 +314,6 @@
 .public _0380755C
 .public _03807564
 .public PMi_LEDStatus
-.public _03807600
 .public OSi_ThreadInfo
 .public _03807824
 .public _03807828
@@ -363,8 +355,6 @@
 .public _0380AAFC
 .public _0380B1FC
 .public _0380B24C
-.public _0380B264
-.public _0380B294
 .public _0380B2C0
 .public _0380B364
 .public WlIntrRfWakeup

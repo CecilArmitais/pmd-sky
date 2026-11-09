@@ -3,46 +3,6 @@
 
 	.text
 
-	arm_func_start CTRDGi_CallbackForSetPhi
-CTRDGi_CallbackForSetPhi: ; 0x03806944
-	stmdb sp!, {r3, r4, r5, r6, r7, lr}
-	and r0, r1, #0x3f
-	cmp r0, #3
-	bne _038069AC
-	ldr r3, _038069B8 ; =0x04000204
-	ldr r0, _038069BC ; =0x01FFFFC0
-	ldrh r2, [r3]
-	and r0, r1, r0
-	mov r1, r0, lsr #6
-	bic r0, r2, #0x60
-	orr r0, r0, r1, lsl #5
-	strh r0, [r3]
-	mov r7, #1
-	mov r6, #0x11
-	mov r5, #0x12
-	mov r4, #0
-	b _03806990
-_03806988:
-	mov r0, r7
-	bl SVC_WaitByLoop
-_03806990:
-	mov r0, r6
-	mov r1, r5
-	mov r2, r4
-	bl PXI_SendWordByFifo
-	cmp r0, #0
-	bne _03806988
-	b _038069B0
-_038069AC:
-	bl OS_Terminate
-_038069B0:
-	ldmia sp!, {r3, r4, r5, r6, r7, lr}
-	bx lr
-	.align 2, 0
-_038069B8: .word 0x04000204
-_038069BC: .word 0x01FFFFC0
-	arm_func_end CTRDGi_CallbackForSetPhi
-
 	arm_func_start sub_038069C0
 sub_038069C0: ; 0x038069C0
 	stmdb sp!, {r4, r5, r6, r7, fp, ip, lr}

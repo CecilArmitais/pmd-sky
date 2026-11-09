@@ -30,8 +30,6 @@
 .public CARDi_VerifyBackupCore
 .public CARDi_WaitTask
 .public CARDi_WriteBackupCore
-.public CTRDG_CheckPullOut_Polling
-.public CTRDG_Init
 .public CTRDG_IsExisting
 .public CTRDG_IsPulledOut
 .public CTRDG_VibPulseEdgeUpdate

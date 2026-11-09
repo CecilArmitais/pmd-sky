@@ -16,6 +16,7 @@ MWCCVER_NITROSDK := 2.0/sp1p2
 OPTFLAGS_SDK     := -O4,s
 LIB_SRC_PREFIX   := ../
 PRECOMPILE_SRC_NITROSDK := ../lib/include/pch/nitro_pch.pch
+EXTRA_LIB_OBJS := $(BUILD_DIR)/lib/NitroSDK/ctrdg/src/ARM7/ctrdg_ARM7.o
 
 LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/math/src/math.c \
@@ -42,6 +43,7 @@ LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/spi/src/ARM7/mic/mic_sampling.c \
 	../lib/NitroSDK/os/src/os_arena.c \
 	../lib/NitroSDK/ctrdg/src/ctrdg.c \
+	../lib/NitroSDK/ctrdg/src/ARM7/ctrdg.c \
 	../lib/NitroSDK/pxi/src/pxi_init.c \
 	../lib/NitroSDK/pxi/src/pxi_fifo.c \
 	../lib/NitroSDK/wm/src/ARM7/req_AutoDeAuth.c \
@@ -128,6 +130,9 @@ LIB_C_SRCS_LIST := \
 MWCFLAGS_C_EXTRA := -DSDK_TS -DSDK_CODE_ARM -DSDK_FINALROM -DSDK_CW -DSDK_CW_FORCE_EXPORT_SUPPORT -DNNS_FINALROM -DSDK_WIRELESS_IN_VRAM -DSDK_NOINIT -fp soft -sym on
 
 include ../common.mk
+
+$(BUILD_DIR)/lib/NitroSDK/ctrdg/src/ARM7/ctrdg_ARM7.o: $(BUILD_DIR)/lib/NitroSDK/ctrdg/src/ARM7/ctrdg.o
+	cp $< $@
 
 $(PRECOMPILE_OBJ) $(PRECOMPILE_OBJ_NITROSDK) $(PRECOMPILE_OBJ_NITROSYSTEM) $(PRECOMPILE_OBJ_NITRODWC) $(PRECOMPILE_OBJ_LIBOTHER): DEFINES = $(GLB_DEFINES) -DSDK_4M
 

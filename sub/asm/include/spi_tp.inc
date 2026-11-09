@@ -426,7 +426,6 @@
 .public SVC_GetPitchTable
 .public SVC_GetVolumeTable
 .public sub_03804498
-.public sub_038050F0
 .public sub_03805B10
 .public sub_03805C64
 .public sub_03805E64

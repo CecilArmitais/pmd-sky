@@ -428,7 +428,6 @@
 .public SVC_GetVolumeTable
 .public sub_03803E3C
 .public sub_03804498
-.public sub_038050F0
 .public sub_03805E64
 .public sub_03805FD0
 .public sub_038060D4

@@ -222,10 +222,10 @@ _037F82C8:
 	strh r0, [r4, #0x7a]
 	bl PXI_Init
 	mov r0, #8
-	bl sub_037FCA94
+	bl OS_GetArenaHi
 	mov r4, r0
 	mov r0, #8
-	bl sub_037FCAA8
+	bl OS_GetArenaLo
 	mov r1, r0
 	mov r2, r4
 	mov r0, #8
@@ -233,19 +233,19 @@ _037F82C8:
 	bl OS_InitAlloc
 	mov r4, r0
 	mov r0, #8
-	bl sub_037FCA94
+	bl OS_GetArenaHi
 	sub r2, r0, r4
 	mov r0, r4
 	mov r1, #0
 	bl MI_CpuFill8
 	mov r1, r4
 	mov r0, #8
-	bl OS_SetArenaHi
+	bl OS_SetArenaLo
 	mov r0, #8
-	bl sub_037FCA94
+	bl OS_GetArenaHi
 	mov r4, r0
 	mov r0, #8
-	bl sub_037FCAA8
+	bl OS_GetArenaLo
 	mov r1, r0
 	mov r2, r4
 	mov r0, #8

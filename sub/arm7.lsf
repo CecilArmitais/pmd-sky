@@ -50,14 +50,14 @@ Autoload WRAM
 	Object lib/NitroSDK/os/src/os_interrupt.o
 	Object lib/NitroSDK/os/src/os_spinLock.o
 	Object lib/NitroSDK/os/src/os_thread.o (.bss)
-	Object asm/wram_bss_038077FC.o
+	Object lib/NitroSDK/os/src/os_arena.o (.bss)
 	Object lib/NitroSDK/os/src/os_alloc.o (.bss)
 	Object lib/NitroSDK/os/src/os_thread.o (.text)
 	Object lib/NitroSDK/os/src/os_context.o
 	Object lib/NitroSDK/os/src/os_message.o
 	Object lib/NitroSDK/os/src/os_mutex.o
 	Object lib/NitroSDK/os/src/os_init.o
-	Object asm/os_os_arena.o
+	Object lib/NitroSDK/os/src/os_arena.o (.text)
 	Object lib/NitroSDK/os/src/os_alloc.o (.text)
 	Object lib/NitroSDK/os/src/os_timer.o
 	Object lib/NitroSDK/os/src/os_tick.o

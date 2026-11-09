@@ -112,7 +112,7 @@
 .public OS_ResetSystem
 .public OS_SelectThread
 .public OS_SetAlarm
-.public OS_SetArenaHi
+.public OS_SetArenaLo
 .public OS_SetCurrentHeap
 .public OS_SetIrqFunction
 .public OS_SetIrqMask
@@ -306,7 +306,6 @@
 .public _03807564
 .public PMi_LEDStatus
 .public OSi_ThreadInfo
-.public _038077FC
 .public _03807824
 .public _03807828
 .public _03807838
@@ -364,8 +363,8 @@
 .public OSi_AllocateCardBus
 .public OSi_FreeCardBus
 .public OS_ReadOwnerOfLockWord
-.public sub_037FCA94
-.public sub_037FCAA8
+.public OS_GetArenaHi
+.public OS_GetArenaLo
 .public OS_IsAlarmAvailable
 .public OS_CreateAlarm
 .public OS_IsVAlarmAvailable

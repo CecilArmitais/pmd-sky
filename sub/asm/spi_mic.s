@@ -315,13 +315,13 @@ _03805774:
 	and r0, r0, #1
 	cmp r0, #1
 	bne _038057A8
-	bl sub_03805C64
+	bl MIC_ExecSampling12
 	ldr r1, [r4, #8]
 	tst r1, #2
 	eorne r0, r0, #0x8000
 	b _038057B8
 _038057A8:
-	bl sub_03805B10
+	bl MIC_ExecSampling8
 	ldr r1, [r4, #8]
 	tst r1, #2
 	eorne r0, r0, #0x80
@@ -480,7 +480,7 @@ _038059A0:
 	and r0, r5, #1
 	cmp r0, #1
 	bne _038059EC
-	bl sub_03805C64
+	bl MIC_ExecSampling12
 	tst r5, #2
 	beq _038059D8
 	b _038059DC
@@ -494,7 +494,7 @@ _038059E4:
 _038059E8:
 	b _03805A0C
 _038059EC:
-	bl sub_03805B10
+	bl MIC_ExecSampling8
 	tst r5, #2
 	beq _038059FC
 	b _03805A00

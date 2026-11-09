@@ -39,6 +39,7 @@ LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/os/src/os_spinLock.c \
 	../lib/NitroSDK/os/src/os_system.c \
 	../lib/NitroSDK/os/src/os_interrupt.c \
+	../lib/NitroSDK/spi/src/ARM7/mic/mic_sampling.c \
 	../lib/NitroSDK/pxi/src/pxi_init.c \
 	../lib/NitroSDK/pxi/src/pxi_fifo.c \
 	../lib/NitroSDK/wm/src/ARM7/req_AutoDeAuth.c \

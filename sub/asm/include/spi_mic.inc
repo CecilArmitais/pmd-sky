@@ -354,7 +354,6 @@
 .public _03809F3C
 .public _0380AAFC
 .public _0380B1FC
-.public _0380B238
 .public _0380B24C
 .public _0380B25C
 .public _0380B260
@@ -421,8 +420,8 @@
 .public SVC_GetVolumeTable
 .public sub_03803E3C
 .public sub_03804498
-.public sub_03805B10
-.public sub_03805C64
+.public MIC_ExecSampling8
+.public MIC_ExecSampling12
 .public sub_03805E64
 .public sub_03805FD0
 .public sub_038060D4

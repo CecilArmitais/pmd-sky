@@ -363,8 +363,6 @@
 .public _0380AAFC
 .public _0380B1FC
 .public _0380B24C
-.public _0380B25C
-.public _0380B260
 .public _0380B264
 .public _0380B294
 .public _0380B2C0

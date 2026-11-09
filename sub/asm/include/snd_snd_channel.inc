@@ -346,8 +346,6 @@
 .public _0380AAFC
 .public _0380B1FC
 .public _0380B24C
-.public _0380B25C
-.public _0380B260
 .public _s32_div_f
 .public _u32_div_f
 .public WlIntrRfWakeup

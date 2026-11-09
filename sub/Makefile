@@ -32,6 +32,7 @@ LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/spi/src/ARM7/pm/pm_send.c \
 	../lib/NitroSDK/spi/src/ARM7/pm/pm.c \
 	../lib/NitroSDK/spi/src/ARM7/pm/pm_sleep.c \
+	../lib/NitroSDK/spi/src/ARM7/pm/pm_utility.c \
 	../lib/NitroSDK/os/src/os_irqTable.c \
 	../lib/NitroSDK/os/src/os_spinLock.c \
 	../lib/NitroSDK/os/src/os_system.c \

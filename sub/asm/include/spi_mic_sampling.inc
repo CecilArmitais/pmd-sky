@@ -317,7 +317,7 @@
 .public _03807558
 .public _0380755C
 .public _03807564
-.public _0380756C
+.public PMi_LEDStatus
 .public _03807570
 .public OSi_ThreadInfo
 .public _038077FC

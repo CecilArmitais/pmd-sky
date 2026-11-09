@@ -23,7 +23,7 @@ PM_SelfBlinkProc: ; 0x038050FC
 _03805138:
 	cmp r3, #4
 	bge _03805164
-	ldr r0, _03805214 ; =_0380756C
+	ldr r0, _03805214 ; =PMi_LEDStatus
 	ldr r0, [r0]
 	cmp r3, r0
 	beq _03805208
@@ -66,7 +66,7 @@ _03805164:
 	str r2, [r0]
 	movhs r1, #0
 	strhs r1, [r0]
-	ldr r0, _03805214 ; =_0380756C
+	ldr r0, _03805214 ; =PMi_LEDStatus
 	ldr r0, [r0]
 	cmp r3, r0
 	beq _03805208
@@ -79,7 +79,7 @@ _03805208:
 	bx lr
 	.align 2, 0
 _03805210: .word _03809E80
-_03805214: .word _0380756C
+_03805214: .word PMi_LEDStatus
 _03805218: .word _03807570
 	arm_func_end PM_SelfBlinkProc
 

@@ -83,7 +83,7 @@ Autoload WRAM
 	Object lib/NitroSDK/pad/src/ARM7/pad_xyButton.o (.text)
 	Object lib/NitroSDK/snd/src/ARM7/snd_global.o
 	Object lib/NitroSDK/snd/src/ARM7/snd_channel.o (.text)
-	Object asm/snd_snd_util.o
+	Object lib/NitroSDK/snd/src/snd_util.o (.text)
 	Object lib/NitroSDK/snd/src/snd_main.o (.text)
 	Object lib/NitroSDK/snd/src/ARM7/snd_capture.o
 	Object lib/NitroSDK/snd/src/ARM7/snd_exchannel.o (.text)
@@ -136,13 +136,14 @@ Autoload WRAM
 	Object asm/wram.o (.wram)
 	Object lib/NitroSDK/ctrdg/src/ARM7/ctrdg_ARM7.o (.text)
 	Object asm/wram_frag__ll_mod.o
+	Object lib/NitroSDK/snd/src/snd_util.o (.rodata)
 	Object lib/NitroSDK/snd/src/ARM7/snd_exchannel.o (.rodata)
 	Object lib/NitroSDK/card/src/card_spi.o (.rodata)
 	Object lib/NitroSDK/spi/src/ARM7/mic/mic_irq.o (.rodata)
 	Object lib/NitroSDK/os/src/os_reset.o (.wram)
 	Object asm/wm_wmsp_system_wram.o (.wram)
 	Object lib/NitroSDK/snd/src/ARM7/snd_channel.o (.data)
-	Object asm/wm_wmsp_system_wram_data.o
+	Object lib/NitroSDK/snd/src/snd_util.o (.data)
 	Object lib/NitroSDK/card/src/card_rom.o (.data)
 	Object lib/NitroSDK/card/src/ARM7/card_pullOut.o (.data)
 	Object lib/NitroSDK/spi/src/ARM7/pm/pm_utility.o (.data)

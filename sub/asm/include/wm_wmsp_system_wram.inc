@@ -293,8 +293,6 @@
 .public sub_037FE754
 .public sub_037FE7B0
 .public SND_SetMasterVolume
-.public sub_037FEDCC
-.public sub_037FEE4C
 .public SND_StopIntervalTimer
 .public SND_SendWakeupMessage
 .public SNDi_LockMutex

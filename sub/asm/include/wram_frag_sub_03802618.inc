@@ -263,10 +263,8 @@
 .public WvrBegin
 .public _027F8878
 .public _027F8DA0
-.public _03806FB8
 .public SNDi_DecibelSquareTable
 .public OS_IRQTable
-.public _0380755C
 .public PMi_LEDStatus
 .public OSi_ThreadInfo
 .public _03807824
@@ -309,8 +307,6 @@
 .public sub_037FE754
 .public sub_037FE7B0
 .public SND_SetMasterVolume
-.public sub_037FEDCC
-.public sub_037FEE4C
 .public SND_StopIntervalTimer
 .public SND_SendWakeupMessage
 .public SNDi_LockMutex

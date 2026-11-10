@@ -56,9 +56,6 @@
 .public InitTxCtrl
 .public IntrCarrierSuppresionSignal
 .public LowestIdleTask
-.public MIC_DisableMultipleInterrupt
-.public MIC_EnableMultipleInterrupt
-.public MIC_SetIrqFunction
 .public MLME_IssueBeaconSendIndication
 .public MacBugTxMp
 .public MainTaskRoutine
@@ -302,7 +299,6 @@
 .public _027F8DA0
 .public _03806FB8
 .public SNDi_DecibelSquareTable
-.public _03807210
 .public OS_IRQTable
 .public _03807558
 .public _0380755C
@@ -347,7 +343,6 @@
 .public _03809E98
 .public _03809F3C
 .public _0380AAFC
-.public _0380B24C
 .public _s32_div_f
 .public _u32_div_f
 .public WlIntrRfWakeup
@@ -388,8 +383,6 @@
 .public sub_03804498
 .public MIC_ExecSampling8
 .public MIC_ExecSampling12
-.public sub_03805E64
-.public sub_03805FD0
 .public sub_038060D4
 .public MI_SetCartridgeRomCycle1st
 .public MI_SetCartridgeRomCycle2nd

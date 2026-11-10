@@ -41,6 +41,7 @@ LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/os/src/os_system.c \
 	../lib/NitroSDK/os/src/os_interrupt.c \
 	../lib/NitroSDK/spi/src/ARM7/mic/mic.c \
+	../lib/NitroSDK/spi/src/ARM7/mic/mic_irq.c \
 	../lib/NitroSDK/spi/src/ARM7/mic/mic_sampling.c \
 	../lib/NitroSDK/os/src/os_arena.c \
 	../lib/NitroSDK/ctrdg/src/ctrdg.c \

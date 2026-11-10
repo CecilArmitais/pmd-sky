@@ -138,7 +138,8 @@ LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/wm/src/ARM7/wmsp_indicate.c \
 	../lib/NitroSDK/snd/src/ARM7/snd_exchannel.c \
 	../lib/NitroSDK/card/src/card_spi.c \
-	../lib/NitroSDK/wvr/src/ARM7/wvr.c
+	../lib/NitroSDK/wvr/src/ARM7/wvr.c \
+	../lib/NitroSDK/snd/src/ARM7/snd_channel.c
 MWCFLAGS_C_EXTRA := -DSDK_TS -DSDK_CODE_ARM -DSDK_FINALROM -DSDK_CW -DSDK_CW_FORCE_EXPORT_SUPPORT -DNNS_FINALROM -DSDK_WIRELESS_IN_VRAM -DSDK_NOINIT -fp soft -sym on
 
 include ../common.mk

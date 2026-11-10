@@ -266,7 +266,6 @@
 .public _03806FB8
 .public SNDi_DecibelSquareTable
 .public OS_IRQTable
-.public _03807558
 .public _0380755C
 .public PMi_LEDStatus
 .public OSi_ThreadInfo
@@ -275,9 +274,6 @@
 .public _03807838
 .public _0380785C
 .public _03807860
-.public _03807910
-.public _03807914
-.public _03807924
 .public SNDi_SharedWork
 .public SNDi_Work
 .public _038083B0

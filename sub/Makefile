@@ -33,6 +33,7 @@ LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/spi/src/ARM7/spi.c \
 	../lib/NitroSDK/spi/src/ARM7/nvram/nvram.c \
 	../lib/NitroSDK/spi/src/ARM7/nvram/nvram_instruction.c \
+	../lib/NitroSDK/spi/src/ARM7/tp/tp.c \
 	../lib/NitroSDK/spi/src/ARM7/pm/pm_send.c \
 	../lib/NitroSDK/spi/src/ARM7/pm/pm.c \
 	../lib/NitroSDK/spi/src/ARM7/pm/pm_sleep.c \

@@ -226,14 +226,10 @@
 .public StartBeaconFrame
 .public StartExChannel
 .public StopBeaconFrame
-.public TP_AnalyzeCommand
 .public TP_ExecSampling
-.public TP_ExecuteProcess
-.public TP_Init
 .public TPi_DetectPos
 .public TPi_DetectTouch
 .public TakeoutRxFrame
-.public TpVAlarmHandler
 .public TxqEndBroadCast
 .public TxqEndData
 .public TxqEndManCtrl
@@ -302,9 +298,6 @@
 .public _038083B0
 .public _038085F0
 .public _03808DF0
-.public _03809D70
-.public _03809D74
-.public _03809DA0
 .public _03809E48
 .public PMi_KeyPattern
 .public PMi_TriggerBL
@@ -375,7 +368,6 @@
 .public SVC_GetSinTable
 .public SVC_GetPitchTable
 .public SVC_GetVolumeTable
-.public sub_03803E3C
 .public sub_03804498
 .public MIC_ExecSampling8
 .public MIC_ExecSampling12

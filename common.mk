@@ -333,6 +333,9 @@ $(BUILD_DIR)/lib/NitroSDK/snd/src/snd_util.o: BUILD_C_LIB := $(subst -ipa file,,
 WM_ARM7_C_OBJS := $(filter $(BUILD_DIR)/lib/NitroSDK/wm/src/ARM7/%,$(LIB_C_OBJS))
 $(WM_ARM7_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITROSDK) -I$(WORK_DIR)/lib/NitroSDK/wm/include/ARM7 -c -o
 
+WVR_ARM7_C_OBJS := $(filter $(BUILD_DIR)/lib/NitroSDK/wvr/src/ARM7/%,$(LIB_C_OBJS))
+$(WVR_ARM7_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITROSDK) -I$(WORK_DIR)/lib/NitroSDK/wm/include -I$(WORK_DIR)/lib/NitroSDK/wm/include/ARM7 -c -o
+
 $(PRECOMPILE_DEPFILE):
 $(DEPFILES):
 

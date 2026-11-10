@@ -102,7 +102,7 @@ Autoload WRAM
 	Object lib/NitroSDK/spi/src/ARM7/tp/tp_sampling.o (.bss)
 	Object lib/NitroSDK/spi/src/ARM7/pm/pm.o (.bss)
 	Object lib/NitroSDK/spi/src/ARM7/pm/pm_selfBlink.o (.bss)
-	Object asm/wram_bss_03809E88.o
+	Object lib/NitroSDK/wvr/src/ARM7/wvr.o (.bss)
 	Object lib/NitroSDK/spi/src/ARM7/mic/mic.o (.bss)
 	Object lib/NitroSDK/spi/src/ARM7/mic/mic_sampling.o (.bss)
 	Object lib/NitroSDK/spi/src/ARM7/mic/mic_irq.o (.bss)
@@ -128,7 +128,7 @@ Autoload WRAM
 	Object lib/NitroSDK/spi/src/ARM7/pm/pm_utility.o (.text)
 	Object lib/NitroSDK/spi/src/ARM7/pm/pm_sleep.o
 	Object lib/NitroSDK/spi/src/ARM7/pm/pm_selfBlink.o (.text)
-	Object asm/wvr_wvr.o
+	Object lib/NitroSDK/wvr/src/ARM7/wvr.o (.text)
 	Object lib/NitroSDK/spi/src/ARM7/mic/mic.o (.text)
 	Object lib/NitroSDK/spi/src/ARM7/mic/mic_sampling.o (.text)
 	Object lib/NitroSDK/spi/src/ARM7/mic/mic_irq.o (.text)

@@ -289,10 +289,6 @@
 .public PMi_TriggerBL
 .public PMi_Initialized
 .public PMi_Work
-.public _03809E88
-.public _03809E98
-.public _03809F3C
-.public _0380AAFC
 .public _s32_div_f
 .public _u32_div_f
 .public WlIntrRfWakeup

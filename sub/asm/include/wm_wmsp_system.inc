@@ -239,7 +239,6 @@
 .public RND_init
 .public RND_rand
 .public RND_seed
-.public RTC_Init
 .public RTC_ReadAdjust
 .public RTC_ReadAlarm1
 .public RTC_ReadAlarm2
@@ -274,10 +273,6 @@
 .public RequestCmdTask
 .public ResetTxqPri
 .public RestoreTxFrame
-.public RtcAlarmIntr
-.public RtcPxiCallback
-.public RtcReturnResult
-.public RtcThread
 .public RxAssReqFrame
 .public RxAuthFrame
 .public RxBeaconFrame
@@ -505,12 +500,6 @@
 .public _027F89A0
 .public _027F8DA0
 .public _027F8DCC
-.public _027F8E28
-.public _027F8E2C
-.public _027F8E4C
-.public _027F8E5C
-.public _027F8F28
-.public _027F9000
 .public _0380B2C0
 .public _0380B364
 .public _s32_div_f

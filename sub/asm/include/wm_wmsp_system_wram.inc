@@ -133,7 +133,6 @@
 .public PMi_SwitchUtilityProc
 .public PXI_SendWordByFifo
 .public RND_init
-.public RTC_Init
 .public ReleaseAllWlHeapBuf
 .public ReleaseHeapBuf
 .public RequestCmdTask

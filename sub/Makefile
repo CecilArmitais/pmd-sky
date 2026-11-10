@@ -81,6 +81,7 @@ LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/wm/src/ARM7/valarm_SetMPData.c \
 	../lib/NitroSDK/wm/src/ARM7/wmsp_valarm.c \
 	../lib/NitroSDK/wm/src/ARM7/wmsp_port.c \
+	../lib/NitroSDK/rtc/src/ARM7/control.c \
 	../lib/NitroSDK/rtc/src/ARM7/instruction.c \
 	../lib/NitroSDK/snd/src/ARM7/snd_capture.c \
 	../lib/NitroSDK/wm/src/ARM7/wmsp_wl_control.c \

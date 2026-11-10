@@ -3,14 +3,8 @@
 .public AddTask
 .public AdjustRingPointer
 .public AllocateHeapBuf
-.public CARD_CheckPullOut_Polling
-.public CARD_CompareCardID
 .public CARD_Init
-.public CARD_InitPulledOutCallback
-.public CARD_IsCardIreqLo
-.public CARD_IsPulledOut
 .public CARD_SetThreadPriority
-.public CARDi_CallbackForPulledOut
 .public CARDi_CommandReadStatus
 .public CARDi_EraseBackupSectorCore
 .public CARDi_EraseBackupSubSectorCore
@@ -291,7 +285,6 @@
 .public OS_IRQTable
 .public _03807558
 .public _0380755C
-.public _03807564
 .public PMi_LEDStatus
 .public OSi_ThreadInfo
 .public _03807824
@@ -311,7 +304,6 @@
 .public _03809040
 .public cardi_common
 .public _03809660
-.public _038098C0
 .public _03809D70
 .public _03809D74
 .public _03809DA0

@@ -13,6 +13,3 @@ _03809F3C:
 	.global _0380AAFC
 _0380AAFC:
 	.space 0x700
-	.global _0380B1FC
-_0380B1FC:
-	.space 0x3C

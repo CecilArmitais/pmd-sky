@@ -62,14 +62,11 @@
 .public MIC_ExecuteProcess
 .public MIC_Init
 .public MIC_SetIrqFunction
-.public MIC_TimerHandler
 .public MI_CpuFill8
 .public MLME_IssueBeaconSendIndication
 .public MacBugTxMp
 .public MainTaskRoutine
 .public MakeBeaconFrame
-.public MicSetTimerValue
-.public MicTimerHandler
 .public MoveHeapBuf
 .public NVRAM_AnalyzeCommand
 .public NVRAM_ExecuteProcess
@@ -351,7 +348,6 @@
 .public _03809E98
 .public _03809F3C
 .public _0380AAFC
-.public _0380B1FC
 .public _0380B24C
 .public _s32_div_f
 .public _u32_div_f

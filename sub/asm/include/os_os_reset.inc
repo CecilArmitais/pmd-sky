@@ -54,7 +54,6 @@
 .public MainTaskRoutine
 .public MakeBeaconFrame
 .public MoveHeapBuf
-.public NVRAM_ReadDataBytes
 .public NewHeapBuf
 .public NitroSpMain
 .public OS_AllocFromHeap

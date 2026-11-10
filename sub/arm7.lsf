@@ -214,7 +214,7 @@ Autoload MAIN
 	Object lib/NitroSDK/wl_arm7/src/ApList.o
 	Object lib/NitroSDK/wl_arm7/src/Flash.o
 	Object lib/NitroSDK/spi/src/ARM7/nvram/nvram.o (.text)
-	Object asm/spi_nvram_instruction.o
+	Object lib/NitroSDK/spi/src/ARM7/nvram/nvram_instruction.o (.text)
 	Object asm/rtc_control.o
 	Object lib/NitroSDK/rtc/src/ARM7/instruction.o
 	Object lib/NitroSDK/rtc/src/ARM7/gpio_1.o

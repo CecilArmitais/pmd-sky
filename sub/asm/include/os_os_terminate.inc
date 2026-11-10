@@ -263,8 +263,6 @@
 .public WlIntrTxEndTask
 .public WlIntrTxErr
 .public WvrBegin
-.public _027F8878
-.public _027F8DA0
 .public SNDi_DecibelSquareTable
 .public OS_IRQTable
 .public PMi_LEDStatus

@@ -264,8 +264,6 @@
 .public WlIntrTxEndTask
 .public WlIntrTxErr
 .public WvrBegin
-.public _027F8878
-.public _027F8DA0
 .public OS_IRQTable
 .public PMi_LEDStatus
 .public OSi_ThreadInfo
@@ -283,8 +281,6 @@
 .public PMi_TriggerBL
 .public PMi_Initialized
 .public PMi_Work
-.public _0380B2C0
-.public _0380B364
 .public WlIntrRfWakeup
 .public sub_037F846C
 .public sub_037F8478

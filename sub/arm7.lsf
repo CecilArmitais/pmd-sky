@@ -108,7 +108,6 @@ Autoload WRAM
 	Object lib/NitroSDK/spi/src/ARM7/mic/mic_irq.o (.bss)
 	Object lib/NitroSDK/ctrdg/src/ctrdg.o (.bss)
 	Object lib/NitroSDK/ctrdg/src/ARM7/ctrdg_ARM7.o (.bss)
-	Object asm/wram_bss_0380B2C0.o
 	Object lib/NitroSDK/snd/src/snd_alarm.o
 	Object lib/NitroSDK/snd/src/snd_command.o (.text)
 	Object asm/wram_frag_sub_03802618.o
@@ -141,7 +140,7 @@ Autoload WRAM
 	Object lib/NitroSDK/card/src/card_spi.o (.rodata)
 	Object lib/NitroSDK/spi/src/ARM7/mic/mic_irq.o (.rodata)
 	Object lib/NitroSDK/os/src/os_reset.o (.wram)
-	Object asm/wm_wmsp_system_wram.o (.wram)
+	Object lib/NitroSDK/wm/src/ARM7/wmsp_system.o (.wram)
 	Object lib/NitroSDK/snd/src/ARM7/snd_channel.o (.data)
 	Object lib/NitroSDK/snd/src/snd_util.o (.data)
 	Object lib/NitroSDK/card/src/card_rom.o (.data)
@@ -156,7 +155,7 @@ Autoload WRAM
 Autoload MAIN
 {
 	Address 0x027E0000
-	Object asm/wm_wmsp_system.o
+	Object lib/NitroSDK/wm/src/ARM7/wmsp_system.o (.text)
 	Object lib/NitroSDK/wm/src/ARM7/wmsp_indicate.o (.text)
 	Object lib/NitroSDK/wm/src/ARM7/wmsp_request.o (.text)
 	Object lib/NitroSDK/wm/src/ARM7/wmsp_wl_control.o
@@ -228,7 +227,7 @@ Autoload MAIN
 	Object lib/NitroSDK/wl_arm7/src/WlCmdIf.o (.rodata)
 	Object lib/NitroSDK/wl_arm7/src/DevCmd.o (.rodata)
 	Object lib/NitroSDK/wl_arm7/src/TxCtrl.o (.rodata)
-	Object asm/main_bss_027F7878.o
+	Object lib/NitroSDK/wm/src/ARM7/wmsp_system.o (.bss)
 	Object lib/NitroSDK/spi/src/ARM7/nvram/nvram.o (.bss)
 	Object lib/NitroSDK/rtc/src/ARM7/control.o (.bss)
 }

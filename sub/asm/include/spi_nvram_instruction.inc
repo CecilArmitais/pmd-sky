@@ -288,13 +288,6 @@
 .public RxProbeResFrame
 .public SDK_SUBPRIV_ARENA_LO
 .public SND_BeginSleep
-.public SPI_Lock
-.public SPI_Unlock
-.public SPIi_CheckException
-.public SPIi_GetException
-.public SPIi_ReleaseException
-.public SPIi_ReturnResult
-.public SPIi_SetEntry
 .public SendFatalErrMsgTask
 .public SendMessageToWmDirect
 .public SendMessageToWmTask

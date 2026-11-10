@@ -30,6 +30,7 @@ LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/os/src/os_timer.c \
 	../lib/NitroSDK/os/src/os_message.c \
 	../lib/NitroSDK/os/src/os_mutex.c \
+	../lib/NitroSDK/spi/src/ARM7/spi.c \
 	../lib/NitroSDK/spi/src/ARM7/pm/pm_send.c \
 	../lib/NitroSDK/spi/src/ARM7/pm/pm.c \
 	../lib/NitroSDK/spi/src/ARM7/pm/pm_sleep.c \

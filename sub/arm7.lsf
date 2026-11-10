@@ -96,6 +96,8 @@ Autoload WRAM
 	Object asm/wram_bss_03809674.o
 	Object lib/NitroSDK/card/src/card_rom.o (.bss)
 	Object asm/wram_bss_038098C0.o
+	Object lib/NitroSDK/spi/src/ARM7/spi.o (.bss)
+	Object asm/wram_bss_03809D70.o
 	Object lib/NitroSDK/spi/src/ARM7/pm/pm.o (.bss)
 	Object lib/NitroSDK/spi/src/ARM7/pm/pm_selfBlink.o (.bss)
 	Object asm/wram_bss_03809E88.o
@@ -115,7 +117,7 @@ Autoload WRAM
 	Object asm/card_card_pullOut.o
 	Object asm/syscall_subpsyscall.o
 	Object lib/NitroSDK/math/src/math.o
-	Object asm/spi_spi.o
+	Object lib/NitroSDK/spi/src/ARM7/spi.o (.text)
 	Object asm/spi_tp.o
 	Object asm/spi_tp_sampling.o
 	Object lib/NitroSDK/spi/src/ARM7/pm/pm.o (.text)

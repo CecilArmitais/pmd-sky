@@ -222,10 +222,6 @@
 .public SNDi_SetSurroundDecay
 .public SNDi_SetTrackParam
 .public SPI_DummyWaitReceive
-.public SPI_Init
-.public SPI_Lock
-.public SPI_Unlock
-.public SPIi_CheckEntry
 .public SPIi_CheckException
 .public SPIi_GetException
 .public SPIi_ReleaseException
@@ -238,8 +234,6 @@
 .public SetupPeriodicTimeOut
 .public SetupUsTimeOut
 .public SndThread
-.public SpiCommonThread
-.public SpiPxiCallback
 .public StartBeaconFrame
 .public StartExChannel
 .public StopBeaconFrame
@@ -321,14 +315,6 @@
 .public cardi_common
 .public _03809660
 .public _038098C0
-.public _038098D0
-.public _038098D4
-.public _038098DC
-.public _03809B80
-.public _03809BA0
-.public _03809BE0
-.public _03809BE4
-.public _03809D64
 .public _03809D70
 .public _03809D74
 .public _03809DA0

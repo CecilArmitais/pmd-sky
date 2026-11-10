@@ -223,15 +223,6 @@
 .public SNDi_SetSurroundDecay
 .public SNDi_SetTrackParam
 .public SPI_DummyWaitReceive
-.public SPI_Init
-.public SPI_Lock
-.public SPI_Unlock
-.public SPIi_CheckEntry
-.public SPIi_CheckException
-.public SPIi_GetException
-.public SPIi_ReleaseException
-.public SPIi_ReturnResult
-.public SPIi_SetEntry
 .public SendMessageToWmDirect
 .public SetFatalErr
 .public SetParentTbttTxq
@@ -239,8 +230,6 @@
 .public SetupPeriodicTimeOut
 .public SetupUsTimeOut
 .public SndThread
-.public SpiCommonThread
-.public SpiPxiCallback
 .public StartBeaconFrame
 .public StartExChannel
 .public StopBeaconFrame

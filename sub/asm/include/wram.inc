@@ -85,7 +85,6 @@
 .public OS_InitArenaHiAndLo
 .public OS_InitIrqTable
 .public OS_InitLock
-.public OS_InitReset
 .public OS_InitThread
 .public OS_InitVAlarm
 .public OS_IrqDummy
@@ -284,7 +283,6 @@
 .public _03807824
 .public _03807828
 .public _03807838
-.public _03807858
 .public _0380785C
 .public _03807860
 .public _03807910

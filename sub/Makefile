@@ -25,6 +25,7 @@ LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/mi/src/mi_swap.c \
 	../lib/NitroSDK/os/src/os_context.c \
 	../lib/NitroSDK/os/src/os_init.c \
+	../lib/NitroSDK/os/src/os_reset.c \
 	../lib/NitroSDK/os/src/os_irqHandler.c \
 	../lib/NitroSDK/os/src/os_tick.c \
 	../lib/NitroSDK/os/src/os_timer.c \

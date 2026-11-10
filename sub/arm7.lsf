@@ -63,11 +63,11 @@ Autoload WRAM
 	Object lib/NitroSDK/os/src/os_tick.o
 	Object lib/NitroSDK/os/src/os_alarm.o (.bss)
 	Object lib/NitroSDK/os/src/os_valarm.o (.bss)
-	Object asm/wram_bss_03807858.o
+	Object lib/NitroSDK/os/src/os_reset.o (.bss)
 	Object lib/NitroSDK/os/src/os_alarm.o (.text)
 	Object lib/NitroSDK/os/src/os_valarm.o (.text)
 	Object lib/NitroSDK/os/src/os_system.o
-	Object asm/os_os_reset.o
+	Object lib/NitroSDK/os/src/os_reset.o (.text)
 	Object asm/os_os_terminate.o
 	Object lib/NitroSDK/mi/src/mi_dma.o
 	Object lib/NitroSDK/mi/src/mi_memory.o
@@ -139,7 +139,7 @@ Autoload WRAM
 	Object lib/NitroSDK/snd/src/ARM7/snd_exchannel.o (.rodata)
 	Object lib/NitroSDK/card/src/card_spi.o (.rodata)
 	Object lib/NitroSDK/spi/src/ARM7/mic/mic_irq.o (.rodata)
-	Object asm/wram_frag_OSi_DoBoot.o (.wram)
+	Object lib/NitroSDK/os/src/os_reset.o (.wram)
 	Object asm/wm_wmsp_system_wram.o (.wram)
 	Object asm/wm_wmsp_system_wram_data.o
 	Object lib/NitroSDK/card/src/card_rom.o (.data)

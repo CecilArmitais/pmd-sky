@@ -78,16 +78,13 @@
 .public OS_InitArenaHiAndLo
 .public OS_InitIrqTable
 .public OS_InitLock
-.public OS_InitReset
 .public OS_InitThread
 .public OS_InitVAlarm
 .public OS_IrqDummy
-.public OS_IsResetOccurred
 .public OS_LockCartridge
 .public OS_LockMutex
 .public OS_ReleaseLockID
 .public OS_ResetRequestIrqMask
-.public OS_ResetSystem
 .public OS_SelectThread
 .public OS_SetAlarm
 .public OS_SetArenaLo

@@ -58,9 +58,6 @@
 .public MainTaskRoutine
 .public MakeBeaconFrame
 .public MoveHeapBuf
-.public NVRAM_AnalyzeCommand
-.public NVRAM_ExecuteProcess
-.public NVRAM_Init
 .public NVRAM_ReadDataBytes
 .public NewHeapBuf
 .public OS_AllocFromHeap

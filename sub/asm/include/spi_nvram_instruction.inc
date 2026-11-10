@@ -149,11 +149,6 @@
 .public MatchMacAdrs
 .public MessageDeleteTx
 .public MoveHeapBuf
-.public NVRAM_AnalyzeCommand
-.public NVRAM_ExecuteProcess
-.public NVRAM_Init
-.public NvramCheckReadyToRead
-.public NvramCheckReadyToWrite
 .public OS_AllocFromHeap
 .public OS_CancelAlarm
 .public OS_CancelVAlarm
@@ -519,7 +514,6 @@
 .public _027F89A0
 .public _027F8DA0
 .public _027F8DCC
-.public _027F8E08
 .public _027F8E28
 .public _027F8E2C
 .public _027F8E4C

@@ -213,7 +213,7 @@ Autoload MAIN
 	Object lib/NitroSDK/wl_arm7/src/RxCtrl.o (.text)
 	Object lib/NitroSDK/wl_arm7/src/ApList.o
 	Object lib/NitroSDK/wl_arm7/src/Flash.o
-	Object asm/spi_nvram.o
+	Object lib/NitroSDK/spi/src/ARM7/nvram/nvram.o (.text)
 	Object asm/spi_nvram_instruction.o
 	Object asm/rtc_control.o
 	Object lib/NitroSDK/rtc/src/ARM7/instruction.o
@@ -226,4 +226,6 @@ Autoload MAIN
 	Object lib/NitroSDK/wl_arm7/src/DevCmd.o (.rodata)
 	Object lib/NitroSDK/wl_arm7/src/TxCtrl.o (.rodata)
 	Object asm/main_bss_027F7878.o
+	Object lib/NitroSDK/spi/src/ARM7/nvram/nvram.o (.bss)
+	Object asm/main_bss_027F8E28.o
 }

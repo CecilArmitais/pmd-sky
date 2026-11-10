@@ -37,24 +37,3 @@ _027F8DA0:
 	.global _027F8DCC
 _027F8DCC:
 	.space 0x3C
-	.global _027F8E08
-_027F8E08:
-	.space 0x20
-	.global _027F8E28
-_027F8E28:
-	.space 0x4
-	.global _027F8E2C
-_027F8E2C:
-	.space 0x20
-	.global _027F8E4C
-_027F8E4C:
-	.space 0x10
-	.global _027F8E5C
-_027F8E5C:
-	.space 0xCC
-	.global _027F8F28
-_027F8F28:
-	.space 0xD8
-	.global _027F9000
-_027F9000:
-	.space 0x1E0

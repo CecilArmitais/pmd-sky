@@ -4,13 +4,11 @@
 .public AdjustRingPointer
 .public AllocateHeapBuf
 .public CARD_Init
-.public CARD_SetThreadPriority
 .public CARDi_CommandReadStatus
 .public CARDi_EraseBackupSectorCore
 .public CARDi_EraseBackupSubSectorCore
 .public CARDi_EraseChipCore
 .public CARDi_GetRomFlag
-.public CARDi_InitCommon
 .public CARDi_InitStatusRegister
 .public CARDi_OnFifoRecv
 .public CARDi_ProgramBackupCore
@@ -318,7 +316,6 @@
 .public SNDi_UnlockMutex
 .public SndAlarmCallback
 .public sub_03802618
-.public CARD_GetRomHeader
 .public CARDi_ReadCard
 .public SVC_SoftReset
 .public SVC_WaitByLoop

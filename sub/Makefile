@@ -116,6 +116,7 @@ LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/wl_arm7/src/Diag.c \
 	../lib/NitroSDK/wl_arm7/src/DevCmd.c \
 	../lib/NitroSDK/card/src/ARM7/card_pullOut.c \
+	../lib/NitroSDK/card/src/card_common.c \
 	../lib/NitroSDK/card/src/card_rom.c \
 	../lib/NitroSDK/wl_arm7/src/WlNic.c \
 	../lib/NitroSDK/wl_arm7/src/TxCtrl.c \

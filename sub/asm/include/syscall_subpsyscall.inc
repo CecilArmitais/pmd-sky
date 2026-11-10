@@ -310,7 +310,6 @@
 .public SNDi_LockMutex
 .public SNDi_UnlockMutex
 .public SndAlarmCallback
-.public sub_03802618
 .public CARDi_ReadCard
 .public MIC_ExecSampling8
 .public MIC_ExecSampling12

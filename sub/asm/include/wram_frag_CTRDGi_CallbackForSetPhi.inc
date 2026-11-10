@@ -310,7 +310,6 @@
 .public SNDi_LockMutex
 .public SNDi_UnlockMutex
 .public SndAlarmCallback
-.public sub_03802618
 .public CARDi_ReadCard
 .public SVC_SoftReset
 .public SVC_WaitByLoop

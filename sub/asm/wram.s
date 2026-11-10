@@ -283,7 +283,7 @@ _037F83B8:
 	strh r0, [r2]
 	bl OS_EnableInterrupts
 	mvn r0, #0
-	bl sub_03802618
+	bl FS_Init
 	mov r0, #0xf
 	bl CARD_SetThreadPriority
 	mov r0, #0xc

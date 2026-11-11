@@ -133,7 +133,7 @@ Autoload WRAM
 	Object lib/NitroSDK/spi/src/ARM7/mic/mic_irq.o (.text)
 	Object lib/NitroSDK/ctrdg/src/ctrdg.o (.text)
 	Object lib/NitroSDK/ctrdg/src/ARM7/ctrdg_ARM7.o (.text)
-	Object asm/wram_frag__ll_mod.o
+	Library FP_fullI_v4t_LE.a
 	Object lib/NitroSDK/snd/src/snd_util.o (.rodata)
 	Object lib/NitroSDK/snd/src/ARM7/snd_exchannel.o (.rodata)
 	Object lib/NitroSDK/card/src/card_spi.o (.rodata)

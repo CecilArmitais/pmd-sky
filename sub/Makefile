@@ -2,6 +2,7 @@ BUILD_DIR    := build
 # Because mwldarm expects absolute paths to be WIN32 paths,
 # all paths referring up from BUILD_DIR must be relative.
 BACK_REL     := ..
+LIBS          = -L$(BACK_REL)/$(WORK_DIR)/lib/NitroSDK/components/ichneumon
 TOOLSDIR     := ../tools
 NEFNAME      := arm7
 MWCCVER      := 2.0/sp2p3

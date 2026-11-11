@@ -30,7 +30,7 @@ toolchain_tmp/
 
 # Tool builds/executables
 *.exe
-*.a
+libsyscall.a
 *.d
 *.o
 *.sbin

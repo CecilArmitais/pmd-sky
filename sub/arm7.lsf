@@ -7,8 +7,7 @@ Static arm7
 Autoload WRAM
 {
 	Address 0x037F8000
-	Object asm/wram.o
-	Object asm/wram_037F8484.o
+	Object lib/NitroSDK/components/ichneumon/src/main.o
 	Object OBJECT(MainTaskRoutine,TaskMan.o) (.text)
 	Object OBJECT(AddTask,TaskMan.o) (.text)
 	Object OBJECT(DeleteTask,TaskMan.o) (.text)
@@ -133,7 +132,6 @@ Autoload WRAM
 	Object lib/NitroSDK/spi/src/ARM7/mic/mic_sampling.o (.text)
 	Object lib/NitroSDK/spi/src/ARM7/mic/mic_irq.o (.text)
 	Object lib/NitroSDK/ctrdg/src/ctrdg.o (.text)
-	Object asm/wram.o (.wram)
 	Object lib/NitroSDK/ctrdg/src/ARM7/ctrdg_ARM7.o (.text)
 	Object asm/wram_frag__ll_mod.o
 	Object lib/NitroSDK/snd/src/snd_util.o (.rodata)

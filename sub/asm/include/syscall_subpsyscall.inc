@@ -41,7 +41,6 @@
 .public EXIi_SetBitRcnt0L
 .public ExecuteMessage
 .public GetHeapBufNextAdrs
-.public GetRomValidLanguage
 .public InitApList
 .public InitCAM
 .public InitRxCtrl
@@ -221,7 +220,6 @@
 .public TxqEndPsPoll
 .public TxqPri
 .public UpdateGameInfoElement
-.public VBlankIntr
 .public WCheckTxBuf
 .public WClearKSID
 .public WDisableTmpttPowerSave
@@ -282,7 +280,6 @@
 .public _s32_div_f
 .public _u32_div_f
 .public WlIntrRfWakeup
-.public sub_037F846C
 .public OS_UnlockCartridge
 .public OS_UnLockCartridge
 .public OS_TryLockCartridge

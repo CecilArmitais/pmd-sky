@@ -144,8 +144,8 @@
 .public DrawMessage
 .public DrawSsid
 .public Dwc_StartUtility
-.public Dwci_AnimelEnd
-.public Dwci_AnimelInitEx
+.public DWCi_ANIMElEnd
+.public DWCi_ANIMElInitEx
 .public Dwci_AosslEnd
 .public Dwci_AosslInit
 .public Dwci_AosslStart
@@ -186,9 +186,9 @@
 .public Dwci_CmnlMsgDraw
 .public Dwci_CmnlMsgNameDraw
 .public Dwci_CmnlStep
-.public Dwci_CommentlDelete
-.public Dwci_CommentlDispEx
-.public Dwci_CommentlInit
+.public DWCi_COMMENTlDelete
+.public DWCi_COMMENTlDispEx
+.public DWCi_COMMENTlInit
 .public Dwci_Coord2Rect
 .public Dwci_EfflCheck
 .public Dwci_EfflEnd
@@ -235,8 +235,8 @@
 .public Dwci_HeaplFree
 .public Dwci_HeaplFree2
 .public Dwci_HeaplInit
-.public Dwci_IconlEnd
-.public Dwci_IconlInit
+.public DWCi_ICONlEnd
+.public DWCi_ICONlInit
 .public Dwci_InputCoord
 .public Dwci_InputRect
 .public Dwci_IptlCheckFold
@@ -593,7 +593,7 @@
 .public GetWpaData
 .public Get_Wlla_Ssid_Param
 .public Headline_TaskLoad
-.public Icon_TaskRenew
+.public taskRenew
 .public InitAtermApcNetwork
 .public InitCharCanvas
 .public InitScrollBar
@@ -1363,7 +1363,7 @@
 .public TP_RequestAutoSamplingStopAsync
 .public TP_SetCalibrateParam
 .public TP_WaitBusy
-.public TaskAnime
+.public taskAnime
 .public Task_DeleteTcb
 .public Task_FormTask
 .public UsbAc_CbWm
@@ -1465,7 +1465,7 @@
 .public ov02_0235188C
 .public ov02_02351C8C
 .public ov02_0235208C
-.public ov02_0235248C
+.public PLT_ANIME
 .public ov02_02352494
 .public ov02_02352498
 .public ov02_0235249A
@@ -1477,7 +1477,7 @@
 .public ov02_023524F2
 .public ov02_0235250C
 .public ov02_02352514
-.public ov02_02352520
+.public CN_ICON
 .public ov02_02352528
 .public ov02_0235252C
 .public ov02_02352530
@@ -1885,13 +1885,13 @@
 .public ov02_02359A04
 .public ov02_02359A0C
 .public ov02_0235A204
-.public ov02_0235AA04
+.public MemAni
 .public ov02_0235AA08
 .public ov02_0235AA0C
 .public ov02_0235AA10
 .public ov02_0235AA50
 .public ov02_0235AA54
-.public ov02_0235AA58
+.public MemIcon
 .public ov02_0235AA5C
 .public ov02_0235AA60
 .public ov02_0235AA64
@@ -1900,7 +1900,7 @@
 .public ov02_0235AA8C
 .public ov02_0235AA90
 .public ov02_0235AA94
-.public ov02_0235AA98
+.public DWCiMsgCmn
 .public ov02_0235AA9C
 .public ov02_0235AAA4
 .public ov02_0235AAA8

@@ -141,7 +141,7 @@ SceneSetTestCompletet_EndScene1: ; 0x02345854
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
 	bl Dwci_FntlDeleteBgLcd
-	bl Dwci_CommentlDelete
+	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlInvisible

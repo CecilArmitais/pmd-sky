@@ -104,7 +104,7 @@ Dwci_CmnlMsgDraw: ; 0x02334E70
 	mov r0, #0
 	mov r1, r0
 	bl Dwci_FntlFormBgEx
-	ldr r1, _02334EE0 ; =ov02_0235AA98
+	ldr r1, _02334EE0 ; =DWCiMsgCmn
 	mov r5, r0
 	ldr r0, [r1]
 	mov r1, r4
@@ -127,7 +127,7 @@ Dwci_CmnlMsgDraw: ; 0x02334E70
 	add sp, sp, #0x10
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_02334EE0: .word ov02_0235AA98
+_02334EE0: .word DWCiMsgCmn
 	arm_func_end Dwci_CmnlMsgDraw
 
 	arm_func_start Dwci_CmnlMsgNameDraw
@@ -139,7 +139,7 @@ Dwci_CmnlMsgNameDraw: ; 0x02334EE4
 	mov r6, r1
 	mov r1, r0
 	bl Dwci_FntlFormBgEx
-	ldr r1, _02334F90 ; =ov02_0235AA98
+	ldr r1, _02334F90 ; =DWCiMsgCmn
 	mov r4, r0
 	ldr r0, [r1]
 	mov r1, r6
@@ -176,7 +176,7 @@ Dwci_CmnlMsgNameDraw: ; 0x02334EE4
 	add sp, sp, #0x10
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
-_02334F90: .word ov02_0235AA98
+_02334F90: .word DWCiMsgCmn
 _02334F94: .word 0x00000209
 _02334F98: .word ov02_023524F2
 _02334F9C: .word ov02_023524F0

@@ -214,7 +214,7 @@ _0233FF88:
 	mov r0, #0
 	ldrb r1, [r1, r2]
 	bl Dwci_FntlFormBgEx
-	ldr r1, _02340090 ; =ov02_0235AA98
+	ldr r1, _02340090 ; =DWCiMsgCmn
 	mov r5, r0
 	ldr r0, [r1]
 	mov r1, r6
@@ -276,7 +276,7 @@ _02340080: .word 0xFFFF3CB1
 _02340084: .word 0xFFFF3866
 _02340088: .word 0xFFFF34DD
 _0234008C: .word ov02_02352AA8
-_02340090: .word ov02_0235AA98
+_02340090: .word DWCiMsgCmn
 _02340094: .word ov02_023539FC
 _02340098: .word ov02_02352ABA
 _0234009C: .word ov02_02352AB8
@@ -430,7 +430,7 @@ SceneSetError_EndScene2: ; 0x02340208
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
 	bl Dwci_FntlDeleteBgLcd
-	bl Dwci_CommentlDelete
+	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlInvisible

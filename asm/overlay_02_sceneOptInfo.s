@@ -12,7 +12,7 @@ Dwci_SceneOptInfo: ; 0x0233A454
 	mov r0, #0x3a
 	sub r1, r0, #0x3b
 	mov r2, #0
-	bl Dwci_CommentlDispEx
+	bl DWCi_COMMENTlDispEx
 	bl SceneOptInfo_DrawInfo
 	ldr r0, _0233A484 ; =SceneOptInfo_ProcInit
 	bl Dwci_ChangeScene
@@ -351,7 +351,7 @@ SceneOptInfo_EndScene2: ; 0x0233A894
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
 	bl Dwci_FntlDeleteBgLcd
-	bl Dwci_CommentlDelete
+	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlInvisible

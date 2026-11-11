@@ -38,7 +38,7 @@ _02344B4C:
 	ldr r3, _02344BFC ; =ov02_02352CCC
 	add r2, r1, #1
 	ldrsb r1, [r3, r5]
-	bl Dwci_CommentlDispEx
+	bl DWCi_COMMENTlDispEx
 	mov r0, #1
 	bl Dwci_CmnlStep
 	mov r0, #1
@@ -419,7 +419,7 @@ SceneSetSelectWay_EndScene2: ; 0x0234502C
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	bl Dwci_FocuslDelete
-	bl Dwci_CommentlDelete
+	bl DWCi_COMMENTlDelete
 	ldr r0, _02345144 ; =ov02_0235AB14
 	ldr r0, [r0, #4]
 	bl Dwci_ArclRelease

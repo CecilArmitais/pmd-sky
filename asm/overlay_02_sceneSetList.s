@@ -31,13 +31,13 @@ Dwci_SceneSetList: ; 0x023402CC
 	ldrsb r1, [r1, r0]
 	mov r0, #0x30
 	add r2, r2, #1
-	bl Dwci_CommentlDispEx
+	bl DWCi_COMMENTlDispEx
 	b _0234034C
 _0234033C:
 	mov r0, #0x45
 	sub r1, r0, #0x46
 	mov r2, #0
-	bl Dwci_CommentlDispEx
+	bl DWCi_COMMENTlDispEx
 _0234034C:
 	mov r0, #1
 	bl Dwci_CmnlStep
@@ -988,7 +988,7 @@ _02341028:
 	ldrb r0, [r0, #0x40]
 	cmp r0, #0xc
 	beq _02341050
-	bl Dwci_CommentlDelete
+	bl DWCi_COMMENTlDelete
 _02341050:
 	bl Dwci_ScreenlEnd
 	ldr r0, _02341268 ; =ov02_0235AAEC

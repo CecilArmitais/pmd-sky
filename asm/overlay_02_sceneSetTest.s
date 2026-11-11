@@ -19,7 +19,7 @@ Dwci_SceneSetTest: ; 0x023452A8
 	mov r0, #0x31
 	sub r1, r0, #0x32
 	mov r2, #0
-	bl Dwci_CommentlDispEx
+	bl DWCi_COMMENTlDispEx
 _023452E4:
 	mov r0, #2
 	bl Dwci_CmnlStep
@@ -31,10 +31,10 @@ _023452FC:
 	mov r0, #0x2c
 	bl Dwci_CmnlMsgDraw
 	mov r0, #0
-	bl Dwci_AnimelInitEx
+	bl DWCi_ANIMElInitEx
 	bl SceneSetTest_InitAc
 	mov r0, #0
-	bl Dwci_IconlInit
+	bl DWCi_ICONlInit
 	mov r0, #0xc
 	bl Dwci_SndlPlay
 	ldr r0, _02345330 ; =SceneSetTest_ProcInit
@@ -263,7 +263,7 @@ _023455B0:
 	add r1, r4, #0x1f0
 	mov r2, #0xe
 	bl MI_CpuCopy8
-	bl Dwci_AnimelEnd
+	bl DWCi_ANIMElEnd
 	mov r0, #0
 	bl Dwci_FntlDeleteBgLcd
 	mov r0, #0
@@ -302,7 +302,7 @@ SceneSetTest_TaskAc: ; 0x0234562C
 	movs r5, r0
 	ldmeqia sp!, {r3, r4, r5, pc}
 _02345650:
-	bl Dwci_IconlEnd
+	bl DWCi_ICONlEnd
 	bl Dwci_SndlStop
 	ldr r1, _023456C4 ; =ov02_0235AB1C
 	ldr r0, [r1, #4]

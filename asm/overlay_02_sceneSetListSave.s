@@ -165,7 +165,7 @@ SceneSetListSave_EndScene1: ; 0x0234296C
 	bl Dwci_EfflCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_CommentlDelete
+	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlInvisible

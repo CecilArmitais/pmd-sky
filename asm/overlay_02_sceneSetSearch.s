@@ -14,14 +14,14 @@ Dwci_SceneSetSearch: ; 0x023438CC
 	mov r0, #0x33
 	sub r1, r0, #0x34
 	mov r2, #0
-	bl Dwci_CommentlDispEx
+	bl DWCi_COMMENTlDispEx
 	bl Dwci_HLlLoadSet
 	mov r0, #2
 	bl Dwci_CmnlStep
 	mov r0, #0x33
 	bl Dwci_CmnlMsgDraw
 	mov r0, #0
-	bl Dwci_AnimelInitEx
+	bl DWCi_ANIMElInitEx
 	bl Dwci_SearchlInit
 	bl Dwci_SearchlBegin
 	mov r0, #0xa
@@ -325,10 +325,10 @@ _02343CC8:
 	bl Dwci_SearchlStop
 	cmp r0, #0
 	beq _02343CC8
-	bl Dwci_AnimelEnd
+	bl DWCi_ANIMElEnd
 	mov r0, #0
 	bl Dwci_FntlDeleteBgLcd
-	bl Dwci_CommentlDelete
+	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlInvisible

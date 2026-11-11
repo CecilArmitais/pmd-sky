@@ -33,7 +33,7 @@ _0233CF2C:
 	mov r0, #0x34
 	sub r1, r0, #0x35
 	mov r2, #0
-	bl Dwci_CommentlDispEx
+	bl DWCi_COMMENTlDispEx
 	mov r0, #2
 	bl Dwci_CmnlStep
 	bl InitScrollBar
@@ -891,7 +891,7 @@ _0233DADC:
 	bl Dwci_FntlDeleteBg
 	bl Dwci_SBlEnd
 	bl Dwci_FocuslDelete
-	bl Dwci_CommentlDelete
+	bl DWCi_COMMENTlDelete
 	bl Dwci_ScreenlEnd
 	ldr r0, _0233DC40 ; =ov02_0235AAD8
 	ldr r0, [r0, #4]

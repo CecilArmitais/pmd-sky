@@ -15,7 +15,7 @@ Dwci_SceneOptMovWait: ; 0x0233C364
 	mov r0, #0x1c
 	bl Dwci_CmnlMsgDraw
 	mov r0, #0
-	bl Dwci_AnimelInitEx
+	bl DWCi_ANIMElInitEx
 	mov r0, #0xb
 	bl Dwci_SndlPlay
 	ldr r0, _0233C3AC ; =SceneOptMovWait_ProcInit
@@ -247,14 +247,14 @@ _0233C61C:
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 _0233C644:
-	bl Dwci_AnimelEnd
+	bl DWCi_ANIMElEnd
 	mov r0, #0
 	bl Dwci_FntlDeleteBgLcd
 	ldr r0, _0233C6D0 ; =ov02_0235AAC8
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0233C670
-	bl Dwci_CommentlDelete
+	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlInvisible

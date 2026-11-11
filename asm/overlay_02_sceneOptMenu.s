@@ -17,7 +17,7 @@ Dwci_SceneOptMenu: ; 0x0233A904
 	mov r0, #0x39
 	sub r1, r0, #0x3a
 	mov r2, #0
-	bl Dwci_CommentlDispEx
+	bl DWCi_COMMENTlDispEx
 	mov r0, #0
 	mov r1, #0x5b
 	bl Dwci_CeinlSetExObj
@@ -428,7 +428,7 @@ SceneOptMenu_EndScene2: ; 0x0233AE54
 	ldr r0, [r0, #8]
 	bl Dwci_ObjlDelete
 	bl Dwci_FocuslDelete
-	bl Dwci_CommentlDelete
+	bl DWCi_COMMENTlDelete
 	ldr r0, _0233AF4C ; =ov02_0235AAA8
 	ldr r0, [r0, #4]
 	bl Dwci_ArclRelease

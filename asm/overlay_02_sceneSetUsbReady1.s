@@ -30,7 +30,7 @@ Dwci_SceneSetUsbReady1: ; 0x02346174
 	mov r1, #0x28
 	bl Dwci_CmnlMsgNameDraw
 	mov r0, #0
-	bl Dwci_AnimelInitEx
+	bl DWCi_ANIMElInitEx
 	ldr r0, _02346200 ; =SceneSetUsbReady1_CbUsb
 	bl Dwci_UsbaplBegin
 	mov r0, #0xb
@@ -264,7 +264,7 @@ _02346494:
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	bl Dwci_UsbaplEnd
-	bl Dwci_AnimelEnd
+	bl DWCi_ANIMElEnd
 	mov r0, #0
 	bl Dwci_FntlDeleteBgLcd
 	ldr r0, _02346544 ; =ov02_0235AB30
@@ -273,7 +273,7 @@ _02346494:
 	and r0, r0, #0xff
 	cmp r0, #1
 	bhi _023464D8
-	bl Dwci_CommentlDelete
+	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlInvisible

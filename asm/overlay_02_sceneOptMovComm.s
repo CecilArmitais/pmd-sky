@@ -10,9 +10,9 @@ Dwci_SceneOptMovComm: ; 0x0233B01C
 	mov r0, #0x1e
 	bl Dwci_CmnlMsgDraw
 	mov r0, #0
-	bl Dwci_AnimelInitEx
+	bl DWCi_ANIMElInitEx
 	mov r0, #1
-	bl Dwci_IconlInit
+	bl DWCi_ICONlInit
 	mov r0, #0xb
 	bl Dwci_SndlPlay
 	ldr r0, _0233B050 ; =SceneOptMovComm_ProcInit
@@ -137,8 +137,8 @@ SceneOptMovComm_EndScene1: ; 0x0233B178
 	bl Dwci_MovlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_IconlEnd
-	bl Dwci_AnimelEnd
+	bl DWCi_ICONlEnd
+	bl DWCi_ANIMElEnd
 	mov r0, #0
 	bl Dwci_FntlDeleteBgLcd
 	mov r0, #0

@@ -12,7 +12,7 @@ Dwci_SceneOptMovFailure: ; 0x0233BC04
 	mov r0, #0x3c
 	sub r1, r0, #0x3d
 	mov r2, #0
-	bl Dwci_CommentlDispEx
+	bl DWCi_COMMENTlDispEx
 	ldr r1, _0233BC38 ; =ov02_0235AAC0
 	strb r0, [r1]
 	ldr r0, _0233BC3C ; =SceneOptMovFailure_ProcInit
@@ -256,7 +256,7 @@ SceneOptMovFailure_EndScene2: ; 0x0233BEC4
 	ldrb r0, [r0, #1]
 	cmp r0, #0
 	bne _0233BF1C
-	bl Dwci_CommentlDelete
+	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlInvisible

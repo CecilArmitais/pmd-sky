@@ -14,7 +14,7 @@ Dwci_SceneSetTestConfirm: ; 0x02345968
 	mov r0, #0x31
 	sub r1, r0, #0x32
 	mov r2, #0
-	bl Dwci_CommentlDispEx
+	bl DWCi_COMMENTlDispEx
 	ldr r0, [sp]
 	cmp r0, #2
 	beq _023459A0

@@ -46,7 +46,7 @@ _0233E500:
 	mov r0, #0x35
 	sub r1, r0, #0x36
 	mov r2, #0
-	bl Dwci_CommentlDispEx
+	bl DWCi_COMMENTlDispEx
 	b _0233E548
 _0233E530:
 	ldr r2, [sp, #8]
@@ -54,7 +54,7 @@ _0233E530:
 	ldrb r0, [r0, r2]
 	mvn r1, #0
 	mov r2, #0
-	bl Dwci_CommentlDispEx
+	bl DWCi_COMMENTlDispEx
 _0233E548:
 	mov r0, #2
 	bl Dwci_CmnlStep
@@ -451,7 +451,7 @@ _0233EA5C: .word SceneSetEdit32_ProcWin
 SceneSetEdit32_EndScene3: ; 0x0233EA60
 	stmdb sp!, {r3, lr}
 	sub sp, sp, #8
-	bl Dwci_CommentlDelete
+	bl DWCi_COMMENTlDelete
 	ldr r0, _0233EB48 ; =ov02_0235AAE0
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
@@ -712,7 +712,7 @@ SceneSetEdit32_IsCorrect: ; 0x0233EDCC
 	mov r0, #0x35
 	sub r1, r0, #0x36
 	mov r2, #0
-	bl Dwci_CommentlDispEx
+	bl DWCi_COMMENTlDispEx
 _0233EDFC:
 	add r0, sp, #4
 	add r1, sp, #0

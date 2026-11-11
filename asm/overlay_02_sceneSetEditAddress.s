@@ -67,7 +67,7 @@ _0233F098:
 	ldrb r0, [r0, r2]
 	mvn r1, #0
 	mov r2, #0
-	bl Dwci_CommentlDispEx
+	bl DWCi_COMMENTlDispEx
 	mov r0, #2
 	bl Dwci_CmnlStep
 	mov r0, #0
@@ -584,7 +584,7 @@ _0233F784: .word SceneSetEditAddress_ProcWin
 	arm_func_start SceneSetEditAddress_EndScene3
 SceneSetEditAddress_EndScene3: ; 0x0233F788
 	stmdb sp!, {r3, lr}
-	bl Dwci_CommentlDelete
+	bl DWCi_COMMENTlDelete
 	ldr r0, _0233F818 ; =ov02_0235AAE4
 	ldr r0, [r0]
 	ldr r0, [r0, #4]

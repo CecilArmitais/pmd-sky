@@ -40,7 +40,10 @@
 .public DWC_BACKUPlCheckAddress
 .public DWC_BACKUPlCheckIp
 .public DWC_BM_Init
+.public DWCiMsgCmn
 .public DWCi_AC_InsertApInfo
+.public DWCi_ANIMElEnd
+.public DWCi_ANIMElInitEx
 .public DWCi_AUTH_GetNewWiFiInfo
 .public DWCi_BACKUPlConvMaskAddr
 .public DWCi_BACKUPlConvMaskCidr
@@ -49,6 +52,11 @@
 .public DWCi_BACKUPlRead
 .public DWCi_BACKUPlWritePage
 .public DWCi_BM_GetWiFiInfo
+.public DWCi_COMMENTlDelete
+.public DWCi_COMMENTlDispEx
+.public DWCi_COMMENTlInit
+.public DWCi_ICONlEnd
+.public DWCi_ICONlInit
 .public DWCi_MOV_WH_StateInSetParentWEPKey
 .public DWCi_MOV_WH_StateInStartParent
 .public DWCi_SETTINGlSetDnsP
@@ -64,8 +72,6 @@
 .public DrawMessage
 .public DrawSsid
 .public Dwc_StartUtility
-.public Dwci_AnimelEnd
-.public Dwci_AnimelInitEx
 .public Dwci_AosslEnd
 .public Dwci_AosslInit
 .public Dwci_AosslStart
@@ -106,9 +112,6 @@
 .public Dwci_CmnlMsgDraw
 .public Dwci_CmnlMsgNameDraw
 .public Dwci_CmnlStep
-.public Dwci_CommentlDelete
-.public Dwci_CommentlDispEx
-.public Dwci_CommentlInit
 .public Dwci_Coord2Rect
 .public Dwci_EfflCheck
 .public Dwci_EfflEnd
@@ -155,8 +158,6 @@
 .public Dwci_HeaplFree
 .public Dwci_HeaplFree2
 .public Dwci_HeaplInit
-.public Dwci_IconlEnd
-.public Dwci_IconlInit
 .public Dwci_InputCoord
 .public Dwci_InputRect
 .public Dwci_IptlCheckFold
@@ -483,7 +484,6 @@
 .public GXx_SetMasterBrightness_
 .public GetCharName
 .public Headline_TaskLoad
-.public Icon_TaskRenew
 .public InitScrollBar
 .public InputWinButton
 .public Input_ReadKey
@@ -562,6 +562,8 @@
 .public Main_InitGame
 .public Main_InitGraph
 .public Main_ProcEnd
+.public MemAni
+.public MemIcon
 .public Move_TaskEnd
 .public Move_TaskFramework
 .public NNS_FndAllocFromExpHeapEx
@@ -1113,7 +1115,6 @@
 .public TP_RequestAutoSamplingStopAsync
 .public TP_SetCalibrateParam
 .public TP_WaitBusy
-.public TaskAnime
 .public UsbAc_CbWm
 .public UsbAc_ScanFirst
 .public UsbAc_ScanWait
@@ -1166,13 +1167,11 @@
 .public ov02_0232FD40
 .public ov02_02335B18
 .public ov02_02359A0C
-.public ov02_0235AA04
 .public ov02_0235AA08
 .public ov02_0235AA0C
 .public ov02_0235AA10
 .public ov02_0235AA50
 .public ov02_0235AA54
-.public ov02_0235AA58
 .public ov02_0235AA5C
 .public ov02_0235AA60
 .public ov02_0235AA64
@@ -1181,7 +1180,6 @@
 .public ov02_0235AA8C
 .public ov02_0235AA90
 .public ov02_0235AA94
-.public ov02_0235AA98
 .public ov02_0235AA9C
 .public ov02_0235AAA4
 .public ov02_0235AAA8
@@ -1242,3 +1240,5 @@
 .public strlen
 .public strncpy
 .public swprintf_subroutine
+.public taskAnime
+.public taskRenew

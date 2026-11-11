@@ -14,13 +14,13 @@ Dwci_SceneSetRakuReady: ; 0x02343458
 	mov r0, #0x37
 	sub r1, r0, #0x38
 	mov r2, #0
-	bl Dwci_CommentlDispEx
+	bl DWCi_COMMENTlDispEx
 	mov r0, #2
 	bl Dwci_CmnlStep
 	mov r0, #0x24
 	bl Dwci_CmnlMsgDraw
 	mov r0, #0
-	bl Dwci_AnimelInitEx
+	bl DWCi_ANIMElInitEx
 	mov r0, #0xb
 	bl Dwci_SndlPlay
 	ldr r0, _023434B0 ; =SceneSetRakuReady_ProcInit
@@ -260,14 +260,14 @@ _02343768:
 	bl Dwci_BtnlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_AnimelEnd
+	bl DWCi_ANIMElEnd
 	mov r0, #0
 	bl Dwci_FntlDeleteBgLcd
 	ldr r0, _023437F0 ; =ov02_0235AB04
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _023437A0
-	bl Dwci_CommentlDelete
+	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlInvisible

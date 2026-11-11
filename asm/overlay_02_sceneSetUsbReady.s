@@ -15,7 +15,7 @@ Dwci_SceneSetUsbReady: ; 0x02345DC8
 	mov r0, #0x38
 	sub r1, r0, #0x39
 	mov r2, #0
-	bl Dwci_CommentlDispEx
+	bl DWCi_COMMENTlDispEx
 	mov r0, #1
 	bl Dwci_CmnlStep
 	mov r0, #0x27
@@ -266,7 +266,7 @@ _023460D0:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _02346104
-	bl Dwci_CommentlDelete
+	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlInvisible

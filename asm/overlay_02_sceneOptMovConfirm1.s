@@ -15,7 +15,7 @@ Dwci_SceneOptMovConfirm1: ; 0x0233B6D0
 	mov r0, #0x3c
 	sub r1, r0, #0x3d
 	mov r2, #0
-	bl Dwci_CommentlDispEx
+	bl DWCi_COMMENTlDispEx
 	mov r0, #0x1b
 	bl Dwci_CmnlMsgDraw
 	ldr r0, _0233B714 ; =SceneOptMovConfirm1_ProcInit
@@ -250,7 +250,7 @@ _0233B998:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0233B9CC
-	bl Dwci_CommentlDelete
+	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlInvisible

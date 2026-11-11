@@ -28,11 +28,11 @@ Dwci_MovlInit: ; 0x02338FA0
 	stmia ip!, {r0, r1, r2, r3}
 	ldmia lr, {r0, r1, r2}
 	stmia ip, {r0, r1, r2}
-	ldr r0, _02339084 ; =ov02_0235AA98
+	ldr r0, _02339084 ; =DWCiMsgCmn
 	mov r1, r4
 	ldr r0, [r0]
 	bl Dwci_MsglGet
-	ldr r1, _02339084 ; =ov02_0235AA98
+	ldr r1, _02339084 ; =DWCiMsgCmn
 	str r0, [sp, #4]
 	ldr r0, [r1]
 	mov r1, #1
@@ -64,7 +64,7 @@ _0233904C:
 _02339078: .word 0x0001E2A4
 _0233907C: .word ov02_0235AA90
 _02339080: .word ov02_02353560
-_02339084: .word ov02_0235AA98
+_02339084: .word DWCiMsgCmn
 _02339088: .word Move_TaskFramework
 	arm_func_end Dwci_MovlInit
 

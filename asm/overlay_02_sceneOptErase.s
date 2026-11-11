@@ -15,7 +15,7 @@ Dwci_SceneOptErase: ; 0x02339E44
 	mov r0, #0x3b
 	sub r1, r0, #0x3c
 	mov r2, #0
-	bl Dwci_CommentlDispEx
+	bl DWCi_COMMENTlDispEx
 	mov r0, #0x17
 	bl Dwci_CmnlMsgDraw
 	ldr r0, _02339E88 ; =SceneOptErase_ProcInit
@@ -259,7 +259,7 @@ _0233A134:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0233A168
-	bl Dwci_CommentlDelete
+	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlInvisible

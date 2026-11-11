@@ -12,7 +12,7 @@ Dwci_SceneMenu: ; 0x023398CC
 	mov r0, #0x2e
 	sub r1, r0, #0x2f
 	mov r2, #0
-	bl Dwci_CommentlDispEx
+	bl DWCi_COMMENTlDispEx
 	mov r0, #4
 	bl Dwci_SteplChangeScr
 	ldr r0, _02339930 ; =ov02_0235AA9C
@@ -342,7 +342,7 @@ SceneMenu_EndScene2: ; 0x02339CEC
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl Dwci_FocuslDelete
-	bl Dwci_CommentlDelete
+	bl DWCi_COMMENTlDelete
 	ldr r0, _02339D88 ; =ov02_0235AA9C
 	ldr r0, [r0, #4]
 	bl Dwci_ArclRelease

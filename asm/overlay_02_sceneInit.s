@@ -10,7 +10,7 @@ Dwci_SceneInit: ; 0x0233963C
 	bl Dwci_MsglInit
 	bl Dwci_FocuslInit
 	bl Dwci_HLlInit
-	bl Dwci_CommentlInit
+	bl DWCi_COMMENTlInit
 	bl Dwci_Language__0233961C
 	cmp r0, #1
 	bne _02339684
@@ -20,7 +20,7 @@ Dwci_SceneInit: ; 0x0233963C
 	beq _02339684
 	ldr r0, _023397B4 ; =ov02_02353608
 	bl Dwci_MsglRead
-	ldr r1, _023397B8 ; =ov02_0235AA98
+	ldr r1, _023397B8 ; =DWCiMsgCmn
 	str r0, [r1]
 	b _0233969C
 _02339684:
@@ -28,7 +28,7 @@ _02339684:
 	ldr r1, _023397BC ; =ov02_023535EC
 	ldr r0, [r1, r0, lsl #2]
 	bl Dwci_MsglRead
-	ldr r1, _023397B8 ; =ov02_0235AA98
+	ldr r1, _023397B8 ; =DWCiMsgCmn
 	str r0, [r1]
 _0233969C:
 	ldr r0, _023397C0 ; =ov02_02353618
@@ -106,7 +106,7 @@ _02339758:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023397B4: .word ov02_02353608
-_023397B8: .word ov02_0235AA98
+_023397B8: .word DWCiMsgCmn
 _023397BC: .word ov02_023535EC
 _023397C0: .word ov02_02353618
 _023397C4: .word ov02_0235362C

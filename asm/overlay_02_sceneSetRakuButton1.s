@@ -14,7 +14,7 @@ Dwci_SceneSetRakuButton1: ; 0x02342E00
 	mov r0, #0x2a
 	bl Dwci_CmnlMsgDraw
 	mov r0, #2
-	bl Dwci_AnimelInitEx
+	bl DWCi_ANIMElInitEx
 	ldr r0, _02342E38 ; =SceneSetRakuButton1_ProcInit
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -224,14 +224,14 @@ _02343084:
 	bl Dwci_BtnlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_AnimelEnd
+	bl DWCi_ANIMElEnd
 	mov r0, #0
 	bl Dwci_FntlDeleteBgLcd
 	ldr r0, _02343100 ; =ov02_0235AAFC
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _023430BC
-	bl Dwci_CommentlDelete
+	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlInvisible

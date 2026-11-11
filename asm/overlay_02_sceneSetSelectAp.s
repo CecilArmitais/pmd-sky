@@ -19,7 +19,7 @@ Dwci_SceneSetSelectAp: ; 0x02343DB0
 	mov r0, #0x2f
 	sub r1, r0, #0x30
 	mov r2, #0
-	bl Dwci_CommentlDispEx
+	bl DWCi_COMMENTlDispEx
 	mov r0, #0
 	bl Dwci_CmnlStep
 	bl SceneSetSelectAp_InitObj
@@ -525,7 +525,7 @@ _02344474:
 	cmp r5, #3
 	blo _0234445C
 	bl Dwci_FocuslDelete
-	bl Dwci_CommentlDelete
+	bl DWCi_COMMENTlDelete
 	ldr r0, _02344570 ; =ov02_0235AB0C
 	ldr r0, [r0, #4]
 	ldr r0, [r0]

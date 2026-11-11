@@ -3,18 +3,18 @@
 
 	.text
 
-	arm_func_start Dwci_CommentlInit
-Dwci_CommentlInit: ; 0x02334C28
+	arm_func_start DWCi_COMMENTlInit
+DWCi_COMMENTlInit: ; 0x02334C28
 	ldr r0, _02334C38 ; =ov02_0235AA0C
 	mov r1, #0
 	strb r1, [r0]
 	bx lr
 	.align 2, 0
 _02334C38: .word ov02_0235AA0C
-	arm_func_end Dwci_CommentlInit
+	arm_func_end DWCi_COMMENTlInit
 
-	arm_func_start Dwci_CommentlDispEx
-Dwci_CommentlDispEx: ; 0x02334C3C
+	arm_func_start DWCi_COMMENTlDispEx
+DWCi_COMMENTlDispEx: ; 0x02334C3C
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x10
 	ldr r3, _02334CF8 ; =ov02_0235AA0C
@@ -35,7 +35,7 @@ Dwci_CommentlDispEx: ; 0x02334C3C
 	mov r1, #0
 	str r3, [r2]
 	bl Dwci_FntlFormBgEx
-	ldr r1, _02334D0C ; =ov02_0235AA98
+	ldr r1, _02334D0C ; =DWCiMsgCmn
 	mov r4, r0
 	ldr r0, [r1]
 	mov r1, r7
@@ -68,11 +68,11 @@ _02334CFC: .word ov02_023530D0
 _02334D00: .word GXS_LoadBG0Scr
 _02334D04: .word 0x01920000
 _02334D08: .word 0x04001010
-_02334D0C: .word ov02_0235AA98
-	arm_func_end Dwci_CommentlDispEx
+_02334D0C: .word DWCiMsgCmn
+	arm_func_end DWCi_COMMENTlDispEx
 
-	arm_func_start Dwci_CommentlDelete
-Dwci_CommentlDelete: ; 0x02334D10
+	arm_func_start DWCi_COMMENTlDelete
+DWCi_COMMENTlDelete: ; 0x02334D10
 	stmdb sp!, {r3, lr}
 	ldr r0, _02334D44 ; =ov02_0235AA0C
 	ldrb r0, [r0]
@@ -88,4 +88,4 @@ Dwci_CommentlDelete: ; 0x02334D10
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02334D44: .word ov02_0235AA0C
-	arm_func_end Dwci_CommentlDelete
+	arm_func_end DWCi_COMMENTlDelete

@@ -46,7 +46,7 @@ SceneEnd_EndScene: ; 0x023395C8
 	bl Dwci_CeinlRelease
 	bl Dwci_HLlEnd
 	bl Dwci_FocuslEnd
-	ldr r0, _02339638 ; =ov02_0235AA98
+	ldr r0, _02339638 ; =DWCiMsgCmn
 	ldr r0, [r0]
 	bl Dwci_MsglRelease
 	bl Dwci_MsglEnd
@@ -54,5 +54,5 @@ SceneEnd_EndScene: ; 0x023395C8
 	bl Dwci_EndUtility
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02339638: .word ov02_0235AA98
+_02339638: .word DWCiMsgCmn
 	arm_func_end SceneEnd_EndScene

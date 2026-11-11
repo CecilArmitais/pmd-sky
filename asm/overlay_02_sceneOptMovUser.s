@@ -272,7 +272,7 @@ _0233C294:
 	ldrb r0, [r0, #1]
 	cmp r0, #0
 	bne _0233C2C8
-	bl Dwci_CommentlDelete
+	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlInvisible

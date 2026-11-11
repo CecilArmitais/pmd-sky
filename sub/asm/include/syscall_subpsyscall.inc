@@ -283,7 +283,6 @@
 .public _u32_div_f
 .public WlIntrRfWakeup
 .public sub_037F846C
-.public sub_037F8478
 .public OS_UnlockCartridge
 .public OS_UnLockCartridge
 .public OS_TryLockCartridge

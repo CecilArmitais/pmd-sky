@@ -8,6 +8,7 @@ Autoload WRAM
 {
 	Address 0x037F8000
 	Object asm/wram.o
+	Object asm/wram_037F8484.o
 	Object OBJECT(MainTaskRoutine,TaskMan.o) (.text)
 	Object OBJECT(AddTask,TaskMan.o) (.text)
 	Object OBJECT(DeleteTask,TaskMan.o) (.text)
@@ -68,7 +69,7 @@ Autoload WRAM
 	Object lib/NitroSDK/os/src/os_valarm.o (.text)
 	Object lib/NitroSDK/os/src/os_system.o
 	Object lib/NitroSDK/os/src/os_reset.o (.text)
-	Object asm/os_os_terminate.o
+	Object lib/NitroSDK/os/src/ARM7/os_terminate.o
 	Object lib/NitroSDK/mi/src/mi_dma.o
 	Object lib/NitroSDK/mi/src/mi_memory.o
 	Object lib/NitroSDK/mi/src/mi_swap.o

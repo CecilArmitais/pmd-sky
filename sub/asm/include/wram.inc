@@ -45,6 +45,7 @@
 .public EXIi_SetBitRcnt0L
 .public ExecuteMessage
 .public GetHeapBufNextAdrs
+.public GetRomValidLanguage
 .public InitApList
 .public InitCAM
 .public InitRxCtrl
@@ -232,6 +233,7 @@
 .public TxqEndPsPoll
 .public TxqPri
 .public UpdateGameInfoElement
+.public VBlankIntr
 .public WCheckTxBuf
 .public WClearKSID
 .public WDisableTmpttPowerSave

@@ -116,7 +116,7 @@ Autoload WRAM
 	Object lib/NitroSDK/card/src/card_rom.o (.text)
 	Object lib/NitroSDK/card/src/ARM7/card_request.o
 	Object lib/NitroSDK/card/src/ARM7/card_pullOut.o (.text)
-	Object asm/syscall_subpsyscall.o
+	Object lib/NitroSDK/syscall/asm/subpsyscall.o
 	Object lib/NitroSDK/math/src/math.o
 	Object lib/NitroSDK/spi/src/ARM7/spi.o (.text)
 	Object lib/NitroSDK/spi/src/ARM7/tp/tp.o (.text)

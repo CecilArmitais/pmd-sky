@@ -170,7 +170,7 @@ PRECOMPILE_OBJ_LIBOTHER := $(BUILD_DIR)/precompile_libother/global.mch
 PRECOMPILE_OBJ_LIBOTHER_DIR := $(dir $(PRECOMPILE_OBJ_LIBOTHER))
 
 # Directories
-NITROSDK_SRC_SUBDIRS      := os mi snd fs gx fx rtc math std cp pxi dgt spi ctrdg card cht wm wbt mb init
+NITROSDK_SRC_SUBDIRS      := os mi snd fs gx fx rtc math std cp pxi dgt spi ctrdg card cht wm wbt mb init syscall
 NITROWIFI_SRC_SUBDIRS     := cps soc wcm stubs/md5
 NITRODWC_SRC_SUBDIRS      := base account bm ac auth gs/serverbrowsing gs gs/gt2 gs/gstats gs/common gs/gp gs/qr2 gs/natneg gs/ghttp
 NITROSYSTEM_SRC_SUBDIRS   := fnd g2d snd

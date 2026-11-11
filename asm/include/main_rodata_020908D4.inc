@@ -255,7 +255,7 @@
 .public _0209F3F8
 .public __vsprintf_internal
 .public __vsprintf_internal_slice
-.public _call_static_initializers
+.public __call_static_initializers
 .public _dec2num
 .public _flush_all
 .public _flush_buffer

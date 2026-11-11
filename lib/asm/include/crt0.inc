@@ -1,5 +1,5 @@
 #pragma once
-.public _call_static_initializers
+.public __call_static_initializers
 .public _fp_init
 .public OS_IrqHandler
 .public NitroMain

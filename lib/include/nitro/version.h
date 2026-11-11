@@ -5,7 +5,9 @@
 #define SDK_VERSION_TIME        1051
 #define SDK_VERSION_MAJOR       4
 #define SDK_VERSION_MINOR       2
-#ifdef SDK_PATCH3
+#ifdef SDK_PATCH4
+#define SDK_VERSION_RELSTEP     30004
+#elif defined(SDK_PATCH3)
 #define SDK_VERSION_RELSTEP     30003
 #else
 #define SDK_VERSION_RELSTEP     30001

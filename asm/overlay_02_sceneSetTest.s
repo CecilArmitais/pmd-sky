@@ -96,7 +96,7 @@ _023453D8: .word 0x0400000A
 SceneSetTest_InitAc: ; 0x023453DC
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #0x10
-	bl Dwci_SettignlGet
+	bl DWCi_SETTIGNlGet
 	mov r4, r0
 	ldr r0, _02345470 ; =ov02_02352D54
 	add r1, sp, #4
@@ -245,7 +245,7 @@ _02345584: .word SceneSetTest_EndScene2
 	arm_func_start SceneSetTest_EndScene2
 SceneSetTest_EndScene2: ; 0x02345588
 	stmdb sp!, {r4, lr}
-	bl Dwci_SettinglGetMemMap
+	bl DWCi_SETTINGlGetMemMap
 	ldr r1, _02345620 ; =ov02_0235AB1C
 	mov r4, r0
 	ldr r0, [r1, #4]

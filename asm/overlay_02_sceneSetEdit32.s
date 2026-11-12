@@ -26,7 +26,7 @@ Dwci_SceneSetEdit32: ; 0x0233E488
 	ldr r0, _0233E5B4 ; =ov02_0235AAE0
 	ldr r0, [r0]
 	add r0, r0, #8
-	bl Dwci_SettinglGetSsid
+	bl DWCi_SETTINGlGetSsid
 	ldr r0, _0233E5B4 ; =ov02_0235AAE0
 	mov r1, #0x20
 	ldr r0, [r0]
@@ -177,7 +177,7 @@ SceneSetEdit32_ProcInit1: ; 0x0233E6CC
 	bl Dwci_EfflCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_KBlInit
+	bl DWCi_KBlInit
 	mov r0, #0x14
 	bl Dwci_SndlPlay
 	ldr r0, _0233E740 ; =ov02_0235AAE0
@@ -186,7 +186,7 @@ SceneSetEdit32_ProcInit1: ; 0x0233E6CC
 	cmp r0, #0
 	bne _0233E718
 	mov r0, #0
-	bl Dwci_KBlSetErase
+	bl DWCi_KBlSetErase
 _0233E718:
 	ldr r0, _0233E740 ; =ov02_0235AAE0
 	ldr r0, [r0]
@@ -194,7 +194,7 @@ _0233E718:
 	cmp r0, #0x20
 	bne _0233E734
 	mov r0, #0
-	bl Dwci_KBlSetInput
+	bl DWCi_KBlSetInput
 _0233E734:
 	ldr r0, _0233E744 ; =SceneSetEdit32_ProcInit2
 	bl Dwci_ChangeScene
@@ -207,7 +207,7 @@ _0233E744: .word SceneSetEdit32_ProcInit2
 	arm_func_start SceneSetEdit32_ProcInit2
 SceneSetEdit32_ProcInit2: ; 0x0233E748
 	stmdb sp!, {r3, lr}
-	bl Dwci_KBlGet
+	bl DWCi_KBlGet
 	cmp r0, #0xff
 	ldmeqia sp!, {r3, pc}
 	ldr r0, _0233E764 ; =SceneSetEdit32_ProcScene
@@ -228,7 +228,7 @@ SceneSetEdit32_ProcScene: ; 0x0233E768
 	arm_func_start SceneSetEdit32_Input
 SceneSetEdit32_Input: ; 0x0233E778
 	stmdb sp!, {r4, lr}
-	bl Dwci_KBlGet
+	bl DWCi_KBlGet
 	mov r4, r0
 	cmp r4, #0x83
 	bgt _0233E7B8
@@ -270,10 +270,10 @@ _0233E7C4:
 	ldrb r1, [r1, #0x29]
 	cmp r1, #0
 	bne _0233E81C
-	bl Dwci_KBlSetErase
+	bl DWCi_KBlSetErase
 _0233E81C:
 	mov r0, #1
-	bl Dwci_KBlSetInput
+	bl DWCi_KBlSetInput
 	b _0233E91C
 _0233E828:
 	mov r0, #7
@@ -333,14 +333,14 @@ _0233E8B8:
 	ldrb r1, [r2, #0x29]
 	add r1, r1, #1
 	strb r1, [r2, #0x29]
-	bl Dwci_KBlSetErase
+	bl DWCi_KBlSetErase
 	ldr r0, _0233E92C ; =ov02_0235AAE0
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x29]
 	cmp r0, #0x20
 	bne _0233E91C
 	mov r0, #0
-	bl Dwci_KBlSetInput
+	bl DWCi_KBlSetInput
 _0233E91C:
 	bl DrawSsid
 	bl SceneSetEdit32_DispCaret
@@ -376,7 +376,7 @@ SceneSetEdit32_EndScene1: ; 0x0233E958
 	bl Dwci_EfflCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_KBlEnd
+	bl DWCi_KBlEnd
 	mov r0, #0x15
 	bl Dwci_SndlPlay
 	ldr r0, _0233E984 ; =SceneSetEdit32_EndScene2
@@ -395,7 +395,7 @@ SceneSetEdit32_EndScene2: ; 0x0233E988
 	ldr r0, [r0, #0xc]
 	str r1, [sp, #8]
 	str r0, [sp, #0xc]
-	bl Dwci_KBlIsInit
+	bl DWCi_KBlIsInit
 	cmp r0, #0
 	addne sp, sp, #0x10
 	ldmneia sp!, {r3, pc}
@@ -479,7 +479,7 @@ SceneSetEdit32_EndScene3: ; 0x0233EA60
 	ldr r1, [sp, #4]
 	mov r0, #0
 	bl Dwci_SetParam2
-	ldr r0, _0233EB54 ; =Dwci_SceneSetList
+	ldr r0, _0233EB54 ; =DWCi_SceneSetList
 	bl Dwci_ChangeScene
 	b _0233EB38
 _0233EAE4:
@@ -494,7 +494,7 @@ _0233EAE4:
 	mov r0, #1
 	mov r1, #0
 	bl Dwci_SetParam2
-	ldr r0, _0233EB58 ; =Dwci_SceneSetApList
+	ldr r0, _0233EB58 ; =DWCi_SceneSetApList
 	bl Dwci_ChangeScene
 	b _0233EB38
 _0233EB1C:
@@ -514,8 +514,8 @@ _0233EB38:
 _0233EB48: .word ov02_0235AAE0
 _0233EB4C: .word ov02_02353958
 _0233EB50: .word GX_LoadOBJPltt
-_0233EB54: .word Dwci_SceneSetList
-_0233EB58: .word Dwci_SceneSetApList
+_0233EB54: .word DWCi_SceneSetList
+_0233EB58: .word DWCi_SceneSetApList
 _0233EB5C: .word Dwci_SceneSetTestConfirm
 _0233EB60: .word ov02_0235AAE0
 	arm_func_end SceneSetEdit32_EndScene3

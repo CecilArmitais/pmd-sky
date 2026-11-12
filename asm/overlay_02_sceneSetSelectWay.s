@@ -6,7 +6,7 @@
 	arm_func_start Dwci_SceneSetSelectWay
 Dwci_SceneSetSelectWay: ; 0x02344AF0
 	stmdb sp!, {r4, r5, r6, lr}
-	bl Dwci_SettignlGet
+	bl DWCi_SETTIGNlGet
 	ldr r1, _02344BF8 ; =ov02_0235AB14
 	mov r2, #0
 	strb r2, [r1, #2]
@@ -478,8 +478,8 @@ _02345118:
 	mov r1, r0
 	bl Dwci_SetParam2
 	mov r0, #1
-	bl Dwci_SetListReturn
-	ldr r0, _02345158 ; =Dwci_SceneSetList
+	bl DWCi_SetListReturn
+	ldr r0, _02345158 ; =DWCi_SceneSetList
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
@@ -488,7 +488,7 @@ _02345148: .word Dwci_SceneSetSelectAp
 _0234514C: .word Dwci_SceneSetSearch
 _02345150: .word Dwci_SceneSetAossButton
 _02345154: .word Dwci_SceneSetRakuReady
-_02345158: .word Dwci_SceneSetList
+_02345158: .word DWCi_SceneSetList
 	arm_func_end SceneSetSelectWay_EndScene2
 
 	arm_func_start SceneSetSelectWay_MoveFocus

@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneSetApList
-Dwci_SceneSetApList: ; 0x0233CEEC
+	arm_func_start DWCi_SceneSetApList
+DWCi_SceneSetApList: ; 0x0233CEEC
 	stmdb sp!, {r3, lr}
 	mov r0, #0x5c
 	mov r1, #4
@@ -36,8 +36,8 @@ _0233CF2C:
 	bl DWCi_COMMENTlDispEx
 	mov r0, #2
 	bl Dwci_CmnlStep
-	bl InitScrollBar
-	bl GetCharName
+	bl initScrollBar
+	bl getCharName
 	mov r0, #0
 	mov r1, r0
 	bl Dwci_FntlFormBgEx
@@ -52,7 +52,7 @@ _0233CF2C:
 	ldr r1, _0233CFB8 ; =ov02_0235AAD8
 	ldr r1, [r1, #4]
 	str r0, [r1, #0x3c]
-	bl DrawApInfo
+	bl drawApInfo
 	bl SceneSetApList_DispFocus
 	ldr r0, _0233CFC0 ; =SceneSetApList_ProcInit
 	bl Dwci_ChangeScene
@@ -61,7 +61,7 @@ _0233CF2C:
 _0233CFB8: .word ov02_0235AAD8
 _0233CFBC: .word SceneSetApList_TaskVBlank
 _0233CFC0: .word SceneSetApList_ProcInit
-	arm_func_end Dwci_SceneSetApList
+	arm_func_end DWCi_SceneSetApList
 
 	arm_func_start SceneSetApList_InitGraphics
 SceneSetApList_InitGraphics: ; 0x0233CFC4
@@ -155,8 +155,8 @@ _0233D110: .word 0x04001008
 _0233D114: .word 0x0400000A
 	arm_func_end SceneSetApList_InitGraphics
 
-	arm_func_start InitScrollBar
-InitScrollBar: ; 0x0233D118
+	arm_func_start initScrollBar
+initScrollBar: ; 0x0233D118
 	stmdb sp!, {r3, r4, lr}
 	sub sp, sp, #4
 	ldr r2, _0233D1BC ; =ov02_0235AAD8
@@ -202,10 +202,10 @@ _0233D19C:
 	ldmia sp!, {r3, r4, pc}
 	.align 2, 0
 _0233D1BC: .word ov02_0235AAD8
-	arm_func_end InitScrollBar
+	arm_func_end initScrollBar
 
-	arm_func_start GetCharName
-GetCharName: ; 0x0233D1C0
+	arm_func_start getCharName
+getCharName: ; 0x0233D1C0
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
 	ldr r0, _0233D324 ; =ov02_0235AAD8
 	mov sb, #0
@@ -238,7 +238,7 @@ _0233D1F8:
 	blt _0233D1F8
 _0233D234:
 	mov r6, #0
-	ldr r5, _0233D328 ; =ov02_02352A28
+	ldr r5, _0233D328 ; =CELL_WEP
 	ldr sb, _0233D324 ; =ov02_0235AAD8
 	ldr r7, _0233D32C ; =0x000003FF
 	mov r4, r6
@@ -258,7 +258,7 @@ _0233D248:
 	strh r1, [r0, #0x42]
 	blo _0233D248
 	mov r6, #0
-	ldr r5, _0233D330 ; =ov02_02352A2C
+	ldr r5, _0233D330 ; =CELL_LV
 	ldr sb, _0233D324 ; =ov02_0235AAD8
 	ldr r7, _0233D32C ; =0x000003FF
 	mov r4, r6
@@ -302,10 +302,10 @@ _0233D2DC:
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
 	.align 2, 0
 _0233D324: .word ov02_0235AAD8
-_0233D328: .word ov02_02352A28
+_0233D328: .word CELL_WEP
 _0233D32C: .word 0x000003FF
-_0233D330: .word ov02_02352A2C
-	arm_func_end GetCharName
+_0233D330: .word CELL_LV
+	arm_func_end getCharName
 
 	arm_func_start SceneSetApList_ProcInit
 SceneSetApList_ProcInit: ; 0x0233D334
@@ -387,14 +387,14 @@ SceneSetApList_Input: ; 0x0233D400
 	ldreqb r0, [r1, #0x57]
 	cmpeq r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
-	ldr r0, _0233D64C ; =ov02_02352F34
+	ldr r0, _0233D64C ; =DWCi_R_SCR
 	bl Dwci_TPlCheckTrigger
 	cmp r0, #0
 	beq _0233D498
 	ldr r0, _0233D648 ; =ov02_0235AAD8
 	mvn r1, #0
 	ldr r0, [r0, #4]
-	ldr r5, _0233D650 ; =ov02_023529D8
+	ldr r5, _0233D650 ; =SceneSetApList_R_TOUCH
 	strb r1, [r0, #0x50]
 	mov r4, #0
 _0233D448:
@@ -421,11 +421,11 @@ _0233D488:
 	add r5, r5, #8
 	blo _0233D448
 _0233D498:
-	ldr r0, _0233D64C ; =ov02_02352F34
+	ldr r0, _0233D64C ; =DWCi_R_SCR
 	bl Dwci_TPlCheckRelease
 	cmp r0, #0
 	beq _0233D514
-	ldr r4, _0233D650 ; =ov02_023529D8
+	ldr r4, _0233D650 ; =SceneSetApList_R_TOUCH
 	mov r5, #0
 _0233D4B0:
 	mov r0, r4
@@ -477,7 +477,7 @@ _0233D550:
 	bl Dwci_IptlCheckRepeat
 	cmp r0, #0
 	beq _0233D568
-	bl ScrollDown
+	bl scrollDown
 	ldmia sp!, {r3, r4, r5, pc}
 _0233D568:
 	mov r0, #0x200
@@ -494,7 +494,7 @@ _0233D58C:
 	bl Dwci_IptlCheckRepeat
 	cmp r0, #0
 	beq _0233D5A4
-	bl ScrollUp
+	bl scrollUp
 	ldmia sp!, {r3, r4, r5, pc}
 _0233D5A4:
 	mov r0, #0x100
@@ -544,8 +544,8 @@ _0233D624:
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0233D648: .word ov02_0235AAD8
-_0233D64C: .word ov02_02352F34
-_0233D650: .word ov02_023529D8
+_0233D64C: .word DWCi_R_SCR
+_0233D650: .word SceneSetApList_R_TOUCH
 	arm_func_end SceneSetApList_Input
 
 	arm_func_start SceneSetApList_Draw
@@ -596,7 +596,7 @@ _0233D6C4:
 	bl FX_DivS32
 	ldr r1, _0233D8B8 ; =ov02_0235AAD8
 	strh r0, [r1, #2]
-	bl DrawApInfo
+	bl drawApInfo
 	ldr r0, _0233D8B8 ; =ov02_0235AAD8
 	mov r1, #4
 	ldr r0, [r0, #4]
@@ -619,7 +619,7 @@ _0233D718:
 	strh r0, [r1, #2]
 	mov r0, #0x13
 	bl Dwci_SndlPlay
-	bl DrawApInfo
+	bl drawApInfo
 	ldr r0, _0233D8B8 ; =ov02_0235AAD8
 	mov r1, #0x1c
 	ldrh r0, [r0, #2]
@@ -917,9 +917,9 @@ _0233DADC:
 	cmp r1, #0
 	bne _0233DB8C
 	bl Dwci_SearchlEnd
-	bl Dwci_SettignlGet
+	bl DWCi_SETTIGNlGet
 	ldrb r0, [r0, #0xf4]
-	bl Dwci_SettinglSetSetting
+	bl DWCi_SETTINGlSetSetting
 	mov r0, #2
 	mov r1, #0
 	bl Dwci_SetParam
@@ -942,7 +942,7 @@ _0233DBB4:
 	ldr r2, [r2]
 	mov r0, #0x2a
 	mla r0, r1, r0, r2
-	bl Dwci_SettinglSetSsid
+	bl DWCi_SETTINGlSetSsid
 	mov r0, #0
 	mov r1, r0
 	bl Dwci_SetParam
@@ -972,7 +972,7 @@ _0233DC1C:
 	ldr r0, _0233DC54 ; =Dwci_SceneSetTestConfirm
 	bl Dwci_ChangeScene
 _0233DC34:
-	ldr r0, _0233DC58 ; =ov02_0235AADC
+	ldr r0, _0233DC58 ; =MemSsal
 	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
@@ -982,11 +982,11 @@ _0233DC48: .word Dwci_SceneSetSelectWay
 _0233DC4C: .word Dwci_SceneSetSearch
 _0233DC50: .word Dwci_SceneSetEdit32
 _0233DC54: .word Dwci_SceneSetTestConfirm
-_0233DC58: .word ov02_0235AADC
+_0233DC58: .word MemSsal
 	arm_func_end SceneSetApList_EndScene2
 
-	arm_func_start DrawApInfo
-DrawApInfo: ; 0x0233DC5C
+	arm_func_start drawApInfo
+drawApInfo: ; 0x0233DC5C
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r0, _0233DD00 ; =ov02_0235AAD8
 	mov r1, #0x1c
@@ -1008,7 +1008,7 @@ DrawApInfo: ; 0x0233DC5C
 _0233DCA4:
 	mov r0, r5
 	mov r1, r6
-	bl DrawAp
+	bl drawAp
 	add r6, r6, #1
 	cmp r6, r4
 	add r5, r5, #1
@@ -1020,7 +1020,7 @@ _0233DCC0:
 _0233DCCC:
 	mov r0, r7
 	mov r1, r5
-	bl DrapApObj
+	bl drapApObj
 	add r5, r5, #1
 	cmp r5, r4
 	add r7, r7, #1
@@ -1034,10 +1034,10 @@ _0233DCE8:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
 _0233DD00: .word ov02_0235AAD8
-	arm_func_end DrawApInfo
+	arm_func_end drawApInfo
 
-	arm_func_start DrawAp
-DrawAp: ; 0x0233DD04
+	arm_func_start drawAp
+drawAp: ; 0x0233DD04
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x30
 	mov r7, r0
@@ -1137,10 +1137,10 @@ _0233DE40:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
 _0233DE78: .word ov02_0235AAD8
-	arm_func_end DrawAp
+	arm_func_end drawAp
 
-	arm_func_start DrapApObj
-DrapApObj: ; 0x0233DE7C
+	arm_func_start drapApObj
+drapApObj: ; 0x0233DE7C
 	stmdb sp!, {r4, lr}
 	ldr r3, _0233DF04 ; =ov02_0235AAD8
 	ldr lr, [r3, #4]
@@ -1177,7 +1177,7 @@ DrapApObj: ; 0x0233DE7C
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0233DF04: .word ov02_0235AAD8
-	arm_func_end DrapApObj
+	arm_func_end drapApObj
 
 	arm_func_start SceneSetApList_SetOffset
 SceneSetApList_SetOffset: ; 0x0233DF08
@@ -1252,7 +1252,7 @@ SceneSetApList_TaskUp: ; 0x0233DFC4
 	mov r5, r0
 	cmp r5, #0x18
 	bne _0233E010
-	bl DrawApInfo
+	bl drawApInfo
 	ldmia sp!, {r3, r4, r5, pc}
 _0233E010:
 	ble _0233E02C
@@ -1309,7 +1309,7 @@ _0233E0BC:
 	ldrh r2, [r1, #2]
 	sub r0, r2, r0
 	strh r0, [r1, #2]
-	bl DrawApInfo
+	bl drawApInfo
 	ldr r0, _0233E114 ; =ov02_0235AAD8
 	ldr r1, [r0, #4]
 	ldrh r2, [r0, #2]
@@ -1363,7 +1363,7 @@ _0233E170: .word 0x04000010
 SceneSetApList_DispFocus: ; 0x0233E174
 	stmdb sp!, {r3, lr}
 	ldr r0, _0233E1B0 ; =ov02_0235AAD8
-	ldr r1, _0233E1B4 ; =ov02_02352A00
+	ldr r1, _0233E1B4 ; =SceneSetApList_R_FOCUS
 	ldrb r2, [r0]
 	ldr r3, _0233E1B8 ; =ov02_02352A02
 	mov ip, r2, lsl #3
@@ -1378,7 +1378,7 @@ SceneSetApList_DispFocus: ; 0x0233E174
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233E1B0: .word ov02_0235AAD8
-_0233E1B4: .word ov02_02352A00
+_0233E1B4: .word SceneSetApList_R_FOCUS
 _0233E1B8: .word ov02_02352A02
 _0233E1BC: .word ov02_02352A04
 	arm_func_end SceneSetApList_DispFocus
@@ -1442,7 +1442,7 @@ _0233E280:
 	subeq r0, r3, #1
 	streqb r0, [r1]
 	beq _0233E2BC
-	bl ScrollDown
+	bl scrollDown
 	ldmia sp!, {r4, pc}
 _0233E298:
 	cmp r0, #1
@@ -1451,7 +1451,7 @@ _0233E298:
 	mov r0, #0
 	strh r0, [r1, #2]
 	strb r0, [r1]
-	bl DrawApInfo
+	bl drawApInfo
 	mov r0, #0
 	bl Scrollbar_Disp__023472CC
 _0233E2BC:
@@ -1479,8 +1479,8 @@ _0233E304: .word ov02_0235AAD8
 _0233E308: .word SceneSetApList_TaskUp
 	arm_func_end SceneSetApList_MoveFocus
 
-	arm_func_start ScrollUp
-ScrollUp: ; 0x0233E30C
+	arm_func_start scrollUp
+scrollUp: ; 0x0233E30C
 	stmdb sp!, {r3, lr}
 	ldr r0, _0233E378 ; =ov02_0235AAD8
 	ldrh r1, [r0, #2]
@@ -1512,10 +1512,10 @@ _0233E34C:
 	.align 2, 0
 _0233E378: .word ov02_0235AAD8
 _0233E37C: .word SceneSetApList_TaskUp
-	arm_func_end ScrollUp
+	arm_func_end scrollUp
 
-	arm_func_start ScrollDown
-ScrollDown: ; 0x0233E380
+	arm_func_start scrollDown
+scrollDown: ; 0x0233E380
 	stmdb sp!, {r3, lr}
 	ldr r0, _0233E3FC ; =ov02_0235AAD8
 	ldr r2, [r0, #4]
@@ -1552,7 +1552,7 @@ _0233E3D0:
 	.align 2, 0
 _0233E3FC: .word ov02_0235AAD8
 _0233E400: .word SceneSetApList_TaskDown
-	arm_func_end ScrollDown
+	arm_func_end scrollDown
 
 	arm_func_start SceneSetApList_DispPushButton
 SceneSetApList_DispPushButton: ; 0x0233E404

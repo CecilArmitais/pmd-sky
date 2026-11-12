@@ -123,7 +123,7 @@ Dwci_RakulSetResult: ; 0x0233952C
 	bl OS_Terminate
 _02339548:
 	add r0, sp, #0
-	bl Dwci_SettinglSetRaku
+	bl DWCi_SETTINGlSetRaku
 	add sp, sp, #0xe8
 	ldmia sp!, {r3, pc}
 	arm_func_end Dwci_RakulSetResult

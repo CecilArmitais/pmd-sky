@@ -340,9 +340,9 @@ _02343CC8:
 	cmp r0, #1
 	beq _02343D34
 	bl Dwci_SearchlEnd
-	bl Dwci_SettignlGet
+	bl DWCi_SETTIGNlGet
 	ldrb r0, [r0, #0xf4]
-	bl Dwci_SettinglSetSetting
+	bl DWCi_SETTINGlSetSetting
 	mov r0, #2
 	mov r1, #1
 	bl Dwci_SetParam
@@ -356,13 +356,13 @@ _02343D34:
 	mov r0, #0
 	mov r1, r0
 	bl Dwci_SetParam2
-	ldr r0, _02343D60 ; =Dwci_SceneSetApList
+	ldr r0, _02343D60 ; =DWCi_SceneSetApList
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02343D58: .word ov02_0235AB08
 _02343D5C: .word Dwci_SceneSetSelectWay
-_02343D60: .word Dwci_SceneSetApList
+_02343D60: .word DWCi_SceneSetApList
 	arm_func_end SceneSetSearch_EndScene2
 
 	arm_func_start SceneSetSearch_ProcError

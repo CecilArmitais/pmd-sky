@@ -50,7 +50,7 @@ SceneEnd_EndScene: ; 0x023395C8
 	ldr r0, [r0]
 	bl Dwci_MsglRelease
 	bl Dwci_MsglEnd
-	bl Dwci_SettignlEnd
+	bl DWCi_SETTIGNlEnd
 	bl Dwci_EndUtility
 	ldmia sp!, {r3, pc}
 	.align 2, 0

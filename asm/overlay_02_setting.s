@@ -3,89 +3,89 @@
 
 	.text
 
-	arm_func_start Dwci_SettignlInit
-Dwci_SettignlInit: ; 0x023474C0
+	arm_func_start DWCi_SETTIGNlInit
+DWCi_SETTIGNlInit: ; 0x023474C0
 	stmdb sp!, {r3, lr}
 	ldr r0, _023474F8 ; =0x000006F8
 	mov r1, #0x20
 	bl DWCi_HEAPlAllocEx
-	ldr r1, _023474FC ; =ov02_0235AB48
+	ldr r1, _023474FC ; =MemSet
 	add r2, r0, #0xf8
 	str r0, [r1]
 	ldr r1, _02347500 ; =0x0000A001
 	add r0, r2, #0x400
 	bl MATHi_CRC16InitTableRev
-	ldr r0, _023474FC ; =ov02_0235AB48
+	ldr r0, _023474FC ; =MemSet
 	ldr r0, [r0]
 	bl DWCi_BACKUPlRead
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023474F8: .word 0x000006F8
-_023474FC: .word ov02_0235AB48
+_023474FC: .word MemSet
 _02347500: .word 0x0000A001
-	arm_func_end Dwci_SettignlInit
+	arm_func_end DWCi_SETTIGNlInit
 
-	arm_func_start Dwci_SettignlEnd
-Dwci_SettignlEnd: ; 0x02347504
+	arm_func_start DWCi_SETTIGNlEnd
+DWCi_SETTIGNlEnd: ; 0x02347504
 	ldr ip, _02347510 ; =DWCi_HEAPlFree_
-	ldr r0, _02347514 ; =ov02_0235AB48
+	ldr r0, _02347514 ; =MemSet
 	bx ip
 	.align 2, 0
 _02347510: .word DWCi_HEAPlFree_
-_02347514: .word ov02_0235AB48
-	arm_func_end Dwci_SettignlEnd
+_02347514: .word MemSet
+	arm_func_end DWCi_SETTIGNlEnd
 
-	arm_func_start Dwci_SettignlGet
-Dwci_SettignlGet: ; 0x02347518
-	ldr r0, _02347528 ; =ov02_0235AB48
+	arm_func_start DWCi_SETTIGNlGet
+DWCi_SETTIGNlGet: ; 0x02347518
+	ldr r0, _02347528 ; =MemSet
 	ldr r0, [r0]
 	add r0, r0, #0x400
 	bx lr
 	.align 2, 0
-_02347528: .word ov02_0235AB48
-	arm_func_end Dwci_SettignlGet
+_02347528: .word MemSet
+	arm_func_end DWCi_SETTIGNlGet
 
-	arm_func_start Dwci_SettinglSetIpAuto
-Dwci_SettinglSetIpAuto: ; 0x0234752C
-	ldr r1, _0234753C ; =ov02_0235AB48
+	arm_func_start DWCi_SETTINGlSetIpAuto
+DWCi_SETTINGlSetIpAuto: ; 0x0234752C
+	ldr r1, _0234753C ; =MemSet
 	ldr r1, [r1]
 	strb r0, [r1, #0x4f5]
 	bx lr
 	.align 2, 0
-_0234753C: .word ov02_0235AB48
-	arm_func_end Dwci_SettinglSetIpAuto
+_0234753C: .word MemSet
+	arm_func_end DWCi_SETTINGlSetIpAuto
 
-	arm_func_start Dwci_SettinglSetDnsAuto
-Dwci_SettinglSetDnsAuto: ; 0x02347540
-	ldr r1, _02347550 ; =ov02_0235AB48
+	arm_func_start DWCi_SETTINGlSetDnsAuto
+DWCi_SETTINGlSetDnsAuto: ; 0x02347540
+	ldr r1, _02347550 ; =MemSet
 	ldr r1, [r1]
 	strb r0, [r1, #0x4f6]
 	bx lr
 	.align 2, 0
-_02347550: .word ov02_0235AB48
-	arm_func_end Dwci_SettinglSetDnsAuto
+_02347550: .word MemSet
+	arm_func_end DWCi_SETTINGlSetDnsAuto
 
-	arm_func_start Dwci_SettinglSetSsid
-Dwci_SettinglSetSsid: ; 0x02347554
+	arm_func_start DWCi_SETTINGlSetSsid
+DWCi_SETTINGlSetSsid: ; 0x02347554
 	stmdb sp!, {r3, lr}
-	ldr r1, _02347580 ; =ov02_0235AB48
+	ldr r1, _02347580 ; =MemSet
 	mov r2, #0x20
 	ldr r1, [r1]
 	add r1, r1, #0x440
 	bl MI_CpuCopy8
-	ldr r0, _02347580 ; =ov02_0235AB48
+	ldr r0, _02347580 ; =MemSet
 	mov r1, #0
 	ldr r0, [r0]
 	strb r1, [r0, #0x4e7]
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02347580: .word ov02_0235AB48
-	arm_func_end Dwci_SettinglSetSsid
+_02347580: .word MemSet
+	arm_func_end DWCi_SETTINGlSetSsid
 
-	arm_func_start Dwci_SettinglSetWep
-Dwci_SettinglSetWep: ; 0x02347584
+	arm_func_start DWCi_SETTINGlSetWep
+DWCi_SETTINGlSetWep: ; 0x02347584
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
-	ldr r1, _02347718 ; =ov02_0235AB48
+	ldr r1, _02347718 ; =MemSet
 	mov r6, r0
 	ldr r0, [r1]
 	mov r1, #0
@@ -111,7 +111,7 @@ _023475DC:
 	cmp r5, #0x20
 	bne _0234763C
 _023475E4:
-	ldr r0, _02347718 ; =ov02_0235AB48
+	ldr r0, _02347718 ; =MemSet
 	cmp r5, #0
 	ldr r2, [r0]
 	mov r4, #0
@@ -124,10 +124,10 @@ _023475E4:
 _0234760C:
 	ldrb r0, [r6, r4]
 	add sb, r6, r4
-	bl Setting_Ascii2Hex
+	bl ascii2hex
 	mov r7, r0
 	ldrb r0, [sb, #1]
-	bl Setting_Ascii2Hex
+	bl ascii2hex
 	add r0, r0, r7, lsl #4
 	add r4, r4, #2
 	cmp r4, r5
@@ -135,7 +135,7 @@ _0234760C:
 	blt _0234760C
 	b _02347668
 _0234763C:
-	ldr r1, _02347718 ; =ov02_0235AB48
+	ldr r1, _02347718 ; =MemSet
 	mov r0, r6
 	ldr r4, [r1]
 	mov r2, #0x10
@@ -167,14 +167,14 @@ _023476A0:
 	beq _023476E0
 	b _023476FC
 _023476AC:
-	ldr r0, _02347718 ; =ov02_0235AB48
+	ldr r0, _02347718 ; =MemSet
 	ldr r1, [r0]
 	ldrb r0, [r1, #0x4e6]
 	bic r0, r0, #3
 	strb r0, [r1, #0x4e6]
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 _023476C4:
-	ldr r0, _02347718 ; =ov02_0235AB48
+	ldr r0, _02347718 ; =MemSet
 	ldr r1, [r0]
 	ldrb r0, [r1, #0x4e6]
 	bic r0, r0, #3
@@ -182,7 +182,7 @@ _023476C4:
 	strb r0, [r1, #0x4e6]
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 _023476E0:
-	ldr r0, _02347718 ; =ov02_0235AB48
+	ldr r0, _02347718 ; =MemSet
 	ldr r1, [r0]
 	ldrb r0, [r1, #0x4e6]
 	bic r0, r0, #3
@@ -190,7 +190,7 @@ _023476E0:
 	strb r0, [r1, #0x4e6]
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 _023476FC:
-	ldr r0, _02347718 ; =ov02_0235AB48
+	ldr r0, _02347718 ; =MemSet
 	ldr r1, [r0]
 	ldrb r0, [r1, #0x4e6]
 	bic r0, r0, #3
@@ -198,75 +198,75 @@ _023476FC:
 	strb r0, [r1, #0x4e6]
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	.align 2, 0
-_02347718: .word ov02_0235AB48
-	arm_func_end Dwci_SettinglSetWep
+_02347718: .word MemSet
+	arm_func_end DWCi_SETTINGlSetWep
 
 	arm_func_start DWCi_SETTINGlSetIp
 DWCi_SETTINGlSetIp: ; 0x0234771C
-	ldr r1, _02347730 ; =ov02_0235AB48
-	ldr ip, _02347734 ; =Dwci_SettinglConvAddress
+	ldr r1, _02347730 ; =MemSet
+	ldr ip, _02347734 ; =DWCi_SETTINGlConvAddress
 	ldr r1, [r1]
 	add r1, r1, #0x4c0
 	bx ip
 	.align 2, 0
-_02347730: .word ov02_0235AB48
-_02347734: .word Dwci_SettinglConvAddress
+_02347730: .word MemSet
+_02347734: .word DWCi_SETTINGlConvAddress
 	arm_func_end DWCi_SETTINGlSetIp
 
 	arm_func_start DWCi_SETTINGlSetNetMask
 DWCi_SETTINGlSetNetMask: ; 0x02347738
-	ldr r1, _0234774C ; =ov02_0235AB48
-	ldr ip, _02347750 ; =Dwci_SettinglConvAddress
+	ldr r1, _0234774C ; =MemSet
+	ldr ip, _02347750 ; =DWCi_SETTINGlConvAddress
 	ldr r1, [r1]
 	add r1, r1, #0x4f0
 	bx ip
 	.align 2, 0
-_0234774C: .word ov02_0235AB48
-_02347750: .word Dwci_SettinglConvAddress
+_0234774C: .word MemSet
+_02347750: .word DWCi_SETTINGlConvAddress
 	arm_func_end DWCi_SETTINGlSetNetMask
 
 	arm_func_start DWCi_SETTINGlSetGateway
 DWCi_SETTINGlSetGateway: ; 0x02347754
-	ldr r1, _0234776C ; =ov02_0235AB48
-	ldr ip, _02347770 ; =Dwci_SettinglConvAddress
+	ldr r1, _0234776C ; =MemSet
+	ldr ip, _02347770 ; =DWCi_SETTINGlConvAddress
 	ldr r1, [r1]
 	add r1, r1, #0xc4
 	add r1, r1, #0x400
 	bx ip
 	.align 2, 0
-_0234776C: .word ov02_0235AB48
-_02347770: .word Dwci_SettinglConvAddress
+_0234776C: .word MemSet
+_02347770: .word DWCi_SETTINGlConvAddress
 	arm_func_end DWCi_SETTINGlSetGateway
 
 	arm_func_start DWCi_SETTINGlSetDnsP
 DWCi_SETTINGlSetDnsP: ; 0x02347774
-	ldr r1, _0234778C ; =ov02_0235AB48
-	ldr ip, _02347790 ; =Dwci_SettinglConvAddress
+	ldr r1, _0234778C ; =MemSet
+	ldr ip, _02347790 ; =DWCi_SETTINGlConvAddress
 	ldr r1, [r1]
 	add r1, r1, #0xc8
 	add r1, r1, #0x400
 	bx ip
 	.align 2, 0
-_0234778C: .word ov02_0235AB48
-_02347790: .word Dwci_SettinglConvAddress
+_0234778C: .word MemSet
+_02347790: .word DWCi_SETTINGlConvAddress
 	arm_func_end DWCi_SETTINGlSetDnsP
 
 	arm_func_start DWCi_SETTINGlSetDnsS
 DWCi_SETTINGlSetDnsS: ; 0x02347794
-	ldr r1, _023477AC ; =ov02_0235AB48
-	ldr ip, _023477B0 ; =Dwci_SettinglConvAddress
+	ldr r1, _023477AC ; =MemSet
+	ldr ip, _023477B0 ; =DWCi_SETTINGlConvAddress
 	ldr r1, [r1]
 	add r1, r1, #0xcc
 	add r1, r1, #0x400
 	bx ip
 	.align 2, 0
-_023477AC: .word ov02_0235AB48
-_023477B0: .word Dwci_SettinglConvAddress
+_023477AC: .word MemSet
+_023477B0: .word DWCi_SETTINGlConvAddress
 	arm_func_end DWCi_SETTINGlSetDnsS
 
-	arm_func_start Dwci_SettinglGetSsid
-Dwci_SettinglGetSsid: ; 0x023477B4
-	ldr r2, _023477D0 ; =ov02_0235AB48
+	arm_func_start DWCi_SETTINGlGetSsid
+DWCi_SETTINGlGetSsid: ; 0x023477B4
+	ldr r2, _023477D0 ; =MemSet
 	mov r1, r0
 	ldr r0, [r2]
 	ldr ip, _023477D4 ; =MI_CpuCopy8
@@ -274,15 +274,15 @@ Dwci_SettinglGetSsid: ; 0x023477B4
 	add r0, r0, #0x440
 	bx ip
 	.align 2, 0
-_023477D0: .word ov02_0235AB48
+_023477D0: .word MemSet
 _023477D4: .word MI_CpuCopy8
-	arm_func_end Dwci_SettinglGetSsid
+	arm_func_end DWCi_SETTINGlGetSsid
 
-	arm_func_start Dwci_SettinglGetIp
-Dwci_SettinglGetIp: ; 0x023477D8
+	arm_func_start DWCi_SETTINGlGetIp
+DWCi_SETTINGlGetIp: ; 0x023477D8
 	stmdb sp!, {r3, lr}
 	sub sp, sp, #8
-	ldr r2, _02347810 ; =ov02_0235AB48
+	ldr r2, _02347810 ; =MemSet
 	ldr r1, _02347814 ; =ov02_02353D44
 	ldr r3, [r2]
 	ldrb r2, [r3, #0x4c2]
@@ -295,15 +295,15 @@ Dwci_SettinglGetIp: ; 0x023477D8
 	add sp, sp, #8
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02347810: .word ov02_0235AB48
+_02347810: .word MemSet
 _02347814: .word ov02_02353D44
-	arm_func_end Dwci_SettinglGetIp
+	arm_func_end DWCi_SETTINGlGetIp
 
-	arm_func_start Dwci_SettinglGetNetMask
-Dwci_SettinglGetNetMask: ; 0x02347818
+	arm_func_start DWCi_SETTINGlGetNetMask
+DWCi_SETTINGlGetNetMask: ; 0x02347818
 	stmdb sp!, {r3, lr}
 	sub sp, sp, #8
-	ldr r2, _02347850 ; =ov02_0235AB48
+	ldr r2, _02347850 ; =MemSet
 	ldr r1, _02347854 ; =ov02_02353D44
 	ldr r3, [r2]
 	ldrb r2, [r3, #0x4f2]
@@ -316,15 +316,15 @@ Dwci_SettinglGetNetMask: ; 0x02347818
 	add sp, sp, #8
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02347850: .word ov02_0235AB48
+_02347850: .word MemSet
 _02347854: .word ov02_02353D44
-	arm_func_end Dwci_SettinglGetNetMask
+	arm_func_end DWCi_SETTINGlGetNetMask
 
-	arm_func_start Dwci_SettinglGetGateway
-Dwci_SettinglGetGateway: ; 0x02347858
+	arm_func_start DWCi_SETTINGlGetGateway
+DWCi_SETTINGlGetGateway: ; 0x02347858
 	stmdb sp!, {r3, lr}
 	sub sp, sp, #8
-	ldr r2, _02347894 ; =ov02_0235AB48
+	ldr r2, _02347894 ; =MemSet
 	ldr r1, _02347898 ; =ov02_02353D44
 	ldr ip, [r2]
 	add r3, ip, #0xc4
@@ -338,15 +338,15 @@ Dwci_SettinglGetGateway: ; 0x02347858
 	add sp, sp, #8
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02347894: .word ov02_0235AB48
+_02347894: .word MemSet
 _02347898: .word ov02_02353D44
-	arm_func_end Dwci_SettinglGetGateway
+	arm_func_end DWCi_SETTINGlGetGateway
 
-	arm_func_start Dwci_SettinglGetDnsP
-Dwci_SettinglGetDnsP: ; 0x0234789C
+	arm_func_start DWCi_SETTINGlGetDnsP
+DWCi_SETTINGlGetDnsP: ; 0x0234789C
 	stmdb sp!, {r3, lr}
 	sub sp, sp, #8
-	ldr r2, _023478D8 ; =ov02_0235AB48
+	ldr r2, _023478D8 ; =MemSet
 	ldr r1, _023478DC ; =ov02_02353D44
 	ldr ip, [r2]
 	add r3, ip, #0xc8
@@ -360,15 +360,15 @@ Dwci_SettinglGetDnsP: ; 0x0234789C
 	add sp, sp, #8
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_023478D8: .word ov02_0235AB48
+_023478D8: .word MemSet
 _023478DC: .word ov02_02353D44
-	arm_func_end Dwci_SettinglGetDnsP
+	arm_func_end DWCi_SETTINGlGetDnsP
 
-	arm_func_start Dwci_SettinglGetDnsS
-Dwci_SettinglGetDnsS: ; 0x023478E0
+	arm_func_start DWCi_SETTINGlGetDnsS
+DWCi_SETTINGlGetDnsS: ; 0x023478E0
 	stmdb sp!, {r3, lr}
 	sub sp, sp, #8
-	ldr r2, _0234791C ; =ov02_0235AB48
+	ldr r2, _0234791C ; =MemSet
 	ldr r1, _02347920 ; =ov02_02353D44
 	ldr ip, [r2]
 	add r3, ip, #0xcc
@@ -382,25 +382,25 @@ Dwci_SettinglGetDnsS: ; 0x023478E0
 	add sp, sp, #8
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_0234791C: .word ov02_0235AB48
+_0234791C: .word MemSet
 _02347920: .word ov02_02353D44
-	arm_func_end Dwci_SettinglGetDnsS
+	arm_func_end DWCi_SETTINGlGetDnsS
 
-	arm_func_start Dwci_SettinglGetSetType
-Dwci_SettinglGetSetType: ; 0x02347924
-	ldr r1, _02347938 ; =ov02_0235AB48
+	arm_func_start DWCi_SETTINGlGetSetType
+DWCi_SETTINGlGetSetType: ; 0x02347924
+	ldr r1, _02347938 ; =MemSet
 	ldr r1, [r1]
 	add r0, r1, r0, lsl #8
 	ldrb r0, [r0, #0xe7]
 	bx lr
 	.align 2, 0
-_02347938: .word ov02_0235AB48
-	arm_func_end Dwci_SettinglGetSetType
+_02347938: .word MemSet
+	arm_func_end DWCi_SETTINGlGetSetType
 
-	arm_func_start Dwci_SettinglSetSetting
-Dwci_SettinglSetSetting: ; 0x0234793C
+	arm_func_start DWCi_SETTINGlSetSetting
+DWCi_SETTINGlSetSetting: ; 0x0234793C
 	stmdb sp!, {r3, r4, r5, lr}
-	ldr r1, _02347A14 ; =ov02_0235AB48
+	ldr r1, _02347A14 ; =MemSet
 	mov r3, #0x78
 	ldr r5, [r1]
 	add r4, r5, r0, lsl #8
@@ -415,57 +415,57 @@ _02347958:
 	strb r1, [ip, #1]
 	add ip, ip, #2
 	bne _02347958
-	ldr r1, _02347A18 ; =ov02_02352DC4
+	ldr r1, _02347A18 ; =SETTING_NONE
 	strb r0, [r5, #0x4f4]
 	add r0, r4, #0xc0
 	mov r2, #4
 	bl memcmp
 	cmp r0, #0
-	ldrne r0, _02347A14 ; =ov02_0235AB48
+	ldrne r0, _02347A14 ; =MemSet
 	movne r1, #0
-	ldreq r0, _02347A14 ; =ov02_0235AB48
+	ldreq r0, _02347A14 ; =MemSet
 	moveq r1, #1
 	ldr r0, [r0]
 	mov r2, #4
 	strb r1, [r0, #0x4f5]
-	ldr r1, _02347A18 ; =ov02_02352DC4
+	ldr r1, _02347A18 ; =SETTING_NONE
 	add r0, r4, #0xc8
 	bl memcmp
 	cmp r0, #0
 	bne _023479D8
-	ldr r1, _02347A18 ; =ov02_02352DC4
+	ldr r1, _02347A18 ; =SETTING_NONE
 	add r0, r4, #0xcc
 	mov r2, #4
 	bl memcmp
 	cmp r0, #0
 	beq _023479EC
 _023479D8:
-	ldr r0, _02347A14 ; =ov02_0235AB48
+	ldr r0, _02347A14 ; =MemSet
 	mov r1, #0
 	ldr r0, [r0]
 	strb r1, [r0, #0x4f6]
 	b _023479FC
 _023479EC:
-	ldr r0, _02347A14 ; =ov02_0235AB48
+	ldr r0, _02347A14 ; =MemSet
 	mov r1, #1
 	ldr r0, [r0]
 	strb r1, [r0, #0x4f6]
 _023479FC:
-	ldr r1, _02347A14 ; =ov02_0235AB48
+	ldr r1, _02347A14 ; =MemSet
 	ldrb r0, [r4, #0xd0]
 	ldr r1, [r1]
 	add r1, r1, #0x4f0
 	bl DWCi_BACKUPlConvMaskAddr
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_02347A14: .word ov02_0235AB48
-_02347A18: .word ov02_02352DC4
-	arm_func_end Dwci_SettinglSetSetting
+_02347A14: .word MemSet
+_02347A18: .word SETTING_NONE
+	arm_func_end DWCi_SETTINGlSetSetting
 
-	arm_func_start Dwci_SettinglSet
-Dwci_SettinglSet: ; 0x02347A1C
+	arm_func_start DWCi_SETTINGlSet
+DWCi_SETTINGlSet: ; 0x02347A1C
 	stmdb sp!, {r3, r4, r5, lr}
-	ldr r0, _02347AF4 ; =ov02_0235AB48
+	ldr r0, _02347AF4 ; =MemSet
 	mov r2, #0x78
 	ldr r1, [r0]
 	add r4, r1, #0x400
@@ -524,13 +524,13 @@ _02347AE8:
 	bl Setting_Write
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_02347AF4: .word ov02_0235AB48
-	arm_func_end Dwci_SettinglSet
+_02347AF4: .word MemSet
+	arm_func_end DWCi_SETTINGlSet
 
-	arm_func_start Dwci_SettinglSetRaku
-Dwci_SettinglSetRaku: ; 0x02347AF8
+	arm_func_start DWCi_SETTINGlSetRaku
+DWCi_SETTINGlSetRaku: ; 0x02347AF8
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
-	ldr r1, _02347C08 ; =ov02_0235AB48
+	ldr r1, _02347C08 ; =MemSet
 	mov r6, r0
 	ldr r4, [r1]
 	mov r1, #0
@@ -601,16 +601,16 @@ _02347BB8:
 	mov r0, #1
 	strb r0, [r4, #0x4f5]
 	strb r0, [r4, #0x4f6]
-	bl Dwci_SettinglSet
+	bl DWCi_SETTINGlSet
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
-_02347C08: .word ov02_0235AB48
-	arm_func_end Dwci_SettinglSetRaku
+_02347C08: .word MemSet
+	arm_func_end DWCi_SETTINGlSetRaku
 
-	arm_func_start Dwci_SettinglSetAoss
-Dwci_SettinglSetAoss: ; 0x02347C0C
+	arm_func_start DWCi_SETTINGlSetAoss
+DWCi_SETTINGlSetAoss: ; 0x02347C0C
 	stmdb sp!, {r3, r4, r5, lr}
-	ldr r1, _02347D18 ; =ov02_0235AB48
+	ldr r1, _02347D18 ; =MemSet
 	mov r5, r0
 	ldr r0, [r1]
 	mov r1, #0
@@ -674,25 +674,25 @@ Dwci_SettinglSetAoss: ; 0x02347C0C
 	mov r0, #1
 	strb r0, [r4, #0xf5]
 	strb r0, [r4, #0xf6]
-	bl Dwci_SettinglSet
+	bl DWCi_SETTINGlSet
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_02347D18: .word ov02_0235AB48
-	arm_func_end Dwci_SettinglSetAoss
+_02347D18: .word MemSet
+	arm_func_end DWCi_SETTINGlSetAoss
 
-	arm_func_start Dwci_SettinglGetMemMap
-Dwci_SettinglGetMemMap: ; 0x02347D1C
-	ldr r0, _02347D28 ; =ov02_0235AB48
+	arm_func_start DWCi_SETTINGlGetMemMap
+DWCi_SETTINGlGetMemMap: ; 0x02347D1C
+	ldr r0, _02347D28 ; =MemSet
 	ldr r0, [r0]
 	bx lr
 	.align 2, 0
-_02347D28: .word ov02_0235AB48
-	arm_func_end Dwci_SettinglGetMemMap
+_02347D28: .word MemSet
+	arm_func_end DWCi_SETTINGlGetMemMap
 
-	arm_func_start Dwci_SettinglErasePage
-Dwci_SettinglErasePage: ; 0x02347D2C
+	arm_func_start DWCi_SETTINGlErasePage
+DWCi_SETTINGlErasePage: ; 0x02347D2C
 	stmdb sp!, {r3, r4, r5, lr}
-	ldr r1, _02347D64 ; =ov02_0235AB48
+	ldr r1, _02347D64 ; =MemSet
 	mov r5, r0
 	ldr r0, [r1]
 	mov r1, #0
@@ -706,19 +706,19 @@ Dwci_SettinglErasePage: ; 0x02347D2C
 	bl Setting_Write
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_02347D64: .word ov02_0235AB48
-	arm_func_end Dwci_SettinglErasePage
+_02347D64: .word MemSet
+	arm_func_end DWCi_SETTINGlErasePage
 
-	arm_func_start Dwci_SettinglEraseAll
-Dwci_SettinglEraseAll: ; 0x02347D68
+	arm_func_start DWCi_SETTINGlEraseAll
+DWCi_SETTINGlEraseAll: ; 0x02347D68
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x14
-	ldr r1, _02347E14 ; =ov02_0235AB48
+	ldr r1, _02347E14 ; =MemSet
 	mov r0, #0
 	ldr r1, [r1]
 	mov r2, #0x400
 	bl MIi_CpuClear16
-	ldr r0, _02347E14 ; =ov02_0235AB48
+	ldr r0, _02347E14 ; =MemSet
 	mov r3, #0
 	mov r2, #0xff
 _02347D90:
@@ -733,7 +733,7 @@ _02347D90:
 	add r0, sp, #0
 	bl DWCi_BACKUPlConvWifiInfo
 	mov r8, #0
-	ldr r4, _02347E14 ; =ov02_0235AB48
+	ldr r4, _02347E14 ; =MemSet
 	mov r6, r0
 	mov r7, r8
 	mov r5, #0xe
@@ -758,14 +758,14 @@ _02347DF8:
 	add sp, sp, #0x14
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, pc}
 	.align 2, 0
-_02347E14: .word ov02_0235AB48
-	arm_func_end Dwci_SettinglEraseAll
+_02347E14: .word MemSet
+	arm_func_end DWCi_SETTINGlEraseAll
 
 	arm_func_start Setting_Write
 Setting_Write: ; 0x02347E18
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x14
-	ldr r1, _02347F7C ; =ov02_0235AB48
+	ldr r1, _02347F7C ; =MemSet
 	mov r7, r0
 	ldr r0, [r1]
 	mov r6, #0
@@ -781,7 +781,7 @@ Setting_Write: ; 0x02347E18
 	str r2, [r0, r7, lsl #2]
 	cmp r7, #2
 	bgt _02347EF4
-	ldr r0, _02347F7C ; =ov02_0235AB48
+	ldr r0, _02347F7C ; =MemSet
 	ldr r0, [r0]
 	ldrb r1, [r0, #0xef]
 	tst r1, r4, lsl r7
@@ -793,7 +793,7 @@ Setting_Write: ; 0x02347E18
 	ldrb r1, [r0, #0xef]
 	mvn r3, r4, lsl r7
 	and r2, r1, r3
-	ldr r1, _02347F7C ; =ov02_0235AB48
+	ldr r1, _02347F7C ; =MemSet
 	strb r2, [r0, #0xef]
 	ldr r2, [r1]
 	mov r0, #1
@@ -809,7 +809,7 @@ _02347EB8:
 	cmp r6, #0
 	bne _02347EF4
 	ldrb r3, [r0, #0xef]
-	ldr r1, _02347F7C ; =ov02_0235AB48
+	ldr r1, _02347F7C ; =MemSet
 	mov r2, #1
 	orr r3, r3, r4, lsl r7
 	strb r3, [r0, #0xef]
@@ -821,7 +821,7 @@ _02347EB8:
 	str r2, [sp, #4]
 _02347EF4:
 	mov r6, #0
-	ldr r8, _02347F7C ; =ov02_0235AB48
+	ldr r8, _02347F7C ; =MemSet
 	mov r7, r6
 	mov r4, #0xfe
 	add r5, sp, #4
@@ -847,7 +847,7 @@ _02347F38:
 	mov r1, #0x20
 	bl DWCi_HEAPlAllocEx
 	mov r2, r0
-	ldr r0, _02347F7C ; =ov02_0235AB48
+	ldr r0, _02347F7C ; =MemSet
 	add r1, sp, #4
 	ldr r0, [r0]
 	str r2, [sp]
@@ -857,11 +857,11 @@ _02347F38:
 	add sp, sp, #0x14
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, pc}
 	.align 2, 0
-_02347F7C: .word ov02_0235AB48
+_02347F7C: .word MemSet
 	arm_func_end Setting_Write
 
-	arm_func_start Dwci_SettinglConvAddress
-Dwci_SettinglConvAddress: ; 0x02347F80
+	arm_func_start DWCi_SETTINGlConvAddress
+DWCi_SETTINGlConvAddress: ; 0x02347F80
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	mov sb, r1
@@ -899,10 +899,10 @@ _02347FE8:
 	add r8, r8, #3
 	blt _02347FB4
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	arm_func_end Dwci_SettinglConvAddress
+	arm_func_end DWCi_SETTINGlConvAddress
 
-	arm_func_start Setting_Ascii2Hex
-Setting_Ascii2Hex: ; 0x02348008
+	arm_func_start ascii2hex
+ascii2hex: ; 0x02348008
 	cmp r0, #0x39
 	subls r0, r0, #0x30
 	bxls lr
@@ -910,4 +910,4 @@ Setting_Ascii2Hex: ; 0x02348008
 	subls r0, r0, #0x37
 	subhi r0, r0, #0x57
 	bx lr
-	arm_func_end Setting_Ascii2Hex
+	arm_func_end ascii2hex

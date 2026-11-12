@@ -118,7 +118,7 @@ SceneSetSelectAp_InitObj: ; 0x02343F20
 	mov r8, #3
 _02343F40:
 	mov r0, sl
-	bl Dwci_SettinglGetSetType
+	bl DWCi_SETTINGlGetSetType
 	mov sb, r0
 	cmp sb, #0xff
 	moveq sb, r8
@@ -372,7 +372,7 @@ _02344264:
 	blo _023442F0
 	sub r4, r0, #4
 	mov r0, r4
-	bl Dwci_SettinglGetSetType
+	bl DWCi_SETTINGlGetSetType
 	cmp r0, #0xff
 	bne _023442AC
 	mov r0, #9
@@ -402,7 +402,7 @@ _023442AC:
 _023442F0:
 	cmp r0, #2
 	bhi _023442FC
-	bl Dwci_SettinglSetSetting
+	bl DWCi_SETTINGlSetSetting
 _023442FC:
 	mov r0, #6
 	bl Dwci_SndlPlay
@@ -456,7 +456,7 @@ SceneSetSelectAp_EndScene1: ; 0x02344368
 	ldrb r0, [r0]
 	cmp r0, #3
 	beq _023443AC
-	bl Dwci_SettignlGet
+	bl DWCi_SETTIGNlGet
 	ldrb r0, [r0, #0xe7]
 	cmp r0, #0xff
 	beq _023443B0
@@ -564,7 +564,7 @@ _02344508:
 	mov r0, #2
 	mov r1, #0
 	bl Dwci_SetParam
-	bl Dwci_SettignlGet
+	bl DWCi_SETTIGNlGet
 	ldrb r0, [r0, #0xe7]
 	cmp r0, #0xff
 	bne _02344530
@@ -576,8 +576,8 @@ _02344530:
 	mov r1, r0
 	bl Dwci_SetParam2
 	mov r0, #0
-	bl Dwci_SetListReturn
-	ldr r0, _02344584 ; =Dwci_SceneSetList
+	bl DWCi_SetListReturn
+	ldr r0, _02344584 ; =DWCi_SceneSetList
 	bl Dwci_ChangeScene
 	b _02344564
 _02344550:
@@ -596,7 +596,7 @@ _02344574: .word ov02_02353BE0
 _02344578: .word GX_LoadOBJPltt
 _0234457C: .word Dwci_SceneMenu
 _02344580: .word Dwci_SceneSetSelectWay
-_02344584: .word Dwci_SceneSetList
+_02344584: .word DWCi_SceneSetList
 _02344588: .word Dwci_SceneSetUsbReady
 _0234458C: .word ov02_0235AB10
 	arm_func_end SceneSetSelectAp_EndScene2
@@ -832,7 +832,7 @@ SceneSetSelectAp_ProcErase: ; 0x02344890
 	mov r0, #0xe
 	bl Dwci_SndlPlay
 	mov r0, r4
-	bl Dwci_SettinglErasePage
+	bl DWCi_SETTINGlErasePage
 	ldr r0, _023449EC ; =ov02_0235AB0C
 	mov r1, #0
 	ldr r0, [r0, #4]
@@ -967,7 +967,7 @@ SceneSetSelectAp_DispPush: ; 0x02344A20
 	cmp r0, #3
 	addeq sp, sp, #8
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
-	bl Dwci_SettinglGetSetType
+	bl DWCi_SETTINGlGetSetType
 	ldr r1, _02344AEC ; =ov02_0235AB0C
 	cmp r0, #2
 	ldrb ip, [r1]

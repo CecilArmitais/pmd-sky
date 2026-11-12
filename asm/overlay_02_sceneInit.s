@@ -6,7 +6,7 @@
 	arm_func_start DWCi_SceneInit
 DWCi_SceneInit: ; 0x0233963C
 	stmdb sp!, {r3, lr}
-	bl Dwci_SettignlInit
+	bl DWCi_SETTIGNlInit
 	bl Dwci_MsglInit
 	bl DWCi_FOCUSlInit
 	bl Dwci_HLlInit

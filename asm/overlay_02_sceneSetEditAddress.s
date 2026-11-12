@@ -191,7 +191,7 @@ SceneSetEditAddress_ProcInit1: ; 0x0233F24C
 	bl Dwci_EfflCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_KB10lInit
+	bl DWCi_KB10lInit
 	mov r0, #0x14
 	bl Dwci_SndlPlay
 	ldr r0, _0233F2D0 ; =ov02_0235AAE4
@@ -200,9 +200,9 @@ SceneSetEditAddress_ProcInit1: ; 0x0233F24C
 	cmp r0, #0
 	bne _0233F2A4
 	mov r0, #0
-	bl Dwci_KB10lSetErase
+	bl DWCi_KB10lSetErase
 	mov r0, #0
-	bl Dwci_KB10lSetShift
+	bl DWCi_KB10lSetShift
 	b _0233F2C4
 _0233F2A4:
 	mov r0, #0x1a
@@ -210,10 +210,10 @@ _0233F2A4:
 	cmp r0, #0
 	beq _0233F2BC
 	mov r0, #0
-	bl Dwci_KB10lSetInput
+	bl DWCi_KB10lSetInput
 _0233F2BC:
 	mov r0, #0
-	bl Dwci_KB10lSetShift
+	bl DWCi_KB10lSetShift
 _0233F2C4:
 	ldr r0, _0233F2D4 ; =SceneSetEditAddress_ProcInit2
 	bl Dwci_ChangeScene
@@ -226,7 +226,7 @@ _0233F2D4: .word SceneSetEditAddress_ProcInit2
 	arm_func_start SceneSetEditAddress_ProcInit2
 SceneSetEditAddress_ProcInit2: ; 0x0233F2D8
 	stmdb sp!, {r3, lr}
-	bl Dwci_KB10lGet
+	bl DWCi_KB10lGet
 	cmp r0, #0x1f
 	ldmeqia sp!, {r3, pc}
 	ldr r0, _0233F2F4 ; =SceneSetEditAddress_ProcScene
@@ -247,7 +247,7 @@ SceneSetEditAddress_ProcScene: ; 0x0233F2F8
 	arm_func_start SceneSetEditAddress_Input
 SceneSetEditAddress_Input: ; 0x0233F308
 	stmdb sp!, {r3, r4, r5, lr}
-	bl Dwci_KB10lGet
+	bl DWCi_KB10lGet
 	mov r4, r0
 	cmp r4, #0
 	bgt _0233F324
@@ -301,12 +301,12 @@ _0233F348:
 	cmpeq r0, #0
 	bne _0233F3DC
 	mov r0, #0
-	bl Dwci_KB10lSetErase
+	bl DWCi_KB10lSetErase
 _0233F3DC:
 	mov r0, #1
-	bl Dwci_KB10lSetInput
+	bl DWCi_KB10lSetInput
 	mov r0, #0
-	bl Dwci_KB10lSetShift
+	bl DWCi_KB10lSetShift
 	b _0233F600
 _0233F3F0:
 	ldr r0, _0233F60C ; =ov02_0235AAE4
@@ -328,7 +328,7 @@ _0233F3F0:
 	ldrb r1, [r2, #0x14]
 	add r1, r1, #1
 	strb r1, [r2, #0x14]
-	bl Dwci_KB10lSetShift
+	bl DWCi_KB10lSetShift
 	b _0233F600
 _0233F444:
 	ldr r0, _0233F60C ; =ov02_0235AAE4
@@ -427,18 +427,18 @@ _0233F580:
 	strlob r0, [r1, #0x14]
 _0233F5A4:
 	mov r0, #1
-	bl Dwci_KB10lSetErase
+	bl DWCi_KB10lSetErase
 	ldr r0, _0233F60C ; =ov02_0235AAE4
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x14]
 	cmp r0, #3
 	bhs _0233F5CC
 	mov r0, #1
-	bl Dwci_KB10lSetShift
+	bl DWCi_KB10lSetShift
 	b _0233F5D4
 _0233F5CC:
 	mov r0, #0
-	bl Dwci_KB10lSetShift
+	bl DWCi_KB10lSetShift
 _0233F5D4:
 	ldr r0, _0233F60C ; =ov02_0235AAE4
 	ldr r0, [r0]
@@ -450,7 +450,7 @@ _0233F5D4:
 	cmp r0, #0
 	beq _0233F600
 	mov r0, #0
-	bl Dwci_KB10lSetInput
+	bl DWCi_KB10lSetInput
 _0233F600:
 	bl SceneSetEditAddress_DrawAddress
 	bl SceneSetEditAddress_DispCaret
@@ -529,7 +529,7 @@ SceneSetEditAddress_EndScene1: ; 0x0233F6CC
 	bl Dwci_EfflCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_KB10lEnd
+	bl DWCi_KB10lEnd
 	mov r0, #0x15
 	bl Dwci_SndlPlay
 	ldr r0, _0233F6F8 ; =SceneSetEditAddress_EndScene2
@@ -542,7 +542,7 @@ _0233F6F8: .word SceneSetEditAddress_EndScene2
 	arm_func_start SceneSetEditAddress_EndScene2
 SceneSetEditAddress_EndScene2: ; 0x0233F6FC
 	stmdb sp!, {r3, lr}
-	bl Dwci_KB10lIsInit
+	bl DWCi_KB10lIsInit
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _0233F778 ; =ov02_0235AAE4
@@ -614,7 +614,7 @@ SceneSetEditAddress_EndScene3: ; 0x0233F788
 	mov r0, #0
 	add r1, r1, #3
 	bl Dwci_SetParam2
-	ldr r0, _0233F824 ; =Dwci_SceneSetList
+	ldr r0, _0233F824 ; =DWCi_SceneSetList
 	bl Dwci_ChangeScene
 	ldr r0, _0233F828 ; =ov02_0235AAE4
 	bl DWCi_HEAPlFree_
@@ -623,7 +623,7 @@ SceneSetEditAddress_EndScene3: ; 0x0233F788
 _0233F818: .word ov02_0235AAE4
 _0233F81C: .word ov02_023539D0
 _0233F820: .word GX_LoadOBJPltt
-_0233F824: .word Dwci_SceneSetList
+_0233F824: .word DWCi_SceneSetList
 _0233F828: .word ov02_0235AAE4
 	arm_func_end SceneSetEditAddress_EndScene3
 
@@ -874,7 +874,7 @@ _0233FB58:
 	blt _0233FB14
 	add r1, sp, #0
 	add r0, r2, #8
-	bl Dwci_SettinglConvAddress
+	bl DWCi_SETTINGlConvAddress
 	add r0, sp, #4
 	mov r1, #0
 	bl Dwci_GetParam2

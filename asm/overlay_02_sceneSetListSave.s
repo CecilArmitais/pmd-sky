@@ -8,7 +8,7 @@ Dwci_SceneSetListSave: ; 0x023427A8
 	stmdb sp!, {r3, lr}
 	bl SceneSetListSave_InitGraphics
 	bl Dwci_HLlLoadSet
-	bl Dwci_SettinglSet
+	bl DWCi_SETTINGlSet
 	ldr r0, _023427C4 ; =SceneSetListSave_ProcInit
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}

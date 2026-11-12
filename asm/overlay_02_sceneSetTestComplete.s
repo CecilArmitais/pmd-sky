@@ -160,7 +160,7 @@ SceneSetTestCompletet_EndScene1: ; 0x02345854
 	mov r0, #0
 	mov r1, r0
 	bl Dwci_SetParam2
-	ldr r0, _023458F0 ; =Dwci_SceneSetList
+	ldr r0, _023458F0 ; =DWCi_SceneSetList
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _023458E4:
@@ -168,7 +168,7 @@ _023458E4:
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_023458F0: .word Dwci_SceneSetList
+_023458F0: .word DWCi_SceneSetList
 _023458F4: .word Dwci_SceneMenu
 	arm_func_end SceneSetTestCompletet_EndScene1
 

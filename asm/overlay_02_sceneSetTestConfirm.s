@@ -23,7 +23,7 @@ _023459A0:
 	ldr r0, [sp]
 	cmp r0, #1
 	bne _023459B0
-	bl Dwci_SettinglSet
+	bl DWCi_SETTINGlSet
 _023459B0:
 	ldr r0, _023459BC ; =SceneSetTestConfirm_ProcInit
 	bl Dwci_ChangeScene

@@ -250,7 +250,7 @@ _02346C5C: .word ov02_0235AB40
 Scrollbar_MoveBar: ; 0x02346C60
 	stmdb sp!, {r3, r4, lr}
 	sub sp, sp, #4
-	ldr r0, _02346D24 ; =ov02_02352F34
+	ldr r0, _02346D24 ; =DWCi_R_SCR
 	bl Dwci_TPlCheck
 	cmp r0, #0
 	beq _02346CFC
@@ -300,7 +300,7 @@ _02346CFC:
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
 	.align 2, 0
-_02346D24: .word ov02_02352F34
+_02346D24: .word DWCi_R_SCR
 _02346D28: .word ov02_0235AB40
 _02346D2C: .word ov02_02352D70
 	arm_func_end Scrollbar_MoveBar

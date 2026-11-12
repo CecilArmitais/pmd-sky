@@ -176,7 +176,7 @@ SceneOptMoveComm_CbMov: ; 0x0233B20C
 	stmdb sp!, {r3, lr}
 	cmp r0, #2
 	bne _0233B238
-	bl Dwci_SettinglEraseAll
+	bl DWCi_SETTINGlEraseAll
 	ldr r0, _0233B28C ; =ov02_0235AAB4
 	mov r1, #1
 	strb r1, [r0]

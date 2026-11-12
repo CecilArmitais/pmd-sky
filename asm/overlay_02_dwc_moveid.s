@@ -59,7 +59,7 @@ Dwci_MovInit: ; 0x0234BD34
 	add r0, r0, #0x400
 	bl DWCi_BACKUPlRead
 	bl OS_GetTick
-	bl Dwci_SettinglGetMemMap
+	bl DWCi_SETTINGlGetMemMap
 	ldr r1, _0234BE20 ; =ov02_0235AB6C
 	ldr r1, [r1]
 	str r0, [r1, #0xaa4]

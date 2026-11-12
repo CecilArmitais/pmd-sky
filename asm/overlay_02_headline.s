@@ -81,7 +81,7 @@ _023352C0: .word Headline_TaskLoad
 	arm_func_start Dwci_HLlLoadSet
 Dwci_HLlLoadSet: ; 0x023352C4
 	stmdb sp!, {r3, lr}
-	bl Dwci_SettignlGet
+	bl DWCi_SETTIGNlGet
 	ldrb r0, [r0, #0xf4]
 	add r0, r0, #5
 	bl Dwci_HLlLoad
@@ -91,7 +91,7 @@ Dwci_HLlLoadSet: ; 0x023352C4
 	arm_func_start Dwci_HLlLoadList
 Dwci_HLlLoadList: ; 0x023352DC
 	stmdb sp!, {r3, lr}
-	bl Dwci_SettignlGet
+	bl DWCi_SETTIGNlGet
 	ldrb r0, [r0, #0xf4]
 	add r0, r0, #2
 	bl Dwci_HLlLoad

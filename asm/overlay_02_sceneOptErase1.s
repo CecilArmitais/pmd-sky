@@ -9,7 +9,7 @@ Dwci_SceneOptErase1: ; 0x0233A228
 	bl SceneOptErase1_InitGraphics
 	mov r0, #0x19
 	bl Dwci_CmnlMsgDraw
-	bl Dwci_SettinglEraseAll
+	bl DWCi_SETTINGlEraseAll
 	ldr r0, _0233A248 ; =SceneOptErase1_ProcInit
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}

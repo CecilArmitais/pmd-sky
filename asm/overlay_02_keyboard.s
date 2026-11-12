@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_KBlInit
-Dwci_KBlInit: ; 0x023354D8
+	arm_func_start DWCi_KBlInit
+DWCi_KBlInit: ; 0x023354D8
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x24
 	add r5, sp, #0x1c
@@ -20,7 +20,7 @@ Dwci_KBlInit: ; 0x023354D8
 	strh r3, [sp, #0x20]
 	strh r2, [sp, #0x22]
 	bl DWCi_HEAPlAllocEx
-	ldr r8, _02335824 ; =ov02_0235AA5C
+	ldr r8, _02335824 ; =MemKb
 	mov r1, #0xff
 	str r0, [r8]
 	strb r1, [r0, #0x11c]
@@ -60,8 +60,8 @@ _02335550:
 	strh r0, [r1, #4]
 	blt _02335550
 	mov r6, #0
-	ldr r5, _0233582C ; =ov02_02352538
-	ldr r8, _02335824 ; =ov02_0235AA5C
+	ldr r5, _0233582C ; =Keyboard_CN_SKEY
+	ldr r8, _02335824 ; =MemKb
 	ldr r7, _02335828 ; =0xC1FFFCFF
 	mov r4, r6
 _023355C0:
@@ -89,8 +89,8 @@ _023355C0:
 	strh r0, [r1, #4]
 	blt _023355C0
 	mov sl, #0
-	ldr sb, _02335830 ; =ov02_02352530
-	ldr r4, _02335824 ; =ov02_0235AA5C
+	ldr sb, _02335830 ; =Keyboard_CN_BTN
+	ldr r4, _02335824 ; =MemKb
 	mov r8, sl
 	mov r7, #1
 	mvn r6, #0
@@ -124,8 +124,8 @@ _0233563C:
 	strh sl, [sp, #0x16]
 _023356A0:
 	mov sb, #0
-	ldr r6, _02335834 ; =ov02_02353324
-	ldr r4, _02335824 ; =ov02_0235AA5C
+	ldr r6, _02335834 ; =Keyboard_KEY_CHR
+	ldr r4, _02335824 ; =MemKb
 	str sb, [sp, #0x10]
 	mov fp, #2
 _023356B4:
@@ -193,7 +193,7 @@ _02335778:
 	mov r1, #0x40
 	mov r2, #1
 	bl Dwci_CeinlSetExCell
-	ldr r3, _02335824 ; =ov02_0235AA5C
+	ldr r3, _02335824 ; =MemKb
 	mvn r1, #0
 	ldr r4, [r3]
 	mov r2, #0x200
@@ -202,7 +202,7 @@ _02335778:
 	mov r3, #0
 	ldr r0, [r0, #0x114]
 	bl DWCi_CELLlSetEffect
-	ldr r0, _02335824 ; =ov02_0235AA5C
+	ldr r0, _02335824 ; =MemKb
 	mvn r1, #0
 	ldr r0, [r0]
 	mov r2, #2
@@ -213,7 +213,7 @@ _02335778:
 	mov r2, r0
 	mov r3, #0x78
 	bl Dwci_TsklForm
-	ldr r3, _02335824 ; =ov02_0235AA5C
+	ldr r3, _02335824 ; =MemKb
 	mov r1, #0
 	ldr r4, [r3]
 	mov r2, #0xc0
@@ -224,79 +224,79 @@ _02335778:
 	add sp, sp, #0x24
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_02335824: .word ov02_0235AA5C
+_02335824: .word MemKb
 _02335828: .word 0xC1FFFCFF
-_0233582C: .word ov02_02352538
-_02335830: .word ov02_02352530
-_02335834: .word ov02_02353324
+_0233582C: .word Keyboard_CN_SKEY
+_02335830: .word Keyboard_CN_BTN
+_02335834: .word Keyboard_KEY_CHR
 _02335838: .word Keyboard_TaskStart0
-	arm_func_end Dwci_KBlInit
+	arm_func_end DWCi_KBlInit
 
-	arm_func_start Dwci_KBlEnd
-Dwci_KBlEnd: ; 0x0233583C
+	arm_func_start DWCi_KBlEnd
+DWCi_KBlEnd: ; 0x0233583C
 	stmdb sp!, {r3, lr}
-	ldr r0, _02335868 ; =ov02_0235AA5C
+	ldr r0, _02335868 ; =MemKb
 	ldr r0, [r0]
 	ldr r0, [r0, #0x114]
 	bl DWCi_CELLlDelete
-	ldr r0, _02335868 ; =ov02_0235AA5C
+	ldr r0, _02335868 ; =MemKb
 	ldr r1, _0233586C ; =Keyboard_TaskEnd0
 	ldr r0, [r0]
 	ldr r0, [r0, #0x118]
 	bl Dwci_TsklChangeFunc
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02335868: .word ov02_0235AA5C
+_02335868: .word MemKb
 _0233586C: .word Keyboard_TaskEnd0
-	arm_func_end Dwci_KBlEnd
+	arm_func_end DWCi_KBlEnd
 
-	arm_func_start Dwci_KBlGet
-Dwci_KBlGet: ; 0x02335870
-	ldr r0, _02335880 ; =ov02_0235AA5C
+	arm_func_start DWCi_KBlGet
+DWCi_KBlGet: ; 0x02335870
+	ldr r0, _02335880 ; =MemKb
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x11c]
 	bx lr
 	.align 2, 0
-_02335880: .word ov02_0235AA5C
-	arm_func_end Dwci_KBlGet
+_02335880: .word MemKb
+	arm_func_end DWCi_KBlGet
 
-	arm_func_start Dwci_KBlSetErase
-Dwci_KBlSetErase: ; 0x02335884
-	ldr r1, _02335894 ; =ov02_0235AA5C
+	arm_func_start DWCi_KBlSetErase
+DWCi_KBlSetErase: ; 0x02335884
+	ldr r1, _02335894 ; =MemKb
 	ldr r1, [r1]
 	strb r0, [r1, #0x123]
 	bx lr
 	.align 2, 0
-_02335894: .word ov02_0235AA5C
-	arm_func_end Dwci_KBlSetErase
+_02335894: .word MemKb
+	arm_func_end DWCi_KBlSetErase
 
-	arm_func_start Dwci_KBlSetInput
-Dwci_KBlSetInput: ; 0x02335898
-	ldr r1, _023358A8 ; =ov02_0235AA5C
+	arm_func_start DWCi_KBlSetInput
+DWCi_KBlSetInput: ; 0x02335898
+	ldr r1, _023358A8 ; =MemKb
 	ldr r1, [r1]
 	strb r0, [r1, #0x124]
 	bx lr
 	.align 2, 0
-_023358A8: .word ov02_0235AA5C
-	arm_func_end Dwci_KBlSetInput
+_023358A8: .word MemKb
+	arm_func_end DWCi_KBlSetInput
 
-	arm_func_start Dwci_KBlIsInit
-Dwci_KBlIsInit: ; 0x023358AC
-	ldr r0, _023358C4 ; =ov02_0235AA5C
+	arm_func_start DWCi_KBlIsInit
+DWCi_KBlIsInit: ; 0x023358AC
+	ldr r0, _023358C4 ; =MemKb
 	ldr r0, [r0]
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
 	bx lr
 	.align 2, 0
-_023358C4: .word ov02_0235AA5C
-	arm_func_end Dwci_KBlIsInit
+_023358C4: .word MemKb
+	arm_func_end DWCi_KBlIsInit
 
 	arm_func_start Keyboard_TaskStart0
 Keyboard_TaskStart0: ; 0x023358C8
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #8
-	ldr r2, _02335950 ; =ov02_0235AA5C
+	ldr r2, _02335950 ; =MemKb
 	mov r4, r0
 	ldr r3, [r2]
 	ldr r1, _02335954 ; =0x01FF0000
@@ -318,7 +318,7 @@ Keyboard_TaskStart0: ; 0x023358C8
 _0233591C:
 	mov r2, #0x51
 	bl Keyboard_Disp
-	ldr r0, _02335950 ; =ov02_0235AA5C
+	ldr r0, _02335950 ; =MemKb
 	mov r1, #1
 	ldr r0, [r0]
 	mov r2, #0xc0
@@ -330,7 +330,7 @@ _0233591C:
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_02335950: .word ov02_0235AA5C
+_02335950: .word MemKb
 _02335954: .word 0x01FF0000
 _02335958: .word Keyboard_TaskStart1
 	arm_func_end Keyboard_TaskStart0
@@ -339,7 +339,7 @@ _02335958: .word Keyboard_TaskStart1
 Keyboard_TaskStart1: ; 0x0233595C
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #8
-	ldr r2, _023359E4 ; =ov02_0235AA5C
+	ldr r2, _023359E4 ; =MemKb
 	mov r4, r0
 	ldr r3, [r2]
 	ldr r1, _023359E8 ; =0x01FF0000
@@ -361,7 +361,7 @@ Keyboard_TaskStart1: ; 0x0233595C
 _023359B0:
 	mov r2, #0x67
 	bl Keyboard_Disp
-	ldr r0, _023359E4 ; =ov02_0235AA5C
+	ldr r0, _023359E4 ; =MemKb
 	mov r1, #2
 	ldr r0, [r0]
 	mov r2, #0xc0
@@ -373,7 +373,7 @@ _023359B0:
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_023359E4: .word ov02_0235AA5C
+_023359E4: .word MemKb
 _023359E8: .word 0x01FF0000
 _023359EC: .word Keyboard_TaskStart2
 	arm_func_end Keyboard_TaskStart1
@@ -382,7 +382,7 @@ _023359EC: .word Keyboard_TaskStart2
 Keyboard_TaskStart2: ; 0x023359F0
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #8
-	ldr r2, _02335A78 ; =ov02_0235AA5C
+	ldr r2, _02335A78 ; =MemKb
 	mov r4, r0
 	ldr r3, [r2]
 	ldr r1, _02335A7C ; =0x01FF0000
@@ -404,7 +404,7 @@ Keyboard_TaskStart2: ; 0x023359F0
 _02335A44:
 	mov r2, #0x7d
 	bl Keyboard_Disp
-	ldr r0, _02335A78 ; =ov02_0235AA5C
+	ldr r0, _02335A78 ; =MemKb
 	mov r1, #3
 	ldr r0, [r0]
 	mov r2, #0xc0
@@ -416,7 +416,7 @@ _02335A44:
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_02335A78: .word ov02_0235AA5C
+_02335A78: .word MemKb
 _02335A7C: .word 0x01FF0000
 _02335A80: .word Keyboard_TaskStart3
 	arm_func_end Keyboard_TaskStart2
@@ -425,7 +425,7 @@ _02335A80: .word Keyboard_TaskStart3
 Keyboard_TaskStart3: ; 0x02335A84
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #8
-	ldr r2, _02335B0C ; =ov02_0235AA5C
+	ldr r2, _02335B0C ; =MemKb
 	mov r4, r0
 	ldr r3, [r2]
 	ldr r1, _02335B10 ; =0x01FF0000
@@ -447,28 +447,28 @@ Keyboard_TaskStart3: ; 0x02335A84
 _02335AD8:
 	mov r2, #0x93
 	bl Keyboard_Disp
-	ldr r0, _02335B0C ; =ov02_0235AA5C
+	ldr r0, _02335B0C ; =MemKb
 	mov r1, #4
 	ldr r0, [r0]
 	mov r2, #0xc0
 	ldrb r0, [r0, #0x11d]
 	bl Keyboard_Disp
-	ldr r1, _02335B14 ; =ov02_02335B18
+	ldr r1, _02335B14 ; =Keyboard_TaskStart4
 	mov r0, r4
 	bl Dwci_TsklChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_02335B0C: .word ov02_0235AA5C
+_02335B0C: .word MemKb
 _02335B10: .word 0x01FF0000
-_02335B14: .word ov02_02335B18
+_02335B14: .word Keyboard_TaskStart4
 	arm_func_end Keyboard_TaskStart3
 
-	arm_func_start ov02_02335B18
-ov02_02335B18: ; 0x02335B18
+	arm_func_start Keyboard_TaskStart4
+Keyboard_TaskStart4: ; 0x02335B18
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #8
-	ldr r1, _02335B9C ; =ov02_0235AA5C
+	ldr r1, _02335B9C ; =MemKb
 	mov r4, r0
 	ldr r0, [r1]
 	add r2, sp, #4
@@ -482,14 +482,14 @@ ov02_02335B18: ; 0x02335B18
 	str r2, [sp]
 	cmp r2, #0xaa
 	ble _02335B70
-	ldr r0, _02335B9C ; =ov02_0235AA5C
+	ldr r0, _02335B9C ; =MemKb
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x11d]
 	bl Keyboard_Disp
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 _02335B70:
-	ldr r0, _02335B9C ; =ov02_0235AA5C
+	ldr r0, _02335B9C ; =MemKb
 	mov r2, #0xaa
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x11d]
@@ -501,9 +501,9 @@ _02335B70:
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_02335B9C: .word ov02_0235AA5C
+_02335B9C: .word MemKb
 _02335BA0: .word Keyboard_TaskMain
-	arm_func_end ov02_02335B18
+	arm_func_end Keyboard_TaskStart4
 
 	arm_func_start Keyboard_TaskMain
 Keyboard_TaskMain: ; 0x02335BA4
@@ -519,16 +519,16 @@ Keyboard_TaskMain: ; 0x02335BA4
 Keyboard_TouchTriger: ; 0x02335BBC
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #8
-	ldr r0, _02335D80 ; =ov02_02352F34
+	ldr r0, _02335D80 ; =DWCi_R_SCR
 	bl Dwci_TPlCheckTrigger
 	cmp r0, #0
 	addeq sp, sp, #8
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
-	ldr r0, _02335D84 ; =ov02_0235AA5C
+	ldr r0, _02335D84 ; =MemKb
 	mvn r1, #0
 	ldr r0, [r0]
-	ldr r7, _02335D88 ; =ov02_02352588
-	ldr r6, _02335D8C ; =ov02_02352544
+	ldr r7, _02335D88 ; =Keyboard_C_KEY
+	ldr r6, _02335D8C ; =Keyboard_S_KEY
 	strb r1, [r0, #0x11e]
 	mov r4, #0
 	add r5, sp, #0
@@ -541,7 +541,7 @@ _02335BF8:
 	bl Dwci_TPlCheckTrigger
 	cmp r0, #0
 	beq _02335C58
-	ldr r0, _02335D84 ; =ov02_0235AA5C
+	ldr r0, _02335D84 ; =MemKb
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x124]
 	cmp r0, #0
@@ -553,7 +553,7 @@ _02335BF8:
 _02335C3C:
 	mov r0, #0
 	bl Dwci_SndlPlay
-	ldr r0, _02335D84 ; =ov02_0235AA5C
+	ldr r0, _02335D84 ; =MemKb
 	add sp, sp, #8
 	ldr r0, [r0]
 	strb r4, [r0, #0x11e]
@@ -563,8 +563,8 @@ _02335C58:
 	cmp r4, #0x2f
 	add r7, r7, #4
 	blt _02335BF8
-	ldr r6, _02335D90 ; =ov02_02352570
-	ldr r7, _02335D94 ; =ov02_02352560
+	ldr r6, _02335D90 ; =Keyboard_S_SKEY
+	ldr r7, _02335D94 ; =Keyboard_C_SKEY
 	mov r4, #0
 	add r5, sp, #0
 _02335C78:
@@ -578,7 +578,7 @@ _02335C78:
 	beq _02335D04
 	cmp r4, #3
 	bne _02335CB4
-	ldr r0, _02335D84 ; =ov02_0235AA5C
+	ldr r0, _02335D84 ; =MemKb
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x123]
 	cmp r0, #0
@@ -586,7 +586,7 @@ _02335C78:
 _02335CB4:
 	cmp r4, #2
 	bne _02335CE0
-	ldr r0, _02335D84 ; =ov02_0235AA5C
+	ldr r0, _02335D84 ; =MemKb
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x124]
 	cmp r0, #0
@@ -597,10 +597,10 @@ _02335CD0:
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _02335CE0:
-	ldr r0, _02335D98 ; =ov02_02353330
+	ldr r0, _02335D98 ; =SKEY_TOUCH_SND
 	ldr r0, [r0, r4, lsl #2]
 	bl Dwci_SndlPlay
-	ldr r0, _02335D84 ; =ov02_0235AA5C
+	ldr r0, _02335D84 ; =MemKb
 	add r1, r4, #0x2f
 	ldr r0, [r0]
 	add sp, sp, #8
@@ -612,8 +612,8 @@ _02335D04:
 	add r6, r6, #4
 	add r7, r7, #4
 	blt _02335C78
-	ldr r6, _02335D9C ; =ov02_02352558
-	ldr r5, _02335DA0 ; =ov02_02352540
+	ldr r6, _02335D9C ; =Keyboard_C_BTN
+	ldr r5, _02335DA0 ; =Keyboard_S_BTN
 	mov r7, #0
 	add r4, sp, #0
 _02335D28:
@@ -627,7 +627,7 @@ _02335D28:
 	beq _02335D68
 	mov r0, #0
 	bl Dwci_SndlPlay
-	ldr r0, _02335D84 ; =ov02_0235AA5C
+	ldr r0, _02335D84 ; =MemKb
 	add r1, r7, #0x33
 	ldr r0, [r0]
 	add sp, sp, #8
@@ -641,23 +641,23 @@ _02335D68:
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_02335D80: .word ov02_02352F34
-_02335D84: .word ov02_0235AA5C
-_02335D88: .word ov02_02352588
-_02335D8C: .word ov02_02352544
-_02335D90: .word ov02_02352570
-_02335D94: .word ov02_02352560
-_02335D98: .word ov02_02353330
-_02335D9C: .word ov02_02352558
-_02335DA0: .word ov02_02352540
+_02335D80: .word DWCi_R_SCR
+_02335D84: .word MemKb
+_02335D88: .word Keyboard_C_KEY
+_02335D8C: .word Keyboard_S_KEY
+_02335D90: .word Keyboard_S_SKEY
+_02335D94: .word Keyboard_C_SKEY
+_02335D98: .word SKEY_TOUCH_SND
+_02335D9C: .word Keyboard_C_BTN
+_02335DA0: .word Keyboard_S_BTN
 	arm_func_end Keyboard_TouchTriger
 
 	arm_func_start Keyboard_TouchRelease
 Keyboard_TouchRelease: ; 0x02335DA4
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #8
-	ldr r1, _02336050 ; =ov02_0235AA5C
-	ldr r0, _02336054 ; =ov02_02352F34
+	ldr r1, _02336050 ; =MemKb
+	ldr r0, _02336054 ; =DWCi_R_SCR
 	ldr r1, [r1]
 	mov r2, #0
 	strb r2, [r1, #0x11c]
@@ -665,8 +665,8 @@ Keyboard_TouchRelease: ; 0x02335DA4
 	cmp r0, #0
 	addeq sp, sp, #8
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
-	ldr r7, _02336058 ; =ov02_02352588
-	ldr r6, _0233605C ; =ov02_02352544
+	ldr r7, _02336058 ; =Keyboard_C_KEY
+	ldr r6, _0233605C ; =Keyboard_S_KEY
 	mov r4, #0
 	add r5, sp, #0
 _02335DE0:
@@ -678,7 +678,7 @@ _02335DE0:
 	bl Dwci_TPlCheckRelease
 	cmp r0, #0
 	beq _02335E60
-	ldr r1, _02336050 ; =ov02_0235AA5C
+	ldr r1, _02336050 ; =MemKb
 	ldr r3, [r1]
 	add r0, r3, #0x100
 	ldrsb r0, [r0, #0x1e]
@@ -686,7 +686,7 @@ _02335DE0:
 	addne sp, sp, #8
 	ldmneia sp!, {r3, r4, r5, r6, r7, pc}
 	ldrb r2, [r3, #0x11d]
-	ldr r0, _02336060 ; =ov02_02353318
+	ldr r0, _02336060 ; =Keyboard_KEY_OUT
 	ldr r0, [r0, r2, lsl #2]
 	ldrb r0, [r0, r4]
 	strb r0, [r3, #0x11c]
@@ -695,9 +695,9 @@ _02335DE0:
 	cmp r0, #1
 	bne _02335E48
 	mov r0, #0
-	bl Keyboard_ChangePage
+	bl changePage
 _02335E48:
-	ldr r0, _02336050 ; =ov02_0235AA5C
+	ldr r0, _02336050 ; =MemKb
 	ldr r0, [r0]
 	strb r4, [r0, #0x121]
 	bl Keyboard_DispFocus
@@ -721,7 +721,7 @@ _02335E80:
 	bl Dwci_TPlCheckRelease
 	cmp r0, #0
 	beq _02335F00
-	ldr r1, _02336050 ; =ov02_0235AA5C
+	ldr r1, _02336050 ; =MemKb
 	add r2, r4, #0x2f
 	ldr r3, [r1]
 	add r0, r3, #0x100
@@ -729,7 +729,7 @@ _02335E80:
 	cmp r0, r2
 	addne sp, sp, #8
 	ldmneia sp!, {r3, r4, r5, r6, r7, pc}
-	ldr r0, _0233606C ; =ov02_02352580
+	ldr r0, _0233606C ; =Keyboard_SKEY_OUT
 	ldrb r0, [r0, r4]
 	strb r0, [r3, #0x11c]
 	ldr r0, [r1]
@@ -737,9 +737,9 @@ _02335E80:
 	cmp r0, #1
 	bne _02335EE4
 	mov r0, #0
-	bl Keyboard_ChangePage
+	bl changePage
 _02335EE4:
-	ldr r0, _02336050 ; =ov02_0235AA5C
+	ldr r0, _02336050 ; =MemKb
 	add r1, r4, #0x2f
 	ldr r0, [r0]
 	strb r1, [r0, #0x121]
@@ -752,8 +752,8 @@ _02335F00:
 	add r6, r6, #4
 	add r7, r7, #4
 	blt _02335E80
-	ldr r7, _02336070 ; =ov02_02352558
-	ldr r6, _02336074 ; =ov02_02352540
+	ldr r7, _02336070 ; =Keyboard_C_BTN
+	ldr r6, _02336074 ; =Keyboard_S_BTN
 	mov r4, #0
 	add r5, sp, #0
 _02335F24:
@@ -765,7 +765,7 @@ _02335F24:
 	bl Dwci_TPlCheckRelease
 	cmp r0, #0
 	beq _02335F84
-	ldr r1, _02336050 ; =ov02_0235AA5C
+	ldr r1, _02336050 ; =MemKb
 	add r2, r4, #0x33
 	ldr r3, [r1]
 	add r0, r3, #0x100
@@ -773,7 +773,7 @@ _02335F24:
 	cmp r0, r2
 	addne sp, sp, #8
 	ldmneia sp!, {r3, r4, r5, r6, r7, pc}
-	ldr r0, _02336078 ; =ov02_02352534
+	ldr r0, _02336078 ; =Keyboard_BTN_OUT
 	ldrb r0, [r0, r4]
 	strb r0, [r3, #0x11c]
 	ldr r0, [r1]
@@ -786,23 +786,23 @@ _02335F84:
 	cmp r4, #2
 	add r7, r7, #4
 	blt _02335F24
-	ldr r0, _0233607C ; =ov02_02352560
-	ldr r1, _02336080 ; =ov02_02352570
+	ldr r0, _0233607C ; =Keyboard_C_SKEY
+	ldr r1, _02336080 ; =Keyboard_S_SKEY
 	add r2, sp, #0
 	bl Dwci_Coord2Rect
 	add r0, sp, #0
 	bl Dwci_TPlCheckRelease
 	cmp r0, #0
 	beq _02335FF0
-	ldr r0, _02336050 ; =ov02_0235AA5C
+	ldr r0, _02336050 ; =MemKb
 	ldr r0, [r0]
 	add r0, r0, #0x100
 	ldrsb r0, [r0, #0x1e]
 	cmp r0, #0x2f
 	addne sp, sp, #8
 	ldmneia sp!, {r3, r4, r5, r6, r7, pc}
-	bl Keyboard_PushCaps
-	ldr r0, _02336050 ; =ov02_0235AA5C
+	bl pushCaps
+	ldr r0, _02336050 ; =MemKb
 	mov r1, #0x2f
 	ldr r0, [r0]
 	strb r1, [r0, #0x121]
@@ -819,15 +819,15 @@ _02335FF0:
 	cmp r0, #0
 	addeq sp, sp, #8
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
-	ldr r0, _02336050 ; =ov02_0235AA5C
+	ldr r0, _02336050 ; =MemKb
 	ldr r0, [r0]
 	add r0, r0, #0x100
 	ldrsb r0, [r0, #0x1e]
 	cmp r0, #0x30
 	addne sp, sp, #8
 	ldmneia sp!, {r3, r4, r5, r6, r7, pc}
-	bl Keyboard_PushShift
-	ldr r0, _02336050 ; =ov02_0235AA5C
+	bl pushShift
+	ldr r0, _02336050 ; =MemKb
 	mov r1, #0x30
 	ldr r0, [r0]
 	strb r1, [r0, #0x121]
@@ -835,67 +835,67 @@ _02335FF0:
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_02336050: .word ov02_0235AA5C
-_02336054: .word ov02_02352F34
-_02336058: .word ov02_02352588
-_0233605C: .word ov02_02352544
-_02336060: .word ov02_02353318
+_02336050: .word MemKb
+_02336054: .word DWCi_R_SCR
+_02336058: .word Keyboard_C_KEY
+_0233605C: .word Keyboard_S_KEY
+_02336060: .word Keyboard_KEY_OUT
 _02336064: .word ov02_02352578
 _02336068: .word ov02_02352568
-_0233606C: .word ov02_02352580
-_02336070: .word ov02_02352558
-_02336074: .word ov02_02352540
-_02336078: .word ov02_02352534
-_0233607C: .word ov02_02352560
-_02336080: .word ov02_02352570
+_0233606C: .word Keyboard_SKEY_OUT
+_02336070: .word Keyboard_C_BTN
+_02336074: .word Keyboard_S_BTN
+_02336078: .word Keyboard_BTN_OUT
+_0233607C: .word Keyboard_C_SKEY
+_02336080: .word Keyboard_S_SKEY
 _02336084: .word ov02_02352564
 _02336088: .word ov02_02352574
 	arm_func_end Keyboard_TouchRelease
 
-	arm_func_start Keyboard_PushCaps
-Keyboard_PushCaps: ; 0x0233608C
+	arm_func_start pushCaps
+pushCaps: ; 0x0233608C
 	stmdb sp!, {r3, lr}
-	ldr r0, _023360B8 ; =ov02_0235AA5C
+	ldr r0, _023360B8 ; =MemKb
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x11d]
 	cmp r0, #2
 	moveq r0, #0
 	movne r0, #2
-	bl Keyboard_ChangePage
+	bl changePage
 	mov r0, #1
 	bl Dwci_SndlPlay
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_023360B8: .word ov02_0235AA5C
-	arm_func_end Keyboard_PushCaps
+_023360B8: .word MemKb
+	arm_func_end pushCaps
 
-	arm_func_start Keyboard_PushShift
-Keyboard_PushShift: ; 0x023360BC
+	arm_func_start pushShift
+pushShift: ; 0x023360BC
 	stmdb sp!, {r3, lr}
-	ldr r0, _023360E8 ; =ov02_0235AA5C
+	ldr r0, _023360E8 ; =MemKb
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x11d]
 	cmp r0, #1
 	movne r0, #1
 	moveq r0, #0
-	bl Keyboard_ChangePage
+	bl changePage
 	mov r0, #1
 	bl Dwci_SndlPlay
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_023360E8: .word ov02_0235AA5C
-	arm_func_end Keyboard_PushShift
+_023360E8: .word MemKb
+	arm_func_end pushShift
 
 	arm_func_start Keyboard_Touch
 Keyboard_Touch: ; 0x023360EC
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #8
-	ldr r0, _023362D0 ; =ov02_02352F34
+	ldr r0, _023362D0 ; =DWCi_R_SCR
 	bl Dwci_TPlCheck
 	cmp r0, #0
 	beq _023362B0
-	ldr r7, _023362D4 ; =ov02_02352588
-	ldr r5, _023362D8 ; =ov02_02352544
+	ldr r7, _023362D4 ; =Keyboard_C_KEY
+	ldr r5, _023362D8 ; =Keyboard_S_KEY
 	mov r6, #0
 	add r4, sp, #0
 _02336114:
@@ -907,7 +907,7 @@ _02336114:
 	bl Dwci_TPlCheck
 	cmp r0, #0
 	beq _02336158
-	ldr r0, _023362DC ; =ov02_0235AA5C
+	ldr r0, _023362DC ; =MemKb
 	ldr r0, [r0]
 	add r0, r0, #0x100
 	ldrsb r0, [r0, #0x1e]
@@ -934,7 +934,7 @@ _02336178:
 	bl Dwci_TPlCheck
 	cmp r0, #0
 	beq _02336238
-	ldr r1, _023362DC ; =ov02_0235AA5C
+	ldr r1, _023362DC ; =MemKb
 	add r0, r4, #0x2f
 	ldr r1, [r1]
 	add r1, r1, #0x100
@@ -945,7 +945,7 @@ _02336178:
 	cmp r4, #3
 	addne sp, sp, #8
 	ldmneia sp!, {r3, r4, r5, r6, r7, pc}
-	ldr r0, _023362DC ; =ov02_0235AA5C
+	ldr r0, _023362DC ; =MemKb
 	ldr r2, [r0]
 	ldrb r1, [r2, #0x122]
 	add r1, r1, #1
@@ -960,7 +960,7 @@ _02336178:
 	bne _02336218
 	mov r0, #9
 	bl Dwci_SndlPlay
-	ldr r0, _023362DC ; =ov02_0235AA5C
+	ldr r0, _023362DC ; =MemKb
 	mvn r1, #0
 	ldr r0, [r0]
 	add sp, sp, #8
@@ -981,8 +981,8 @@ _02336238:
 	add r6, r6, #4
 	add r7, r7, #4
 	blt _02336178
-	ldr r6, _023362E8 ; =ov02_02352558
-	ldr r5, _023362EC ; =ov02_02352540
+	ldr r6, _023362E8 ; =Keyboard_C_BTN
+	ldr r5, _023362EC ; =Keyboard_S_BTN
 	mov r7, #0
 	add r4, sp, #0
 _0233625C:
@@ -994,7 +994,7 @@ _0233625C:
 	bl Dwci_TPlCheck
 	cmp r0, #0
 	beq _023362A0
-	ldr r1, _023362DC ; =ov02_0235AA5C
+	ldr r1, _023362DC ; =MemKb
 	add r0, r7, #0x33
 	ldr r1, [r1]
 	add r1, r1, #0x100
@@ -1012,27 +1012,27 @@ _023362B0:
 	mvn r0, #0
 	bl Keyboard_ExchangeBack
 _023362B8:
-	ldr r0, _023362DC ; =ov02_0235AA5C
+	ldr r0, _023362DC ; =MemKb
 	mov r1, #0
 	ldr r0, [r0]
 	strb r1, [r0, #0x122]
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_023362D0: .word ov02_02352F34
-_023362D4: .word ov02_02352588
-_023362D8: .word ov02_02352544
-_023362DC: .word ov02_0235AA5C
+_023362D0: .word DWCi_R_SCR
+_023362D4: .word Keyboard_C_KEY
+_023362D8: .word Keyboard_S_KEY
+_023362DC: .word MemKb
 _023362E0: .word ov02_02352578
 _023362E4: .word ov02_02352568
-_023362E8: .word ov02_02352558
-_023362EC: .word ov02_02352540
+_023362E8: .word Keyboard_C_BTN
+_023362EC: .word Keyboard_S_BTN
 	arm_func_end Keyboard_Touch
 
 	arm_func_start Keyboard_ExchangeBack
 Keyboard_ExchangeBack: ; 0x023362F0
 	stmdb sp!, {r4, lr}
-	ldr r1, _02336340 ; =ov02_0235AA5C
+	ldr r1, _02336340 ; =MemKb
 	mov r4, r0
 	ldr r1, [r1]
 	add r1, r1, #0x100
@@ -1041,18 +1041,18 @@ Keyboard_ExchangeBack: ; 0x023362F0
 	ldmeqia sp!, {r4, pc}
 	mov r1, #1
 	bl Keyboard_ChangeColor
-	ldr r0, _02336340 ; =ov02_0235AA5C
+	ldr r0, _02336340 ; =MemKb
 	mov r1, #0
 	ldr r0, [r0]
 	add r0, r0, #0x100
 	ldrsb r0, [r0, #0x1f]
 	bl Keyboard_ChangeColor
-	ldr r0, _02336340 ; =ov02_0235AA5C
+	ldr r0, _02336340 ; =MemKb
 	ldr r0, [r0]
 	strb r4, [r0, #0x11f]
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_02336340: .word ov02_0235AA5C
+_02336340: .word MemKb
 	arm_func_end Keyboard_ExchangeBack
 
 	arm_func_start Keyboard_Key
@@ -1090,7 +1090,7 @@ _023363A8:
 	bl Dwci_IptlCheckTrigger
 	cmp r0, #0
 	beq _023364C0
-	ldr r2, _02336564 ; =ov02_0235AA5C
+	ldr r2, _02336564 ; =MemKb
 	ldr r0, [r2]
 	add r1, r0, #0x100
 	ldrsb r4, [r1, #0x21]
@@ -1104,7 +1104,7 @@ _023363A8:
 	ldmia sp!, {r4, pc}
 _023363E8:
 	ldrb r3, [r0, #0x11d]
-	ldr r1, _02336568 ; =ov02_02353318
+	ldr r1, _02336568 ; =Keyboard_KEY_OUT
 	ldr r1, [r1, r3, lsl #2]
 	ldrb r1, [r1, r4]
 	strb r1, [r0, #0x11c]
@@ -1113,7 +1113,7 @@ _023363E8:
 	cmp r0, #1
 	ldmneia sp!, {r4, pc}
 	mov r0, #0
-	bl Keyboard_ChangePage
+	bl changePage
 	ldmia sp!, {r4, pc}
 _02336418:
 	sub r1, r4, #0x2f
@@ -1128,10 +1128,10 @@ _02336430: ; jump table
 	b _02336450 ; case 2
 	b _02336468 ; case 3
 _02336440:
-	bl Keyboard_PushCaps
+	bl pushCaps
 	ldmia sp!, {r4, pc}
 _02336448:
-	bl Keyboard_PushShift
+	bl pushShift
 	ldmia sp!, {r4, pc}
 _02336450:
 	ldrb r1, [r0, #0x124]
@@ -1152,17 +1152,17 @@ _02336480:
 	cmp r0, #1
 	bne _02336494
 	mov r0, #0
-	bl Keyboard_ChangePage
+	bl changePage
 _02336494:
-	ldr r1, _0233656C ; =ov02_02352580
+	ldr r1, _0233656C ; =Keyboard_SKEY_OUT
 	sub r2, r4, #0x2f
-	ldr r0, _02336564 ; =ov02_0235AA5C
+	ldr r0, _02336564 ; =MemKb
 	ldrb r1, [r1, r2]
 	ldr r0, [r0]
 	strb r1, [r0, #0x11c]
 	ldmia sp!, {r4, pc}
 _023364B0:
-	ldr r1, _02336570 ; =ov02_02352534
+	ldr r1, _02336570 ; =Keyboard_BTN_OUT
 	sub r2, r4, #0x33
 	ldrb r1, [r1, r2]
 	strb r1, [r0, #0x11c]
@@ -1171,7 +1171,7 @@ _023364C0:
 	bl Dwci_IptlCheckRepeat
 	cmp r0, #0
 	beq _02336518
-	ldr r0, _02336564 ; =ov02_0235AA5C
+	ldr r0, _02336564 ; =MemKb
 	ldr r1, [r0]
 	ldrb r0, [r1, #0x123]
 	cmp r0, #0
@@ -1181,7 +1181,7 @@ _023364C0:
 	ldmneia sp!, {r4, pc}
 	mov r0, #9
 	bl Dwci_SndlPlay
-	ldr r0, _02336564 ; =ov02_0235AA5C
+	ldr r0, _02336564 ; =MemKb
 	mov r1, #1
 	ldr r0, [r0]
 	strb r1, [r0, #0x125]
@@ -1195,7 +1195,7 @@ _02336518:
 	bl Dwci_IptlCheckRelease
 	cmp r0, #0
 	beq _02336538
-	ldr r0, _02336564 ; =ov02_0235AA5C
+	ldr r0, _02336564 ; =MemKb
 	mov r1, #0
 	ldr r0, [r0]
 	strb r1, [r0, #0x125]
@@ -1204,19 +1204,19 @@ _02336538:
 	bl Dwci_IptlCheckTrigger
 	cmp r0, #0
 	beq _0233654C
-	bl Keyboard_PushCaps
+	bl pushCaps
 _0233654C:
 	mov r0, #0x800
 	bl Dwci_IptlCheckTrigger
 	cmp r0, #0
 	ldmeqia sp!, {r4, pc}
-	bl Keyboard_PushShift
+	bl pushShift
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_02336564: .word ov02_0235AA5C
-_02336568: .word ov02_02353318
-_0233656C: .word ov02_02352580
-_02336570: .word ov02_02352534
+_02336564: .word MemKb
+_02336568: .word Keyboard_KEY_OUT
+_0233656C: .word Keyboard_SKEY_OUT
+_02336570: .word Keyboard_BTN_OUT
 	arm_func_end Keyboard_Key
 
 	arm_func_start Keyboard_Disp
@@ -1265,8 +1265,8 @@ Keyboard_Disp: ; 0x02336574
 	ldrb r1, [r3, #0x10]
 	strb r1, [sp, #0xc]
 	ble _02336690
-	ldr r1, _023367D8 ; =ov02_02352588
-	ldr fp, _023367DC ; =ov02_0235AA5C
+	ldr r1, _023367D8 ; =Keyboard_C_KEY
+	ldr fp, _023367DC ; =MemKb
 	ldr lr, _023367E0 ; =0xC1FFFCFF
 	ldr r8, _023367E4 ; =0xFE00FF00
 	and r7, sb, #0xff
@@ -1296,8 +1296,8 @@ _02336638:
 _02336690:
 	cmp sl, #4
 	bge _023366D0
-	ldr r1, _023367DC ; =ov02_0235AA5C
-	ldr r3, _023367D8 ; =ov02_02352588
+	ldr r1, _023367DC ; =MemKb
+	ldr r3, _023367D8 ; =Keyboard_C_KEY
 	ldr r4, [r1]
 	ldr r1, [sp, #4]
 	mov r2, #2
@@ -1319,10 +1319,10 @@ _023366D0:
 	mov r5, #0
 	cmp r1, #0
 	ble _02336758
-	ldr r2, _023367E8 ; =ov02_02352560
+	ldr r2, _023367E8 ; =Keyboard_C_SKEY
 	mov r1, r0, lsl #2
 	ldrh r0, [r2, r1]
-	ldr r8, _023367DC ; =ov02_0235AA5C
+	ldr r8, _023367DC ; =MemKb
 	ldr r6, _023367E0 ; =0xC1FFFCFF
 	ldr r7, _023367E4 ; =0xFE00FF00
 	and r4, sb, #0xff
@@ -1353,8 +1353,8 @@ _02336758:
 	cmp r0, #0
 	addle sp, sp, #0x18
 	ldmleia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	ldr r5, _023367EC ; =ov02_02352558
-	ldr r4, _023367DC ; =ov02_0235AA5C
+	ldr r5, _023367EC ; =Keyboard_C_BTN
+	ldr r4, _023367DC ; =MemKb
 	mvn r6, #0
 	mov fp, r8
 _02336780:
@@ -1381,22 +1381,22 @@ _02336780:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
 _023367D4: .word ov02_0235253C
-_023367D8: .word ov02_02352588
-_023367DC: .word ov02_0235AA5C
+_023367D8: .word Keyboard_C_KEY
+_023367DC: .word MemKb
 _023367E0: .word 0xC1FFFCFF
 _023367E4: .word 0xFE00FF00
-_023367E8: .word ov02_02352560
-_023367EC: .word ov02_02352558
+_023367E8: .word Keyboard_C_SKEY
+_023367EC: .word Keyboard_C_BTN
 	arm_func_end Keyboard_Disp
 
-	arm_func_start Keyboard_ChangePage
-Keyboard_ChangePage: ; 0x023367F0
+	arm_func_start changePage
+changePage: ; 0x023367F0
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
-	ldr r1, _0233686C ; =ov02_0235AA5C
+	ldr r1, _0233686C ; =MemKb
 	mov r5, #0
 	ldr r1, [r1]
 	mov r8, r0
-	ldr sb, _02336870 ; =ov02_02352588
+	ldr sb, _02336870 ; =Keyboard_C_KEY
 	mov r6, r5
 	mov r4, r5
 	mov r7, r5
@@ -1425,9 +1425,9 @@ _02336850:
 	bl Keyboard_ChangeColor
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	.align 2, 0
-_0233686C: .word ov02_0235AA5C
-_02336870: .word ov02_02352588
-	arm_func_end Keyboard_ChangePage
+_0233686C: .word MemKb
+_02336870: .word Keyboard_C_KEY
+	arm_func_end changePage
 
 	arm_func_start Keyboard_ChangeColor
 Keyboard_ChangeColor: ; 0x02336874
@@ -1436,8 +1436,8 @@ Keyboard_ChangeColor: ; 0x02336874
 	ldmltia sp!, {r3, pc}
 	cmp r0, #0x2f
 	bge _023368C0
-	ldr r2, _02336930 ; =ov02_0235AA5C
-	ldr r3, _02336934 ; =ov02_02352528
+	ldr r2, _02336930 ; =MemKb
+	ldr r3, _02336934 ; =Keyboard_CL_KEY
 	ldr r2, [r2]
 	ldrb r1, [r3, r1]
 	add r0, r2, r0, lsl #2
@@ -1454,8 +1454,8 @@ _023368C0:
 	sub ip, r0, #0x2f
 	cmp ip, #4
 	bge _02336904
-	ldr r0, _02336930 ; =ov02_0235AA5C
-	ldr r2, _02336934 ; =ov02_02352528
+	ldr r0, _02336930 ; =MemKb
+	ldr r2, _02336934 ; =Keyboard_CL_KEY
 	ldr r3, [r0]
 	ldrb r0, [r2, r1]
 	add r1, r3, ip, lsl #2
@@ -1469,8 +1469,8 @@ _023368C0:
 	strh r0, [r2, #4]
 	ldmia sp!, {r3, pc}
 _02336904:
-	ldr r2, _02336930 ; =ov02_0235AA5C
-	ldr r3, _02336938 ; =ov02_0235252C
+	ldr r2, _02336930 ; =MemKb
+	ldr r3, _02336938 ; =Keyboard_CL_BTN
 	ldr r2, [r2]
 	sub r0, r0, #0x33
 	add r0, r2, r0, lsl #2
@@ -1481,15 +1481,15 @@ _02336904:
 	bl DWCi_CELLlSetPalette
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02336930: .word ov02_0235AA5C
-_02336934: .word ov02_02352528
-_02336938: .word ov02_0235252C
+_02336930: .word MemKb
+_02336934: .word Keyboard_CL_KEY
+_02336938: .word Keyboard_CL_BTN
 	arm_func_end Keyboard_ChangeColor
 
 	arm_func_start Keyboard_DispFocus
 Keyboard_DispFocus: ; 0x0233693C
 	stmdb sp!, {r4, lr}
-	ldr r0, _02336A0C ; =ov02_0235AA5C
+	ldr r0, _02336A0C ; =MemKb
 	ldr r1, [r0]
 	add r0, r1, #0x100
 	ldrsb r0, [r0, #0x21]
@@ -1529,14 +1529,14 @@ _023369A4:
 	mov r1, r4
 	mov r0, #0
 	bl Dwci_CeinlSet
-	ldr r0, _02336A0C ; =ov02_0235AA5C
+	ldr r0, _02336A0C ; =MemKb
 	mvn r1, #0
 	ldr r0, [r0]
 	mov r2, #2
 	ldr r0, [r0, #0x114]
 	bl DWCi_CELLlSetPriority
-	ldr r0, _02336A0C ; =ov02_0235AA5C
-	ldr r2, _02336A10 ; =ov02_02352644
+	ldr r0, _02336A0C ; =MemKb
+	ldr r2, _02336A10 ; =Keyboard_C_FOCUS
 	ldr r3, [r0]
 	mvn r1, #0
 	add r0, r3, #0x100
@@ -1549,16 +1549,16 @@ _023369A4:
 	bl DWCi_CELLlSetPosition
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_02336A0C: .word ov02_0235AA5C
-_02336A10: .word ov02_02352644
+_02336A0C: .word MemKb
+_02336A10: .word Keyboard_C_FOCUS
 _02336A14: .word ov02_02352646
 	arm_func_end Keyboard_DispFocus
 
 	arm_func_start Keyboard_MoveFocus
 Keyboard_MoveFocus: ; 0x02336A18
 	stmdb sp!, {r3, lr}
-	ldr r2, _02336E48 ; =ov02_0235AA5C
-	ldr r3, _02336E4C ; =ov02_02352718
+	ldr r2, _02336E48 ; =MemKb
+	ldr r3, _02336E4C ; =Keyboard_MOVE_TBL
 	ldr ip, [r2]
 	add r1, ip, #0x100
 	ldrsb lr, [r1, #0x21]
@@ -1873,22 +1873,22 @@ _02336E38:
 	bl Dwci_SndlPlay
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02336E48: .word ov02_0235AA5C
-_02336E4C: .word ov02_02352718
+_02336E48: .word MemKb
+_02336E4C: .word Keyboard_MOVE_TBL
 	arm_func_end Keyboard_MoveFocus
 
 	arm_func_start Keyboard_TaskEnd0
 Keyboard_TaskEnd0: ; 0x02336E50
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #8
-	ldr r1, _02336EC8 ; =ov02_0235AA5C
+	ldr r1, _02336EC8 ; =MemKb
 	mov r4, r0
 	ldr r0, [r1]
 	mov r1, #0
 	ldr r0, [r0, #0xfc]
 	bl DWCi_CELLlGetObj
 	ldr r3, [r0]
-	ldr r1, _02336EC8 ; =ov02_0235AA5C
+	ldr r1, _02336EC8 ; =MemKb
 	ldr r0, _02336ECC ; =0x01FF0000
 	and r2, r3, #0xff
 	and r0, r3, r0
@@ -1910,7 +1910,7 @@ Keyboard_TaskEnd0: ; 0x02336E50
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_02336EC8: .word ov02_0235AA5C
+_02336EC8: .word MemKb
 _02336ECC: .word 0x01FF0000
 _02336ED0: .word Keyboard_TaskEnd1
 	arm_func_end Keyboard_TaskEnd0
@@ -1919,7 +1919,7 @@ _02336ED0: .word Keyboard_TaskEnd1
 Keyboard_TaskEnd1: ; 0x02336ED4
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #8
-	ldr r1, _02336F3C ; =ov02_0235AA5C
+	ldr r1, _02336F3C ; =MemKb
 	ldr r2, _02336F40 ; =0x01FF0000
 	ldr r3, [r1]
 	mov r4, r0
@@ -1944,7 +1944,7 @@ Keyboard_TaskEnd1: ; 0x02336ED4
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_02336F3C: .word ov02_0235AA5C
+_02336F3C: .word MemKb
 _02336F40: .word 0x01FF0000
 _02336F44: .word Keyboard_TaskEnd2
 	arm_func_end Keyboard_TaskEnd1
@@ -1953,7 +1953,7 @@ _02336F44: .word Keyboard_TaskEnd2
 Keyboard_TaskEnd2: ; 0x02336F48
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #8
-	ldr r1, _02336FB0 ; =ov02_0235AA5C
+	ldr r1, _02336FB0 ; =MemKb
 	ldr r2, _02336FB4 ; =0x01FF0000
 	ldr r3, [r1]
 	mov r4, r0
@@ -1978,7 +1978,7 @@ Keyboard_TaskEnd2: ; 0x02336F48
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_02336FB0: .word ov02_0235AA5C
+_02336FB0: .word MemKb
 _02336FB4: .word 0x01FF0000
 _02336FB8: .word Keyboard_TaskEnd3
 	arm_func_end Keyboard_TaskEnd2
@@ -1987,7 +1987,7 @@ _02336FB8: .word Keyboard_TaskEnd3
 Keyboard_TaskEnd3: ; 0x02336FBC
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #8
-	ldr r1, _02337024 ; =ov02_0235AA5C
+	ldr r1, _02337024 ; =MemKb
 	ldr r2, _02337028 ; =0x01FF0000
 	ldr r3, [r1]
 	mov r4, r0
@@ -2012,7 +2012,7 @@ Keyboard_TaskEnd3: ; 0x02336FBC
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_02337024: .word ov02_0235AA5C
+_02337024: .word MemKb
 _02337028: .word 0x01FF0000
 _0233702C: .word Keyboard_TaskEnd4
 	arm_func_end Keyboard_TaskEnd3
@@ -2021,7 +2021,7 @@ _0233702C: .word Keyboard_TaskEnd4
 Keyboard_TaskEnd4: ; 0x02337030
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #8
-	ldr r1, _02337098 ; =ov02_0235AA5C
+	ldr r1, _02337098 ; =MemKb
 	ldr r2, _0233709C ; =0x01FF0000
 	ldr r3, [r1]
 	mov r4, r0
@@ -2046,7 +2046,7 @@ Keyboard_TaskEnd4: ; 0x02337030
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_02337098: .word ov02_0235AA5C
+_02337098: .word MemKb
 _0233709C: .word 0x01FF0000
 _023370A0: .word Keyboard_TaskEnd5
 	arm_func_end Keyboard_TaskEnd4
@@ -2058,7 +2058,7 @@ Keyboard_TaskEnd5: ; 0x023370A4
 	mov r0, #0
 	bl Dwci_TsklDelete
 	mov r5, #0
-	ldr r7, _0233717C ; =ov02_0235AA5C
+	ldr r7, _0233717C ; =MemKb
 	mov r4, r5
 _023370C0:
 	mov r6, r4
@@ -2080,7 +2080,7 @@ _023370EC:
 	add r5, r5, #1
 	cmp r5, #3
 	blt _023370C0
-	ldr r4, _0233717C ; =ov02_0235AA5C
+	ldr r4, _0233717C ; =MemKb
 	mov r5, #0
 _0233710C:
 	ldr r0, [r4]
@@ -2090,7 +2090,7 @@ _0233710C:
 	add r5, r5, #1
 	cmp r5, #2
 	blt _0233710C
-	ldr r4, _0233717C ; =ov02_0235AA5C
+	ldr r4, _0233717C ; =MemKb
 	mov r5, #0
 _02337130:
 	ldr r0, [r4]
@@ -2100,7 +2100,7 @@ _02337130:
 	add r5, r5, #1
 	cmp r5, #4
 	blt _02337130
-	ldr r4, _0233717C ; =ov02_0235AA5C
+	ldr r4, _0233717C ; =MemKb
 	mov r5, #0
 _02337154:
 	ldr r0, [r4]
@@ -2110,10 +2110,10 @@ _02337154:
 	add r5, r5, #1
 	cmp r5, #0x2f
 	blt _02337154
-	ldr r0, _02337180 ; =ov02_0235AA5C
+	ldr r0, _02337180 ; =MemKb
 	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_0233717C: .word ov02_0235AA5C
-_02337180: .word ov02_0235AA5C
+_0233717C: .word MemKb
+_02337180: .word MemKb
 	arm_func_end Keyboard_TaskEnd5

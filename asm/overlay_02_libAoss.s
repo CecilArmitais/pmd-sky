@@ -93,7 +93,7 @@ Dwci_AosslEnd: ; 0x023387E8
 	bne _02338824
 	add r0, r2, #0x17
 	add r0, r0, #0x100
-	bl Dwci_SettinglSetAoss
+	bl DWCi_SETTINGlSetAoss
 _02338824:
 	ldr r0, _02338834 ; =ov02_0235AA68
 	bl DWCi_HEAPlFree_

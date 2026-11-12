@@ -3,11 +3,11 @@
 
 	.text
 
-	arm_func_start Dwci_SceneSetList
-Dwci_SceneSetList: ; 0x023402CC
+	arm_func_start DWCi_SceneSetList
+DWCi_SceneSetList: ; 0x023402CC
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #4
-	bl Dwci_SettignlGet
+	bl DWCi_SETTIGNlGet
 	mov r4, r0
 	mov r0, #0x48
 	mov r1, #4
@@ -19,14 +19,14 @@ Dwci_SceneSetList: ; 0x023402CC
 	strb r3, [r0, #0x43]
 	ldr r0, [r1, #8]
 	strb r2, [r0, #0x42]
-	bl CalcParam
+	bl calcParam
 	bl SceneSetList_InitGraphics
 	ldr r0, _023404B0 ; =ov02_0235AAEC
 	ldrb r0, [r0, #1]
 	cmp r0, #0
 	bne _0234033C
 	bl Dwci_Language__0233961C
-	ldr r1, _023404B4 ; =ov02_02352BB0
+	ldr r1, _023404B4 ; =SceneSetList_MSG_IDX
 	ldrb r2, [r4, #0xf4]
 	ldrsb r1, [r1, r0]
 	mov r0, #0x30
@@ -116,7 +116,7 @@ _02340458:
 	mov r3, #0x6e
 	bl Dwci_TsklForm
 	ldr r2, _023404B0 ; =ov02_0235AAEC
-	ldr r1, _023404C0 ; =SceneSetList_TaskPushCount
+	ldr r1, _023404C0 ; =taskPushCount
 	ldr r2, [r2, #8]
 	mov r3, #0x78
 	str r0, [r2, #0x3c]
@@ -126,7 +126,7 @@ _02340458:
 	ldr r1, _023404B0 ; =ov02_0235AAEC
 	ldr r1, [r1, #8]
 	str r0, [r1]
-	bl SceneSetList_DrawWindow
+	bl drawWindow
 	bl SceneSetList_DispFocus
 	ldr r0, _023404C4 ; =SceneSetList_ProcInit
 	bl Dwci_ChangeScene
@@ -134,12 +134,12 @@ _02340458:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _023404B0: .word ov02_0235AAEC
-_023404B4: .word ov02_02352BB0
+_023404B4: .word SceneSetList_MSG_IDX
 _023404B8: .word 0xE1FC780F
 _023404BC: .word SceneSetList_TaskVBlank
-_023404C0: .word SceneSetList_TaskPushCount
+_023404C0: .word taskPushCount
 _023404C4: .word SceneSetList_ProcInit
-	arm_func_end Dwci_SceneSetList
+	arm_func_end DWCi_SceneSetList
 
 	arm_func_start SceneSetList_InitGraphics
 SceneSetList_InitGraphics: ; 0x023404C8
@@ -282,10 +282,10 @@ _023406D4: .word 0x04001008
 _023406D8: .word 0x0400000A
 	arm_func_end SceneSetList_InitGraphics
 
-	arm_func_start CalcParam
-CalcParam: ; 0x023406DC
+	arm_func_start calcParam
+calcParam: ; 0x023406DC
 	stmdb sp!, {r3, lr}
-	bl Dwci_SettignlGet
+	bl DWCi_SETTIGNlGet
 	add r1, sp, #0
 	mov r0, #0
 	bl Dwci_GetParam2
@@ -300,7 +300,7 @@ CalcParam: ; 0x023406DC
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02340714: .word ov02_0235AAEC
-	arm_func_end CalcParam
+	arm_func_end calcParam
 
 	arm_func_start SceneSetList_ProcInit
 SceneSetList_ProcInit: ; 0x02340718
@@ -364,7 +364,7 @@ SceneSetList_Input: ; 0x023407B0
 	ldreqb r0, [r1, #0x45]
 	cmpeq r0, #0
 	ldmneia sp!, {r3, pc}
-	bl InputWinButton
+	bl inputWinButton
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #1
@@ -373,7 +373,7 @@ SceneSetList_Input: ; 0x023407B0
 	beq _023407FC
 	ldr r0, _02340A20 ; =ov02_0235AAEC
 	ldrb r0, [r0]
-	bl PushWinButton
+	bl pushWinButton
 	ldmia sp!, {r3, pc}
 _023407FC:
 	mov r0, #2
@@ -532,16 +532,16 @@ _02340A28: .word SceneSetList_TaskDown
 _02340A2C: .word SceneSetList_TaskUp
 	arm_func_end SceneSetList_Input
 
-	arm_func_start InputWinButton
-InputWinButton: ; 0x02340A30
+	arm_func_start inputWinButton
+inputWinButton: ; 0x02340A30
 	stmdb sp!, {r4, lr}
-	bl Dwci_SettignlGet
-	bl SceneSetList_IsPush
+	bl DWCi_SETTIGNlGet
+	bl isPush
 	mov r4, r0
 	cmp r4, #0xe
 	moveq r0, #0
 	ldmeqia sp!, {r4, pc}
-	bl SceneSetList_IsEnablePush
+	bl isEnablePush
 	cmp r0, #0
 	bne _02340A68
 	mov r0, #9
@@ -550,7 +550,7 @@ InputWinButton: ; 0x02340A30
 	ldmia sp!, {r4, pc}
 _02340A68:
 	mov r0, r4
-	bl SceneSetList_ApplyForcus1
+	bl applyForcus1
 	cmp r4, #8
 	addls pc, pc, r4, lsl #2
 	b _02340AA4
@@ -565,20 +565,20 @@ _02340A7C: ; jump table
 	b _02340AA0 ; case 7
 	b _02340AA0 ; case 8
 _02340AA0:
-	bl SceneSetList_PushButtonYesNo
+	bl pushButtonYesNo
 _02340AA4:
 	mov r0, r4
-	bl PushWinButton
+	bl pushWinButton
 	mov r0, #1
 	ldmia sp!, {r4, pc}
-	arm_func_end InputWinButton
+	arm_func_end inputWinButton
 
-	arm_func_start PushWinButton
-PushWinButton: ; 0x02340AB4
+	arm_func_start pushWinButton
+pushWinButton: ; 0x02340AB4
 	stmdb sp!, {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
-	bl SceneSetList_IsEnablePush
+	bl isEnablePush
 	cmp r0, #0
 	bne _02340ADC
 	mov r0, #9
@@ -606,7 +606,7 @@ _02340B0C:
 	teq r0, #1
 	movne r0, #1
 	moveq r0, #0
-	bl SceneSetList_PushIpAuto
+	bl pushIpAuto
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
 _02340B30:
@@ -616,7 +616,7 @@ _02340B30:
 	teq r0, #1
 	movne r0, #1
 	moveq r0, #0
-	bl SceneSetList_PushDnsAuto
+	bl pushDnsAuto
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
 _02340B54:
@@ -663,13 +663,13 @@ _02340BD0:
 _02340BE8:
 	mov r0, #6
 	bl Dwci_SndlPlay
-	ldr r0, _02340C2C ; =ov02_02352BD0
+	ldr r0, _02340C2C ; =FCS2CLM_TBL
 	ldrb r0, [r0, r4]
-	bl SceneSetList_CalcColumnIdx
+	bl calcColumnIdx
 	mov r2, r0
 	mov r0, #0
 	mov r1, #1
-	bl SceneSetList_DispObj
+	bl dispObj
 	bl SceneSetList_SetOffset
 _02340C10:
 	bl Dwci_SBlDisable
@@ -680,15 +680,15 @@ _02340C10:
 	.align 2, 0
 _02340C24: .word ov02_0235AAEC
 _02340C28: .word SceneSetList_ProcError
-_02340C2C: .word ov02_02352BD0
+_02340C2C: .word FCS2CLM_TBL
 _02340C30: .word SceneSetList_EndScene
-	arm_func_end PushWinButton
+	arm_func_end pushWinButton
 
-	arm_func_start SceneSetList_PushIpAuto
-SceneSetList_PushIpAuto: ; 0x02340C34
+	arm_func_start pushIpAuto
+pushIpAuto: ; 0x02340C34
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r4, r0
-	bl Dwci_SettignlGet
+	bl DWCi_SETTIGNlGet
 	ldrb r1, [r0, #0xf5]
 	cmp r1, r4
 	ldmeqia sp!, {r3, r4, r5, pc}
@@ -709,20 +709,20 @@ _02340C70:
 	strb r2, [r0, #0x43]
 _02340C84:
 	mov r0, r4
-	bl Dwci_SettinglSetIpAuto
+	bl DWCi_SETTINGlSetIpAuto
 	mov r0, r5
-	bl Dwci_SettinglSetDnsAuto
-	bl SceneSetList_DrawWindow
+	bl DWCi_SETTINGlSetDnsAuto
+	bl drawWindow
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _02340C9C: .word ov02_0235AAEC
-	arm_func_end SceneSetList_PushIpAuto
+	arm_func_end pushIpAuto
 
-	arm_func_start SceneSetList_PushDnsAuto
-SceneSetList_PushDnsAuto: ; 0x02340CA0
+	arm_func_start pushDnsAuto
+pushDnsAuto: ; 0x02340CA0
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl Dwci_SettignlGet
+	bl DWCi_SETTIGNlGet
 	ldrb r0, [r0, #0xf6]
 	cmp r0, r4
 	ldmeqia sp!, {r4, pc}
@@ -730,12 +730,12 @@ SceneSetList_PushDnsAuto: ; 0x02340CA0
 	mov r0, r4
 	ldr r1, [r1, #8]
 	strb r4, [r1, #0x43]
-	bl Dwci_SettinglSetDnsAuto
-	bl SceneSetList_DrawWindow
+	bl DWCi_SETTINGlSetDnsAuto
+	bl drawWindow
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02340CD4: .word ov02_0235AAEC
-	arm_func_end SceneSetList_PushDnsAuto
+	arm_func_end pushDnsAuto
 
 	arm_func_start SceneSetList_Draw
 SceneSetList_Draw: ; 0x02340CD8
@@ -784,7 +784,7 @@ _02340D44:
 	ldr r1, _02340F24 ; =ov02_0235AAEC
 	add r3, r0, r3, asr #1
 	strh r3, [r1, #4]
-	bl SceneSetList_DrawWindow
+	bl drawWindow
 	ldr r0, _02340F24 ; =ov02_0235AAEC
 	mov r1, #4
 	ldr r0, [r0, #8]
@@ -806,14 +806,14 @@ _02340D98:
 	mov r0, #0x13
 	strh r3, [r1, #4]
 	bl Dwci_SndlPlay
-	bl SceneSetList_DrawWindow
+	bl drawWindow
 	ldr r0, _02340F24 ; =ov02_0235AAEC
 	mov r1, #0x1d
 	ldrh r0, [r0, #4]
 	bl FX_ModS32
 	cmp r0, #0
 	bne _02340DF8
-	bl SceneSetList_ApplyForcus
+	bl applyForcus
 	ldmia sp!, {r3, pc}
 _02340DF8:
 	cmp r0, #0x10
@@ -1066,7 +1066,7 @@ _0234113C:
 	bl Dwci_ChangeScene
 	b _0234125C
 _0234116C:
-	bl Dwci_SettignlGet
+	bl DWCi_SETTIGNlGet
 	mov r4, r0
 	add r0, r4, #0xf0
 	bl DWCi_BACKUPlConvMaskCidr
@@ -1123,16 +1123,16 @@ _02341218:
 	bl Dwci_ChangeScene
 	b _0234125C
 _0234123C:
-	bl Dwci_SettignlGet
+	bl DWCi_SETTIGNlGet
 	ldrb r0, [r0, #0xf4]
-	bl Dwci_SettinglSetSetting
+	bl DWCi_SETTINGlSetSetting
 	mov r0, #0
 	mov r1, #1
 	bl Dwci_SetParam
 	ldr r0, _0234128C ; =Dwci_SceneSetSelectWay
 	bl Dwci_ChangeScene
 _0234125C:
-	ldr r0, _02341290 ; =ov02_0235AAF4
+	ldr r0, _02341290 ; =MemSsl
 	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
@@ -1146,11 +1146,11 @@ _02341280: .word Dwci_SceneSetTest
 _02341284: .word Dwci_SceneSetListSave
 _02341288: .word Dwci_SceneSetSelectAp
 _0234128C: .word Dwci_SceneSetSelectWay
-_02341290: .word ov02_0235AAF4
+_02341290: .word MemSsl
 	arm_func_end SceneSetList_EndScene2
 
-	arm_func_start SceneSetList_DrawWindow
-SceneSetList_DrawWindow: ; 0x02341294
+	arm_func_start drawWindow
+drawWindow: ; 0x02341294
 	stmdb sp!, {r4, r5, r6, lr}
 	ldr r0, _0234134C ; =ov02_0235AAEC
 	mov r1, #0x1d
@@ -1167,13 +1167,13 @@ SceneSetList_DrawWindow: ; 0x02341294
 _023412C8:
 	mov r0, r5
 	mov r1, r6
-	bl SceneSetList_DrawColumnChar
+	bl drawColumnChar
 	add r6, r6, #1
 	cmp r6, #5
 	add r5, r5, #1
 	blt _023412C8
 	ldr r0, _0234134C ; =ov02_0235AAEC
-	ldr r1, _02341350 ; =ov02_02352B12
+	ldr r1, _02341350 ; =BACK_POS
 	mov r2, r4, lsl #1
 	ldr r3, [r0, #8]
 	ldrh r0, [r1, r2]
@@ -1187,7 +1187,7 @@ _023412C8:
 _02341314:
 	mov r0, r4
 	mov r1, r5
-	bl SceneSetList_DrawColumnObj
+	bl drawColumnObj
 	add r5, r5, #1
 	cmp r5, #5
 	add r4, r4, #1
@@ -1201,16 +1201,16 @@ _02341314:
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
 _0234134C: .word ov02_0235AAEC
-_02341350: .word ov02_02352B12
-	arm_func_end SceneSetList_DrawWindow
+_02341350: .word BACK_POS
+	arm_func_end drawWindow
 
-	arm_func_start SceneSetList_DrawColumnChar
-SceneSetList_DrawColumnChar: ; 0x02341354
+	arm_func_start drawColumnChar
+drawColumnChar: ; 0x02341354
 	stmdb sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x24
 	mov r6, r0
 	mov r5, r1
-	bl Dwci_SettignlGet
+	bl DWCi_SETTIGNlGet
 	cmp r6, #8
 	addls pc, pc, r6, lsl #2
 	b _023414E8
@@ -1227,7 +1227,7 @@ _02341374: ; jump table
 _02341398:
 	mov r1, r5
 	add r0, r0, #0x40
-	bl SceneSetList_DrawString
+	bl drawString
 	add sp, sp, #0x24
 	ldmia sp!, {r3, r4, r5, r6, pc}
 _023413AC:
@@ -1270,7 +1270,7 @@ _023413F0:
 	bl memset
 	add r0, sp, #0
 	mov r1, r5
-	bl SceneSetList_DrawString
+	bl drawString
 	add sp, sp, #0x24
 	ldmia sp!, {r3, r4, r5, r6, pc}
 _0234143C:
@@ -1324,14 +1324,14 @@ _023414CC:
 _023414E8:
 	add sp, sp, #0x24
 	ldmia sp!, {r3, r4, r5, r6, pc}
-	arm_func_end SceneSetList_DrawColumnChar
+	arm_func_end drawColumnChar
 
-	arm_func_start SceneSetList_DrawColumnObj
-SceneSetList_DrawColumnObj: ; 0x023414F0
+	arm_func_start drawColumnObj
+drawColumnObj: ; 0x023414F0
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r4, r0
 	mov r6, r1
-	bl Dwci_SettignlGet
+	bl DWCi_SETTIGNlGet
 	cmp r4, #8
 	addls pc, pc, r4, lsl #2
 	b _02341624
@@ -1349,7 +1349,7 @@ _02341530:
 	mov r4, #0
 	mov r0, r4
 	mov r5, r4
-	bl SceneSetList_IsEnablePush
+	bl isEnablePush
 	cmp r0, #0
 	moveq r5, #2
 	b _0234162C
@@ -1371,7 +1371,7 @@ _0234154C:
 	cmp r2, #0
 	movne r1, #1
 	mov r2, r6
-	bl SceneSetList_DispObj
+	bl dispObj
 	b _0234162C
 _02341598:
 	ldrb r0, [r0, #0xf5]
@@ -1403,7 +1403,7 @@ _023415E0:
 	cmp r2, #0
 	movne r1, #1
 	mov r2, r6
-	bl SceneSetList_DispObj
+	bl dispObj
 	b _0234162C
 _0234160C:
 	ldrb r0, [r0, #0xf6]
@@ -1419,17 +1419,17 @@ _0234162C:
 	mov r0, r4
 	mov r1, r5
 	mov r2, r6
-	bl SceneSetList_DispObj
+	bl dispObj
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
 _02341640: .word ov02_0235AAEC
-	arm_func_end SceneSetList_DrawColumnObj
+	arm_func_end drawColumnObj
 
-	arm_func_start SceneSetList_IsEnablePush
-SceneSetList_IsEnablePush: ; 0x02341644
+	arm_func_start isEnablePush
+isEnablePush: ; 0x02341644
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl Dwci_SettignlGet
+	bl DWCi_SETTIGNlGet
 	cmp r4, #0xa
 	mov r1, #1
 	addls pc, pc, r4, lsl #2
@@ -1470,10 +1470,10 @@ _023416C4:
 _023416D0:
 	mov r0, r1
 	ldmia sp!, {r4, pc}
-	arm_func_end SceneSetList_IsEnablePush
+	arm_func_end isEnablePush
 
-	arm_func_start SceneSetList_DispObj
-SceneSetList_DispObj: ; 0x023416D8
+	arm_func_start dispObj
+dispObj: ; 0x023416D8
 	stmdb sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #0xc
 	ldr r3, _023417D0 ; =ov02_0235AAEC
@@ -1494,7 +1494,7 @@ SceneSetList_DispObj: ; 0x023416D8
 	add r4, r3, r2, lsl #2
 	bhi _0234174C
 	mov r0, r2
-	bl SceneSetList_CalcIdxColumn
+	bl calcIdxColumn
 	cmp r0, #2
 	ldrne r0, _023417D0 ; =ov02_0235AAEC
 	ldrne r0, [r0, #8]
@@ -1504,7 +1504,7 @@ SceneSetList_DispObj: ; 0x023416D8
 	ldr r0, [r0, #8]
 	add r4, r0, #0x2c
 _0234174C:
-	ldr r0, _023417D4 ; =ov02_02352B02
+	ldr r0, _023417D4 ; =SceneSetList_CELL_IDX
 	add r1, r6, r6, lsl #1
 	add r0, r0, r1
 	ldrb r1, [r5, r0]
@@ -1540,12 +1540,12 @@ _023417B4:
 	ldmia sp!, {r3, r4, r5, r6, pc}
 	.align 2, 0
 _023417D0: .word ov02_0235AAEC
-_023417D4: .word ov02_02352B02
+_023417D4: .word SceneSetList_CELL_IDX
 _023417D8: .word 0xFE00FF00
-	arm_func_end SceneSetList_DispObj
+	arm_func_end dispObj
 
-	arm_func_start SceneSetList_DrawString
-SceneSetList_DrawString: ; 0x023417DC
+	arm_func_start drawString
+drawString: ; 0x023417DC
 	stmdb sp!, {r4, r5, r6, lr}
 	sub sp, sp, #0x30
 	mov r6, r0
@@ -1636,7 +1636,7 @@ _023418EC:
 	.align 2, 0
 _02341928: .word 0x0000E01D
 _0234192C: .word ov02_0235AAEC
-	arm_func_end SceneSetList_DrawString
+	arm_func_end drawString
 
 	arm_func_start SceneSetList_DrawAddress
 SceneSetList_DrawAddress: ; 0x02341930
@@ -1824,11 +1824,11 @@ _02341BD0: .word 0xFE00FF00
 _02341BD4: .word 0x01FF0000
 	arm_func_end SceneSetList_SetOffset
 
-	arm_func_start SceneSetList_IsPush
-SceneSetList_IsPush: ; 0x02341BD8
+	arm_func_start isPush
+isPush: ; 0x02341BD8
 	stmdb sp!, {r4, r5, r6, lr}
 	sub sp, sp, #8
-	ldr r0, _02341E38 ; =ov02_02352F34
+	ldr r0, _02341E38 ; =DWCi_R_SCR
 	bl Dwci_TPlCheckTrigger
 	cmp r0, #0
 	addeq sp, sp, #8
@@ -1857,7 +1857,7 @@ _02341C38:
 	mov r0, r4
 	bl Dwci_TPlCheckATrigger
 	cmp r0, #0
-	ldrne r0, _02341E44 ; =ov02_02352BB8
+	ldrne r0, _02341E44 ; =CLM2FCS_TBL
 	addne sp, sp, #8
 	ldrneb r0, [r0, r5]
 	ldmneia sp!, {r4, r5, r6, pc}
@@ -1971,7 +1971,7 @@ _02341DEC:
 	add r0, r0, #1
 	blt _02341D50
 _02341DFC:
-	ldr r4, _02341E48 ; =ov02_02352B66
+	ldr r4, _02341E48 ; =R_BUTTON
 	mov r5, #0
 _02341E04:
 	mov r0, r4
@@ -1988,15 +1988,15 @@ _02341E04:
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
-_02341E38: .word ov02_02352F34
+_02341E38: .word DWCi_R_SCR
 _02341E3C: .word ov02_0235AAEC
 _02341E40: .word ov02_02352AD8
-_02341E44: .word ov02_02352BB8
-_02341E48: .word ov02_02352B66
-	arm_func_end SceneSetList_IsPush
+_02341E44: .word CLM2FCS_TBL
+_02341E48: .word R_BUTTON
+	arm_func_end isPush
 
-	arm_func_start SceneSetList_CalcColumnIdx
-SceneSetList_CalcColumnIdx: ; 0x02341E4C
+	arm_func_start calcColumnIdx
+calcColumnIdx: ; 0x02341E4C
 	stmdb sp!, {r4, lr}
 	ldr r1, _02341E8C ; =ov02_0235AAEC
 	mov r4, r0
@@ -2016,10 +2016,10 @@ _02341E68:
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02341E8C: .word ov02_0235AAEC
-	arm_func_end SceneSetList_CalcColumnIdx
+	arm_func_end calcColumnIdx
 
-	arm_func_start SceneSetList_CalcIdxColumn
-SceneSetList_CalcIdxColumn: ; 0x02341E90
+	arm_func_start calcIdxColumn
+calcIdxColumn: ; 0x02341E90
 	stmdb sp!, {r4, lr}
 	ldr r1, _02341EB0 ; =ov02_0235AAEC
 	mov r4, r0
@@ -2030,7 +2030,7 @@ SceneSetList_CalcIdxColumn: ; 0x02341E90
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02341EB0: .word ov02_0235AAEC
-	arm_func_end SceneSetList_CalcIdxColumn
+	arm_func_end calcIdxColumn
 
 	arm_func_start SceneSetList_TaskUp
 SceneSetList_TaskUp: ; 0x02341EB4
@@ -2051,7 +2051,7 @@ SceneSetList_TaskUp: ; 0x02341EB4
 	mov r5, r0
 	cmp r5, #0x17
 	bne _02341F00
-	bl SceneSetList_DrawWindow
+	bl drawWindow
 	ldmia sp!, {r3, r4, r5, pc}
 _02341F00:
 	ble _02341F1C
@@ -2076,7 +2076,7 @@ _02341F1C:
 	add r0, r1, r0, asr #7
 	bl Scrollbar_Disp__023472CC
 	bl Dwci_SBlEnable
-	bl SceneSetList_ApplyForcus
+	bl applyForcus
 	ldr r0, _02341F74 ; =ov02_0235AAEC
 	mov r1, r4
 	ldr r2, [r0, #8]
@@ -2111,7 +2111,7 @@ _02341FB8:
 	ldrh r2, [r1, #4]
 	sub r0, r2, r0
 	strh r0, [r1, #4]
-	bl SceneSetList_DrawWindow
+	bl drawWindow
 	ldr r1, _02342018 ; =ov02_0235AAEC
 	mov r0, #0x37
 	ldrh r1, [r1, #4]
@@ -2123,7 +2123,7 @@ _02341FB8:
 	add r0, r1, r0, asr #7
 	bl Scrollbar_Disp__023472CC
 	bl Dwci_SBlEnable
-	bl SceneSetList_ApplyForcus
+	bl applyForcus
 	ldr r0, _02342018 ; =ov02_0235AAEC
 	mov r1, r4
 	ldr r2, [r0, #8]
@@ -2152,7 +2152,7 @@ SceneSetList_TaskVBlank: ; 0x02342020
 	ldrh r0, [r1, #4]
 	mov r1, #0x1d
 	bl FX_ModS32
-	ldr r2, _02342098 ; =ov02_02352BC4
+	ldr r2, _02342098 ; =OFS_BACK
 	ldr r1, _0234209C ; =0x01FF0000
 	sub ip, r0, #0x33
 	ldrb r0, [r2, r4]
@@ -2169,7 +2169,7 @@ SceneSetList_TaskVBlank: ; 0x02342020
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02342094: .word ov02_0235AAEC
-_02342098: .word ov02_02352BC4
+_02342098: .word OFS_BACK
 _0234209C: .word 0x01FF0000
 _023420A0: .word 0x04000010
 	arm_func_end SceneSetList_TaskVBlank
@@ -2197,7 +2197,7 @@ _023420B8:
 	cmp r2, #3
 	blt _0234211C
 	mov r3, r2, lsl #3
-	ldr r1, _02342170 ; =ov02_02352B7E
+	ldr r1, _02342170 ; =SceneSetList_R_FOCUS
 	ldr r2, _02342174 ; =ov02_02352B82
 	ldr r0, _02342178 ; =ov02_02352B80
 	ldrh r1, [r1, r3]
@@ -2208,7 +2208,7 @@ _023420B8:
 	add sp, sp, #0x18
 	ldmia sp!, {r3, pc}
 _0234211C:
-	ldr r1, _02342170 ; =ov02_02352B7E
+	ldr r1, _02342170 ; =SceneSetList_R_FOCUS
 	mov lr, r2, lsl #3
 	add ip, r1, r2, lsl #3
 	ldrb r2, [r0, #2]
@@ -2230,13 +2230,13 @@ _0234211C:
 	.align 2, 0
 _02342168: .word ov02_02352AF4
 _0234216C: .word ov02_0235AAEC
-_02342170: .word ov02_02352B7E
+_02342170: .word SceneSetList_R_FOCUS
 _02342174: .word ov02_02352B82
 _02342178: .word ov02_02352B80
 	arm_func_end SceneSetList_DispFocus
 
-	arm_func_start SceneSetList_ApplyForcus
-SceneSetList_ApplyForcus: ; 0x0234217C
+	arm_func_start applyForcus
+applyForcus: ; 0x0234217C
 	stmdb sp!, {r4, lr}
 	ldr r0, _02342224 ; =ov02_0235AAEC
 	ldrb r0, [r0]
@@ -2247,7 +2247,7 @@ SceneSetList_ApplyForcus: ; 0x0234217C
 	bl SceneSetList_DispFocus
 	ldmia sp!, {r4, pc}
 _023421A0:
-	bl Dwci_SettignlGet
+	bl DWCi_SETTIGNlGet
 	ldr r1, _02342224 ; =ov02_0235AAEC
 	mov r4, r0
 	ldrh r0, [r1, #4]
@@ -2278,7 +2278,7 @@ _023421F4:
 	streqb r0, [r1]
 	b _0234221C
 _02342210:
-	ldr r0, _02342228 ; =ov02_02352BB8
+	ldr r0, _02342228 ; =CLM2FCS_TBL
 	ldrb r0, [r0, r2]
 	strb r0, [r1]
 _0234221C:
@@ -2286,31 +2286,31 @@ _0234221C:
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02342224: .word ov02_0235AAEC
-_02342228: .word ov02_02352BB8
-	arm_func_end SceneSetList_ApplyForcus
+_02342228: .word CLM2FCS_TBL
+	arm_func_end applyForcus
 
-	arm_func_start SceneSetList_ApplyForcus1
-SceneSetList_ApplyForcus1: ; 0x0234222C
+	arm_func_start applyForcus1
+applyForcus1: ; 0x0234222C
 	stmdb sp!, {r3, lr}
 	ldr r1, _02342254 ; =ov02_0235AAEC
-	ldr r2, _02342258 ; =ov02_02352BD0
+	ldr r2, _02342258 ; =FCS2CLM_TBL
 	strb r0, [r1]
 	ldrb r0, [r2, r0]
-	bl SceneSetList_CalcColumnIdx
+	bl calcColumnIdx
 	ldr r1, _02342254 ; =ov02_0235AAEC
 	strb r0, [r1, #2]
 	bl SceneSetList_DispFocus
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02342254: .word ov02_0235AAEC
-_02342258: .word ov02_02352BD0
-	arm_func_end SceneSetList_ApplyForcus1
+_02342258: .word FCS2CLM_TBL
+	arm_func_end applyForcus1
 
 	arm_func_start SceneSetList_MoveFocus
 SceneSetList_MoveFocus: ; 0x0234225C
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl Dwci_SettignlGet
+	bl DWCi_SETTIGNlGet
 	ldr r1, _02342540 ; =ov02_0235AAEC
 	mov r4, #0
 	ldrb r2, [r1]
@@ -2393,7 +2393,7 @@ _0234236C:
 	strb r1, [r0]
 	strb r1, [r0, #2]
 	strh r1, [r0, #4]
-	bl SceneSetList_DrawWindow
+	bl drawWindow
 	mov r0, #0
 	bl Scrollbar_Disp__023472CC
 	b _02342520
@@ -2409,7 +2409,7 @@ _0234239C:
 	strb r1, [r0, #2]
 	mov r1, #0x91
 	strh r1, [r0, #4]
-	bl SceneSetList_DrawWindow
+	bl drawWindow
 	mov r0, #0x37
 	bl Scrollbar_Disp__023472CC
 	b _02342520
@@ -2510,7 +2510,7 @@ _02342520:
 	bl Dwci_SndlPlay
 	cmp r4, #0
 	ldmneia sp!, {r3, r4, r5, pc}
-	bl SceneSetList_ApplyForcus
+	bl applyForcus
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _02342540: .word ov02_0235AAEC
@@ -2521,7 +2521,7 @@ _02342548: .word SceneSetList_TaskDown
 	arm_func_start SceneSetList_DispPushButton
 SceneSetList_DispPushButton: ; 0x0234254C
 	ldr r0, _02342574 ; =ov02_0235AAEC
-	ldr r1, _02342578 ; =ov02_02352AD4
+	ldr r1, _02342578 ; =SceneSetList_PALETTE_NUM
 	ldrb r2, [r0]
 	ldr r0, [r0, #8]
 	ldr ip, _0234257C ; =Dwci_ScreenlCopyPalette
@@ -2532,12 +2532,12 @@ SceneSetList_DispPushButton: ; 0x0234254C
 	bx ip
 	.align 2, 0
 _02342574: .word ov02_0235AAEC
-_02342578: .word ov02_02352AD4
+_02342578: .word SceneSetList_PALETTE_NUM
 _0234257C: .word Dwci_ScreenlCopyPalette
 	arm_func_end SceneSetList_DispPushButton
 
-	arm_func_start SceneSetList_TaskPushCount
-SceneSetList_TaskPushCount: ; 0x02342580
+	arm_func_start taskPushCount
+taskPushCount: ; 0x02342580
 	stmdb sp!, {r3, r4, r5, lr}
 	ldr r5, _023425D0 ; =ov02_0235AAEC
 	mov r4, #0
@@ -2554,7 +2554,7 @@ _0234258C:
 	ldrb r0, [r0, #4]
 	cmp r0, #0
 	bne _023425C0
-	bl SceneSetList_DrawWindow
+	bl drawWindow
 _023425C0:
 	add r4, r4, #1
 	cmp r4, #4
@@ -2562,10 +2562,10 @@ _023425C0:
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _023425D0: .word ov02_0235AAEC
-	arm_func_end SceneSetList_TaskPushCount
+	arm_func_end taskPushCount
 
-	arm_func_start SceneSetList_PushButtonYesNo
-SceneSetList_PushButtonYesNo: ; 0x023425D4
+	arm_func_start pushButtonYesNo
+pushButtonYesNo: ; 0x023425D4
 	stmdb sp!, {r3}
 	sub sp, sp, #4
 	ldr r1, _02342690 ; =ov02_02352AD8
@@ -2619,12 +2619,12 @@ _02342674:
 	.align 2, 0
 _02342690: .word ov02_02352AD8
 _02342694: .word ov02_0235AAEC
-	arm_func_end SceneSetList_PushButtonYesNo
+	arm_func_end pushButtonYesNo
 
 	arm_func_start SceneSetList_IsCorrect
 SceneSetList_IsCorrect: ; 0x02342698
 	stmdb sp!, {r4, lr}
-	bl Dwci_SettignlGet
+	bl DWCi_SETTIGNlGet
 	mov r4, r0
 	ldrb r0, [r4, #0x40]
 	cmp r0, #0
@@ -2701,11 +2701,11 @@ SceneSetList_ProcError1: ; 0x02342778
 _02342794: .word SceneSetList_ProcScene
 	arm_func_end SceneSetList_ProcError1
 
-	arm_func_start Dwci_SetListReturn
-Dwci_SetListReturn: ; 0x02342798
+	arm_func_start DWCi_SetListReturn
+DWCi_SetListReturn: ; 0x02342798
 	ldr r1, _023427A4 ; =ov02_0235AAEC
 	strb r0, [r1, #1]
 	bx lr
 	.align 2, 0
 _023427A4: .word ov02_0235AAEC
-	arm_func_end Dwci_SetListReturn
+	arm_func_end DWCi_SetListReturn

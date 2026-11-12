@@ -44,7 +44,7 @@ Dwci_SceneOptMenu: ; 0x0233A904
 	ldrh r1, [r1, r4]
 	ldrh r2, [ip, r4]
 	ldrh r3, [r3, r4]
-	bl Dwci_FocuslDisp4
+	bl DWCi_FOCUSlDisp4
 	ldr r0, _0233A9C8 ; =SceneOptMenu_ProcInit
 	bl Dwci_ChangeScene
 	ldmia sp!, {r4, pc}
@@ -264,7 +264,7 @@ _0233AC40:
 	ldrh r2, [r2, lr]
 	ldrh r3, [r3, lr]
 	strb r4, [ip]
-	bl Dwci_FocuslDisp4
+	bl DWCi_FOCUSlDisp4
 	ldmia sp!, {r3, r4, r5, pc}
 _0233AC90:
 	add r4, r4, #1
@@ -426,8 +426,8 @@ SceneOptMenu_EndScene2: ; 0x0233AE54
 	ldmeqia sp!, {r3, pc}
 	ldr r0, _0233AF4C ; =ov02_0235AAA8
 	ldr r0, [r0, #8]
-	bl Dwci_ObjlDelete
-	bl Dwci_FocuslDelete
+	bl DWCi_OBJlDelete
+	bl DWCi_FOCUSlDelete
 	bl DWCi_COMMENTlDelete
 	ldr r0, _0233AF4C ; =ov02_0235AAA8
 	ldr r0, [r0, #4]
@@ -519,7 +519,7 @@ _0233AF9C:
 	ldrh r1, [r1, lr]
 	ldrh r2, [r2, lr]
 	ldrh r3, [r3, lr]
-	bl Dwci_FocuslDisp4
+	bl DWCi_FOCUSlDisp4
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233AFDC: .word ov02_0235AAA8

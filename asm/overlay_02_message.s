@@ -8,7 +8,7 @@ Dwci_MsglInit: ; 0x02338E88
 	stmdb sp!, {r3, lr}
 	mov r0, #0x64
 	mov r1, #4
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	mov r1, r0
 	ldr r3, _02338EC0 ; =ov02_0235AA8C
 	mov r0, #8
@@ -25,11 +25,11 @@ _02338EC0: .word ov02_0235AA8C
 
 	arm_func_start Dwci_MsglEnd
 Dwci_MsglEnd: ; 0x02338EC4
-	ldr ip, _02338ED0 ; =Dwci_HeaplFree
+	ldr ip, _02338ED0 ; =DWCi_HEAPlFree_
 	ldr r0, _02338ED4 ; =ov02_0235AA8C
 	bx ip
 	.align 2, 0
-_02338ED0: .word Dwci_HeaplFree
+_02338ED0: .word DWCi_HEAPlFree_
 _02338ED4: .word ov02_0235AA8C
 	arm_func_end Dwci_MsglEnd
 

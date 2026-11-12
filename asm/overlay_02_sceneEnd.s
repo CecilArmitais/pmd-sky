@@ -45,7 +45,7 @@ SceneEnd_EndScene: ; 0x023395C8
 	mov r0, #0
 	bl Dwci_CeinlRelease
 	bl Dwci_HLlEnd
-	bl Dwci_FocuslEnd
+	bl DWCi_FOCUSlEnd
 	ldr r0, _02339638 ; =DWCiMsgCmn
 	ldr r0, [r0]
 	bl Dwci_MsglRelease

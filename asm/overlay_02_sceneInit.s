@@ -3,12 +3,12 @@
 
 	.text
 
-	arm_func_start Dwci_SceneInit
-Dwci_SceneInit: ; 0x0233963C
+	arm_func_start DWCi_SceneInit
+DWCi_SceneInit: ; 0x0233963C
 	stmdb sp!, {r3, lr}
 	bl Dwci_SettignlInit
 	bl Dwci_MsglInit
-	bl Dwci_FocuslInit
+	bl DWCi_FOCUSlInit
 	bl Dwci_HLlInit
 	bl DWCi_COMMENTlInit
 	bl Dwci_Language__0233961C
@@ -25,7 +25,7 @@ Dwci_SceneInit: ; 0x0233963C
 	b _0233969C
 _02339684:
 	bl Dwci_Language__0233961C
-	ldr r1, _023397BC ; =ov02_023535EC
+	ldr r1, _023397BC ; =MSG_FILE
 	ldr r0, [r1, r0, lsl #2]
 	bl Dwci_MsglRead
 	ldr r1, _023397B8 ; =DWCiMsgCmn
@@ -101,13 +101,13 @@ _02339758:
 	mov r0, #0
 	mov r1, #2
 	bl Dwci_GXlVisible
-	ldr r0, _02339818 ; =SceneInit_ProcFade
+	ldr r0, _02339818 ; =procFade
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023397B4: .word ov02_02353608
 _023397B8: .word DWCiMsgCmn
-_023397BC: .word ov02_023535EC
+_023397BC: .word MSG_FILE
 _023397C0: .word ov02_02353618
 _023397C4: .word ov02_0235362C
 _023397C8: .word ov02_02353640
@@ -130,11 +130,11 @@ _02339808: .word ov02_023536F8
 _0233980C: .word GXS_LoadBG1Scr
 _02339810: .word ov02_0235370C
 _02339814: .word 0x0400100A
-_02339818: .word SceneInit_ProcFade
-	arm_func_end Dwci_SceneInit
+_02339818: .word procFade
+	arm_func_end DWCi_SceneInit
 
-	arm_func_start SceneInit_ProcFade
-SceneInit_ProcFade: ; 0x0233981C
+	arm_func_start procFade
+procFade: ; 0x0233981C
 	stmdb sp!, {r3, lr}
 	mov r0, #2
 	mov r2, r0
@@ -151,7 +151,7 @@ SceneInit_ProcFade: ; 0x0233981C
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02339854: .word SceneInit_ProcWait
-	arm_func_end SceneInit_ProcFade
+	arm_func_end procFade
 
 	arm_func_start SceneInit_ProcWait
 SceneInit_ProcWait: ; 0x02339858

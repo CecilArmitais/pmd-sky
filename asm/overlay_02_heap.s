@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_HeaplInit
-Dwci_HeaplInit: ; 0x0234E704
+	arm_func_start DWCi_HEAPlInit
+DWCi_HEAPlInit: ; 0x0234E704
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	mov r1, #0
@@ -22,10 +22,10 @@ Dwci_HeaplInit: ; 0x0234E704
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0234E740: .word ov02_0235AB88
-	arm_func_end Dwci_HeaplInit
+	arm_func_end DWCi_HEAPlInit
 
-	arm_func_start Dwci_HeaplEnd
-Dwci_HeaplEnd: ; 0x0234E744
+	arm_func_start DWCi_HEAPlEnd
+DWCi_HEAPlEnd: ; 0x0234E744
 	stmdb sp!, {r3, lr}
 	ldr r0, _0234E764 ; =ov02_0235AB88
 	ldr r0, [r0]
@@ -36,10 +36,10 @@ Dwci_HeaplEnd: ; 0x0234E744
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234E764: .word ov02_0235AB88
-	arm_func_end Dwci_HeaplEnd
+	arm_func_end DWCi_HEAPlEnd
 
-	arm_func_start Dwci_HeaplAlloc
-Dwci_HeaplAlloc: ; 0x0234E768
+	arm_func_start DWCi_HEAPlAlloc
+DWCi_HEAPlAlloc: ; 0x0234E768
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r0, #1
@@ -61,23 +61,23 @@ _0234E7A0:
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
 _0234E7B0: .word ov02_0235AB88
-	arm_func_end Dwci_HeaplAlloc
+	arm_func_end DWCi_HEAPlAlloc
 
-	arm_func_start Dwci_HeaplAllocEx
-Dwci_HeaplAllocEx: ; 0x0234E7B4
+	arm_func_start DWCi_HEAPlAllocEx
+DWCi_HEAPlAllocEx: ; 0x0234E7B4
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl Dwci_HeaplAlloc
+	bl DWCi_HEAPlAlloc
 	mov r2, r4
 	mov r1, #0
 	mov r4, r0
 	bl MI_CpuFill8
 	mov r0, r4
 	ldmia sp!, {r4, pc}
-	arm_func_end Dwci_HeaplAllocEx
+	arm_func_end DWCi_HEAPlAllocEx
 
-	arm_func_start Dwci_HeaplFree
-Dwci_HeaplFree: ; 0x0234E7D8
+	arm_func_start DWCi_HEAPlFree_
+DWCi_HEAPlFree_: ; 0x0234E7D8
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r0, #1
@@ -96,10 +96,10 @@ Dwci_HeaplFree: ; 0x0234E7D8
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0234E818: .word ov02_0235AB88
-	arm_func_end Dwci_HeaplFree
+	arm_func_end DWCi_HEAPlFree_
 
-	arm_func_start Dwci_HeaplFree2
-Dwci_HeaplFree2: ; 0x0234E81C
+	arm_func_start DWCi_HEAPlFree2
+DWCi_HEAPlFree2: ; 0x0234E81C
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r0, #1
@@ -116,4 +116,4 @@ Dwci_HeaplFree2: ; 0x0234E81C
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0234E854: .word ov02_0235AB88
-	arm_func_end Dwci_HeaplFree2
+	arm_func_end DWCi_HEAPlFree2

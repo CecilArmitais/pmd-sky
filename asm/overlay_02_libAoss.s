@@ -9,7 +9,7 @@ Dwci_AosslInit: ; 0x023386D8
 	sub sp, sp, #0x104
 	mov r0, #0x26c
 	mov r1, #4
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	ldr r3, _023387D8 ; =ov02_0235AA64
 	add r1, sp, #0
 	str r0, [r3, #4]
@@ -96,7 +96,7 @@ Dwci_AosslEnd: ; 0x023387E8
 	bl Dwci_SettinglSetAoss
 _02338824:
 	ldr r0, _02338834 ; =ov02_0235AA68
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02338830: .word ov02_0235AA64
@@ -137,19 +137,19 @@ _02338894: .word ov02_0235AA64
 
 	arm_func_start AossAlloc
 AossAlloc: ; 0x02338898
-	ldr ip, _023388A4 ; =Dwci_HeaplAllocEx
+	ldr ip, _023388A4 ; =DWCi_HEAPlAllocEx
 	mov r1, #0x20
 	bx ip
 	.align 2, 0
-_023388A4: .word Dwci_HeaplAllocEx
+_023388A4: .word DWCi_HEAPlAllocEx
 	arm_func_end AossAlloc
 
 	arm_func_start AossFree
 AossFree: ; 0x023388A8
-	ldr ip, _023388B0 ; =Dwci_HeaplFree2
+	ldr ip, _023388B0 ; =DWCi_HEAPlFree2
 	bx ip
 	.align 2, 0
-_023388B0: .word Dwci_HeaplFree2
+_023388B0: .word DWCi_HEAPlFree2
 	arm_func_end AossFree
 
 	arm_func_start Dwc_StartUtility
@@ -173,7 +173,7 @@ Dwc_StartUtility: ; 0x023388B4
 	bl Main_InitGame
 	bl Main_InitGraph
 	bl Dwci_SndlInit
-	ldr r0, _02338958 ; =Dwci_SceneInit
+	ldr r0, _02338958 ; =DWCi_SceneInit
 	bl Dwci_ChangeScene
 	ldr r4, _02338950 ; =ov02_0235AA6C
 	mov r5, #0
@@ -197,5 +197,5 @@ _02338910:
 	.align 2, 0
 _02338950: .word ov02_0235AA6C
 _02338954: .word ov02_023534FC
-_02338958: .word Dwci_SceneInit
+_02338958: .word DWCi_SceneInit
 	arm_func_end Dwc_StartUtility

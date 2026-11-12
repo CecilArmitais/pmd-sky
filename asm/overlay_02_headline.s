@@ -8,7 +8,7 @@ Dwci_HLlInit: ; 0x023351DC
 	stmdb sp!, {r3, lr}
 	mov r0, #0xc0
 	mov r1, #4
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	ldr r2, _02335240 ; =ov02_0235AA54
 	ldr r1, _02335244 ; =GX_LoadBG1Char
 	str r0, [r2]
@@ -42,11 +42,11 @@ _02335250: .word GX_LoadBG1Scr
 
 	arm_func_start Dwci_HLlEnd
 Dwci_HLlEnd: ; 0x02335254
-	ldr ip, _02335260 ; =Dwci_HeaplFree
+	ldr ip, _02335260 ; =DWCi_HEAPlFree_
 	ldr r0, _02335264 ; =ov02_0235AA54
 	bx ip
 	.align 2, 0
-_02335260: .word Dwci_HeaplFree
+_02335260: .word DWCi_HEAPlFree_
 _02335264: .word ov02_0235AA54
 	arm_func_end Dwci_HLlEnd
 

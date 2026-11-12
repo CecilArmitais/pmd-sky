@@ -10,7 +10,7 @@ Dwci_MovlInit: ; 0x02338FA0
 	mov r4, r0
 	ldr r0, _02339078 ; =0x0001E2A4
 	mov r1, #0x20
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	ldr r2, _0233907C ; =ov02_0235AA90
 	add r1, r0, #0x1e000
 	str r0, [r2]
@@ -319,7 +319,7 @@ _023393BC:
 	mov r0, #0
 	bl Dwci_TsklDelete
 	ldr r0, _023393DC ; =ov02_0235AA90
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 _023393D0:
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}

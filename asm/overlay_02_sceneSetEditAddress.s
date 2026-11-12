@@ -26,7 +26,7 @@ Dwci_SceneSetEditAddress: ; 0x0233EFC8
 	strb lr, [sp, #6]
 	strb r3, [sp, #7]
 	strb r2, [sp, #8]
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	ldr r2, _0233F130 ; =ov02_0235AAE4
 	mov r1, #0
 	str r0, [r2]
@@ -588,7 +588,7 @@ SceneSetEditAddress_EndScene3: ; 0x0233F788
 	ldr r0, _0233F818 ; =ov02_0235AAE4
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	bl Dwci_ObjlDelete
+	bl DWCi_OBJlDelete
 	mov r0, #0
 	bl Dwci_FntlDeleteBgLcd
 	ldr r0, _0233F81C ; =ov02_023539D0
@@ -617,7 +617,7 @@ SceneSetEditAddress_EndScene3: ; 0x0233F788
 	ldr r0, _0233F824 ; =Dwci_SceneSetList
 	bl Dwci_ChangeScene
 	ldr r0, _0233F828 ; =ov02_0235AAE4
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233F818: .word ov02_0235AAE4

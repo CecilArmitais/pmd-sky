@@ -342,19 +342,19 @@ _023456CC: .word SceneSetTest_EndScene
 
 	arm_func_start AcAlloc
 AcAlloc: ; 0x023456D0
-	ldr ip, _023456E0 ; =Dwci_HeaplAllocEx
+	ldr ip, _023456E0 ; =DWCi_HEAPlAllocEx
 	mov r0, r1
 	mov r1, #0x20
 	bx ip
 	.align 2, 0
-_023456E0: .word Dwci_HeaplAllocEx
+_023456E0: .word DWCi_HEAPlAllocEx
 	arm_func_end AcAlloc
 
 	arm_func_start AcFree
 AcFree: ; 0x023456E4
-	ldr ip, _023456F0 ; =Dwci_HeaplFree2
+	ldr ip, _023456F0 ; =DWCi_HEAPlFree2
 	mov r0, r1
 	bx ip
 	.align 2, 0
-_023456F0: .word Dwci_HeaplFree2
+_023456F0: .word DWCi_HEAPlFree2
 	arm_func_end AcFree

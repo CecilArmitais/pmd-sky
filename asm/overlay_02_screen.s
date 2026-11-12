@@ -9,7 +9,7 @@ Dwci_ScreenlInit: ; 0x02346750
 	mov r4, r0
 	ldr r0, _023467A4 ; =0x00000608
 	mov r1, #4
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	mov ip, r0
 	ldr r3, _023467A8 ; =ov02_0235AB34
 	mov r0, r4
@@ -41,7 +41,7 @@ Dwci_ScreenlEnd: ; 0x023467B0
 	ldr r1, [r1]
 	bl Dwci_TsklDeleteEx
 	ldr r0, _023467D8 ; =ov02_0235AB34
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023467D4: .word ov02_0235AB34

@@ -9,7 +9,7 @@ Dwci_RakulInit: ; 0x023393E0
 	sub sp, sp, #8
 	mov r0, #0xc
 	sub r1, r0, #0x10
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	ldr r1, _0233943C ; =ov02_0235AA94
 	ldr ip, _02339440 ; =RakuRaku_CbConfig
 	str r0, [r1]
@@ -45,7 +45,7 @@ Dwci_RakulEnd: ; 0x0233944C
 	bl OS_Terminate
 _02339460:
 	ldr r0, _0233946C ; =ov02_0235AA94
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233946C: .word ov02_0235AA94
@@ -141,17 +141,17 @@ _0233956C: .word ov02_0235AA94
 
 	arm_func_start RakuRaku_MemFree
 RakuRaku_MemFree: ; 0x02339570
-	ldr ip, _0233957C ; =Dwci_HeaplAllocEx
+	ldr ip, _0233957C ; =DWCi_HEAPlAllocEx
 	mov r1, #0x20
 	bx ip
 	.align 2, 0
-_0233957C: .word Dwci_HeaplAllocEx
+_0233957C: .word DWCi_HEAPlAllocEx
 	arm_func_end RakuRaku_MemFree
 
 	arm_func_start RakuRaku_CbConfig
 RakuRaku_CbConfig: ; 0x02339580
-	ldr ip, _02339588 ; =Dwci_HeaplFree2
+	ldr ip, _02339588 ; =DWCi_HEAPlFree2
 	bx ip
 	.align 2, 0
-_02339588: .word Dwci_HeaplFree2
+_02339588: .word DWCi_HEAPlFree2
 	arm_func_end RakuRaku_CbConfig

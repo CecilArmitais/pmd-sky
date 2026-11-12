@@ -10,7 +10,7 @@ Dwci_UsbaplBegin: ; 0x02348CB0
 	mov r4, r0
 	ldr r0, _02348E18 ; =0x00001BA0
 	mov r1, #0x20
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	ldr r2, _02348E1C ; =ov02_0235AB58
 	add r1, r0, #0x1000
 	str r0, [r2]
@@ -94,7 +94,7 @@ _02348D3C:
 	ldmia sp!, {r4, r5, pc}
 _02348E04:
 	ldr r0, _02348E30 ; =ov02_0235AB58
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	mov r0, #0
 	add sp, sp, #0x54
 	ldmia sp!, {r4, r5, pc}
@@ -183,7 +183,7 @@ _02348F24:
 	cmp r1, #2
 	bne _02348F24
 	ldr r0, _02348F48 ; =ov02_0235AB58
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	mov r0, #1
 	ldmia sp!, {r4, pc}
 	.align 2, 0

@@ -8,7 +8,7 @@ Dwci_OvrlInit: ; 0x0234F324
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov r0, #0x340
 	mov r1, #4
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	ldr r4, _0234F3E0 ; =ov02_0235ABB0
 	mov sb, #0
 	mov sl, sb

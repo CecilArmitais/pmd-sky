@@ -12,7 +12,7 @@ Dwci_SBlInit: ; 0x02346964
 	mov r1, #4
 	mov r5, r2
 	mov r4, r3
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	ldr r2, _02346A30 ; =ov02_0235AB40
 	ldr ip, [sp, #0x18]
 	str r0, [r2]
@@ -40,13 +40,13 @@ Dwci_SBlInit: ; 0x02346964
 	ldr r0, [r5]
 	add r3, r4, r3
 	ldr r0, [r0]
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	mov r0, r5
 	ldr r0, [r0]
 	mvn r1, #0
 	ldr r0, [r0]
 	mov r2, #1
-	bl Dwci_CelllSetPriority
+	bl DWCi_CELLlSetPriority
 	mov r0, #0
 	ldr r1, _02346A38 ; =Scrollbar_TaskMain
 	mov r2, r0
@@ -73,9 +73,9 @@ Dwci_SBlEnd: ; 0x02346A3C
 	ldr r0, _02346A70 ; =ov02_0235AB40
 	ldr r0, [r0]
 	ldr r0, [r0]
-	bl Dwci_CelllDelete
+	bl DWCi_CELLlDelete
 	ldr r0, _02346A74 ; =ov02_0235AB40
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02346A70: .word ov02_0235AB40
@@ -529,7 +529,7 @@ Scrollbar_Disp__02347818: ; 0x02346FEC
 	ldrh r2, [r0, #0x10]
 	ldr r0, [r0]
 	add r3, r4, r3
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	ldr r0, _02347024 ; =ov02_0235AB40
 	ldr r0, [r0]
 	strb r4, [r0, #0x1a]

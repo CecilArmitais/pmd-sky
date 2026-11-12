@@ -13,7 +13,7 @@ DWCi_ICONlInit: ; 0x02335334
 	ldmneia sp!, {r3, r4, r5, pc}
 	mov r0, #0xc
 	mov r1, #4
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	ldr r1, _023353E0 ; =CN_ICON
 	ldr r2, _023353DC ; =MemIcon
 	ldrb r1, [r1, r4, lsl #2]
@@ -67,9 +67,9 @@ DWCi_ICONlEnd: ; 0x023353EC
 	ldr r0, _02335428 ; =MemIcon
 	ldr r0, [r0]
 	ldr r0, [r0]
-	bl Dwci_ObjlDelete
+	bl DWCi_OBJlDelete
 	ldr r0, _0233542C ; =MemIcon
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02335428: .word MemIcon

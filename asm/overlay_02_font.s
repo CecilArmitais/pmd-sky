@@ -8,7 +8,7 @@ Dwci_FntlInit: ; 0x0234DB70
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r0, #0x680
 	mov r1, #4
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	mov r4, r0
 	ldr r3, _0234DC68 ; =ov02_0235AB84
 	add r1, r4, #0x10
@@ -94,7 +94,7 @@ _0234DC80:
 	ldr r0, [r0, #0x670]
 	bl Dwci_QuelDelete
 	ldr r0, _0234DCBC ; =ov02_0235AB84
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0234DCB8: .word ov02_0235AB84
@@ -196,7 +196,7 @@ Dwci_FntlFormBgEx: ; 0x0234DDC8
 	mla r4, r8, r0, r3
 	mov r0, r2, lsl #5
 	mov r1, #0x20
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	str r0, [r4, #0x28]
 	cmp r8, #1
 	bne _0234DE40
@@ -347,7 +347,7 @@ _0234E008:
 	bl MIi_CpuClear16
 _0234E01C:
 	add r0, r4, #0x28
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0234E028: .word ov02_0235AB84
@@ -567,22 +567,22 @@ Dwci_FntlDisp: ; 0x0234E2BC
 	mov r0, r6
 	mov r1, #0
 	mov r7, r2
-	bl Dwci_CelllGetObj
+	bl DWCi_CELLlGetObj
 	mov r2, #0
 	mov r5, r0
 	mov r0, r6
 	mvn r1, #0
 	mov r3, r2
-	bl Dwci_CelllSetEffect
+	bl DWCi_CELLlSetEffect
 	mov r0, r6
 	mvn r1, #0
 	mov r2, #0
 	mov r3, #0xf
-	bl Dwci_CelllSetPalette
+	bl DWCi_CELLlSetPalette
 	mov r0, r6
 	mvn r1, #0
 	ldr r2, [sp, #0x28]
-	bl Dwci_CelllSetPriority
+	bl DWCi_CELLlSetPriority
 	str r7, [sp]
 	mov r0, r5
 	mov r3, r8

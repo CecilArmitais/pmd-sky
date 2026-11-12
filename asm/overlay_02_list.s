@@ -8,7 +8,7 @@ Dwci_LstlForm: ; 0x0234F0C0
 	stmdb sp!, {r3, lr}
 	mov r0, #0x10
 	mov r1, #4
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	mov r2, #0
 	str r2, [r0]
 	add r1, r0, #8
@@ -23,7 +23,7 @@ Dwci_LstlDelete: ; 0x0234F0EC
 	stmdb sp!, {r0, r1, r2, r3}
 	stmdb sp!, {r3, lr}
 	add r0, sp, #8
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, lr}
 	add sp, sp, #0x10
 	bx lr

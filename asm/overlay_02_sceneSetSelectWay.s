@@ -68,7 +68,7 @@ _02344B4C:
 	ldr r4, _02344C0C ; =ov02_02352D1A
 	add r3, r4, r3, lsl #5
 	ldrh r3, [r5, r3]
-	bl Dwci_FocuslDisp4
+	bl DWCi_FOCUSlDisp4
 	ldr r0, _02344C10 ; =SceneSetSelectWay_ProcInit
 	bl Dwci_ChangeScene
 	ldmia sp!, {r4, r5, r6, pc}
@@ -263,7 +263,7 @@ _02344DE0:
 	ldrh r1, [r5, r1]
 	ldrh r2, [r5, r2]
 	ldrh r3, [r5, r3]
-	bl Dwci_FocuslDisp4
+	bl DWCi_FOCUSlDisp4
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _02344E80:
 	add r6, r6, #1
@@ -418,7 +418,7 @@ SceneSetSelectWay_EndScene2: ; 0x0234502C
 	bl Dwci_BtnlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_FocuslDelete
+	bl DWCi_FOCUSlDelete
 	bl DWCi_COMMENTlDelete
 	ldr r0, _02345144 ; =ov02_0235AB14
 	ldr r0, [r0, #4]
@@ -547,7 +547,7 @@ _023451BC:
 	ldr r4, _0234524C ; =ov02_02352D1A
 	add r3, r4, r3, lsl #5
 	ldrh r3, [r5, r3]
-	bl Dwci_FocuslDisp4
+	bl DWCi_FOCUSlDisp4
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
 _02345238: .word ov02_0235AB14

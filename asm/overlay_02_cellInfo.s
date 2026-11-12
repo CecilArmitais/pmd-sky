@@ -83,7 +83,7 @@ Dwci_CeinlSetExObj: ; 0x0234D6AC
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
-	bl Dwci_ObjlFormGx
+	bl DWCi_OBJlFormGx
 	mov r4, r0
 	mov r0, r6
 	mov r1, r5
@@ -102,10 +102,10 @@ Dwci_CeinlSetExCell: ; 0x0234D6D8
 	ldr r3, [r3, r6, lsl #2]
 	mov r1, r5, lsl #3
 	ldrh r1, [r3, r1]
-	bl Dwci_CelllForm
+	bl DWCi_CELLlForm
 	mov r1, #0
 	mov r4, r0
-	bl Dwci_CelllGetObj
+	bl DWCi_CELLlGetObj
 	mov r2, r0
 	mov r0, r6
 	mov r1, r5

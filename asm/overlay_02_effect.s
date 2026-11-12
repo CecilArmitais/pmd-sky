@@ -8,7 +8,7 @@ Dwci_EfflInit: ; 0x0234D860
 	stmdb sp!, {r3, lr}
 	mov r0, #0x18
 	mov r1, #4
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	ldr r2, _0234D89C ; =ov02_0235AB80
 	mov r1, #0x3f
 	str r0, [r2]
@@ -28,11 +28,11 @@ _0234D8A4: .word 0x04001050
 
 	arm_func_start Dwci_EfflEnd
 Dwci_EfflEnd: ; 0x0234D8A8
-	ldr ip, _0234D8B4 ; =Dwci_HeaplFree
+	ldr ip, _0234D8B4 ; =DWCi_HEAPlFree_
 	ldr r0, _0234D8B8 ; =ov02_0235AB80
 	bx ip
 	.align 2, 0
-_0234D8B4: .word Dwci_HeaplFree
+_0234D8B4: .word DWCi_HEAPlFree_
 _0234D8B8: .word ov02_0235AB80
 	arm_func_end Dwci_EfflEnd
 

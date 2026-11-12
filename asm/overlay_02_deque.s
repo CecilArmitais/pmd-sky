@@ -11,7 +11,7 @@ Dwci_QuelForm: ; 0x0234D720
 	mov r0, r0, lsl #2
 	add r0, r0, #8
 	mov r1, #4
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	add r1, r4, #1
 	strh r1, [r0]
 	mov r1, #0
@@ -47,7 +47,7 @@ Dwci_QuelDelete: ; 0x0234D794
 	stmdb sp!, {r0, r1, r2, r3}
 	stmdb sp!, {r3, lr}
 	add r0, sp, #8
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, lr}
 	add sp, sp, #0x10
 	bx lr

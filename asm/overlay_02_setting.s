@@ -8,7 +8,7 @@ Dwci_SettignlInit: ; 0x023474C0
 	stmdb sp!, {r3, lr}
 	ldr r0, _023474F8 ; =0x000006F8
 	mov r1, #0x20
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	ldr r1, _023474FC ; =ov02_0235AB48
 	add r2, r0, #0xf8
 	str r0, [r1]
@@ -27,11 +27,11 @@ _02347500: .word 0x0000A001
 
 	arm_func_start Dwci_SettignlEnd
 Dwci_SettignlEnd: ; 0x02347504
-	ldr ip, _02347510 ; =Dwci_HeaplFree
+	ldr ip, _02347510 ; =DWCi_HEAPlFree_
 	ldr r0, _02347514 ; =ov02_0235AB48
 	bx ip
 	.align 2, 0
-_02347510: .word Dwci_HeaplFree
+_02347510: .word DWCi_HEAPlFree_
 _02347514: .word ov02_0235AB48
 	arm_func_end Dwci_SettignlEnd
 
@@ -845,7 +845,7 @@ _02347F38:
 	blt _02347F08
 	mov r0, #0x100
 	mov r1, #0x20
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	mov r2, r0
 	ldr r0, _02347F7C ; =ov02_0235AB48
 	add r1, sp, #4
@@ -853,7 +853,7 @@ _02347F38:
 	str r2, [sp]
 	bl DWCi_BACKUPlWritePage
 	add r0, sp, #0
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	add sp, sp, #0x14
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, pc}
 	.align 2, 0

@@ -3,13 +3,13 @@
 
 	.text
 
-	arm_func_start Dwci_CelllInit
-Dwci_CelllInit: ; 0x0234D004
+	arm_func_start DWCi_CELLlInit
+DWCi_CELLlInit: ; 0x0234D004
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov r0, #0x450
 	mov r1, #4
-	bl Dwci_HeaplAllocEx
-	ldr sl, _0234D0D4 ; =ov02_0235AB74
+	bl DWCi_HEAPlAllocEx
+	ldr sl, _0234D0D4 ; =MemCell
 	mov r8, #0
 	mov sb, r8
 	str r0, [sl]
@@ -32,13 +32,13 @@ _0234D034:
 	add r2, r2, sb
 	str r0, [r2, #0x220]
 	mov r0, r8
-	bl Dwci_ObjlGetOam
+	bl DWCi_OBJlGetOam
 	ldr r2, [sl]
 	mov r1, r4
 	add r2, r2, sb
 	str r0, [r2, #0x208]
 	mov r0, r8
-	bl Dwci_ObjlGetOam
+	bl DWCi_OBJlGetOam
 	add r1, r0, #8
 	ldr r0, [sl]
 	add r0, r0, sb
@@ -59,14 +59,14 @@ _0234D034:
 	blt _0234D034
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
 	.align 2, 0
-_0234D0D4: .word ov02_0235AB74
-	arm_func_end Dwci_CelllInit
+_0234D0D4: .word MemCell
+	arm_func_end DWCi_CELLlInit
 
-	arm_func_start Dwci_CelllEnd
-Dwci_CelllEnd: ; 0x0234D0D8
+	arm_func_start DWCi_CELLlEnd
+DWCi_CELLlEnd: ; 0x0234D0D8
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r5, #0
-	ldr r4, _0234D124 ; =ov02_0235AB74
+	ldr r4, _0234D124 ; =MemCell
 	mov r6, r5
 _0234D0E8:
 	ldr r0, [r4]
@@ -81,21 +81,21 @@ _0234D0E8:
 	cmp r5, #2
 	add r6, r6, #0x228
 	blt _0234D0E8
-	ldr r0, _0234D128 ; =ov02_0235AB74
-	bl Dwci_HeaplFree
+	ldr r0, _0234D128 ; =MemCell
+	bl DWCi_HEAPlFree_
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
-_0234D124: .word ov02_0235AB74
-_0234D128: .word ov02_0235AB74
-	arm_func_end Dwci_CelllEnd
+_0234D124: .word MemCell
+_0234D128: .word MemCell
+	arm_func_end DWCi_CELLlEnd
 
-	arm_func_start Dwci_CelllForm
-Dwci_CelllForm: ; 0x0234D12C
+	arm_func_start DWCi_CELLlForm
+DWCi_CELLlForm: ; 0x0234D12C
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov sb, r0
 	mov r0, #0x228
 	mul r7, sb, r0
-	ldr r0, _0234D284 ; =ov02_0235AB74
+	ldr r0, _0234D284 ; =MemCell
 	mov r8, r1
 	ldr r0, [r0]
 	mov r5, r2
@@ -109,7 +109,7 @@ Dwci_CelllForm: ; 0x0234D12C
 	cmp r5, #0
 	mov r0, #0x228
 	beq _0234D1F0
-	ldr r1, _0234D284 ; =ov02_0235AB74
+	ldr r1, _0234D284 ; =MemCell
 	ldr r1, [r1]
 	mla r0, sb, r0, r1
 	add r5, r0, #0x200
@@ -135,7 +135,7 @@ _0234D1C4:
 	cmp r0, r1
 	bne _0234D198
 _0234D1D0:
-	ldr r0, _0234D284 ; =ov02_0235AB74
+	ldr r0, _0234D284 ; =MemCell
 	ldr r0, [r0]
 	add r0, r0, r7
 	add r0, r0, #0x210
@@ -144,7 +144,7 @@ _0234D1D0:
 	bl OS_Terminate
 	b _0234D270
 _0234D1F0:
-	ldr r1, _0234D284 ; =ov02_0235AB74
+	ldr r1, _0234D284 ; =MemCell
 	ldr r1, [r1]
 	mla r0, sb, r0, r1
 	add r5, r0, #0x210
@@ -172,7 +172,7 @@ _0234D248:
 	cmp sb, r0
 	bne _0234D214
 _0234D254:
-	ldr r0, _0234D284 ; =ov02_0235AB74
+	ldr r0, _0234D284 ; =MemCell
 	ldr r0, [r0]
 	add r0, r0, r7
 	add r0, r0, #0x200
@@ -186,11 +186,11 @@ _0234D270:
 	strb r8, [r4, #0xc]
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	.align 2, 0
-_0234D284: .word ov02_0235AB74
-	arm_func_end Dwci_CelllForm
+_0234D284: .word MemCell
+	arm_func_end DWCi_CELLlForm
 
-	arm_func_start Dwci_CelllDelete
-Dwci_CelllDelete: ; 0x0234D288
+	arm_func_start DWCi_CELLlDelete
+DWCi_CELLlDelete: ; 0x0234D288
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	ldrb r0, [r5, #0xc]
@@ -212,7 +212,7 @@ _0234D2AC:
 _0234D2CC:
 	mov r0, r5
 	bl Dwci_LstlErase
-	ldr r0, _0234D304 ; =ov02_0235AB74
+	ldr r0, _0234D304 ; =MemCell
 	ldr r1, [r0]
 	add r0, r1, #0x228
 	cmp r5, r0
@@ -225,24 +225,24 @@ _0234D2CC:
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0234D300: .word 0xC1FFFCFF
-_0234D304: .word ov02_0235AB74
-	arm_func_end Dwci_CelllDelete
+_0234D304: .word MemCell
+	arm_func_end DWCi_CELLlDelete
 
-	arm_func_start Dwci_CelllGetObj
-Dwci_CelllGetObj: ; 0x0234D308
+	arm_func_start DWCi_CELLlGetObj
+DWCi_CELLlGetObj: ; 0x0234D308
 	ldr r0, [r0, #8]
 	add r0, r0, r1, lsl #3
 	bx lr
-	arm_func_end Dwci_CelllGetObj
+	arm_func_end DWCi_CELLlGetObj
 
-	arm_func_start Dwci_CelllGetObjNum
-Dwci_CelllGetObjNum: ; 0x0234D314
+	arm_func_start DWCi_CELLlGetObjNum
+DWCi_CELLlGetObjNum: ; 0x0234D314
 	ldrb r0, [r0, #0xc]
 	bx lr
-	arm_func_end Dwci_CelllGetObjNum
+	arm_func_end DWCi_CELLlGetObjNum
 
-	arm_func_start Dwci_CelllSetEffect
-Dwci_CelllSetEffect: ; 0x0234D31C
+	arm_func_start DWCi_CELLlSetEffect
+DWCi_CELLlSetEffect: ; 0x0234D31C
 	stmdb sp!, {r4, lr}
 	cmp r1, #0
 	ldr ip, [r0, #8]
@@ -290,10 +290,10 @@ _0234D3A4:
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0234D3BC: .word 0xC1FFFCFF
-	arm_func_end Dwci_CelllSetEffect
+	arm_func_end DWCi_CELLlSetEffect
 
-	arm_func_start Dwci_CelllSetPalette
-Dwci_CelllSetPalette: ; 0x0234D3C0
+	arm_func_start DWCi_CELLlSetPalette
+DWCi_CELLlSetPalette: ; 0x0234D3C0
 	stmdb sp!, {r4, lr}
 	cmp r1, #0
 	ldr ip, [r0, #8]
@@ -328,10 +328,10 @@ _0234D408:
 	cmp r4, r1
 	blt _0234D408
 	ldmia sp!, {r4, pc}
-	arm_func_end Dwci_CelllSetPalette
+	arm_func_end DWCi_CELLlSetPalette
 
-	arm_func_start Dwci_CelllSetPosition
-Dwci_CelllSetPosition: ; 0x0234D440
+	arm_func_start DWCi_CELLlSetPosition
+DWCi_CELLlSetPosition: ; 0x0234D440
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x10
 	cmp r1, #0
@@ -395,10 +395,10 @@ _0234D4D4:
 	.align 2, 0
 _0234D528: .word 0xFE00FF00
 _0234D52C: .word 0x01FF0000
-	arm_func_end Dwci_CelllSetPosition
+	arm_func_end DWCi_CELLlSetPosition
 
-	arm_func_start Dwci_CelllSetPriority
-Dwci_CelllSetPriority: ; 0x0234D530
+	arm_func_start DWCi_CELLlSetPriority
+DWCi_CELLlSetPriority: ; 0x0234D530
 	stmdb sp!, {r3, lr}
 	cmp r1, #0
 	ldr ip, [r0, #8]
@@ -425,10 +425,10 @@ _0234D568:
 	cmp lr, r1
 	blt _0234D568
 	ldmia sp!, {r3, pc}
-	arm_func_end Dwci_CelllSetPriority
+	arm_func_end DWCi_CELLlSetPriority
 
-	arm_func_start Dwci_CelllGetPosition
-Dwci_CelllGetPosition: ; 0x0234D590
+	arm_func_start DWCi_CELLlGetPosition
+DWCi_CELLlGetPosition: ; 0x0234D590
 	stmdb sp!, {r3, lr}
 	ldr lr, [r0, #8]
 	ldr r0, _0234D5BC ; =0x01FF0000
@@ -442,4 +442,4 @@ Dwci_CelllGetPosition: ; 0x0234D590
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234D5BC: .word 0x01FF0000
-	arm_func_end Dwci_CelllGetPosition
+	arm_func_end DWCi_CELLlGetPosition

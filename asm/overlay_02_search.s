@@ -12,7 +12,7 @@ Dwci_SearchlInit: ; 0x02347028
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02347058 ; =0x00001E60
 	mov r1, #0x20
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	ldr r1, _02347054 ; =ov02_0235AB44
 	str r0, [r1]
 	ldmia sp!, {r3, pc}
@@ -33,7 +33,7 @@ _02347070:
 	cmp r0, #0x8000
 	bne _02347070
 	ldr r0, _0234708C ; =ov02_0235AB44
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02347088: .word ov02_0235AB44

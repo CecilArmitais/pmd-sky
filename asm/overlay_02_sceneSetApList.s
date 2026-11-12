@@ -8,7 +8,7 @@ Dwci_SceneSetApList: ; 0x0233CEEC
 	stmdb sp!, {r3, lr}
 	mov r0, #0x5c
 	mov r1, #4
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	ldr r2, _0233CFB8 ; =ov02_0235AAD8
 	mov r1, #0
 	str r0, [r2, #4]
@@ -586,7 +586,7 @@ _0233D6C4:
 	ldrb r0, [r0, #0x55]
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_FocuslDelete
+	bl DWCi_FOCUSlDelete
 	bl Dwci_SBlGet
 	ldr r1, _0233D8B8 ; =ov02_0235AAD8
 	ldr r1, [r1, #4]
@@ -873,14 +873,14 @@ _0233DAAC:
 	ldr r0, [r0, #0x10]
 	cmp r0, #0
 	beq _0233DAC4
-	bl Dwci_ObjlDelete
+	bl DWCi_OBJlDelete
 _0233DAC4:
 	ldr r0, [r4, #4]
 	add r0, r0, r5, lsl #2
 	ldr r0, [r0, #0x24]
 	cmp r0, #0
 	beq _0233DADC
-	bl Dwci_ObjlDelete
+	bl DWCi_OBJlDelete
 _0233DADC:
 	add r5, r5, #1
 	cmp r5, #5
@@ -890,7 +890,7 @@ _0233DADC:
 	ldr r0, [r0, #0xc]
 	bl Dwci_FntlDeleteBg
 	bl Dwci_SBlEnd
-	bl Dwci_FocuslDelete
+	bl DWCi_FOCUSlDelete
 	bl DWCi_COMMENTlDelete
 	bl Dwci_ScreenlEnd
 	ldr r0, _0233DC40 ; =ov02_0235AAD8
@@ -973,7 +973,7 @@ _0233DC1C:
 	bl Dwci_ChangeScene
 _0233DC34:
 	ldr r0, _0233DC58 ; =ov02_0235AADC
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0233DC40: .word ov02_0235AAD8
@@ -1238,7 +1238,7 @@ SceneSetApList_TaskUp: ; 0x0233DFC4
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r4, r0
 	bl Dwci_SBlDisable
-	bl Dwci_FocuslDelete
+	bl DWCi_FOCUSlDelete
 	ldr r0, _0233E07C ; =ov02_0235AAD8
 	ldrh r1, [r0, #2]
 	cmp r1, #4
@@ -1292,7 +1292,7 @@ SceneSetApList_TaskDown: ; 0x0233E080
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	bl Dwci_SBlDisable
-	bl Dwci_FocuslDelete
+	bl DWCi_FOCUSlDelete
 	ldr r0, _0233E114 ; =ov02_0235AAD8
 	mov r1, #0x1c
 	ldrh r2, [r0, #2]
@@ -1374,7 +1374,7 @@ SceneSetApList_DispFocus: ; 0x0233E174
 	ldrh r2, [r2, ip]
 	ldrh r3, [r3, ip]
 	movhs r0, #3
-	bl Dwci_FocuslDisp
+	bl DWCi_FOCUSlDisp
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233E1B0: .word ov02_0235AAD8

@@ -9,7 +9,7 @@ Dwci_ArclInit: ; 0x0234CB8C
 	sub sp, sp, #0xe8
 	mov r0, #0xe8
 	mov r1, #4
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	ldr r1, _0234CD1C ; =ov02_0235AB70
 	str r0, [r1]
 	add r0, sp, #0xa0
@@ -83,7 +83,7 @@ _0234CC98:
 	bl FS_LoadArchiveTables
 	mov r1, #4
 	mov r4, r0
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	ldr r1, _0234CD1C ; =ov02_0235AB70
 	mov r2, r4
 	ldr r3, [r1]
@@ -145,13 +145,13 @@ Dwci_ArclEnd: ; 0x0234CD3C
 	ldr r1, [r0]
 	strh r2, [r1, #0xe4]
 	ldr r0, [r0]
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	ldr r1, _0234CDC0 ; =ov02_0235AB70
 	ldr r0, _0234CDC4 ; =ov02_0235AB70
 	ldr r1, [r1]
 	mov r2, #0
 	str r2, [r1]
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234CDBC: .word ov02_02354458
@@ -263,7 +263,7 @@ _0234CEC8:
 	moveq r6, r4
 	mov r0, r7
 	mov r1, r6
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	mov r1, r0
 	add r0, sp, #4
 	mov r2, r7
@@ -281,13 +281,13 @@ _0234CEC8:
 	mov r1, r4
 	mov r0, r0, lsr #8
 	strne r0, [r5]
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	mov r4, r0
 	ldr r0, [sp]
 	mov r1, r4
 	bl MI_UncompressLZ8
 	add r0, sp, #0
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	mov r0, r4
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, r6, r7, pc}
@@ -301,7 +301,7 @@ Dwci_ArclRelease: ; 0x0234CF78
 	stmdb sp!, {r0, r1, r2, r3}
 	stmdb sp!, {r3, lr}
 	add r0, sp, #8
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	ldr r0, _0234CFA8 ; =ov02_0235AB70
 	ldr r1, [sp, #8]
 	ldr r0, [r0]

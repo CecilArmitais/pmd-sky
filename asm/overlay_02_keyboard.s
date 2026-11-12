@@ -19,7 +19,7 @@ Dwci_KBlInit: ; 0x023354D8
 	strh r4, [r5, #2]
 	strh r3, [sp, #0x20]
 	strh r2, [sp, #0x22]
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	ldr r8, _02335824 ; =ov02_0235AA5C
 	mov r1, #0xff
 	str r0, [r8]
@@ -110,13 +110,13 @@ _0233563C:
 	add r0, r0, sl, lsl #2
 	ldr r0, [r0, #0xfc]
 	mov r3, fp
-	bl Dwci_CelllSetEffect
+	bl DWCi_CELLlSetEffect
 	ldr r0, [r4]
 	mov r1, r6
 	add r0, r0, sl, lsl #2
 	ldr r0, [r0, #0xfc]
 	mov r2, #3
-	bl Dwci_CelllSetPriority
+	bl DWCi_CELLlSetPriority
 	add sl, sl, #1
 	cmp sl, #2
 	blt _0233563C
@@ -175,7 +175,7 @@ _023356F8:
 	ldr r1, [sp, #0x18]
 	mov r0, #0
 	mov r2, #1
-	bl Dwci_CelllForm
+	bl DWCi_CELLlForm
 	ldr r1, [r4]
 	add r1, r1, sb, lsl #2
 	str r0, [r1, #0x104]
@@ -201,13 +201,13 @@ _02335778:
 	ldr r0, [r3]
 	mov r3, #0
 	ldr r0, [r0, #0x114]
-	bl Dwci_CelllSetEffect
+	bl DWCi_CELLlSetEffect
 	ldr r0, _02335824 ; =ov02_0235AA5C
 	mvn r1, #0
 	ldr r0, [r0]
 	mov r2, #2
 	ldr r0, [r0, #0x114]
-	bl Dwci_CelllSetPriority
+	bl DWCi_CELLlSetPriority
 	mov r0, #0
 	ldr r1, _02335838 ; =Keyboard_TaskStart0
 	mov r2, r0
@@ -238,7 +238,7 @@ Dwci_KBlEnd: ; 0x0233583C
 	ldr r0, _02335868 ; =ov02_0235AA5C
 	ldr r0, [r0]
 	ldr r0, [r0, #0x114]
-	bl Dwci_CelllDelete
+	bl DWCi_CELLlDelete
 	ldr r0, _02335868 ; =ov02_0235AA5C
 	ldr r1, _0233586C ; =Keyboard_TaskEnd0
 	ldr r0, [r0]
@@ -475,7 +475,7 @@ ov02_02335B18: ; 0x02335B18
 	ldr r0, [r0, #0xfc]
 	add r3, sp, #0
 	mov r1, #0
-	bl Dwci_CelllGetPosition
+	bl DWCi_CELLlGetPosition
 	ldr r0, [sp]
 	mov r1, #4
 	sub r2, r0, #0xc
@@ -1364,7 +1364,7 @@ _02336780:
 	ldr r0, [r0, #0xfc]
 	mov r2, fp
 	mov r3, fp
-	bl Dwci_CelllSetEffect
+	bl DWCi_CELLlSetEffect
 	ldr r0, [r4]
 	mov r1, r8, lsl #2
 	add r0, r0, r8, lsl #2
@@ -1372,7 +1372,7 @@ _02336780:
 	ldrh r2, [r5, r1]
 	mov r1, r6
 	mov r3, sb
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	ldrb r0, [r7, sl]
 	add r8, r8, #1
 	cmp r8, r0
@@ -1478,7 +1478,7 @@ _02336904:
 	ldr r0, [r0, #0xfc]
 	mvn r1, #0
 	mov r2, #0
-	bl Dwci_CelllSetPalette
+	bl DWCi_CELLlSetPalette
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02336930: .word ov02_0235AA5C
@@ -1524,7 +1524,7 @@ _023369A0:
 _023369A4:
 	ldr r0, [r1, #0x114]
 	mov r1, #0
-	bl Dwci_CelllGetObj
+	bl DWCi_CELLlGetObj
 	mov r2, r0
 	mov r1, r4
 	mov r0, #0
@@ -1534,7 +1534,7 @@ _023369A4:
 	ldr r0, [r0]
 	mov r2, #2
 	ldr r0, [r0, #0x114]
-	bl Dwci_CelllSetPriority
+	bl DWCi_CELLlSetPriority
 	ldr r0, _02336A0C ; =ov02_0235AA5C
 	ldr r2, _02336A10 ; =ov02_02352644
 	ldr r3, [r0]
@@ -1546,7 +1546,7 @@ _023369A4:
 	mov ip, ip, lsl #2
 	ldrh r2, [r2, ip]
 	ldrh r3, [r3, ip]
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02336A0C: .word ov02_0235AA5C
@@ -1886,7 +1886,7 @@ Keyboard_TaskEnd0: ; 0x02336E50
 	ldr r0, [r1]
 	mov r1, #0
 	ldr r0, [r0, #0xfc]
-	bl Dwci_CelllGetObj
+	bl DWCi_CELLlGetObj
 	ldr r3, [r0]
 	ldr r1, _02336EC8 ; =ov02_0235AA5C
 	ldr r0, _02336ECC ; =0x01FF0000
@@ -2072,7 +2072,7 @@ _023370C4:
 	ldr r0, [r7]
 	add r0, r0, r6, lsl #2
 	ldr r0, [r0, #0x104]
-	bl Dwci_CelllDelete
+	bl DWCi_CELLlDelete
 _023370EC:
 	add r6, r6, #1
 	cmp r6, #4
@@ -2086,7 +2086,7 @@ _0233710C:
 	ldr r0, [r4]
 	add r0, r0, r5, lsl #2
 	ldr r0, [r0, #0xfc]
-	bl Dwci_CelllDelete
+	bl DWCi_CELLlDelete
 	add r5, r5, #1
 	cmp r5, #2
 	blt _0233710C
@@ -2096,7 +2096,7 @@ _02337130:
 	ldr r0, [r4]
 	add r0, r0, r5, lsl #2
 	ldr r0, [r0, #0xec]
-	bl Dwci_ObjlDelete
+	bl DWCi_OBJlDelete
 	add r5, r5, #1
 	cmp r5, #4
 	blt _02337130
@@ -2106,12 +2106,12 @@ _02337154:
 	ldr r0, [r4]
 	add r0, r0, r5, lsl #2
 	ldr r0, [r0, #0x30]
-	bl Dwci_ObjlDelete
+	bl DWCi_OBJlDelete
 	add r5, r5, #1
 	cmp r5, #0x2f
 	blt _02337154
 	ldr r0, _02337180 ; =ov02_0235AA5C
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
 _0233717C: .word ov02_0235AA5C

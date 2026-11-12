@@ -9,7 +9,7 @@ Dwci_IptlInit: ; 0x0234E858
 	sub sp, sp, #8
 	mov r0, #0x3a
 	mov r1, #4
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	ldr r1, _0234E8D0 ; =ov02_0235AB8C
 	str r0, [r1, #4]
 	add r0, sp, #0
@@ -55,7 +55,7 @@ _0234E8E0:
 	cmp r0, #0
 	bne _0234E8E0
 	ldr r0, _0234E908 ; =ov02_0235AB90
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0234E908: .word ov02_0235AB90

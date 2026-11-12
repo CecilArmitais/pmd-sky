@@ -80,7 +80,7 @@ _02338A20:
 	bl Dwci_ClearVram
 	ldr r0, _02338A9C ; =ov02_0235AA6C
 	ldr r0, [r0, #4]
-	bl Dwci_HeaplInit
+	bl DWCi_HEAPlInit
 	bl Dwci_ItrlIntr
 	bl Dwci_TsklInit
 	bl Dwci_ArclInit
@@ -88,11 +88,11 @@ _02338A20:
 	bl Dwci_EfflInit
 	mov r0, #0x700
 	mov r1, #0x20
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	str r0, [sp]
 	bl DWC_BM_Init
 	add r0, sp, #0
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02338A94: .word 0x04000208
@@ -244,9 +244,9 @@ Main_InitGraph: ; 0x02338AA0
 	bic r0, r0, #0x8000
 	strh r0, [r1]
 	bl Dwci_FntlInit
-	bl Dwci_ObjlInit
+	bl DWCi_OBJlInit
 	bl Dwci_OvrlInit
-	bl Dwci_CelllInit
+	bl DWCi_CELLlInit
 	bl GX_DispOn
 	ldr r2, _02338D0C ; =0x04001000
 	mov r0, #1
@@ -275,13 +275,13 @@ Main_ProcEnd: ; 0x02338D18
 	bl Dwci_IptlEnd
 	bl Dwci_ItrlEnd
 	bl Dwci_SndlEnd
-	bl Dwci_CelllEnd
-	bl Dwci_ObjlEnd
+	bl DWCi_CELLlEnd
+	bl DWCi_OBJlEnd
 	bl Dwci_FntlEnd
 	bl Dwci_EfflEnd
 	bl Dwci_ArclEnd
 	bl Dwci_TsklEnd
-	bl Dwci_HeaplEnd
+	bl DWCi_HEAPlEnd
 	bl Dwci_RepairVram
 	ldmia sp!, {r3, pc}
 	.align 2, 0

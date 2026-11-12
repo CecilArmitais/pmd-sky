@@ -9,7 +9,7 @@ Dwci_SteplBegin: ; 0x02348174
 	str r0, [sp]
 	mov r0, #0x1c
 	mov r1, #4
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	ldr r1, [sp]
 	ldr r4, _0234825C ; =ov02_0235AB50
 	add r3, r1, r1, lsl #2
@@ -34,20 +34,20 @@ _023481BC:
 	ldr r0, [r4, #4]
 	mov r2, fp
 	ldr r0, [r0, r8, lsl #2]
-	bl Dwci_CelllSetPriority
+	bl DWCi_CELLlSetPriority
 	ldr r0, [r4, #4]
 	add r3, r5, r8, lsl #2
 	ldrh r3, [r3, #2]
 	ldr r0, [r0, r8, lsl #2]
 	mov r1, r7
 	mov r2, r6
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	ldr r0, [r4, #4]
 	ldrb r3, [sl], #1
 	ldr r0, [r0, r8, lsl #2]
 	mov r1, r7
 	mov r2, #0
-	bl Dwci_CelllSetPalette
+	bl DWCi_CELLlSetPalette
 	add r8, r8, #1
 	cmp r8, #5
 	blt _023481BC
@@ -83,7 +83,7 @@ Step_TaskBegin0: ; 0x02348270
 	ldr r0, [r0]
 	add r3, sp, #0
 	mov r1, #0
-	bl Dwci_CelllGetPosition
+	bl DWCi_CELLlGetPosition
 	ldr r0, [sp, #4]
 	add r0, r0, #8
 	str r0, [sp, #4]
@@ -103,7 +103,7 @@ _023482C4:
 	ldr r0, [r1, r7, lsl #2]
 	ldr r2, [sp, #4]
 	mov r1, r6
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	add r7, r7, #1
 	cmp r7, #5
 	blt _023482C4
@@ -123,7 +123,7 @@ _0234830C:
 	ldr r0, [r1, r8, lsl #2]
 	ldr r2, [sp, #4]
 	mov r1, r7
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	add r8, r8, #1
 	cmp r8, #5
 	blt _0234830C
@@ -149,7 +149,7 @@ Step_TaskBegin1: ; 0x02348354
 	ldr r0, [r0, #4]
 	add r3, sp, #0
 	mov r1, #0
-	bl Dwci_CelllGetPosition
+	bl DWCi_CELLlGetPosition
 	ldr r0, [sp, #4]
 	add r0, r0, #8
 	str r0, [sp, #4]
@@ -169,7 +169,7 @@ _023483A8:
 	ldr r0, [r1, r7, lsl #2]
 	ldr r2, [sp, #4]
 	mov r1, r6
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	add r7, r7, #1
 	cmp r7, #5
 	blt _023483A8
@@ -189,7 +189,7 @@ _023483F0:
 	ldr r0, [r1, r8, lsl #2]
 	ldr r2, [sp, #4]
 	mov r1, r7
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	add r8, r8, #1
 	cmp r8, #5
 	blt _023483F0
@@ -215,7 +215,7 @@ Step_TaskBegin2: ; 0x02348438
 	ldr r0, [r0, #8]
 	add r3, sp, #0
 	mov r1, #0
-	bl Dwci_CelllGetPosition
+	bl DWCi_CELLlGetPosition
 	ldr r0, [sp, #4]
 	add r0, r0, #8
 	str r0, [sp, #4]
@@ -235,7 +235,7 @@ _0234848C:
 	ldr r0, [r1, r7, lsl #2]
 	ldr r2, [sp, #4]
 	mov r1, r6
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	add r7, r7, #1
 	cmp r7, #5
 	blt _0234848C
@@ -255,7 +255,7 @@ _023484D4:
 	ldr r0, [r1, r8, lsl #2]
 	ldr r2, [sp, #4]
 	mov r1, r7
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	add r8, r8, #1
 	cmp r8, #5
 	blt _023484D4
@@ -281,7 +281,7 @@ Step_TaskBegin3: ; 0x0234851C
 	ldr r0, [r0, #0xc]
 	add r3, sp, #0
 	mov r1, #0
-	bl Dwci_CelllGetPosition
+	bl DWCi_CELLlGetPosition
 	ldr r0, [sp, #4]
 	add r0, r0, #8
 	str r0, [sp, #4]
@@ -301,7 +301,7 @@ _02348570:
 	ldr r0, [r1, r7, lsl #2]
 	ldr r2, [sp, #4]
 	mov r1, r6
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	add r7, r7, #1
 	cmp r7, #5
 	blt _02348570
@@ -321,7 +321,7 @@ _023485B8:
 	ldr r0, [r1, r8, lsl #2]
 	ldr r2, [sp, #4]
 	mov r1, r7
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	add r8, r8, #1
 	cmp r8, #5
 	blt _023485B8
@@ -347,7 +347,7 @@ Step_TaskBegin4: ; 0x02348600
 	ldr r0, [r0, #0x10]
 	add r3, sp, #0
 	mov r1, #0
-	bl Dwci_CelllGetPosition
+	bl DWCi_CELLlGetPosition
 	ldr r0, [sp, #4]
 	add r2, r0, #8
 	str r2, [sp, #4]
@@ -361,7 +361,7 @@ _02348644:
 	ldr r0, [r0, #4]
 	mov r3, #0x21
 	ldr r0, [r0, #0x10]
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 _02348664:
@@ -372,7 +372,7 @@ _02348664:
 	ldr r0, [r0, #0x10]
 	sub r1, r2, #0xb1
 	mov r3, #0x21
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	ldr r1, _0234869C ; =Step_TaskBegin5
 	mov r0, r4
 	bl Dwci_TsklChangeFunc
@@ -438,7 +438,7 @@ _0234873C:
 	ldr r0, [r4, #4]
 	mov r1, r7
 	ldr r0, [r0, r8, lsl #2]
-	bl Dwci_CelllGetObj
+	bl DWCi_CELLlGetObj
 	mov r2, r0
 	ldrb r1, [sb], #2
 	mov r0, fp
@@ -447,7 +447,7 @@ _0234873C:
 	mov r1, r6
 	ldr r0, [r0, r8, lsl #2]
 	mov r2, #0
-	bl Dwci_CelllSetPriority
+	bl DWCi_CELLlSetPriority
 	ldr r0, [r4, #4]
 	mov r1, r8, lsl #2
 	add r3, r5, r8, lsl #2
@@ -455,13 +455,13 @@ _0234873C:
 	ldrh r3, [r3, #2]
 	ldr r0, [r0, r8, lsl #2]
 	mov r1, r6
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	ldr r0, [r4, #4]
 	ldrb r3, [sl], #2
 	ldr r0, [r0, r8, lsl #2]
 	mov r1, r6
 	mov r2, #0
-	bl Dwci_CelllSetPalette
+	bl DWCi_CELLlSetPalette
 	add r8, r8, #2
 	cmp r8, #5
 	blt _0234873C
@@ -499,7 +499,7 @@ Step_TaskEnd0: ; 0x023487F0
 	ldr r0, [r0, #0x10]
 	add r3, sp, #0
 	mov r1, #0
-	bl Dwci_CelllGetPosition
+	bl DWCi_CELLlGetPosition
 	ldr r0, [sp, #4]
 	mov r3, #0x21
 	sub r2, r0, #8
@@ -510,7 +510,7 @@ Step_TaskEnd0: ; 0x023487F0
 	mvn r1, #0
 	ldr r0, [r0, #4]
 	ldr r0, [r0, #0x10]
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 _0234884C:
@@ -520,7 +520,7 @@ _0234884C:
 	str r2, [sp, #4]
 	ldr r0, [r0, #0x10]
 	sub r1, r2, #0x99
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	ldr r1, _02348880 ; =Step_TaskEnd1
 	mov r0, r4
 	bl Dwci_TsklChangeFunc
@@ -542,7 +542,7 @@ Step_TaskEnd1: ; 0x02348884
 	ldr r0, [r0, #0xc]
 	add r3, sp, #0
 	mov r1, #0
-	bl Dwci_CelllGetPosition
+	bl DWCi_CELLlGetPosition
 	ldr r0, [sp, #4]
 	sub r0, r0, #8
 	str r0, [sp, #4]
@@ -559,7 +559,7 @@ _023488D0:
 	ldr r0, [r1, r7, lsl #2]
 	ldr r2, [sp, #4]
 	mov r1, r6
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	add r7, r7, #1
 	cmp r7, #5
 	blt _023488D0
@@ -579,7 +579,7 @@ _02348918:
 	ldr r0, [r1, r8, lsl #2]
 	ldr r2, [sp, #4]
 	mov r1, r7
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	add r8, r8, #1
 	cmp r8, #5
 	blt _02348918
@@ -605,7 +605,7 @@ Step_TaskEnd2: ; 0x02348960
 	ldr r0, [r0, #8]
 	add r3, sp, #0
 	mov r1, #0
-	bl Dwci_CelllGetPosition
+	bl DWCi_CELLlGetPosition
 	ldr r0, [sp, #4]
 	sub r0, r0, #8
 	str r0, [sp, #4]
@@ -622,7 +622,7 @@ _023489AC:
 	ldr r0, [r1, r7, lsl #2]
 	ldr r2, [sp, #4]
 	mov r1, r6
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	add r7, r7, #1
 	cmp r7, #5
 	blt _023489AC
@@ -642,7 +642,7 @@ _023489F4:
 	ldr r0, [r1, r8, lsl #2]
 	ldr r2, [sp, #4]
 	mov r1, r7
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	add r8, r8, #1
 	cmp r8, #5
 	blt _023489F4
@@ -668,7 +668,7 @@ Step_TaskEnd3: ; 0x02348A3C
 	ldr r0, [r0, #4]
 	add r3, sp, #0
 	mov r1, #0
-	bl Dwci_CelllGetPosition
+	bl DWCi_CELLlGetPosition
 	ldr r0, [sp, #4]
 	sub r0, r0, #8
 	str r0, [sp, #4]
@@ -685,7 +685,7 @@ _02348A88:
 	ldr r0, [r1, r7, lsl #2]
 	ldr r2, [sp, #4]
 	mov r1, r6
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	add r7, r7, #1
 	cmp r7, #5
 	blt _02348A88
@@ -705,7 +705,7 @@ _02348AD0:
 	ldr r0, [r1, r8, lsl #2]
 	ldr r2, [sp, #4]
 	mov r1, r7
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	add r8, r8, #1
 	cmp r8, #5
 	blt _02348AD0
@@ -731,7 +731,7 @@ Step_TaskEnd4: ; 0x02348B18
 	ldr r0, [r0]
 	add r3, sp, #0
 	mov r1, #0
-	bl Dwci_CelllGetPosition
+	bl DWCi_CELLlGetPosition
 	ldr r0, [sp, #4]
 	ldr r7, _02348BE4 ; =ov02_02352DE6
 	sub r0, r0, #8
@@ -746,7 +746,7 @@ _02348B5C:
 	ldr r0, [r1, r4, lsl #2]
 	ldr r2, [sp, #4]
 	mov r1, r8
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	add r4, r4, #1
 	cmp r4, #5
 	blt _02348B5C
@@ -766,12 +766,12 @@ _02348B5C:
 _02348BB8:
 	ldr r0, [r4, #4]
 	ldr r0, [r0, r5, lsl #2]
-	bl Dwci_CelllDelete
+	bl DWCi_CELLlDelete
 	add r5, r5, #1
 	cmp r5, #5
 	blt _02348BB8
 	ldr r0, _02348BEC ; =ov02_0235AB54
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0

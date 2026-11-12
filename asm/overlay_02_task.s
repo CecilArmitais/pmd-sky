@@ -8,7 +8,7 @@ Dwci_TsklInit: ; 0x0234F88C
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov r0, #0x80
 	mov r1, #4
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	mov r8, #0
 	ldr r4, _0234F998 ; =ov02_0235ABE8
 	ldr sb, _0234F99C ; =ov02_02352F3C
@@ -26,7 +26,7 @@ _0234F8C0:
 	str r2, [r0, #0x34]
 	ldrb r2, [sb]
 	mul r0, r2, fp
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	ldr r1, [r4]
 	mov r2, #0x14
 	add r1, r1, r8, lsl #6
@@ -95,7 +95,7 @@ _0234F9AC:
 	cmp r5, #2
 	blt _0234F9AC
 	ldr r0, _0234F9E4 ; =ov02_0235ABE8
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0234F9E0: .word ov02_0235ABE8
@@ -242,7 +242,7 @@ Task_DeleteTcb: ; 0x0234FB6C
 	cmp r1, #0
 	beq _0234FB8C
 	add r0, r4, #0xc
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 _0234FB8C:
 	mov r0, r4
 	bl Dwci_LstlErase
@@ -1872,8 +1872,8 @@ ov02_023535CC:
 ov02_023535DC:
 	.byte 0x6D, 0x73, 0x67, 0x2F, 0x6A, 0x61, 0x70, 0x2E, 0x62, 0x6D, 0x67, 0x2E
 	.byte 0x6C, 0x00, 0x00, 0x00
-	.global ov02_023535EC
-ov02_023535EC:
+	.global MSG_FILE
+MSG_FILE:
 	.word ov02_023535DC
 	.word ov02_0235358C
 	.word ov02_023535BC

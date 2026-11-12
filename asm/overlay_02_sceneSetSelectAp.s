@@ -8,7 +8,7 @@ Dwci_SceneSetSelectAp: ; 0x02343DB0
 	stmdb sp!, {r3, lr}
 	mov r0, #0x20
 	mov r1, #4
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	ldr r1, _02343E08 ; =ov02_0235AB0C
 	mov r2, #0
 	str r0, [r1, #4]
@@ -139,13 +139,13 @@ _02343F40:
 	ldrh r3, [r3, #2]
 	ldr r0, [r0, #0x10]
 	mov r1, r7
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	ldr r0, [r4, #4]
 	mov r1, r7
 	add r0, r0, sl, lsl #2
 	ldr r0, [r0, #0x10]
 	mov r2, #3
-	bl Dwci_CelllSetPriority
+	bl DWCi_CELLlSetPriority
 _02343FB4:
 	ldrb r1, [r5, sb]
 	mov r0, #0
@@ -162,13 +162,13 @@ _02343FB4:
 	ldrh r3, [r3, #2]
 	ldr r0, [r0, #4]
 	mov r1, r7
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	ldr r0, [r4, #4]
 	mov r1, r7
 	add r0, r0, sl, lsl #2
 	ldr r0, [r0, #4]
 	mov r2, #3
-	bl Dwci_CelllSetPriority
+	bl DWCi_CELLlSetPriority
 	add sl, sl, #1
 	cmp sl, #3
 	blt _02343F40
@@ -506,7 +506,7 @@ _02344430:
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	beq _02344448
-	bl Dwci_CelllDelete
+	bl DWCi_CELLlDelete
 _02344448:
 	add r5, r5, #1
 	cmp r5, #3
@@ -519,12 +519,12 @@ _0234445C:
 	ldr r0, [r0, #0x10]
 	cmp r0, #0
 	beq _02344474
-	bl Dwci_CelllDelete
+	bl DWCi_CELLlDelete
 _02344474:
 	add r5, r5, #1
 	cmp r5, #3
 	blo _0234445C
-	bl Dwci_FocuslDelete
+	bl DWCi_FOCUSlDelete
 	bl DWCi_COMMENTlDelete
 	ldr r0, _02344570 ; =ov02_0235AB0C
 	ldr r0, [r0, #4]
@@ -588,7 +588,7 @@ _02344550:
 	bl Dwci_ChangeScene
 _02344564:
 	ldr r0, _0234458C ; =ov02_0235AB10
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _02344570: .word ov02_0235AB0C
@@ -617,7 +617,7 @@ SceneSetSelectAp_DispFocus: ; 0x02344590
 	ldrh r1, [r1, ip]
 	ldrh r2, [r2, ip]
 	ldrh r3, [r3, ip]
-	bl Dwci_FocuslDisp4
+	bl DWCi_FOCUSlDisp4
 	ldmia sp!, {r3, pc}
 _023445D0:
 	ldr r1, _023445FC ; =ov02_02352C4E
@@ -628,7 +628,7 @@ _023445D0:
 	ldrh r2, [r2, r3]
 	ldrh r3, [r0, r3]
 	mov r0, #0
-	bl Dwci_FocuslDisp
+	bl DWCi_FOCUSlDisp
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023445F8: .word ov02_0235AB0C
@@ -787,7 +787,7 @@ SceneSetSelectAp_DispPushClear: ; 0x02344800
 	sub r4, r2, #4
 	add r0, r0, r4, lsl #2
 	ldr r0, [r0, #0x10]
-	bl Dwci_CelllGetObj
+	bl DWCi_CELLlGetObj
 	mov r2, r0
 	mov r0, #0
 	mov r1, #0x32
@@ -803,14 +803,14 @@ SceneSetSelectAp_DispPushClear: ; 0x02344800
 	ldrh r3, [r0, r3]
 	ldr r0, [ip, #0x10]
 	mvn r1, #0
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	ldr r0, _02344884 ; =ov02_0235AB0C
 	mvn r1, #0
 	ldr r0, [r0, #4]
 	mov r2, #3
 	add r0, r0, r4, lsl #2
 	ldr r0, [r0, #0x10]
-	bl Dwci_CelllSetPriority
+	bl DWCi_CELLlSetPriority
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02344884: .word ov02_0235AB0C
@@ -838,7 +838,7 @@ SceneSetSelectAp_ProcErase: ; 0x02344890
 	ldr r0, [r0, #4]
 	add r0, r0, r4, lsl #2
 	ldr r0, [r0, #4]
-	bl Dwci_CelllGetObj
+	bl DWCi_CELLlGetObj
 	mov r2, r0
 	mov r0, #0
 	mov r1, #0x56
@@ -853,19 +853,19 @@ SceneSetSelectAp_ProcErase: ; 0x02344890
 	ldr r3, _023449F4 ; =ov02_02352C00
 	ldrh r2, [r2, ip]
 	ldrh r3, [r3, ip]
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	ldr r0, _023449EC ; =ov02_0235AB0C
 	mvn r1, #0
 	ldr r0, [r0, #4]
 	mov r2, #3
 	add r0, r0, r4, lsl #2
 	ldr r0, [r0, #4]
-	bl Dwci_CelllSetPriority
+	bl DWCi_CELLlSetPriority
 	ldr r0, _023449EC ; =ov02_0235AB0C
 	ldr r0, [r0, #4]
 	add r0, r0, r4, lsl #2
 	ldr r0, [r0, #0x10]
-	bl Dwci_CelllDelete
+	bl DWCi_CELLlDelete
 	mov r1, #0
 	ldr r0, _023449EC ; =ov02_0235AB0C
 	ldr r0, [r0, #4]
@@ -880,7 +880,7 @@ _02344960:
 	ldr r0, [r0, #4]
 	add r0, r0, r4, lsl #2
 	ldr r0, [r0, #0x10]
-	bl Dwci_CelllGetObj
+	bl DWCi_CELLlGetObj
 	mov r2, r0
 	mov r0, #0
 	mov r1, #0x11
@@ -896,14 +896,14 @@ _02344960:
 	ldrh r3, [r3, ip]
 	ldr r0, [r0, #0x10]
 	mvn r1, #0
-	bl Dwci_CelllSetPosition
+	bl DWCi_CELLlSetPosition
 	ldr r0, _023449EC ; =ov02_0235AB0C
 	mvn r1, #0
 	ldr r0, [r0, #4]
 	mov r2, #3
 	add r0, r0, r4, lsl #2
 	ldr r0, [r0, #0x10]
-	bl Dwci_CelllSetPriority
+	bl DWCi_CELLlSetPriority
 _023449DC:
 	bl Dwci_WinlEnd
 	ldr r0, _023449F8 ; =SceneSetSelectAp_ProcErase1
@@ -979,7 +979,7 @@ SceneSetSelectAp_DispPush: ; 0x02344A20
 	ldr r0, [r0, #4]
 	mvn r1, #0
 	mov r2, #0
-	bl Dwci_CelllSetPalette
+	bl DWCi_CELLlSetPalette
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0

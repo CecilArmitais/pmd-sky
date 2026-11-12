@@ -8,7 +8,7 @@ Dwci_SndlInit: ; 0x02348024
 	stmdb sp!, {r3, lr}
 	mov r0, #0xa0
 	mov r1, #4
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	ldr r2, _023480A8 ; =ov02_0235AB4C
 	add r1, sp, #0
 	str r0, [r2]
@@ -53,7 +53,7 @@ Dwci_SndlEnd: ; 0x023480B4
 	ldr r1, [r1, #0x9c]
 	bl Dwci_TsklDelete
 	ldr r0, _023480DC ; =ov02_0235AB4C
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023480D8: .word ov02_0235AB4C

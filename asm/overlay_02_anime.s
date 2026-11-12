@@ -9,7 +9,7 @@ DWCi_ANIMElInitEx: ; 0x023343DC
 	mov r4, r0
 	mov r0, #0xc
 	mov r1, #4
-	bl Dwci_HeaplAllocEx
+	bl DWCi_HEAPlAllocEx
 	ldr r2, _0233449C ; =MemAni
 	mov r1, #0x47
 	str r0, [r2]
@@ -71,9 +71,9 @@ DWCi_ANIMElEnd: ; 0x023344AC
 	ldr r0, _023344E0 ; =MemAni
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	bl Dwci_ObjlDelete
+	bl DWCi_OBJlDelete
 	ldr r0, _023344E4 ; =MemAni
-	bl Dwci_HeaplFree
+	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023344E0: .word MemAni

@@ -420,6 +420,7 @@
 .public FX_DivS32
 .public FX_Init
 .public FX_ModS32
+.public Focus_CELL_IDX
 .public G2S_GetBG0ScrPtr
 .public G2_GetBG0CharPtr
 .public G2_GetBG0ScrPtr
@@ -478,6 +479,7 @@
 .public GXx_SetMasterBrightness_
 .public GetCharName
 .public Headline_TaskLoad
+.public Heap_Heap
 .public InitScrollBar
 .public InputWinButton
 .public Input_ReadKey
@@ -1188,7 +1190,6 @@
 .public ov02_023524F0
 .public ov02_023524F2
 .public ov02_0235250C
-.public ov02_02352514
 .public ov02_02352528
 .public ov02_0235252C
 .public ov02_02352530
@@ -1605,7 +1606,6 @@
 .public ov02_0235AB78
 .public ov02_0235AB80
 .public ov02_0235AB84
-.public ov02_0235AB88
 .public ov02_0235AB8C
 .public ov02_0235AB90
 .public ov02_0235AB94

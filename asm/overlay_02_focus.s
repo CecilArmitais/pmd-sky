@@ -36,7 +36,7 @@ DWCi_FOCUSlDisp: ; 0x02334FF0
 	str r2, [sp, #4]
 	mov fp, r3
 	bl DWCi_FOCUSlDelete
-	ldr r0, _023350A4 ; =ov02_02352514
+	ldr r0, _023350A4 ; =Focus_CELL_IDX
 	mov sb, #0
 	add sl, r0, r4, lsl #1
 	mov r7, #1
@@ -76,7 +76,7 @@ _0233502C:
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_023350A4: .word ov02_02352514
+_023350A4: .word Focus_CELL_IDX
 _023350A8: .word MemFocus
 	arm_func_end DWCi_FOCUSlDisp
 

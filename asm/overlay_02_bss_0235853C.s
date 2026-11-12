@@ -341,8 +341,8 @@ ov02_0235AB80:
 	.global ov02_0235AB84
 ov02_0235AB84:
 	.space 0x4
-	.global ov02_0235AB88
-ov02_0235AB88:
+	.global Heap_Heap
+Heap_Heap:
 	.space 0x4
 	.global ov02_0235AB8C
 ov02_0235AB8C:

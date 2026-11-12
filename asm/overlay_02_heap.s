@@ -14,28 +14,28 @@ DWCi_HEAPlInit: ; 0x0234E704
 	mov r1, #0x40000
 	mov r2, #0
 	bl NNS_FndCreateExpHeapEx
-	ldr r1, _0234E740 ; =ov02_0235AB88
+	ldr r1, _0234E740 ; =Heap_Heap
 	cmp r0, #0
 	str r0, [r1]
 	ldmneia sp!, {r4, pc}
 	bl OS_Terminate
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_0234E740: .word ov02_0235AB88
+_0234E740: .word Heap_Heap
 	arm_func_end DWCi_HEAPlInit
 
 	arm_func_start DWCi_HEAPlEnd
 DWCi_HEAPlEnd: ; 0x0234E744
 	stmdb sp!, {r3, lr}
-	ldr r0, _0234E764 ; =ov02_0235AB88
+	ldr r0, _0234E764 ; =Heap_Heap
 	ldr r0, [r0]
 	bl NNS_FndDestroyExpHeap
-	ldr r0, _0234E764 ; =ov02_0235AB88
+	ldr r0, _0234E764 ; =Heap_Heap
 	mov r1, #0
 	str r1, [r0]
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_0234E764: .word ov02_0235AB88
+_0234E764: .word Heap_Heap
 	arm_func_end DWCi_HEAPlEnd
 
 	arm_func_start DWCi_HEAPlAlloc
@@ -45,7 +45,7 @@ DWCi_HEAPlAlloc: ; 0x0234E768
 	mov r0, #1
 	mov r4, r1
 	bl OS_DisableIrqMask
-	ldr r1, _0234E7B0 ; =ov02_0235AB88
+	ldr r1, _0234E7B0 ; =Heap_Heap
 	mov r5, r0
 	ldr r0, [r1]
 	mov r1, r6
@@ -60,7 +60,7 @@ _0234E7A0:
 	mov r0, r4
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
-_0234E7B0: .word ov02_0235AB88
+_0234E7B0: .word Heap_Heap
 	arm_func_end DWCi_HEAPlAlloc
 
 	arm_func_start DWCi_HEAPlAllocEx
@@ -86,7 +86,7 @@ DWCi_HEAPlFree_: ; 0x0234E7D8
 	mov r4, r0
 	cmp r1, #0
 	ldmeqia sp!, {r3, r4, r5, pc}
-	ldr r0, _0234E818 ; =ov02_0235AB88
+	ldr r0, _0234E818 ; =Heap_Heap
 	ldr r0, [r0]
 	bl NNS_FndFreeToExpHeap
 	mov r0, r4
@@ -95,7 +95,7 @@ DWCi_HEAPlFree_: ; 0x0234E7D8
 	str r0, [r5]
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_0234E818: .word ov02_0235AB88
+_0234E818: .word Heap_Heap
 	arm_func_end DWCi_HEAPlFree_
 
 	arm_func_start DWCi_HEAPlFree2
@@ -107,7 +107,7 @@ DWCi_HEAPlFree2: ; 0x0234E81C
 	mov r4, r0
 	cmp r5, #0
 	ldmeqia sp!, {r3, r4, r5, pc}
-	ldr r0, _0234E854 ; =ov02_0235AB88
+	ldr r0, _0234E854 ; =Heap_Heap
 	mov r1, r5
 	ldr r0, [r0]
 	bl NNS_FndFreeToExpHeap
@@ -115,5 +115,5 @@ DWCi_HEAPlFree2: ; 0x0234E81C
 	bl OS_EnableIrqMask
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_0234E854: .word ov02_0235AB88
+_0234E854: .word Heap_Heap
 	arm_func_end DWCi_HEAPlFree2

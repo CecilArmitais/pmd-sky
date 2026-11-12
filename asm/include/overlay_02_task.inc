@@ -484,6 +484,7 @@
 .public GXx_SetMasterBrightness_
 .public GetCharName
 .public Headline_TaskLoad
+.public Heap_Heap
 .public InitScrollBar
 .public InputWinButton
 .public Input_ReadKey
@@ -1227,7 +1228,6 @@
 .public ov02_0235AB78
 .public ov02_0235AB80
 .public ov02_0235AB84
-.public ov02_0235AB88
 .public ov02_0235AB8C
 .public ov02_0235AB90
 .public ov02_0235AB94

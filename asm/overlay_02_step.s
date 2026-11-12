@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SteplBegin
-Dwci_SteplBegin: ; 0x02348174
+	arm_func_start DWCi_STEPlBegin
+DWCi_STEPlBegin: ; 0x02348174
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	str r0, [sp]
 	mov r0, #0x1c
@@ -13,11 +13,11 @@ Dwci_SteplBegin: ; 0x02348174
 	ldr r1, [sp]
 	ldr r4, _0234825C ; =ov02_0235AB50
 	add r3, r1, r1, lsl #2
-	ldr r2, _02348260 ; =ov02_02352DC8
-	ldr r1, _02348264 ; =ov02_02352DD7
+	ldr r2, _02348260 ; =Step_CELL_IDX
+	ldr r1, _02348264 ; =PL_CELL
 	mov r8, #0
 	mvn r7, #0
-	ldr r5, _02348268 ; =ov02_02352DE6
+	ldr r5, _02348268 ; =C_POS
 	str r0, [r4, #4]
 	add sb, r2, r3
 	add sl, r1, r3
@@ -52,7 +52,7 @@ _023481BC:
 	cmp r8, #5
 	blt _023481BC
 	mov r0, #0
-	ldr r1, _0234826C ; =Step_TaskBegin0
+	ldr r1, _0234826C ; =taskBegin0
 	mov r2, r0
 	mov r3, #0x78
 	bl Dwci_TsklForm
@@ -60,20 +60,20 @@ _023481BC:
 	ldr r1, [r1, #4]
 	str r0, [r1, #0x14]
 	ldr r0, [sp]
-	bl Dwci_SteplChangeScr
+	bl DWCi_STEPlChangeScr
 	mov r0, #0xd
 	bl Dwci_SndlPlay
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
 _0234825C: .word ov02_0235AB50
-_02348260: .word ov02_02352DC8
-_02348264: .word ov02_02352DD7
-_02348268: .word ov02_02352DE6
-_0234826C: .word Step_TaskBegin0
-	arm_func_end Dwci_SteplBegin
+_02348260: .word Step_CELL_IDX
+_02348264: .word PL_CELL
+_02348268: .word C_POS
+_0234826C: .word taskBegin0
+	arm_func_end DWCi_STEPlBegin
 
-	arm_func_start Step_TaskBegin0
-Step_TaskBegin0: ; 0x02348270
+	arm_func_start taskBegin0
+taskBegin0: ; 0x02348270
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
 	ldr r1, _02348348 ; =ov02_0235AB50
@@ -92,7 +92,7 @@ Step_TaskBegin0: ; 0x02348270
 	cmp r0, #0x100
 	ble _023482F4
 _023482B4:
-	ldr r5, _0234834C ; =ov02_02352DE6
+	ldr r5, _0234834C ; =C_POS
 	ldr r4, _02348348 ; =ov02_0235AB50
 	mov r7, #0
 	mvn r6, #0
@@ -111,7 +111,7 @@ _023482C4:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 _023482F4:
 	mov r0, #0x20
-	ldr r6, _0234834C ; =ov02_02352DE6
+	ldr r6, _0234834C ; =C_POS
 	ldr r5, _02348348 ; =ov02_0235AB50
 	str r0, [sp, #4]
 	mov r8, #0
@@ -127,19 +127,19 @@ _0234830C:
 	add r8, r8, #1
 	cmp r8, #5
 	blt _0234830C
-	ldr r1, _02348350 ; =Step_TaskBegin1
+	ldr r1, _02348350 ; =taskBegin1
 	mov r0, r4
 	bl Dwci_TsklChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _02348348: .word ov02_0235AB50
-_0234834C: .word ov02_02352DE6
-_02348350: .word Step_TaskBegin1
-	arm_func_end Step_TaskBegin0
+_0234834C: .word C_POS
+_02348350: .word taskBegin1
+	arm_func_end taskBegin0
 
-	arm_func_start Step_TaskBegin1
-Step_TaskBegin1: ; 0x02348354
+	arm_func_start taskBegin1
+taskBegin1: ; 0x02348354
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
 	ldr r1, _0234842C ; =ov02_0235AB50
@@ -158,7 +158,7 @@ Step_TaskBegin1: ; 0x02348354
 	cmp r0, #0x100
 	ble _023483D8
 _02348398:
-	ldr r5, _02348430 ; =ov02_02352DE6
+	ldr r5, _02348430 ; =C_POS
 	ldr r4, _0234842C ; =ov02_0235AB50
 	mov r7, #1
 	mvn r6, #0
@@ -177,7 +177,7 @@ _023483A8:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 _023483D8:
 	mov r0, #0x50
-	ldr r6, _02348430 ; =ov02_02352DE6
+	ldr r6, _02348430 ; =C_POS
 	ldr r5, _0234842C ; =ov02_0235AB50
 	str r0, [sp, #4]
 	mov r8, #1
@@ -193,19 +193,19 @@ _023483F0:
 	add r8, r8, #1
 	cmp r8, #5
 	blt _023483F0
-	ldr r1, _02348434 ; =Step_TaskBegin2
+	ldr r1, _02348434 ; =taskBegin2
 	mov r0, r4
 	bl Dwci_TsklChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _0234842C: .word ov02_0235AB50
-_02348430: .word ov02_02352DE6
-_02348434: .word Step_TaskBegin2
-	arm_func_end Step_TaskBegin1
+_02348430: .word C_POS
+_02348434: .word taskBegin2
+	arm_func_end taskBegin1
 
-	arm_func_start Step_TaskBegin2
-Step_TaskBegin2: ; 0x02348438
+	arm_func_start taskBegin2
+taskBegin2: ; 0x02348438
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
 	ldr r1, _02348510 ; =ov02_0235AB50
@@ -224,7 +224,7 @@ Step_TaskBegin2: ; 0x02348438
 	cmp r0, #0x100
 	ble _023484BC
 _0234847C:
-	ldr r5, _02348514 ; =ov02_02352DE6
+	ldr r5, _02348514 ; =C_POS
 	ldr r4, _02348510 ; =ov02_0235AB50
 	mov r7, #2
 	mvn r6, #0
@@ -243,7 +243,7 @@ _0234848C:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 _023484BC:
 	mov r0, #0x68
-	ldr r6, _02348514 ; =ov02_02352DE6
+	ldr r6, _02348514 ; =C_POS
 	ldr r5, _02348510 ; =ov02_0235AB50
 	str r0, [sp, #4]
 	mov r8, #2
@@ -259,19 +259,19 @@ _023484D4:
 	add r8, r8, #1
 	cmp r8, #5
 	blt _023484D4
-	ldr r1, _02348518 ; =Step_TaskBegin3
+	ldr r1, _02348518 ; =taskBegin3
 	mov r0, r4
 	bl Dwci_TsklChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _02348510: .word ov02_0235AB50
-_02348514: .word ov02_02352DE6
-_02348518: .word Step_TaskBegin3
-	arm_func_end Step_TaskBegin2
+_02348514: .word C_POS
+_02348518: .word taskBegin3
+	arm_func_end taskBegin2
 
-	arm_func_start Step_TaskBegin3
-Step_TaskBegin3: ; 0x0234851C
+	arm_func_start taskBegin3
+taskBegin3: ; 0x0234851C
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
 	ldr r1, _023485F4 ; =ov02_0235AB50
@@ -290,7 +290,7 @@ Step_TaskBegin3: ; 0x0234851C
 	cmp r0, #0x100
 	ble _023485A0
 _02348560:
-	ldr r5, _023485F8 ; =ov02_02352DE6
+	ldr r5, _023485F8 ; =C_POS
 	ldr r4, _023485F4 ; =ov02_0235AB50
 	mov r7, #3
 	mvn r6, #0
@@ -309,7 +309,7 @@ _02348570:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 _023485A0:
 	mov r0, #0x98
-	ldr r6, _023485F8 ; =ov02_02352DE6
+	ldr r6, _023485F8 ; =C_POS
 	ldr r5, _023485F4 ; =ov02_0235AB50
 	str r0, [sp, #4]
 	mov r8, #3
@@ -325,19 +325,19 @@ _023485B8:
 	add r8, r8, #1
 	cmp r8, #5
 	blt _023485B8
-	ldr r1, _023485FC ; =Step_TaskBegin4
+	ldr r1, _023485FC ; =taskBegin4
 	mov r0, r4
 	bl Dwci_TsklChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _023485F4: .word ov02_0235AB50
-_023485F8: .word ov02_02352DE6
-_023485FC: .word Step_TaskBegin4
-	arm_func_end Step_TaskBegin3
+_023485F8: .word C_POS
+_023485FC: .word taskBegin4
+	arm_func_end taskBegin3
 
-	arm_func_start Step_TaskBegin4
-Step_TaskBegin4: ; 0x02348600
+	arm_func_start taskBegin4
+taskBegin4: ; 0x02348600
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #8
 	ldr r1, _02348698 ; =ov02_0235AB50
@@ -373,18 +373,18 @@ _02348664:
 	sub r1, r2, #0xb1
 	mov r3, #0x21
 	bl DWCi_CELLlSetPosition
-	ldr r1, _0234869C ; =Step_TaskBegin5
+	ldr r1, _0234869C ; =taskBegin5
 	mov r0, r4
 	bl Dwci_TsklChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02348698: .word ov02_0235AB50
-_0234869C: .word Step_TaskBegin5
-	arm_func_end Step_TaskBegin4
+_0234869C: .word taskBegin5
+	arm_func_end taskBegin4
 
-	arm_func_start Step_TaskBegin5
-Step_TaskBegin5: ; 0x023486A0
+	arm_func_start taskBegin5
+taskBegin5: ; 0x023486A0
 	stmdb sp!, {r3, lr}
 	mov r1, r0
 	mov r0, #0
@@ -396,10 +396,10 @@ Step_TaskBegin5: ; 0x023486A0
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023486C4: .word ov02_0235AB50
-	arm_func_end Step_TaskBegin5
+	arm_func_end taskBegin5
 
-	arm_func_start Dwci_SteplEnd
-Dwci_SteplEnd: ; 0x023486C8
+	arm_func_start DWCi_STEPlEnd
+DWCi_STEPlEnd: ; 0x023486C8
 	stmdb sp!, {r3, lr}
 	ldr r1, _02348700 ; =ov02_0235AB50
 	mov r0, #0
@@ -417,17 +417,17 @@ Dwci_SteplEnd: ; 0x023486C8
 	.align 2, 0
 _02348700: .word ov02_0235AB50
 _02348704: .word Step_TaskEnd0
-	arm_func_end Dwci_SteplEnd
+	arm_func_end DWCi_STEPlEnd
 
-	arm_func_start Dwci_SteplChange
-Dwci_SteplChange: ; 0x02348708
+	arm_func_start DWCi_STEPlChange
+DWCi_STEPlChange: ; 0x02348708
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	str r0, [sp]
 	add r2, r0, r0, lsl #2
-	ldr r1, _023487C0 ; =ov02_02352DC8
-	ldr r0, _023487C4 ; =ov02_02352DD7
+	ldr r1, _023487C0 ; =Step_CELL_IDX
+	ldr r0, _023487C4 ; =PL_CELL
 	mov r8, #0
-	ldr r5, _023487C8 ; =ov02_02352DE6
+	ldr r5, _023487C8 ; =C_POS
 	ldr r4, _023487CC ; =ov02_0235AB50
 	add sb, r1, r2
 	add sl, r0, r2
@@ -466,17 +466,17 @@ _0234873C:
 	cmp r8, #5
 	blt _0234873C
 	ldr r0, [sp]
-	bl Dwci_SteplChangeScr
+	bl DWCi_STEPlChangeScr
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_023487C0: .word ov02_02352DC8
-_023487C4: .word ov02_02352DD7
-_023487C8: .word ov02_02352DE6
+_023487C0: .word Step_CELL_IDX
+_023487C4: .word PL_CELL
+_023487C8: .word C_POS
 _023487CC: .word ov02_0235AB50
-	arm_func_end Dwci_SteplChange
+	arm_func_end DWCi_STEPlChange
 
-	arm_func_start Dwci_SteplGet
-Dwci_SteplGet: ; 0x023487D0
+	arm_func_start DWCi_STEPlGet
+DWCi_STEPlGet: ; 0x023487D0
 	ldr r0, _023487EC ; =ov02_0235AB50
 	ldr r0, [r0, #4]
 	ldr r0, [r0, #0x14]
@@ -486,7 +486,7 @@ Dwci_SteplGet: ; 0x023487D0
 	bx lr
 	.align 2, 0
 _023487EC: .word ov02_0235AB50
-	arm_func_end Dwci_SteplGet
+	arm_func_end DWCi_STEPlGet
 
 	arm_func_start Step_TaskEnd0
 Step_TaskEnd0: ; 0x023487F0
@@ -548,7 +548,7 @@ Step_TaskEnd1: ; 0x02348884
 	str r0, [sp, #4]
 	cmp r0, #0x68
 	ble _02348900
-	ldr r5, _02348958 ; =ov02_02352DE6
+	ldr r5, _02348958 ; =C_POS
 	ldr r4, _02348954 ; =ov02_0235AB50
 	mov r7, #3
 	mvn r6, #0
@@ -567,7 +567,7 @@ _023488D0:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 _02348900:
 	mov r0, #0x68
-	ldr r6, _02348958 ; =ov02_02352DE6
+	ldr r6, _02348958 ; =C_POS
 	ldr r5, _02348954 ; =ov02_0235AB50
 	str r0, [sp, #4]
 	mov r8, #3
@@ -590,7 +590,7 @@ _02348918:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _02348954: .word ov02_0235AB50
-_02348958: .word ov02_02352DE6
+_02348958: .word C_POS
 _0234895C: .word Step_TaskEnd2
 	arm_func_end Step_TaskEnd1
 
@@ -611,7 +611,7 @@ Step_TaskEnd2: ; 0x02348960
 	str r0, [sp, #4]
 	cmp r0, #0x50
 	ble _023489DC
-	ldr r5, _02348A34 ; =ov02_02352DE6
+	ldr r5, _02348A34 ; =C_POS
 	ldr r4, _02348A30 ; =ov02_0235AB50
 	mov r7, #2
 	mvn r6, #0
@@ -630,7 +630,7 @@ _023489AC:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 _023489DC:
 	mov r0, #0x50
-	ldr r6, _02348A34 ; =ov02_02352DE6
+	ldr r6, _02348A34 ; =C_POS
 	ldr r5, _02348A30 ; =ov02_0235AB50
 	str r0, [sp, #4]
 	mov r8, #2
@@ -653,7 +653,7 @@ _023489F4:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _02348A30: .word ov02_0235AB50
-_02348A34: .word ov02_02352DE6
+_02348A34: .word C_POS
 _02348A38: .word Step_TaskEnd3
 	arm_func_end Step_TaskEnd2
 
@@ -674,7 +674,7 @@ Step_TaskEnd3: ; 0x02348A3C
 	str r0, [sp, #4]
 	cmp r0, #0x20
 	ble _02348AB8
-	ldr r5, _02348B10 ; =ov02_02352DE6
+	ldr r5, _02348B10 ; =C_POS
 	ldr r4, _02348B0C ; =ov02_0235AB50
 	mov r7, #1
 	mvn r6, #0
@@ -693,7 +693,7 @@ _02348A88:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 _02348AB8:
 	mov r0, #0x20
-	ldr r6, _02348B10 ; =ov02_02352DE6
+	ldr r6, _02348B10 ; =C_POS
 	ldr r5, _02348B0C ; =ov02_0235AB50
 	str r0, [sp, #4]
 	mov r8, #1
@@ -716,7 +716,7 @@ _02348AD0:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _02348B0C: .word ov02_0235AB50
-_02348B10: .word ov02_02352DE6
+_02348B10: .word C_POS
 _02348B14: .word Step_TaskEnd4
 	arm_func_end Step_TaskEnd3
 
@@ -733,7 +733,7 @@ Step_TaskEnd4: ; 0x02348B18
 	mov r1, #0
 	bl DWCi_CELLlGetPosition
 	ldr r0, [sp, #4]
-	ldr r7, _02348BE4 ; =ov02_02352DE6
+	ldr r7, _02348BE4 ; =C_POS
 	sub r0, r0, #8
 	ldr r6, _02348BE0 ; =ov02_0235AB50
 	mov r4, #0
@@ -770,19 +770,19 @@ _02348BB8:
 	add r5, r5, #1
 	cmp r5, #5
 	blt _02348BB8
-	ldr r0, _02348BEC ; =ov02_0235AB54
+	ldr r0, _02348BEC ; =MemStep
 	bl DWCi_HEAPlFree_
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _02348BE0: .word ov02_0235AB50
-_02348BE4: .word ov02_02352DE6
+_02348BE4: .word C_POS
 _02348BE8: .word 0x000001D6
-_02348BEC: .word ov02_0235AB54
+_02348BEC: .word MemStep
 	arm_func_end Step_TaskEnd4
 
-	arm_func_start Dwci_SteplIsEnd
-Dwci_SteplIsEnd: ; 0x02348BF0
+	arm_func_start DWCi_STEPlIsEnd
+DWCi_STEPlIsEnd: ; 0x02348BF0
 	ldr r0, _02348C18 ; =ov02_0235AB50
 	ldr r0, [r0, #4]
 	cmp r0, #0
@@ -795,19 +795,19 @@ Dwci_SteplIsEnd: ; 0x02348BF0
 	bx lr
 	.align 2, 0
 _02348C18: .word ov02_0235AB50
-	arm_func_end Dwci_SteplIsEnd
+	arm_func_end DWCi_STEPlIsEnd
 
-	arm_func_start Dwci_SteplChangeScr
-Dwci_SteplChangeScr: ; 0x02348C1C
+	arm_func_start DWCi_STEPlChangeScr
+DWCi_STEPlChangeScr: ; 0x02348C1C
 	stmdb sp!, {r3, lr}
-	ldr r1, _02348C58 ; =ov02_02353DD0
+	ldr r1, _02348C58 ; =Step_FILE_NAME
 	ldr r0, [r1, r0, lsl #2]
 	bl Dwci_Char
 	mov r1, #0
 	mov r2, #4
 	bl Dwci_ArclReadEx
 	ldr r2, _02348C5C ; =ov02_0235AB50
-	ldr r1, _02348C60 ; =Step_TaskChange
+	ldr r1, _02348C60 ; =taskChange
 	str r0, [r2]
 	mov r0, #1
 	mov r2, #0
@@ -815,13 +815,13 @@ Dwci_SteplChangeScr: ; 0x02348C1C
 	bl Dwci_TsklForm
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02348C58: .word ov02_02353DD0
+_02348C58: .word Step_FILE_NAME
 _02348C5C: .word ov02_0235AB50
-_02348C60: .word Step_TaskChange
-	arm_func_end Dwci_SteplChangeScr
+_02348C60: .word taskChange
+	arm_func_end DWCi_STEPlChangeScr
 
-	arm_func_start Step_TaskChange
-Step_TaskChange: ; 0x02348C64
+	arm_func_start taskChange
+taskChange: ; 0x02348C64
 	stmdb sp!, {r4, lr}
 	ldr r1, _02348CAC ; =ov02_0235AB50
 	mov r4, r0
@@ -842,4 +842,4 @@ Step_TaskChange: ; 0x02348C64
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02348CAC: .word ov02_0235AB50
-	arm_func_end Step_TaskChange
+	arm_func_end taskChange

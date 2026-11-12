@@ -49,7 +49,7 @@ Dwci_SceneOptMovUser: ; 0x0233BF6C
 	mov r0, #0x1d
 	sub r3, r1, #5
 	str r2, [sp]
-	bl Dwci_WinlInitEx
+	bl DWCi_WINlInitEx
 	ldr r0, _0233C038 ; =SceneOptMovUser_ProcInit
 	bl Dwci_ChangeScene
 	add sp, sp, #0x28
@@ -132,7 +132,7 @@ _0233C110: .word SceneOptMovUser_ProcInit2
 	arm_func_start SceneOptMovUser_ProcInit2
 SceneOptMovUser_ProcInit2: ; 0x0233C114
 	stmdb sp!, {r3, lr}
-	bl Dwci_WinlGet
+	bl DWCi_WINlGet
 	mvn r1, #1
 	cmp r0, r1
 	ldmeqia sp!, {r3, pc}
@@ -148,7 +148,7 @@ SceneOptMovUser_ProcScene: ; 0x0233C138
 	stmdb sp!, {r3, lr}
 	bl SceneOptMovUser_Input
 	bl SceneOptMovUser_Draw
-	bl Dwci_WinlGet
+	bl DWCi_WINlGet
 	cmp r0, #0
 	beq _0233C15C
 	cmp r0, #1
@@ -170,7 +170,7 @@ _0233C174:
 _0233C188:
 	mov r0, #0
 	bl Dwci_MovlChangeCallback
-	bl Dwci_WinlEnd
+	bl DWCi_WINlEnd
 	ldr r0, _0233C1A4 ; =SceneOptMovUser_EndScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -192,7 +192,7 @@ SceneOptMovUser_Draw: ; 0x0233C1AC
 	arm_func_start SceneOptMovUser_EndScene
 SceneOptMovUser_EndScene: ; 0x0233C1B0
 	stmdb sp!, {r3, lr}
-	bl Dwci_WinlIsInit
+	bl DWCi_WINlIsInit
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _0233C204 ; =ov02_0235AAC4

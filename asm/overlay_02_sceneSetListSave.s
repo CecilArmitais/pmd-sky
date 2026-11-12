@@ -101,7 +101,7 @@ SceneSetListSave_ProcInit1: ; 0x023428B0
 	mov r0, #0x44
 	mov r1, #5
 	str ip, [sp]
-	bl Dwci_WinlInitEx
+	bl DWCi_WINlInitEx
 	ldr r0, _023428FC ; =SceneSetListSave_ProcScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -114,7 +114,7 @@ SceneSetListSave_ProcScene: ; 0x02342900
 	stmdb sp!, {r3, lr}
 	bl SceneSetListSave_Input
 	bl SceneSetListSave_Draw
-	bl Dwci_WinlIsInit
+	bl DWCi_WINlIsInit
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02342924 ; =SceneSetListSave_EndScene

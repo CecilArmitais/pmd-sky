@@ -119,7 +119,7 @@ SceneSetTestConfirm_ProcInit1: ; 0x02345A80
 	ldr r0, [r0, r3, lsl #2]
 	mov r2, r1
 	sub r3, r1, #2
-	bl Dwci_WinlInitEx
+	bl DWCi_WINlInitEx
 	ldr r0, _02345B04 ; =SceneSetTestConfirm_ProcScene
 	bl Dwci_ChangeScene
 	add sp, sp, #0x14
@@ -134,12 +134,12 @@ SceneSetTestConfirm_ProcScene: ; 0x02345B08
 	stmdb sp!, {r3, lr}
 	bl SceneSetTestConfirm_Input
 	bl SceneSetTestConfirm_Draw
-	bl Dwci_WinlGet
+	bl DWCi_WINlGet
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #6
 	bl Dwci_SndlPlay
-	bl Dwci_WinlEnd
+	bl DWCi_WINlEnd
 	mov r0, #6
 	bl Dwci_SndlPlay
 	ldr r0, _02345B40 ; =SceneSetTestConfirm_EndScene
@@ -162,7 +162,7 @@ SceneSetTestConfirm_Draw: ; 0x02345B48
 	arm_func_start SceneSetTestConfirm_EndScene
 SceneSetTestConfirm_EndScene: ; 0x02345B4C
 	stmdb sp!, {r3, lr}
-	bl Dwci_WinlIsInit
+	bl DWCi_WINlIsInit
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #3

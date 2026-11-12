@@ -65,7 +65,7 @@ Dwci_CmnlStep: ; 0x02334DE8
 	cmp r0, #1
 	bne _02334E1C
 	mov r0, r4
-	bl Dwci_SteplBegin
+	bl DWCi_STEPlBegin
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
 _02334E1C:
@@ -73,7 +73,7 @@ _02334E1C:
 	addne sp, sp, #4
 	ldmneia sp!, {r3, r4, pc}
 	mov r0, r4
-	bl Dwci_SteplChange
+	bl DWCi_STEPlChange
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
 	arm_func_end Dwci_CmnlStep

@@ -197,7 +197,7 @@ _0233D19C:
 	mov r1, #0x55
 	mov r2, #0xec
 	mov r3, #0x3f
-	bl Dwci_SBlInit
+	bl DWCi_SBlInit
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
 	.align 2, 0
@@ -462,7 +462,7 @@ _0233D514:
 	beq _0233D534
 	mov r0, #1
 	bl Dwci_BtnlSet
-	bl Dwci_SBlDisable
+	bl DWCi_SBlDisable
 	ldmia sp!, {r3, r4, r5, pc}
 _0233D534:
 	mov r0, #2
@@ -560,7 +560,7 @@ SceneSetApList_Draw: ; 0x0233D654
 	cmp r0, #0
 	subne r0, r0, #1
 	strneb r0, [r1, #0x55]
-	bl Dwci_SBlGetState
+	bl DWCi_SBlGetState
 	cmp r0, #7
 	addls pc, pc, r0, lsl #2
 	ldmia sp!, {r3, pc}
@@ -587,7 +587,7 @@ _0233D6C4:
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl DWCi_FOCUSlDelete
-	bl Dwci_SBlGet
+	bl DWCi_SBlGet
 	ldr r1, _0233D8B8 ; =ov02_0235AAD8
 	ldr r1, [r1, #4]
 	ldrh r2, [r1, #0x40]
@@ -608,7 +608,7 @@ _0233D718:
 	ldr r0, [r0, #4]
 	strb r1, [r0, #0x57]
 	bl Dwci_BtnlEnable
-	bl Dwci_SBlGet
+	bl DWCi_SBlGet
 	ldr r1, _0233D8B8 ; =ov02_0235AAD8
 	ldr r1, [r1, #4]
 	ldrh r2, [r1, #0x40]
@@ -769,7 +769,7 @@ _0233D934:
 	bne _0233D9A0
 	mov r0, #9
 	bl Dwci_SndlPlay
-	bl Dwci_SBlDisable
+	bl DWCi_SBlDisable
 	bl Dwci_BtnlDisable
 	mov r1, #1
 	mov r0, #0
@@ -777,7 +777,7 @@ _0233D934:
 	mov r2, r1
 	mov r0, #0xe
 	sub r3, r1, #2
-	bl Dwci_WinlInitEx
+	bl DWCi_WINlInitEx
 	ldr r0, _0233D9C8 ; =SceneSetApList_ProcError
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -889,7 +889,7 @@ _0233DADC:
 	ldr r0, [r0, #4]
 	ldr r0, [r0, #0xc]
 	bl Dwci_FntlDeleteBg
-	bl Dwci_SBlEnd
+	bl DWCi_SBlEnd
 	bl DWCi_FOCUSlDelete
 	bl DWCi_COMMENTlDelete
 	bl Dwci_ScreenlEnd
@@ -961,7 +961,7 @@ _0233DBB4:
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_SetParam2
-	ldr r0, _0233DC50 ; =Dwci_SceneSetEdit32
+	ldr r0, _0233DC50 ; =DWCi_SceneSetEdit32
 	bl Dwci_ChangeScene
 	b _0233DC34
 _0233DC1C:
@@ -980,7 +980,7 @@ _0233DC40: .word ov02_0235AAD8
 _0233DC44: .word 0x04000010
 _0233DC48: .word Dwci_SceneSetSelectWay
 _0233DC4C: .word Dwci_SceneSetSearch
-_0233DC50: .word Dwci_SceneSetEdit32
+_0233DC50: .word DWCi_SceneSetEdit32
 _0233DC54: .word Dwci_SceneSetTestConfirm
 _0233DC58: .word MemSsal
 	arm_func_end SceneSetApList_EndScene2
@@ -1237,7 +1237,7 @@ _0233DFC0: .word 0xFE00FF00
 SceneSetApList_TaskUp: ; 0x0233DFC4
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r4, r0
-	bl Dwci_SBlDisable
+	bl DWCi_SBlDisable
 	bl DWCi_FOCUSlDelete
 	ldr r0, _0233E07C ; =ov02_0235AAD8
 	ldrh r1, [r0, #2]
@@ -1273,8 +1273,8 @@ _0233E02C:
 	ldrh r1, [r1, #0x40]
 	mul r0, r2, r0
 	bl FX_DivS32
-	bl Scrollbar_Disp__023472CC
-	bl Dwci_SBlEnable
+	bl DWCi_SBlSet
+	bl DWCi_SBlEnable
 	bl SceneSetApList_DispFocus
 	ldr r0, _0233E07C ; =ov02_0235AAD8
 	mov r1, r4
@@ -1291,7 +1291,7 @@ _0233E07C: .word ov02_0235AAD8
 SceneSetApList_TaskDown: ; 0x0233E080
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl Dwci_SBlDisable
+	bl DWCi_SBlDisable
 	bl DWCi_FOCUSlDelete
 	ldr r0, _0233E114 ; =ov02_0235AAD8
 	mov r1, #0x1c
@@ -1317,8 +1317,8 @@ _0233E0BC:
 	ldrh r1, [r1, #0x40]
 	mul r0, r2, r0
 	bl FX_DivS32
-	bl Scrollbar_Disp__023472CC
-	bl Dwci_SBlEnable
+	bl DWCi_SBlSet
+	bl DWCi_SBlEnable
 	bl SceneSetApList_DispFocus
 	ldr r0, _0233E114 ; =ov02_0235AAD8
 	mov r1, r4
@@ -1453,7 +1453,7 @@ _0233E298:
 	strb r0, [r1]
 	bl drawApInfo
 	mov r0, #0
-	bl Scrollbar_Disp__023472CC
+	bl DWCi_SBlSet
 _0233E2BC:
 	cmp r4, #0
 	bne _0233E2F4
@@ -1574,12 +1574,12 @@ _0233E430: .word ov02_0235AAD8
 	arm_func_start SceneSetApList_ProcError
 SceneSetApList_ProcError: ; 0x0233E434
 	stmdb sp!, {r3, lr}
-	bl Dwci_WinlGet
+	bl DWCi_WINlGet
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #6
 	bl Dwci_SndlPlay
-	bl Dwci_WinlEnd
+	bl DWCi_WINlEnd
 	ldr r0, _0233E45C ; =SceneSetApList_ProcError1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -1590,11 +1590,11 @@ _0233E45C: .word SceneSetApList_ProcError1
 	arm_func_start SceneSetApList_ProcError1
 SceneSetApList_ProcError1: ; 0x0233E460
 	stmdb sp!, {r3, lr}
-	bl Dwci_WinlIsInit
+	bl DWCi_WINlIsInit
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl Dwci_BtnlEnable
-	bl Dwci_SBlEnable
+	bl DWCi_SBlEnable
 	ldr r0, _0233E484 ; =SceneSetApList_ProcScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}

@@ -180,7 +180,7 @@ _0233A044:
 	sub r3, r2, #2
 	mov r0, #0x18
 	str r1, [sp]
-	bl Dwci_WinlInitEx
+	bl DWCi_WINlInitEx
 	bl Dwci_BtnlDisable
 	ldr r0, _0233A078 ; =SceneOptErase_ProcConfirm
 	bl Dwci_ChangeScene
@@ -291,7 +291,7 @@ _0233A1B4: .word Dwci_SceneOptErase1
 	arm_func_start SceneOptErase_ProcConfirm
 SceneOptErase_ProcConfirm: ; 0x0233A1B8
 	stmdb sp!, {r3, lr}
-	bl Dwci_WinlGet
+	bl DWCi_WINlGet
 	cmp r0, #0
 	beq _0233A1E8
 	cmp r0, #1
@@ -306,7 +306,7 @@ _0233A1E8:
 	mov r0, #7
 	bl Dwci_SndlPlay
 _0233A1F0:
-	bl Dwci_WinlEnd
+	bl DWCi_WINlEnd
 	ldr r0, _0233A204 ; =SceneOptErase_ProcConfirm1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -318,7 +318,7 @@ _0233A204: .word SceneOptErase_ProcConfirm1
 	arm_func_start SceneOptErase_ProcConfirm1
 SceneOptErase_ProcConfirm1: ; 0x0233A208
 	stmdb sp!, {r3, lr}
-	bl Dwci_WinlIsInit
+	bl DWCi_WINlIsInit
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _0233A224 ; =SceneOptErase_EndScene

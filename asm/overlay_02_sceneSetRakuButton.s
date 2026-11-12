@@ -297,7 +297,7 @@ _02342D44:
 	sub r3, r1, #2
 	mov r0, #0xd
 	str ip, [sp]
-	bl Dwci_WinlInitEx
+	bl DWCi_WINlInitEx
 	bl Dwci_BtnlDisable
 	ldr r0, _02342D90 ; =SceneSetRakuButton_ProcError
 	bl Dwci_ChangeScene
@@ -311,12 +311,12 @@ _02342D90: .word SceneSetRakuButton_ProcError
 	arm_func_start SceneSetRakuButton_ProcError
 SceneSetRakuButton_ProcError: ; 0x02342D94
 	stmdb sp!, {r3, lr}
-	bl Dwci_WinlGet
+	bl DWCi_WINlGet
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #6
 	bl Dwci_SndlPlay
-	bl Dwci_WinlEnd
+	bl DWCi_WINlEnd
 	ldr r0, _02342DBC ; =SceneSetRakuButton_ProcError1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -327,7 +327,7 @@ _02342DBC: .word SceneSetRakuButton_ProcError1
 	arm_func_start SceneSetRakuButton_ProcError1
 SceneSetRakuButton_ProcError1: ; 0x02342DC0
 	stmdb sp!, {r3, lr}
-	bl Dwci_WinlIsInit
+	bl DWCi_WINlIsInit
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02342DDC ; =SceneSetRakuButton_EndScene

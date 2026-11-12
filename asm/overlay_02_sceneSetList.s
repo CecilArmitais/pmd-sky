@@ -56,7 +56,7 @@ _0234034C:
 	mov r1, #0x55
 	mov r2, #0xf1
 	mov r3, #0x41
-	bl Dwci_SBlInit
+	bl DWCi_SBlInit
 	mov r0, #0
 	mov r1, #1
 	bl Dwci_FntlFormBgEx
@@ -638,7 +638,7 @@ _02340B54:
 	sub r3, r1, #2
 	mov r0, #6
 	str ip, [sp]
-	bl Dwci_WinlInitEx
+	bl DWCi_WINlInitEx
 	ldr r0, _02340C28 ; =SceneSetList_ProcError
 	bl Dwci_ChangeScene
 	add sp, sp, #4
@@ -672,7 +672,7 @@ _02340BE8:
 	bl dispObj
 	bl SceneSetList_SetOffset
 _02340C10:
-	bl Dwci_SBlDisable
+	bl DWCi_SBlDisable
 	ldr r0, _02340C30 ; =SceneSetList_EndScene
 	bl Dwci_ChangeScene
 	add sp, sp, #4
@@ -749,7 +749,7 @@ SceneSetList_Draw: ; 0x02340CD8
 	cmp r0, #0
 	subne r0, r0, #1
 	strneb r0, [r1, #0x41]
-	bl Dwci_SBlGetState
+	bl DWCi_SBlGetState
 	cmp r0, #7
 	addls pc, pc, r0, lsl #2
 	ldmia sp!, {r3, pc}
@@ -775,7 +775,7 @@ _02340D44:
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl DWCi_FOCUSlDelete
-	bl Dwci_SBlGet
+	bl DWCi_SBlGet
 	mov r1, #0x91
 	mul r1, r0, r1
 	ldr r2, _02340F28 ; =0x094F2095
@@ -795,7 +795,7 @@ _02340D98:
 	mov r1, #0
 	ldr r0, [r0, #8]
 	strb r1, [r0, #0x45]
-	bl Dwci_SBlGet
+	bl DWCi_SBlGet
 	mov r1, #0x91
 	mul r1, r0, r1
 	ldr r2, _02340F28 ; =0x094F2095
@@ -907,7 +907,7 @@ _02340F30: .word SceneSetList_TaskDown
 	arm_func_start SceneSetList_EndScene
 SceneSetList_EndScene: ; 0x02340F34
 	stmdb sp!, {r3, lr}
-	bl Dwci_SBlDisable
+	bl DWCi_SBlDisable
 	mov r0, #8
 	bl Dwci_EfflWait
 	ldr r0, _02340F50 ; =SceneSetList_EndScene1
@@ -979,7 +979,7 @@ _02340FF4:
 	beq _02341028
 	bl DWCi_OBJlDelete
 _02341028:
-	bl Dwci_SBlEnd
+	bl DWCi_SBlEnd
 	mov r0, #0
 	bl Dwci_FntlDeleteBgLcd
 	bl DWCi_FOCUSlDelete
@@ -1049,7 +1049,7 @@ _02341120:
 	mov r0, #2
 	mov r1, #0
 	bl Dwci_SetParam
-	ldr r0, _02341278 ; =Dwci_SceneSetEdit32
+	ldr r0, _02341278 ; =DWCi_SceneSetEdit32
 	bl Dwci_ChangeScene
 	b _0234125C
 _0234113C:
@@ -1062,7 +1062,7 @@ _0234113C:
 	mov r0, r4
 	mov r1, #0
 	bl Dwci_SetParam2
-	ldr r0, _0234127C ; =Dwci_SceneSetEditAddress
+	ldr r0, _0234127C ; =DWCi_SceneSetEditAddress
 	bl Dwci_ChangeScene
 	b _0234125C
 _0234116C:
@@ -1140,8 +1140,8 @@ _02341268: .word ov02_0235AAEC
 _0234126C: .word ov02_02353A58
 _02341270: .word GX_LoadOBJPltt
 _02341274: .word 0x04000010
-_02341278: .word Dwci_SceneSetEdit32
-_0234127C: .word Dwci_SceneSetEditAddress
+_02341278: .word DWCi_SceneSetEdit32
+_0234127C: .word DWCi_SceneSetEditAddress
 _02341280: .word Dwci_SceneSetTest
 _02341284: .word Dwci_SceneSetListSave
 _02341288: .word Dwci_SceneSetSelectAp
@@ -2036,7 +2036,7 @@ _02341EB0: .word ov02_0235AAEC
 SceneSetList_TaskUp: ; 0x02341EB4
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r4, r0
-	bl Dwci_SBlDisable
+	bl DWCi_SBlDisable
 	bl DWCi_FOCUSlDelete
 	ldr r0, _02341F74 ; =ov02_0235AAEC
 	ldrh r1, [r0, #4]
@@ -2074,8 +2074,8 @@ _02341F1C:
 	add r0, r3, r0
 	mov r1, r3, lsr #0x1f
 	add r0, r1, r0, asr #7
-	bl Scrollbar_Disp__023472CC
-	bl Dwci_SBlEnable
+	bl DWCi_SBlSet
+	bl DWCi_SBlEnable
 	bl applyForcus
 	ldr r0, _02341F74 ; =ov02_0235AAEC
 	mov r1, r4
@@ -2093,7 +2093,7 @@ _02341F78: .word 0xE1FC780F
 SceneSetList_TaskDown: ; 0x02341F7C
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl Dwci_SBlDisable
+	bl DWCi_SBlDisable
 	bl DWCi_FOCUSlDelete
 	ldr r0, _02342018 ; =ov02_0235AAEC
 	mov r1, #0x1d
@@ -2121,8 +2121,8 @@ _02341FB8:
 	add r0, r3, r0
 	mov r1, r3, lsr #0x1f
 	add r0, r1, r0, asr #7
-	bl Scrollbar_Disp__023472CC
-	bl Dwci_SBlEnable
+	bl DWCi_SBlSet
+	bl DWCi_SBlEnable
 	bl applyForcus
 	ldr r0, _02342018 ; =ov02_0235AAEC
 	mov r1, r4
@@ -2395,7 +2395,7 @@ _0234236C:
 	strh r1, [r0, #4]
 	bl drawWindow
 	mov r0, #0
-	bl Scrollbar_Disp__023472CC
+	bl DWCi_SBlSet
 	b _02342520
 _0234239C:
 	ldr r0, _02342540 ; =ov02_0235AAEC
@@ -2411,7 +2411,7 @@ _0234239C:
 	strh r1, [r0, #4]
 	bl drawWindow
 	mov r0, #0x37
-	bl Scrollbar_Disp__023472CC
+	bl DWCi_SBlSet
 	b _02342520
 _023423D8:
 	cmp r5, #3
@@ -2670,12 +2670,12 @@ _02342730:
 	arm_func_start SceneSetList_ProcError
 SceneSetList_ProcError: ; 0x02342738
 	stmdb sp!, {r3, lr}
-	bl Dwci_WinlGet
+	bl DWCi_WINlGet
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #6
 	bl Dwci_SndlPlay
-	bl Dwci_WinlEnd
+	bl DWCi_WINlEnd
 	ldr r0, _02342770 ; =ov02_0235AAEC
 	ldr r0, [r0, #8]
 	ldr r0, [r0, #0xc]
@@ -2691,7 +2691,7 @@ _02342774: .word SceneSetList_ProcError1
 	arm_func_start SceneSetList_ProcError1
 SceneSetList_ProcError1: ; 0x02342778
 	stmdb sp!, {r3, lr}
-	bl Dwci_WinlIsInit
+	bl DWCi_WINlIsInit
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02342794 ; =SceneSetList_ProcScene

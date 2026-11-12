@@ -236,11 +236,11 @@ ov02_0235AAD8:
 	.global MemSsal
 MemSsal:
 	.space 0x4
-	.global ov02_0235AAE0
-ov02_0235AAE0:
+	.global MemSse
+MemSse:
 	.space 0x4
-	.global ov02_0235AAE4
-ov02_0235AAE4:
+	.global MemSsea
+MemSsea:
 	.space 0x4
 	.global ov02_0235AAE8
 ov02_0235AAE8:
@@ -293,8 +293,8 @@ ov02_0235AB30:
 	.global ov02_0235AB34
 ov02_0235AB34:
 	.space 0xC
-	.global ov02_0235AB40
-ov02_0235AB40:
+	.global MemSb
+MemSb:
 	.space 0x4
 	.global ov02_0235AB44
 ov02_0235AB44:
@@ -308,14 +308,14 @@ ov02_0235AB4C:
 	.global ov02_0235AB50
 ov02_0235AB50:
 	.space 0x4
-	.global ov02_0235AB54
-ov02_0235AB54:
+	.global MemStep
+MemStep:
 	.space 0x4
 	.global ov02_0235AB58
 ov02_0235AB58:
 	.space 0x4
-	.global ov02_0235AB5C
-ov02_0235AB5C:
+	.global MemWin
+MemWin:
 	.space 0x4
 	.global ov02_0235AB60
 ov02_0235AB60:

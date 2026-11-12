@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_WinlInitEx
-Dwci_WinlInitEx: ; 0x02349394
+	arm_func_start DWCi_WINlInitEx
+DWCi_WINlInitEx: ; 0x02349394
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x24
 	ldr r5, _02349690 ; =ov02_02352E54
@@ -33,7 +33,7 @@ Dwci_WinlInitEx: ; 0x02349394
 	mov r0, #0x20
 	mov r1, #4
 	bl DWCi_HEAPlAllocEx
-	ldr r1, _02349698 ; =ov02_0235AB5C
+	ldr r1, _02349698 ; =MemWin
 	mvn r3, #1
 	str r0, [r1]
 	strb sl, [r0, #0x1c]
@@ -46,12 +46,12 @@ Dwci_WinlInitEx: ; 0x02349394
 	strb r2, [r3, #0x1e]
 	mov r2, #0
 	bl G2x_SetBlendBrightness_
-	ldr r1, _023496A0 ; =ov02_02352F08
+	ldr r1, _023496A0 ; =CELL_WINDOW
 	mov r0, #0
 	ldrb r1, [r1, sl]
 	mov r2, r0
 	bl Dwci_CeinlSetExCell
-	ldr r3, _02349698 ; =ov02_0235AB5C
+	ldr r3, _02349698 ; =MemWin
 	mvn r1, #0
 	ldr r4, [r3]
 	mov r2, #0x100
@@ -60,19 +60,19 @@ Dwci_WinlInitEx: ; 0x02349394
 	mov r3, #0
 	ldr r0, [r0]
 	bl DWCi_CELLlSetPosition
-	ldr r0, _02349698 ; =ov02_0235AB5C
+	ldr r0, _02349698 ; =MemWin
 	mvn r1, #0
 	ldr r0, [r0]
 	mov r2, #0
 	ldr r0, [r0]
 	bl DWCi_CELLlSetPriority
-	ldr r7, _023496A4 ; =ov02_02352F10
+	ldr r7, _023496A4 ; =Window_BUTTON_NUM
 	mov r8, #0
 	ldrb r0, [r7, sl]
 	cmp r0, #0
 	ble _02349514
-	ldr r0, _023496A8 ; =ov02_02352E7A
-	ldr r4, _02349698 ; =ov02_0235AB5C
+	ldr r0, _023496A8 ; =Window_CELL_BUTTON
+	ldr r4, _02349698 ; =MemWin
 	add sb, r0, sl, lsl #1
 	mvn r6, #0
 	mov r5, #0x100
@@ -111,14 +111,14 @@ _02349514:
 	mov r3, #1
 	str r0, [sp, #4]
 	bl Dwci_FntlFormEx
-	ldr r1, _02349698 ; =ov02_0235AB5C
+	ldr r1, _02349698 ; =MemWin
 	ldr r1, [r1]
 	str r0, [r1, #0x10]
 	mov r0, #0
 	ldr r1, [sp, #0x18]
 	mov r2, r0
 	bl DWCi_CELLlForm
-	ldr r1, _02349698 ; =ov02_0235AB5C
+	ldr r1, _02349698 ; =MemWin
 	ldr r1, [r1]
 	str r0, [r1, #4]
 	bl Dwci_CmnlFontFlag
@@ -126,12 +126,12 @@ _02349514:
 	mov r5, sl, lsl #2
 	ldrh r4, [r1, r5]
 	mov r3, #2
-	ldr r2, _02349698 ; =ov02_0235AB5C
+	ldr r2, _02349698 ; =MemWin
 	str r4, [sp]
 	str r3, [sp, #4]
 	str r0, [sp, #8]
 	ldr r0, [sp, #0x14]
-	ldr r3, _023496B0 ; =ov02_02352E98
+	ldr r3, _023496B0 ; =Window_S_CHAR
 	str r0, [sp, #0xc]
 	ldr r0, [r2]
 	mov r1, #0
@@ -139,7 +139,7 @@ _02349514:
 	ldr r0, [r0, #0x10]
 	mov r2, r1
 	bl Dwci_FntlDrawRect
-	ldr r0, _02349698 ; =ov02_0235AB5C
+	ldr r0, _02349698 ; =MemWin
 	mov r2, #0
 	ldr r3, [r0]
 	mov r1, #0x100
@@ -152,7 +152,7 @@ _02349514:
 	mov r2, #0x1f
 	mov r3, r0
 	bl Dwci_GXlSetWndPlane
-	ldr r3, _02349698 ; =ov02_0235AB5C
+	ldr r3, _02349698 ; =MemWin
 	add r4, sp, #0x1c
 	ldr r3, [r3]
 	mov r0, #0
@@ -166,7 +166,7 @@ _02349514:
 	mov r2, #0x1f
 	mov r3, #1
 	bl Dwci_GXlSetWndPlane
-	ldr r2, _023496B4 ; =ov02_02352E5E
+	ldr r2, _023496B4 ; =R_WIN1
 	mov r0, #0
 	mov r1, #1
 	bl Dwci_GXlSetWndPosition
@@ -182,19 +182,19 @@ _02349514:
 	mov r0, #1
 	mov r2, #0
 	beq _02349670
-	ldr r1, _023496B8 ; =Window_TaskV
+	ldr r1, _023496B8 ; =taskV
 	mov r3, #0x78
 	bl Dwci_TsklForm
-	ldr r1, _02349698 ; =ov02_0235AB5C
+	ldr r1, _02349698 ; =MemWin
 	add sp, sp, #0x24
 	ldr r1, [r1]
 	str r0, [r1, #0x14]
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _02349670:
-	ldr r1, _023496BC ; =Window_TaskMove
+	ldr r1, _023496BC ; =taskMove
 	mov r3, #0x78
 	bl Dwci_TsklForm
-	ldr r1, _02349698 ; =ov02_0235AB5C
+	ldr r1, _02349698 ; =MemWin
 	ldr r1, [r1]
 	str r0, [r1, #0x14]
 	add sp, sp, #0x24
@@ -202,22 +202,22 @@ _02349670:
 	.align 2, 0
 _02349690: .word ov02_02352E54
 _02349694: .word DWCiMsgCmn
-_02349698: .word ov02_0235AB5C
+_02349698: .word MemWin
 _0234969C: .word 0x04000050
-_023496A0: .word ov02_02352F08
-_023496A4: .word ov02_02352F10
-_023496A8: .word ov02_02352E7A
+_023496A0: .word CELL_WINDOW
+_023496A4: .word Window_BUTTON_NUM
+_023496A8: .word Window_CELL_BUTTON
 _023496AC: .word ov02_02352E9A
-_023496B0: .word ov02_02352E98
-_023496B4: .word ov02_02352E5E
-_023496B8: .word Window_TaskV
-_023496BC: .word Window_TaskMove
-	arm_func_end Dwci_WinlInitEx
+_023496B0: .word Window_S_CHAR
+_023496B4: .word R_WIN1
+_023496B8: .word taskV
+_023496BC: .word taskMove
+	arm_func_end DWCi_WINlInitEx
 
-	arm_func_start Dwci_WinlEnd
-Dwci_WinlEnd: ; 0x023496C0
+	arm_func_start DWCi_WINlEnd
+DWCi_WINlEnd: ; 0x023496C0
 	stmdb sp!, {r3, lr}
-	ldr r1, _023496FC ; =ov02_0235AB5C
+	ldr r1, _023496FC ; =MemWin
 	mov r0, #0
 	ldr r1, [r1]
 	ldr r1, [r1, #0x14]
@@ -227,41 +227,41 @@ Dwci_WinlEnd: ; 0x023496C0
 	mov r2, #0
 	mov r3, #0x78
 	bl Dwci_TsklForm
-	ldr r1, _023496FC ; =ov02_0235AB5C
+	ldr r1, _023496FC ; =MemWin
 	ldr r1, [r1]
 	str r0, [r1, #0x14]
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_023496FC: .word ov02_0235AB5C
+_023496FC: .word MemWin
 _02349700: .word Window_TaskEnd
-	arm_func_end Dwci_WinlEnd
+	arm_func_end DWCi_WINlEnd
 
-	arm_func_start Dwci_WinlGet
-Dwci_WinlGet: ; 0x02349704
-	ldr r0, _02349714 ; =ov02_0235AB5C
+	arm_func_start DWCi_WINlGet
+DWCi_WINlGet: ; 0x02349704
+	ldr r0, _02349714 ; =MemWin
 	ldr r0, [r0]
 	ldrsb r0, [r0, #0x1b]
 	bx lr
 	.align 2, 0
-_02349714: .word ov02_0235AB5C
-	arm_func_end Dwci_WinlGet
+_02349714: .word MemWin
+	arm_func_end DWCi_WINlGet
 
-	arm_func_start Dwci_WinlIsInit
-Dwci_WinlIsInit: ; 0x02349718
-	ldr r0, _02349730 ; =ov02_0235AB5C
+	arm_func_start DWCi_WINlIsInit
+DWCi_WINlIsInit: ; 0x02349718
+	ldr r0, _02349730 ; =MemWin
 	ldr r0, [r0]
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
 	bx lr
 	.align 2, 0
-_02349730: .word ov02_0235AB5C
-	arm_func_end Dwci_WinlIsInit
+_02349730: .word MemWin
+	arm_func_end DWCi_WINlIsInit
 
-	arm_func_start Window_TaskV
-Window_TaskV: ; 0x02349734
+	arm_func_start taskV
+taskV: ; 0x02349734
 	stmdb sp!, {r4, lr}
-	ldr r1, _02349788 ; =ov02_0235AB5C
+	ldr r1, _02349788 ; =MemWin
 	mov r4, r0
 	ldr r3, [r1]
 	ldr r0, _0234978C ; =0x04000050
@@ -271,27 +271,27 @@ Window_TaskV: ; 0x02349734
 	ldr r1, [r1]
 	ldrsb r1, [r1, #0x1a]
 	bl G2x_ChangeBlendBrightness_
-	ldr r1, _02349788 ; =ov02_0235AB5C
+	ldr r1, _02349788 ; =MemWin
 	mvn r0, #0xb
 	ldr r1, [r1]
 	ldrsb r1, [r1, #0x1a]
 	cmp r1, r0
 	ldmgtia sp!, {r4, pc}
-	ldr r1, _02349790 ; =Window_TaskMove
+	ldr r1, _02349790 ; =taskMove
 	mov r0, r4
 	bl Dwci_TsklChangeFunc
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_02349788: .word ov02_0235AB5C
+_02349788: .word MemWin
 _0234978C: .word 0x04000050
-_02349790: .word Window_TaskMove
-	arm_func_end Window_TaskV
+_02349790: .word taskMove
+	arm_func_end taskV
 
-	arm_func_start Window_TaskMove
-Window_TaskMove: ; 0x02349794
+	arm_func_start taskMove
+taskMove: ; 0x02349794
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #8
-	ldr r1, _02349858 ; =ov02_0235AB5C
+	ldr r1, _02349858 ; =MemWin
 	mov r4, r0
 	ldr r0, [r1]
 	add r2, sp, #4
@@ -300,7 +300,7 @@ Window_TaskMove: ; 0x02349794
 	mov r1, #0
 	bl DWCi_CELLlGetPosition
 	ldr r0, [sp]
-	ldr r1, _02349858 ; =ov02_0235AB5C
+	ldr r1, _02349858 ; =MemWin
 	sub r0, r0, #0xc
 	ldr r1, [r1]
 	str r0, [sp]
@@ -316,23 +316,23 @@ Window_TaskMove: ; 0x02349794
 _023497F4:
 	mov r0, r1
 	bl Window_Disp
-	ldr r0, _02349858 ; =ov02_0235AB5C
+	ldr r0, _02349858 ; =MemWin
 	mov r3, #0x78
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x1c]
 	cmp r0, #5
 	mov r0, #0
 	bne _0234982C
-	ldr r1, _02349860 ; =Window_TaskMain1
+	ldr r1, _02349860 ; =taskMain1
 	mov r2, r0
 	bl Dwci_TsklForm
-	ldr r1, _02349858 ; =ov02_0235AB5C
+	ldr r1, _02349858 ; =MemWin
 	b _0234983C
 _0234982C:
 	ldr r1, _02349864 ; =Window_TaskMain
 	mov r2, r0
 	bl Dwci_TsklForm
-	ldr r1, _02349858 ; =ov02_0235AB5C
+	ldr r1, _02349858 ; =MemWin
 _0234983C:
 	ldr r1, [r1]
 	str r0, [r1, #0x14]
@@ -342,27 +342,27 @@ _0234983C:
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_02349858: .word ov02_0235AB5C
+_02349858: .word MemWin
 _0234985C: .word ov02_02352EB2
-_02349860: .word Window_TaskMain1
+_02349860: .word taskMain1
 _02349864: .word Window_TaskMain
-	arm_func_end Window_TaskMove
+	arm_func_end taskMove
 
 	arm_func_start Window_TaskMain
 Window_TaskMain: ; 0x02349868
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #8
-	ldr r4, _023499A8 ; =ov02_0235AB5C
-	ldr sb, _023499AC ; =ov02_02352F10
+	ldr r4, _023499A8 ; =MemWin
+	ldr sb, _023499AC ; =Window_BUTTON_NUM
 	ldr r0, [r4]
 	mov sl, #0
 	ldrb r1, [r0, #0x1c]
 	ldrb r0, [sb, r1]
 	cmp r0, #0
 	ble _023498F4
-	ldr r8, _023499B0 ; =ov02_02352EE0
-	ldr r7, _023499B4 ; =ov02_02352E66
-	ldr r6, _023499B8 ; =ov02_02352E84
+	ldr r8, _023499B0 ; =Window_C_BUTTON
+	ldr r7, _023499B4 ; =Window_POS_TBL
+	ldr r6, _023499B8 ; =Window_S_BUTTON
 	add r5, sp, #0
 _023498A0:
 	add r0, r7, r1, lsl #1
@@ -376,7 +376,7 @@ _023498A0:
 	bl Dwci_TPlCheckTrigger
 	cmp r0, #0
 	beq _023498DC
-	ldr r0, _023499A8 ; =ov02_0235AB5C
+	ldr r0, _023499A8 ; =MemWin
 	ldr r0, [r0]
 	strb sl, [r0, #0x1b]
 	b _023498F4
@@ -392,8 +392,8 @@ _023498F4:
 	bl Dwci_IptlCheckTrigger
 	cmp r0, #0
 	beq _02349920
-	ldr r0, _023499A8 ; =ov02_0235AB5C
-	ldr r1, _023499BC ; =ov02_02352E70
+	ldr r0, _023499A8 ; =MemWin
+	ldr r1, _023499BC ; =Window_IPT_KEY
 	ldr r2, [r0]
 	ldrb r0, [r2, #0x1c]
 	mov r0, r0, lsl #1
@@ -404,7 +404,7 @@ _02349920:
 	bl Dwci_IptlCheckTrigger
 	cmp r0, #0
 	beq _0234994C
-	ldr r0, _023499A8 ; =ov02_0235AB5C
+	ldr r0, _023499A8 ; =MemWin
 	ldr r1, _023499C0 ; =ov02_02352E71
 	ldr r2, [r0]
 	ldrb r0, [r2, #0x1c]
@@ -412,8 +412,8 @@ _02349920:
 	ldrsb r0, [r1, r0]
 	strb r0, [r2, #0x1b]
 _0234994C:
-	ldr r0, _023499A8 ; =ov02_0235AB5C
-	ldr r2, _023499AC ; =ov02_02352F10
+	ldr r0, _023499A8 ; =MemWin
+	ldr r2, _023499AC ; =Window_BUTTON_NUM
 	ldr r4, [r0]
 	mov r0, #0
 	ldrb r1, [r4, #0x1c]
@@ -424,7 +424,7 @@ _0234994C:
 _02349970:
 	cmp r0, r3
 	bne _02349984
-	bl Window_PushButton
+	bl pushButton
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
 _02349984:
@@ -439,19 +439,19 @@ _02349998:
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
 	.align 2, 0
-_023499A8: .word ov02_0235AB5C
-_023499AC: .word ov02_02352F10
-_023499B0: .word ov02_02352EE0
-_023499B4: .word ov02_02352E66
-_023499B8: .word ov02_02352E84
-_023499BC: .word ov02_02352E70
+_023499A8: .word MemWin
+_023499AC: .word Window_BUTTON_NUM
+_023499B0: .word Window_C_BUTTON
+_023499B4: .word Window_POS_TBL
+_023499B8: .word Window_S_BUTTON
+_023499BC: .word Window_IPT_KEY
 _023499C0: .word ov02_02352E71
 	arm_func_end Window_TaskMain
 
-	arm_func_start Window_TaskMain1
-Window_TaskMain1: ; 0x023499C4
+	arm_func_start taskMain1
+taskMain1: ; 0x023499C4
 	stmdb sp!, {r3, lr}
-	ldr r2, _02349A28 ; =ov02_0235AB5C
+	ldr r2, _02349A28 ; =MemWin
 	mvn ip, #0
 	ldr r3, [r2]
 	mov r1, r0
@@ -471,23 +471,23 @@ Window_TaskMain1: ; 0x023499C4
 	mov r2, #0
 	mov r3, #0x78
 	bl Dwci_TsklForm
-	ldr r1, _02349A28 ; =ov02_0235AB5C
+	ldr r1, _02349A28 ; =MemWin
 	ldr r1, [r1]
 	str r0, [r1, #0x14]
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02349A28: .word ov02_0235AB5C
+_02349A28: .word MemWin
 _02349A2C: .word Window_TaskEnd
-	arm_func_end Window_TaskMain1
+	arm_func_end taskMain1
 
 	arm_func_start Window_Disp
 Window_Disp: ; 0x02349A30
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
-	ldr r1, _02349BBC ; =ov02_0235AB5C
+	ldr r1, _02349BBC ; =MemWin
 	mov sl, r0
 	ldr r0, [r1]
-	ldr r1, _02349BC0 ; =ov02_02352EB0
+	ldr r1, _02349BC0 ; =Window_C_WIN
 	ldrb r2, [r0, #0x1c]
 	ldr r0, [r0]
 	mov r3, sl
@@ -495,8 +495,8 @@ Window_Disp: ; 0x02349A30
 	ldrh r2, [r1, r2]
 	mvn r1, #0
 	bl DWCi_CELLlSetPosition
-	ldr r0, _02349BBC ; =ov02_0235AB5C
-	ldr r2, _02349BC0 ; =ov02_02352EB0
+	ldr r0, _02349BBC ; =MemWin
+	ldr r2, _02349BC0 ; =Window_C_WIN
 	ldr r0, [r0]
 	add r3, sl, #8
 	ldrb r4, [r0, #0x1c]
@@ -506,27 +506,27 @@ Window_Disp: ; 0x02349A30
 	ldrh r2, [r2, r4]
 	add r2, r2, #8
 	bl DWCi_CELLlSetPosition
-	ldr r0, _02349BBC ; =ov02_0235AB5C
+	ldr r0, _02349BBC ; =MemWin
 	mov r1, sl
 	ldr r0, [r0]
 	ldr r0, [r0]
-	bl Window_DispCell
-	ldr r0, _02349BBC ; =ov02_0235AB5C
+	bl dispCell
+	ldr r0, _02349BBC ; =MemWin
 	mov r1, sl
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	bl Window_DispCell
-	ldr r4, _02349BBC ; =ov02_0235AB5C
-	ldr r8, _02349BC4 ; =ov02_02352F10
+	bl dispCell
+	ldr r4, _02349BBC ; =MemWin
+	ldr r8, _02349BC4 ; =Window_BUTTON_NUM
 	ldr r0, [r4]
 	mov sb, #0
 	ldrb r0, [r0, #0x1c]
 	ldrb r1, [r8, r0]
 	cmp r1, #0
 	ble _02349B54
-	ldr r7, _02349BC8 ; =ov02_02352E66
-	ldr r5, _02349BCC ; =ov02_02352EE0
-	ldr fp, _02349BC0 ; =ov02_02352EB0
+	ldr r7, _02349BC8 ; =Window_POS_TBL
+	ldr r5, _02349BCC ; =Window_C_BUTTON
+	ldr fp, _02349BC0 ; =Window_C_WIN
 	mvn r6, #0
 _02349AE8:
 	add r1, r7, r0, lsl #1
@@ -549,7 +549,7 @@ _02349AE8:
 	mov r1, sl
 	add r0, r0, sb, lsl #2
 	ldr r0, [r0, #8]
-	bl Window_DispCell
+	bl dispCell
 	ldr r0, [r4]
 	add sb, sb, #1
 	ldrb r0, [r0, #0x1c]
@@ -567,9 +567,9 @@ _02349B54:
 	ldrh r2, [r2, r3]
 	add r3, r1, r2
 _02349B78:
-	ldr r4, _02349BC0 ; =ov02_02352EB0
+	ldr r4, _02349BC0 ; =Window_C_WIN
 	mov r5, r0, lsl #2
-	ldr r2, _02349BD4 ; =ov02_02352EC8
+	ldr r2, _02349BD4 ; =Window_S_WIN
 	ldrh r0, [r4, r5]
 	ldrh r2, [r2, r5]
 	cmp r3, #0xc0
@@ -585,17 +585,17 @@ _02349B78:
 	add sp, sp, #0xc
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_02349BBC: .word ov02_0235AB5C
-_02349BC0: .word ov02_02352EB0
-_02349BC4: .word ov02_02352F10
-_02349BC8: .word ov02_02352E66
-_02349BCC: .word ov02_02352EE0
+_02349BBC: .word MemWin
+_02349BC0: .word Window_C_WIN
+_02349BC4: .word Window_BUTTON_NUM
+_02349BC8: .word Window_POS_TBL
+_02349BCC: .word Window_C_BUTTON
 _02349BD0: .word ov02_02352ECA
-_02349BD4: .word ov02_02352EC8
+_02349BD4: .word Window_S_WIN
 	arm_func_end Window_Disp
 
-	arm_func_start Window_DispCell
-Window_DispCell: ; 0x02349BD8
+	arm_func_start dispCell
+dispCell: ; 0x02349BD8
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
 	mov sl, r0
@@ -634,32 +634,32 @@ _02349C40:
 	blt _02349C10
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	arm_func_end Window_DispCell
+	arm_func_end dispCell
 
-	arm_func_start Window_PushButton
-Window_PushButton: ; 0x02349C64
+	arm_func_start pushButton
+pushButton: ; 0x02349C64
 	stmdb sp!, {r4, lr}
-	ldr r1, _02349D10 ; =ov02_0235AB5C
+	ldr r1, _02349D10 ; =MemWin
 	mov r4, r0
 	ldr r0, [r1]
 	mov r1, #0
 	add r0, r0, r4, lsl #2
 	ldr r0, [r0, #8]
 	bl DWCi_CELLlGetObj
-	ldr r1, _02349D10 ; =ov02_0235AB5C
+	ldr r1, _02349D10 ; =MemWin
 	mov r2, r0
 	ldr r0, [r1]
-	ldr r1, _02349D14 ; =ov02_02352E7A
+	ldr r1, _02349D14 ; =Window_CELL_BUTTON
 	ldrb r3, [r0, #0x1c]
 	mov r0, #0
 	add r1, r1, r3, lsl #1
 	ldrb r1, [r4, r1]
 	add r1, r1, #1
 	bl Dwci_CeinlSet
-	ldr r0, _02349D10 ; =ov02_0235AB5C
-	ldr r2, _02349D18 ; =ov02_02352E66
+	ldr r0, _02349D10 ; =MemWin
+	ldr r2, _02349D18 ; =Window_POS_TBL
 	ldr r0, [r0]
-	ldr r1, _02349D1C ; =ov02_02352EE0
+	ldr r1, _02349D1C ; =Window_C_BUTTON
 	ldrb lr, [r0, #0x1c]
 	add r0, r0, r4, lsl #2
 	ldr r0, [r0, #8]
@@ -673,7 +673,7 @@ Window_PushButton: ; 0x02349C64
 	add r3, r3, lr, lsl #3
 	ldrh r3, [ip, r3]
 	bl DWCi_CELLlSetPosition
-	ldr r0, _02349D10 ; =ov02_0235AB5C
+	ldr r0, _02349D10 ; =MemWin
 	mvn r1, #0
 	ldr r0, [r0]
 	mov r2, #0
@@ -682,17 +682,17 @@ Window_PushButton: ; 0x02349C64
 	bl DWCi_CELLlSetPriority
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_02349D10: .word ov02_0235AB5C
-_02349D14: .word ov02_02352E7A
-_02349D18: .word ov02_02352E66
-_02349D1C: .word ov02_02352EE0
+_02349D10: .word MemWin
+_02349D14: .word Window_CELL_BUTTON
+_02349D18: .word Window_POS_TBL
+_02349D1C: .word Window_C_BUTTON
 _02349D20: .word ov02_02352EE2
-	arm_func_end Window_PushButton
+	arm_func_end pushButton
 
 	arm_func_start Window_TaskEnd
 Window_TaskEnd: ; 0x02349D24
 	stmdb sp!, {r3, lr}
-	ldr r1, _02349D58 ; =ov02_0235AB5C
+	ldr r1, _02349D58 ; =MemWin
 	ldr r3, [r1]
 	ldrb r2, [r3, #0x1d]
 	add r2, r2, #1
@@ -705,7 +705,7 @@ Window_TaskEnd: ; 0x02349D24
 	bl Dwci_TsklChangeFunc
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02349D58: .word ov02_0235AB5C
+_02349D58: .word MemWin
 _02349D5C: .word Window_TaskEnd1
 	arm_func_end Window_TaskEnd
 
@@ -713,7 +713,7 @@ _02349D5C: .word Window_TaskEnd1
 Window_TaskEnd1: ; 0x02349D60
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #8
-	ldr r1, _02349DE4 ; =ov02_0235AB5C
+	ldr r1, _02349DE4 ; =MemWin
 	mov r4, r0
 	ldr r0, [r1]
 	add r2, sp, #4
@@ -729,12 +729,12 @@ Window_TaskEnd1: ; 0x02349D60
 	cmp r0, #0xc0
 	addlt sp, sp, #8
 	ldmltia sp!, {r4, pc}
-	ldr r0, _02349DE4 ; =ov02_0235AB5C
+	ldr r0, _02349DE4 ; =MemWin
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x1e]
 	cmp r0, #0
 	beq _02349DD0
-	ldr r1, _02349DE8 ; =WindowTaskEnd2
+	ldr r1, _02349DE8 ; =Window_TaskEnd2
 	mov r0, r4
 	bl Dwci_TsklChangeFunc
 	add sp, sp, #8
@@ -746,15 +746,15 @@ _02349DD0:
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_02349DE4: .word ov02_0235AB5C
-_02349DE8: .word WindowTaskEnd2
+_02349DE4: .word MemWin
+_02349DE8: .word Window_TaskEnd2
 _02349DEC: .word Window_TaskEnd3
 	arm_func_end Window_TaskEnd1
 
-	arm_func_start WindowTaskEnd2
-WindowTaskEnd2: ; 0x02349DF0
+	arm_func_start Window_TaskEnd2
+Window_TaskEnd2: ; 0x02349DF0
 	stmdb sp!, {r4, lr}
-	ldr r1, _02349E40 ; =ov02_0235AB5C
+	ldr r1, _02349E40 ; =MemWin
 	mov r4, r0
 	ldr r3, [r1]
 	ldr r0, _02349E44 ; =0x04000050
@@ -764,7 +764,7 @@ WindowTaskEnd2: ; 0x02349DF0
 	ldr r1, [r1]
 	ldrsb r1, [r1, #0x1a]
 	bl G2x_ChangeBlendBrightness_
-	ldr r0, _02349E40 ; =ov02_0235AB5C
+	ldr r0, _02349E40 ; =MemWin
 	ldr r0, [r0]
 	ldrsb r0, [r0, #0x1a]
 	cmp r0, #0
@@ -774,29 +774,29 @@ WindowTaskEnd2: ; 0x02349DF0
 	bl Dwci_TsklChangeFunc
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_02349E40: .word ov02_0235AB5C
+_02349E40: .word MemWin
 _02349E44: .word 0x04000050
 _02349E48: .word Window_TaskEnd3
-	arm_func_end WindowTaskEnd2
+	arm_func_end Window_TaskEnd2
 
 	arm_func_start Window_TaskEnd3
 Window_TaskEnd3: ; 0x02349E4C
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r3, #0x4000000
 	ldr r2, [r3]
-	ldr r1, _02349EF0 ; =ov02_0235AB5C
+	ldr r1, _02349EF0 ; =MemWin
 	bic r2, r2, #0xe000
 	str r2, [r3]
 	ldr r1, [r1]
 	mov r6, r0
 	ldr r0, [r1]
 	bl DWCi_CELLlDelete
-	ldr r0, _02349EF0 ; =ov02_0235AB5C
+	ldr r0, _02349EF0 ; =MemWin
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
 	bl DWCi_CELLlDelete
-	ldr r7, _02349EF0 ; =ov02_0235AB5C
-	ldr r4, _02349EF4 ; =ov02_02352F10
+	ldr r7, _02349EF0 ; =MemWin
+	ldr r4, _02349EF4 ; =Window_BUTTON_NUM
 	ldr r1, [r7]
 	mov r5, #0
 	ldrb r0, [r1, #0x1c]
@@ -822,11 +822,11 @@ _02349ED0:
 	mov r1, r6
 	mov r0, #1
 	bl Dwci_TsklDelete
-	ldr r0, _02349EF8 ; =ov02_0235AB5C
+	ldr r0, _02349EF8 ; =MemWin
 	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_02349EF0: .word ov02_0235AB5C
-_02349EF4: .word ov02_02352F10
-_02349EF8: .word ov02_0235AB5C
+_02349EF0: .word MemWin
+_02349EF4: .word Window_BUTTON_NUM
+_02349EF8: .word MemWin
 	arm_func_end Window_TaskEnd3

@@ -178,7 +178,7 @@ SceneSetSearch_IsEnd: ; 0x02343AAC
 	sub r3, r1, #2
 	mov r0, #0xf
 	str ip, [sp]
-	bl Dwci_WinlInitEx
+	bl DWCi_WINlInitEx
 	mov r0, #0x12
 	bl Dwci_SndlPlay
 	bl Dwci_BtnlDisable
@@ -211,7 +211,7 @@ _02343B58:
 	sub r3, r1, #2
 	mov r0, #0xe
 	str ip, [sp]
-	bl Dwci_WinlInitEx
+	bl DWCi_WINlInitEx
 	mov r0, #0x12
 	bl Dwci_SndlPlay
 	bl Dwci_BtnlDisable
@@ -368,12 +368,12 @@ _02343D60: .word DWCi_SceneSetApList
 	arm_func_start SceneSetSearch_ProcError
 SceneSetSearch_ProcError: ; 0x02343D64
 	stmdb sp!, {r3, lr}
-	bl Dwci_WinlGet
+	bl DWCi_WINlGet
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #6
 	bl Dwci_SndlPlay
-	bl Dwci_WinlEnd
+	bl DWCi_WINlEnd
 	ldr r0, _02343D8C ; =SceneSetSearch_ProcError1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -384,7 +384,7 @@ _02343D8C: .word SceneSetSearch_ProcError1
 	arm_func_start SceneSetSearch_ProcError1
 SceneSetSearch_ProcError1: ; 0x02343D90
 	stmdb sp!, {r3, lr}
-	bl Dwci_WinlIsInit
+	bl DWCi_WINlIsInit
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02343DAC ; =SceneSetSearch_EndScene

@@ -106,7 +106,7 @@ SceneSetTestCompletet_EndScene: ; 0x023457FC
 	ldr r0, [sp]
 	cmp r0, #0
 	beq _0234581C
-	bl Dwci_SteplEnd
+	bl DWCi_STEPlEnd
 _0234581C:
 	mov r1, #1
 	mov r2, r1
@@ -136,7 +136,7 @@ SceneSetTestCompletet_EndScene1: ; 0x02345854
 	bl Dwci_EfflCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_SteplIsEnd
+	bl DWCi_STEPlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0

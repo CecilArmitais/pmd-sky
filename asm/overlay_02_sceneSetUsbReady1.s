@@ -341,7 +341,7 @@ _02346584:
 	sub r3, r1, #2
 	mov r0, #0x10
 	str ip, [sp]
-	bl Dwci_WinlInitEx
+	bl DWCi_WINlInitEx
 	bl Dwci_BtnlDisable
 	ldr r0, _02346634 ; =SceneSetUsbReady1_ProcNotFound
 	bl Dwci_ChangeScene
@@ -362,7 +362,7 @@ _023465DC:
 	sub r3, r2, #2
 	mov r0, #0x11
 	str r1, [sp]
-	bl Dwci_WinlInitEx
+	bl DWCi_WINlInitEx
 	bl Dwci_BtnlDisable
 	ldr r0, _0234663C ; =SceneSetUsbReady1_ProcBoth__02346EB8
 	bl Dwci_ChangeScene
@@ -386,12 +386,12 @@ _0234663C: .word SceneSetUsbReady1_ProcBoth__02346EB8
 	arm_func_start SceneSetUsbReady1_ProcNotFound
 SceneSetUsbReady1_ProcNotFound: ; 0x02346640
 	stmdb sp!, {r3, lr}
-	bl Dwci_WinlGet
+	bl DWCi_WINlGet
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #6
 	bl Dwci_SndlPlay
-	bl Dwci_WinlEnd
+	bl DWCi_WINlEnd
 	ldr r0, _02346668 ; =SceneSetUsbReady1_ProcNotFound1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -402,7 +402,7 @@ _02346668: .word SceneSetUsbReady1_ProcNotFound1
 	arm_func_start SceneSetUsbReady1_ProcNotFound1
 SceneSetUsbReady1_ProcNotFound1: ; 0x0234666C
 	stmdb sp!, {r3, lr}
-	bl Dwci_WinlIsInit
+	bl DWCi_WINlIsInit
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02346688 ; =SceneSetUsbReady1_EndScene
@@ -415,7 +415,7 @@ _02346688: .word SceneSetUsbReady1_EndScene
 	arm_func_start SceneSetUsbReady1_ProcBoth__02346EB8
 SceneSetUsbReady1_ProcBoth__02346EB8: ; 0x0234668C
 	stmdb sp!, {r3, lr}
-	bl Dwci_WinlGet
+	bl DWCi_WINlGet
 	cmp r0, #0
 	beq _023466BC
 	cmp r0, #1
@@ -433,7 +433,7 @@ _023466BC:
 	strb r2, [r1]
 	bl Dwci_SndlPlay
 _023466D0:
-	bl Dwci_WinlEnd
+	bl DWCi_WINlEnd
 	ldr r0, _023466E4 ; =SceneSetUsbReady1_ProcBoth__02346F14
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -445,7 +445,7 @@ _023466E4: .word SceneSetUsbReady1_ProcBoth__02346F14
 	arm_func_start SceneSetUsbReady1_ProcBoth__02346F14
 SceneSetUsbReady1_ProcBoth__02346F14: ; 0x023466E8
 	stmdb sp!, {r3, lr}
-	bl Dwci_WinlIsInit
+	bl DWCi_WINlIsInit
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02346740 ; =ov02_0235AB30

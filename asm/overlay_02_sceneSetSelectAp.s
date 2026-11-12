@@ -232,7 +232,7 @@ SceneSetSelectAp_ProcInit2: ; 0x023440B8
 	mvn r1, #1
 	cmp r0, r1
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_SteplGet
+	bl DWCi_STEPlGet
 	cmp r0, #1
 	ldmeqia sp!, {r3, pc}
 	bl Dwci_BtnlEnable
@@ -392,7 +392,7 @@ _023442AC:
 	mov r1, #0
 	mov r2, #1
 	str ip, [sp]
-	bl Dwci_WinlInitEx
+	bl DWCi_WINlInitEx
 	bl SceneSetSelectAp_DispPushClear
 	bl Dwci_BtnlDisable
 	ldr r0, _02344324 ; =SceneSetSelectAp_ProcErase
@@ -428,7 +428,7 @@ SceneSetSelectAp_EndScene: ; 0x0234432C
 	ldrb r0, [r0, #0x1d]
 	cmp r0, #2
 	bne _02344348
-	bl Dwci_SteplEnd
+	bl DWCi_STEPlEnd
 _02344348:
 	bl Dwci_BtnlDisable
 	mov r0, #8
@@ -492,7 +492,7 @@ SceneSetSelectAp_EndScene2: ; 0x023443EC
 	bl Dwci_EfflCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
-	bl Dwci_SteplIsEnd
+	bl DWCi_STEPlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, r4, r5, pc}
 	bl Dwci_BtnlIsEnd
@@ -824,7 +824,7 @@ SceneSetSelectAp_ProcErase: ; 0x02344890
 	ldr r0, _023449EC ; =ov02_0235AB0C
 	ldrb r0, [r0]
 	sub r4, r0, #4
-	bl Dwci_WinlGet
+	bl DWCi_WINlGet
 	cmp r0, #0
 	beq _02344960
 	cmp r0, #1
@@ -905,7 +905,7 @@ _02344960:
 	ldr r0, [r0, #0x10]
 	bl DWCi_CELLlSetPriority
 _023449DC:
-	bl Dwci_WinlEnd
+	bl DWCi_WINlEnd
 	ldr r0, _023449F8 ; =SceneSetSelectAp_ProcErase1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r4, pc}
@@ -919,7 +919,7 @@ _023449F8: .word SceneSetSelectAp_ProcErase1
 	arm_func_start SceneSetSelectAp_ProcErase1
 SceneSetSelectAp_ProcErase1: ; 0x023449FC
 	stmdb sp!, {r3, lr}
-	bl Dwci_WinlIsInit
+	bl DWCi_WINlIsInit
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl Dwci_BtnlEnable

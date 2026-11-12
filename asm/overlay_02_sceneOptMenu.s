@@ -13,7 +13,7 @@ Dwci_SceneOptMenu: ; 0x0233A904
 	mov r0, #0x10
 	bl Dwci_HLlLoad
 	mov r0, #3
-	bl Dwci_SteplChangeScr
+	bl DWCi_STEPlChangeScr
 	mov r0, #0x39
 	sub r1, r0, #0x3a
 	mov r2, #0

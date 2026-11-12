@@ -188,7 +188,7 @@ _0233C9A0:
 	sub r3, r1, #2
 	mov r0, #0xc
 	str ip, [sp]
-	bl Dwci_WinlInitEx
+	bl DWCi_WINlInitEx
 	mov r0, #9
 	bl Dwci_SndlPlay
 	bl Dwci_BtnlDisable
@@ -385,12 +385,12 @@ SceneSetAossButton_TaskVBlank: ; 0x0233CC14
 	arm_func_start SceneSetAossButton_ProcError
 SceneSetAossButton_ProcError: ; 0x0233CC30
 	stmdb sp!, {r3, lr}
-	bl Dwci_WinlGet
+	bl DWCi_WINlGet
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #6
 	bl Dwci_SndlPlay
-	bl Dwci_WinlEnd
+	bl DWCi_WINlEnd
 	ldr r0, _0233CC58 ; =SceneSetAossButton_ProcError1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -401,7 +401,7 @@ _0233CC58: .word SceneSetAossButton_ProcError1
 	arm_func_start SceneSetAossButton_ProcError1
 SceneSetAossButton_ProcError1: ; 0x0233CC5C
 	stmdb sp!, {r3, lr}
-	bl Dwci_WinlIsInit
+	bl DWCi_WINlIsInit
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _0233CC78 ; =SceneSetAossButton_EndScene

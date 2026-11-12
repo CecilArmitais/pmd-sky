@@ -14,7 +14,7 @@ Dwci_SceneMenu: ; 0x023398CC
 	mov r2, #0
 	bl DWCi_COMMENTlDispEx
 	mov r0, #4
-	bl Dwci_SteplChangeScr
+	bl DWCi_STEPlChangeScr
 	ldr r0, _02339930 ; =ov02_0235AA9C
 	ldr r3, _02339934 ; =ov02_0235291A
 	ldrb r0, [r0]

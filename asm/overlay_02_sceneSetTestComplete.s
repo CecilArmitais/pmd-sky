@@ -193,7 +193,7 @@ SceneSetTestComplete_Wait: ; 0x023458F8
 	ldr r0, [sp]
 	cmp r0, #0
 	beq _02345950
-	ldr r0, _02345960 ; =Dwci_SceneEnd
+	ldr r0, _02345960 ; =DWCi_SceneEnd
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _02345950:
@@ -202,6 +202,6 @@ _02345950:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234595C: .word ov02_0235AB24
-_02345960: .word Dwci_SceneEnd
+_02345960: .word DWCi_SceneEnd
 _02345964: .word SceneSetTestComplete_EndScene
 	arm_func_end SceneSetTestComplete_Wait

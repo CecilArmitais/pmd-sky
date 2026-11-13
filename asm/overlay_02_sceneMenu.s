@@ -278,7 +278,7 @@ SceneMenu_Button: ; 0x02339C30
 _02339C4C:
 	mov r0, #7
 	bl DWCi_SNDlPlay
-	ldr r0, _02339C78 ; =Dwci_SceneEnd
+	ldr r0, _02339C78 ; =DWCi_SceneEnd
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _02339C60:
@@ -289,7 +289,7 @@ _02339C60:
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02339C78: .word Dwci_SceneEnd
+_02339C78: .word DWCi_SceneEnd
 _02339C7C: .word SceneMenu_EndScene
 	arm_func_end SceneMenu_Button
 

@@ -1,6 +1,6 @@
 #pragma once
-.public AcAlloc
-.public AcFree
+.public acAlloc
+.public acFree
 .public AddKey
 .public AlarmCallback__023308B8
 .public AlarmCallback__02331B84
@@ -141,7 +141,7 @@
 .public drawApInfo
 .public DrawGlyph1D
 .public DrawGlyphLine
-.public DrawMessage
+.public drawMessage
 .public drawSsid
 .public Dwc_StartUtility
 .public DWCi_ANIMElEnd
@@ -383,7 +383,7 @@
 .public DWCi_SBlGet
 .public DWCi_SBlGetState
 .public DWCi_SBlInit
-.public Dwci_SceneEnd
+.public DWCi_SceneEnd
 .public DWCi_SceneInit
 .public DWCi_SceneMenu
 .public DWCi_SceneOptErase
@@ -403,7 +403,7 @@
 .public DWCi_SceneSetApList
 .public DWCi_SceneSetEdit32
 .public DWCi_SceneSetEditAddress
-.public Dwci_SceneSetError
+.public DWCi_SceneSetError
 .public DWCi_SceneSetList
 .public Dwci_SceneSetListSave
 .public DWCi_SceneSetRakuButton
@@ -413,7 +413,7 @@
 .public DWCi_SceneSetSearch
 .public DWCi_SceneSetSelectAp
 .public DWCi_SceneSetSelectWay
-.public Dwci_SceneSetTest
+.public DWCi_SceneSetTest
 .public DWCi_SceneSetTestCompletet
 .public DWCi_SceneSetTestConfirm
 .public DWCi_SceneSetUsbComplete
@@ -430,7 +430,7 @@
 .public DWCi_SEARCHlGetApInfo
 .public DWCi_SEARCHlInit
 .public DWCi_SEARCHlStop
-.public Dwci_SetErrorCode
+.public DWCi_SetErrorCode
 .public DWCi_SetLedNormal
 .public DWCi_SetLedWireless
 .public DWCi_SetListReturn
@@ -1259,13 +1259,13 @@
 .public SceneSetTest_EndScene
 .public SceneSetTest_EndScene1
 .public SceneSetTest_EndScene2
-.public SceneSetTest_InitAc
+.public initAc
 .public SceneSetTest_InitGraphics
 .public SceneSetTest_Input
 .public SceneSetTest_ProcInit
 .public SceneSetTest_ProcInit1
 .public SceneSetTest_ProcScene
-.public SceneSetTest_TaskAc
+.public taskAc
 .public SceneSetUsbComplete_Draw
 .public SceneSetUsbComplete_EndScene
 .public SceneSetUsbComplete_EndScene1
@@ -1547,8 +1547,8 @@
 .public ov02_02352A74
 .public ov02_02352A88
 .public SceneSetEditAddress_X_IPT
-.public ov02_02352AA8
-.public ov02_02352AB8
+.public FONT_TBL
+.public SceneSetError_C_CODE
 .public ov02_02352ABA
 .public SceneSetList_PALETTE_NUM
 .public ov02_02352AD8
@@ -1586,7 +1586,7 @@
 .public ov02_02352D16
 .public ov02_02352D18
 .public ov02_02352D1A
-.public ov02_02352D54
+.public AC_CONFIG
 .public ov02_02352D60
 .public CELL_BAR
 .public BAR_LENGTH

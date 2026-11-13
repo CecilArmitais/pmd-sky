@@ -1,7 +1,6 @@
 #pragma once
+.public AC_CONFIG
 .public ARCHIVE_NAME
-.public AcAlloc
-.public AcFree
 .public AossAlloc
 .public AossFree
 .public Aossi_EndLocal
@@ -190,6 +189,7 @@
 .public DWCi_STEPlIsEnd
 .public DWCi_STRlConvertStringAsciiToUnicode
 .public DWCi_STRlNLen
+.public DWCi_SceneEnd
 .public DWCi_SceneInit
 .public DWCi_SceneMenu
 .public DWCi_SceneOptErase
@@ -207,14 +207,17 @@
 .public DWCi_SceneSetApList
 .public DWCi_SceneSetEdit32
 .public DWCi_SceneSetEditAddress
+.public DWCi_SceneSetError
 .public DWCi_SceneSetList
 .public DWCi_SceneSetRakuButton
 .public DWCi_SceneSetSearch
 .public DWCi_SceneSetSelectAp
 .public DWCi_SceneSetSelectWay
+.public DWCi_SceneSetTest
 .public DWCi_SceneSetTestCompletet
 .public DWCi_SceneSetTestConfirm
 .public DWCi_SceneSetUsbComplete
+.public DWCi_SetErrorCode
 .public DWCi_SetLedNormal
 .public DWCi_SetLedWireless
 .public DWCi_SetListReturn
@@ -227,7 +230,6 @@
 .public DWCi_WINlIsInit
 .public DrawGlyph1D
 .public DrawGlyphLine
-.public DrawMessage
 .public Dwc_StartUtility
 .public Dwci_AosslEnd
 .public Dwci_AosslInit
@@ -360,15 +362,12 @@
 .public Dwci_QuelFormEx
 .public Dwci_QuelPopBack
 .public Dwci_QuelPushBack
-.public Dwci_SceneEnd
 .public Dwci_SceneOptMovUser
 .public Dwci_SceneSetAossButton
-.public Dwci_SceneSetError
 .public Dwci_SceneSetListSave
 .public Dwci_SceneSetRakuButton1
 .public Dwci_SceneSetRakuComplete
 .public Dwci_SceneSetRakuReady
-.public Dwci_SceneSetTest
 .public Dwci_SceneSetUsbReady
 .public Dwci_SceneSetUsbReady1
 .public Dwci_ScreenlCopy
@@ -377,7 +376,6 @@
 .public Dwci_ScreenlInit
 .public Dwci_ScreenlRenew
 .public Dwci_ScreenlSetPalette
-.public Dwci_SetErrorCode
 .public Dwci_SetParam
 .public Dwci_SetParam2
 .public Dwci_TPlCheck
@@ -396,6 +394,7 @@
 .public Dwci_TsklOperate
 .public FCS2CLM_TBL
 .public FONT_FLAG
+.public FONT_TBL
 .public FS_ChangeDir
 .public FS_CloseFile
 .public FS_Init
@@ -908,6 +907,7 @@
 .public SceneSetEditAddress_ProcWin1
 .public SceneSetEditAddress_X_IPT
 .public SceneSetError_Button
+.public SceneSetError_C_CODE
 .public SceneSetError_Draw
 .public SceneSetError_EndScene
 .public SceneSetError_EndScene1
@@ -1069,13 +1069,11 @@
 .public SceneSetTest_EndScene
 .public SceneSetTest_EndScene1
 .public SceneSetTest_EndScene2
-.public SceneSetTest_InitAc
 .public SceneSetTest_InitGraphics
 .public SceneSetTest_Input
 .public SceneSetTest_ProcInit
 .public SceneSetTest_ProcInit1
 .public SceneSetTest_ProcScene
-.public SceneSetTest_TaskAc
 .public SceneSetUsbComplete_Draw
 .public SceneSetUsbComplete_EndScene
 .public SceneSetUsbComplete_EndScene1
@@ -1190,6 +1188,8 @@
 .public Y_IPT
 .public _ll_udiv
 .public _ull_mod
+.public acAlloc
+.public acFree
 .public applyForcus
 .public applyForcus1
 .public arrangeAddress
@@ -1215,10 +1215,12 @@
 .public drawColumnChar
 .public drawColumnObj
 .public drawInfo
+.public drawMessage
 .public drawSsid
 .public drawString
 .public drawWindow
 .public getCharName
+.public initAc
 .public initObj
 .public initScrollBar
 .public inputWinButton
@@ -1278,8 +1280,6 @@
 .public ov02_02352A5C
 .public ov02_02352A74
 .public ov02_02352A88
-.public ov02_02352AA8
-.public ov02_02352AB8
 .public ov02_02352ABA
 .public ov02_02352AD8
 .public ov02_02352AF4
@@ -1299,7 +1299,6 @@
 .public ov02_02352D16
 .public ov02_02352D18
 .public ov02_02352D1A
-.public ov02_02352D54
 .public ov02_02352D60
 .public ov02_02352E54
 .public ov02_02352E71
@@ -1584,6 +1583,7 @@
 .public stepBar
 .public strlen
 .public strncpy
+.public taskAc
 .public taskAnime
 .public taskBegin0
 .public taskBegin1

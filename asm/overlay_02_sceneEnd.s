@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneEnd
-Dwci_SceneEnd: ; 0x0233958C
+	arm_func_start DWCi_SceneEnd
+DWCi_SceneEnd: ; 0x0233958C
 	stmdb sp!, {r3, lr}
 	mov r0, #3
 	mov r1, #1
@@ -21,7 +21,7 @@ Dwci_SceneEnd: ; 0x0233958C
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023395C4: .word SceneEnd_EndScene
-	arm_func_end Dwci_SceneEnd
+	arm_func_end DWCi_SceneEnd
 
 	arm_func_start SceneEnd_EndScene
 SceneEnd_EndScene: ; 0x023395C8

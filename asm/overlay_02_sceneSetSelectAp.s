@@ -358,7 +358,7 @@ _02344234:
 	b _02344308
 _02344250:
 	bl DWCi_BTNlDisable
-	ldr r0, _0234431C ; =Dwci_SceneEnd
+	ldr r0, _0234431C ; =DWCi_SceneEnd
 	bl Dwci_ChangeScene
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
@@ -414,7 +414,7 @@ _02344308:
 	ldmia sp!, {r3, r4, pc}
 	.align 2, 0
 _02344318: .word ov02_0235AB0C
-_0234431C: .word Dwci_SceneEnd
+_0234431C: .word DWCi_SceneEnd
 _02344320: .word SceneSetSelectAp_MSG_IDX
 _02344324: .word procErase
 _02344328: .word SceneSetSelectAp_EndScene

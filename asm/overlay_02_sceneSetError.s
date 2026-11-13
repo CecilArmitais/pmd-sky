@@ -3,17 +3,17 @@
 
 	.text
 
-	arm_func_start Dwci_SceneSetError
-Dwci_SceneSetError: ; 0x0233FC90
+	arm_func_start DWCi_SceneSetError
+DWCi_SceneSetError: ; 0x0233FC90
 	stmdb sp!, {r3, lr}
 	bl SceneSetError_InitGraphics
-	bl DrawMessage
+	bl drawMessage
 	ldr r0, _0233FCA8 ; =SceneSetError_ProcInit
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233FCA8: .word SceneSetError_ProcInit
-	arm_func_end Dwci_SceneSetError
+	arm_func_end DWCi_SceneSetError
 
 	arm_func_start SceneSetError_InitGraphics
 SceneSetError_InitGraphics: ; 0x0233FCAC
@@ -52,8 +52,8 @@ _0233FD24: .word 0x04001008
 _0233FD28: .word 0x0400000A
 	arm_func_end SceneSetError_InitGraphics
 
-	arm_func_start DrawMessage
-DrawMessage: ; 0x0233FD2C
+	arm_func_start drawMessage
+drawMessage: ; 0x0233FD2C
 	stmdb sp!, {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x2c
 	add r1, sp, #0x18
@@ -210,7 +210,7 @@ _0233FE78:
 _0233FF88:
 	bl Dwci_Language__0233961C
 	mov r2, r0
-	ldr r1, _0234008C ; =ov02_02352AA8
+	ldr r1, _0234008C ; =FONT_TBL
 	mov r0, #0
 	ldrb r1, [r1, r2]
 	bl Dwci_FntlFormBgEx
@@ -237,7 +237,7 @@ _0233FF88:
 	ldrh r7, [r0, r1]
 	bl Dwci_Language__0233961C
 	mov r3, r0, lsl #2
-	ldr r1, _0234009C ; =ov02_02352AB8
+	ldr r1, _0234009C ; =SceneSetError_C_CODE
 	mov r0, #0xa
 	ldrh r1, [r1, r3]
 	str r0, [sp]
@@ -275,12 +275,12 @@ _0234007C: .word 0xFFFFA629
 _02340080: .word 0xFFFF3CB1
 _02340084: .word 0xFFFF3866
 _02340088: .word 0xFFFF34DD
-_0234008C: .word ov02_02352AA8
+_0234008C: .word FONT_TBL
 _02340090: .word DWCiMsgCmn
 _02340094: .word ov02_023539FC
 _02340098: .word ov02_02352ABA
-_0234009C: .word ov02_02352AB8
-	arm_func_end DrawMessage
+_0234009C: .word SceneSetError_C_CODE
+	arm_func_end drawMessage
 
 	arm_func_start SceneSetError_ProcInit
 SceneSetError_ProcInit: ; 0x023400A0
@@ -465,11 +465,11 @@ _023402B4: .word DWCi_SceneSetSelectAp
 _023402B8: .word DWCi_SceneSetList
 	arm_func_end SceneSetError_EndScene2
 
-	arm_func_start Dwci_SetErrorCode
-Dwci_SetErrorCode: ; 0x023402BC
+	arm_func_start DWCi_SetErrorCode
+DWCi_SetErrorCode: ; 0x023402BC
 	ldr r1, _023402C8 ; =ov02_0235AAE8
 	str r0, [r1]
 	bx lr
 	.align 2, 0
 _023402C8: .word ov02_0235AAE8
-	arm_func_end Dwci_SetErrorCode
+	arm_func_end DWCi_SetErrorCode

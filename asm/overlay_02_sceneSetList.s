@@ -1103,7 +1103,7 @@ _023411E0:
 	mov r0, #0
 	mov r1, r0
 	bl Dwci_SetParam2
-	ldr r0, _02341280 ; =Dwci_SceneSetTest
+	ldr r0, _02341280 ; =DWCi_SceneSetTest
 	bl Dwci_ChangeScene
 	b _0234125C
 _02341204:
@@ -1142,7 +1142,7 @@ _02341270: .word GX_LoadOBJPltt
 _02341274: .word 0x04000010
 _02341278: .word DWCi_SceneSetEdit32
 _0234127C: .word DWCi_SceneSetEditAddress
-_02341280: .word Dwci_SceneSetTest
+_02341280: .word DWCi_SceneSetTest
 _02341284: .word Dwci_SceneSetListSave
 _02341288: .word DWCi_SceneSetSelectAp
 _0234128C: .word DWCi_SceneSetSelectWay

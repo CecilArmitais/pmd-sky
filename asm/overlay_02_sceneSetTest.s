@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneSetTest
-Dwci_SceneSetTest: ; 0x023452A8
+	arm_func_start DWCi_SceneSetTest
+DWCi_SceneSetTest: ; 0x023452A8
 	stmdb sp!, {r3, lr}
 	ldr r0, _0234532C ; =ov02_0235AB1C
 	mov r1, #0
@@ -32,7 +32,7 @@ _023452FC:
 	bl DWCi_CMNlMsgDraw
 	mov r0, #0
 	bl DWCi_ANIMElInitEx
-	bl SceneSetTest_InitAc
+	bl initAc
 	mov r0, #0
 	bl DWCi_ICONlInit
 	mov r0, #0xc
@@ -43,7 +43,7 @@ _023452FC:
 	.align 2, 0
 _0234532C: .word ov02_0235AB1C
 _02345330: .word SceneSetTest_ProcInit
-	arm_func_end Dwci_SceneSetTest
+	arm_func_end DWCi_SceneSetTest
 
 	arm_func_start SceneSetTest_InitGraphics
 SceneSetTest_InitGraphics: ; 0x02345334
@@ -92,13 +92,13 @@ _023453D4: .word 0x04001008
 _023453D8: .word 0x0400000A
 	arm_func_end SceneSetTest_InitGraphics
 
-	arm_func_start SceneSetTest_InitAc
-SceneSetTest_InitAc: ; 0x023453DC
+	arm_func_start initAc
+initAc: ; 0x023453DC
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #0x10
 	bl DWCi_SETTIGNlGet
 	mov r4, r0
-	ldr r0, _02345470 ; =ov02_02352D54
+	ldr r0, _02345470 ; =AC_CONFIG
 	add r1, sp, #4
 	mov r2, #0xc
 	bl MIi_CpuCopy32
@@ -126,17 +126,17 @@ SceneSetTest_InitAc: ; 0x023453DC
 	bl DWCi_AC_InsertApInfo
 _02345454:
 	mov r0, #0
-	ldr r1, _02345478 ; =SceneSetTest_TaskAc
+	ldr r1, _02345478 ; =taskAc
 	mov r2, r0
 	mov r3, #0x78
 	bl Dwci_TsklForm
 	add sp, sp, #0x10
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_02345470: .word ov02_02352D54
+_02345470: .word AC_CONFIG
 _02345474: .word ov02_0235AB1C
-_02345478: .word SceneSetTest_TaskAc
-	arm_func_end SceneSetTest_InitAc
+_02345478: .word taskAc
+	arm_func_end initAc
 
 	arm_func_start SceneSetTest_ProcInit
 SceneSetTest_ProcInit: ; 0x0234547C
@@ -276,7 +276,7 @@ _023455B0:
 	mov r0, #0
 	bne _02345610
 	bl Dwci_SetParam
-	ldr r0, _02345624 ; =Dwci_SceneSetError
+	ldr r0, _02345624 ; =DWCi_SceneSetError
 	bl Dwci_ChangeScene
 	ldmia sp!, {r4, pc}
 _02345610:
@@ -286,12 +286,12 @@ _02345610:
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02345620: .word ov02_0235AB1C
-_02345624: .word Dwci_SceneSetError
+_02345624: .word DWCi_SceneSetError
 _02345628: .word DWCi_SceneSetTestCompletet
 	arm_func_end SceneSetTest_EndScene2
 
-	arm_func_start SceneSetTest_TaskAc
-SceneSetTest_TaskAc: ; 0x0234562C
+	arm_func_start taskAc
+taskAc: ; 0x0234562C
 	stmdb sp!, {r3, r4, r5, lr}
 	ldr r1, _023456C4 ; =ov02_0235AB1C
 	mov r4, r0
@@ -324,7 +324,7 @@ _02345694:
 	mvn r1, #9
 	cmp r0, r1
 	ldrge r0, _023456C8 ; =0xFFFF3BE9
-	bl Dwci_SetErrorCode
+	bl DWCi_SetErrorCode
 	mov r0, #0x12
 	bl DWCi_SNDlPlay
 _023456AC:
@@ -338,23 +338,23 @@ _023456AC:
 _023456C4: .word ov02_0235AB1C
 _023456C8: .word 0xFFFF3BE9
 _023456CC: .word SceneSetTest_EndScene
-	arm_func_end SceneSetTest_TaskAc
+	arm_func_end taskAc
 
-	arm_func_start AcAlloc
-AcAlloc: ; 0x023456D0
+	arm_func_start acAlloc
+acAlloc: ; 0x023456D0
 	ldr ip, _023456E0 ; =DWCi_HEAPlAllocEx
 	mov r0, r1
 	mov r1, #0x20
 	bx ip
 	.align 2, 0
 _023456E0: .word DWCi_HEAPlAllocEx
-	arm_func_end AcAlloc
+	arm_func_end acAlloc
 
-	arm_func_start AcFree
-AcFree: ; 0x023456E4
+	arm_func_start acFree
+acFree: ; 0x023456E4
 	ldr ip, _023456F0 ; =DWCi_HEAPlFree2
 	mov r0, r1
 	bx ip
 	.align 2, 0
 _023456F0: .word DWCi_HEAPlFree2
-	arm_func_end AcFree
+	arm_func_end acFree

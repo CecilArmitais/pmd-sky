@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_IptlInit
-Dwci_IptlInit: ; 0x0234E858
+	arm_func_start DWCi_IPTlInit
+DWCi_IPTlInit: ; 0x0234E858
 	stmdb sp!, {r3, lr}
 	sub sp, sp, #8
 	mov r0, #0x3a
@@ -34,15 +34,15 @@ _0234E888:
 	beq _0234E8C4
 	bl OS_Terminate
 _0234E8C4:
-	bl Dwci_IptlRead
+	bl DWCi_IPTlRead
 	add sp, sp, #8
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234E8D0: .word ov02_0235AB8C
-	arm_func_end Dwci_IptlInit
+	arm_func_end DWCi_IPTlInit
 
-	arm_func_start Dwci_IptlEnd
-Dwci_IptlEnd: ; 0x0234E8D4
+	arm_func_start DWCi_IPTlEnd
+DWCi_IPTlEnd: ; 0x0234E8D4
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, #4
 	mov r4, r5
@@ -54,23 +54,23 @@ _0234E8E0:
 	bl TP_CheckError
 	cmp r0, #0
 	bne _0234E8E0
-	ldr r0, _0234E908 ; =ov02_0235AB90
+	ldr r0, _0234E908 ; =MemInput
 	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_0234E908: .word ov02_0235AB90
-	arm_func_end Dwci_IptlEnd
+_0234E908: .word MemInput
+	arm_func_end DWCi_IPTlEnd
 
-	arm_func_start Dwci_IptlRead
-Dwci_IptlRead: ; 0x0234E90C
+	arm_func_start DWCi_IPTlRead
+DWCi_IPTlRead: ; 0x0234E90C
 	stmdb sp!, {r3, lr}
-	bl Input_ReadKey
-	bl Input_ReadTouch
+	bl readKey
+	bl readTouch
 	ldmia sp!, {r3, pc}
-	arm_func_end Dwci_IptlRead
+	arm_func_end DWCi_IPTlRead
 
-	arm_func_start Input_ReadKey
-Input_ReadKey: ; 0x0234E91C
+	arm_func_start readKey
+readKey: ; 0x0234E91C
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r1, _0234EA0C ; =0x04000130
 	ldr r0, _0234EA10 ; =0x027FFFA8
@@ -140,10 +140,10 @@ _0234EA10: .word 0x027FFFA8
 _0234EA14: .word ov02_0235AB8C
 _0234EA18: .word 0x00002FFF
 _0234EA1C: .word ov02_0235AB94
-	arm_func_end Input_ReadKey
+	arm_func_end readKey
 
-	arm_func_start Input_ReadTouch
-Input_ReadTouch: ; 0x0234EA20
+	arm_func_start readTouch
+readTouch: ; 0x0234EA20
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
 	ldr r0, _0234EBB8 ; =ov02_0235AB8C
@@ -252,10 +252,10 @@ _0234EB8C:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _0234EBB8: .word ov02_0235AB8C
-	arm_func_end Input_ReadTouch
+	arm_func_end readTouch
 
-	arm_func_start Dwci_IptlCheckTrigger
-Dwci_IptlCheckTrigger: ; 0x0234EBBC
+	arm_func_start DWCi_IPTlCheckTrigger
+DWCi_IPTlCheckTrigger: ; 0x0234EBBC
 	ldr r1, _0234EBF4 ; =0x027FFFA8
 	ldrh r1, [r1]
 	and r1, r1, #0x8000
@@ -273,10 +273,10 @@ Dwci_IptlCheckTrigger: ; 0x0234EBBC
 	.align 2, 0
 _0234EBF4: .word 0x027FFFA8
 _0234EBF8: .word ov02_0235AB8C
-	arm_func_end Dwci_IptlCheckTrigger
+	arm_func_end DWCi_IPTlCheckTrigger
 
-	arm_func_start Dwci_IptlCheckRepeat
-Dwci_IptlCheckRepeat: ; 0x0234EBFC
+	arm_func_start DWCi_IPTlCheckRepeat
+DWCi_IPTlCheckRepeat: ; 0x0234EBFC
 	ldr r1, _0234EC34 ; =0x027FFFA8
 	ldrh r1, [r1]
 	and r1, r1, #0x8000
@@ -294,10 +294,10 @@ Dwci_IptlCheckRepeat: ; 0x0234EBFC
 	.align 2, 0
 _0234EC34: .word 0x027FFFA8
 _0234EC38: .word ov02_0235AB8C
-	arm_func_end Dwci_IptlCheckRepeat
+	arm_func_end DWCi_IPTlCheckRepeat
 
-	arm_func_start Dwci_IptlCheckRelease
-Dwci_IptlCheckRelease: ; 0x0234EC3C
+	arm_func_start DWCi_IPTlCheckRelease
+DWCi_IPTlCheckRelease: ; 0x0234EC3C
 	ldr r1, _0234EC74 ; =0x027FFFA8
 	ldrh r1, [r1]
 	and r1, r1, #0x8000
@@ -315,10 +315,10 @@ Dwci_IptlCheckRelease: ; 0x0234EC3C
 	.align 2, 0
 _0234EC74: .word 0x027FFFA8
 _0234EC78: .word ov02_0235AB8C
-	arm_func_end Dwci_IptlCheckRelease
+	arm_func_end DWCi_IPTlCheckRelease
 
-	arm_func_start Dwci_TPlCheck
-Dwci_TPlCheck: ; 0x0234EC7C
+	arm_func_start DWCi_TPlCheck
+DWCi_TPlCheck: ; 0x0234EC7C
 	ldr r1, _0234ECFC ; =0x027FFFA8
 	ldrh r1, [r1]
 	and r1, r1, #0x8000
@@ -354,10 +354,10 @@ Dwci_TPlCheck: ; 0x0234EC7C
 	.align 2, 0
 _0234ECFC: .word 0x027FFFA8
 _0234ED00: .word ov02_0235AB8C
-	arm_func_end Dwci_TPlCheck
+	arm_func_end DWCi_TPlCheck
 
-	arm_func_start Dwci_TPlCheckTrigger
-Dwci_TPlCheckTrigger: ; 0x0234ED04
+	arm_func_start DWCi_TPlCheckTrigger
+DWCi_TPlCheckTrigger: ; 0x0234ED04
 	ldr r1, _0234ED84 ; =0x027FFFA8
 	ldrh r1, [r1]
 	and r1, r1, #0x8000
@@ -393,10 +393,10 @@ Dwci_TPlCheckTrigger: ; 0x0234ED04
 	.align 2, 0
 _0234ED84: .word 0x027FFFA8
 _0234ED88: .word ov02_0235AB8C
-	arm_func_end Dwci_TPlCheckTrigger
+	arm_func_end DWCi_TPlCheckTrigger
 
-	arm_func_start Dwci_TPlCheckRepeat
-Dwci_TPlCheckRepeat: ; 0x0234ED8C
+	arm_func_start DWCi_TPlCheckRepeat
+DWCi_TPlCheckRepeat: ; 0x0234ED8C
 	ldr r1, _0234EE0C ; =0x027FFFA8
 	ldrh r1, [r1]
 	and r1, r1, #0x8000
@@ -432,10 +432,10 @@ Dwci_TPlCheckRepeat: ; 0x0234ED8C
 	.align 2, 0
 _0234EE0C: .word 0x027FFFA8
 _0234EE10: .word ov02_0235AB8C
-	arm_func_end Dwci_TPlCheckRepeat
+	arm_func_end DWCi_TPlCheckRepeat
 
-	arm_func_start Dwci_TPlCheckRelease
-Dwci_TPlCheckRelease: ; 0x0234EE14
+	arm_func_start DWCi_TPlCheckRelease
+DWCi_TPlCheckRelease: ; 0x0234EE14
 	ldr r1, _0234EE94 ; =0x027FFFA8
 	ldrh r1, [r1]
 	and r1, r1, #0x8000
@@ -471,10 +471,10 @@ Dwci_TPlCheckRelease: ; 0x0234EE14
 	.align 2, 0
 _0234EE94: .word 0x027FFFA8
 _0234EE98: .word ov02_0235AB8C
-	arm_func_end Dwci_TPlCheckRelease
+	arm_func_end DWCi_TPlCheckRelease
 
-	arm_func_start Dwci_TPlCheckATrigger
-Dwci_TPlCheckATrigger: ; 0x0234EE9C
+	arm_func_start DWCi_TPlCheckATrigger
+DWCi_TPlCheckATrigger: ; 0x0234EE9C
 	stmdb sp!, {r3, lr}
 	sub sp, sp, #8
 	ldr r1, _0234EF00 ; =0x027FFFA8
@@ -497,15 +497,15 @@ Dwci_TPlCheckATrigger: ; 0x0234EE9C
 	add r0, sp, #0
 	add r1, r2, r1
 	strh r1, [sp, #6]
-	bl Dwci_TPlCheckTrigger
+	bl DWCi_TPlCheckTrigger
 	add sp, sp, #8
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234EF00: .word 0x027FFFA8
-	arm_func_end Dwci_TPlCheckATrigger
+	arm_func_end DWCi_TPlCheckATrigger
 
-	arm_func_start Dwci_TPlGet
-Dwci_TPlGet: ; 0x0234EF04
+	arm_func_start DWCi_TPlGet
+DWCi_TPlGet: ; 0x0234EF04
 	ldr r1, _0234EF64 ; =0x027FFFA8
 	ldrh r1, [r1]
 	and r1, r1, #0x8000
@@ -534,10 +534,10 @@ _0234EF4C:
 	.align 2, 0
 _0234EF64: .word 0x027FFFA8
 _0234EF68: .word ov02_0235AB8C
-	arm_func_end Dwci_TPlGet
+	arm_func_end DWCi_TPlGet
 
-	arm_func_start Dwci_IptlCheckFold
-Dwci_IptlCheckFold: ; 0x0234EF6C
+	arm_func_start DWCi_IPTlCheckFold
+DWCi_IPTlCheckFold: ; 0x0234EF6C
 	stmdb sp!, {r3, lr}
 	ldr r0, _0234EFE0 ; =ov02_0235AB8C
 	ldrb r0, [r0]
@@ -571,4 +571,4 @@ _0234EFB4:
 	.align 2, 0
 _0234EFE0: .word ov02_0235AB8C
 _0234EFE4: .word 0x027FFFA8
-	arm_func_end Dwci_IptlCheckFold
+	arm_func_end DWCi_IPTlCheckFold

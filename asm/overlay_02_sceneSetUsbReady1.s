@@ -154,7 +154,7 @@ SceneSetUsbReady1_ProcScene: ; 0x02346338
 SceneSetUsbReady1_Input: ; 0x0234634C
 	stmdb sp!, {r3, lr}
 	mov r0, #2
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq _0234636C
 	mov r0, #0

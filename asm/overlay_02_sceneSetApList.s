@@ -388,7 +388,7 @@ SceneSetApList_Input: ; 0x0233D400
 	cmpeq r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
 	ldr r0, _0233D64C ; =DWCi_R_SCR
-	bl Dwci_TPlCheckTrigger
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq _0233D498
 	ldr r0, _0233D648 ; =ov02_0235AAD8
@@ -399,7 +399,7 @@ SceneSetApList_Input: ; 0x0233D400
 	mov r4, #0
 _0233D448:
 	mov r0, r5
-	bl Dwci_TPlCheckTrigger
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq _0233D488
 	cmp r4, #4
@@ -422,14 +422,14 @@ _0233D488:
 	blo _0233D448
 _0233D498:
 	ldr r0, _0233D64C ; =DWCi_R_SCR
-	bl Dwci_TPlCheckRelease
+	bl DWCi_TPlCheckRelease
 	cmp r0, #0
 	beq _0233D514
 	ldr r4, _0233D650 ; =SceneSetApList_R_TOUCH
 	mov r5, #0
 _0233D4B0:
 	mov r0, r4
-	bl Dwci_TPlCheckRelease
+	bl DWCi_TPlCheckRelease
 	cmp r0, #0
 	beq _0233D504
 	ldr r0, _0233D648 ; =ov02_0235AAD8
@@ -457,7 +457,7 @@ _0233D504:
 	blt _0233D4B0
 _0233D514:
 	mov r0, #1
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq _0233D534
 	mov r0, #1
@@ -466,7 +466,7 @@ _0233D514:
 	ldmia sp!, {r3, r4, r5, pc}
 _0233D534:
 	mov r0, #2
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq _0233D550
 	mov r0, #0
@@ -474,14 +474,14 @@ _0233D534:
 	ldmia sp!, {r3, r4, r5, pc}
 _0233D550:
 	mov r0, #0x200
-	bl Dwci_IptlCheckRepeat
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq _0233D568
 	bl scrollDown
 	ldmia sp!, {r3, r4, r5, pc}
 _0233D568:
 	mov r0, #0x200
-	bl Dwci_IptlCheckRelease
+	bl DWCi_IPTlCheckRelease
 	cmp r0, #0
 	beq _0233D58C
 	ldr r0, _0233D648 ; =ov02_0235AAD8
@@ -491,14 +491,14 @@ _0233D568:
 	ldmia sp!, {r3, r4, r5, pc}
 _0233D58C:
 	mov r0, #0x100
-	bl Dwci_IptlCheckRepeat
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq _0233D5A4
 	bl scrollUp
 	ldmia sp!, {r3, r4, r5, pc}
 _0233D5A4:
 	mov r0, #0x100
-	bl Dwci_IptlCheckRelease
+	bl DWCi_IPTlCheckRelease
 	cmp r0, #0
 	beq _0233D5C8
 	ldr r0, _0233D648 ; =ov02_0235AAD8
@@ -508,7 +508,7 @@ _0233D5A4:
 	ldmia sp!, {r3, r4, r5, pc}
 _0233D5C8:
 	mov r0, #0x40
-	bl Dwci_IptlCheckRepeat
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq _0233D5E4
 	mov r0, #1
@@ -516,7 +516,7 @@ _0233D5C8:
 	ldmia sp!, {r3, r4, r5, pc}
 _0233D5E4:
 	mov r0, #0x40
-	bl Dwci_IptlCheckRelease
+	bl DWCi_IPTlCheckRelease
 	cmp r0, #0
 	beq _0233D608
 	ldr r0, _0233D648 ; =ov02_0235AAD8
@@ -526,7 +526,7 @@ _0233D5E4:
 	ldmia sp!, {r3, r4, r5, pc}
 _0233D608:
 	mov r0, #0x80
-	bl Dwci_IptlCheckRepeat
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq _0233D624
 	mov r0, #3
@@ -534,7 +534,7 @@ _0233D608:
 	ldmia sp!, {r3, r4, r5, pc}
 _0233D624:
 	mov r0, #0x80
-	bl Dwci_IptlCheckRelease
+	bl DWCi_IPTlCheckRelease
 	cmp r0, #0
 	ldmeqia sp!, {r3, r4, r5, pc}
 	ldr r0, _0233D648 ; =ov02_0235AAD8

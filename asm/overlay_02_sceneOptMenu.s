@@ -247,7 +247,7 @@ SceneOptMenu_Input: ; 0x0233AC34
 	mov r4, #0
 _0233AC40:
 	mov r0, r5
-	bl Dwci_TPlCheckTrigger
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq _0233AC90
 	mov r0, #1
@@ -272,7 +272,7 @@ _0233AC90:
 	add r5, r5, #8
 	blo _0233AC40
 	mov r0, #1
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq _0233ACBC
 	mov r0, #1
@@ -280,7 +280,7 @@ _0233AC90:
 	ldmia sp!, {r3, r4, r5, pc}
 _0233ACBC:
 	mov r0, #2
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq _0233ACD8
 	mov r0, #0
@@ -288,7 +288,7 @@ _0233ACBC:
 	ldmia sp!, {r3, r4, r5, pc}
 _0233ACD8:
 	mov r0, #0x40
-	bl Dwci_IptlCheckRepeat
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq _0233ACF4
 	mov r0, #1
@@ -296,7 +296,7 @@ _0233ACD8:
 	ldmia sp!, {r3, r4, r5, pc}
 _0233ACF4:
 	mov r0, #0x80
-	bl Dwci_IptlCheckRepeat
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	ldmeqia sp!, {r3, r4, r5, pc}
 	mov r0, #3

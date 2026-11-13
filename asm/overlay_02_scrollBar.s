@@ -179,7 +179,7 @@ _02346B44:
 	strb r2, [r1, #0x1d]
 	ldr r0, [r0]
 	add r0, r0, #0x14
-	bl Dwci_TPlGet
+	bl DWCi_TPlGet
 	ldr r0, _02346C5C ; =MemSb
 	mov r1, #1
 	ldr r3, [r0]
@@ -251,11 +251,11 @@ moveBar: ; 0x02346C60
 	stmdb sp!, {r3, r4, lr}
 	sub sp, sp, #4
 	ldr r0, _02346D24 ; =DWCi_R_SCR
-	bl Dwci_TPlCheck
+	bl DWCi_TPlCheck
 	cmp r0, #0
 	beq _02346CFC
 	add r0, sp, #0
-	bl Dwci_TPlGet
+	bl DWCi_TPlGet
 	ldr r0, _02346D28 ; =MemSb
 	ldrh r1, [sp]
 	ldr r3, [r0]
@@ -362,7 +362,7 @@ _02346DD0: .word MemSb
 setBar: ; 0x02346DD4
 	stmdb sp!, {r3, lr}
 	add r0, sp, #0
-	bl Dwci_TPlGet
+	bl DWCi_TPlGet
 	ldr r0, _02346E34 ; =MemSb
 	ldr r2, _02346E38 ; =BAR_LENGTH
 	ldr ip, [r0]
@@ -398,7 +398,7 @@ isTrigger: ; 0x02346E3C
 	mov r0, #1
 	bl calcRect
 	add r0, sp, #0
-	bl Dwci_TPlCheckRepeat
+	bl DWCi_TPlCheckRepeat
 	cmp r0, #0
 	addne sp, sp, #8
 	movne r0, #1
@@ -410,7 +410,7 @@ _02346E70:
 	mov r1, r4
 	bl calcRect
 	mov r0, r4
-	bl Dwci_TPlCheckRepeat
+	bl DWCi_TPlCheckRepeat
 	cmp r0, #0
 	addne sp, sp, #8
 	movne r0, r5
@@ -422,7 +422,7 @@ _02346E70:
 	mov r0, #4
 	bl calcRect
 	add r0, sp, #0
-	bl Dwci_TPlCheckTrigger
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	movne r0, #4
 	moveq r0, #0
@@ -441,7 +441,7 @@ _02346ED8:
 	mov r1, r4
 	bl calcRect
 	mov r0, r4
-	bl Dwci_TPlCheck
+	bl DWCi_TPlCheck
 	cmp r0, #0
 	addne sp, sp, #8
 	movne r0, r5

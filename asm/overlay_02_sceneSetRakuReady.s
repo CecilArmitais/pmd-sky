@@ -156,7 +156,7 @@ SceneSetRakuReady_ProcScene: ; 0x02343618
 SceneSetRakuReady_Input: ; 0x02343638
 	stmdb sp!, {r3, lr}
 	mov r0, #2
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq _02343658
 	mov r0, #0

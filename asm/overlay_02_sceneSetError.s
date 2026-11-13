@@ -348,7 +348,7 @@ SceneSetError_ProcScene: ; 0x02340138
 SceneSetError_Input: ; 0x0234014C
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0

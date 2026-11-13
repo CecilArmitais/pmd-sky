@@ -212,7 +212,7 @@ _0233CA0C: .word SceneSetAossButton_ProcError
 SceneSetAossButton_Input: ; 0x0233CA10
 	stmdb sp!, {r3, lr}
 	mov r0, #2
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq _0233CA30
 	mov r0, #0
@@ -374,7 +374,7 @@ _0233CC10: .word DWCi_SceneSetAossComplete
 	arm_func_start SceneSetAossButton_TaskVBlank
 SceneSetAossButton_TaskVBlank: ; 0x0233CC14
 	stmdb sp!, {r3, lr}
-	bl Dwci_IptlRead
+	bl DWCi_IPTlRead
 	mov r0, #0
 	bl DWCi_TSKlAct
 	bl SceneSetAossButton_Input

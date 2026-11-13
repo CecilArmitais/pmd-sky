@@ -10,7 +10,7 @@ DWCi_MOV_MBP_MemInit: ; 0x02349EFC
 	add r1, r0, #0x160
 	str r0, [r2]
 	add r0, r1, #0x1b000
-	bl Dwci_Mov_WH_MemInit
+	bl DWCi_MOV_WH_MemInit
 	ldr r1, _02349F38 ; =ov02_0235AB60
 	mov r2, #0
 	ldr r0, [r1]

@@ -125,7 +125,7 @@ SceneSetRakuButton1_ProcScene: ; 0x02342F44
 SceneSetRakuButton1_Input: ; 0x02342F64
 	stmdb sp!, {r3, lr}
 	mov r0, #2
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq _02342F84
 	mov r0, #0

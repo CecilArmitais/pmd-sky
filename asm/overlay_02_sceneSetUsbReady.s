@@ -149,14 +149,14 @@ SceneSetUsbReady_ProcScene: ; 0x02345F78
 SceneSetUsbReady_Input: ; 0x02345F8C
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq _02345FA8
 	mov r0, #1
 	bl DWCi_BTNlSet
 _02345FA8:
 	mov r0, #2
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0

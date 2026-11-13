@@ -294,7 +294,7 @@ _02334928:
 	add r0, r5, r0, lsl #2
 	bl DWCi_Coord2Rect
 	mov r0, sb
-	bl Dwci_TPlCheckTrigger
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq _02334A18
 	ldr r0, _02334A3C ; =MemBtn

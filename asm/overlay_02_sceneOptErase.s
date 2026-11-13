@@ -137,14 +137,14 @@ SceneOptErase_ProcScene: ; 0x02339FC4
 SceneOptErase_Input: ; 0x02339FD8
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq _02339FF4
 	mov r0, #1
 	bl DWCi_BTNlSet
 _02339FF4:
 	mov r0, #2
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0

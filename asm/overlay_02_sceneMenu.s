@@ -181,7 +181,7 @@ SceneMenu_Input: ; 0x02339B00
 	mov r4, #0
 _02339B0C:
 	mov r0, r5
-	bl Dwci_TPlCheckTrigger
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq _02339B5C
 	mov r0, #1
@@ -206,7 +206,7 @@ _02339B5C:
 	add r5, r5, #8
 	blo _02339B0C
 	mov r0, #1
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq _02339B88
 	mov r0, #1
@@ -214,7 +214,7 @@ _02339B5C:
 	ldmia sp!, {r3, r4, r5, pc}
 _02339B88:
 	mov r0, #2
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq _02339BA4
 	mov r0, #0
@@ -222,7 +222,7 @@ _02339B88:
 	ldmia sp!, {r3, r4, r5, pc}
 _02339BA4:
 	mov r0, #0x40
-	bl Dwci_IptlCheckRepeat
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq _02339BC0
 	mov r0, #1
@@ -230,7 +230,7 @@ _02339BA4:
 	ldmia sp!, {r3, r4, r5, pc}
 _02339BC0:
 	mov r0, #0x80
-	bl Dwci_IptlCheckRepeat
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq _02339BDC
 	mov r0, #3
@@ -238,7 +238,7 @@ _02339BC0:
 	ldmia sp!, {r3, r4, r5, pc}
 _02339BDC:
 	mov r0, #0x20
-	bl Dwci_IptlCheckRepeat
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq _02339BF8
 	mov r0, #0
@@ -246,7 +246,7 @@ _02339BDC:
 	ldmia sp!, {r3, r4, r5, pc}
 _02339BF8:
 	mov r0, #0x10
-	bl Dwci_IptlCheckRepeat
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	ldmeqia sp!, {r3, r4, r5, pc}
 	mov r0, #2

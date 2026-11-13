@@ -496,7 +496,7 @@ Keyboard10_TouchTriger: ; 0x023377FC
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #8
 	ldr r0, _023379B8 ; =DWCi_R_SCR
-	bl Dwci_TPlCheckTrigger
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	addeq sp, sp, #8
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
@@ -514,7 +514,7 @@ _02337838:
 	mov r2, r5
 	bl DWCi_Coord2Rect
 	mov r0, r5
-	bl Dwci_TPlCheckTrigger
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq _02337898
 	ldr r0, _023379BC ; =MemKb10
@@ -549,7 +549,7 @@ _023378B8:
 	mov r2, r5
 	bl DWCi_Coord2Rect
 	mov r0, r5
-	bl Dwci_TPlCheckTrigger
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq _02337940
 	cmp r4, #0
@@ -596,7 +596,7 @@ _02337960:
 	mov r2, r4
 	bl DWCi_Coord2Rect
 	mov r0, r4
-	bl Dwci_TPlCheckTrigger
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq _023379A0
 	mov r0, #0
@@ -634,7 +634,7 @@ Keyboard10_TouchRelease: ; 0x023379D8
 	ldr r1, [r1]
 	mov r2, #0
 	strb r2, [r1, #0x60]
-	bl Dwci_TPlCheckRelease
+	bl DWCi_TPlCheckRelease
 	cmp r0, #0
 	addeq sp, sp, #8
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
@@ -648,7 +648,7 @@ _02337A14:
 	mov r2, r5
 	bl DWCi_Coord2Rect
 	mov r0, r5
-	bl Dwci_TPlCheckRelease
+	bl DWCi_TPlCheckRelease
 	cmp r0, #0
 	beq _02337A6C
 	ldr r0, _02337B7C ; =MemKb10
@@ -680,7 +680,7 @@ _02337A8C:
 	mov r2, r5
 	bl DWCi_Coord2Rect
 	mov r0, r5
-	bl Dwci_TPlCheckRelease
+	bl DWCi_TPlCheckRelease
 	cmp r0, #0
 	beq _02337AE8
 	ldr r0, _02337B7C ; =MemKb10
@@ -713,7 +713,7 @@ _02337B08:
 	mov r2, r5
 	bl DWCi_Coord2Rect
 	mov r0, r5
-	bl Dwci_TPlCheckRelease
+	bl DWCi_TPlCheckRelease
 	cmp r0, #0
 	beq _02337B64
 	ldr r0, _02337B7C ; =MemKb10
@@ -757,7 +757,7 @@ Keyboard10_Touch: ; 0x02337BA8
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #8
 	ldr r0, _02337D78 ; =DWCi_R_SCR
-	bl Dwci_TPlCheck
+	bl DWCi_TPlCheck
 	cmp r0, #0
 	beq _02337D58
 	ldr r7, _02337D7C ; =Keyboard10_C_KEY
@@ -770,7 +770,7 @@ _02337BD0:
 	mov r2, r4
 	bl DWCi_Coord2Rect
 	mov r0, r4
-	bl Dwci_TPlCheck
+	bl DWCi_TPlCheck
 	cmp r0, #0
 	beq _02337C10
 	ldr r0, _02337D84 ; =MemKb10
@@ -796,7 +796,7 @@ _02337C30:
 	mov r2, r4
 	bl DWCi_Coord2Rect
 	mov r0, r4
-	bl Dwci_TPlCheck
+	bl DWCi_TPlCheck
 	cmp r0, #0
 	beq _02337CE8
 	ldr r1, _02337D84 ; =MemKb10
@@ -853,7 +853,7 @@ _02337D08:
 	mov r2, r4
 	bl DWCi_Coord2Rect
 	mov r0, r4
-	bl Dwci_TPlCheck
+	bl DWCi_TPlCheck
 	cmp r0, #0
 	beq _02337D48
 	ldr r1, _02337D84 ; =MemKb10
@@ -918,35 +918,35 @@ _02337DE0: .word MemKb10
 Keyboard10_Key: ; 0x02337DE4
 	stmdb sp!, {r3, lr}
 	mov r0, #0x20
-	bl Dwci_IptlCheckRepeat
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq _02337E00
 	mov r0, #0
 	bl Keyboard10_MoveFocus
 _02337E00:
 	mov r0, #0x40
-	bl Dwci_IptlCheckRepeat
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq _02337E18
 	mov r0, #1
 	bl Keyboard10_MoveFocus
 _02337E18:
 	mov r0, #0x10
-	bl Dwci_IptlCheckRepeat
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq _02337E30
 	mov r0, #2
 	bl Keyboard10_MoveFocus
 _02337E30:
 	mov r0, #0x80
-	bl Dwci_IptlCheckRepeat
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq _02337E48
 	mov r0, #3
 	bl Keyboard10_MoveFocus
 _02337E48:
 	mov r0, #1
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq _02337EF4
 	ldr r0, _02337F70 ; =MemKb10
@@ -995,7 +995,7 @@ _02337EE4:
 	strb r1, [r0, #0x60]
 _02337EF4:
 	mov r0, #2
-	bl Dwci_IptlCheckRepeat
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq _02337F4C
 	ldr r0, _02337F70 ; =MemKb10
@@ -1019,7 +1019,7 @@ _02337F40:
 	ldmia sp!, {r3, pc}
 _02337F4C:
 	mov r0, #2
-	bl Dwci_IptlCheckRelease
+	bl DWCi_IPTlCheckRelease
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	ldr r0, _02337F70 ; =MemKb10

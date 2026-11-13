@@ -20,7 +20,7 @@ DWCi_RAKUlInit: ; 0x023393E0
 	mov r0, #0xf
 	mov r1, #0x40
 	str ip, [sp, #4]
-	blx Atermi_ApConfigStart
+	blx ATERMi_ApConfigStart
 	cmp r0, #1
 	beq _0233942C
 	bl OS_Terminate
@@ -39,7 +39,7 @@ _02339448: .word memAlloc
 	arm_func_start DWCi_RAKUlEnd
 DWCi_RAKUlEnd: ; 0x0233944C
 	stmdb sp!, {r3, lr}
-	blx Atermi_ApConfigEnd
+	blx ATERMi_ApConfigEnd
 	cmp r0, #1
 	beq _02339460
 	bl OS_Terminate
@@ -84,7 +84,7 @@ _023394C8:
 	ldmia sp!, {r3, pc}
 _023394D4:
 	add r0, sp, #0
-	blx Atermi_ApConfigGetResult
+	blx ATERMi_ApConfigGetResult
 	cmp r0, #1
 	beq _023394E8
 	bl OS_Terminate
@@ -117,7 +117,7 @@ DWCi_RAKUlSetResult: ; 0x0233952C
 	stmdb sp!, {r3, lr}
 	sub sp, sp, #0xe8
 	add r0, sp, #0
-	blx Atermi_ApConfigGetResult
+	blx ATERMi_ApConfigGetResult
 	cmp r0, #1
 	beq _02339548
 	bl OS_Terminate

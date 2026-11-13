@@ -133,14 +133,14 @@ SceneOptMovConfirm1_ProcScene: ; 0x0233B840
 SceneOptMovConfirm1_Input: ; 0x0233B854
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq _0233B870
 	mov r0, #1
 	bl DWCi_BTNlSet
 _0233B870:
 	mov r0, #2
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0

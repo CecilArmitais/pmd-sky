@@ -259,7 +259,7 @@ SceneSetSelectAp_Input: ; 0x02344100
 	mov r4, #0
 _0234410C:
 	mov r0, r5
-	bl Dwci_TPlCheckTrigger
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq _02344134
 	mov r0, #1
@@ -274,7 +274,7 @@ _02344134:
 	add r5, r5, #8
 	blo _0234410C
 	mov r0, #1
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq _02344160
 	mov r0, #1
@@ -282,7 +282,7 @@ _02344134:
 	ldmia sp!, {r3, r4, r5, pc}
 _02344160:
 	mov r0, #2
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq _0234417C
 	mov r0, #0
@@ -290,7 +290,7 @@ _02344160:
 	ldmia sp!, {r3, r4, r5, pc}
 _0234417C:
 	mov r0, #0x40
-	bl Dwci_IptlCheckRepeat
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq _02344198
 	mov r0, #1
@@ -298,7 +298,7 @@ _0234417C:
 	ldmia sp!, {r3, r4, r5, pc}
 _02344198:
 	mov r0, #0x80
-	bl Dwci_IptlCheckRepeat
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq _023441B4
 	mov r0, #3
@@ -306,7 +306,7 @@ _02344198:
 	ldmia sp!, {r3, r4, r5, pc}
 _023441B4:
 	mov r0, #0x20
-	bl Dwci_IptlCheckRepeat
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq _023441D0
 	mov r0, #0
@@ -314,7 +314,7 @@ _023441B4:
 	ldmia sp!, {r3, r4, r5, pc}
 _023441D0:
 	mov r0, #0x10
-	bl Dwci_IptlCheckRepeat
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	ldmeqia sp!, {r3, r4, r5, pc}
 	mov r0, #2

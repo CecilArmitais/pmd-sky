@@ -229,7 +229,7 @@ _02344DE0:
 	bl DWCi_Flag
 	add r0, r4, r0, lsl #5
 	add r0, r0, r7
-	bl Dwci_TPlCheckTrigger
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq _02344E80
 	mov r0, #1
@@ -271,7 +271,7 @@ _02344E80:
 	add r7, r7, #8
 	blo _02344DE0
 	mov r0, #1
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq _02344EAC
 	mov r0, #1
@@ -279,7 +279,7 @@ _02344E80:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _02344EAC:
 	mov r0, #2
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq _02344EC8
 	mov r0, #0
@@ -287,7 +287,7 @@ _02344EAC:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _02344EC8:
 	mov r0, #0x40
-	bl Dwci_IptlCheckRepeat
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq _02344EE4
 	mov r0, #1
@@ -295,7 +295,7 @@ _02344EC8:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _02344EE4:
 	mov r0, #0x80
-	bl Dwci_IptlCheckRepeat
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq _02344F00
 	mov r0, #3
@@ -303,7 +303,7 @@ _02344EE4:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _02344F00:
 	mov r0, #0x20
-	bl Dwci_IptlCheckRepeat
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq _02344F1C
 	mov r0, #0
@@ -311,7 +311,7 @@ _02344F00:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _02344F1C:
 	mov r0, #0x10
-	bl Dwci_IptlCheckRepeat
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, #2

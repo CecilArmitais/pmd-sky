@@ -269,7 +269,7 @@ SceneOptInfo_ProcScene: ; 0x0233A7C4
 SceneOptInfo_Input: ; 0x0233A7D8
 	stmdb sp!, {r3, lr}
 	mov r0, #2
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0

@@ -373,7 +373,7 @@ _023498A0:
 	add r1, r6, r1, lsl #2
 	bl DWCi_Coord2Rect
 	mov r0, r5
-	bl Dwci_TPlCheckTrigger
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq _023498DC
 	ldr r0, _023499A8 ; =MemWin
@@ -389,7 +389,7 @@ _023498DC:
 	blt _023498A0
 _023498F4:
 	mov r0, #1
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq _02349920
 	ldr r0, _023499A8 ; =MemWin
@@ -401,7 +401,7 @@ _023498F4:
 	strb r0, [r2, #0x1b]
 _02349920:
 	mov r0, #2
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq _0234994C
 	ldr r0, _023499A8 ; =MemWin

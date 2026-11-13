@@ -239,7 +239,7 @@ _02343BD0: .word SceneSetSearch_EndScene
 SceneSetSearch_Input: ; 0x02343BD4
 	stmdb sp!, {r3, lr}
 	mov r0, #2
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	bl DWCi_SNDlStop

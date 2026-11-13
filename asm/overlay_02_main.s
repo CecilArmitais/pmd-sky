@@ -84,7 +84,7 @@ _02338A20:
 	bl DWCi_ITRlIntr
 	bl DWCi_TSKlInit
 	bl DWCi_ARClInit
-	bl Dwci_IptlInit
+	bl DWCi_IPTlInit
 	bl DWCi_EFFlInit
 	mov r0, #0x700
 	mov r1, #0x20
@@ -272,7 +272,7 @@ Main_ProcEnd: ; 0x02338D18
 	bic r0, r0, #0x10000
 	str r0, [r1]
 	bl DWCi_SetLedNormal
-	bl Dwci_IptlEnd
+	bl DWCi_IPTlEnd
 	bl DWCi_ITRlEnd
 	bl DWCi_SNDlEnd
 	bl DWCi_CELLlEnd

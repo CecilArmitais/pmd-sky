@@ -63,7 +63,7 @@ _02338744:
 	bl OS_GetMacAddress
 	ldr r0, _023387E0 ; =aossAlloc
 	ldr r1, _023387E4 ; =aossFree
-	blx Aossi_InitLocal
+	blx AOSSi_InitLocal
 	cmp r0, #0
 	addeq sp, sp, #0x104
 	ldmeqia sp!, {pc}
@@ -81,7 +81,7 @@ _023387E4: .word aossFree
 DWCi_AOSSlEnd: ; 0x023387E8
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	blx Aossi_EndLocal
+	blx AOSSi_EndLocal
 	cmp r4, #0
 	beq _02338824
 	ldr r0, _02338830 ; =ov02_0235AA64
@@ -108,7 +108,7 @@ DWCi_AOSSlStart: ; 0x02338838
 	stmdb sp!, {r3, lr}
 	ldr r0, _02338894 ; =ov02_0235AA64
 	ldr r0, [r0, #4]
-	blx Aossi_Init
+	blx AOSSi_Init
 	cmp r0, #0
 	bne _02338860
 	ldr r1, _02338894 ; =ov02_0235AA64
@@ -178,12 +178,12 @@ Dwc_StartUtility: ; 0x023388B4
 	ldr r4, _02338950 ; =ov02_0235AA6C
 	mov r5, #0
 _02338910:
-	bl Dwci_IptlRead
+	bl DWCi_IPTlRead
 	ldr r0, [r4, #0xc]
 	blx r0
 	mov r0, r5
 	bl DWCi_TSKlAct
-	bl Dwci_IptlCheckFold
+	bl DWCi_IPTlCheckFold
 	bl DWCi_SetLedWireless
 	bl OS_WaitVBlankIntr
 	ldrb r0, [r4, #1]

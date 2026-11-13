@@ -138,7 +138,7 @@ _DWCi_MOVPrepare: ; 0x0234BF00
 	ldr r0, _0234BF7C ; =ov02_0235AB6C
 	ldr r0, [r0]
 	ldr r0, [r0, #0xac8]
-	bl Dwci_Mov_WH_SetGgid
+	bl DWCi_MOV_WH_SetGgid
 	ldr r0, _0234BF7C ; =ov02_0235AB6C
 	mov r1, #1
 	ldr r0, [r0]
@@ -181,7 +181,7 @@ DWCi_MOVStartAdmitChild: ; 0x0234BF80
 	movne r0, #0
 	ldmneia sp!, {r3, pc}
 	bl _DWCi_MOVPrepare
-	bl Dwci_Mov_WH_Initialize
+	bl DWCi_MOV_WH_Initialize
 	ldr r0, _0234BFC4 ; =ov02_0235AB6C
 	mov r2, #2
 	ldr r1, [r0]
@@ -331,17 +331,17 @@ _0234C18C:
 	str r1, [r0, #0xa9c]
 	cmp r2, #0x1e
 	ldmlsia sp!, {r3, pc}
-	bl Dwci_Mov_WH_GetSystemState
+	bl DWCi_MOV_WH_GetSystemState
 	cmp r0, #1
 	ldmneia sp!, {r3, pc}
-	bl Dwci_Mov_WH_End
+	bl DWCi_MOV_WH_End
 	ldr r0, _0234C378 ; =ov02_0235AB6C
 	mov r1, #0x14
 	ldr r0, [r0]
 	strb r1, [r0, #0xa90]
 	ldmia sp!, {r3, pc}
 _0234C1C4:
-	bl Dwci_Mov_WH_Finalize
+	bl DWCi_MOV_WH_Finalize
 	ldr r0, _0234C378 ; =ov02_0235AB6C
 	mov r3, #0
 	ldr r2, [r0]
@@ -356,17 +356,17 @@ _0234C1E8:
 	str r1, [r0, #0xa9c]
 	cmp r2, #0x1e
 	ldmlsia sp!, {r3, pc}
-	bl Dwci_Mov_WH_GetSystemState
+	bl DWCi_MOV_WH_GetSystemState
 	cmp r0, #1
 	ldmneia sp!, {r3, pc}
-	bl Dwci_Mov_WH_End
+	bl DWCi_MOV_WH_End
 	ldr r0, _0234C378 ; =ov02_0235AB6C
 	mov r1, #0x17
 	ldr r0, [r0]
 	strb r1, [r0, #0xa90]
 	ldmia sp!, {r3, pc}
 _0234C220:
-	bl Dwci_Mov_WH_Finalize
+	bl DWCi_MOV_WH_Finalize
 	ldr r0, _0234C378 ; =ov02_0235AB6C
 	mov r3, #0
 	ldr r2, [r0]
@@ -381,17 +381,17 @@ _0234C244:
 	str r1, [r0, #0xa9c]
 	cmp r2, #0x1e
 	ldmlsia sp!, {r3, pc}
-	bl Dwci_Mov_WH_GetSystemState
+	bl DWCi_MOV_WH_GetSystemState
 	cmp r0, #1
 	ldmneia sp!, {r3, pc}
-	bl Dwci_Mov_WH_End
+	bl DWCi_MOV_WH_End
 	ldr r0, _0234C378 ; =ov02_0235AB6C
 	mov r1, #0x1a
 	ldr r0, [r0]
 	strb r1, [r0, #0xa90]
 	ldmia sp!, {r3, pc}
 _0234C27C:
-	bl Dwci_Mov_WH_Finalize
+	bl DWCi_MOV_WH_Finalize
 	ldr r0, _0234C378 ; =ov02_0235AB6C
 	mov r3, #0
 	ldr r2, [r0]
@@ -406,10 +406,10 @@ _0234C2A0:
 	str r1, [r0, #0xa9c]
 	cmp r2, #0x1e
 	ldmlsia sp!, {r3, pc}
-	bl Dwci_Mov_WH_GetSystemState
+	bl DWCi_MOV_WH_GetSystemState
 	cmp r0, #1
 	bne _0234C2D8
-	bl Dwci_Mov_WH_End
+	bl DWCi_MOV_WH_End
 	ldr r0, _0234C378 ; =ov02_0235AB6C
 	mov r1, #0x1d
 	ldr r0, [r0]
@@ -429,10 +429,10 @@ _0234C2D8:
 	ldmneia sp!, {r3, pc}
 	cmp r3, #0x37
 	ldmlsia sp!, {r3, pc}
-	bl Dwci_Mov_WH_Finalize
+	bl DWCi_MOV_WH_Finalize
 	ldmia sp!, {r3, pc}
 _0234C314:
-	bl Dwci_Mov_WH_Finalize
+	bl DWCi_MOV_WH_Finalize
 	ldr r0, _0234C378 ; =ov02_0235AB6C
 	mov r3, #0
 	ldr r2, [r0]
@@ -447,17 +447,17 @@ _0234C338:
 	str r1, [r0, #0xa9c]
 	cmp r2, #0x1e
 	ldmlsia sp!, {r3, pc}
-	bl Dwci_Mov_WH_GetSystemState
+	bl DWCi_MOV_WH_GetSystemState
 	cmp r0, #1
 	ldmneia sp!, {r3, pc}
-	bl Dwci_Mov_WH_End
+	bl DWCi_MOV_WH_End
 	ldr r0, _0234C378 ; =ov02_0235AB6C
 	mov r1, #0x22
 	ldr r0, [r0]
 	strb r1, [r0, #0xa90]
 	ldmia sp!, {r3, pc}
 _0234C370:
-	bl Dwci_Mov_WH_Finalize
+	bl DWCi_MOV_WH_Finalize
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234C378: .word ov02_0235AB6C
@@ -498,7 +498,7 @@ _0234C3D0: .word MB_CommGetChildUser
 	arm_func_start _DWCi_MOVSearchChannel
 _DWCi_MOVSearchChannel: ; 0x0234C3D4
 	stmdb sp!, {r3, lr}
-	bl Dwci_Mov_WH_GetSystemState
+	bl DWCi_MOV_WH_GetSystemState
 	cmp r0, #9
 	addls pc, pc, r0, lsl #2
 	b _0234C470
@@ -514,10 +514,10 @@ _0234C3E8: ; jump table
 	b _0234C470 ; case 8
 	b _0234C468 ; case 9
 _0234C410:
-	bl Dwci_Mov_WH_StartMeasureChannel
+	bl DWCi_MOV_WH_StartMeasureChannel
 	ldmia sp!, {r3, pc}
 _0234C418:
-	bl Dwci_Mov_WH_GetMeasureChannel
+	bl DWCi_MOV_WH_GetMeasureChannel
 	ldr r2, _0234C478 ; =ov02_0235AB6C
 	mov ip, #0
 	ldr r1, [r2]
@@ -539,7 +539,7 @@ _0234C448:
 	strb r1, [r0, #0xa90]
 	ldmia sp!, {r3, pc}
 _0234C468:
-	bl Dwci_Mov_WH_Reset
+	bl DWCi_MOV_WH_Reset
 	ldmia sp!, {r3, pc}
 _0234C470:
 	bl OS_Terminate
@@ -664,7 +664,7 @@ _0234C5EC:
 	strb r1, [r0, #0xa90]
 	ldmia sp!, {r3, pc}
 _0234C604:
-	bl Dwci_Mov_WH_GetSystemState
+	bl DWCi_MOV_WH_GetSystemState
 	cmp r0, #0
 	beq _0234C62C
 	cmp r0, #1
@@ -673,7 +673,7 @@ _0234C604:
 	ldmeqia sp!, {r3, pc}
 	b _0234C640
 _0234C624:
-	bl Dwci_Mov_WH_End
+	bl DWCi_MOV_WH_End
 	ldmia sp!, {r3, pc}
 _0234C62C:
 	ldr r0, _0234C654 ; =ov02_0235AB6C
@@ -696,7 +696,7 @@ _DWCi_MOV_ReadyMovUserID: ; 0x0234C658
 	stmdb sp!, {r3, lr}
 	bl Parent_InitDataShare
 	ldr r0, _0234C67C ; =JudgeConnectableChild
-	bl Dwci_Mov_WH_SetJudgeAcceptFunc
+	bl DWCi_MOV_WH_SetJudgeAcceptFunc
 	ldr r0, _0234C680 ; =ov02_0235AB6C
 	mov r1, #8
 	ldr r0, [r0]
@@ -710,7 +710,7 @@ _0234C680: .word ov02_0235AB6C
 	arm_func_start _DWCi_MOV_MovUserID
 _DWCi_MOV_MovUserID: ; 0x0234C684
 	stmdb sp!, {r3, lr}
-	bl Dwci_Mov_WH_GetSystemState
+	bl DWCi_MOV_WH_GetSystemState
 	cmp r0, #6
 	addls pc, pc, r0, lsl #2
 	ldmia sp!, {r3, pc}
@@ -732,7 +732,7 @@ _0234C6B4:
 	add r1, r3, #1
 	mov r1, r1, lsl #0x10
 	mov r1, r1, lsr #0x10
-	bl Dwci_Mov_WH_ParentConnect
+	bl DWCi_MOV_WH_ParentConnect
 	ldmia sp!, {r3, pc}
 _0234C6E0:
 	ldr r1, _0234C85C ; =ov02_0235AB6C
@@ -857,11 +857,11 @@ _0234C874: .word ov02_0235AB6C
 	arm_func_start _DWCi_MOVEnd
 _DWCi_MOVEnd: ; 0x0234C878
 	stmdb sp!, {r3, lr}
-	bl Dwci_Mov_WH_GetSystemState
+	bl DWCi_MOV_WH_GetSystemState
 	cmp r0, #1
 	movne r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_Mov_WH_End
+	bl DWCi_MOV_WH_End
 	ldr r1, _0234C8A4 ; =ov02_0235AB6C
 	mov r0, #1
 	ldr r1, [r1]
@@ -946,12 +946,12 @@ _0234C970:
 	ldr r0, [r0, #0xab0]
 	strb r1, [r0, #4]
 _0234C99C:
-	bl Dwci_Mov_WH_GetSystemState
+	bl DWCi_MOV_WH_GetSystemState
 	cmp r0, #5
 	ldmneia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	ldr r0, _0234CA8C ; =ov02_0235AB6C
 	ldr r0, [r0]
-	bl Dwci_Mov_WH_StepDS
+	bl DWCi_MOV_WH_StepDS
 	cmp r0, #0
 	bne _0234C9D4
 	ldr r0, _0234CA8C ; =ov02_0235AB6C
@@ -973,7 +973,7 @@ _0234C9D4:
 _0234C9F8:
 	mov r0, #0
 	str r0, [r1, #0x204]
-	bl Dwci_Mov_WH_GetBitmap
+	bl DWCi_MOV_WH_GetBitmap
 	cmp r0, #3
 	beq _0234CA20
 	ldr r0, _0234CA8C ; =ov02_0235AB6C
@@ -990,7 +990,7 @@ _0234CA20:
 	mov r8, r6
 _0234CA38:
 	mov r0, r7
-	bl Dwci_Mov_WH_GetSharedDataAdr
+	bl DWCi_MOV_WH_GetSharedDataAdr
 	cmp r0, #0
 	ldreq r0, [sb]
 	addeq r0, r0, r7, lsl #2

@@ -125,7 +125,7 @@ SceneOptMovWait_ProcScene: ; 0x0233C4B4
 SceneOptMovWait_Input: ; 0x0233C4C8
 	stmdb sp!, {r3, lr}
 	mov r0, #2
-	bl Dwci_IptlCheckTrigger
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq _0233C4E8
 	mov r0, #0

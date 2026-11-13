@@ -3,25 +3,25 @@
 
 	.text
 
-	arm_func_start Dwci_SceneSetTestCompletet
-Dwci_SceneSetTestCompletet: ; 0x023456F4
+	arm_func_start DWCi_SceneSetTestCompletet
+DWCi_SceneSetTestCompletet: ; 0x023456F4
 	stmdb sp!, {r3, lr}
 	ldr r0, _0234571C ; =ov02_0235AB24
 	mov r1, #0
 	strb r1, [r0]
-	bl SceneSetTestCompletet_InitGraphics
+	bl SceneSetTestComplete_InitGraphics
 	mov r0, #0x2d
 	bl DWCi_CMNlMsgDraw
-	ldr r0, _02345720 ; =SceneSetTestCompletet_ProcInit
+	ldr r0, _02345720 ; =SceneSetTestComplete_ProcInit
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234571C: .word ov02_0235AB24
-_02345720: .word SceneSetTestCompletet_ProcInit
-	arm_func_end Dwci_SceneSetTestCompletet
+_02345720: .word SceneSetTestComplete_ProcInit
+	arm_func_end DWCi_SceneSetTestCompletet
 
-	arm_func_start SceneSetTestCompletet_InitGraphics
-SceneSetTestCompletet_InitGraphics: ; 0x02345724
+	arm_func_start SceneSetTestComplete_InitGraphics
+SceneSetTestComplete_InitGraphics: ; 0x02345724
 	stmdb sp!, {r3, lr}
 	ldr r0, _02345780 ; =ov02_02353C80
 	ldr r1, _02345784 ; =GX_LoadBG2Scr
@@ -50,10 +50,10 @@ _02345780: .word ov02_02353C80
 _02345784: .word GX_LoadBG2Scr
 _02345788: .word 0x04001008
 _0234578C: .word 0x0400000A
-	arm_func_end SceneSetTestCompletet_InitGraphics
+	arm_func_end SceneSetTestComplete_InitGraphics
 
-	arm_func_start SceneSetTestCompletet_ProcInit
-SceneSetTestCompletet_ProcInit: ; 0x02345790
+	arm_func_start SceneSetTestComplete_ProcInit
+SceneSetTestComplete_ProcInit: ; 0x02345790
 	stmdb sp!, {r3, lr}
 	mov r0, #2
 	mov r1, #0
@@ -63,42 +63,42 @@ SceneSetTestCompletet_ProcInit: ; 0x02345790
 	mov r0, #0
 	mov r1, #0x15
 	bl DWCi_GXlVisible
-	ldr r0, _023457C0 ; =SceneSetTestCompletet_ProcInit1
+	ldr r0, _023457C0 ; =SceneSetTestComplete_ProcInit1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_023457C0: .word SceneSetTestCompletet_ProcInit1
-	arm_func_end SceneSetTestCompletet_ProcInit
+_023457C0: .word SceneSetTestComplete_ProcInit1
+	arm_func_end SceneSetTestComplete_ProcInit
 
-	arm_func_start SceneSetTestCompletet_ProcInit1
-SceneSetTestCompletet_ProcInit1: ; 0x023457C4
+	arm_func_start SceneSetTestComplete_ProcInit1
+SceneSetTestComplete_ProcInit1: ; 0x023457C4
 	stmdb sp!, {r3, lr}
 	mov r0, #0
 	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	ldr r0, _023457E4 ; =SceneSetTestCompletet_ProcScene
+	ldr r0, _023457E4 ; =SceneSetTestComplete_ProcScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_023457E4: .word SceneSetTestCompletet_ProcScene
-	arm_func_end SceneSetTestCompletet_ProcInit1
+_023457E4: .word SceneSetTestComplete_ProcScene
+	arm_func_end SceneSetTestComplete_ProcInit1
 
-	arm_func_start SceneSetTestCompletet_ProcScene
-SceneSetTestCompletet_ProcScene: ; 0x023457E8
+	arm_func_start SceneSetTestComplete_ProcScene
+SceneSetTestComplete_ProcScene: ; 0x023457E8
 	stmdb sp!, {r3, lr}
-	bl SceneSetTestCompletet_Wait
-	bl SceneSetTestCompletet_Draw
+	bl SceneSetTestComplete_Wait
+	bl SceneSetTestComplete_Draw
 	ldmia sp!, {r3, pc}
-	arm_func_end SceneSetTestCompletet_ProcScene
+	arm_func_end SceneSetTestComplete_ProcScene
 
-	arm_func_start SceneSetTestCompletet_Draw
-SceneSetTestCompletet_Draw: ; 0x023457F8
+	arm_func_start SceneSetTestComplete_Draw
+SceneSetTestComplete_Draw: ; 0x023457F8
 	bx lr
-	arm_func_end SceneSetTestCompletet_Draw
+	arm_func_end SceneSetTestComplete_Draw
 
-	arm_func_start SceneSetTestCompletet_EndScene
-SceneSetTestCompletet_EndScene: ; 0x023457FC
+	arm_func_start SceneSetTestComplete_EndScene
+SceneSetTestComplete_EndScene: ; 0x023457FC
 	stmdb sp!, {r3, lr}
 	add r1, sp, #0
 	mov r0, #0
@@ -118,15 +118,15 @@ _0234581C:
 	mov r2, #0x15
 	mov r3, #8
 	bl DWCi_EFFlFade
-	ldr r0, _02345850 ; =SceneSetTestCompletet_EndScene1
+	ldr r0, _02345850 ; =SceneSetTestComplete_EndScene1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02345850: .word SceneSetTestCompletet_EndScene1
-	arm_func_end SceneSetTestCompletet_EndScene
+_02345850: .word SceneSetTestComplete_EndScene1
+	arm_func_end SceneSetTestComplete_EndScene
 
-	arm_func_start SceneSetTestCompletet_EndScene1
-SceneSetTestCompletet_EndScene1: ; 0x02345854
+	arm_func_start SceneSetTestComplete_EndScene1
+SceneSetTestComplete_EndScene1: ; 0x02345854
 	stmdb sp!, {r3, lr}
 	mov r0, #1
 	bl DWCi_EFFlCheck
@@ -170,10 +170,10 @@ _023458E4:
 	.align 2, 0
 _023458F0: .word DWCi_SceneSetList
 _023458F4: .word DWCi_SceneMenu
-	arm_func_end SceneSetTestCompletet_EndScene1
+	arm_func_end SceneSetTestComplete_EndScene1
 
-	arm_func_start SceneSetTestCompletet_Wait
-SceneSetTestCompletet_Wait: ; 0x023458F8
+	arm_func_start SceneSetTestComplete_Wait
+SceneSetTestComplete_Wait: ; 0x023458F8
 	stmdb sp!, {r3, lr}
 	ldr r0, _0234595C ; =ov02_0235AB24
 	ldrb r1, [r0]
@@ -197,11 +197,11 @@ SceneSetTestCompletet_Wait: ; 0x023458F8
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _02345950:
-	ldr r0, _02345964 ; =SceneSetTestCompletet_EndScene
+	ldr r0, _02345964 ; =SceneSetTestComplete_EndScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234595C: .word ov02_0235AB24
 _02345960: .word Dwci_SceneEnd
-_02345964: .word SceneSetTestCompletet_EndScene
-	arm_func_end SceneSetTestCompletet_Wait
+_02345964: .word SceneSetTestComplete_EndScene
+	arm_func_end SceneSetTestComplete_Wait

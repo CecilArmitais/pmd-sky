@@ -362,13 +362,13 @@ _0233CBF0:
 	mov r0, #0
 	mov r1, r0
 	bl Dwci_SetParam
-	ldr r0, _0233CC10 ; =Dwci_SceneSetAossComplete
+	ldr r0, _0233CC10 ; =DWCi_SceneSetAossComplete
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233CC08: .word ov02_0235AACC
 _0233CC0C: .word DWCi_SceneSetSelectWay
-_0233CC10: .word Dwci_SceneSetAossComplete
+_0233CC10: .word DWCi_SceneSetAossComplete
 	arm_func_end SceneSetAossButton_EndScene2
 
 	arm_func_start SceneSetAossButton_TaskVBlank

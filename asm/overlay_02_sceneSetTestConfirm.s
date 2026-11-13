@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneSetTestConfirm
-Dwci_SceneSetTestConfirm: ; 0x02345968
+	arm_func_start DWCi_SceneSetTestConfirm
+DWCi_SceneSetTestConfirm: ; 0x02345968
 	stmdb sp!, {r3, lr}
 	bl DWCi_SEARCHlEnd
 	add r1, sp, #0
@@ -30,7 +30,7 @@ _023459B0:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023459BC: .word SceneSetTestConfirm_ProcInit
-	arm_func_end Dwci_SceneSetTestConfirm
+	arm_func_end DWCi_SceneSetTestConfirm
 
 	arm_func_start SceneSetTestConfirm_InitGraphics
 SceneSetTestConfirm_InitGraphics: ; 0x023459C0

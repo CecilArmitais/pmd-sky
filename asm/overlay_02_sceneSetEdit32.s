@@ -503,7 +503,7 @@ _0233EB1C:
 	mov r0, #0
 	mov r1, #1
 	bl Dwci_SetParam2
-	ldr r0, _0233EB5C ; =Dwci_SceneSetTestConfirm
+	ldr r0, _0233EB5C ; =DWCi_SceneSetTestConfirm
 	bl Dwci_ChangeScene
 _0233EB38:
 	ldr r0, _0233EB60 ; =MemSse
@@ -516,7 +516,7 @@ _0233EB4C: .word ov02_02353958
 _0233EB50: .word GX_LoadOBJPltt
 _0233EB54: .word DWCi_SceneSetList
 _0233EB58: .word DWCi_SceneSetApList
-_0233EB5C: .word Dwci_SceneSetTestConfirm
+_0233EB5C: .word DWCi_SceneSetTestConfirm
 _0233EB60: .word MemSse
 	arm_func_end SceneSetEdit32_EndScene3
 

@@ -281,13 +281,13 @@ _023455B0:
 	ldmia sp!, {r4, pc}
 _02345610:
 	bl Dwci_SetParam
-	ldr r0, _02345628 ; =Dwci_SceneSetTestCompletet
+	ldr r0, _02345628 ; =DWCi_SceneSetTestCompletet
 	bl Dwci_ChangeScene
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02345620: .word ov02_0235AB1C
 _02345624: .word Dwci_SceneSetError
-_02345628: .word Dwci_SceneSetTestCompletet
+_02345628: .word DWCi_SceneSetTestCompletet
 	arm_func_end SceneSetTest_EndScene2
 
 	arm_func_start SceneSetTest_TaskAc

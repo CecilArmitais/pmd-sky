@@ -304,14 +304,14 @@ _0234652C:
 	mov r0, #0
 	mov r1, r0
 	bl Dwci_SetParam
-	ldr r0, _02346550 ; =Dwci_SceneSetUsbComplete
+	ldr r0, _02346550 ; =DWCi_SceneSetUsbComplete
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02346544: .word ov02_0235AB30
 _02346548: .word DWCi_SceneSetSelectAp
 _0234654C: .word Dwci_SceneSetUsbReady
-_02346550: .word Dwci_SceneSetUsbComplete
+_02346550: .word DWCi_SceneSetUsbComplete
 	arm_func_end SceneSetUsbReady1_EndScene2
 
 	arm_func_start SceneSetUsbReady1_CbUsb

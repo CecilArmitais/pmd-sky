@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneSetAossComplete
-Dwci_SceneSetAossComplete: ; 0x0233CCF8
+	arm_func_start DWCi_SceneSetAossComplete
+DWCi_SceneSetAossComplete: ; 0x0233CCF8
 	stmdb sp!, {r3, lr}
 	ldr r0, _0233CD2C ; =ov02_0235AAD4
 	mov r1, #0
@@ -21,7 +21,7 @@ Dwci_SceneSetAossComplete: ; 0x0233CCF8
 	.align 2, 0
 _0233CD2C: .word ov02_0235AAD4
 _0233CD30: .word SceneSetAossComplete_ProcInit
-	arm_func_end Dwci_SceneSetAossComplete
+	arm_func_end DWCi_SceneSetAossComplete
 
 	arm_func_start SceneSetAossComplete_InitGraphics
 SceneSetAossComplete_InitGraphics: ; 0x0233CD34
@@ -146,11 +146,11 @@ SceneSetAossComplete_EndScene1: ; 0x0233CE48
 	mov r0, #0
 	mov r1, #1
 	bl Dwci_SetParam2
-	ldr r0, _0233CEB4 ; =Dwci_SceneSetTestConfirm
+	ldr r0, _0233CEB4 ; =DWCi_SceneSetTestConfirm
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_0233CEB4: .word Dwci_SceneSetTestConfirm
+_0233CEB4: .word DWCi_SceneSetTestConfirm
 	arm_func_end SceneSetAossComplete_EndScene1
 
 	arm_func_start SceneSetAossComplete_Wait

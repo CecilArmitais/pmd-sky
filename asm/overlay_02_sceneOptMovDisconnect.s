@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneOptMovDisconnect
-Dwci_SceneOptMovDisconnect: ; 0x0233BA1C
+	arm_func_start DWCi_SceneOptMovDisconnect
+DWCi_SceneOptMovDisconnect: ; 0x0233BA1C
 	stmdb sp!, {r3, lr}
 	ldr r0, _0233BA44 ; =ov02_0235AABC
 	mov r1, #0
@@ -18,7 +18,7 @@ Dwci_SceneOptMovDisconnect: ; 0x0233BA1C
 	.align 2, 0
 _0233BA44: .word ov02_0235AABC
 _0233BA48: .word SceneOptMovDisconnect_ProcInit
-	arm_func_end Dwci_SceneOptMovDisconnect
+	arm_func_end DWCi_SceneOptMovDisconnect
 
 	arm_func_start SceneOptMovDisconnect_InitGraphics
 SceneOptMovDisconnect_InitGraphics: ; 0x0233BA4C

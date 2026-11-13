@@ -969,7 +969,7 @@ _0233DC1C:
 	mov r0, #0
 	mov r1, #1
 	bl Dwci_SetParam2
-	ldr r0, _0233DC54 ; =Dwci_SceneSetTestConfirm
+	ldr r0, _0233DC54 ; =DWCi_SceneSetTestConfirm
 	bl Dwci_ChangeScene
 _0233DC34:
 	ldr r0, _0233DC58 ; =MemSsal
@@ -981,7 +981,7 @@ _0233DC44: .word 0x04000010
 _0233DC48: .word DWCi_SceneSetSelectWay
 _0233DC4C: .word DWCi_SceneSetSearch
 _0233DC50: .word DWCi_SceneSetEdit32
-_0233DC54: .word Dwci_SceneSetTestConfirm
+_0233DC54: .word DWCi_SceneSetTestConfirm
 _0233DC58: .word MemSsal
 	arm_func_end SceneSetApList_EndScene2
 

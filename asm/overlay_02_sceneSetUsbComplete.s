@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneSetUsbComplete
-Dwci_SceneSetUsbComplete: ; 0x02345BBC
+	arm_func_start DWCi_SceneSetUsbComplete
+DWCi_SceneSetUsbComplete: ; 0x02345BBC
 	stmdb sp!, {r3, lr}
 	ldr r0, _02345BF4 ; =ov02_0235AB28
 	mov r1, #0
@@ -22,7 +22,7 @@ Dwci_SceneSetUsbComplete: ; 0x02345BBC
 	.align 2, 0
 _02345BF4: .word ov02_0235AB28
 _02345BF8: .word SceneSetUsbComplete_ProcInit
-	arm_func_end Dwci_SceneSetUsbComplete
+	arm_func_end DWCi_SceneSetUsbComplete
 
 	arm_func_start SceneSetUsbComplete_InitGraphics
 SceneSetUsbComplete_InitGraphics: ; 0x02345BFC
@@ -152,11 +152,11 @@ SceneSetUsbComplete_EndScene1: ; 0x02345D24
 	mov r0, #0
 	mov r1, #2
 	bl Dwci_SetParam2
-	ldr r0, _02345D90 ; =Dwci_SceneSetTestConfirm
+	ldr r0, _02345D90 ; =DWCi_SceneSetTestConfirm
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02345D90: .word Dwci_SceneSetTestConfirm
+_02345D90: .word DWCi_SceneSetTestConfirm
 	arm_func_end SceneSetUsbComplete_EndScene1
 
 	arm_func_start SceneSetUsbComplete_Wait

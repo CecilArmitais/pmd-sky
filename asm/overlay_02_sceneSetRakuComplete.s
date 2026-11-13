@@ -151,11 +151,11 @@ SceneSetRakuComplete_EndScene1: ; 0x02343394
 	mov r0, #0
 	mov r1, #1
 	bl Dwci_SetParam2
-	ldr r0, _02343400 ; =Dwci_SceneSetTestConfirm
+	ldr r0, _02343400 ; =DWCi_SceneSetTestConfirm
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02343400: .word Dwci_SceneSetTestConfirm
+_02343400: .word DWCi_SceneSetTestConfirm
 	arm_func_end SceneSetRakuComplete_EndScene1
 
 	arm_func_start SceneSetRakuComplete_Wait

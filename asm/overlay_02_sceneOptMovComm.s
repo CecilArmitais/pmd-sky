@@ -161,14 +161,14 @@ _0233B1DC:
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233B1F0:
-	ldr r0, _0233B208 ; =Dwci_SceneOptMovComplete
+	ldr r0, _0233B208 ; =DWCi_SceneOptMovComplete
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233B1FC: .word ov02_0235AAB4
 _0233B200: .word Dwci_SceneOptMovFailure
 _0233B204: .word Dwci_SceneOptMovDisconnect
-_0233B208: .word Dwci_SceneOptMovComplete
+_0233B208: .word DWCi_SceneOptMovComplete
 	arm_func_end SceneOptMovComm_EndScene1
 
 	arm_func_start SceneOptMoveComm_CbMov

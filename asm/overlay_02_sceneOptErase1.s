@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneOptErase1
-Dwci_SceneOptErase1: ; 0x0233A228
+	arm_func_start DWCi_SceneOptErase1
+DWCi_SceneOptErase1: ; 0x0233A228
 	stmdb sp!, {r3, lr}
 	bl SceneOptErase1_InitGraphics
 	mov r0, #0x19
@@ -15,7 +15,7 @@ Dwci_SceneOptErase1: ; 0x0233A228
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233A248: .word SceneOptErase1_ProcInit
-	arm_func_end Dwci_SceneOptErase1
+	arm_func_end DWCi_SceneOptErase1
 
 	arm_func_start SceneOptErase1_InitGraphics
 SceneOptErase1_InitGraphics: ; 0x0233A24C

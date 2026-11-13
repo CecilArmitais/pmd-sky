@@ -461,14 +461,14 @@ _0233AF04:
 	mov r0, #0
 	mov r1, #1
 	bl Dwci_SetParam
-	ldr r0, _0233AF54 ; =Dwci_SceneOptInfo
+	ldr r0, _0233AF54 ; =DWCi_SceneOptInfo
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233AF1C:
 	mov r0, #0
 	mov r1, #1
 	bl Dwci_SetParam
-	ldr r0, _0233AF58 ; =Dwci_SceneOptErase
+	ldr r0, _0233AF58 ; =DWCi_SceneOptErase
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233AF34:
@@ -481,8 +481,8 @@ _0233AF34:
 	.align 2, 0
 _0233AF4C: .word ov02_0235AAA8
 _0233AF50: .word DWCi_SceneMenu
-_0233AF54: .word Dwci_SceneOptInfo
-_0233AF58: .word Dwci_SceneOptErase
+_0233AF54: .word DWCi_SceneOptInfo
+_0233AF58: .word DWCi_SceneOptErase
 _0233AF5C: .word Dwci_SceneOptMovConfirm1
 	arm_func_end SceneOptMenu_EndScene2
 

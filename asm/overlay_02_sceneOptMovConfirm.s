@@ -192,9 +192,9 @@ SceneOptMovConfirm_EndScene2: ; 0x0233B680
 	mov r0, #0
 	mov r1, #1
 	bl Dwci_SetParam
-	ldr r0, _0233B6CC ; =Dwci_SceneOptMovWait
+	ldr r0, _0233B6CC ; =DWCi_SceneOptMovWait
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_0233B6CC: .word Dwci_SceneOptMovWait
+_0233B6CC: .word DWCi_SceneOptMovWait
 	arm_func_end SceneOptMovConfirm_EndScene2

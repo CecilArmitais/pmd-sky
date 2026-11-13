@@ -160,7 +160,11 @@
 .public DWCi_STEPlIsEnd
 .public DWCi_SceneInit
 .public DWCi_SceneMenu
+.public DWCi_SceneOptErase
+.public DWCi_SceneOptErase1
+.public DWCi_SceneOptInfo
 .public DWCi_SceneOptMenu
+.public DWCi_SceneOptMovComplete
 .public DWCi_SceneSetApList
 .public DWCi_SceneSetEdit32
 .public DWCi_SceneSetEditAddress
@@ -354,11 +358,7 @@
 .public Dwci_RakulSetResult
 .public Dwci_RepairVram
 .public Dwci_SceneEnd
-.public Dwci_SceneOptErase
-.public Dwci_SceneOptErase1
-.public Dwci_SceneOptInfo
 .public Dwci_SceneOptMovComm
-.public Dwci_SceneOptMovComplete
 .public Dwci_SceneOptMovConfirm
 .public Dwci_SceneOptMovConfirm1
 .public Dwci_SceneOptMovDisconnect
@@ -727,15 +727,12 @@
 .public SceneOptErase_EndScene2
 .public SceneOptErase_InitGraphics
 .public SceneOptErase_Input
-.public SceneOptErase_ProcConfirm
-.public SceneOptErase_ProcConfirm1
 .public SceneOptErase_ProcInit
 .public SceneOptErase_ProcInit1
 .public SceneOptErase_ProcInit2
 .public SceneOptErase_ProcScene
 .public SceneOptInfo_Button
 .public SceneOptInfo_Draw
-.public SceneOptInfo_DrawInfo
 .public SceneOptInfo_EndScene
 .public SceneOptInfo_EndScene1
 .public SceneOptInfo_EndScene2
@@ -1219,6 +1216,7 @@
 .public drawApInfo
 .public drawColumnChar
 .public drawColumnObj
+.public drawInfo
 .public drawSsid
 .public drawString
 .public drawWindow
@@ -1590,6 +1588,8 @@
 .public ov02_0235ABB4
 .public ov02_0235ABE8
 .public playSound
+.public procConfirm
+.public procConfirm1
 .public procFade
 .public pushButton
 .public pushButtonYesNo

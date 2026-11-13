@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneOptInfo
-Dwci_SceneOptInfo: ; 0x0233A454
+	arm_func_start DWCi_SceneOptInfo
+DWCi_SceneOptInfo: ; 0x0233A454
 	stmdb sp!, {r3, lr}
 	bl SceneOptInfo_InitGraphics
 	mov r0, #0x11
@@ -13,13 +13,13 @@ Dwci_SceneOptInfo: ; 0x0233A454
 	sub r1, r0, #0x3b
 	mov r2, #0
 	bl DWCi_COMMENTlDispEx
-	bl SceneOptInfo_DrawInfo
+	bl drawInfo
 	ldr r0, _0233A484 ; =SceneOptInfo_ProcInit
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233A484: .word SceneOptInfo_ProcInit
-	arm_func_end Dwci_SceneOptInfo
+	arm_func_end DWCi_SceneOptInfo
 
 	arm_func_start SceneOptInfo_InitGraphics
 SceneOptInfo_InitGraphics: ; 0x0233A488
@@ -58,8 +58,8 @@ _0233A500: .word 0x04001008
 _0233A504: .word 0x0400000A
 	arm_func_end SceneOptInfo_InitGraphics
 
-	arm_func_start SceneOptInfo_DrawInfo
-SceneOptInfo_DrawInfo: ; 0x0233A508
+	arm_func_start drawInfo
+drawInfo: ; 0x0233A508
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x7c
 	mov r0, #0
@@ -193,7 +193,7 @@ _0233A6FC: .word ov02_023537A0
 _0233A700: .word 0x00002710
 _0233A704: .word ov02_023537C0
 _0233A708: .word ov02_023537D4
-	arm_func_end SceneOptInfo_DrawInfo
+	arm_func_end drawInfo
 
 	arm_func_start SceneOptInfo_ProcInit
 SceneOptInfo_ProcInit: ; 0x0233A70C

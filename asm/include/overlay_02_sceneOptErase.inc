@@ -97,6 +97,7 @@
 .public DWCi_HEAPlInit
 .public DWCi_ICONlEnd
 .public DWCi_ICONlInit
+.public DWCi_IsFold__0233CF68
 .public DWCi_KB10lEnd
 .public DWCi_KB10lGet
 .public DWCi_KB10lInit
@@ -160,7 +161,11 @@
 .public DWCi_STEPlIsEnd
 .public DWCi_SceneInit
 .public DWCi_SceneMenu
+.public DWCi_SceneOptErase1
+.public DWCi_SceneOptInfo
 .public DWCi_SceneOptMenu
+.public DWCi_SceneOptMovComplete
+.public DWCi_SceneOptMovWait
 .public DWCi_SceneSetApList
 .public DWCi_SceneSetEdit32
 .public DWCi_SceneSetEditAddress
@@ -242,7 +247,6 @@
 .public Dwci_IptlInit
 .public Dwci_IptlRead
 .public Dwci_IsFold__0233CB70
-.public Dwci_IsFold__0233CF68
 .public Dwci_IsFold__023431F4
 .public Dwci_IsFold__0234360C
 .public Dwci_IsFold__02343C64
@@ -355,16 +359,12 @@
 .public Dwci_RakulSetResult
 .public Dwci_RepairVram
 .public Dwci_SceneEnd
-.public Dwci_SceneOptErase1
-.public Dwci_SceneOptInfo
 .public Dwci_SceneOptMovComm
-.public Dwci_SceneOptMovComplete
 .public Dwci_SceneOptMovConfirm
 .public Dwci_SceneOptMovConfirm1
 .public Dwci_SceneOptMovDisconnect
 .public Dwci_SceneOptMovFailure
 .public Dwci_SceneOptMovUser
-.public Dwci_SceneOptMovWait
 .public Dwci_SceneSetAossButton
 .public Dwci_SceneSetAossComplete
 .public Dwci_SceneSetError
@@ -723,7 +723,6 @@
 .public SceneOptErase1_ProcScene
 .public SceneOptInfo_Button
 .public SceneOptInfo_Draw
-.public SceneOptInfo_DrawInfo
 .public SceneOptInfo_EndScene
 .public SceneOptInfo_EndScene1
 .public SceneOptInfo_EndScene2
@@ -1219,6 +1218,7 @@
 .public drawApInfo
 .public drawColumnChar
 .public drawColumnObj
+.public drawInfo
 .public drawSsid
 .public drawString
 .public drawWindow

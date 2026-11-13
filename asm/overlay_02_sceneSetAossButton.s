@@ -219,7 +219,7 @@ SceneSetAossButton_Input: ; 0x0233CA10
 	bl DWCi_BTNlSet
 	ldmia sp!, {r3, pc}
 _0233CA30:
-	bl Dwci_IsFold__0233CF68
+	bl DWCi_IsFold__0233CF68
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0

@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneOptErase
-Dwci_SceneOptErase: ; 0x02339E44
+	arm_func_start DWCi_SceneOptErase
+DWCi_SceneOptErase: ; 0x02339E44
 	stmdb sp!, {r3, lr}
 	ldr r0, _02339E84 ; =ov02_0235AAA4
 	mov r1, #0
@@ -24,7 +24,7 @@ Dwci_SceneOptErase: ; 0x02339E44
 	.align 2, 0
 _02339E84: .word ov02_0235AAA4
 _02339E88: .word SceneOptErase_ProcInit
-	arm_func_end Dwci_SceneOptErase
+	arm_func_end DWCi_SceneOptErase
 
 	arm_func_start SceneOptErase_InitGraphics
 SceneOptErase_InitGraphics: ; 0x02339E8C
@@ -182,12 +182,12 @@ _0233A044:
 	str r1, [sp]
 	bl DWCi_WINlInitEx
 	bl DWCi_BTNlDisable
-	ldr r0, _0233A078 ; =SceneOptErase_ProcConfirm
+	ldr r0, _0233A078 ; =procConfirm
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233A074: .word SceneOptErase_EndScene
-_0233A078: .word SceneOptErase_ProcConfirm
+_0233A078: .word procConfirm
 	arm_func_end SceneOptErase_Button
 
 	arm_func_start SceneOptErase_EndScene
@@ -279,17 +279,17 @@ _0233A168:
 	ldmia sp!, {r3, pc}
 _0233A19C:
 	bl Dwci_SetParam
-	ldr r0, _0233A1B4 ; =Dwci_SceneOptErase1
+	ldr r0, _0233A1B4 ; =DWCi_SceneOptErase1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233A1AC: .word ov02_0235AAA4
 _0233A1B0: .word DWCi_SceneOptMenu
-_0233A1B4: .word Dwci_SceneOptErase1
+_0233A1B4: .word DWCi_SceneOptErase1
 	arm_func_end SceneOptErase_EndScene2
 
-	arm_func_start SceneOptErase_ProcConfirm
-SceneOptErase_ProcConfirm: ; 0x0233A1B8
+	arm_func_start procConfirm
+procConfirm: ; 0x0233A1B8
 	stmdb sp!, {r3, lr}
 	bl DWCi_WINlGet
 	cmp r0, #0
@@ -307,16 +307,16 @@ _0233A1E8:
 	bl Dwci_SndlPlay
 _0233A1F0:
 	bl DWCi_WINlEnd
-	ldr r0, _0233A204 ; =SceneOptErase_ProcConfirm1
+	ldr r0, _0233A204 ; =procConfirm1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233A200: .word ov02_0235AAA4
-_0233A204: .word SceneOptErase_ProcConfirm1
-	arm_func_end SceneOptErase_ProcConfirm
+_0233A204: .word procConfirm1
+	arm_func_end procConfirm
 
-	arm_func_start SceneOptErase_ProcConfirm1
-SceneOptErase_ProcConfirm1: ; 0x0233A208
+	arm_func_start procConfirm1
+procConfirm1: ; 0x0233A208
 	stmdb sp!, {r3, lr}
 	bl DWCi_WINlIsInit
 	cmp r0, #0
@@ -326,4 +326,4 @@ SceneOptErase_ProcConfirm1: ; 0x0233A208
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233A224: .word SceneOptErase_EndScene
-	arm_func_end SceneOptErase_ProcConfirm1
+	arm_func_end procConfirm1

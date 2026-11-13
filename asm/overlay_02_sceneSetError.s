@@ -446,7 +446,7 @@ SceneSetError_EndScene2: ; 0x02340208
 	beq _0234028C
 	mov r1, #1
 	bl Dwci_SetParam
-	ldr r0, _023402B4 ; =Dwci_SceneSetSelectAp
+	ldr r0, _023402B4 ; =DWCi_SceneSetSelectAp
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _0234028C:
@@ -461,7 +461,7 @@ _0234028C:
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_023402B4: .word Dwci_SceneSetSelectAp
+_023402B4: .word DWCi_SceneSetSelectAp
 _023402B8: .word DWCi_SceneSetList
 	arm_func_end SceneSetError_EndScene2
 

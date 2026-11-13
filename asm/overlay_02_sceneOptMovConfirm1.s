@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneOptMovConfirm1
-Dwci_SceneOptMovConfirm1: ; 0x0233B6D0
+	arm_func_start DWCi_SceneOptMovConfirm1
+DWCi_SceneOptMovConfirm1: ; 0x0233B6D0
 	stmdb sp!, {r3, lr}
 	ldr r0, _0233B710 ; =ov02_0235AAB8
 	mov r1, #0
@@ -24,7 +24,7 @@ Dwci_SceneOptMovConfirm1: ; 0x0233B6D0
 	.align 2, 0
 _0233B710: .word ov02_0235AAB8
 _0233B714: .word SceneOptMovConfirm1_ProcInit
-	arm_func_end Dwci_SceneOptMovConfirm1
+	arm_func_end DWCi_SceneOptMovConfirm1
 
 	arm_func_start SceneOptMovConfirm1_InitGraphics
 SceneOptMovConfirm1_InitGraphics: ; 0x0233B718
@@ -270,11 +270,11 @@ _0233B9CC:
 	ldmia sp!, {r3, pc}
 _0233BA00:
 	bl Dwci_SetParam
-	ldr r0, _0233BA18 ; =Dwci_SceneOptMovConfirm
+	ldr r0, _0233BA18 ; =DWCi_SceneOptMovConfirm
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233BA10: .word ov02_0235AAB8
 _0233BA14: .word DWCi_SceneOptMenu
-_0233BA18: .word Dwci_SceneOptMovConfirm
+_0233BA18: .word DWCi_SceneOptMovConfirm
 	arm_func_end SceneOptMovConfirm1_EndScene2

@@ -436,7 +436,7 @@ SceneSetSelectWay_EndScene2: ; 0x0234502C
 	mov r0, #2
 	mov r1, #0
 	bl Dwci_SetParam
-	ldr r0, _02345148 ; =Dwci_SceneSetSelectAp
+	ldr r0, _02345148 ; =DWCi_SceneSetSelectAp
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _023450B0:
@@ -484,7 +484,7 @@ _02345118:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02345144: .word ov02_0235AB14
-_02345148: .word Dwci_SceneSetSelectAp
+_02345148: .word DWCi_SceneSetSelectAp
 _0234514C: .word DWCi_SceneSetSearch
 _02345150: .word Dwci_SceneSetAossButton
 _02345154: .word Dwci_SceneSetRakuReady

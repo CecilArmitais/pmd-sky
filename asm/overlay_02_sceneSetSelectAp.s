@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneSetSelectAp
-Dwci_SceneSetSelectAp: ; 0x02343DB0
+	arm_func_start DWCi_SceneSetSelectAp
+DWCi_SceneSetSelectAp: ; 0x02343DB0
 	stmdb sp!, {r3, lr}
 	mov r0, #0x20
 	mov r1, #4
@@ -22,7 +22,7 @@ Dwci_SceneSetSelectAp: ; 0x02343DB0
 	bl DWCi_COMMENTlDispEx
 	mov r0, #0
 	bl Dwci_CmnlStep
-	bl SceneSetSelectAp_InitObj
+	bl initObj
 	bl SceneSetSelectAp_DispFocus
 	ldr r0, _02343E0C ; =SceneSetSelectAp_ProcInit
 	bl Dwci_ChangeScene
@@ -30,7 +30,7 @@ Dwci_SceneSetSelectAp: ; 0x02343DB0
 	.align 2, 0
 _02343E08: .word ov02_0235AB0C
 _02343E0C: .word SceneSetSelectAp_ProcInit
-	arm_func_end Dwci_SceneSetSelectAp
+	arm_func_end DWCi_SceneSetSelectAp
 
 	arm_func_start SceneSetSelectAp_InitGraphics
 SceneSetSelectAp_InitGraphics: ; 0x02343E10
@@ -106,12 +106,12 @@ _02343F18: .word 0x04001008
 _02343F1C: .word 0x0400000A
 	arm_func_end SceneSetSelectAp_InitGraphics
 
-	arm_func_start SceneSetSelectAp_InitObj
-SceneSetSelectAp_InitObj: ; 0x02343F20
+	arm_func_start initObj
+initObj: ; 0x02343F20
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, #0
-	ldr r6, _0234401C ; =ov02_02352BFE
-	ldr r5, _02344020 ; =ov02_02352BDC
+	ldr r6, _0234401C ; =SceneSetSelectAp_C_CELL
+	ldr r5, _02344020 ; =CN_SET
 	ldr r4, _02344024 ; =ov02_0235AB0C
 	mov fp, sl
 	mvn r7, #0
@@ -174,10 +174,10 @@ _02343FB4:
 	blt _02343F40
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_0234401C: .word ov02_02352BFE
-_02344020: .word ov02_02352BDC
+_0234401C: .word SceneSetSelectAp_C_CELL
+_02344020: .word CN_SET
 _02344024: .word ov02_0235AB0C
-	arm_func_end SceneSetSelectAp_InitObj
+	arm_func_end initObj
 
 	arm_func_start SceneSetSelectAp_ProcInit
 SceneSetSelectAp_ProcInit: ; 0x02344028
@@ -255,7 +255,7 @@ SceneSetSelectAp_ProcScene: ; 0x023440EC
 	arm_func_start SceneSetSelectAp_Input
 SceneSetSelectAp_Input: ; 0x02344100
 	stmdb sp!, {r3, r4, r5, lr}
-	ldr r5, _023441EC ; =ov02_02352C16
+	ldr r5, _023441EC ; =SceneSetSelectAp_R_TOUCH
 	mov r4, #0
 _0234410C:
 	mov r0, r5
@@ -321,7 +321,7 @@ _023441D0:
 	bl SceneSetSelectAp_MoveFocus
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_023441EC: .word ov02_02352C16
+_023441EC: .word SceneSetSelectAp_R_TOUCH
 _023441F0: .word ov02_0235AB0C
 	arm_func_end SceneSetSelectAp_Input
 
@@ -385,7 +385,7 @@ _023442AC:
 	mov r0, #6
 	bl Dwci_SndlPlay
 	bl Dwci_Language__0233961C
-	ldr r1, _02344320 ; =ov02_02352C88
+	ldr r1, _02344320 ; =SceneSetSelectAp_MSG_IDX
 	add ip, r4, #1
 	ldrsb r3, [r1, r0]
 	mov r0, #0x46
@@ -393,9 +393,9 @@ _023442AC:
 	mov r2, #1
 	str ip, [sp]
 	bl DWCi_WINlInitEx
-	bl SceneSetSelectAp_DispPushClear
+	bl dispPushClear
 	bl DWCi_BTNlDisable
-	ldr r0, _02344324 ; =SceneSetSelectAp_ProcErase
+	ldr r0, _02344324 ; =procErase
 	bl Dwci_ChangeScene
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
@@ -415,8 +415,8 @@ _02344308:
 	.align 2, 0
 _02344318: .word ov02_0235AB0C
 _0234431C: .word Dwci_SceneEnd
-_02344320: .word ov02_02352C88
-_02344324: .word SceneSetSelectAp_ProcErase
+_02344320: .word SceneSetSelectAp_MSG_IDX
+_02344324: .word procErase
 _02344328: .word SceneSetSelectAp_EndScene
 	arm_func_end SceneSetSelectAp_Button
 
@@ -587,7 +587,7 @@ _02344550:
 	ldr r0, _02344588 ; =Dwci_SceneSetUsbReady
 	bl Dwci_ChangeScene
 _02344564:
-	ldr r0, _0234458C ; =ov02_0235AB10
+	ldr r0, _0234458C ; =MemSssa
 	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
@@ -598,7 +598,7 @@ _0234457C: .word DWCi_SceneMenu
 _02344580: .word DWCi_SceneSetSelectWay
 _02344584: .word DWCi_SceneSetList
 _02344588: .word Dwci_SceneSetUsbReady
-_0234458C: .word ov02_0235AB10
+_0234458C: .word MemSssa
 	arm_func_end SceneSetSelectAp_EndScene2
 
 	arm_func_start SceneSetSelectAp_DispFocus
@@ -609,7 +609,7 @@ SceneSetSelectAp_DispFocus: ; 0x02344590
 	cmp r2, #4
 	bhs _023445D0
 	mov ip, r2, lsl #3
-	ldr r0, _023445FC ; =ov02_02352C4E
+	ldr r0, _023445FC ; =SceneSetSelectAp_R_FOCUS
 	ldr r1, _02344600 ; =ov02_02352C52
 	ldr r2, _02344604 ; =ov02_02352C50
 	ldr r3, _02344608 ; =ov02_02352C54
@@ -620,7 +620,7 @@ SceneSetSelectAp_DispFocus: ; 0x02344590
 	bl DWCi_FOCUSlDisp4
 	ldmia sp!, {r3, pc}
 _023445D0:
-	ldr r1, _023445FC ; =ov02_02352C4E
+	ldr r1, _023445FC ; =SceneSetSelectAp_R_FOCUS
 	mov r3, r2, lsl #3
 	ldr r2, _02344600 ; =ov02_02352C52
 	ldr r0, _02344604 ; =ov02_02352C50
@@ -632,7 +632,7 @@ _023445D0:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023445F8: .word ov02_0235AB0C
-_023445FC: .word ov02_02352C4E
+_023445FC: .word SceneSetSelectAp_R_FOCUS
 _02344600: .word ov02_02352C52
 _02344604: .word ov02_02352C50
 _02344608: .word ov02_02352C54
@@ -777,8 +777,8 @@ _023447E4:
 _023447FC: .word ov02_0235AB0C
 	arm_func_end SceneSetSelectAp_MoveFocus
 
-	arm_func_start SceneSetSelectAp_DispPushClear
-SceneSetSelectAp_DispPushClear: ; 0x02344800
+	arm_func_start dispPushClear
+dispPushClear: ; 0x02344800
 	stmdb sp!, {r4, lr}
 	ldr r0, _02344884 ; =ov02_0235AB0C
 	mov r1, #0
@@ -795,7 +795,7 @@ SceneSetSelectAp_DispPushClear: ; 0x02344800
 	ldr r0, _02344884 ; =ov02_0235AB0C
 	add r3, r4, #3
 	ldr r2, [r0, #4]
-	ldr r1, _02344888 ; =ov02_02352BFE
+	ldr r1, _02344888 ; =SceneSetSelectAp_C_CELL
 	mov r3, r3, lsl #2
 	ldr r0, _0234488C ; =ov02_02352C00
 	add ip, r2, r4, lsl #2
@@ -814,12 +814,12 @@ SceneSetSelectAp_DispPushClear: ; 0x02344800
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02344884: .word ov02_0235AB0C
-_02344888: .word ov02_02352BFE
+_02344888: .word SceneSetSelectAp_C_CELL
 _0234488C: .word ov02_02352C00
-	arm_func_end SceneSetSelectAp_DispPushClear
+	arm_func_end dispPushClear
 
-	arm_func_start SceneSetSelectAp_ProcErase
-SceneSetSelectAp_ProcErase: ; 0x02344890
+	arm_func_start procErase
+procErase: ; 0x02344890
 	stmdb sp!, {r4, lr}
 	ldr r0, _023449EC ; =ov02_0235AB0C
 	ldrb r0, [r0]
@@ -849,7 +849,7 @@ SceneSetSelectAp_ProcErase: ; 0x02344890
 	mvn r1, #0
 	add r0, r0, r4, lsl #2
 	ldr r0, [r0, #4]
-	ldr r2, _023449F0 ; =ov02_02352BFE
+	ldr r2, _023449F0 ; =SceneSetSelectAp_C_CELL
 	ldr r3, _023449F4 ; =ov02_02352C00
 	ldrh r2, [r2, ip]
 	ldrh r3, [r3, ip]
@@ -889,7 +889,7 @@ _02344960:
 	add r1, r4, #3
 	ldr r0, [r0, #4]
 	mov ip, r1, lsl #2
-	ldr r2, _023449F0 ; =ov02_02352BFE
+	ldr r2, _023449F0 ; =SceneSetSelectAp_C_CELL
 	ldr r3, _023449F4 ; =ov02_02352C00
 	add r0, r0, r4, lsl #2
 	ldrh r2, [r2, ip]
@@ -906,18 +906,18 @@ _02344960:
 	bl DWCi_CELLlSetPriority
 _023449DC:
 	bl DWCi_WINlEnd
-	ldr r0, _023449F8 ; =SceneSetSelectAp_ProcErase1
+	ldr r0, _023449F8 ; =procErase1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _023449EC: .word ov02_0235AB0C
-_023449F0: .word ov02_02352BFE
+_023449F0: .word SceneSetSelectAp_C_CELL
 _023449F4: .word ov02_02352C00
-_023449F8: .word SceneSetSelectAp_ProcErase1
-	arm_func_end SceneSetSelectAp_ProcErase
+_023449F8: .word procErase1
+	arm_func_end procErase
 
-	arm_func_start SceneSetSelectAp_ProcErase1
-SceneSetSelectAp_ProcErase1: ; 0x023449FC
+	arm_func_start procErase1
+procErase1: ; 0x023449FC
 	stmdb sp!, {r3, lr}
 	bl DWCi_WINlIsInit
 	cmp r0, #0
@@ -928,7 +928,7 @@ SceneSetSelectAp_ProcErase1: ; 0x023449FC
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02344A1C: .word SceneSetSelectAp_ProcScene
-	arm_func_end SceneSetSelectAp_ProcErase1
+	arm_func_end procErase1
 
 	arm_func_start SceneSetSelectAp_DispPush
 SceneSetSelectAp_DispPush: ; 0x02344A20

@@ -363,7 +363,7 @@ _02339D58:
 	mov r0, #1
 	mov r1, #0
 	bl Dwci_SetParam
-	ldr r0, _02339D8C ; =Dwci_SceneSetSelectAp
+	ldr r0, _02339D8C ; =DWCi_SceneSetSelectAp
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _02339D70:
@@ -375,7 +375,7 @@ _02339D70:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02339D88: .word ov02_0235AA9C
-_02339D8C: .word Dwci_SceneSetSelectAp
+_02339D8C: .word DWCi_SceneSetSelectAp
 _02339D90: .word DWCi_SceneOptMenu
 	arm_func_end SceneMenu_EndScene2
 

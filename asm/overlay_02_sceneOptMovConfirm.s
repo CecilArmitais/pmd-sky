@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneOptMovConfirm
-Dwci_SceneOptMovConfirm: ; 0x0233B4A4
+	arm_func_start DWCi_SceneOptMovConfirm
+DWCi_SceneOptMovConfirm: ; 0x0233B4A4
 	stmdb sp!, {r3, lr}
 	bl SceneOptMovConfirm_InitGraphics
 	mov r0, #0x1a
@@ -14,7 +14,7 @@ Dwci_SceneOptMovConfirm: ; 0x0233B4A4
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233B4C0: .word SceneOptMovConfirm_ProcInit
-	arm_func_end Dwci_SceneOptMovConfirm
+	arm_func_end DWCi_SceneOptMovConfirm
 
 	arm_func_start SceneOptMovConfirm_InitGraphics
 SceneOptMovConfirm_InitGraphics: ; 0x0233B4C4

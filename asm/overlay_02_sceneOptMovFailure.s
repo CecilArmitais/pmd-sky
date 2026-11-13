@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneOptMovFailure
-Dwci_SceneOptMovFailure: ; 0x0233BC04
+	arm_func_start DWCi_SceneOptMovFailure
+DWCi_SceneOptMovFailure: ; 0x0233BC04
 	stmdb sp!, {r3, lr}
 	bl SceneOptMovFailure_InitGraphics
 	mov r0, #0x20
@@ -21,7 +21,7 @@ Dwci_SceneOptMovFailure: ; 0x0233BC04
 	.align 2, 0
 _0233BC38: .word ov02_0235AAC0
 _0233BC3C: .word SceneOptMovFailure_ProcInit
-	arm_func_end Dwci_SceneOptMovFailure
+	arm_func_end DWCi_SceneOptMovFailure
 
 	arm_func_start SceneOptMovFailure_InitGraphics
 SceneOptMovFailure_InitGraphics: ; 0x0233BC40

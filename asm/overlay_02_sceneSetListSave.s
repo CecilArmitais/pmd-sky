@@ -175,11 +175,11 @@ SceneSetListSave_EndScene1: ; 0x0234296C
 	mov r0, #2
 	mov r1, #1
 	bl Dwci_SetParam
-	ldr r0, _023429C4 ; =Dwci_SceneSetSelectAp
+	ldr r0, _023429C4 ; =DWCi_SceneSetSelectAp
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_023429C4: .word Dwci_SceneSetSelectAp
+_023429C4: .word DWCi_SceneSetSelectAp
 	arm_func_end SceneSetListSave_EndScene1
 
 	arm_func_start Dwci_IsFold__023431F4

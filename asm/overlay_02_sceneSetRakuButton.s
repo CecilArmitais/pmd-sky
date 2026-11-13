@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneSetRakuButton
-Dwci_SceneSetRakuButton: ; 0x023429E8
+	arm_func_start DWCi_SceneSetRakuButton
+DWCi_SceneSetRakuButton: ; 0x023429E8
 	stmdb sp!, {r3, lr}
 	ldr r0, _02342A1C ; =ov02_0235AAF8
 	mov r1, #0
@@ -21,7 +21,7 @@ Dwci_SceneSetRakuButton: ; 0x023429E8
 	.align 2, 0
 _02342A1C: .word ov02_0235AAF8
 _02342A20: .word SceneSetRakuButton_ProcInit
-	arm_func_end Dwci_SceneSetRakuButton
+	arm_func_end DWCi_SceneSetRakuButton
 
 	arm_func_start SceneSetRakuButton_InitGraphics
 SceneSetRakuButton_InitGraphics: ; 0x02342A24
@@ -337,8 +337,8 @@ SceneSetRakuButton_ProcError1: ; 0x02342DC0
 _02342DDC: .word SceneSetRakuButton_EndScene
 	arm_func_end SceneSetRakuButton_ProcError1
 
-	arm_func_start Dwci_IsFold__0234360C
-Dwci_IsFold__0234360C: ; 0x02342DE0
+	arm_func_start DWCi_IsFold__0234360C
+DWCi_IsFold__0234360C: ; 0x02342DE0
 	ldr r0, _02342DFC ; =0x027FFFA8
 	ldrh r0, [r0]
 	and r0, r0, #0x8000
@@ -348,4 +348,4 @@ Dwci_IsFold__0234360C: ; 0x02342DE0
 	bx lr
 	.align 2, 0
 _02342DFC: .word 0x027FFFA8
-	arm_func_end Dwci_IsFold__0234360C
+	arm_func_end DWCi_IsFold__0234360C

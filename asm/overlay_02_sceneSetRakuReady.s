@@ -290,13 +290,13 @@ _023437D8:
 	mov r0, #0
 	mov r1, r0
 	bl Dwci_SetParam
-	ldr r0, _023437F8 ; =Dwci_SceneSetRakuButton
+	ldr r0, _023437F8 ; =DWCi_SceneSetRakuButton
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023437F0: .word ov02_0235AB04
 _023437F4: .word DWCi_SceneSetSelectWay
-_023437F8: .word Dwci_SceneSetRakuButton
+_023437F8: .word DWCi_SceneSetRakuButton
 	arm_func_end SceneSetRakuReady_EndScene2
 
 	arm_func_start SceneSetRakuReady_CheckRaku

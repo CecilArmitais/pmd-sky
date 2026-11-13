@@ -269,8 +269,8 @@ ov02_0235AB08:
 	.global ov02_0235AB0C
 ov02_0235AB0C:
 	.space 0x4
-	.global ov02_0235AB10
-ov02_0235AB10:
+	.global MemSssa
+MemSssa:
 	.space 0x4
 	.global ov02_0235AB14
 ov02_0235AB14:

@@ -132,7 +132,7 @@ SceneSetRakuButton1_Input: ; 0x02342F64
 	bl DWCi_BTNlSet
 	ldmia sp!, {r3, pc}
 _02342F84:
-	bl Dwci_IsFold__0234360C
+	bl DWCi_IsFold__0234360C
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0

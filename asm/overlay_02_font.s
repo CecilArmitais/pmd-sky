@@ -32,7 +32,7 @@ _0234DBCC:
 	ldr r0, [r6, r7, lsl #2]
 	mov r1, r5
 	mov r2, r4
-	bl Dwci_ArclReadEx
+	bl DWCi_ARClReadEx
 	ldr r1, [sb]
 	add r1, r1, r7, lsl #2
 	str r0, [r1, #0x674]
@@ -56,7 +56,7 @@ _0234DC24:
 	ldr r0, [r6, r8, lsl #2]
 	mov r1, r5
 	mov r2, r4
-	bl Dwci_ArclReadEx
+	bl DWCi_ARClReadEx
 	ldr r1, [sb]
 	add r1, r1, r8, lsl #2
 	str r0, [r1, #0x674]
@@ -85,7 +85,7 @@ _0234DC80:
 	ldr r0, [r4]
 	add r0, r0, r5, lsl #2
 	ldr r0, [r0, #0x674]
-	bl Dwci_ArclRelease
+	bl DWCi_ARClRelease
 	add r5, r5, #1
 	cmp r5, #2
 	blt _0234DC80

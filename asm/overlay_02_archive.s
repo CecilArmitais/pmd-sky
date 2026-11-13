@@ -3,14 +3,14 @@
 
 	.text
 
-	arm_func_start Dwci_ArclInit
-Dwci_ArclInit: ; 0x0234CB8C
+	arm_func_start DWCi_ARClInit
+DWCi_ARClInit: ; 0x0234CB8C
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #0xe8
 	mov r0, #0xe8
 	mov r1, #4
 	bl DWCi_HEAPlAllocEx
-	ldr r1, _0234CD1C ; =ov02_0235AB70
+	ldr r1, _0234CD1C ; =MemArchive
 	str r0, [r1]
 	add r0, sp, #0xa0
 	bl FS_InitFile
@@ -22,7 +22,7 @@ Dwci_ArclInit: ; 0x0234CB8C
 	bl OS_Terminate
 _0234CBC8:
 	bl OS_GetLockID
-	ldr r2, _0234CD1C ; =ov02_0235AB70
+	ldr r2, _0234CD1C ; =MemArchive
 	add r1, sp, #0x18
 	ldr r3, [r2]
 	mov r2, #8
@@ -36,12 +36,12 @@ _0234CBC8:
 	bl FS_ReadFile
 	add r0, sp, #0xa0
 	bl FS_CloseFile
-	ldr r0, _0234CD1C ; =ov02_0235AB70
+	ldr r0, _0234CD1C ; =MemArchive
 	ldr r0, [r0]
 	add r0, r0, #0x88
 	bl FS_InitArchive
-	ldr r0, _0234CD1C ; =ov02_0235AB70
-	ldr r1, _0234CD24 ; =ov02_02352F18
+	ldr r0, _0234CD1C ; =MemArchive
+	ldr r1, _0234CD24 ; =ARCHIVE_NAME
 	ldr r0, [r0]
 	mov r2, #3
 	add r0, r0, #0x88
@@ -50,21 +50,21 @@ _0234CBC8:
 	bne _0234CC38
 	bl OS_Terminate
 _0234CC38:
-	ldr r0, _0234CD1C ; =ov02_0235AB70
-	ldr r1, _0234CD28 ; =UserProc
+	ldr r0, _0234CD1C ; =MemArchive
+	ldr r1, _0234CD28 ; =userProc
 	ldr r0, [r0]
 	ldr r2, _0234CD2C ; =0x00000602
 	add r0, r0, #0x88
 	bl FS_SetArchiveProc
 	ldr r0, [sp, #0x18]
-	ldr r1, _0234CD30 ; =CbRead
+	ldr r1, _0234CD30 ; =cbRead
 	str r0, [sp]
 	ldr r2, [sp, #0x1c]
-	ldr r0, _0234CD34 ; =CbWrite
+	ldr r0, _0234CD34 ; =cbWrite
 	str r2, [sp, #4]
 	str r1, [sp, #8]
 	str r0, [sp, #0xc]
-	ldr r0, _0234CD1C ; =ov02_0235AB70
+	ldr r0, _0234CD1C ; =MemArchive
 	ldr r2, [sp, #0x10]
 	ldr r0, [r0]
 	ldr r3, [sp, #0x14]
@@ -75,7 +75,7 @@ _0234CC38:
 	bne _0234CC98
 	bl OS_Terminate
 _0234CC98:
-	ldr r0, _0234CD1C ; =ov02_0235AB70
+	ldr r0, _0234CD1C ; =MemArchive
 	mov r1, #0
 	ldr r0, [r0]
 	mov r2, r1
@@ -84,23 +84,23 @@ _0234CC98:
 	mov r1, #4
 	mov r4, r0
 	bl DWCi_HEAPlAllocEx
-	ldr r1, _0234CD1C ; =ov02_0235AB70
+	ldr r1, _0234CD1C ; =MemArchive
 	mov r2, r4
 	ldr r3, [r1]
 	str r0, [r3]
 	ldr r0, [r1]
 	ldr r1, [r0], #0x88
 	bl FS_LoadArchiveTables
-	ldr r1, _0234CD1C ; =ov02_0235AB70
+	ldr r1, _0234CD1C ; =MemArchive
 	mov r0, #0x20
 	ldr r1, [r1]
 	mov r2, #4
 	add r1, r1, #4
 	bl Dwci_QuelFormEx
-	ldr r2, _0234CD1C ; =ov02_0235AB70
+	ldr r2, _0234CD1C ; =MemArchive
 	ldr r1, _0234CD38 ; =ov02_02354450
 	ldr r3, [r2]
-	ldr r2, _0234CD24 ; =ov02_02352F18
+	ldr r2, _0234CD24 ; =ARCHIVE_NAME
 	str r0, [r3, #0x84]
 	add r0, sp, #0x20
 	bl OS_SPrintf
@@ -109,45 +109,45 @@ _0234CC98:
 	add sp, sp, #0xe8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_0234CD1C: .word ov02_0235AB70
+_0234CD1C: .word MemArchive
 _0234CD20: .word ov02_02354438
-_0234CD24: .word ov02_02352F18
-_0234CD28: .word UserProc
+_0234CD24: .word ARCHIVE_NAME
+_0234CD28: .word userProc
 _0234CD2C: .word 0x00000602
-_0234CD30: .word CbRead
-_0234CD34: .word CbWrite
+_0234CD30: .word cbRead
+_0234CD34: .word cbWrite
 _0234CD38: .word ov02_02354450
-	arm_func_end Dwci_ArclInit
+	arm_func_end DWCi_ARClInit
 
-	arm_func_start Dwci_ArclEnd
-Dwci_ArclEnd: ; 0x0234CD3C
+	arm_func_start DWCi_ARClEnd
+DWCi_ARClEnd: ; 0x0234CD3C
 	stmdb sp!, {r3, lr}
 	ldr r0, _0234CDBC ; =ov02_02354458
 	bl FS_ChangeDir
-	ldr r0, _0234CDC0 ; =ov02_0235AB70
+	ldr r0, _0234CDC0 ; =MemArchive
 	ldr r0, [r0]
 	add r0, r0, #0x88
 	bl FS_UnloadArchiveTables
-	ldr r0, _0234CDC0 ; =ov02_0235AB70
+	ldr r0, _0234CDC0 ; =MemArchive
 	ldr r0, [r0]
 	add r0, r0, #0x88
 	bl FS_UnloadArchive
-	ldr r0, _0234CDC0 ; =ov02_0235AB70
+	ldr r0, _0234CDC0 ; =MemArchive
 	ldr r0, [r0]
 	add r0, r0, #0x88
 	bl FS_ReleaseArchiveName
-	ldr r0, _0234CDC0 ; =ov02_0235AB70
+	ldr r0, _0234CDC0 ; =MemArchive
 	ldr r0, [r0]
 	ldrh r0, [r0, #0xe4]
 	bl OS_ReleaseLockID
-	ldr r0, _0234CDC0 ; =ov02_0235AB70
+	ldr r0, _0234CDC0 ; =MemArchive
 	mov r2, #0
 	ldr r1, [r0]
 	strh r2, [r1, #0xe4]
 	ldr r0, [r0]
 	bl DWCi_HEAPlFree_
-	ldr r1, _0234CDC0 ; =ov02_0235AB70
-	ldr r0, _0234CDC4 ; =ov02_0235AB70
+	ldr r1, _0234CDC0 ; =MemArchive
+	ldr r0, _0234CDC4 ; =MemArchive
 	ldr r1, [r1]
 	mov r2, #0
 	str r2, [r1]
@@ -155,12 +155,12 @@ Dwci_ArclEnd: ; 0x0234CD3C
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234CDBC: .word ov02_02354458
-_0234CDC0: .word ov02_0235AB70
-_0234CDC4: .word ov02_0235AB70
-	arm_func_end Dwci_ArclEnd
+_0234CDC0: .word MemArchive
+_0234CDC4: .word MemArchive
+	arm_func_end DWCi_ARClEnd
 
-	arm_func_start UserProc
-UserProc: ; 0x0234CDC8
+	arm_func_start userProc
+userProc: ; 0x0234CDC8
 	stmdb sp!, {r3, lr}
 	cmp r1, #1
 	beq _0234CE18
@@ -170,14 +170,14 @@ UserProc: ; 0x0234CDC8
 	beq _0234CE00
 	b _0234CE20
 _0234CDE8:
-	ldr r0, _0234CE28 ; =ov02_0235AB70
+	ldr r0, _0234CE28 ; =MemArchive
 	ldr r0, [r0]
 	ldrh r0, [r0, #0xe4]
 	bl CARD_LockRom
 	mov r0, #0
 	ldmia sp!, {r3, pc}
 _0234CE00:
-	ldr r0, _0234CE28 ; =ov02_0235AB70
+	ldr r0, _0234CE28 ; =MemArchive
 	ldr r0, [r0]
 	ldrh r0, [r0, #0xe4]
 	bl CARD_UnlockRom
@@ -190,14 +190,14 @@ _0234CE20:
 	mov r0, #8
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_0234CE28: .word ov02_0235AB70
-	arm_func_end UserProc
+_0234CE28: .word MemArchive
+	arm_func_end userProc
 
-	arm_func_start CbRead
-CbRead: ; 0x0234CE2C
+	arm_func_start cbRead
+cbRead: ; 0x0234CE2C
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
-	ldr ip, _0234CE68 ; =CbReadRom
+	ldr ip, _0234CE68 ; =cbReadRom
 	mov lr, r1
 	str ip, [sp]
 	mov ip, #1
@@ -211,29 +211,29 @@ CbRead: ; 0x0234CE2C
 	add sp, sp, #0xc
 	ldmia sp!, {pc}
 	.align 2, 0
-_0234CE68: .word CbReadRom
-	arm_func_end CbRead
+_0234CE68: .word cbReadRom
+	arm_func_end cbRead
 
-	arm_func_start CbReadRom
-CbReadRom: ; 0x0234CE6C
+	arm_func_start cbReadRom
+cbReadRom: ; 0x0234CE6C
 	ldr ip, _0234CE78 ; =FS_NotifyArchiveAsyncEnd
 	mov r1, #0
 	bx ip
 	.align 2, 0
 _0234CE78: .word FS_NotifyArchiveAsyncEnd
-	arm_func_end CbReadRom
+	arm_func_end cbReadRom
 
-	arm_func_start CbWrite
-CbWrite: ; 0x0234CE7C
+	arm_func_start cbWrite
+cbWrite: ; 0x0234CE7C
 	mov r0, #1
 	bx lr
-	arm_func_end CbWrite
+	arm_func_end cbWrite
 
-	arm_func_start Dwci_ArclReadEx
-Dwci_ArclReadEx: ; 0x0234CE84
+	arm_func_start DWCi_ARClReadEx
+DWCi_ARClReadEx: ; 0x0234CE84
 	stmdb sp!, {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x4c
-	ldr r3, _0234CF70 ; =ov02_0235AB70
+	ldr r3, _0234CF70 ; =MemArchive
 	mov r6, r0
 	ldr r0, [r3]
 	mov r5, r1
@@ -257,7 +257,7 @@ _0234CEC8:
 	ldr r1, _0234CF74 ; =ov02_02354460
 	mov r0, r6
 	strne r7, [r5]
-	bl CmpBack
+	bl cmpBack
 	cmp r0, #0
 	mvnne r6, #3
 	moveq r6, r4
@@ -292,17 +292,17 @@ _0234CEC8:
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, r6, r7, pc}
 	.align 2, 0
-_0234CF70: .word ov02_0235AB70
+_0234CF70: .word MemArchive
 _0234CF74: .word ov02_02354460
-	arm_func_end Dwci_ArclReadEx
+	arm_func_end DWCi_ARClReadEx
 
-	arm_func_start Dwci_ArclRelease
-Dwci_ArclRelease: ; 0x0234CF78
+	arm_func_start DWCi_ARClRelease
+DWCi_ARClRelease: ; 0x0234CF78
 	stmdb sp!, {r0, r1, r2, r3}
 	stmdb sp!, {r3, lr}
 	add r0, sp, #8
 	bl DWCi_HEAPlFree_
-	ldr r0, _0234CFA8 ; =ov02_0235AB70
+	ldr r0, _0234CFA8 ; =MemArchive
 	ldr r1, [sp, #8]
 	ldr r0, [r0]
 	ldr r0, [r0, #0x84]
@@ -311,11 +311,11 @@ Dwci_ArclRelease: ; 0x0234CF78
 	add sp, sp, #0x10
 	bx lr
 	.align 2, 0
-_0234CFA8: .word ov02_0235AB70
-	arm_func_end Dwci_ArclRelease
+_0234CFA8: .word MemArchive
+	arm_func_end DWCi_ARClRelease
 
-	arm_func_start CmpBack
-CmpBack: ; 0x0234CFAC
+	arm_func_start cmpBack
+cmpBack: ; 0x0234CFAC
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r6, r1
 	mov r7, r0
@@ -338,4 +338,4 @@ CmpBack: ; 0x0234CFAC
 	moveq r0, #1
 	movne r0, #0
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end CmpBack
+	arm_func_end cmpBack

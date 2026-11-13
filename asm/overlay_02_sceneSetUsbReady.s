@@ -17,9 +17,9 @@ Dwci_SceneSetUsbReady: ; 0x02345DC8
 	mov r2, #0
 	bl DWCi_COMMENTlDispEx
 	mov r0, #1
-	bl Dwci_CmnlStep
+	bl DWCi_CMNlStep
 	mov r0, #0x27
-	bl Dwci_CmnlMsgDraw
+	bl DWCi_CMNlMsgDraw
 	ldr r0, _02345E14 ; =SceneSetUsbReady_ProcInit
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -33,13 +33,13 @@ SceneSetUsbReady_InitGraphics: ; 0x02345E18
 	stmdb sp!, {r3, lr}
 	ldr r0, _02345EA0 ; =ov02_02353CBC
 	ldr r1, _02345EA4 ; =GX_LoadBG2Char
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _02345EA8 ; =ov02_02353CD4
 	ldr r1, _02345EAC ; =GX_LoadBGPltt
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _02345EB0 ; =ov02_02353CEC
 	ldr r1, _02345EB4 ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r3, _02345EB8 ; =0x04001008
 	ldr r1, _02345EBC ; =0x0400000A
 	ldrh r0, [r3]
@@ -113,7 +113,7 @@ SceneSetUsbReady_ProcInit1: ; 0x02345F14
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #6
-	bl Dwci_CmnlButton
+	bl DWCi_CMNlButton
 	ldr r0, _02345F4C ; =SceneSetUsbReady_ProcInit2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}

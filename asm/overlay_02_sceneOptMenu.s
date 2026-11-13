@@ -90,22 +90,22 @@ _0233AA0C:
 	ldr r0, _0233AB4C ; =ov02_023537E8
 	ldr r1, _0233AB50 ; =GX_LoadBG2Char
 	strb r2, [r3]
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _0233AB54 ; =ov02_02353800
 	ldr r1, _0233AB58 ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	add r0, sp, #0x14
-	bl Dwci_Char
+	bl DWCi_Char
 	mov r1, #0
 	mov r2, #4
-	bl Dwci_ArclReadEx
+	bl DWCi_ARClReadEx
 	ldr r1, _0233AB5C ; =ov02_0235AAA8
 	str r0, [r1, #4]
 	add r0, sp, #0x2b
-	bl Dwci_Char
+	bl DWCi_Char
 	mov r1, #0
 	mov r2, #4
-	bl Dwci_ArclReadEx
+	bl DWCi_ARClReadEx
 	mov r8, r0
 	add r0, sp, #0
 	bl DWCi_BM_GetWiFiInfo
@@ -137,7 +137,7 @@ _0233AAD0:
 	mov r2, #0x200
 	bl GX_LoadBGPltt
 	mov r0, r8
-	bl Dwci_ArclRelease
+	bl DWCi_ARClRelease
 	ldr r2, _0233AB60 ; =0x04001008
 	ldr r1, _0233AB64 ; =0x0400000A
 	ldrh r0, [r2]
@@ -208,7 +208,7 @@ SceneOptMenu_ProcInit1: ; 0x0233ABBC
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_CmnlButton
+	bl DWCi_CMNlButton
 	ldr r0, _0233ABF4 ; =SceneOptMenu_ProcInit2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -431,7 +431,7 @@ SceneOptMenu_EndScene2: ; 0x0233AE54
 	bl DWCi_COMMENTlDelete
 	ldr r0, _0233AF4C ; =ov02_0235AAA8
 	ldr r0, [r0, #4]
-	bl Dwci_ArclRelease
+	bl DWCi_ARClRelease
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlInvisible

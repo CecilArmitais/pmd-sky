@@ -14,7 +14,7 @@ Dwci_SceneSetUsbReady1: ; 0x02346174
 	mov r0, #8
 	bl Dwci_HLlLoad
 	mov r0, #2
-	bl Dwci_CmnlStep
+	bl DWCi_CMNlStep
 	add r0, sp, #0x16
 	bl OS_GetOwnerInfo
 	add r1, sp, #0
@@ -28,11 +28,11 @@ Dwci_SceneSetUsbReady1: ; 0x02346174
 	bl MIi_CpuCopy16
 	add r0, sp, #0
 	mov r1, #0x28
-	bl Dwci_CmnlMsgNameDraw
+	bl DWCi_CMNlMsgNameDraw
 	mov r0, #0
 	bl DWCi_ANIMElInitEx
 	ldr r0, _02346200 ; =SceneSetUsbReady1_CbUsb
-	bl Dwci_UsbaplBegin
+	bl DWCi_USBAPlBegin
 	mov r0, #0xb
 	bl Dwci_SndlPlay
 	ldr r0, _02346204 ; =SceneSetUsbReady1_ProcInit
@@ -50,13 +50,13 @@ SceneSetUsbReady1_InitGraphics: ; 0x02346208
 	stmdb sp!, {r3, lr}
 	ldr r0, _02346290 ; =ov02_02353D00
 	ldr r1, _02346294 ; =GX_LoadBG2Char
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _02346298 ; =ov02_02353D18
 	ldr r1, _0234629C ; =GX_LoadBGPltt
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _023462A0 ; =ov02_02353D30
 	ldr r1, _023462A4 ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r3, _023462A8 ; =0x04001008
 	ldr r1, _023462AC ; =0x0400000A
 	ldrh r0, [r3]
@@ -118,7 +118,7 @@ SceneSetUsbReady1_ProcInit1: ; 0x023462E4
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #2
-	bl Dwci_CmnlButton
+	bl DWCi_CMNlButton
 	ldr r0, _0234630C ; =SceneSetUsbReady1_ProcInit2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -263,7 +263,7 @@ _02346494:
 	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_UsbaplEnd
+	bl DWCi_USBAPlEnd
 	bl DWCi_ANIMElEnd
 	mov r0, #0
 	bl Dwci_FntlDeleteBgLcd
@@ -356,7 +356,7 @@ _023465C4:
 _023465DC:
 	bl Dwci_SndlStop
 	mov r0, #0
-	bl Dwci_UsbaplSetCallback
+	bl DWCi_USBAPlSetCallback
 	mov r2, #1
 	mov r1, #0
 	sub r3, r2, #2
@@ -463,7 +463,7 @@ _02346714:
 	mov r2, #0
 	ldr r0, _02346748 ; =SceneSetUsbReady1_CbUsb
 	strb r2, [r1]
-	bl Dwci_UsbaplSetCallback
+	bl DWCi_USBAPlSetCallback
 	ldr r0, _0234674C ; =SceneSetUsbReady1_ProcScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}

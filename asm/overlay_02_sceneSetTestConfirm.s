@@ -6,7 +6,7 @@
 	arm_func_start Dwci_SceneSetTestConfirm
 Dwci_SceneSetTestConfirm: ; 0x02345968
 	stmdb sp!, {r3, lr}
-	bl Dwci_SearchlEnd
+	bl DWCi_SEARCHlEnd
 	add r1, sp, #0
 	mov r0, #0
 	bl Dwci_GetParam2
@@ -37,7 +37,7 @@ SceneSetTestConfirm_InitGraphics: ; 0x023459C0
 	stmdb sp!, {r3, lr}
 	ldr r0, _02345A1C ; =ov02_02353C94
 	ldr r1, _02345A20 ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r2, _02345A24 ; =0x04001008
 	ldr r1, _02345A28 ; =0x0400000A
 	ldrh r0, [r2]

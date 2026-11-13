@@ -17,7 +17,7 @@ DWCi_SceneOptMovConfirm1: ; 0x0233B6D0
 	mov r2, #0
 	bl DWCi_COMMENTlDispEx
 	mov r0, #0x1b
-	bl Dwci_CmnlMsgDraw
+	bl DWCi_CMNlMsgDraw
 	ldr r0, _0233B714 ; =SceneOptMovConfirm1_ProcInit
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -31,7 +31,7 @@ SceneOptMovConfirm1_InitGraphics: ; 0x0233B718
 	stmdb sp!, {r3, lr}
 	ldr r0, _0233B788 ; =ov02_0235382C
 	ldr r1, _0233B78C ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r3, _0233B790 ; =0x04001008
 	ldr r1, _0233B794 ; =0x0400000A
 	ldrh r0, [r3]
@@ -97,7 +97,7 @@ SceneOptMovConfirm1_ProcInit1: ; 0x0233B7EC
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #3
-	bl Dwci_CmnlButton
+	bl DWCi_CMNlButton
 	ldr r0, _0233B814 ; =SceneOptMovConfirm1_ProcInit2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}

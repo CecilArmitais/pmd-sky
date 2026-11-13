@@ -21,7 +21,7 @@ DWCi_SceneSetSelectAp: ; 0x02343DB0
 	mov r2, #0
 	bl DWCi_COMMENTlDispEx
 	mov r0, #0
-	bl Dwci_CmnlStep
+	bl DWCi_CMNlStep
 	bl initObj
 	bl SceneSetSelectAp_DispFocus
 	ldr r0, _02343E0C ; =SceneSetSelectAp_ProcInit
@@ -50,21 +50,21 @@ _02343E24:
 	bne _02343E24
 	ldr r0, _02343EF4 ; =ov02_02353B88
 	ldr r1, _02343EF8 ; =GX_LoadOBJPltt
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _02343EFC ; =ov02_02353B9C
 	ldr r1, _02343F00 ; =GX_LoadBG2Char
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _02343F04 ; =ov02_02353BB4
 	ldr r1, _02343F08 ; =GX_LoadBGPltt
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _02343F0C ; =ov02_02353BCC
 	ldr r1, _02343F10 ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	add r0, sp, #0
-	bl Dwci_Char
+	bl DWCi_Char
 	mov r1, #0
 	mov r2, #4
-	bl Dwci_ArclReadEx
+	bl DWCi_ARClReadEx
 	ldr r2, _02343F14 ; =ov02_0235AB0C
 	mov r1, #0x10
 	ldr r2, [r2, #4]
@@ -217,7 +217,7 @@ SceneSetSelectAp_ProcInit1: ; 0x0234407C
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_CmnlButton
+	bl DWCi_CMNlButton
 	ldr r0, _023440B4 ; =SceneSetSelectAp_ProcInit2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -529,10 +529,10 @@ _02344474:
 	ldr r0, _02344570 ; =ov02_0235AB0C
 	ldr r0, [r0, #4]
 	ldr r0, [r0]
-	bl Dwci_ArclRelease
+	bl DWCi_ARClRelease
 	ldr r0, _02344574 ; =ov02_02353BE0
 	ldr r1, _02344578 ; =GX_LoadOBJPltt
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlInvisible

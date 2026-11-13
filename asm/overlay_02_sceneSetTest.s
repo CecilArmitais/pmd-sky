@@ -22,14 +22,14 @@ Dwci_SceneSetTest: ; 0x023452A8
 	bl DWCi_COMMENTlDispEx
 _023452E4:
 	mov r0, #2
-	bl Dwci_CmnlStep
+	bl DWCi_CMNlStep
 	ldr r0, [sp]
 	cmp r0, #0
 	bne _023452FC
 	bl Dwci_HLlLoadSet
 _023452FC:
 	mov r0, #0x2c
-	bl Dwci_CmnlMsgDraw
+	bl DWCi_CMNlMsgDraw
 	mov r0, #0
 	bl DWCi_ANIMElInitEx
 	bl SceneSetTest_InitAc
@@ -50,13 +50,13 @@ SceneSetTest_InitGraphics: ; 0x02345334
 	stmdb sp!, {r3, lr}
 	ldr r0, _023453BC ; =ov02_02353C3C
 	ldr r1, _023453C0 ; =GX_LoadBG2Char
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _023453C4 ; =ov02_02353C54
 	ldr r1, _023453C8 ; =GX_LoadBGPltt
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _023453CC ; =ov02_02353C6C
 	ldr r1, _023453D0 ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r3, _023453D4 ; =0x04001008
 	ldr r1, _023453D8 ; =0x0400000A
 	ldrh r0, [r3]

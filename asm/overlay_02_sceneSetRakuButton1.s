@@ -12,7 +12,7 @@ Dwci_SceneSetRakuButton1: ; 0x02342E00
 	bl SceneSetRakuButton1_InitGraphics
 	bl Dwci_HLlLoadSet
 	mov r0, #0x2a
-	bl Dwci_CmnlMsgDraw
+	bl DWCi_CMNlMsgDraw
 	mov r0, #2
 	bl DWCi_ANIMElInitEx
 	ldr r0, _02342E38 ; =SceneSetRakuButton1_ProcInit
@@ -28,7 +28,7 @@ SceneSetRakuButton1_InitGraphics: ; 0x02342E3C
 	stmdb sp!, {r3, lr}
 	ldr r0, _02342EAC ; =ov02_02353AD8
 	ldr r1, _02342EB0 ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r3, _02342EB4 ; =0x04001008
 	ldr r1, _02342EB8 ; =0x0400000A
 	ldrh r0, [r3]
@@ -86,7 +86,7 @@ SceneSetRakuButton1_ProcInit1: ; 0x02342EF0
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #1
-	bl Dwci_CmnlButton
+	bl DWCi_CMNlButton
 	ldr r0, _02342F18 ; =SceneSetRakuButton1_ProcInit2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}

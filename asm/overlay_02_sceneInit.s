@@ -32,39 +32,39 @@ _02339684:
 	str r0, [r1]
 _0233969C:
 	ldr r0, _023397C0 ; =ov02_02353618
-	bl Dwci_Char
+	bl DWCi_Char
 	mov r1, r0
 	mov r0, #1
 	bl Dwci_CeinlRead
 	ldr r0, _023397C4 ; =ov02_0235362C
-	bl Dwci_Char
+	bl DWCi_Char
 	mov r1, r0
 	mov r0, #0
 	bl Dwci_CeinlRead
 	ldr r0, _023397C8 ; =ov02_02353640
 	ldr r1, _023397CC ; =GXS_LoadBG1Char
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _023397D0 ; =ov02_02353654
 	ldr r1, _023397D4 ; =GXS_LoadBGPltt
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _023397D8 ; =ov02_02353668
 	ldr r1, _023397DC ; =GXS_LoadOBJ
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _023397E0 ; =ov02_02353680
 	ldr r1, _023397E4 ; =GXS_LoadOBJPltt
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _023397E8 ; =ov02_02353698
 	ldr r1, _023397EC ; =GX_LoadBG2Char
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _023397F0 ; =ov02_023536B0
 	ldr r1, _023397F4 ; =GX_LoadBGPltt
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _023397F8 ; =ov02_023536C8
 	ldr r1, _023397FC ; =GX_LoadOBJ
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _02339800 ; =ov02_023536E0
 	ldr r1, _02339804 ; =GX_LoadOBJPltt
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	bl Dwci_Entry
 	cmp r0, #0
 	beq _0233973C
@@ -74,12 +74,12 @@ _0233969C:
 _0233973C:
 	ldr r0, _02339808 ; =ov02_023536F8
 	ldr r1, _0233980C ; =GXS_LoadBG1Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	b _02339758
 _0233974C:
 	ldr r0, _02339810 ; =ov02_0235370C
 	ldr r1, _0233980C ; =GXS_LoadBG1Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 _02339758:
 	ldr ip, _02339814 ; =0x0400100A
 	mov r0, #1

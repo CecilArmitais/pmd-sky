@@ -24,7 +24,7 @@ DWCi_SceneSetApList: ; 0x0233CEEC
 _0233CF2C:
 	ldr r0, _0233CFB8 ; =ov02_0235AAD8
 	ldr r0, [r0, #4]
-	bl Dwci_SearchlGetApInfo
+	bl DWCi_SEARCHlGetApInfo
 	ldr r1, _0233CFB8 ; =ov02_0235AAD8
 	ldr r1, [r1, #4]
 	strb r0, [r1, #0x51]
@@ -35,7 +35,7 @@ _0233CF2C:
 	mov r2, #0
 	bl DWCi_COMMENTlDispEx
 	mov r0, #2
-	bl Dwci_CmnlStep
+	bl DWCi_CMNlStep
 	bl initScrollBar
 	bl getCharName
 	mov r0, #0
@@ -95,12 +95,12 @@ _0233D00C:
 	bne _0233D00C
 	ldr r0, _0233D104 ; =ov02_023538E8
 	ldr r1, _0233D108 ; =GX_LoadBG3Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	add r0, sp, #0x16
-	bl Dwci_Char
+	bl DWCi_Char
 	mov r1, #0
 	mov r2, #4
-	bl Dwci_ArclReadEx
+	bl DWCi_ARClReadEx
 	ldr r1, _0233D10C ; =ov02_0235AAD8
 	ldr r2, [r1, #4]
 	str r0, [r2, #4]
@@ -109,10 +109,10 @@ _0233D00C:
 	bl Dwci_ScreenlInit
 	bl Dwci_ScreenlRenew
 	add r0, sp, #0
-	bl Dwci_Char
+	bl DWCi_Char
 	mov r1, #0
 	mov r2, #4
-	bl Dwci_ArclReadEx
+	bl DWCi_ARClReadEx
 	ldr r1, _0233D10C ; =ov02_0235AAD8
 	ldr r3, _0233D110 ; =0x04001008
 	ldr r1, [r1, #4]
@@ -345,7 +345,7 @@ SceneSetApList_ProcInit1: ; 0x0233D388
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_CmnlButton
+	bl DWCi_CMNlButton
 	ldr r0, _0233D3C0 ; =SceneSetApList_ProcInit2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -896,11 +896,11 @@ _0233DADC:
 	ldr r0, _0233DC40 ; =ov02_0235AAD8
 	ldr r0, [r0, #4]
 	ldr r0, [r0, #4]
-	bl Dwci_ArclRelease
+	bl DWCi_ARClRelease
 	ldr r0, _0233DC40 ; =ov02_0235AAD8
 	ldr r0, [r0, #4]
 	ldr r0, [r0, #8]
-	bl Dwci_ArclRelease
+	bl DWCi_ARClRelease
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlInvisible
@@ -916,7 +916,7 @@ _0233DADC:
 	ldrb r1, [r2, #0x54]
 	cmp r1, #0
 	bne _0233DB8C
-	bl Dwci_SearchlEnd
+	bl DWCi_SEARCHlEnd
 	bl DWCi_SETTIGNlGet
 	ldrb r0, [r0, #0xf4]
 	bl DWCi_SETTINGlSetSetting
@@ -930,7 +930,7 @@ _0233DB8C:
 	ldrb r0, [r0]
 	cmp r0, #4
 	bne _0233DBB4
-	bl Dwci_SearchlEnd
+	bl DWCi_SEARCHlEnd
 	mov r0, #0
 	mov r1, #1
 	bl Dwci_SetParam

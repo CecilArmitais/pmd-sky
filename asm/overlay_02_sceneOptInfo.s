@@ -26,7 +26,7 @@ SceneOptInfo_InitGraphics: ; 0x0233A488
 	stmdb sp!, {r3, lr}
 	ldr r0, _0233A4F8 ; =ov02_0235378C
 	ldr r1, _0233A4FC ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r3, _0233A500 ; =0x04001008
 	ldr r1, _0233A504 ; =0x0400000A
 	ldrh r0, [r3]
@@ -233,7 +233,7 @@ SceneOptInfo_ProcInit1: ; 0x0233A760
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #2
-	bl Dwci_CmnlButton
+	bl DWCi_CMNlButton
 	ldr r0, _0233A798 ; =SceneOptInfo_ProcInit2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}

@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_Char
-Dwci_Char: ; 0x02334D48
+	arm_func_start DWCi_Char
+DWCi_Char: ; 0x02334D48
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	ldr r0, _02334DA0 ; =ov02_0235AA10
@@ -23,24 +23,24 @@ Dwci_Char: ; 0x02334D48
 	ldrne r0, _02334DA0 ; =ov02_0235AA10
 	ldmneia sp!, {r4, pc}
 _02334D8C:
-	ldr r1, _02334DA4 ; =ov02_0235250C
+	ldr r1, _02334DA4 ; =LANG_TBL
 	ldrb r1, [r1, r0]
 	ldr r0, _02334DA0 ; =ov02_0235AA10
 	strb r1, [r0, #5]
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02334DA0: .word ov02_0235AA10
-_02334DA4: .word ov02_0235250C
-	arm_func_end Dwci_Char
+_02334DA4: .word LANG_TBL
+	arm_func_end DWCi_Char
 
-	arm_func_start Dwci_CmnlLoadResource
-Dwci_CmnlLoadResource: ; 0x02334DA8
+	arm_func_start DWCi_CMNlLoadResource
+DWCi_CMNlLoadResource: ; 0x02334DA8
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r1
-	bl Dwci_Char
+	bl DWCi_Char
 	add r1, sp, #0
 	mov r2, #4
-	bl Dwci_ArclReadEx
+	bl DWCi_ARClReadEx
 	ldr r1, [sp]
 	mov r4, r0
 	bl DC_FlushRange
@@ -49,12 +49,12 @@ Dwci_CmnlLoadResource: ; 0x02334DA8
 	mov r1, #0
 	blx r5
 	mov r0, r4
-	bl Dwci_ArclRelease
+	bl DWCi_ARClRelease
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end Dwci_CmnlLoadResource
+	arm_func_end DWCi_CMNlLoadResource
 
-	arm_func_start Dwci_CmnlStep
-Dwci_CmnlStep: ; 0x02334DE8
+	arm_func_start DWCi_CMNlStep
+DWCi_CMNlStep: ; 0x02334DE8
 	stmdb sp!, {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -76,10 +76,10 @@ _02334E1C:
 	bl DWCi_STEPlChange
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
-	arm_func_end Dwci_CmnlStep
+	arm_func_end DWCi_CMNlStep
 
-	arm_func_start Dwci_CmnlButton
-Dwci_CmnlButton: ; 0x02334E38
+	arm_func_start DWCi_CMNlButton
+DWCi_CMNlButton: ; 0x02334E38
 	stmdb sp!, {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -94,10 +94,10 @@ Dwci_CmnlButton: ; 0x02334E38
 	bl DWCi_BTNlInit
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
-	arm_func_end Dwci_CmnlButton
+	arm_func_end DWCi_CMNlButton
 
-	arm_func_start Dwci_CmnlMsgDraw
-Dwci_CmnlMsgDraw: ; 0x02334E70
+	arm_func_start DWCi_CMNlMsgDraw
+DWCi_CMNlMsgDraw: ; 0x02334E70
 	stmdb sp!, {r3, r4, r5, lr}
 	sub sp, sp, #0x10
 	mov r4, r0
@@ -110,7 +110,7 @@ Dwci_CmnlMsgDraw: ; 0x02334E70
 	mov r1, r4
 	bl Dwci_MsglGet
 	mov r4, r0
-	bl Dwci_CmnlFontFlag
+	bl DWCi_CMNlFontFlag
 	mov r1, #0x70
 	str r1, [sp]
 	mov r1, #2
@@ -128,10 +128,10 @@ Dwci_CmnlMsgDraw: ; 0x02334E70
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _02334EE0: .word DWCiMsgCmn
-	arm_func_end Dwci_CmnlMsgDraw
+	arm_func_end DWCi_CMNlMsgDraw
 
-	arm_func_start Dwci_CmnlMsgNameDraw
-Dwci_CmnlMsgNameDraw: ; 0x02334EE4
+	arm_func_start DWCi_CMNlMsgNameDraw
+DWCi_CMNlMsgNameDraw: ; 0x02334EE4
 	stmdb sp!, {r4, r5, r6, lr}
 	sub sp, sp, #0x10
 	mov r5, r0
@@ -145,7 +145,7 @@ Dwci_CmnlMsgNameDraw: ; 0x02334EE4
 	mov r1, r6
 	bl Dwci_MsglGet
 	mov r6, r0
-	bl Dwci_CmnlFontFlag
+	bl DWCi_CMNlFontFlag
 	mov r1, #0x5e
 	str r1, [sp]
 	mov r1, #2
@@ -164,7 +164,7 @@ Dwci_CmnlMsgNameDraw: ; 0x02334EE4
 	mov r3, r0, lsl #2
 	stmia sp, {r1, r5}
 	ldr r2, _02334F98 ; =ov02_023524F2
-	ldr r1, _02334F9C ; =ov02_023524F0
+	ldr r1, _02334F9C ; =Common_C_MESSAGE_U
 	mov ip, r6, lsl #2
 	ldrh r2, [r2, r3]
 	ldrh r1, [r1, ip]
@@ -179,16 +179,16 @@ Dwci_CmnlMsgNameDraw: ; 0x02334EE4
 _02334F90: .word DWCiMsgCmn
 _02334F94: .word 0x00000209
 _02334F98: .word ov02_023524F2
-_02334F9C: .word ov02_023524F0
-	arm_func_end Dwci_CmnlMsgNameDraw
+_02334F9C: .word Common_C_MESSAGE_U
+	arm_func_end DWCi_CMNlMsgNameDraw
 
-	arm_func_start Dwci_CmnlFontFlag
-Dwci_CmnlFontFlag: ; 0x02334FA0
+	arm_func_start DWCi_CMNlFontFlag
+DWCi_CMNlFontFlag: ; 0x02334FA0
 	stmdb sp!, {r3, lr}
 	bl Dwci_Language__0233961C
-	ldr r1, _02334FB4 ; =ov02_023524D4
+	ldr r1, _02334FB4 ; =FONT_FLAG
 	ldr r0, [r1, r0, lsl #2]
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02334FB4: .word ov02_023524D4
-	arm_func_end Dwci_CmnlFontFlag
+_02334FB4: .word FONT_FLAG
+	arm_func_end DWCi_CMNlFontFlag

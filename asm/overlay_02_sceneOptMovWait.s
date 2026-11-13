@@ -7,13 +7,13 @@
 DWCi_SceneOptMovWait: ; 0x0233C364
 	stmdb sp!, {r3, lr}
 	ldr r0, _0233C3A4 ; =SceneOptMovWait_CbMov
-	bl Dwci_MovlInit
+	bl DWCi_MOVlInit
 	ldr r0, _0233C3A8 ; =ov02_0235AAC8
 	mov r1, #0
 	strb r1, [r0]
 	bl SceneOptMovWait_InitGraphics
 	mov r0, #0x1c
-	bl Dwci_CmnlMsgDraw
+	bl DWCi_CMNlMsgDraw
 	mov r0, #0
 	bl DWCi_ANIMElInitEx
 	mov r0, #0xb
@@ -32,7 +32,7 @@ SceneOptMovWait_InitGraphics: ; 0x0233C3B0
 	stmdb sp!, {r3, lr}
 	ldr r0, _0233C420 ; =ov02_0235387C
 	ldr r1, _0233C424 ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r3, _0233C428 ; =0x04001008
 	ldr r1, _0233C42C ; =0x0400000A
 	ldrh r0, [r3]
@@ -90,7 +90,7 @@ SceneOptMovWait_ProcInit1: ; 0x0233C464
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #1
-	bl Dwci_CmnlButton
+	bl DWCi_CMNlButton
 	ldr r0, _0233C48C ; =SceneOptMovWait_ProcInit2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -168,7 +168,7 @@ SceneOptMovWait_EndScene: ; 0x0233C530
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0233C548
-	bl Dwci_MovlEnd
+	bl DWCi_MOVlEnd
 _0233C548:
 	bl DWCi_BTNlDisable
 	mov r0, #8
@@ -192,7 +192,7 @@ SceneOptMovWait_EndScene1: ; 0x0233C568
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0233C598
-	bl Dwci_MovlIsEnd
+	bl DWCi_MOVlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 _0233C598:
@@ -243,7 +243,7 @@ _0233C61C:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0233C644
-	bl Dwci_MovlIsEnd
+	bl DWCi_MOVlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 _0233C644:
@@ -313,7 +313,7 @@ _0233C70C:
 	bl Dwci_SndlPlay
 _0233C720:
 	mov r0, #0
-	bl Dwci_MovlChangeCallback
+	bl DWCi_MOVlChangeCallback
 	ldr r0, _0233C738 ; =SceneOptMovWait_EndScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r4, pc}

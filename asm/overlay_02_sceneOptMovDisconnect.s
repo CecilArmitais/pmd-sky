@@ -11,7 +11,7 @@ Dwci_SceneOptMovDisconnect: ; 0x0233BA1C
 	strb r1, [r0]
 	bl SceneOptMovDisconnect_InitGraphics
 	mov r0, #0x21
-	bl Dwci_CmnlMsgDraw
+	bl DWCi_CMNlMsgDraw
 	ldr r0, _0233BA48 ; =SceneOptMovDisconnect_ProcInit
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -25,7 +25,7 @@ SceneOptMovDisconnect_InitGraphics: ; 0x0233BA4C
 	stmdb sp!, {r3, lr}
 	ldr r0, _0233BAA8 ; =ov02_02353840
 	ldr r1, _0233BAAC ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r2, _0233BAB0 ; =0x04001008
 	ldr r1, _0233BAB4 ; =0x0400000A
 	ldrh r0, [r2]
@@ -77,7 +77,7 @@ SceneOptMovDisconnect_ProcInit1: ; 0x0233BAEC
 	bl Dwci_EfflCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_MovlIsEnd
+	bl DWCi_MOVlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	ldr r0, _0233BB18 ; =SceneOptMovDisconnect_ProcScene

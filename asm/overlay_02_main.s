@@ -83,7 +83,7 @@ _02338A20:
 	bl DWCi_HEAPlInit
 	bl Dwci_ItrlIntr
 	bl Dwci_TsklInit
-	bl Dwci_ArclInit
+	bl DWCi_ARClInit
 	bl Dwci_IptlInit
 	bl Dwci_EfflInit
 	mov r0, #0x700
@@ -279,7 +279,7 @@ Main_ProcEnd: ; 0x02338D18
 	bl DWCi_OBJlEnd
 	bl Dwci_FntlEnd
 	bl Dwci_EfflEnd
-	bl Dwci_ArclEnd
+	bl DWCi_ARClEnd
 	bl Dwci_TsklEnd
 	bl DWCi_HEAPlEnd
 	bl Dwci_RepairVram

@@ -17,7 +17,7 @@ DWCi_SceneOptErase: ; 0x02339E44
 	mov r2, #0
 	bl DWCi_COMMENTlDispEx
 	mov r0, #0x17
-	bl Dwci_CmnlMsgDraw
+	bl DWCi_CMNlMsgDraw
 	ldr r0, _02339E88 ; =SceneOptErase_ProcInit
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -31,7 +31,7 @@ SceneOptErase_InitGraphics: ; 0x02339E8C
 	stmdb sp!, {r3, lr}
 	ldr r0, _02339EFC ; =ov02_02353764
 	ldr r1, _02339F00 ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r3, _02339F04 ; =0x04001008
 	ldr r1, _02339F08 ; =0x0400000A
 	ldrh r0, [r3]
@@ -101,7 +101,7 @@ SceneOptErase_ProcInit1: ; 0x02339F60
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #3
-	bl Dwci_CmnlButton
+	bl DWCi_CMNlButton
 	ldr r0, _02339F98 ; =SceneOptErase_ProcInit2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}

@@ -57,18 +57,18 @@ _0233995C:
 	bne _0233995C
 	ldr r0, _02339A10 ; =ov02_02353720
 	ldr r1, _02339A14 ; =GX_LoadBG2Char
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _02339A18 ; =ov02_02353738
 	ldr r1, _02339A1C ; =GX_LoadBGPltt
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _02339A20 ; =ov02_02353750
 	ldr r1, _02339A24 ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	add r0, sp, #0
-	bl Dwci_Char
+	bl DWCi_Char
 	mov r1, #0
 	mov r2, #4
-	bl Dwci_ArclReadEx
+	bl DWCi_ARClReadEx
 	ldr r1, _02339A28 ; =ov02_0235AA9C
 	ldr r2, _02339A2C ; =0x04001008
 	str r0, [r1, #4]
@@ -142,7 +142,7 @@ SceneMenu_ProcInit1: ; 0x02339A88
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_CmnlButton
+	bl DWCi_CMNlButton
 	ldr r0, _02339AC0 ; =SceneMenu_ProcInit2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -345,7 +345,7 @@ SceneMenu_EndScene2: ; 0x02339CEC
 	bl DWCi_COMMENTlDelete
 	ldr r0, _02339D88 ; =ov02_0235AA9C
 	ldr r0, [r0, #4]
-	bl Dwci_ArclRelease
+	bl DWCi_ARClRelease
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlInvisible

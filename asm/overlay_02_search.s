@@ -3,28 +3,28 @@
 
 	.text
 
-	arm_func_start Dwci_SearchlInit
-Dwci_SearchlInit: ; 0x02347028
+	arm_func_start DWCi_SEARCHlInit
+DWCi_SEARCHlInit: ; 0x02347028
 	stmdb sp!, {r3, lr}
-	ldr r0, _02347054 ; =ov02_0235AB44
+	ldr r0, _02347054 ; =MemSearch
 	ldr r0, [r0]
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02347058 ; =0x00001E60
 	mov r1, #0x20
 	bl DWCi_HEAPlAllocEx
-	ldr r1, _02347054 ; =ov02_0235AB44
+	ldr r1, _02347054 ; =MemSearch
 	str r0, [r1]
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02347054: .word ov02_0235AB44
+_02347054: .word MemSearch
 _02347058: .word 0x00001E60
-	arm_func_end Dwci_SearchlInit
+	arm_func_end DWCi_SEARCHlInit
 
-	arm_func_start Dwci_SearchlEnd
-Dwci_SearchlEnd: ; 0x0234705C
+	arm_func_start DWCi_SEARCHlEnd
+DWCi_SEARCHlEnd: ; 0x0234705C
 	stmdb sp!, {r3, lr}
-	ldr r0, _02347088 ; =ov02_0235AB44
+	ldr r0, _02347088 ; =MemSearch
 	ldr r0, [r0]
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
@@ -32,24 +32,24 @@ _02347070:
 	bl WM_GetAllowedChannel
 	cmp r0, #0x8000
 	bne _02347070
-	ldr r0, _0234708C ; =ov02_0235AB44
+	ldr r0, _0234708C ; =MemSearch
 	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02347088: .word ov02_0235AB44
-_0234708C: .word ov02_0235AB44
-	arm_func_end Dwci_SearchlEnd
+_02347088: .word MemSearch
+_0234708C: .word MemSearch
+	arm_func_end DWCi_SEARCHlEnd
 
-	arm_func_start Dwci_SearchlBegin
-Dwci_SearchlBegin: ; 0x02347090
+	arm_func_start DWCi_SEARCHlBegin
+DWCi_SEARCHlBegin: ; 0x02347090
 	stmdb sp!, {r3, r4, r5, lr}
-	ldr r1, _02347150 ; =ov02_0235AB44
+	ldr r1, _02347150 ; =MemSearch
 	mov r0, #0
 	ldr r1, [r1]
 	mov r2, #0x348
 	add r1, r1, #0x1300
 	bl MIi_CpuClear16
-	ldr r0, _02347150 ; =ov02_0235AB44
+	ldr r0, _02347150 ; =MemSearch
 	ldr r1, _02347154 ; =Search_Callback
 	ldr r0, [r0]
 	mov r2, #3
@@ -57,7 +57,7 @@ Dwci_SearchlBegin: ; 0x02347090
 	cmp r0, #2
 	movne r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
-	ldr r4, _02347150 ; =ov02_0235AB44
+	ldr r4, _02347150 ; =MemSearch
 _023470D0:
 	ldr r0, [r4]
 	add r0, r0, #0x28c
@@ -69,7 +69,7 @@ _023470D0:
 	cmp r0, #2
 	bne _023470D0
 	add r0, ip, #0x248
-	ldr r5, _02347158 ; =ov02_02352D80
+	ldr r5, _02347158 ; =Search_SCAN_PRM
 	add lr, r0, #0x1400
 	mov r4, #4
 _02347104:
@@ -83,7 +83,7 @@ _02347104:
 	add r0, ip, #0x1000
 	str r1, [r0, #0x648]
 	bl WM_GetDispersionScanPeriod
-	ldr r1, _02347150 ; =ov02_0235AB44
+	ldr r1, _02347150 ; =MemSearch
 	ldr r1, [r1]
 	add r1, r1, #0x1600
 	strh r0, [r1, #0x50]
@@ -93,15 +93,15 @@ _02347104:
 	moveq r0, #0
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_02347150: .word ov02_0235AB44
+_02347150: .word MemSearch
 _02347154: .word Search_Callback
-_02347158: .word ov02_02352D80
-	arm_func_end Dwci_SearchlBegin
+_02347158: .word Search_SCAN_PRM
+	arm_func_end DWCi_SEARCHlBegin
 
 	arm_func_start Search_StartScan
 Search_StartScan: ; 0x0234715C
 	stmdb sp!, {r3, lr}
-	ldr r1, _02347188 ; =ov02_0235AB44
+	ldr r1, _02347188 ; =MemSearch
 	ldr r0, _0234718C ; =Search_Callback
 	ldr r1, [r1]
 	add r1, r1, #0x248
@@ -112,14 +112,14 @@ Search_StartScan: ; 0x0234715C
 	movne r0, #0
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02347188: .word ov02_0235AB44
+_02347188: .word MemSearch
 _0234718C: .word Search_Callback
 	arm_func_end Search_StartScan
 
-	arm_func_start Dwci_SearchlStop
-Dwci_SearchlStop: ; 0x02347190
+	arm_func_start DWCi_SEARCHlStop
+DWCi_SEARCHlStop: ; 0x02347190
 	stmdb sp!, {r4, lr}
-	ldr r1, _02347224 ; =ov02_0235AB44
+	ldr r1, _02347224 ; =MemSearch
 	mov r2, #1
 	ldr r0, [r1]
 	add r0, r0, #0x1000
@@ -128,7 +128,7 @@ Dwci_SearchlStop: ; 0x02347190
 	add r0, r0, #0x28c
 	add r0, r0, #0x1400
 	bl WM_ReadStatus
-	ldr r0, _02347224 ; =ov02_0235AB44
+	ldr r0, _02347224 ; =MemSearch
 	ldr r0, [r0]
 	add r0, r0, #0x1600
 	ldrh r0, [r0, #0x8c]
@@ -139,7 +139,7 @@ Dwci_SearchlStop: ; 0x02347190
 	cmp r0, #2
 	movne r0, #0
 	ldmneia sp!, {r4, pc}
-	ldr r4, _02347224 ; =ov02_0235AB44
+	ldr r4, _02347224 ; =MemSearch
 _023471E8:
 	ldr r0, [r4]
 	add r0, r0, #0x28c
@@ -158,17 +158,17 @@ _0234720C:
 	moveq r0, #1
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_02347224: .word ov02_0235AB44
+_02347224: .word MemSearch
 _02347228: .word Search_Callback
-	arm_func_end Dwci_SearchlStop
+	arm_func_end DWCi_SEARCHlStop
 
-	arm_func_start Dwci_SearchlGetApInfo
-Dwci_SearchlGetApInfo: ; 0x0234722C
+	arm_func_start DWCi_SEARCHlGetApInfo
+DWCi_SEARCHlGetApInfo: ; 0x0234722C
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
-	ldr r1, _02347280 ; =ov02_0235AB44
+	ldr r1, _02347280 ; =MemSearch
 	mov r6, #0
 	ldr r1, [r1]
-	ldr r5, _02347284 ; =ov02_02352D78
+	ldr r5, _02347284 ; =Search_ESSID_EMPTY
 	add r8, r1, #0x1300
 	mov r7, r6
 	str r8, [r0]
@@ -187,9 +187,9 @@ _02347250:
 	mov r0, r6
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
-_02347280: .word ov02_0235AB44
-_02347284: .word ov02_02352D78
-	arm_func_end Dwci_SearchlGetApInfo
+_02347280: .word MemSearch
+_02347284: .word Search_ESSID_EMPTY
+	arm_func_end DWCi_SEARCHlGetApInfo
 
 	arm_func_start Search_Callback
 Search_Callback: ; 0x02347288
@@ -197,7 +197,7 @@ Search_Callback: ; 0x02347288
 	ldrh r1, [r0, #2]
 	cmp r1, #0
 	ldmneia sp!, {r3, pc}
-	ldr r1, _023472E8 ; =ov02_0235AB44
+	ldr r1, _023472E8 ; =MemSearch
 	ldr r1, [r1]
 	add r1, r1, #0x1000
 	ldrb r1, [r1, #0xe5c]
@@ -210,7 +210,7 @@ Search_Callback: ; 0x02347288
 	beq _023472D8
 	cmp r1, #5
 	bne _023472E0
-	bl Search_RenewInfo
+	bl renewInfo
 	bl Search_StartScan
 	ldmia sp!, {r3, pc}
 _023472D8:
@@ -220,14 +220,14 @@ _023472E0:
 	bl OS_Terminate
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_023472E8: .word ov02_0235AB44
+_023472E8: .word MemSearch
 	arm_func_end Search_Callback
 
-	arm_func_start Search_RenewInfo
-Search_RenewInfo: ; 0x023472EC
+	arm_func_start renewInfo
+renewInfo: ; 0x023472EC
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x88
-	ldr r1, _023474B4 ; =ov02_0235AB44
+	ldr r1, _023474B4 ; =MemSearch
 	mov fp, r0
 	ldr r2, [r1]
 	mov r1, #0x400
@@ -267,7 +267,7 @@ _0234737C:
 	cmp r5, #0x14
 	bne _023473C8
 	ldr r8, [sp]
-	ldr r7, _023474B8 ; =ov02_02352D78
+	ldr r7, _023474B8 ; =Search_ESSID_EMPTY
 	mov r5, #0
 	mov r6, #6
 _02347394:
@@ -314,7 +314,7 @@ _023473C8:
 	mov r7, #0
 	cmp r8, #0
 	ble _0234749C
-	ldr r5, _023474BC ; =ov02_02352D74
+	ldr r5, _023474BC ; =WPA_BODY
 	mov r4, #4
 	add r6, sp, #4
 _02347444:
@@ -349,7 +349,7 @@ _0234749C:
 	add sp, sp, #0x88
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_023474B4: .word ov02_0235AB44
-_023474B8: .word ov02_02352D78
-_023474BC: .word ov02_02352D74
-	arm_func_end Search_RenewInfo
+_023474B4: .word MemSearch
+_023474B8: .word Search_ESSID_EMPTY
+_023474BC: .word WPA_BODY
+	arm_func_end renewInfo

@@ -13,7 +13,7 @@ Dwci_HLlInit: ; 0x023351DC
 	ldr r1, _02335244 ; =GX_LoadBG1Char
 	str r0, [r2]
 	ldr r0, _02335248 ; =ov02_02353304
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	bl Dwci_Entry
 	cmp r0, #0
 	beq _02335218
@@ -24,13 +24,13 @@ _02335218:
 	ldr r0, _0233524C ; =ov02_023532B4
 	ldr r1, _02335250 ; =GX_LoadBG1Scr
 	ldr r0, [r0]
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldmia sp!, {r3, pc}
 _0233522C:
 	ldr r0, _0233524C ; =ov02_023532B4
 	ldr r1, _02335250 ; =GX_LoadBG1Scr
 	ldr r0, [r0, #4]
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02335240: .word ov02_0235AA54
@@ -55,17 +55,17 @@ Dwci_HLlLoad: ; 0x02335268
 	stmdb sp!, {r4, lr}
 	ldr r1, _023352B8 ; =ov02_023532B4
 	ldr r0, [r1, r0, lsl #2]
-	bl Dwci_Char
+	bl DWCi_Char
 	mov r1, #0
 	mov r2, #4
-	bl Dwci_ArclReadEx
+	bl DWCi_ARClReadEx
 	ldr r1, _023352BC ; =ov02_0235AA54
 	mov r4, r0
 	ldr r1, [r1]
 	mov r2, #0xc0
 	bl MIi_CpuCopyFast
 	mov r0, r4
-	bl Dwci_ArclRelease
+	bl DWCi_ARClRelease
 	mov r0, #1
 	ldr r1, _023352C0 ; =Headline_TaskLoad
 	mov r2, #0

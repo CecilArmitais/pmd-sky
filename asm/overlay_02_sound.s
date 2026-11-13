@@ -14,7 +14,7 @@ Dwci_SndlInit: ; 0x02348024
 	str r0, [r2]
 	ldr r0, _023480AC ; =ov02_02353D54
 	mov r2, #0x20
-	bl Dwci_ArclReadEx
+	bl DWCi_ARClReadEx
 	ldr r1, _023480A8 ; =ov02_0235AB4C
 	ldr r1, [r1]
 	str r0, [r1, #0x98]

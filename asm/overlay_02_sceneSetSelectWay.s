@@ -40,7 +40,7 @@ _02344B4C:
 	ldrsb r1, [r3, r5]
 	bl DWCi_COMMENTlDispEx
 	mov r0, #1
-	bl Dwci_CmnlStep
+	bl DWCi_CMNlStep
 	mov r0, #1
 	bl Dwci_Flag
 	mov r6, r0
@@ -100,18 +100,18 @@ _02344C28:
 	bne _02344C28
 	ldr r0, _02344CDC ; =ov02_02353BF8
 	ldr r1, _02344CE0 ; =GX_LoadBG2Char
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _02344CE4 ; =ov02_02353C10
 	ldr r1, _02344CE8 ; =GX_LoadBGPltt
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _02344CEC ; =ov02_02353C28
 	ldr r1, _02344CF0 ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	add r0, sp, #0
-	bl Dwci_Char
+	bl DWCi_Char
 	mov r1, #0
 	mov r2, #4
-	bl Dwci_ArclReadEx
+	bl DWCi_ARClReadEx
 	ldr r1, _02344CF4 ; =ov02_0235AB14
 	ldr r2, _02344CF8 ; =0x04001008
 	str r0, [r1, #4]
@@ -185,7 +185,7 @@ SceneSetSelectWay_ProcInit1: ; 0x02344D54
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_CmnlButton
+	bl DWCi_CMNlButton
 	ldr r0, _02344D8C ; =SceneSetSelectWay_ProcInit2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -422,7 +422,7 @@ SceneSetSelectWay_EndScene2: ; 0x0234502C
 	bl DWCi_COMMENTlDelete
 	ldr r0, _02345144 ; =ov02_0235AB14
 	ldr r0, [r0, #4]
-	bl Dwci_ArclRelease
+	bl DWCi_ARClRelease
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlInvisible

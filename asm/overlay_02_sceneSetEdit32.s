@@ -57,7 +57,7 @@ _0233E530:
 	bl DWCi_COMMENTlDispEx
 _0233E548:
 	mov r0, #2
-	bl Dwci_CmnlStep
+	bl DWCi_CMNlStep
 	mov r0, #0
 	mov r1, r0
 	bl Dwci_FntlFormBgEx
@@ -93,16 +93,16 @@ SceneSetEdit32_InitGraphics: ; 0x0233E5BC
 	stmdb sp!, {r3, lr}
 	ldr r0, _0233E650 ; =ov02_02353900
 	ldr r1, _0233E654 ; =GX_LoadOBJPltt
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _0233E658 ; =ov02_02353914
 	ldr r1, _0233E65C ; =GX_LoadBG2Char
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _0233E660 ; =ov02_0235392C
 	ldr r1, _0233E664 ; =GX_LoadBGPltt
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _0233E668 ; =ov02_02353944
 	ldr r1, _0233E66C ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r3, _0233E670 ; =0x04001008
 	ldr r1, _0233E674 ; =0x0400000A
 	ldrh r0, [r3]
@@ -460,7 +460,7 @@ SceneSetEdit32_EndScene3: ; 0x0233EA60
 	bl Dwci_FntlDeleteBgLcd
 	ldr r0, _0233EB4C ; =ov02_02353958
 	ldr r1, _0233EB50 ; =GX_LoadOBJPltt
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlInvisible

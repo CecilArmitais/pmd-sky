@@ -40,7 +40,7 @@ _0234033C:
 	bl DWCi_COMMENTlDispEx
 _0234034C:
 	mov r0, #1
-	bl Dwci_CmnlStep
+	bl DWCi_CMNlStep
 	bl Dwci_HLlLoadList
 	ldr r0, _023404B0 ; =ov02_0235AAEC
 	mov r1, #0x37
@@ -193,24 +193,24 @@ _02340544:
 	orr r2, r2, #0x218
 	orr r2, r2, #0xc00
 	strh r2, [r3]
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _023406B4 ; =ov02_02353A14
 	ldr r1, _023406B8 ; =GX_LoadBG3Char
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _023406BC ; =ov02_02353A2C
 	ldr r1, _023406C0 ; =GX_LoadBG2Char
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r1, _023406C4 ; =GX_LoadBGPltt
 	add r0, sp, #0x16
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _023406C8 ; =ov02_02353A44
 	ldr r1, _023406CC ; =GX_LoadBG3Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	add r0, sp, #0x2b
-	bl Dwci_Char
+	bl DWCi_Char
 	mov r1, #0
 	mov r2, #4
-	bl Dwci_ArclReadEx
+	bl DWCi_ARClReadEx
 	ldr r1, _023406D0 ; =ov02_0235AAEC
 	ldr r2, [r1, #8]
 	str r0, [r2, #8]
@@ -219,18 +219,18 @@ _02340544:
 	bl Dwci_ScreenlInit
 	bl Dwci_ScreenlRenew
 	add r0, sp, #0x16
-	bl Dwci_Char
+	bl DWCi_Char
 	mov r1, #0
 	mov r2, #4
-	bl Dwci_ArclReadEx
+	bl DWCi_ARClReadEx
 	ldr r1, _023406D0 ; =ov02_0235AAEC
 	ldr r1, [r1, #8]
 	str r0, [r1, #0xc]
 	add r0, sp, #0
-	bl Dwci_Char
+	bl DWCi_Char
 	mov r1, #0
 	mov r2, #4
-	bl Dwci_ArclReadEx
+	bl DWCi_ARClReadEx
 	ldr r1, _023406D0 ; =ov02_0235AAEC
 	ldr r2, _023406D4 ; =0x04001008
 	ldr r1, [r1, #8]
@@ -994,20 +994,20 @@ _02341050:
 	ldr r0, _02341268 ; =ov02_0235AAEC
 	ldr r0, [r0, #8]
 	ldr r0, [r0, #8]
-	bl Dwci_ArclRelease
+	bl DWCi_ARClRelease
 	ldr r4, _02341268 ; =ov02_0235AAEC
 	mov r5, #0
 _0234106C:
 	ldr r0, [r4, #8]
 	add r0, r0, r5, lsl #2
 	ldr r0, [r0, #0xc]
-	bl Dwci_ArclRelease
+	bl DWCi_ARClRelease
 	add r5, r5, #1
 	cmp r5, #2
 	blt _0234106C
 	ldr r0, _0234126C ; =ov02_02353A58
 	ldr r1, _02341270 ; =GX_LoadOBJPltt
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlInvisible

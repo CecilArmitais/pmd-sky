@@ -12,7 +12,7 @@ Dwci_SceneSetRakuComplete: ; 0x02343230
 	bl SceneSetRakuComplete_InitGraphics
 	bl Dwci_HLlLoadSet
 	mov r0, #0x26
-	bl Dwci_CmnlMsgDraw
+	bl DWCi_CMNlMsgDraw
 	mov r0, #0x10
 	bl Dwci_SndlPlay
 	ldr r0, _02343268 ; =SceneSetRakuComplete_ProcInit
@@ -28,7 +28,7 @@ SceneSetRakuComplete_InitGraphics: ; 0x0234326C
 	stmdb sp!, {r3, lr}
 	ldr r0, _023432DC ; =ov02_02353AEC
 	ldr r1, _023432E0 ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r3, _023432E4 ; =0x04001008
 	ldr r1, _023432E8 ; =0x0400000A
 	ldrh r0, [r3]

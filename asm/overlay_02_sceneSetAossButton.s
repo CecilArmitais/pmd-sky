@@ -16,9 +16,9 @@ Dwci_SceneSetAossButton: ; 0x0233C75C
 	mov r2, #0
 	bl DWCi_COMMENTlDispEx
 	mov r0, #2
-	bl Dwci_CmnlStep
+	bl DWCi_CMNlStep
 	mov r0, #0x22
-	bl Dwci_CmnlMsgDraw
+	bl DWCi_CMNlMsgDraw
 	mov r0, #0
 	bl DWCi_ANIMElInitEx
 	bl Dwci_AosslInit
@@ -37,13 +37,13 @@ SceneSetAossButton_InitGraphics: ; 0x0233C7BC
 	stmdb sp!, {r3, lr}
 	ldr r0, _0233C844 ; =ov02_02353890
 	ldr r1, _0233C848 ; =GX_LoadBG2Char
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _0233C84C ; =ov02_023538A8
 	ldr r1, _0233C850 ; =GX_LoadBGPltt
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _0233C854 ; =ov02_023538C0
 	ldr r1, _0233C858 ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r3, _0233C85C ; =0x04001008
 	ldr r1, _0233C860 ; =0x0400000A
 	ldrh r0, [r3]
@@ -117,7 +117,7 @@ SceneSetAossButton_ProcInit1: ; 0x0233C8B8
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #1
-	bl Dwci_CmnlButton
+	bl DWCi_CMNlButton
 	ldr r0, _0233C8F0 ; =SceneSetAossButton_ProcInit2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}

@@ -7,7 +7,7 @@
 Dwci_SceneOptMovUser: ; 0x0233BF6C
 	stmdb sp!, {r3, r4, r5, lr}
 	sub sp, sp, #0x28
-	bl Dwci_MovlGetChild
+	bl DWCi_MOVlGetChild
 	mov r5, r0
 	mov r0, #0
 	mov r1, r0
@@ -43,7 +43,7 @@ Dwci_SceneOptMovUser: ; 0x0233BF6C
 	mov r0, r4
 	bl Dwci_FntlRenewBg
 	ldr r0, _0233C034 ; =SceneOptMovUser_CbMov
-	bl Dwci_MovlChangeCallback
+	bl DWCi_MOVlChangeCallback
 	mov r1, #4
 	mov r2, #0
 	mov r0, #0x1d
@@ -65,7 +65,7 @@ SceneOptMovUser_InitGraphics: ; 0x0233C03C
 	stmdb sp!, {r3, lr}
 	ldr r0, _0233C0AC ; =ov02_02353868
 	ldr r1, _0233C0B0 ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r3, _0233C0B4 ; =0x04001008
 	ldr r1, _0233C0B8 ; =0x0400000A
 	ldrh r0, [r3]
@@ -169,7 +169,7 @@ _0233C174:
 	bl Dwci_SndlPlay
 _0233C188:
 	mov r0, #0
-	bl Dwci_MovlChangeCallback
+	bl DWCi_MOVlChangeCallback
 	bl DWCi_WINlEnd
 	ldr r0, _0233C1A4 ; =SceneOptMovUser_EndScene
 	bl Dwci_ChangeScene
@@ -235,10 +235,10 @@ SceneOptMovUser_EndScene1: ; 0x0233C20C
 	ldreqb r0, [r0, #1]
 	cmpeq r0, #1
 	bne _0233C250
-	bl Dwci_MovlAdmitChild
+	bl DWCi_MOVlAdmitChild
 	b _0233C254
 _0233C250:
-	bl Dwci_MovlEnd
+	bl DWCi_MOVlEnd
 _0233C254:
 	ldr r0, _0233C264 ; =SceneOptMovUser_EndScene2
 	bl Dwci_ChangeScene
@@ -259,7 +259,7 @@ SceneOptMovUser_EndScene2: ; 0x0233C268
 	cmp r0, #0
 	bne _0233C294
 _0233C288:
-	bl Dwci_MovlIsEnd
+	bl DWCi_MOVlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 _0233C294:

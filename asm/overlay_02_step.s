@@ -802,10 +802,10 @@ DWCi_STEPlChangeScr: ; 0x02348C1C
 	stmdb sp!, {r3, lr}
 	ldr r1, _02348C58 ; =Step_FILE_NAME
 	ldr r0, [r1, r0, lsl #2]
-	bl Dwci_Char
+	bl DWCi_Char
 	mov r1, #0
 	mov r2, #4
-	bl Dwci_ArclReadEx
+	bl DWCi_ARClReadEx
 	ldr r2, _02348C5C ; =ov02_0235AB50
 	ldr r1, _02348C60 ; =taskChange
 	str r0, [r2]
@@ -835,7 +835,7 @@ taskChange: ; 0x02348C64
 	bl GXS_LoadBG1Scr
 	ldr r0, _02348CAC ; =ov02_0235AB50
 	ldr r0, [r0]
-	bl Dwci_ArclRelease
+	bl DWCi_ARClRelease
 	mov r1, r4
 	mov r0, #1
 	bl Dwci_TsklDelete

@@ -45,7 +45,7 @@ Dwci_MsglRead: ; 0x02338ED8
 	add r1, sp, #0
 	mov r0, r5
 	mov r2, #4
-	bl Dwci_ArclReadEx
+	bl DWCi_ARClReadEx
 	add r2, r0, #0x20
 	str r0, [r4, #8]
 	add r0, r2, #0x10
@@ -65,7 +65,7 @@ Dwci_MsglRelease: ; 0x02338F30
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #8]
-	bl Dwci_ArclRelease
+	bl DWCi_ARClRelease
 	ldr r0, _02338F58 ; =ov02_0235AA8C
 	mov r1, r4
 	ldr r0, [r0]

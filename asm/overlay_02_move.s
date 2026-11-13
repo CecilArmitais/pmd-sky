@@ -3,15 +3,15 @@
 
 	.text
 
-	arm_func_start Dwci_MovlInit
-Dwci_MovlInit: ; 0x02338FA0
+	arm_func_start DWCi_MOVlInit
+DWCi_MOVlInit: ; 0x02338FA0
 	stmdb sp!, {r3, r4, lr}
 	sub sp, sp, #0x1c
 	mov r4, r0
 	ldr r0, _02339078 ; =0x0001E2A4
 	mov r1, #0x20
 	bl DWCi_HEAPlAllocEx
-	ldr r2, _0233907C ; =ov02_0235AA90
+	ldr r2, _0233907C ; =MemMov
 	add r1, r0, #0x1e000
 	str r0, [r2]
 	str r4, [r1, #0x298]
@@ -20,7 +20,7 @@ Dwci_MovlInit: ; 0x02338FA0
 	add r0, r0, #0x1e000
 	strb r4, [r0, #0x2a0]
 	ldr r0, [r2]
-	ldr lr, _02339080 ; =ov02_02353560
+	ldr lr, _02339080 ; =MOVDATA
 	add r0, r0, #0x1e000
 	strb r4, [r0, #0x2a1]
 	add ip, sp, #0
@@ -40,7 +40,7 @@ Dwci_MovlInit: ; 0x02338FA0
 	str r0, [sp, #8]
 	bl Dwci_Language__02339674
 	strb r0, [sp, #0x18]
-	ldr r0, _0233907C ; =ov02_0235AA90
+	ldr r0, _0233907C ; =MemMov
 	add r1, sp, #0
 	ldr r0, [r0]
 	bl Dwci_MovInit
@@ -50,11 +50,11 @@ Dwci_MovlInit: ; 0x02338FA0
 	bl OS_Terminate
 _0233904C:
 	mov r0, #0
-	ldr r1, _02339088 ; =Move_TaskFramework
+	ldr r1, _02339088 ; =taskFramework
 	mov r2, r0
 	mov r3, #0x78
 	bl Dwci_TsklForm
-	ldr r1, _0233907C ; =ov02_0235AA90
+	ldr r1, _0233907C ; =MemMov
 	ldr r1, [r1]
 	add r1, r1, #0x1e000
 	str r0, [r1, #0x29c]
@@ -62,14 +62,14 @@ _0233904C:
 	ldmia sp!, {r3, r4, pc}
 	.align 2, 0
 _02339078: .word 0x0001E2A4
-_0233907C: .word ov02_0235AA90
-_02339080: .word ov02_02353560
+_0233907C: .word MemMov
+_02339080: .word MOVDATA
 _02339084: .word DWCiMsgCmn
-_02339088: .word Move_TaskFramework
-	arm_func_end Dwci_MovlInit
+_02339088: .word taskFramework
+	arm_func_end DWCi_MOVlInit
 
-	arm_func_start Dwci_MovlEnd
-Dwci_MovlEnd: ; 0x0233908C
+	arm_func_start DWCi_MOVlEnd
+DWCi_MOVlEnd: ; 0x0233908C
 	ldr ip, _023390A4 ; =Dwci_TsklForm
 	mov r0, #0
 	ldr r1, _023390A8 ; =Move_TaskEnd
@@ -79,7 +79,7 @@ Dwci_MovlEnd: ; 0x0233908C
 	.align 2, 0
 _023390A4: .word Dwci_TsklForm
 _023390A8: .word Move_TaskEnd
-	arm_func_end Dwci_MovlEnd
+	arm_func_end DWCi_MOVlEnd
 
 	arm_func_start Move_TaskEnd
 Move_TaskEnd: ; 0x023390AC
@@ -88,7 +88,7 @@ Move_TaskEnd: ; 0x023390AC
 	bl Dwci_MovFinalize
 	cmp r0, #0
 	ldmeqia sp!, {r4, pc}
-	ldr r0, _023390E4 ; =ov02_0235AA90
+	ldr r0, _023390E4 ; =MemMov
 	mov r1, r4
 	ldr r0, [r0]
 	mov r3, #1
@@ -98,58 +98,58 @@ Move_TaskEnd: ; 0x023390AC
 	bl Dwci_TsklDelete
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_023390E4: .word ov02_0235AA90
+_023390E4: .word MemMov
 	arm_func_end Move_TaskEnd
 
-	arm_func_start Dwci_MovlIsEnd
-Dwci_MovlIsEnd: ; 0x023390E8
-	ldr r0, _02339100 ; =ov02_0235AA90
+	arm_func_start DWCi_MOVlIsEnd
+DWCi_MOVlIsEnd: ; 0x023390E8
+	ldr r0, _02339100 ; =MemMov
 	ldr r0, [r0]
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
 	bx lr
 	.align 2, 0
-_02339100: .word ov02_0235AA90
-	arm_func_end Dwci_MovlIsEnd
+_02339100: .word MemMov
+	arm_func_end DWCi_MOVlIsEnd
 
-	arm_func_start Dwci_MovlChangeCallback
-Dwci_MovlChangeCallback: ; 0x02339104
-	ldr r1, _02339118 ; =ov02_0235AA90
+	arm_func_start DWCi_MOVlChangeCallback
+DWCi_MOVlChangeCallback: ; 0x02339104
+	ldr r1, _02339118 ; =MemMov
 	ldr r1, [r1]
 	add r1, r1, #0x1e000
 	str r0, [r1, #0x298]
 	bx lr
 	.align 2, 0
-_02339118: .word ov02_0235AA90
-	arm_func_end Dwci_MovlChangeCallback
+_02339118: .word MemMov
+	arm_func_end DWCi_MOVlChangeCallback
 
-	arm_func_start Dwci_MovlAdmitChild
-Dwci_MovlAdmitChild: ; 0x0233911C
+	arm_func_start DWCi_MOVlAdmitChild
+DWCi_MOVlAdmitChild: ; 0x0233911C
 	ldr ip, _02339124 ; =Dwci_MovStartDownloadandBootChild
 	bx ip
 	.align 2, 0
 _02339124: .word Dwci_MovStartDownloadandBootChild
-	arm_func_end Dwci_MovlAdmitChild
+	arm_func_end DWCi_MOVlAdmitChild
 
-	arm_func_start Dwci_MovlGetChild
-Dwci_MovlGetChild: ; 0x02339128
-	ldr r0, _0233913C ; =ov02_0235AA90
+	arm_func_start DWCi_MOVlGetChild
+DWCi_MOVlGetChild: ; 0x02339128
+	ldr r0, _0233913C ; =MemMov
 	ldr r0, [r0]
 	add r0, r0, #0x2280
 	add r0, r0, #0x1c000
 	bx lr
 	.align 2, 0
-_0233913C: .word ov02_0235AA90
-	arm_func_end Dwci_MovlGetChild
+_0233913C: .word MemMov
+	arm_func_end DWCi_MOVlGetChild
 
-	arm_func_start Move_TaskFramework
-Move_TaskFramework: ; 0x02339140
+	arm_func_start taskFramework
+taskFramework: ; 0x02339140
 	stmdb sp!, {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
 	bl Dwci_MovFramework
-	ldr r0, _023393D8 ; =ov02_0235AA90
+	ldr r0, _023393D8 ; =MemMov
 	ldr r0, [r0]
 	add r0, r0, #0x1e000
 	ldrb r1, [r0, #0x2a0]
@@ -222,14 +222,14 @@ _0233924C:
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeqia sp!, {r3, r4, pc}
-	ldr r0, _023393D8 ; =ov02_0235AA90
+	ldr r0, _023393D8 ; =MemMov
 	ldr r0, [r0]
 	add r4, r0, #0x2280
 	bl Dwci_GetChildInfo
 	add r1, r4, #0x1c000
 	mov r2, #0x16
 	bl MIi_CpuCopy16
-	ldr r0, _023393D8 ; =ov02_0235AA90
+	ldr r0, _023393D8 ; =MemMov
 	ldr r0, [r0]
 	add r0, r0, #0x1e000
 	ldr r1, [r0, #0x298]
@@ -247,7 +247,7 @@ _023392AC:
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeqia sp!, {r3, r4, pc}
-	ldr r0, _023393D8 ; =ov02_0235AA90
+	ldr r0, _023393D8 ; =MemMov
 	ldr r0, [r0]
 	add r0, r0, #0x1e000
 	ldr r1, [r0, #0x298]
@@ -265,7 +265,7 @@ _023392F0:
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeqia sp!, {r3, r4, pc}
-	ldr r0, _023393D8 ; =ov02_0235AA90
+	ldr r0, _023393D8 ; =MemMov
 	ldr r0, [r0]
 	add r0, r0, #0x1e000
 	ldr r1, [r0, #0x298]
@@ -283,7 +283,7 @@ _02339334:
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeqia sp!, {r3, r4, pc}
-	ldr r0, _023393D8 ; =ov02_0235AA90
+	ldr r0, _023393D8 ; =MemMov
 	ldr r0, [r0]
 	add r0, r0, #0x1e000
 	ldr r1, [r0, #0x298]
@@ -301,7 +301,7 @@ _02339378:
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeqia sp!, {r3, r4, pc}
-	ldr r0, _023393D8 ; =ov02_0235AA90
+	ldr r0, _023393D8 ; =MemMov
 	ldr r0, [r0]
 	add r0, r0, #0x1e000
 	ldr r1, [r0, #0x298]
@@ -318,12 +318,12 @@ _023393BC:
 	mov r1, r4
 	mov r0, #0
 	bl Dwci_TsklDelete
-	ldr r0, _023393DC ; =ov02_0235AA90
+	ldr r0, _023393DC ; =MemMov
 	bl DWCi_HEAPlFree_
 _023393D0:
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
 	.align 2, 0
-_023393D8: .word ov02_0235AA90
-_023393DC: .word ov02_0235AA90
-	arm_func_end Move_TaskFramework
+_023393D8: .word MemMov
+_023393DC: .word MemMov
+	arm_func_end taskFramework

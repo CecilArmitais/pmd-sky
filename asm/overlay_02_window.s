@@ -121,7 +121,7 @@ _02349514:
 	ldr r1, _02349698 ; =MemWin
 	ldr r1, [r1]
 	str r0, [r1, #4]
-	bl Dwci_CmnlFontFlag
+	bl DWCi_CMNlFontFlag
 	ldr r1, _023496AC ; =ov02_02352E9A
 	mov r5, sl, lsl #2
 	ldrh r4, [r1, r5]

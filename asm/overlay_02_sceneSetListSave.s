@@ -21,13 +21,13 @@ SceneSetListSave_InitGraphics: ; 0x023427C8
 	stmdb sp!, {r3, lr}
 	ldr r0, _0234283C ; =ov02_02353A80
 	ldr r1, _02342840 ; =GX_LoadBG2Char
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _02342844 ; =ov02_02353A98
 	ldr r1, _02342848 ; =GX_LoadBGPltt
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _0234284C ; =ov02_02353AB0
 	ldr r1, _02342850 ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r2, _02342854 ; =0x04001008
 	ldr r1, _02342858 ; =0x0400000A
 	ldrh r0, [r2]

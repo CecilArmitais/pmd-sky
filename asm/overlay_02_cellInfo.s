@@ -11,7 +11,7 @@ Dwci_CeinlRead: ; 0x0234D5C0
 	mov r0, r1
 	add r1, sp, #0
 	mov r2, #4
-	bl Dwci_ArclReadEx
+	bl DWCi_ARClReadEx
 	ldr r1, _0234D5EC ; =ov02_0235AB78
 	str r0, [r1, r4, lsl #2]
 	add sp, sp, #4
@@ -26,7 +26,7 @@ Dwci_CeinlRelease: ; 0x0234D5F0
 	ldr r1, _0234D614 ; =ov02_0235AB78
 	mov r4, r0
 	ldr r0, [r1, r4, lsl #2]
-	bl Dwci_ArclRelease
+	bl DWCi_ARClRelease
 	ldr r0, _0234D614 ; =ov02_0235AB78
 	mov r1, #0
 	str r1, [r0, r4, lsl #2]

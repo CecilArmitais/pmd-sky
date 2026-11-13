@@ -11,7 +11,7 @@ Dwci_SceneSetTestCompletet: ; 0x023456F4
 	strb r1, [r0]
 	bl SceneSetTestCompletet_InitGraphics
 	mov r0, #0x2d
-	bl Dwci_CmnlMsgDraw
+	bl DWCi_CMNlMsgDraw
 	ldr r0, _02345720 ; =SceneSetTestCompletet_ProcInit
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -25,7 +25,7 @@ SceneSetTestCompletet_InitGraphics: ; 0x02345724
 	stmdb sp!, {r3, lr}
 	ldr r0, _02345780 ; =ov02_02353C80
 	ldr r1, _02345784 ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r2, _02345788 ; =0x04001008
 	ldr r1, _0234578C ; =0x0400000A
 	ldrh r0, [r2]

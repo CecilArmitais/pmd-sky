@@ -3,27 +3,27 @@
 
 	.text
 
-	arm_func_start Dwci_UsbaplBegin
-Dwci_UsbaplBegin: ; 0x02348CB0
+	arm_func_start DWCi_USBAPlBegin
+DWCi_USBAPlBegin: ; 0x02348CB0
 	stmdb sp!, {r4, r5, lr}
 	sub sp, sp, #0x54
 	mov r4, r0
 	ldr r0, _02348E18 ; =0x00001BA0
 	mov r1, #0x20
 	bl DWCi_HEAPlAllocEx
-	ldr r2, _02348E1C ; =ov02_0235AB58
+	ldr r2, _02348E1C ; =MemUsb
 	add r1, r0, #0x1000
 	str r0, [r2]
 	str r4, [r1, #0x370]
 	bl OS_GetTick
-	ldr r4, _02348E1C ; =ov02_0235AB58
+	ldr r4, _02348E1C ; =MemUsb
 	mov r2, #3
 	ldr r3, [r4]
 	add r3, r3, #0x1000
 	str r0, [r3, #0xb88]
 	str r1, [r3, #0xb8c]
 	ldr r0, [r4]
-	ldr r1, _02348E20 ; =UsbAc_CbWm
+	ldr r1, _02348E20 ; =cbWm
 	bl WM_Initialize
 	cmp r0, #2
 	bne _02348E04
@@ -38,7 +38,7 @@ _02348D08:
 	cmp r0, #2
 	bne _02348D08
 	add r0, ip, #0x374
-	ldr r5, _02348E24 ; =ov02_02352E10
+	ldr r5, _02348E24 ; =Usbap_SCAN_PRM
 	add lr, r0, #0x1000
 	mov r4, #4
 _02348D3C:
@@ -52,20 +52,20 @@ _02348D3C:
 	add r0, ip, #0x1000
 	str r1, [r0, #0x374]
 	bl WM_GetDispersionScanPeriod
-	ldr r1, _02348E1C ; =ov02_0235AB58
+	ldr r1, _02348E1C ; =MemUsb
 	ldr r1, [r1]
 	add r1, r1, #0x1300
 	strh r0, [r1, #0x7c]
 	add r0, sp, #0
 	bl OS_GetOwnerInfo
-	ldr r1, _02348E1C ; =ov02_0235AB58
-	ldr r0, _02348E28 ; =ov02_02352E04
+	ldr r1, _02348E1C ; =MemUsb
+	ldr r0, _02348E28 ; =USBAP_SSID
 	ldr r1, [r1]
 	mov r2, #8
 	add r1, r1, #0x388
 	add r1, r1, #0x1000
 	bl MI_CpuCopy8
-	ldr r2, _02348E1C ; =ov02_0235AB58
+	ldr r2, _02348E1C ; =MemUsb
 	mov r3, #1
 	ldr r1, [r2]
 	add r0, sp, #4
@@ -77,15 +77,15 @@ _02348D3C:
 	add r1, r1, #0x1000
 	mov r2, r2, lsl #1
 	bl MI_CpuCopy8
-	bl UsbAc_StartScan
+	bl Usbap_StartScan
 	cmp r0, #0
 	beq _02348E04
 	mov r0, #0
-	ldr r1, _02348E2C ; =UsbAc_TaskFirst
+	ldr r1, _02348E2C ; =taskFirst
 	mov r2, r0
 	mov r3, #0x78
 	bl Dwci_TsklForm
-	ldr r1, _02348E1C ; =ov02_0235AB58
+	ldr r1, _02348E1C ; =MemUsb
 	add sp, sp, #0x54
 	ldr r1, [r1]
 	add r1, r1, #0x1000
@@ -93,26 +93,26 @@ _02348D3C:
 	mov r0, #1
 	ldmia sp!, {r4, r5, pc}
 _02348E04:
-	ldr r0, _02348E30 ; =ov02_0235AB58
+	ldr r0, _02348E30 ; =MemUsb
 	bl DWCi_HEAPlFree_
 	mov r0, #0
 	add sp, sp, #0x54
 	ldmia sp!, {r4, r5, pc}
 	.align 2, 0
 _02348E18: .word 0x00001BA0
-_02348E1C: .word ov02_0235AB58
-_02348E20: .word UsbAc_CbWm
-_02348E24: .word ov02_02352E10
-_02348E28: .word ov02_02352E04
-_02348E2C: .word UsbAc_TaskFirst
-_02348E30: .word ov02_0235AB58
-	arm_func_end Dwci_UsbaplBegin
+_02348E1C: .word MemUsb
+_02348E20: .word cbWm
+_02348E24: .word Usbap_SCAN_PRM
+_02348E28: .word USBAP_SSID
+_02348E2C: .word taskFirst
+_02348E30: .word MemUsb
+	arm_func_end DWCi_USBAPlBegin
 
-	arm_func_start UsbAc_StartScan
-UsbAc_StartScan: ; 0x02348E34
+	arm_func_start Usbap_StartScan
+Usbap_StartScan: ; 0x02348E34
 	stmdb sp!, {r3, lr}
-	ldr r1, _02348E60 ; =ov02_0235AB58
-	ldr r0, _02348E64 ; =UsbAc_CbWm
+	ldr r1, _02348E60 ; =MemUsb
+	ldr r0, _02348E64 ; =cbWm
 	ldr r1, [r1]
 	add r1, r1, #0x374
 	add r1, r1, #0x1000
@@ -122,14 +122,14 @@ UsbAc_StartScan: ; 0x02348E34
 	movne r0, #0
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02348E60: .word ov02_0235AB58
-_02348E64: .word UsbAc_CbWm
-	arm_func_end UsbAc_StartScan
+_02348E60: .word MemUsb
+_02348E64: .word cbWm
+	arm_func_end Usbap_StartScan
 
-	arm_func_start Dwci_UsbaplEnd
-Dwci_UsbaplEnd: ; 0x02348E68
+	arm_func_start DWCi_USBAPlEnd
+DWCi_USBAPlEnd: ; 0x02348E68
 	stmdb sp!, {r4, lr}
-	ldr r1, _02348F40 ; =ov02_0235AB58
+	ldr r1, _02348F40 ; =MemUsb
 	mov r2, #1
 	ldr r0, [r1]
 	add r0, r0, #0x1000
@@ -138,18 +138,18 @@ Dwci_UsbaplEnd: ; 0x02348E68
 	add r0, r0, #0x3b8
 	add r0, r0, #0x1000
 	bl WM_ReadStatus
-	ldr r0, _02348F40 ; =ov02_0235AB58
+	ldr r0, _02348F40 ; =MemUsb
 	ldr r0, [r0]
 	add r0, r0, #0x1300
 	ldrh r0, [r0, #0xb8]
 	cmp r0, #2
 	beq _02348EE4
-	ldr r0, _02348F44 ; =UsbAc_CbWm
+	ldr r0, _02348F44 ; =cbWm
 	bl WM_Reset
 	cmp r0, #2
 	movne r0, #0
 	ldmneia sp!, {r4, pc}
-	ldr r4, _02348F40 ; =ov02_0235AB58
+	ldr r4, _02348F40 ; =MemUsb
 _02348EC0:
 	ldr r0, [r4]
 	add r0, r0, #0x3b8
@@ -161,12 +161,12 @@ _02348EC0:
 	cmp r0, #2
 	bne _02348EC0
 _02348EE4:
-	ldr r0, _02348F44 ; =UsbAc_CbWm
+	ldr r0, _02348F44 ; =cbWm
 	bl WM_End
 	cmp r0, #2
 	movne r0, #0
 	ldmneia sp!, {r4, pc}
-	ldr r0, _02348F40 ; =ov02_0235AB58
+	ldr r0, _02348F40 ; =MemUsb
 	ldr r0, [r0]
 	add r0, r0, #0x1000
 	ldr r1, [r0, #0xb90]
@@ -175,41 +175,41 @@ _02348EE4:
 	mov r0, #0
 	bl Dwci_TsklDeleteEx
 _02348F18:
-	ldr r0, _02348F40 ; =ov02_0235AB58
+	ldr r0, _02348F40 ; =MemUsb
 	ldr r0, [r0]
 	add r0, r0, #0x1000
 _02348F24:
 	ldrb r1, [r0, #0xb94]
 	cmp r1, #2
 	bne _02348F24
-	ldr r0, _02348F48 ; =ov02_0235AB58
+	ldr r0, _02348F48 ; =MemUsb
 	bl DWCi_HEAPlFree_
 	mov r0, #1
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_02348F40: .word ov02_0235AB58
-_02348F44: .word UsbAc_CbWm
-_02348F48: .word ov02_0235AB58
-	arm_func_end Dwci_UsbaplEnd
+_02348F40: .word MemUsb
+_02348F44: .word cbWm
+_02348F48: .word MemUsb
+	arm_func_end DWCi_USBAPlEnd
 
-	arm_func_start Dwci_UsbaplSetCallback
-Dwci_UsbaplSetCallback: ; 0x02348F4C
-	ldr r1, _02348F60 ; =ov02_0235AB58
+	arm_func_start DWCi_USBAPlSetCallback
+DWCi_USBAPlSetCallback: ; 0x02348F4C
+	ldr r1, _02348F60 ; =MemUsb
 	ldr r1, [r1]
 	add r1, r1, #0x1000
 	str r0, [r1, #0x370]
 	bx lr
 	.align 2, 0
-_02348F60: .word ov02_0235AB58
-	arm_func_end Dwci_UsbaplSetCallback
+_02348F60: .word MemUsb
+	arm_func_end DWCi_USBAPlSetCallback
 
-	arm_func_start UsbAc_CbWm
-UsbAc_CbWm: ; 0x02348F64
+	arm_func_start cbWm
+cbWm: ; 0x02348F64
 	stmdb sp!, {r3, lr}
 	ldrh r1, [r0, #2]
 	cmp r1, #0
 	ldmneia sp!, {r3, pc}
-	ldr r1, _02348FF0 ; =ov02_0235AB58
+	ldr r1, _02348FF0 ; =MemUsb
 	ldr r1, [r1]
 	add r1, r1, #0x1000
 	ldrb r2, [r1, #0xb94]
@@ -232,25 +232,25 @@ _02348FA0:
 	ldrb r1, [r1, #0xb96]
 	cmp r1, #0
 	beq _02348FD4
-	bl UsbAc_ScanWait
+	bl scanWait
 	b _02348FD8
 _02348FD4:
-	bl UsbAc_ScanFirst
+	bl scanFirst
 _02348FD8:
-	bl UsbAc_StartScan
+	bl Usbap_StartScan
 	ldmia sp!, {r3, pc}
 _02348FE0:
-	bl UsbAc_StartScan
+	bl Usbap_StartScan
 	ldmia sp!, {r3, pc}
 _02348FE8:
 	bl OS_Terminate
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02348FF0: .word ov02_0235AB58
-	arm_func_end UsbAc_CbWm
+_02348FF0: .word MemUsb
+	arm_func_end cbWm
 
-	arm_func_start UsbAc_ScanFirst
-UsbAc_ScanFirst: ; 0x02348FF4
+	arm_func_start scanFirst
+scanFirst: ; 0x02348FF4
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov fp, r0
 	ldrh r0, [fp, #0xe]
@@ -263,13 +263,13 @@ _0234900C:
 	mov r1, #0xc0
 	mov r0, r6
 	bl DC_InvalidateRange
-	ldr r1, _02349140 ; =ov02_02352E04
+	ldr r1, _02349140 ; =USBAP_SSID
 	add r0, r6, #0xc
 	mov r2, #8
 	bl memcmp
 	cmp r0, #0
 	bne _0234912C
-	ldr r0, _02349144 ; =ov02_0235AB58
+	ldr r0, _02349144 ; =MemUsb
 	mov r5, #0
 	ldr sb, [r0]
 	mov r4, #6
@@ -302,7 +302,7 @@ _023490A4:
 	cmp r5, #0x10
 	add r8, r8, #7
 	blt _0234904C
-	ldr r5, _02349148 ; =ov02_02352DFC
+	ldr r5, _02349148 ; =Usbap_ESSID_EMPTY
 	add r8, sb, #0x1300
 	mov sl, #0
 	mov r4, #6
@@ -321,7 +321,7 @@ _023490C4:
 	bl MI_CpuCopy8
 	ldrb r0, [r6, #0x15]
 	tst r0, #1
-	ldr r0, _02349144 ; =ov02_0235AB58
+	ldr r0, _02349144 ; =MemUsb
 	movne r1, #1
 	ldr r0, [r0]
 	moveq r1, #0
@@ -341,15 +341,15 @@ _0234912C:
 	blt _0234900C
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_02349140: .word ov02_02352E04
-_02349144: .word ov02_0235AB58
-_02349148: .word ov02_02352DFC
-	arm_func_end UsbAc_ScanFirst
+_02349140: .word USBAP_SSID
+_02349144: .word MemUsb
+_02349148: .word Usbap_ESSID_EMPTY
+	arm_func_end scanFirst
 
-	arm_func_start UsbAc_ScanWait
-UsbAc_ScanWait: ; 0x0234914C
+	arm_func_start scanWait
+scanWait: ; 0x0234914C
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
-	ldr r1, _02349250 ; =ov02_0235AB58
+	ldr r1, _02349250 ; =MemUsb
 	mov sl, r0
 	ldr r2, [r1]
 	add r1, r2, #0x1000
@@ -369,13 +369,13 @@ _02349180:
 	mov r6, #0
 	cmp fp, #0
 	ldmleia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	ldr r0, _02349250 ; =ov02_0235AB58
+	ldr r0, _02349250 ; =MemUsb
 	mov r4, #6
 	ldr sb, [r0]
 _023491A8:
 	add r0, sl, r6, lsl #2
 	ldr r5, [r0, #0x10]
-	ldr r1, _02349254 ; =ov02_02352E04
+	ldr r1, _02349254 ; =USBAP_SSID
 	mov r2, #8
 	add r0, r5, #0xc
 	bl memcmp
@@ -419,16 +419,16 @@ _02349240:
 	blt _023491A8
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_02349250: .word ov02_0235AB58
-_02349254: .word ov02_02352E04
-	arm_func_end UsbAc_ScanWait
+_02349250: .word MemUsb
+_02349254: .word USBAP_SSID
+	arm_func_end scanWait
 
-	arm_func_start UsbAc_TaskFirst
-UsbAc_TaskFirst: ; 0x02349258
+	arm_func_start taskFirst
+taskFirst: ; 0x02349258
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	str r0, [sp]
 	bl OS_GetTick
-	ldr r2, _02349388 ; =ov02_0235AB58
+	ldr r2, _02349388 ; =MemUsb
 	ldr r3, _0234938C ; =0x0017F898
 	ldr sl, [r2]
 	mov r7, #0
@@ -440,7 +440,7 @@ UsbAc_TaskFirst: ; 0x02349258
 	cmp r1, r2
 	cmpeq r0, r3
 	ldmloia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	ldr r4, _02349390 ; =ov02_02352DFC
+	ldr r4, _02349390 ; =Usbap_ESSID_EMPTY
 	mov r6, r7
 	mov r5, r7
 	mov sb, sl
@@ -494,7 +494,7 @@ _02349338:
 	mov r0, #0
 	blx r1
 _02349358:
-	ldr r3, _02349388 ; =ov02_0235AB58
+	ldr r3, _02349388 ; =MemUsb
 	mov r0, #0
 	ldr r2, [r3]
 	ldr r1, [sp]
@@ -507,7 +507,7 @@ _02349358:
 	bl Dwci_TsklDelete
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_02349388: .word ov02_0235AB58
+_02349388: .word MemUsb
 _0234938C: .word 0x0017F898
-_02349390: .word ov02_02352DFC
-	arm_func_end UsbAc_TaskFirst
+_02349390: .word Usbap_ESSID_EMPTY
+	arm_func_end taskFirst

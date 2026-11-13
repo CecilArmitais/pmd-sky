@@ -8,7 +8,7 @@ DWCi_SceneOptMovComplete: ; 0x0233B294
 	stmdb sp!, {r3, lr}
 	bl SceneOptMovComplete_InitGraphics
 	mov r0, #0x1f
-	bl Dwci_CmnlMsgDraw
+	bl DWCi_CMNlMsgDraw
 	ldr r0, _0233B2B0 ; =SceneOptMovComplete_ProcInit
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -73,7 +73,7 @@ SceneOptMovComplete_ProcInit1: ; 0x0233B350
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #5
-	bl Dwci_CmnlButton
+	bl DWCi_CMNlButton
 	ldr r0, _0233B378 ; =SceneOptMovComplete_ProcInit2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}

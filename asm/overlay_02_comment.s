@@ -28,7 +28,7 @@ DWCi_COMMENTlDispEx: ; 0x02334C3C
 	ldmneia sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, _02334CFC ; =ov02_023530D0
 	ldr r1, _02334D00 ; =GXS_LoadBG0Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r3, _02334D04 ; =0x01920000
 	ldr r2, _02334D08 ; =0x04001010
 	mov r0, #1
@@ -43,7 +43,7 @@ DWCi_COMMENTlDispEx: ; 0x02334C3C
 	mov r3, r5
 	bl Dwci_MsglGetEx
 	mov r5, r0
-	bl Dwci_CmnlFontFlag
+	bl DWCi_CMNlFontFlag
 	mov r1, #0x40
 	str r1, [sp]
 	mov r1, #2

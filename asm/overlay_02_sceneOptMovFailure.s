@@ -8,7 +8,7 @@ DWCi_SceneOptMovFailure: ; 0x0233BC04
 	stmdb sp!, {r3, lr}
 	bl SceneOptMovFailure_InitGraphics
 	mov r0, #0x20
-	bl Dwci_CmnlMsgDraw
+	bl DWCi_CMNlMsgDraw
 	mov r0, #0x3c
 	sub r1, r0, #0x3d
 	mov r2, #0
@@ -28,7 +28,7 @@ SceneOptMovFailure_InitGraphics: ; 0x0233BC40
 	stmdb sp!, {r3, lr}
 	ldr r0, _0233BCB0 ; =ov02_02353854
 	ldr r1, _0233BCB4 ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r3, _0233BCB8 ; =0x04001008
 	ldr r1, _0233BCBC ; =0x0400000A
 	ldrh r0, [r3]
@@ -104,7 +104,7 @@ SceneOptMovFailure_ProcInit1: ; 0x0233BD28
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #3
-	bl Dwci_CmnlButton
+	bl DWCi_CMNlButton
 	ldr r0, _0233BD60 ; =SceneOptMovFailure_ProcInit2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -119,7 +119,7 @@ SceneOptMovFailure_ProcInit2: ; 0x0233BD64
 	mvn r1, #1
 	cmp r0, r1
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_MovlIsEnd
+	bl DWCi_MOVlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	bl DWCi_BTNlEnable

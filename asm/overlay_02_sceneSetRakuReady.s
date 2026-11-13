@@ -16,9 +16,9 @@ Dwci_SceneSetRakuReady: ; 0x02343458
 	mov r2, #0
 	bl DWCi_COMMENTlDispEx
 	mov r0, #2
-	bl Dwci_CmnlStep
+	bl DWCi_CMNlStep
 	mov r0, #0x24
-	bl Dwci_CmnlMsgDraw
+	bl DWCi_CMNlMsgDraw
 	mov r0, #0
 	bl DWCi_ANIMElInitEx
 	mov r0, #0xb
@@ -36,13 +36,13 @@ SceneSetRakuReady_InitGraphics: ; 0x023434B4
 	stmdb sp!, {r3, lr}
 	ldr r0, _0234353C ; =ov02_02353B00
 	ldr r1, _02343540 ; =GX_LoadBG2Char
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _02343544 ; =ov02_02353B18
 	ldr r1, _02343548 ; =GX_LoadBGPltt
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _0234354C ; =ov02_02353B30
 	ldr r1, _02343550 ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r3, _02343554 ; =0x04001008
 	ldr r1, _02343558 ; =0x0400000A
 	ldrh r0, [r3]
@@ -117,7 +117,7 @@ SceneSetRakuReady_ProcInit1: ; 0x023435B0
 	ldmneia sp!, {r3, pc}
 	bl Dwci_RakulInit
 	mov r0, #1
-	bl Dwci_CmnlButton
+	bl DWCi_CMNlButton
 	ldr r0, _023435EC ; =SceneSetRakuReady_ProcInit2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}

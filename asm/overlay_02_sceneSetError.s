@@ -20,7 +20,7 @@ SceneSetError_InitGraphics: ; 0x0233FCAC
 	stmdb sp!, {r3, lr}
 	ldr r0, _0233FD1C ; =ov02_023539E8
 	ldr r1, _0233FD20 ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r3, _0233FD24 ; =0x04001008
 	ldr r1, _0233FD28 ; =0x0400000A
 	ldrh r0, [r3]
@@ -251,7 +251,7 @@ _0233FF88:
 	bl Dwci_FntlDrawStringEx
 	cmp r6, #0
 	beq _02340064
-	bl Dwci_CmnlFontFlag
+	bl DWCi_CMNlFontFlag
 	mov r1, #0x5e
 	str r1, [sp]
 	mov r1, #2
@@ -312,7 +312,7 @@ SceneSetError_ProcInit1: ; 0x023400D4
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #4
-	bl Dwci_CmnlButton
+	bl DWCi_CMNlButton
 	ldr r0, _0234010C ; =SceneSetError_ProcInit2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}

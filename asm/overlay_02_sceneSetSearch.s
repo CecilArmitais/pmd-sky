@@ -17,13 +17,13 @@ DWCi_SceneSetSearch: ; 0x023438CC
 	bl DWCi_COMMENTlDispEx
 	bl Dwci_HLlLoadSet
 	mov r0, #2
-	bl Dwci_CmnlStep
+	bl DWCi_CMNlStep
 	mov r0, #0x33
-	bl Dwci_CmnlMsgDraw
+	bl DWCi_CMNlMsgDraw
 	mov r0, #0
 	bl DWCi_ANIMElInitEx
-	bl Dwci_SearchlInit
-	bl Dwci_SearchlBegin
+	bl DWCi_SEARCHlInit
+	bl DWCi_SEARCHlBegin
 	mov r0, #0xa
 	bl Dwci_SndlPlay
 	ldr r0, _02343930 ; =SceneSetSearch_ProcInit
@@ -39,13 +39,13 @@ SceneSetSearch_InitGraphics: ; 0x02343934
 	stmdb sp!, {r3, lr}
 	ldr r0, _023439BC ; =ov02_02353B44
 	ldr r1, _023439C0 ; =GX_LoadBG2Char
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _023439C4 ; =ov02_02353B5C
 	ldr r1, _023439C8 ; =GX_LoadBGPltt
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r0, _023439CC ; =ov02_02353B74
 	ldr r1, _023439D0 ; =GX_LoadBG2Scr
-	bl Dwci_CmnlLoadResource
+	bl DWCi_CMNlLoadResource
 	ldr r3, _023439D4 ; =0x04001008
 	ldr r1, _023439D8 ; =0x0400000A
 	ldrh r0, [r3]
@@ -119,7 +119,7 @@ SceneSetSearch_ProcInit1: ; 0x02343A30
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #1
-	bl Dwci_CmnlButton
+	bl DWCi_CMNlButton
 	ldr r0, _02343A68 ; =SceneSetSearch_ProcInit2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -166,7 +166,7 @@ isEnd: ; 0x02343AAC
 	ldmloia sp!, {r3, pc}
 	bl Dwci_SndlStop
 	add r0, sp, #4
-	bl Dwci_SearchlGetApInfo
+	bl DWCi_SEARCHlGetApInfo
 	cmp r0, #0
 	bne _02343B2C
 	ldr r0, _02343BC8 ; =ov02_0235AB08
@@ -322,7 +322,7 @@ SceneSetSearch_EndScene2: ; 0x02343C98
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 _02343CC8:
-	bl Dwci_SearchlStop
+	bl DWCi_SEARCHlStop
 	cmp r0, #0
 	beq _02343CC8
 	bl DWCi_ANIMElEnd
@@ -339,7 +339,7 @@ _02343CC8:
 	ldrb r0, [r0]
 	cmp r0, #1
 	beq _02343D34
-	bl Dwci_SearchlEnd
+	bl DWCi_SEARCHlEnd
 	bl DWCi_SETTIGNlGet
 	ldrb r0, [r0, #0xf4]
 	bl DWCi_SETTINGlSetSetting

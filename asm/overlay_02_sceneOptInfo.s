@@ -86,7 +86,7 @@ drawInfo: ; 0x0233A508
 	add r0, sp, #0x2e
 	add r1, sp, #0x1a
 	mov r2, #0x14
-	bl swprintf_subroutine
+	bl DWCi_STRlConvertStringAsciiToUnicode
 	mov r0, #0x1c
 	str r0, [sp]
 	mov r0, #2
@@ -159,7 +159,7 @@ _0233A614:
 	add r0, sp, #0x2e
 	add r1, sp, #0x1a
 	mov r2, #0x14
-	bl swprintf_subroutine
+	bl DWCi_STRlConvertStringAsciiToUnicode
 	b _0233A6B8
 _0233A698:
 	ldr r2, _0233A708 ; =ov02_023537D4
@@ -169,7 +169,7 @@ _0233A698:
 	add r0, sp, #0x2e
 	add r1, sp, #0x1a
 	mov r2, #0x14
-	bl swprintf_subroutine
+	bl DWCi_STRlConvertStringAsciiToUnicode
 _0233A6B8:
 	mov r0, #0x1c
 	str r0, [sp]
@@ -210,10 +210,10 @@ SceneOptInfo_ProcInit: ; 0x0233A70C
 	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	ldr r0, _0233A75C ; =SceneOptInfo_ProcInit1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -354,10 +354,10 @@ SceneOptInfo_EndScene2: ; 0x0233A894
 	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #1
 	bl Dwci_SetParam

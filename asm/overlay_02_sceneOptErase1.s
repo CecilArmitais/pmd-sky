@@ -64,7 +64,7 @@ SceneOptErase1_ProcInit: ; 0x0233A2CC
 	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	ldr r0, _0233A2FC ; =SceneOptErase1_ProcInit1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}

@@ -57,7 +57,7 @@ SceneOptMovComplete_ProcInit: ; 0x0233B31C
 	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	ldr r0, _0233B34C ; =SceneOptMovComplete_ProcInit1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}

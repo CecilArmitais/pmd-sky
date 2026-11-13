@@ -148,7 +148,7 @@ SceneSetTest_ProcInit: ; 0x0234547C
 	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	add r1, sp, #0
 	mov r0, #0
 	bl Dwci_GetParam2
@@ -162,7 +162,7 @@ SceneSetTest_ProcInit: ; 0x0234547C
 	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 _023454D8:
 	ldr r0, _023454E4 ; =SceneSetTest_ProcInit1
 	bl Dwci_ChangeScene
@@ -268,7 +268,7 @@ _023455B0:
 	bl Dwci_FntlDeleteBgLcd
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	ldr r0, _02345620 ; =ov02_0235AB1C
 	mov r1, #1
 	ldrb r0, [r0]

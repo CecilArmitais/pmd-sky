@@ -73,10 +73,10 @@ SceneSetListSave_ProcInit: ; 0x0234285C
 	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	mov r0, #0
 	mov r1, #0x14
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	ldr r0, _023428AC ; =SceneSetListSave_ProcInit1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -168,10 +168,10 @@ SceneSetListSave_EndScene1: ; 0x0234296C
 	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #0x14
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	mov r0, #2
 	mov r1, #1
 	bl Dwci_SetParam

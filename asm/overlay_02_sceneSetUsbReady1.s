@@ -102,7 +102,7 @@ SceneSetUsbReady1_ProcInit: ; 0x023462B0
 	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	ldr r0, _023462E0 ; =SceneSetUsbReady1_ProcInit1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -276,11 +276,11 @@ _02346494:
 	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 _023464D8:
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	ldr r0, _02346544 ; =ov02_0235AB30
 	ldrb r0, [r0]
 	cmp r0, #2

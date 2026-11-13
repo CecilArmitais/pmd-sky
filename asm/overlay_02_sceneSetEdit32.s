@@ -31,7 +31,7 @@ DWCi_SceneSetEdit32: ; 0x0233E488
 	mov r1, #0x20
 	ldr r0, [r0]
 	add r0, r0, #8
-	bl Dwci_StrlNLen
+	bl DWCi_STRlNLen
 	ldr r1, _0233E5B4 ; =MemSse
 	ldr r1, [r1]
 	strb r0, [r1, #0x29]
@@ -155,10 +155,10 @@ SceneSetEdit32_ProcInit: ; 0x0233E678
 	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	ldr r0, _0233E6C8 ; =SceneSetEdit32_ProcInit1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -463,10 +463,10 @@ SceneSetEdit32_EndScene3: ; 0x0233EA60
 	bl DWCi_CMNlLoadResource
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	add r0, sp, #4
 	add r1, sp, #0
 	bl Dwci_GetParam2
@@ -744,7 +744,7 @@ _0233EE5C:
 	mov r1, #0x20
 	ldr r0, [r0]
 	add r0, r0, #8
-	bl Dwci_StrlNLen
+	bl DWCi_STRlNLen
 	cmp r0, #0x10
 	bgt _0233EEB0
 	cmp r0, #0xa

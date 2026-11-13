@@ -70,7 +70,7 @@ SceneSetRakuButton1_ProcInit: ; 0x02342EBC
 	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	ldr r0, _02342EEC ; =SceneSetRakuButton1_ProcInit1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -234,7 +234,7 @@ _02343084:
 	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 _023430BC:
 	bl DWCi_RAKUlEnd
 	ldr r0, _02343100 ; =ov02_0235AAFC

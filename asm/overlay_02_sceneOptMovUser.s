@@ -107,7 +107,7 @@ SceneOptMovUser_ProcInit: ; 0x0233C0BC
 	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	ldr r0, _0233C0EC ; =SceneOptMovUser_ProcInit1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -267,7 +267,7 @@ _0233C294:
 	bl Dwci_FntlDeleteBgLcd
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	ldr r0, _0233C320 ; =ov02_0235AAC4
 	ldrb r0, [r0, #1]
 	cmp r0, #0
@@ -275,7 +275,7 @@ _0233C294:
 	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 _0233C2C8:
 	mov r0, #0
 	mov r1, #1
@@ -293,19 +293,19 @@ _0233C2F0:
 	bne _0233C314
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	ldr r0, _0233C328 ; =DWCi_SceneOptMenu
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233C314:
-	ldr r0, _0233C32C ; =Dwci_SceneOptMovComm
+	ldr r0, _0233C32C ; =DWCi_SceneOptMovComm
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233C320: .word ov02_0235AAC4
 _0233C324: .word DWCi_SceneOptMovFailure
 _0233C328: .word DWCi_SceneOptMenu
-_0233C32C: .word Dwci_SceneOptMovComm
+_0233C32C: .word DWCi_SceneOptMovComm
 	arm_func_end SceneOptMovUser_EndScene2
 
 	arm_func_start SceneOptMovUser_CbMov

@@ -151,7 +151,7 @@ _02349514:
 	mov r1, r0
 	mov r2, #0x1f
 	mov r3, r0
-	bl Dwci_GXlSetWndPlane
+	bl DWCi_GXlSetWndPlane
 	ldr r3, _02349698 ; =MemWin
 	add r4, sp, #0x1c
 	ldr r3, [r3]
@@ -160,16 +160,16 @@ _02349514:
 	mov r1, #1
 	mov r2, #0x1f
 	ldrb r3, [r4, r3]
-	bl Dwci_GXlSetWndPlane
+	bl DWCi_GXlSetWndPlane
 	mov r0, #0
 	mov r1, #3
 	mov r2, #0x1f
 	mov r3, #1
-	bl Dwci_GXlSetWndPlane
+	bl DWCi_GXlSetWndPlane
 	ldr r2, _023496B4 ; =R_WIN1
 	mov r0, #0
 	mov r1, #1
-	bl Dwci_GXlSetWndPosition
+	bl DWCi_GXlSetWndPosition
 	mov r0, #0xc0
 	bl Window_Disp
 	mov r2, #0x4000000
@@ -581,7 +581,7 @@ _02349B78:
 	mov r0, #0
 	mov r2, r4
 	mov r1, r0
-	bl Dwci_GXlSetWndPosition
+	bl DWCi_GXlSetWndPosition
 	add sp, sp, #0xc
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0

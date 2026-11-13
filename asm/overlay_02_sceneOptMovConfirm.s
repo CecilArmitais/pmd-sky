@@ -57,7 +57,7 @@ SceneOptMovConfirm_ProcInit: ; 0x0233B52C
 	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	ldr r0, _0233B55C ; =SceneOptMovConfirm_ProcInit1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -188,7 +188,7 @@ SceneOptMovConfirm_EndScene2: ; 0x0233B680
 	bl Dwci_FntlDeleteBgLcd
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #1
 	bl Dwci_SetParam

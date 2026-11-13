@@ -79,10 +79,10 @@ SceneSetTestConfirm_ProcInit: ; 0x02345A2C
 	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	mov r0, #0
 	mov r1, #0x14
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	ldr r0, _02345A7C ; =SceneSetTestConfirm_ProcInit1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -186,7 +186,7 @@ SceneSetTestConfirm_EndScene1: ; 0x02345B80
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
 	mov r1, #0x14
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #1
 	bl Dwci_SetParam

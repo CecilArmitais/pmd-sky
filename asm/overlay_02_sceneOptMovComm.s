@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneOptMovComm
-Dwci_SceneOptMovComm: ; 0x0233B01C
+	arm_func_start DWCi_SceneOptMovComm
+DWCi_SceneOptMovComm: ; 0x0233B01C
 	stmdb sp!, {r3, lr}
 	bl SceneOptMovComm_InitGraphics
 	mov r0, #0x1e
@@ -20,7 +20,7 @@ Dwci_SceneOptMovComm: ; 0x0233B01C
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233B050: .word SceneOptMovComm_ProcInit
-	arm_func_end Dwci_SceneOptMovComm
+	arm_func_end DWCi_SceneOptMovComm
 
 	arm_func_start SceneOptMovComm_InitGraphics
 SceneOptMovComm_InitGraphics: ; 0x0233B054
@@ -69,7 +69,7 @@ SceneOptMovComm_ProcInit: ; 0x0233B0D4
 	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	ldr r0, _0233B104 ; =SceneOptMovComm_ProcInit1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -84,13 +84,13 @@ SceneOptMovComm_ProcInit1: ; 0x0233B108
 	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	ldr r0, _0233B130 ; =SceneOptMoveComm_CbMov
+	ldr r0, _0233B130 ; =SceneOptMovComm_CbMov
 	bl DWCi_MOVlChangeCallback
 	ldr r0, _0233B134 ; =SceneOptMovComm_ProcScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_0233B130: .word SceneOptMoveComm_CbMov
+_0233B130: .word SceneOptMovComm_CbMov
 _0233B134: .word SceneOptMovComm_ProcScene
 	arm_func_end SceneOptMovComm_ProcInit1
 
@@ -143,7 +143,7 @@ SceneOptMovComm_EndScene1: ; 0x0233B178
 	bl Dwci_FntlDeleteBgLcd
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #1
 	bl Dwci_SetParam
@@ -171,8 +171,8 @@ _0233B204: .word Dwci_SceneOptMovDisconnect
 _0233B208: .word DWCi_SceneOptMovComplete
 	arm_func_end SceneOptMovComm_EndScene1
 
-	arm_func_start SceneOptMoveComm_CbMov
-SceneOptMoveComm_CbMov: ; 0x0233B20C
+	arm_func_start SceneOptMovComm_CbMov
+SceneOptMovComm_CbMov: ; 0x0233B20C
 	stmdb sp!, {r3, lr}
 	cmp r0, #2
 	bne _0233B238
@@ -211,4 +211,4 @@ _0233B274:
 	.align 2, 0
 _0233B28C: .word ov02_0235AAB4
 _0233B290: .word SceneOptMovComm_EndScene
-	arm_func_end SceneOptMoveComm_CbMov
+	arm_func_end SceneOptMovComm_CbMov

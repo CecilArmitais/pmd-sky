@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_ClearVram
-Dwci_ClearVram: ; 0x0234F610
+	arm_func_start DWCi_ClearVram
+DWCi_ClearVram: ; 0x0234F610
 	stmdb sp!, {r3, lr}
 	bl GX_DisableBankForBG
 	ldr r1, _0234F6C0 ; =ov02_0235ABB4
@@ -47,20 +47,20 @@ Dwci_ClearVram: ; 0x0234F610
 	str r0, [r1, #0x30]
 	ldr r0, [r1, #0x2c]
 	bl GX_SetBankForARM7
-	bl Sub_ClearVram
+	bl clearVram
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234F6C0: .word ov02_0235ABB4
-	arm_func_end Dwci_ClearVram
+	arm_func_end DWCi_ClearVram
 
-	arm_func_start Dwci_RepairVram
-Dwci_RepairVram: ; 0x0234F6C4
+	arm_func_start DWCi_RepairVram
+DWCi_RepairVram: ; 0x0234F6C4
 	stmdb sp!, {r4, lr}
 	bl GX_DisableBankForBG
 	bl GX_DisableBankForOBJ
 	bl GX_DisableBankForSubBG
 	bl GX_DisableBankForSubOBJ
-	bl Sub_ClearVram
+	bl clearVram
 	ldr r0, _0234F7C0 ; =ov02_0235ABB4
 	ldr r0, [r0]
 	bl GX_SetBankForBG
@@ -122,10 +122,10 @@ Dwci_RepairVram: ; 0x0234F6C4
 _0234F7C0: .word ov02_0235ABB4
 _0234F7C4: .word 0x04000050
 _0234F7C8: .word 0x04001014
-	arm_func_end Dwci_RepairVram
+	arm_func_end DWCi_RepairVram
 
-	arm_func_start Sub_ClearVram
-Sub_ClearVram: ; 0x0234F7CC
+	arm_func_start clearVram
+clearVram: ; 0x0234F7CC
 	stmdb sp!, {r3, lr}
 	ldr r0, _0234F840 ; =0x000001F3
 	bl GX_SetBankForLCDC
@@ -160,10 +160,10 @@ _0234F840: .word 0x000001F3
 _0234F844: .word 0x06880000
 _0234F848: .word 0x07000400
 _0234F84C: .word 0x05000400
-	arm_func_end Sub_ClearVram
+	arm_func_end clearVram
 
-	arm_func_start Dwci_SetLedWireless
-Dwci_SetLedWireless: ; 0x0234F850
+	arm_func_start DWCi_SetLedWireless
+DWCi_SetLedWireless: ; 0x0234F850
 	stmdb sp!, {r3, lr}
 	add r0, sp, #0
 	bl PM_GetLEDPattern
@@ -175,13 +175,13 @@ Dwci_SetLedWireless: ; 0x0234F850
 	mov r0, #0xf
 	bl PMi_SendLEDPatternCommand
 	ldmia sp!, {r3, pc}
-	arm_func_end Dwci_SetLedWireless
+	arm_func_end DWCi_SetLedWireless
 
-	arm_func_start Dwci_SetLedNormal
-Dwci_SetLedNormal: ; 0x0234F87C
+	arm_func_start DWCi_SetLedNormal
+DWCi_SetLedNormal: ; 0x0234F87C
 	ldr ip, _0234F888 ; =PMi_SendLEDPatternCommand
 	mov r0, #1
 	bx ip
 	.align 2, 0
 _0234F888: .word PMi_SendLEDPatternCommand
-	arm_func_end Dwci_SetLedNormal
+	arm_func_end DWCi_SetLedNormal

@@ -169,10 +169,10 @@ SceneSetEditAddress_ProcInit: ; 0x0233F1F8
 	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	ldr r0, _0233F248 ; =SceneSetEditAddress_ProcInit1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -596,10 +596,10 @@ SceneSetEditAddress_EndScene3: ; 0x0233F788
 	bl DWCi_CMNlLoadResource
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	add r0, sp, #0
 	mov r1, #0
 	bl Dwci_GetParam2

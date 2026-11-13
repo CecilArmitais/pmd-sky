@@ -81,6 +81,7 @@
 .public DWCi_COMMENTlDispEx
 .public DWCi_COMMENTlInit
 .public DWCi_Char
+.public DWCi_ClearVram
 .public DWCi_EFFlCheck
 .public DWCi_EFFlEnd
 .public DWCi_EFFlFade
@@ -91,6 +92,10 @@
 .public DWCi_FOCUSlDisp4
 .public DWCi_FOCUSlEnd
 .public DWCi_FOCUSlInit
+.public DWCi_GXlInvisible
+.public DWCi_GXlSetWndPlane
+.public DWCi_GXlSetWndPosition
+.public DWCi_GXlVisible
 .public DWCi_HEAPlAlloc
 .public DWCi_HEAPlAllocEx
 .public DWCi_HEAPlEnd
@@ -104,6 +109,8 @@
 .public DWCi_HLlLoadSet
 .public DWCi_ICONlEnd
 .public DWCi_ICONlInit
+.public DWCi_ITRlEnd
+.public DWCi_ITRlIntr
 .public DWCi_IsFold__0233CF68
 .public DWCi_IsFold__0234360C
 .public DWCi_KB10lEnd
@@ -143,6 +150,7 @@
 .public DWCi_RAKUlInit
 .public DWCi_RAKUlSetResult
 .public DWCi_R_SCR
+.public DWCi_RepairVram
 .public DWCi_SBlDisable
 .public DWCi_SBlEnable
 .public DWCi_SBlEnd
@@ -194,12 +202,15 @@
 .public DWCi_STEPlEnd
 .public DWCi_STEPlGet
 .public DWCi_STEPlIsEnd
+.public DWCi_STRlConvertStringAsciiToUnicode
+.public DWCi_STRlNLen
 .public DWCi_SceneInit
 .public DWCi_SceneMenu
 .public DWCi_SceneOptErase
 .public DWCi_SceneOptErase1
 .public DWCi_SceneOptInfo
 .public DWCi_SceneOptMenu
+.public DWCi_SceneOptMovComm
 .public DWCi_SceneOptMovComplete
 .public DWCi_SceneOptMovConfirm
 .public DWCi_SceneOptMovConfirm1
@@ -213,6 +224,8 @@
 .public DWCi_SceneSetSearch
 .public DWCi_SceneSetSelectAp
 .public DWCi_SceneSetSelectWay
+.public DWCi_SetLedNormal
+.public DWCi_SetLedWireless
 .public DWCi_SetListReturn
 .public DWCi_USBAPlBegin
 .public DWCi_USBAPlEnd
@@ -234,7 +247,6 @@
 .public Dwci_CeinlSetExCell
 .public Dwci_CeinlSetExObj
 .public Dwci_ChangeScene
-.public Dwci_ClearVram
 .public Dwci_Coord2Rect
 .public Dwci_EndUtility
 .public Dwci_Entry
@@ -253,10 +265,6 @@
 .public Dwci_FntlFormEx
 .public Dwci_FntlInit
 .public Dwci_FntlRenewBg
-.public Dwci_GXlInvisible
-.public Dwci_GXlSetWndPlane
-.public Dwci_GXlSetWndPosition
-.public Dwci_GXlVisible
 .public Dwci_GetChildInfo
 .public Dwci_GetParam
 .public Dwci_GetParam2
@@ -273,8 +281,6 @@
 .public Dwci_IsFold__023431F4
 .public Dwci_IsFold__02343C64
 .public Dwci_IsFold__02346980
-.public Dwci_ItrlEnd
-.public Dwci_ItrlIntr
 .public Dwci_Language__0233961C
 .public Dwci_Language__02339674
 .public Dwci_LstlDelete
@@ -363,9 +369,7 @@
 .public Dwci_QuelFormEx
 .public Dwci_QuelPopBack
 .public Dwci_QuelPushBack
-.public Dwci_RepairVram
 .public Dwci_SceneEnd
-.public Dwci_SceneOptMovComm
 .public Dwci_SceneOptMovDisconnect
 .public Dwci_SceneOptMovUser
 .public Dwci_SceneSetAossButton
@@ -388,11 +392,8 @@
 .public Dwci_ScreenlRenew
 .public Dwci_ScreenlSetPalette
 .public Dwci_SetErrorCode
-.public Dwci_SetLedNormal
-.public Dwci_SetLedWireless
 .public Dwci_SetParam
 .public Dwci_SetParam2
-.public Dwci_StrlNLen
 .public Dwci_TPlCheck
 .public Dwci_TPlCheckATrigger
 .public Dwci_TPlCheckRelease
@@ -491,7 +492,6 @@
 .public Heap_Heap
 .public Input_ReadKey
 .public Input_ReadTouch
-.public IntrVBlank
 .public JudgeConnectableChild
 .public Keyboard10_BTN_OUT
 .public Keyboard10_CL_BTN
@@ -754,6 +754,7 @@
 .public SceneOptMenu_ProcScene
 .public SceneOptMenu_R_FOCUS
 .public SceneOptMenu_R_TOUCH
+.public SceneOptMovComm_CbMov
 .public SceneOptMovComm_Draw
 .public SceneOptMovComm_EndScene
 .public SceneOptMovComm_EndScene1
@@ -837,7 +838,6 @@
 .public SceneOptMovWait_ProcInit1
 .public SceneOptMovWait_ProcInit2
 .public SceneOptMovWait_ProcScene
-.public SceneOptMoveComm_CbMov
 .public SceneSetAossButton_Button
 .public SceneSetAossButton_Draw
 .public SceneSetAossButton_EndScene
@@ -1145,7 +1145,6 @@
 .public Step_TaskEnd2
 .public Step_TaskEnd3
 .public Step_TaskEnd4
-.public Sub_ClearVram
 .public TP_CheckError
 .public TP_GetCalibratedPoint
 .public TP_GetLatestIndexInAuto
@@ -1221,6 +1220,7 @@
 .public cbWm
 .public cbWrite
 .public changePage
+.public clearVram
 .public cmpBack
 .public dispCell
 .public dispObj
@@ -1238,6 +1238,7 @@
 .public initObj
 .public initScrollBar
 .public inputWinButton
+.public intrVBlank
 .public isEnablePush
 .public isEnd
 .public isOver
@@ -1599,7 +1600,6 @@
 .public stepBar
 .public strlen
 .public strncpy
-.public swprintf_subroutine
 .public taskAnime
 .public taskBegin0
 .public taskBegin1

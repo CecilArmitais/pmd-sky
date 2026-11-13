@@ -77,11 +77,11 @@ _02338A20:
 	ldr r0, [r1]
 	bic r0, r0, #0x10000
 	str r0, [r1]
-	bl Dwci_ClearVram
+	bl DWCi_ClearVram
 	ldr r0, _02338A9C ; =ov02_0235AA6C
 	ldr r0, [r0, #4]
 	bl DWCi_HEAPlInit
-	bl Dwci_ItrlIntr
+	bl DWCi_ITRlIntr
 	bl Dwci_TsklInit
 	bl DWCi_ARClInit
 	bl Dwci_IptlInit
@@ -271,9 +271,9 @@ Main_ProcEnd: ; 0x02338D18
 	ldr r0, [r1]
 	bic r0, r0, #0x10000
 	str r0, [r1]
-	bl Dwci_SetLedNormal
+	bl DWCi_SetLedNormal
 	bl Dwci_IptlEnd
-	bl Dwci_ItrlEnd
+	bl DWCi_ITRlEnd
 	bl DWCi_SNDlEnd
 	bl DWCi_CELLlEnd
 	bl DWCi_OBJlEnd
@@ -282,7 +282,7 @@ Main_ProcEnd: ; 0x02338D18
 	bl DWCi_ARClEnd
 	bl Dwci_TsklEnd
 	bl DWCi_HEAPlEnd
-	bl Dwci_RepairVram
+	bl DWCi_RepairVram
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02338D64: .word 0x04001000

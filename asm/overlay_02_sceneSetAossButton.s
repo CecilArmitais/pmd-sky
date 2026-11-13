@@ -94,10 +94,10 @@ SceneSetAossButton_ProcInit: ; 0x0233C864
 	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	ldr r0, _0233C8B4 ; =SceneSetAossButton_ProcInit1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -343,11 +343,11 @@ _0233CB6C:
 	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 _0233CBBC:
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	ldr r0, _0233CC08 ; =ov02_0235AACC
 	ldrb r0, [r0]
 	cmp r0, #0

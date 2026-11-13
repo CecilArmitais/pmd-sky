@@ -230,7 +230,7 @@ _0233FF88:
 	add r0, sp, #0x1c
 	add r1, sp, #0x10
 	mov r2, #8
-	bl swprintf_subroutine
+	bl DWCi_STRlConvertStringAsciiToUnicode
 	bl Dwci_Language__0233961C
 	mov r1, r0, lsl #2
 	ldr r0, _02340098 ; =ov02_02352ABA
@@ -292,7 +292,7 @@ SceneSetError_ProcInit: ; 0x023400A0
 	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	ldr r0, _023400D0 ; =SceneSetError_ProcInit1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -433,10 +433,10 @@ SceneSetError_EndScene2: ; 0x02340208
 	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	add r1, sp, #0
 	mov r0, #0
 	bl Dwci_GetParam2

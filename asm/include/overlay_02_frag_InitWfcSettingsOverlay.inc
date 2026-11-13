@@ -179,7 +179,7 @@
 .public DWCi_CELLlSetPriority
 .public Dwci_ChangeScene
 .public DWCi_Char
-.public Dwci_ClearVram
+.public DWCi_ClearVram
 .public DWCi_CMNlButton
 .public DWCi_CMNlFontFlag
 .public DWCi_CMNlLoadResource
@@ -217,10 +217,10 @@
 .public DWCi_FOCUSlDisp4
 .public DWCi_FOCUSlEnd
 .public DWCi_FOCUSlInit
-.public Dwci_GXlInvisible
-.public Dwci_GXlSetWndPlane
-.public Dwci_GXlSetWndPosition
-.public Dwci_GXlVisible
+.public DWCi_GXlInvisible
+.public DWCi_GXlSetWndPlane
+.public DWCi_GXlSetWndPosition
+.public DWCi_GXlVisible
 .public Dwci_GetChildInfo
 .public Dwci_GetParam
 .public Dwci_GetParam2
@@ -252,8 +252,8 @@
 .public DWCi_IsFold__0234360C
 .public Dwci_IsFold__02343C64
 .public Dwci_IsFold__02346980
-.public Dwci_ItrlEnd
-.public Dwci_ItrlIntr
+.public DWCi_ITRlEnd
+.public DWCi_ITRlIntr
 .public DWCi_KB10lEnd
 .public DWCi_KB10lGet
 .public DWCi_KB10lInit
@@ -376,7 +376,7 @@
 .public DWCi_RAKUlGetState
 .public DWCi_RAKUlInit
 .public DWCi_RAKUlSetResult
-.public Dwci_RepairVram
+.public DWCi_RepairVram
 .public DWCi_SBlDisable
 .public DWCi_SBlEnable
 .public DWCi_SBlEnd
@@ -390,7 +390,7 @@
 .public DWCi_SceneOptErase1
 .public DWCi_SceneOptInfo
 .public DWCi_SceneOptMenu
-.public Dwci_SceneOptMovComm
+.public DWCi_SceneOptMovComm
 .public DWCi_SceneOptMovComplete
 .public DWCi_SceneOptMovConfirm
 .public DWCi_SceneOptMovConfirm1
@@ -431,8 +431,8 @@
 .public DWCi_SEARCHlInit
 .public DWCi_SEARCHlStop
 .public Dwci_SetErrorCode
-.public Dwci_SetLedNormal
-.public Dwci_SetLedWireless
+.public DWCi_SetLedNormal
+.public DWCi_SetLedWireless
 .public DWCi_SetListReturn
 .public Dwci_SetParam
 .public Dwci_SetParam2
@@ -470,7 +470,7 @@
 .public DWCi_STEPlEnd
 .public DWCi_STEPlGet
 .public DWCi_STEPlIsEnd
-.public Dwci_StrlNLen
+.public DWCi_STRlNLen
 .public Dwci_TPlCheck
 .public Dwci_TPlCheckATrigger
 .public Dwci_TPlCheckRelease
@@ -602,7 +602,7 @@
 .public Input_ReadTouch
 .public InsertPlayerList
 .public InsertPrioList
-.public IntrVBlank
+.public intrVBlank
 .public isOver
 .public IsSearchCommand
 .public JudgeConnectableChild
@@ -1009,7 +1009,7 @@
 .public SceneOptMovWait_ProcInit1
 .public SceneOptMovWait_ProcInit2
 .public SceneOptMovWait_ProcScene
-.public SceneOptMoveComm_CbMov
+.public SceneOptMovComm_CbMov
 .public SceneSetAossButton_Button
 .public SceneSetAossButton_Draw
 .public SceneSetAossButton_EndScene
@@ -1353,7 +1353,7 @@
 .public Step_TaskEnd3
 .public Step_TaskEnd4
 .public StoreNetParam
-.public Sub_ClearVram
+.public clearVram
 .public TP_CheckError
 .public TP_GetCalibratedPoint
 .public TP_GetLatestIndexInAuto
@@ -1961,5 +1961,5 @@
 .public strcpy
 .public strlen
 .public strncpy
-.public swprintf_subroutine
+.public DWCi_STRlConvertStringAsciiToUnicode
 .public update_crc

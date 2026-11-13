@@ -184,7 +184,7 @@ _02338910:
 	mov r0, r5
 	bl Dwci_TsklAct
 	bl Dwci_IptlCheckFold
-	bl Dwci_SetLedWireless
+	bl DWCi_SetLedWireless
 	bl OS_WaitVBlankIntr
 	ldrb r0, [r4, #1]
 	cmp r0, #0

@@ -119,10 +119,10 @@ SceneMenu_ProcInit: ; 0x02339A34
 	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	mov r0, #0
 	mov r1, #0x14
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	ldr r0, _02339A84 ; =SceneMenu_ProcInit1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -348,10 +348,10 @@ SceneMenu_EndScene2: ; 0x02339CEC
 	bl DWCi_ARClRelease
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #0x14
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	ldr r0, _02339D88 ; =ov02_0235AA9C
 	ldrb r0, [r0]
 	cmp r0, #0

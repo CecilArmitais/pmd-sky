@@ -62,7 +62,7 @@ SceneOptMovDisconnect_ProcInit: ; 0x0233BAB8
 	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	ldr r0, _0233BAE8 ; =SceneOptMovDisconnect_ProcInit1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -136,10 +136,10 @@ SceneOptMovDisconnect_EndScene1: ; 0x0233BB6C
 	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #1
 	bl Dwci_SetParam

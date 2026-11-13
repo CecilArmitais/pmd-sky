@@ -97,10 +97,10 @@ _02339758:
 	bic r2, r2, #3
 	orr r2, r2, #3
 	strh r2, [r3]
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	mov r0, #0
 	mov r1, #2
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	ldr r0, _02339818 ; =procFade
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}

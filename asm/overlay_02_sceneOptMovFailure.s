@@ -70,7 +70,7 @@ SceneOptMovFailure_ProcInit: ; 0x0233BCC0
 	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	ldr r0, _0233BD20 ; =ov02_0235AAC0
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -82,7 +82,7 @@ SceneOptMovFailure_ProcInit: ; 0x0233BCC0
 	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 _0233BD14:
 	ldr r0, _0233BD24 ; =SceneOptMovFailure_ProcInit1
 	bl Dwci_ChangeScene
@@ -259,11 +259,11 @@ SceneOptMovFailure_EndScene2: ; 0x0233BEC4
 	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 _0233BF1C:
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	ldr r0, _0233BF60 ; =ov02_0235AAC0
 	mov r1, #1
 	ldrb r0, [r0, #1]

@@ -322,10 +322,10 @@ SceneSetApList_ProcInit: ; 0x0233D334
 	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	mov r0, #0
 	mov r1, #0x1d
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	ldr r0, _0233D384 ; =SceneSetApList_ProcInit1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -903,10 +903,10 @@ _0233DADC:
 	bl DWCi_ARClRelease
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #0x1d
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	mov r2, #0
 	ldr r1, _0233DC44 ; =0x04000010
 	ldr r0, _0233DC40 ; =ov02_0235AAD8
@@ -1049,7 +1049,7 @@ drawAp: ; 0x0233DD04
 	ldr r0, [r0]
 	mov r1, #0x20
 	add r0, r0, r6
-	bl Dwci_StrlNLen
+	bl DWCi_STRlNLen
 	ldr r2, _0233DE78 ; =ov02_0235AAD8
 	mov r1, #0x1c
 	mul r5, r4, r1

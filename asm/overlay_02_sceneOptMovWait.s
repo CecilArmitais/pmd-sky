@@ -74,7 +74,7 @@ SceneOptMovWait_ProcInit: ; 0x0233C430
 	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	ldr r0, _0233C460 ; =SceneOptMovWait_ProcInit1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -257,11 +257,11 @@ _0233C644:
 	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 _0233C670:
 	mov r0, #0
 	mov r1, #0x15
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	ldr r0, _0233C6D0 ; =ov02_0235AAC8
 	mov r1, #1
 	ldrb r0, [r0]

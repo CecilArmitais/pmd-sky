@@ -317,10 +317,10 @@ SceneSetList_ProcInit: ; 0x02340718
 	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	mov r0, #0
 	mov r1, #0x1d
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	ldr r0, _02340768 ; =SceneSetList_ProcInit1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -1010,10 +1010,10 @@ _0234106C:
 	bl DWCi_CMNlLoadResource
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #0x1d
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	ldr r0, _02341274 ; =0x04000010
 	mov r1, #0
 	str r1, [r0]
@@ -1556,7 +1556,7 @@ drawString: ; 0x023417DC
 	bl MI_CpuFill8
 	mov r0, r6
 	mov r1, #0x20
-	bl Dwci_StrlNLen
+	bl DWCi_STRlNLen
 	mov r4, r0
 	cmp r4, #0x10
 	movle lr, r4
@@ -1658,7 +1658,7 @@ SceneSetList_DrawAddress: ; 0x02341930
 	add r0, sp, #0x1c
 	add r1, sp, #0xc
 	mov r2, #0x10
-	bl swprintf_subroutine
+	bl DWCi_STRlConvertStringAsciiToUnicode
 	mov r2, #7
 	mov r0, #0x1d
 	mul r1, r4, r0

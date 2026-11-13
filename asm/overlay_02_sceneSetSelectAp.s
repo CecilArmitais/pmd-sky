@@ -70,7 +70,7 @@ _02343E24:
 	ldr r2, [r2, #4]
 	str r0, [r2]
 	mov r0, #1
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	ldr r2, _02343F18 ; =0x04001008
 	ldr r1, _02343F1C ; =0x0400000A
 	ldrh r0, [r2]
@@ -194,10 +194,10 @@ SceneSetSelectAp_ProcInit: ; 0x02344028
 	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	mov r0, #0
 	mov r1, #0x14
-	bl Dwci_GXlVisible
+	bl DWCi_GXlVisible
 	ldr r0, _02344078 ; =SceneSetSelectAp_ProcInit1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -535,10 +535,10 @@ _02344474:
 	bl DWCi_CMNlLoadResource
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #0x14
-	bl Dwci_GXlInvisible
+	bl DWCi_GXlInvisible
 	ldr r0, _02344570 ; =ov02_0235AB0C
 	ldr r1, [r0, #4]
 	ldrb r1, [r1, #0x1d]

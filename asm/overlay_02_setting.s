@@ -94,7 +94,7 @@ DWCi_SETTINGlSetWep: ; 0x02347584
 	bl MI_CpuFill8
 	mov r0, r6
 	mov r1, #0x20
-	bl Dwci_StrlNLen
+	bl DWCi_STRlNLen
 	mov r5, r0
 	cmp r5, #0xa
 	bgt _023475CC

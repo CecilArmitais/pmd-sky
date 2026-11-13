@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_GXlVisible
-Dwci_GXlVisible: ; 0x0234E3D0
+	arm_func_start DWCi_GXlVisible
+DWCi_GXlVisible: ; 0x0234E3D0
 	cmp r0, #1
 	bne _0234E3FC
 	ldr r3, _0234E420 ; =0x04001000
@@ -28,10 +28,10 @@ _0234E3FC:
 	bx lr
 	.align 2, 0
 _0234E420: .word 0x04001000
-	arm_func_end Dwci_GXlVisible
+	arm_func_end DWCi_GXlVisible
 
-	arm_func_start Dwci_GXlInvisible
-Dwci_GXlInvisible: ; 0x0234E424
+	arm_func_start DWCi_GXlInvisible
+DWCi_GXlInvisible: ; 0x0234E424
 	cmp r0, #1
 	bne _0234E454
 	ldr r3, _0234E47C ; =0x04001000
@@ -57,10 +57,10 @@ _0234E454:
 	bx lr
 	.align 2, 0
 _0234E47C: .word 0x04001000
-	arm_func_end Dwci_GXlInvisible
+	arm_func_end DWCi_GXlInvisible
 
-	arm_func_start Dwci_GXlSetWndPosition
-Dwci_GXlSetWndPosition: ; 0x0234E480
+	arm_func_start DWCi_GXlSetWndPosition
+DWCi_GXlSetWndPosition: ; 0x0234E480
 	cmp r0, #1
 	bne _0234E508
 	cmp r1, #0
@@ -135,10 +135,10 @@ _0234E588: .word 0x04001040
 _0234E58C: .word 0x04001042
 _0234E590: .word 0x04000040
 _0234E594: .word 0x04000042
-	arm_func_end Dwci_GXlSetWndPosition
+	arm_func_end DWCi_GXlSetWndPosition
 
-	arm_func_start Dwci_GXlSetWndPlane
-Dwci_GXlSetWndPlane: ; 0x0234E598
+	arm_func_start DWCi_GXlSetWndPlane
+DWCi_GXlSetWndPlane: ; 0x0234E598
 	cmp r1, #3
 	addls pc, pc, r1, lsl #2
 	bx lr
@@ -240,4 +240,4 @@ _0234E6F4: .word 0x04001048
 _0234E6F8: .word 0x04000048
 _0234E6FC: .word 0x0400104A
 _0234E700: .word 0x0400004A
-	arm_func_end Dwci_GXlSetWndPlane
+	arm_func_end DWCi_GXlSetWndPlane

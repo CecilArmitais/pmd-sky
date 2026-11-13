@@ -25,7 +25,7 @@ DWCi_SBlInit: ; 0x02346964
 	strb ip, [r3, #0x1a]
 	ldr r2, [r2]
 	add r2, r2, #0x10
-	bl Dwci_InputCoord
+	bl DWCi_InputCoord
 	ldr r1, _02346A34 ; =CELL_BAR
 	mov r0, #0
 	ldrb r1, [r1, r6]

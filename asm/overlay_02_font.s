@@ -3,20 +3,20 @@
 
 	.text
 
-	arm_func_start Dwci_FntlInit
-Dwci_FntlInit: ; 0x0234DB70
+	arm_func_start DWCi_FNTlInit
+DWCi_FNTlInit: ; 0x0234DB70
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r0, #0x680
 	mov r1, #4
 	bl DWCi_HEAPlAllocEx
 	mov r4, r0
-	ldr r3, _0234DC68 ; =ov02_0235AB84
+	ldr r3, _0234DC68 ; =MemFont
 	add r1, r4, #0x10
 	mov r0, #0x20
 	mov r2, #0x30
 	str r4, [r3]
 	bl Dwci_QuelFormEx
-	ldr r1, _0234DC68 ; =ov02_0235AB84
+	ldr r1, _0234DC68 ; =MemFont
 	ldr r1, [r1]
 	str r0, [r1, #0x670]
 	bl Dwci_Language__0233961C
@@ -24,8 +24,8 @@ Dwci_FntlInit: ; 0x0234DB70
 	mov r4, #4
 	bne _0234DC10
 	mov r7, #0
-	ldr r6, _0234DC6C ; =ov02_02354464
-	ldr sb, _0234DC68 ; =ov02_0235AB84
+	ldr r6, _0234DC6C ; =KONT_FILE
+	ldr sb, _0234DC68 ; =MemFont
 	mov r8, r7
 	mov r5, r7
 _0234DBCC:
@@ -48,8 +48,8 @@ _0234DBCC:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 _0234DC10:
 	mov r8, #0
-	ldr r6, _0234DC70 ; =ov02_0235446C
-	ldr sb, _0234DC68 ; =ov02_0235AB84
+	ldr r6, _0234DC70 ; =FONT_FILE
+	ldr sb, _0234DC68 ; =MemFont
 	mov r7, r8
 	mov r5, r8
 _0234DC24:
@@ -71,15 +71,15 @@ _0234DC24:
 	blt _0234DC24
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	.align 2, 0
-_0234DC68: .word ov02_0235AB84
-_0234DC6C: .word ov02_02354464
-_0234DC70: .word ov02_0235446C
-	arm_func_end Dwci_FntlInit
+_0234DC68: .word MemFont
+_0234DC6C: .word KONT_FILE
+_0234DC70: .word FONT_FILE
+	arm_func_end DWCi_FNTlInit
 
-	arm_func_start Dwci_FntlEnd
-Dwci_FntlEnd: ; 0x0234DC74
+	arm_func_start DWCi_FNTlEnd
+DWCi_FNTlEnd: ; 0x0234DC74
 	stmdb sp!, {r3, r4, r5, lr}
-	ldr r4, _0234DCB8 ; =ov02_0235AB84
+	ldr r4, _0234DCB8 ; =MemFont
 	mov r5, #0
 _0234DC80:
 	ldr r0, [r4]
@@ -89,23 +89,23 @@ _0234DC80:
 	add r5, r5, #1
 	cmp r5, #2
 	blt _0234DC80
-	ldr r0, _0234DCB8 ; =ov02_0235AB84
+	ldr r0, _0234DCB8 ; =MemFont
 	ldr r0, [r0]
 	ldr r0, [r0, #0x670]
 	bl Dwci_QuelDelete
-	ldr r0, _0234DCBC ; =ov02_0235AB84
+	ldr r0, _0234DCBC ; =MemFont
 	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_0234DCB8: .word ov02_0235AB84
-_0234DCBC: .word ov02_0235AB84
-	arm_func_end Dwci_FntlEnd
+_0234DCB8: .word MemFont
+_0234DCBC: .word MemFont
+	arm_func_end DWCi_FNTlEnd
 
-	arm_func_start Dwci_FntlFormEx
-Dwci_FntlFormEx: ; 0x0234DCC0
+	arm_func_start DWCi_FNTlFormEx
+DWCi_FNTlFormEx: ; 0x0234DCC0
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
-	ldr r4, _0234DD98 ; =ov02_0235AB84
+	ldr r4, _0234DD98 ; =MemFont
 	mov r7, r0
 	ldr r0, [r4]
 	mov r6, r1
@@ -120,7 +120,7 @@ Dwci_FntlFormEx: ; 0x0234DCC0
 	strb r5, [r4, #0x2f]
 	mov r0, r7
 	add r3, sp, #4
-	bl Dwci_OvrlAlloc
+	bl DWCi_OVRlAlloc
 	str r0, [r4, #0x28]
 	ldr r1, [sp, #4]
 	mov r0, r6
@@ -145,7 +145,7 @@ Dwci_FntlFormEx: ; 0x0234DCC0
 	ldr r2, [r1, #4]
 	mov r1, #0
 	blx r2
-	ldr r0, _0234DD98 ; =ov02_0235AB84
+	ldr r0, _0234DD98 ; =MemFont
 	ldr r2, [sp, #0x24]
 	ldr r0, [r0]
 	mov r1, #1
@@ -158,34 +158,34 @@ Dwci_FntlFormEx: ; 0x0234DCC0
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
-_0234DD98: .word ov02_0235AB84
-	arm_func_end Dwci_FntlFormEx
+_0234DD98: .word MemFont
+	arm_func_end DWCi_FNTlFormEx
 
-	arm_func_start Dwci_FntlDelete
-Dwci_FntlDelete: ; 0x0234DD9C
+	arm_func_start DWCi_FNTlDelete
+DWCi_FNTlDelete: ; 0x0234DD9C
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x28]
-	bl Dwci_OvrlFree
-	ldr r0, _0234DDC4 ; =ov02_0235AB84
+	bl DWCi_OVRlFree
+	ldr r0, _0234DDC4 ; =MemFont
 	mov r1, r4
 	ldr r0, [r0]
 	ldr r0, [r0, #0x670]
 	bl Dwci_QuelPushBack
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_0234DDC4: .word ov02_0235AB84
-	arm_func_end Dwci_FntlDelete
+_0234DDC4: .word MemFont
+	arm_func_end DWCi_FNTlDelete
 
-	arm_func_start Dwci_FntlFormBgEx
-Dwci_FntlFormBgEx: ; 0x0234DDC8
+	arm_func_start DWCi_FNTlFormBgEx
+DWCi_FNTlFormBgEx: ; 0x0234DDC8
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x10
 	mov r8, r0
-	ldr r0, _0234DF24 ; =ov02_0235AB84
+	ldr r0, _0234DF24 ; =MemFont
 	ldr r3, _0234DF28 ; =ov02_02352F2E
 	mov r4, r8, lsl #2
-	ldr r2, _0234DF2C ; =ov02_02352F2C
+	ldr r2, _0234DF2C ; =Font_S_CANV
 	ldr r0, [r0]
 	ldrh r5, [r3, r4]
 	ldrh r6, [r2, r4]
@@ -226,7 +226,7 @@ _0234DE60:
 	mov r2, r6
 	mov r3, r5
 	bl NNS_G2dCharCanvasInitForBG
-	ldr r0, _0234DF24 ; =ov02_0235AB84
+	ldr r0, _0234DF24 ; =MemFont
 	mov r1, #1
 	ldr r0, [r0]
 	cmp r8, #1
@@ -241,7 +241,7 @@ _0234DE60:
 _0234DEAC:
 	bl G2_GetBG0ScrPtr
 _0234DEB0:
-	ldr r1, _0234DF38 ; =ov02_02352F28
+	ldr r1, _0234DF38 ; =START_CHR
 	mov r2, r8, lsl #1
 	mov r3, #0
 	ldrh r7, [r1, r2]
@@ -256,8 +256,8 @@ _0234DEB0:
 	bl NNS_G2dMapScrToCharText
 	mov r0, r4
 	mov r1, #0
-	bl Dwci_FntlClear
-	ldr r0, _0234DF24 ; =ov02_0235AB84
+	bl DWCi_FNTlClear
+	ldr r0, _0234DF24 ; =MemFont
 	ldr r1, _0234DF3C ; =Font_TaskLoad
 	ldr r2, [r0]
 	mov r0, #1
@@ -271,14 +271,14 @@ _0234DEB0:
 	add sp, sp, #0x10
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
-_0234DF24: .word ov02_0235AB84
+_0234DF24: .word MemFont
 _0234DF28: .word ov02_02352F2E
-_0234DF2C: .word ov02_02352F2C
+_0234DF2C: .word Font_S_CANV
 _0234DF30: .word 0x04001008
 _0234DF34: .word 0x04000008
-_0234DF38: .word ov02_02352F28
+_0234DF38: .word START_CHR
 _0234DF3C: .word Font_TaskLoad
-	arm_func_end Dwci_FntlFormBgEx
+	arm_func_end DWCi_FNTlFormBgEx
 
 	arm_func_start Font_TaskLoad
 Font_TaskLoad: ; 0x0234DF40
@@ -287,7 +287,7 @@ Font_TaskLoad: ; 0x0234DF40
 	ldrb r0, [r4]
 	cmp r0, #0
 	ldmeqia sp!, {r4, pc}
-	ldr r0, _0234DFC4 ; =ov02_0235AB84
+	ldr r0, _0234DFC4 ; =MemFont
 	ldr r1, [r0]
 	add r0, r1, #0x27c
 	add r0, r0, #0x400
@@ -296,7 +296,7 @@ Font_TaskLoad: ; 0x0234DF40
 	ldr r0, [r1, #0x638]
 	mov r1, #0x6000
 	bl DC_FlushRange
-	ldr r0, _0234DFC4 ; =ov02_0235AB84
+	ldr r0, _0234DFC4 ; =MemFont
 	mov r1, #0
 	ldr r0, [r0]
 	mov r2, #0x6000
@@ -307,7 +307,7 @@ _0234DF94:
 	ldr r0, [r1, #0x668]
 	mov r1, #0x3000
 	bl DC_FlushRange
-	ldr r0, _0234DFC4 ; =ov02_0235AB84
+	ldr r0, _0234DFC4 ; =MemFont
 	mov r1, #0x3000
 	ldr r0, [r0]
 	mov r2, r1
@@ -318,17 +318,17 @@ _0234DFB8:
 	strb r0, [r4]
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_0234DFC4: .word ov02_0235AB84
+_0234DFC4: .word MemFont
 	arm_func_end Font_TaskLoad
 
-	arm_func_start Dwci_FntlDeleteBg
-Dwci_FntlDeleteBg: ; 0x0234DFC8
+	arm_func_start DWCi_FNTlDeleteBg
+DWCi_FNTlDeleteBg: ; 0x0234DFC8
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0x2c]
 	mov r0, #1
 	bl Dwci_TsklDeleteEx
-	ldr r0, _0234E028 ; =ov02_0235AB84
+	ldr r0, _0234E028 ; =MemFont
 	ldr r0, [r0]
 	add r0, r0, #0x610
 	cmp r4, r0
@@ -350,25 +350,25 @@ _0234E01C:
 	bl DWCi_HEAPlFree_
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_0234E028: .word ov02_0235AB84
-	arm_func_end Dwci_FntlDeleteBg
+_0234E028: .word MemFont
+	arm_func_end DWCi_FNTlDeleteBg
 
-	arm_func_start Dwci_FntlDeleteBgLcd
-Dwci_FntlDeleteBgLcd: ; 0x0234E02C
-	ldr r2, _0234E048 ; =ov02_0235AB84
+	arm_func_start DWCi_FNTlDeleteBgLcd
+DWCi_FNTlDeleteBgLcd: ; 0x0234E02C
+	ldr r2, _0234E048 ; =MemFont
 	mov r1, #0x30
 	ldr r2, [r2]
-	ldr ip, _0234E04C ; =Dwci_FntlDeleteBg
+	ldr ip, _0234E04C ; =DWCi_FNTlDeleteBg
 	add r2, r2, #0x610
 	mla r0, r1, r0, r2
 	bx ip
 	.align 2, 0
-_0234E048: .word ov02_0235AB84
-_0234E04C: .word Dwci_FntlDeleteBg
-	arm_func_end Dwci_FntlDeleteBgLcd
+_0234E048: .word MemFont
+_0234E04C: .word DWCi_FNTlDeleteBg
+	arm_func_end DWCi_FNTlDeleteBgLcd
 
-	arm_func_start Dwci_FntlDraw
-Dwci_FntlDraw: ; 0x0234E050
+	arm_func_start DWCi_FNTlDraw
+DWCi_FNTlDraw: ; 0x0234E050
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #0x10
 	ldr r4, [r0, #0x1c]
@@ -419,15 +419,15 @@ _0234E0D0:
 	bl NNSi_G2dTextCanvasDrawText
 	add sp, sp, #0x10
 	ldmia sp!, {r4, pc}
-	arm_func_end Dwci_FntlDraw
+	arm_func_end DWCi_FNTlDraw
 
-	arm_func_start Dwci_FntlDrawCharEx
-Dwci_FntlDrawCharEx: ; 0x0234E100
+	arm_func_start DWCi_FNTlDrawCharEx
+DWCi_FNTlDrawCharEx: ; 0x0234E100
 	stmdb sp!, {r3, lr}
 	sub sp, sp, #8
 	ldrh ip, [sp, #0x10]
 	str r3, [sp]
-	ldr r3, _0234E138 ; =ov02_0235AB84
+	ldr r3, _0234E138 ; =MemFont
 	str ip, [sp, #4]
 	ldr lr, [r3]
 	ldr ip, [sp, #0x14]
@@ -438,11 +438,11 @@ Dwci_FntlDrawCharEx: ; 0x0234E100
 	add sp, sp, #8
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_0234E138: .word ov02_0235AB84
-	arm_func_end Dwci_FntlDrawCharEx
+_0234E138: .word MemFont
+	arm_func_end DWCi_FNTlDrawCharEx
 
-	arm_func_start Dwci_FntlDrawStringEx
-Dwci_FntlDrawStringEx: ; 0x0234E13C
+	arm_func_start DWCi_FNTlDrawStringEx
+DWCi_FNTlDrawStringEx: ; 0x0234E13C
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
 	ldr r6, [sp, #0x34]
@@ -457,7 +457,7 @@ Dwci_FntlDrawStringEx: ; 0x0234E13C
 	addeq sp, sp, #8
 	ldmeqia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _0234E170:
-	ldr r0, _0234E1E0 ; =ov02_0235AB84
+	ldr r0, _0234E1E0 ; =MemFont
 	ldr r0, [r0]
 	add r4, r0, r5, lsl #3
 	mov r0, r4
@@ -478,7 +478,7 @@ _0234E170:
 	mov r3, fp
 	sub r1, r7, r1
 	add r1, sb, r1, asr #1
-	bl Dwci_FntlDrawCharEx
+	bl DWCi_FNTlDrawCharEx
 	ldrh r1, [r6, #2]!
 	add sb, sb, r7
 	cmp r1, #0
@@ -486,12 +486,12 @@ _0234E170:
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_0234E1E0: .word ov02_0235AB84
+_0234E1E0: .word MemFont
 _0234E1E4: .word 0x0000FFFF
-	arm_func_end Dwci_FntlDrawStringEx
+	arm_func_end DWCi_FNTlDrawStringEx
 
-	arm_func_start Dwci_FntlDrawRect
-Dwci_FntlDrawRect: ; 0x0234E1E8
+	arm_func_start DWCi_FNTlDrawRect
+DWCi_FNTlDrawRect: ; 0x0234E1E8
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #0x18
 	ldr r4, [r0, #0x1c]
@@ -546,19 +546,19 @@ _0234E268:
 	bl NNSi_G2dTextCanvasDrawTextRect
 	add sp, sp, #0x18
 	ldmia sp!, {r4, pc}
-	arm_func_end Dwci_FntlDrawRect
+	arm_func_end DWCi_FNTlDrawRect
 
-	arm_func_start Dwci_FntlClear
-Dwci_FntlClear: ; 0x0234E2A8
+	arm_func_start DWCi_FNTlClear
+DWCi_FNTlClear: ; 0x0234E2A8
 	stmdb sp!, {r3, lr}
 	ldr r2, [r0, #0x14]
 	ldr r2, [r2, #4]
 	blx r2
 	ldmia sp!, {r3, pc}
-	arm_func_end Dwci_FntlClear
+	arm_func_end DWCi_FNTlClear
 
-	arm_func_start Dwci_FntlDisp
-Dwci_FntlDisp: ; 0x0234E2BC
+	arm_func_start DWCi_FNTlDisp
+DWCi_FNTlDisp: ; 0x0234E2BC
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x10
 	mov r6, r3
@@ -597,11 +597,11 @@ Dwci_FntlDisp: ; 0x0234E2BC
 	bl NNS_G2dArrangeOBJ1D
 	add sp, sp, #0x10
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end Dwci_FntlDisp
+	arm_func_end DWCi_FNTlDisp
 
-	arm_func_start Dwci_FntlRenewBg
-Dwci_FntlRenewBg: ; 0x0234E354
-	ldr r1, _0234E374 ; =ov02_0235AB84
+	arm_func_start DWCi_FNTlRenewBg
+DWCi_FNTlRenewBg: ; 0x0234E354
+	ldr r1, _0234E374 ; =MemFont
 	ldr r2, [r1]
 	add r1, r2, #0x610
 	cmp r0, r1
@@ -610,5 +610,5 @@ Dwci_FntlRenewBg: ; 0x0234E354
 	strneb r0, [r2, #0x67d]
 	bx lr
 	.align 2, 0
-_0234E374: .word ov02_0235AB84
-	arm_func_end Dwci_FntlRenewBg
+_0234E374: .word MemFont
+	arm_func_end DWCi_FNTlRenewBg

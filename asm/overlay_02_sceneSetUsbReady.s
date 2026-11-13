@@ -261,7 +261,7 @@ _023460D0:
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_FntlDeleteBgLcd
+	bl DWCi_FNTlDeleteBgLcd
 	ldr r0, _02346148 ; =ov02_0235AB2C
 	ldrb r0, [r0]
 	cmp r0, #0

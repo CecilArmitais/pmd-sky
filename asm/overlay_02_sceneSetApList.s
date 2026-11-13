@@ -40,7 +40,7 @@ _0233CF2C:
 	bl getCharName
 	mov r0, #0
 	mov r1, r0
-	bl Dwci_FntlFormBgEx
+	bl DWCi_FNTlFormBgEx
 	ldr r2, _0233CFB8 ; =ov02_0235AAD8
 	ldr r1, _0233CFBC ; =SceneSetApList_TaskVBlank
 	ldr r3, [r2, #4]
@@ -106,8 +106,8 @@ _0233D00C:
 	str r0, [r2, #4]
 	ldr r0, [r1, #4]
 	ldr r0, [r0, #4]
-	bl Dwci_ScreenlInit
-	bl Dwci_ScreenlRenew
+	bl DWCi_SCREENlInit
+	bl DWCi_SCREENlRenew
 	add r0, sp, #0
 	bl DWCi_Char
 	mov r1, #0
@@ -888,11 +888,11 @@ _0233DADC:
 	ldr r0, _0233DC40 ; =ov02_0235AAD8
 	ldr r0, [r0, #4]
 	ldr r0, [r0, #0xc]
-	bl Dwci_FntlDeleteBg
+	bl DWCi_FNTlDeleteBg
 	bl DWCi_SBlEnd
 	bl DWCi_FOCUSlDelete
 	bl DWCi_COMMENTlDelete
-	bl Dwci_ScreenlEnd
+	bl DWCi_SCREENlEnd
 	ldr r0, _0233DC40 ; =ov02_0235AAD8
 	ldr r0, [r0, #4]
 	ldr r0, [r0, #4]
@@ -998,7 +998,7 @@ drawApInfo: ; 0x0233DC5C
 	mov r1, #0
 	ldrb r4, [r0, #0x51]
 	ldr r0, [r0, #0xc]
-	bl Dwci_FntlClear
+	bl DWCi_FNTlClear
 	cmp r4, #5
 	movgt r4, #5
 	mov r5, r7
@@ -1029,7 +1029,7 @@ _0233DCE8:
 	ldr r0, _0233DD00 ; =ov02_0235AAD8
 	ldr r0, [r0, #4]
 	ldr r0, [r0, #0xc]
-	bl Dwci_FntlRenewBg
+	bl DWCi_FNTlRenewBg
 	bl SceneSetApList_SetOffset
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
@@ -1095,7 +1095,7 @@ _0233DDB4:
 	ldr r0, [r0, #4]
 	mov r3, #2
 	ldr r0, [r0, #0xc]
-	bl Dwci_FntlDrawStringEx
+	bl DWCi_FNTlDrawStringEx
 	cmp r4, #0x10
 	addle sp, sp, #0x30
 	ldmleia sp!, {r3, r4, r5, r6, r7, pc}
@@ -1132,7 +1132,7 @@ _0233DE40:
 	ldr r0, [r0, #4]
 	mov r3, #2
 	ldr r0, [r0, #0xc]
-	bl Dwci_FntlDrawStringEx
+	bl DWCi_FNTlDrawStringEx
 	add sp, sp, #0x30
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
@@ -1564,7 +1564,7 @@ SceneSetApList_DispPushButton: ; 0x0233E404
 	ldr r0, [r0, #8]
 	mov r2, r1
 	strb r1, [sp]
-	bl Dwci_ScreenlCopyPalette
+	bl DWCi_SCREENlCopyPalette
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233E42C: .word ov02_023529A8

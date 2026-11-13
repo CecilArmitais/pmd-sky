@@ -266,7 +266,7 @@ _02346494:
 	bl DWCi_USBAPlEnd
 	bl DWCi_ANIMElEnd
 	mov r0, #0
-	bl Dwci_FntlDeleteBgLcd
+	bl DWCi_FNTlDeleteBgLcd
 	ldr r0, _02346544 ; =ov02_0235AB30
 	ldrb r0, [r0]
 	add r0, r0, #0xfe

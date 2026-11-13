@@ -140,7 +140,7 @@ SceneOptMovComm_EndScene1: ; 0x0233B178
 	bl DWCi_ICONlEnd
 	bl DWCi_ANIMElEnd
 	mov r0, #0
-	bl Dwci_FntlDeleteBgLcd
+	bl DWCi_FNTlDeleteBgLcd
 	mov r0, #0
 	mov r1, #0x15
 	bl DWCi_GXlInvisible

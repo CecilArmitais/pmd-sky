@@ -426,7 +426,7 @@ SceneMenu_DispPushButton: ; 0x02339E04
 	ldrb r1, [ip, r1]
 	ldr r0, [r0, #4]
 	mov r2, r1
-	bl Dwci_ScreenlCopyPalette
+	bl DWCi_SCREENlCopyPalette
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02339E3C: .word ov02_02352908

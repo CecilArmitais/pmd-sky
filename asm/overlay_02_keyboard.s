@@ -136,7 +136,7 @@ _023356B4:
 	mov r1, #0x1c
 	mov r2, #2
 	mov r3, r0
-	bl Dwci_FntlFormEx
+	bl DWCi_FNTlFormEx
 	ldr r1, [r4]
 	mov r2, sb, lsl #2
 	add r1, r1, sl, lsl #4
@@ -162,7 +162,7 @@ _023356F8:
 	ldrh r2, [sp, #0x1e]
 	ldrh r3, [sp, #0x20]
 	ldr r0, [r0, r5]
-	bl Dwci_FntlDrawRect
+	bl DWCi_FNTlDrawRect
 	ldrh r0, [sp, #0x1c]
 	add r8, r8, #1
 	cmp r8, #0xc
@@ -536,7 +536,7 @@ _02335BF8:
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl Dwci_Coord2Rect
+	bl DWCi_Coord2Rect
 	mov r0, r5
 	bl Dwci_TPlCheckTrigger
 	cmp r0, #0
@@ -571,7 +571,7 @@ _02335C78:
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl Dwci_Coord2Rect
+	bl DWCi_Coord2Rect
 	mov r0, r5
 	bl Dwci_TPlCheckTrigger
 	cmp r0, #0
@@ -620,7 +620,7 @@ _02335D28:
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl Dwci_Coord2Rect
+	bl DWCi_Coord2Rect
 	mov r0, r4
 	bl Dwci_TPlCheckTrigger
 	cmp r0, #0
@@ -673,7 +673,7 @@ _02335DE0:
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl Dwci_Coord2Rect
+	bl DWCi_Coord2Rect
 	mov r0, r5
 	bl Dwci_TPlCheckRelease
 	cmp r0, #0
@@ -716,7 +716,7 @@ _02335E80:
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl Dwci_Coord2Rect
+	bl DWCi_Coord2Rect
 	mov r0, r5
 	bl Dwci_TPlCheckRelease
 	cmp r0, #0
@@ -760,7 +760,7 @@ _02335F24:
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl Dwci_Coord2Rect
+	bl DWCi_Coord2Rect
 	mov r0, r5
 	bl Dwci_TPlCheckRelease
 	cmp r0, #0
@@ -789,7 +789,7 @@ _02335F84:
 	ldr r0, _0233607C ; =Keyboard_C_SKEY
 	ldr r1, _02336080 ; =Keyboard_S_SKEY
 	add r2, sp, #0
-	bl Dwci_Coord2Rect
+	bl DWCi_Coord2Rect
 	add r0, sp, #0
 	bl Dwci_TPlCheckRelease
 	cmp r0, #0
@@ -813,7 +813,7 @@ _02335FF0:
 	ldr r0, _02336084 ; =ov02_02352564
 	ldr r1, _02336088 ; =ov02_02352574
 	add r2, sp, #0
-	bl Dwci_Coord2Rect
+	bl DWCi_Coord2Rect
 	add r0, sp, #0
 	bl Dwci_TPlCheckRelease
 	cmp r0, #0
@@ -902,7 +902,7 @@ _02336114:
 	mov r0, r7
 	mov r1, r5
 	mov r2, r4
-	bl Dwci_Coord2Rect
+	bl DWCi_Coord2Rect
 	mov r0, r4
 	bl Dwci_TPlCheck
 	cmp r0, #0
@@ -929,7 +929,7 @@ _02336178:
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl Dwci_Coord2Rect
+	bl DWCi_Coord2Rect
 	mov r0, r5
 	bl Dwci_TPlCheck
 	cmp r0, #0
@@ -989,7 +989,7 @@ _0233625C:
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl Dwci_Coord2Rect
+	bl DWCi_Coord2Rect
 	mov r0, r4
 	bl Dwci_TPlCheck
 	cmp r0, #0
@@ -1309,7 +1309,7 @@ _02336690:
 	ldr r3, [r2, #0x104]
 	ldr r0, [r0, sl, lsl #2]
 	mov r2, sb
-	bl Dwci_FntlDisp
+	bl DWCi_FNTlDisp
 _023366D0:
 	add r0, sl, #3
 	mov r1, #4
@@ -2066,7 +2066,7 @@ _023370C4:
 	ldr r0, [r7]
 	add r0, r0, r5, lsl #4
 	ldr r0, [r0, r6, lsl #2]
-	bl Dwci_FntlDelete
+	bl DWCi_FNTlDelete
 	cmp r5, #0
 	bne _023370EC
 	ldr r0, [r7]

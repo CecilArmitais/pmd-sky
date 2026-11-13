@@ -11,7 +11,7 @@ DWCi_SceneOptMovUser: ; 0x0233BF6C
 	mov r5, r0
 	mov r0, #0
 	mov r1, r0
-	bl Dwci_FntlFormBgEx
+	bl DWCi_FNTlFormBgEx
 	ldr r1, _0233C030 ; =ov02_0235AAC4
 	mov r2, #0
 	strb r2, [r1, #1]
@@ -39,9 +39,9 @@ DWCi_SceneOptMovUser: ; 0x0233BF6C
 	mov r1, #8
 	mov r2, #0x35
 	mov r3, #0xf0
-	bl Dwci_FntlDrawRect
+	bl DWCi_FNTlDrawRect
 	mov r0, r4
-	bl Dwci_FntlRenewBg
+	bl DWCi_FNTlRenewBg
 	ldr r0, _0233C034 ; =SceneOptMovUser_CbMov
 	bl DWCi_MOVlChangeCallback
 	mov r1, #4
@@ -264,7 +264,7 @@ _0233C288:
 	ldmeqia sp!, {r3, pc}
 _0233C294:
 	mov r0, #0
-	bl Dwci_FntlDeleteBgLcd
+	bl DWCi_FNTlDeleteBgLcd
 	mov r0, #0
 	mov r1, #0x15
 	bl DWCi_GXlInvisible

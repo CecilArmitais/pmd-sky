@@ -961,7 +961,7 @@ SceneSetSelectAp_DispPush: ; 0x02344A20
 	ldr r0, [r0, #4]
 	ldr r0, [r0]
 	mov r2, r1
-	bl Dwci_ScreenlCopyPalette
+	bl DWCi_SCREENlCopyPalette
 	ldr r0, _02344AEC ; =ov02_0235AB0C
 	ldrb r0, [r0]
 	cmp r0, #3

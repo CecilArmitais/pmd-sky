@@ -243,9 +243,9 @@ Main_InitGraph: ; 0x02338AA0
 	ldrh r0, [r1]
 	bic r0, r0, #0x8000
 	strh r0, [r1]
-	bl Dwci_FntlInit
+	bl DWCi_FNTlInit
 	bl DWCi_OBJlInit
-	bl Dwci_OvrlInit
+	bl DWCi_OVRlInit
 	bl DWCi_CELLlInit
 	bl GX_DispOn
 	ldr r2, _02338D0C ; =0x04001000
@@ -277,7 +277,7 @@ Main_ProcEnd: ; 0x02338D18
 	bl DWCi_SNDlEnd
 	bl DWCi_CELLlEnd
 	bl DWCi_OBJlEnd
-	bl Dwci_FntlEnd
+	bl DWCi_FNTlEnd
 	bl DWCi_EFFlEnd
 	bl DWCi_ARClEnd
 	bl Dwci_TsklEnd

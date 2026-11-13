@@ -185,7 +185,7 @@ SceneOptMovConfirm_EndScene2: ; 0x0233B680
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_FntlDeleteBgLcd
+	bl DWCi_FNTlDeleteBgLcd
 	mov r0, #0
 	mov r1, #0x15
 	bl DWCi_GXlInvisible

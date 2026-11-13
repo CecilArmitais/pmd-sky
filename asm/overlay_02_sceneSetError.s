@@ -213,7 +213,7 @@ _0233FF88:
 	ldr r1, _0234008C ; =FONT_TBL
 	mov r0, #0
 	ldrb r1, [r1, r2]
-	bl Dwci_FntlFormBgEx
+	bl DWCi_FNTlFormBgEx
 	ldr r1, _02340090 ; =DWCiMsgCmn
 	mov r5, r0
 	ldr r0, [r1]
@@ -248,7 +248,7 @@ _0233FF88:
 	mov r2, r7
 	mov r0, r5
 	mov r3, #2
-	bl Dwci_FntlDrawStringEx
+	bl DWCi_FNTlDrawStringEx
 	cmp r6, #0
 	beq _02340064
 	bl DWCi_CMNlFontFlag
@@ -262,10 +262,10 @@ _0233FF88:
 	mov r2, #0x3c
 	mov r3, #0xe6
 	str r4, [sp, #0xc]
-	bl Dwci_FntlDrawRect
+	bl DWCi_FNTlDrawRect
 _02340064:
 	mov r0, r5
-	bl Dwci_FntlRenewBg
+	bl DWCi_FNTlRenewBg
 	add sp, sp, #0x2c
 	ldmia sp!, {r4, r5, r6, r7, pc}
 	.align 2, 0
@@ -429,7 +429,7 @@ SceneSetError_EndScene2: ; 0x02340208
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_FntlDeleteBgLcd
+	bl DWCi_FNTlDeleteBgLcd
 	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0

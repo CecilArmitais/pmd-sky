@@ -577,7 +577,7 @@ SceneSetSelectWay_DispPush: ; 0x02345250
 	ldrb r1, [r4, r1]
 	ldr r0, [r0, #4]
 	mov r2, r1
-	bl Dwci_ScreenlCopyPalette
+	bl DWCi_SCREENlCopyPalette
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
 	.align 2, 0

@@ -132,7 +132,7 @@ SceneSetAossComplete_EndScene1: ; 0x0233CE48
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_FntlDeleteBgLcd
+	bl DWCi_FNTlDeleteBgLcd
 	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0

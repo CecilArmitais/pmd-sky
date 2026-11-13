@@ -262,7 +262,7 @@ _02343768:
 	ldmeqia sp!, {r3, pc}
 	bl DWCi_ANIMElEnd
 	mov r0, #0
-	bl Dwci_FntlDeleteBgLcd
+	bl DWCi_FNTlDeleteBgLcd
 	ldr r0, _023437F0 ; =ov02_0235AB04
 	ldrb r0, [r0]
 	cmp r0, #0

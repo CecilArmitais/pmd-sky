@@ -72,7 +72,7 @@ _0233F098:
 	bl DWCi_CMNlStep
 	mov r0, #0
 	mov r1, r0
-	bl Dwci_FntlFormBgEx
+	bl DWCi_FNTlFormBgEx
 	ldr r2, _0233F130 ; =MemSsea
 	mov r1, #0x3f
 	ldr r2, [r2]
@@ -590,7 +590,7 @@ SceneSetEditAddress_EndScene3: ; 0x0233F788
 	ldr r0, [r0, #4]
 	bl DWCi_OBJlDelete
 	mov r0, #0
-	bl Dwci_FntlDeleteBgLcd
+	bl DWCi_FNTlDeleteBgLcd
 	ldr r0, _0233F81C ; =ov02_023539D0
 	ldr r1, _0233F820 ; =GX_LoadOBJPltt
 	bl DWCi_CMNlLoadResource
@@ -644,7 +644,7 @@ SceneSetEditAddress_DrawAddress: ; 0x0233F82C
 	strh r4, [sp, #0x16]
 	strh r3, [sp, #0x18]
 	strh r2, [sp, #0x1a]
-	bl Dwci_FntlClear
+	bl DWCi_FNTlClear
 	mov r4, #0
 	ldr r5, _0233F8EC ; =SceneSetEditAddress_X_IPT
 	ldr r6, _0233F8E4 ; =MemSsea
@@ -666,14 +666,14 @@ _0233F888:
 	ldrh r3, [sp, #0x18]
 	ldr r0, [ip]
 	strh r1, [sp, #0x14]
-	bl Dwci_FntlDrawRect
+	bl DWCi_FNTlDrawRect
 	add r4, r4, #1
 	cmp r4, #0xc
 	blt _0233F888
 	ldr r0, _0233F8E4 ; =MemSsea
 	ldr r0, [r0]
 	ldr r0, [r0]
-	bl Dwci_FntlRenewBg
+	bl DWCi_FNTlRenewBg
 	add sp, sp, #0x1c
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, pc}
 	.align 2, 0

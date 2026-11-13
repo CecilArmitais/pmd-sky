@@ -59,7 +59,7 @@ _0234034C:
 	bl DWCi_SBlInit
 	mov r0, #0
 	mov r1, #1
-	bl Dwci_FntlFormBgEx
+	bl DWCi_FNTlFormBgEx
 	ldr r6, _023404B0 ; =ov02_0235AAEC
 	mov r5, #0
 	ldr r1, [r6, #8]
@@ -216,8 +216,8 @@ _02340544:
 	str r0, [r2, #8]
 	ldr r0, [r1, #8]
 	ldr r0, [r0, #8]
-	bl Dwci_ScreenlInit
-	bl Dwci_ScreenlRenew
+	bl DWCi_SCREENlInit
+	bl DWCi_SCREENlRenew
 	add r0, sp, #0x16
 	bl DWCi_Char
 	mov r1, #0
@@ -981,7 +981,7 @@ _02340FF4:
 _02341028:
 	bl DWCi_SBlEnd
 	mov r0, #0
-	bl Dwci_FntlDeleteBgLcd
+	bl DWCi_FNTlDeleteBgLcd
 	bl DWCi_FOCUSlDelete
 	ldr r0, _02341268 ; =ov02_0235AAEC
 	ldr r0, [r0, #8]
@@ -990,7 +990,7 @@ _02341028:
 	beq _02341050
 	bl DWCi_COMMENTlDelete
 _02341050:
-	bl Dwci_ScreenlEnd
+	bl DWCi_SCREENlEnd
 	ldr r0, _02341268 ; =ov02_0235AAEC
 	ldr r0, [r0, #8]
 	ldr r0, [r0, #8]
@@ -1161,7 +1161,7 @@ drawWindow: ; 0x02341294
 	ldr r0, [r1, #8]
 	mov r1, #0
 	ldr r0, [r0, #0x14]
-	bl Dwci_FntlClear
+	bl DWCi_FNTlClear
 	mov r5, r4
 	mov r6, #0
 _023412C8:
@@ -1182,7 +1182,7 @@ _023412C8:
 	add r0, r2, r0, lsl #1
 	mov r2, #0x1e
 	mov r3, #0x13
-	bl Dwci_ScreenlCopy
+	bl DWCi_SCREENlCopy
 	mov r5, #0
 _02341314:
 	mov r0, r4
@@ -1192,11 +1192,11 @@ _02341314:
 	cmp r5, #5
 	add r4, r4, #1
 	blt _02341314
-	bl Dwci_ScreenlRenew
+	bl DWCi_SCREENlRenew
 	ldr r0, _0234134C ; =ov02_0235AAEC
 	ldr r0, [r0, #8]
 	ldr r0, [r0, #0x14]
-	bl Dwci_FntlRenewBg
+	bl DWCi_FNTlRenewBg
 	bl SceneSetList_SetOffset
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
@@ -1593,7 +1593,7 @@ _0234184C:
 	mov r2, r5
 	mov r1, #0x48
 	mov r3, #2
-	bl Dwci_FntlDrawStringEx
+	bl DWCi_FNTlDrawStringEx
 	cmp r4, #0x10
 	addle sp, sp, #0x30
 	ldmleia sp!, {r4, r5, r6, pc}
@@ -1630,7 +1630,7 @@ _023418EC:
 	mov r1, #0x48
 	ldr r0, [r0, #0x14]
 	mov r3, #2
-	bl Dwci_FntlDrawStringEx
+	bl DWCi_FNTlDrawStringEx
 	add sp, sp, #0x30
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
@@ -1673,7 +1673,7 @@ SceneSetList_DrawAddress: ; 0x02341930
 	mov r1, #0x5f
 	ldr r0, [r0, #0x14]
 	mov r3, #2
-	bl Dwci_FntlDrawStringEx
+	bl DWCi_FNTlDrawStringEx
 	add sp, sp, #0x3c
 	ldmia sp!, {r3, r4, pc}
 	.align 2, 0
@@ -2524,7 +2524,7 @@ SceneSetList_DispPushButton: ; 0x0234254C
 	ldr r1, _02342578 ; =SceneSetList_PALETTE_NUM
 	ldrb r2, [r0]
 	ldr r0, [r0, #8]
-	ldr ip, _0234257C ; =Dwci_ScreenlCopyPalette
+	ldr ip, _0234257C ; =DWCi_SCREENlCopyPalette
 	sub r2, r2, #0xb
 	ldrb r1, [r1, r2]
 	ldr r0, [r0, #0x10]
@@ -2533,7 +2533,7 @@ SceneSetList_DispPushButton: ; 0x0234254C
 	.align 2, 0
 _02342574: .word ov02_0235AAEC
 _02342578: .word SceneSetList_PALETTE_NUM
-_0234257C: .word Dwci_ScreenlCopyPalette
+_0234257C: .word DWCi_SCREENlCopyPalette
 	arm_func_end SceneSetList_DispPushButton
 
 	arm_func_start taskPushCount
@@ -2679,7 +2679,7 @@ SceneSetList_ProcError: ; 0x02342738
 	ldr r0, _02342770 ; =ov02_0235AAEC
 	ldr r0, [r0, #8]
 	ldr r0, [r0, #0xc]
-	bl Dwci_ScreenlSetPalette
+	bl DWCi_SCREENlSetPalette
 	ldr r0, _02342774 ; =SceneSetList_ProcError1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}

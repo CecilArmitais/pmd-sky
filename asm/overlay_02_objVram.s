@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_OvrlInit
-Dwci_OvrlInit: ; 0x0234F324
+	arm_func_start DWCi_OVRlInit
+DWCi_OVRlInit: ; 0x0234F324
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov r0, #0x340
 	mov r1, #4
@@ -55,10 +55,10 @@ _0234F354:
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
 	.align 2, 0
 _0234F3E0: .word ov02_0235ABB0
-	arm_func_end Dwci_OvrlInit
+	arm_func_end DWCi_OVRlInit
 
-	arm_func_start Dwci_OvrlAlloc
-Dwci_OvrlAlloc: ; 0x0234F3E4
+	arm_func_start DWCi_OVRlAlloc
+DWCi_OVRlAlloc: ; 0x0234F3E4
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov r5, r0
 	mov r0, #0x1a0
@@ -162,10 +162,10 @@ _0234F540:
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
 	.align 2, 0
 _0234F558: .word ov02_0235ABB0
-	arm_func_end Dwci_OvrlAlloc
+	arm_func_end DWCi_OVRlAlloc
 
-	arm_func_start Dwci_OvrlFree
-Dwci_OvrlFree: ; 0x0234F55C
+	arm_func_start DWCi_OVRlFree
+DWCi_OVRlFree: ; 0x0234F55C
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, #0
@@ -183,4 +183,4 @@ Dwci_OvrlFree: ; 0x0234F55C
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0234F598: .word ov02_0235ABB0
-	arm_func_end Dwci_OvrlFree
+	arm_func_end DWCi_OVRlFree

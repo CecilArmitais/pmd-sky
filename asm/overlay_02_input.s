@@ -179,7 +179,7 @@ _0234EA6C:
 	ldr r2, [r1, #4]
 	ldrh r1, [sp, #2]
 	add r2, r2, #0x28
-	bl Dwci_InputCoord
+	bl DWCi_InputCoord
 	b _0234EAC8
 _0234EAB0:
 	mov r1, r8

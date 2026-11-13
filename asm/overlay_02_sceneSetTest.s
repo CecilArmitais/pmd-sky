@@ -265,7 +265,7 @@ _023455B0:
 	bl MI_CpuCopy8
 	bl DWCi_ANIMElEnd
 	mov r0, #0
-	bl Dwci_FntlDeleteBgLcd
+	bl DWCi_FNTlDeleteBgLcd
 	mov r0, #0
 	mov r1, #0x15
 	bl DWCi_GXlInvisible

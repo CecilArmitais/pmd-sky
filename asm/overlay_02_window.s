@@ -110,7 +110,7 @@ _02349514:
 	mov r2, #0xc
 	mov r3, #1
 	str r0, [sp, #4]
-	bl Dwci_FntlFormEx
+	bl DWCi_FNTlFormEx
 	ldr r1, _02349698 ; =MemWin
 	ldr r1, [r1]
 	str r0, [r1, #0x10]
@@ -138,7 +138,7 @@ _02349514:
 	ldrh r3, [r3, r5]
 	ldr r0, [r0, #0x10]
 	mov r2, r1
-	bl Dwci_FntlDrawRect
+	bl DWCi_FNTlDrawRect
 	ldr r0, _02349698 ; =MemWin
 	mov r2, #0
 	ldr r3, [r0]
@@ -146,7 +146,7 @@ _02349514:
 	str r2, [sp]
 	ldr r0, [r3, #0x10]
 	ldr r3, [r3, #4]
-	bl Dwci_FntlDisp
+	bl DWCi_FNTlDisp
 	mov r0, #0
 	mov r1, r0
 	mov r2, #0x1f
@@ -371,7 +371,7 @@ _023498A0:
 	mov r2, r5
 	add r0, r3, r0, lsl #2
 	add r1, r6, r1, lsl #2
-	bl Dwci_Coord2Rect
+	bl DWCi_Coord2Rect
 	mov r0, r5
 	bl Dwci_TPlCheckTrigger
 	cmp r0, #0
@@ -577,7 +577,7 @@ _02349B78:
 	movgt r3, #0xc0
 	add r2, r0, r2
 	str r4, [sp]
-	bl Dwci_InputRect
+	bl DWCi_InputRect
 	mov r0, #0
 	mov r2, r4
 	mov r1, r0
@@ -818,7 +818,7 @@ _02349EB8:
 	blt _02349EA4
 _02349ED0:
 	ldr r0, [r1, #0x10]
-	bl Dwci_FntlDelete
+	bl DWCi_FNTlDelete
 	mov r1, r6
 	mov r0, #1
 	bl Dwci_TsklDelete

@@ -64,7 +64,7 @@ drawInfo: ; 0x0233A508
 	sub sp, sp, #0x7c
 	mov r0, #0
 	mov r1, r0
-	bl Dwci_FntlFormBgEx
+	bl DWCi_FNTlFormBgEx
 	mov fp, r0
 	add r0, sp, #0x14
 	bl OS_GetMacAddress
@@ -99,7 +99,7 @@ drawInfo: ; 0x0233A508
 	mov r1, #8
 	mov r2, #0x40
 	mov r3, #0xf0
-	bl Dwci_FntlDrawRect
+	bl DWCi_FNTlDrawRect
 	add r0, sp, #0x68
 	bl DWCi_BM_GetWiFiInfo
 	ldr sl, [sp, #0x6c]
@@ -183,9 +183,9 @@ _0233A6B8:
 	mov r2, #0x78
 	mov r3, #0xf0
 	str r4, [sp, #0xc]
-	bl Dwci_FntlDrawRect
+	bl DWCi_FNTlDrawRect
 	mov r0, fp
-	bl Dwci_FntlRenewBg
+	bl DWCi_FNTlRenewBg
 	add sp, sp, #0x7c
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
@@ -350,7 +350,7 @@ SceneOptInfo_EndScene2: ; 0x0233A894
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_FntlDeleteBgLcd
+	bl DWCi_FNTlDeleteBgLcd
 	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0

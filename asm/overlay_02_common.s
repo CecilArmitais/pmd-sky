@@ -103,7 +103,7 @@ DWCi_CMNlMsgDraw: ; 0x02334E70
 	mov r4, r0
 	mov r0, #0
 	mov r1, r0
-	bl Dwci_FntlFormBgEx
+	bl DWCi_FNTlFormBgEx
 	ldr r1, _02334EE0 ; =DWCiMsgCmn
 	mov r5, r0
 	ldr r0, [r1]
@@ -121,9 +121,9 @@ DWCi_CMNlMsgDraw: ; 0x02334E70
 	mov r1, #0xd
 	mov r2, #0x28
 	mov r3, #0xe6
-	bl Dwci_FntlDrawRect
+	bl DWCi_FNTlDrawRect
 	mov r0, r5
-	bl Dwci_FntlRenewBg
+	bl DWCi_FNTlRenewBg
 	add sp, sp, #0x10
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
@@ -138,7 +138,7 @@ DWCi_CMNlMsgNameDraw: ; 0x02334EE4
 	mov r0, #0
 	mov r6, r1
 	mov r1, r0
-	bl Dwci_FntlFormBgEx
+	bl DWCi_FNTlFormBgEx
 	ldr r1, _02334F90 ; =DWCiMsgCmn
 	mov r4, r0
 	ldr r0, [r1]
@@ -156,7 +156,7 @@ DWCi_CMNlMsgNameDraw: ; 0x02334EE4
 	mov r2, #0x3c
 	mov r3, #0xe6
 	str r6, [sp, #0xc]
-	bl Dwci_FntlDrawRect
+	bl DWCi_FNTlDrawRect
 	bl Dwci_Language__0233961C
 	mov r6, r0
 	bl Dwci_Language__0233961C
@@ -170,9 +170,9 @@ DWCi_CMNlMsgNameDraw: ; 0x02334EE4
 	ldrh r1, [r1, ip]
 	mov r0, r4
 	mov r3, #2
-	bl Dwci_FntlDraw
+	bl DWCi_FNTlDraw
 	mov r0, r4
-	bl Dwci_FntlRenewBg
+	bl DWCi_FNTlRenewBg
 	add sp, sp, #0x10
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0

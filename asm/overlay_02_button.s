@@ -292,7 +292,7 @@ _02334928:
 	add r0, r4, r0, lsl #1
 	ldrb r0, [r7, r0]
 	add r0, r5, r0, lsl #2
-	bl Dwci_Coord2Rect
+	bl DWCi_Coord2Rect
 	mov r0, sb
 	bl Dwci_TPlCheckTrigger
 	cmp r0, #0

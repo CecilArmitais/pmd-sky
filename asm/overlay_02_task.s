@@ -1562,11 +1562,11 @@ ARCHIVE_NAME:
 	.global ov02_02352F1C
 ov02_02352F1C:
 	.byte 0x00, 0xF0, 0x00, 0x10, 0x11, 0x10, 0x01, 0x00, 0xF0, 0x00, 0x10, 0x00
-	.global ov02_02352F28
-ov02_02352F28:
+	.global START_CHR
+START_CHR:
 	.byte 0x00, 0x00, 0x80, 0x01
-	.global ov02_02352F2C
-ov02_02352F2C:
+	.global Font_S_CANV
+Font_S_CANV:
 	.byte 0x20, 0x00
 	.global ov02_02352F2E
 ov02_02352F2E:
@@ -2545,12 +2545,12 @@ ov02_02354458:
 	.global ov02_02354460
 ov02_02354460:
 	.byte 0x2E, 0x6C, 0x00, 0x00
-	.global ov02_02354464
-ov02_02354464:
+	.global KONT_FILE
+KONT_FILE:
 	.word ov02_02354484
 	.word ov02_02354474
-	.global ov02_0235446C
-ov02_0235446C:
+	.global FONT_FILE
+FONT_FILE:
 	.word ov02_02354494
 	.word ov02_02354474
 	.global ov02_02354474

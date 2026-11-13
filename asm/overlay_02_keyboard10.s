@@ -132,7 +132,7 @@ _02337354:
 	mov r1, #0xc
 	mov r2, #4
 	str r0, [sp, #4]
-	bl Dwci_FntlFormEx
+	bl DWCi_FNTlFormEx
 	ldr fp, _023374A8 ; =MemKb10
 	mov sb, #0
 	ldr r1, [fp]
@@ -156,7 +156,7 @@ _0233739C:
 	ldrh r2, [sp, #0x1e]
 	ldrh r3, [sp, #0x20]
 	ldr r0, [r0, sl, lsl #2]
-	bl Dwci_FntlDrawRect
+	bl DWCi_FNTlDrawRect
 	ldrh r0, [sp, #0x1c]
 	add sb, sb, #1
 	cmp sb, #3
@@ -512,7 +512,7 @@ _02337838:
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl Dwci_Coord2Rect
+	bl DWCi_Coord2Rect
 	mov r0, r5
 	bl Dwci_TPlCheckTrigger
 	cmp r0, #0
@@ -547,7 +547,7 @@ _023378B8:
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl Dwci_Coord2Rect
+	bl DWCi_Coord2Rect
 	mov r0, r5
 	bl Dwci_TPlCheckTrigger
 	cmp r0, #0
@@ -594,7 +594,7 @@ _02337960:
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl Dwci_Coord2Rect
+	bl DWCi_Coord2Rect
 	mov r0, r4
 	bl Dwci_TPlCheckTrigger
 	cmp r0, #0
@@ -646,7 +646,7 @@ _02337A14:
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl Dwci_Coord2Rect
+	bl DWCi_Coord2Rect
 	mov r0, r5
 	bl Dwci_TPlCheckRelease
 	cmp r0, #0
@@ -678,7 +678,7 @@ _02337A8C:
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl Dwci_Coord2Rect
+	bl DWCi_Coord2Rect
 	mov r0, r5
 	bl Dwci_TPlCheckRelease
 	cmp r0, #0
@@ -711,7 +711,7 @@ _02337B08:
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl Dwci_Coord2Rect
+	bl DWCi_Coord2Rect
 	mov r0, r5
 	bl Dwci_TPlCheckRelease
 	cmp r0, #0
@@ -768,7 +768,7 @@ _02337BD0:
 	mov r0, r7
 	mov r1, r5
 	mov r2, r4
-	bl Dwci_Coord2Rect
+	bl DWCi_Coord2Rect
 	mov r0, r4
 	bl Dwci_TPlCheck
 	cmp r0, #0
@@ -794,7 +794,7 @@ _02337C30:
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl Dwci_Coord2Rect
+	bl DWCi_Coord2Rect
 	mov r0, r4
 	bl Dwci_TPlCheck
 	cmp r0, #0
@@ -851,7 +851,7 @@ _02337D08:
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl Dwci_Coord2Rect
+	bl DWCi_Coord2Rect
 	mov r0, r4
 	bl Dwci_TPlCheck
 	cmp r0, #0
@@ -1120,7 +1120,7 @@ _02338094:
 	ldr r0, [r3, sl, lsl #2]
 	ldr r3, [r2, #0x48]
 	mov r2, sb
-	bl Dwci_FntlDisp
+	bl DWCi_FNTlDisp
 _023380CC:
 	add r3, sp, #9
 	ldrb r0, [r3, sl]
@@ -1527,7 +1527,7 @@ _02338630:
 	bl DWCi_CELLlDelete
 	ldr r0, [r4]
 	ldr r0, [r0, r5, lsl #2]
-	bl Dwci_FntlDelete
+	bl DWCi_FNTlDelete
 	add r5, r5, #1
 	cmp r5, #4
 	blt _02338630

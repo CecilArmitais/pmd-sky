@@ -290,8 +290,8 @@ ov02_0235AB2C:
 	.global ov02_0235AB30
 ov02_0235AB30:
 	.space 0x4
-	.global ov02_0235AB34
-ov02_0235AB34:
+	.global MemScr
+MemScr:
 	.space 0xC
 	.global MemSb
 MemSb:
@@ -338,8 +338,8 @@ CellInfo_File:
 	.global MemEffect
 MemEffect:
 	.space 0x4
-	.global ov02_0235AB84
-ov02_0235AB84:
+	.global MemFont
+MemFont:
 	.space 0x4
 	.global Heap_Heap
 Heap_Heap:

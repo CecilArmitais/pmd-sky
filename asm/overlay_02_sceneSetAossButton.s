@@ -335,7 +335,7 @@ _0233CB6C:
 	bl Dwci_AosslEnd
 	bl DWCi_ANIMElEnd
 	mov r0, #0
-	bl Dwci_FntlDeleteBgLcd
+	bl DWCi_FNTlDeleteBgLcd
 	ldr r0, _0233CC08 ; =ov02_0235AACC
 	ldrb r0, [r0]
 	cmp r0, #0

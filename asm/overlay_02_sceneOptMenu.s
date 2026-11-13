@@ -534,7 +534,7 @@ SceneOptMenu_DispPush: ; 0x0233AFF0
 	ldr r0, _0233B010 ; =ov02_0235AAA8
 	ldr r1, _0233B014 ; =SceneOptMenu_PALETTE_NUM
 	ldrb r2, [r0]
-	ldr ip, _0233B018 ; =Dwci_ScreenlCopyPalette
+	ldr ip, _0233B018 ; =DWCi_SCREENlCopyPalette
 	ldr r0, [r0, #4]
 	ldrb r1, [r1, r2]
 	mov r2, r1
@@ -542,5 +542,5 @@ SceneOptMenu_DispPush: ; 0x0233AFF0
 	.align 2, 0
 _0233B010: .word ov02_0235AAA8
 _0233B014: .word SceneOptMenu_PALETTE_NUM
-_0233B018: .word Dwci_ScreenlCopyPalette
+_0233B018: .word DWCi_SCREENlCopyPalette
 	arm_func_end SceneOptMenu_DispPush

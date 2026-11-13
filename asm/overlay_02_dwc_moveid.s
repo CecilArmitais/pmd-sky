@@ -10,7 +10,7 @@ Dwci_MovInit: ; 0x0234BD34
 	mov r4, r1
 	str r0, [r2]
 	add r0, r0, #0xb00
-	bl Dwci_Mov_Mbp_MemInit
+	bl DWCi_MOV_MBP_MemInit
 	ldr r1, _0234BE20 ; =ov02_0235AB6C
 	mov r3, #0
 	ldr r0, [r1]
@@ -203,7 +203,7 @@ Dwci_MovStartDownloadandBootChild: ; 0x0234BFC8
 	ldmneia sp!, {r3, pc}
 	mov r0, #6
 	strb r0, [r1, #0xa90]
-	bl Dwci_Mov_Mbp_StartDownloadAll
+	bl DWCi_MOV_MBP_StartDownloadAll
 	mov r0, #1
 	ldmia sp!, {r3, pc}
 	.align 2, 0
@@ -551,7 +551,7 @@ _0234C478: .word ov02_0235AB6C
 	arm_func_start Dwci_MovStartWaitChild
 Dwci_MovStartWaitChild: ; 0x0234C47C
 	ldr r0, _0234C498 ; =ov02_0235AB6C
-	ldr ip, _0234C49C ; =Dwci_Mov_Mbp_Init
+	ldr ip, _0234C49C ; =DWCi_MOV_MBP_Init
 	ldr r2, [r0]
 	add r0, r2, #0x600
 	ldrh r1, [r0, #0x48]
@@ -559,13 +559,13 @@ Dwci_MovStartWaitChild: ; 0x0234C47C
 	bx ip
 	.align 2, 0
 _0234C498: .word ov02_0235AB6C
-_0234C49C: .word Dwci_Mov_Mbp_Init
+_0234C49C: .word DWCi_MOV_MBP_Init
 	arm_func_end Dwci_MovStartWaitChild
 
 	arm_func_start Dwci_Mov_WaitandDownloadandBoot_Child
 Dwci_Mov_WaitandDownloadandBoot_Child: ; 0x0234C4A0
 	stmdb sp!, {r3, lr}
-	bl Dwci_Mov_Mbp_GetState
+	bl DWCi_MOV_MBP_GetState
 	cmp r0, #7
 	addls pc, pc, r0, lsl #2
 	ldmia sp!, {r3, pc}
@@ -585,11 +585,11 @@ _0234C4D4:
 	ldrh r1, [r0, #0x4a]
 	add r0, r2, #0x2b4
 	add r0, r0, #0x800
-	bl Dwci_Mov_Mbp_Start
+	bl DWCi_MOV_MBP_Start
 	ldmia sp!, {r3, pc}
 _0234C4F4:
 	mov r0, #2
-	bl Dwci_Mov_Mbp_GetChildBmp
+	bl DWCi_MOV_MBP_GetChildBmp
 	cmp r0, #0
 	beq _0234C518
 	ldr r0, _0234C654 ; =ov02_0235AB6C
@@ -599,11 +599,11 @@ _0234C4F4:
 	ldmia sp!, {r3, pc}
 _0234C518:
 	mov r0, #3
-	bl Dwci_Mov_Mbp_GetChildBmp
+	bl DWCi_MOV_MBP_GetChildBmp
 	cmp r0, #0
 	bne _0234C538
 	mov r0, #4
-	bl Dwci_Mov_Mbp_GetChildBmp
+	bl DWCi_MOV_MBP_GetChildBmp
 	cmp r0, #0
 	beq _0234C54C
 _0234C538:
@@ -619,7 +619,7 @@ _0234C54C:
 	cmp r0, #5
 	ldmneia sp!, {r3, pc}
 	mov r0, #2
-	bl Dwci_Mov_Mbp_GetChildBmp
+	bl DWCi_MOV_MBP_GetChildBmp
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _0234C654 ; =ov02_0235AB6C
@@ -628,10 +628,10 @@ _0234C54C:
 	strb r1, [r0, #0xa90]
 	ldmia sp!, {r3, pc}
 _0234C584:
-	bl Dwci_Mov_Mbp_IsBootableAll
+	bl DWCi_MOV_MBP_IsBootableAll
 	cmp r0, #0
 	beq _0234C598
-	bl Dwci_Mov_Mbp_StartRebootAll
+	bl DWCi_MOV_MBP_StartRebootAll
 	ldmia sp!, {r3, pc}
 _0234C598:
 	ldr r0, _0234C654 ; =ov02_0235AB6C
@@ -642,7 +642,7 @@ _0234C598:
 	cmp r0, #1
 	ldmhiia sp!, {r3, pc}
 	mov r0, #3
-	bl Dwci_Mov_Mbp_GetChildBmp
+	bl DWCi_MOV_MBP_GetChildBmp
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _0234C654 ; =ov02_0235AB6C
@@ -657,7 +657,7 @@ _0234C5D8:
 	strb r1, [r0, #0xa90]
 	ldmia sp!, {r3, pc}
 _0234C5EC:
-	bl Dwci_Mov_Mbp_Cancel
+	bl DWCi_MOV_MBP_Cancel
 	ldr r0, _0234C654 ; =ov02_0235AB6C
 	mov r1, #1
 	ldr r0, [r0]
@@ -875,11 +875,11 @@ _0234C8A4: .word ov02_0235AB6C
 JudgeConnectableChild: ; 0x0234C8A8
 	stmdb sp!, {r4, lr}
 	add r0, r0, #0xa
-	bl Dwci_Mov_Mbp_GetPlayerNo
+	bl DWCi_MOV_MBP_GetPlayerNo
 	movs r4, r0
 	moveq r0, #0
 	ldmeqia sp!, {r4, pc}
-	bl Dwci_Mov_Mbp_GetChildInfo
+	bl DWCi_MOV_MBP_GetChildInfo
 	ldr r1, _0234C8E0 ; =ov02_0235AB6C
 	sub r2, r4, #1
 	ldr r1, [r1]

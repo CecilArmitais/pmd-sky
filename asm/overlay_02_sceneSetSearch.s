@@ -327,7 +327,7 @@ _02343CC8:
 	beq _02343CC8
 	bl DWCi_ANIMElEnd
 	mov r0, #0
-	bl Dwci_FntlDeleteBgLcd
+	bl DWCi_FNTlDeleteBgLcd
 	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0

@@ -251,7 +251,7 @@ SceneOptMovFailure_EndScene2: ; 0x0233BEC4
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_FntlDeleteBgLcd
+	bl DWCi_FNTlDeleteBgLcd
 	ldr r0, _0233BF60 ; =ov02_0235AAC0
 	ldrb r0, [r0, #1]
 	cmp r0, #0

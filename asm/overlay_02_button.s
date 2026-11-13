@@ -30,7 +30,7 @@ _02334608:
 	ldrb r1, [sl], #1
 	mov r0, r6
 	mov r2, r5
-	bl Dwci_CeinlSetExCell
+	bl DWCi_CEINlSetExCell
 	ldr r1, [r4]
 	mov r2, fp
 	str r0, [r1, sb, lsl #2]
@@ -45,7 +45,7 @@ _02334640:
 	mov r1, #1
 	mov r2, r1
 	mov r0, #0
-	bl Dwci_CeinlSetExCell
+	bl DWCi_CEINlSetExCell
 	ldr r3, _023346A0 ; =MemBtn
 	mvn r1, #0
 	ldr r4, [r3]
@@ -312,7 +312,7 @@ _02334928:
 	mov r2, r0
 	add r1, r4, #1
 	mov r0, #0
-	bl Dwci_CeinlSet
+	bl DWCi_CEINlSet
 	ldr r0, _02334A3C ; =MemBtn
 	ldr r1, _02334A48 ; =Button_POS_TBL
 	ldr r0, [r0]
@@ -469,7 +469,7 @@ _02334B8C:
 	mov r2, r0
 	mov r1, sl
 	mov r0, fp
-	bl Dwci_CeinlSet
+	bl DWCi_CEINlSet
 	ldr r0, [r4]
 	mov r1, r5
 	ldr r0, [r0, sb, lsl #2]

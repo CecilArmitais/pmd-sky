@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneSetListSave
-Dwci_SceneSetListSave: ; 0x023427A8
+	arm_func_start DWCi_SceneSetListSave
+DWCi_SceneSetListSave: ; 0x023427A8
 	stmdb sp!, {r3, lr}
 	bl SceneSetListSave_InitGraphics
 	bl DWCi_HLlLoadSet
@@ -14,7 +14,7 @@ Dwci_SceneSetListSave: ; 0x023427A8
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023427C4: .word SceneSetListSave_ProcInit
-	arm_func_end Dwci_SceneSetListSave
+	arm_func_end DWCi_SceneSetListSave
 
 	arm_func_start SceneSetListSave_InitGraphics
 SceneSetListSave_InitGraphics: ; 0x023427C8

@@ -20,7 +20,7 @@ DWCi_ICONlInit: ; 0x02335334
 	str r0, [r2]
 	strb r4, [r0, #8]
 	mov r0, #0
-	bl Dwci_CeinlSetExObj
+	bl DWCi_CEINlSetExObj
 	ldr lr, _023353DC ; =MemIcon
 	ldr ip, _023353E4 ; =0xFE00FF00
 	ldr r2, [lr]
@@ -100,7 +100,7 @@ _02335458:
 	ldr r2, [r2]
 	add r1, r3, r1, lsl #2
 	ldrb r1, [r4, r1]
-	bl Dwci_CeinlSet
+	bl DWCi_CEINlSet
 	ldr r1, _023354CC ; =MemIcon
 	ldr r0, _023354D4 ; =0xFE00FF00
 	ldr r2, [r1]

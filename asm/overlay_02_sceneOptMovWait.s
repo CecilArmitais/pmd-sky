@@ -282,14 +282,14 @@ _0233C6A4:
 	ldmia sp!, {r3, pc}
 _0233C6C0:
 	bl Dwci_SetParam
-	ldr r0, _0233C6DC ; =Dwci_SceneOptMovUser
+	ldr r0, _0233C6DC ; =DWCi_SceneOptMovUser
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233C6D0: .word ov02_0235AAC8
 _0233C6D4: .word DWCi_SceneOptMenu
 _0233C6D8: .word DWCi_SceneOptMovFailure
-_0233C6DC: .word Dwci_SceneOptMovUser
+_0233C6DC: .word DWCi_SceneOptMovUser
 	arm_func_end SceneOptMovWait_EndScene2
 
 	arm_func_start SceneOptMovWait_CbMov

@@ -69,7 +69,7 @@ _0234034C:
 _023403B8:
 	mov r0, r8
 	mov r1, r7
-	bl Dwci_CeinlSetExObj
+	bl DWCi_CEINlSetExObj
 	ldr r1, [r6, #8]
 	add r1, r1, r5, lsl #2
 	add r5, r5, #1
@@ -85,7 +85,7 @@ _023403B8:
 _023403F4:
 	mov r0, #0
 	mov r1, #0x50
-	bl Dwci_CeinlSetExObj
+	bl DWCi_CEINlSetExObj
 	ldr r1, _023404B0 ; =ov02_0235AAEC
 	ldr r2, [r1, #8]
 	str r0, [r2, #0x34]
@@ -99,7 +99,7 @@ _023403F4:
 _02340428:
 	mov r0, #0
 	mov r1, #0x51
-	bl Dwci_CeinlSetExObj
+	bl DWCi_CEINlSetExObj
 	ldr r1, _023404B0 ; =ov02_0235AAEC
 	ldr r2, [r1, #8]
 	str r0, [r2, #0x34]
@@ -1109,7 +1109,7 @@ _023411E0:
 _02341204:
 	mov r0, r1
 	bl Dwci_SetParam
-	ldr r0, _02341284 ; =Dwci_SceneSetListSave
+	ldr r0, _02341284 ; =DWCi_SceneSetListSave
 	bl Dwci_ChangeScene
 	b _0234125C
 _02341218:
@@ -1143,7 +1143,7 @@ _02341274: .word 0x04000010
 _02341278: .word DWCi_SceneSetEdit32
 _0234127C: .word DWCi_SceneSetEditAddress
 _02341280: .word DWCi_SceneSetTest
-_02341284: .word Dwci_SceneSetListSave
+_02341284: .word DWCi_SceneSetListSave
 _02341288: .word DWCi_SceneSetSelectAp
 _0234128C: .word DWCi_SceneSetSelectWay
 _02341290: .word MemSsl
@@ -1512,7 +1512,7 @@ _0234174C:
 	cmp r1, #0
 	beq _023417B4
 	mov r0, #0
-	bl Dwci_CeinlSet
+	bl DWCi_CEINlSet
 	add r0, sp, #0
 	mov r1, r6, lsl #1
 	ldrh r2, [r0, r1]

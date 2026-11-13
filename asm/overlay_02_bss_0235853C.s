@@ -332,8 +332,8 @@ MemArchive:
 	.global MemCell
 MemCell:
 	.space 0x4
-	.global ov02_0235AB78
-ov02_0235AB78:
+	.global CellInfo_File
+CellInfo_File:
 	.space 0x8
 	.global MemEffect
 MemEffect:

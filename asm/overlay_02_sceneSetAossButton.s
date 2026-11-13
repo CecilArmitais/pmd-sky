@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneSetAossButton
-Dwci_SceneSetAossButton: ; 0x0233C75C
+	arm_func_start DWCi_SceneSetAossButton
+DWCi_SceneSetAossButton: ; 0x0233C75C
 	stmdb sp!, {r3, lr}
 	ldr r0, _0233C7B4 ; =ov02_0235AACC
 	mov r1, #0
@@ -30,7 +30,7 @@ Dwci_SceneSetAossButton: ; 0x0233C75C
 	.align 2, 0
 _0233C7B4: .word ov02_0235AACC
 _0233C7B8: .word SceneSetAossButton_ProcInit
-	arm_func_end Dwci_SceneSetAossButton
+	arm_func_end DWCi_SceneSetAossButton
 
 	arm_func_start SceneSetAossButton_InitGraphics
 SceneSetAossButton_InitGraphics: ; 0x0233C7BC
@@ -248,12 +248,12 @@ SceneSetAossButton_Button: ; 0x0233CA4C
 	mov r1, #0
 	str r1, [r0, #4]
 	bl DWCi_BTNlDisable
-	ldr r0, _0233CA94 ; =SceneSetAossButton_ProcCancel
+	ldr r0, _0233CA94 ; =procCancel
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233CA90: .word ov02_0235AACC
-_0233CA94: .word SceneSetAossButton_ProcCancel
+_0233CA94: .word procCancel
 	arm_func_end SceneSetAossButton_Button
 
 	arm_func_start SceneSetAossButton_EndScene
@@ -435,8 +435,8 @@ _0233CCC0: .word 0x00000438
 _0233CCC4: .word SceneSetAossButton_EndScene
 	arm_func_end SceneSetAossButton_ProcWait
 
-	arm_func_start SceneSetAossButton_ProcCancel
-SceneSetAossButton_ProcCancel: ; 0x0233CCC8
+	arm_func_start procCancel
+procCancel: ; 0x0233CCC8
 	stmdb sp!, {r3, lr}
 	bl DWCi_SNDlStop
 	mov r0, #7
@@ -450,4 +450,4 @@ SceneSetAossButton_ProcCancel: ; 0x0233CCC8
 	.align 2, 0
 _0233CCF0: .word ov02_0235AACC
 _0233CCF4: .word SceneSetAossButton_EndScene
-	arm_func_end SceneSetAossButton_ProcCancel
+	arm_func_end procCancel

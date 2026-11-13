@@ -15,7 +15,7 @@ DWCi_ANIMElInitEx: ; 0x023343DC
 	str r0, [r2]
 	strb r4, [r0, #8]
 	mov r0, #0
-	bl Dwci_CeinlSetExObj
+	bl DWCi_CEINlSetExObj
 	ldr lr, _0233449C ; =MemAni
 	ldr r1, _023344A0 ; =PLT_ANIME
 	ldr r2, [lr]
@@ -101,7 +101,7 @@ taskAnime: ; 0x023344E8
 	ldr r2, [r2]
 	mov r0, #0
 	ldr r2, [r2, #4]
-	bl Dwci_CeinlSet
+	bl DWCi_CEINlSet
 	ldr r1, _023345A8 ; =MemAni
 	ldr ip, _023345AC ; =PLT_ANIME
 	ldr r2, [r1]

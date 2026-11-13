@@ -43,7 +43,7 @@ _0234F8C0:
 	ldr r1, [r4]
 	add r1, r1, r8, lsl #6
 	str r0, [r1, #4]
-	bl Dwci_LstlForm
+	bl DWCi_LSTlForm
 	ldr r1, [r4]
 	add r1, r1, r8, lsl #6
 	str r0, [r1, #8]
@@ -58,13 +58,13 @@ _0234F8C0:
 	add r1, r1, sl
 	ldr r0, [r0, #8]
 	add r1, r1, #0xc
-	bl Dwci_LstlPushFront
+	bl DWCi_LSTlPushFront
 	ldr r1, [r4]
 	add r0, r1, r8, lsl #6
 	add r1, r1, sl
 	ldr r0, [r0, #8]
 	add r1, r1, #0x20
-	bl Dwci_LstlPushBack
+	bl DWCi_LSTlPushBack
 	ldr r0, [r4]
 	add sl, sl, #0x40
 	add r0, r0, r8, lsl #6
@@ -87,7 +87,7 @@ _0234F9AC:
 	ldr r0, [r4]
 	add r0, r0, r5, lsl #6
 	ldr r0, [r0, #8]
-	bl Dwci_LstlDelete
+	bl DWCi_LSTlDelete
 	ldr r0, [r4]
 	ldr r0, [r0, r5, lsl #6]
 	bl Dwci_QuelDelete
@@ -192,7 +192,7 @@ _0234FB04:
 	cmp r6, r1
 	bhs _0234FB1C
 	mov r1, r4
-	bl Dwci_LstlInsert
+	bl DWCi_LSTlInsert
 	b _0234FB24
 _0234FB1C:
 	ldr r0, [r0, #4]
@@ -245,7 +245,7 @@ Task_DeleteTcb: ; 0x0234FB6C
 	bl DWCi_HEAPlFree_
 _0234FB8C:
 	mov r0, r4
-	bl Dwci_LstlErase
+	bl DWCi_LSTlErase
 	ldr r0, _0234FBAC ; =ov02_0235ABE8
 	mov r1, r4
 	ldr r0, [r0]

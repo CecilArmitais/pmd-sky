@@ -30,7 +30,7 @@ DWCi_SBlInit: ; 0x02346964
 	mov r0, #0
 	ldrb r1, [r1, r6]
 	mov r2, #1
-	bl Dwci_CeinlSetExCell
+	bl DWCi_CEINlSetExCell
 	mov r2, r5
 	ldr r5, _02346A30 ; =MemSb
 	ldr r3, [sp, #0x18]

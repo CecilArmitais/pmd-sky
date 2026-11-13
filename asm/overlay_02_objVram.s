@@ -26,7 +26,7 @@ _0234F354:
 	ldr r1, [r4]
 	add r1, r1, sl
 	str r0, [r1, #0x19c]
-	bl Dwci_LstlForm
+	bl DWCi_LSTlForm
 	ldr r1, [r4]
 	add r1, r1, sl
 	str r0, [r1, #0x198]
@@ -42,12 +42,12 @@ _0234F354:
 	add r1, r0, sl
 	ldr r0, [r1, #0x198]
 	add r1, r1, #0x180
-	bl Dwci_LstlPushFront
+	bl DWCi_LSTlPushFront
 	ldr r0, [r4]
 	add r1, r0, sl
 	ldr r0, [r1, #0x198]
 	add r1, r1, #0x18c
-	bl Dwci_LstlPushBack
+	bl DWCi_LSTlPushBack
 	add sb, sb, #1
 	cmp sb, #2
 	add sl, sl, #0x1a0
@@ -102,7 +102,7 @@ _0234F464:
 	bgt _0234F494
 	mov r1, r6
 	strh sl, [r6, #8]
-	bl Dwci_LstlInsert
+	bl DWCi_LSTlInsert
 	b _0234F4A0
 _0234F494:
 	mov r5, r0
@@ -139,7 +139,7 @@ _0234F4E4:
 	mov r0, r5
 	mov r1, r6
 	strh r3, [r6, #8]
-	bl Dwci_LstlInsert
+	bl DWCi_LSTlInsert
 	b _0234F524
 _0234F518:
 	mov r5, sl
@@ -169,7 +169,7 @@ Dwci_OvrlFree: ; 0x0234F55C
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, #0
-	bl Dwci_LstlErase
+	bl DWCi_LSTlErase
 	ldr r0, _0234F598 ; =ov02_0235ABB0
 	ldr r1, [r0]
 	add r0, r1, #0x1a0

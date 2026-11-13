@@ -20,7 +20,7 @@ DWCi_SceneOptMenu: ; 0x0233A904
 	bl DWCi_COMMENTlDispEx
 	mov r0, #0
 	mov r1, #0x5b
-	bl Dwci_CeinlSetExObj
+	bl DWCi_CEINlSetExObj
 	ldr r2, _0233A9B0 ; =ov02_0235AAA8
 	ldr r1, _0233A9B4 ; =0xFE00FF00
 	str r0, [r2, #8]

@@ -223,13 +223,13 @@ getCharName: ; 0x0233D1C0
 _0233D1F8:
 	mov r0, r7
 	mov r1, r6
-	bl Dwci_CeinlSetExObj
+	bl DWCi_CEINlSetExObj
 	ldr r2, [sl, #4]
 	mov r1, r4
 	add r2, r2, sb, lsl #2
 	str r0, [r2, #0x10]
 	mov r0, r5
-	bl Dwci_CeinlSetExObj
+	bl DWCi_CEINlSetExObj
 	ldr r1, [sl, #4]
 	add r1, r1, sb, lsl #2
 	add sb, sb, #1
@@ -247,7 +247,7 @@ _0233D248:
 	ldrb r1, [r5], #1
 	ldr r2, [r0, #0x10]
 	mov r0, r4
-	bl Dwci_CeinlSet
+	bl DWCi_CEINlSet
 	ldr r0, [sb, #4]
 	ldr r1, [r0, #0x10]
 	add r0, r0, r6, lsl #1
@@ -267,7 +267,7 @@ _0233D294:
 	ldrb r1, [r5], #1
 	ldr r2, [r0, #0x24]
 	mov r0, r4
-	bl Dwci_CeinlSet
+	bl DWCi_CEINlSet
 	ldr r0, [sb, #4]
 	ldr r1, [r0, #0x24]
 	add r0, r0, r6, lsl #1

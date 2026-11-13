@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneOptMovUser
-Dwci_SceneOptMovUser: ; 0x0233BF6C
+	arm_func_start DWCi_SceneOptMovUser
+DWCi_SceneOptMovUser: ; 0x0233BF6C
 	stmdb sp!, {r3, r4, r5, lr}
 	sub sp, sp, #0x28
 	bl DWCi_MOVlGetChild
@@ -58,7 +58,7 @@ Dwci_SceneOptMovUser: ; 0x0233BF6C
 _0233C030: .word ov02_0235AAC4
 _0233C034: .word SceneOptMovUser_CbMov
 _0233C038: .word SceneOptMovUser_ProcInit
-	arm_func_end Dwci_SceneOptMovUser
+	arm_func_end DWCi_SceneOptMovUser
 
 	arm_func_start SceneOptMovUser_InitGraphics
 SceneOptMovUser_InitGraphics: ; 0x0233C03C

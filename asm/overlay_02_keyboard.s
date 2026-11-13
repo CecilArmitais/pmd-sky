@@ -38,7 +38,7 @@ DWCi_KBlInit: ; 0x023354D8
 _02335550:
 	mov r0, r5
 	mov r1, r4
-	bl Dwci_CeinlSetExObj
+	bl DWCi_CEINlSetExObj
 	ldr r1, [r8]
 	add r1, r1, r6, lsl #2
 	str r0, [r1, #0x30]
@@ -67,7 +67,7 @@ _02335550:
 _023355C0:
 	ldrb r1, [r5], #1
 	mov r0, r4
-	bl Dwci_CeinlSetExObj
+	bl DWCi_CEINlSetExObj
 	ldr r1, [r8]
 	add r1, r1, r6, lsl #2
 	str r0, [r1, #0xec]
@@ -100,7 +100,7 @@ _0233563C:
 	ldrb r1, [sb], #1
 	mov r0, r8
 	mov r2, r7
-	bl Dwci_CeinlSetExCell
+	bl DWCi_CEINlSetExCell
 	ldr r2, [r4]
 	mov r1, r6
 	add r2, r2, sl, lsl #2
@@ -192,7 +192,7 @@ _02335778:
 	mov r0, #0
 	mov r1, #0x40
 	mov r2, #1
-	bl Dwci_CeinlSetExCell
+	bl DWCi_CEINlSetExCell
 	ldr r3, _02335824 ; =MemKb
 	mvn r1, #0
 	ldr r4, [r3]
@@ -1528,7 +1528,7 @@ _023369A4:
 	mov r2, r0
 	mov r1, r4
 	mov r0, #0
-	bl Dwci_CeinlSet
+	bl DWCi_CEINlSet
 	ldr r0, _02336A0C ; =MemKb
 	mvn r1, #0
 	ldr r0, [r0]

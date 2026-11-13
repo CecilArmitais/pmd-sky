@@ -27,7 +27,7 @@ _023481BC:
 	ldrb r1, [sb], #1
 	mov r0, #1
 	mov r2, r0
-	bl Dwci_CeinlSetExCell
+	bl DWCi_CEINlSetExCell
 	ldr r2, [r4, #4]
 	mov r1, r7
 	str r0, [r2, r8, lsl #2]
@@ -442,7 +442,7 @@ _0234873C:
 	mov r2, r0
 	ldrb r1, [sb], #2
 	mov r0, fp
-	bl Dwci_CeinlSet
+	bl DWCi_CEINlSet
 	ldr r0, [r4, #4]
 	mov r1, r6
 	ldr r0, [r0, r8, lsl #2]

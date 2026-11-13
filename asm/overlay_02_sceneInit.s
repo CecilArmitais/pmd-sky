@@ -35,12 +35,12 @@ _0233969C:
 	bl DWCi_Char
 	mov r1, r0
 	mov r0, #1
-	bl Dwci_CeinlRead
+	bl DWCi_CEINlRead
 	ldr r0, _023397C4 ; =ov02_0235362C
 	bl DWCi_Char
 	mov r1, r0
 	mov r0, #0
-	bl Dwci_CeinlRead
+	bl DWCi_CEINlRead
 	ldr r0, _023397C8 ; =ov02_02353640
 	ldr r1, _023397CC ; =GXS_LoadBG1Char
 	bl DWCi_CMNlLoadResource

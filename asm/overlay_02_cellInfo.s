@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_CeinlRead
-Dwci_CeinlRead: ; 0x0234D5C0
+	arm_func_start DWCi_CEINlRead
+DWCi_CEINlRead: ; 0x0234D5C0
 	stmdb sp!, {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -12,34 +12,34 @@ Dwci_CeinlRead: ; 0x0234D5C0
 	add r1, sp, #0
 	mov r2, #4
 	bl DWCi_ARClReadEx
-	ldr r1, _0234D5EC ; =ov02_0235AB78
+	ldr r1, _0234D5EC ; =CellInfo_File
 	str r0, [r1, r4, lsl #2]
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
 	.align 2, 0
-_0234D5EC: .word ov02_0235AB78
-	arm_func_end Dwci_CeinlRead
+_0234D5EC: .word CellInfo_File
+	arm_func_end DWCi_CEINlRead
 
-	arm_func_start Dwci_CeinlRelease
-Dwci_CeinlRelease: ; 0x0234D5F0
+	arm_func_start DWCi_CEINlRelease
+DWCi_CEINlRelease: ; 0x0234D5F0
 	stmdb sp!, {r4, lr}
-	ldr r1, _0234D614 ; =ov02_0235AB78
+	ldr r1, _0234D614 ; =CellInfo_File
 	mov r4, r0
 	ldr r0, [r1, r4, lsl #2]
 	bl DWCi_ARClRelease
-	ldr r0, _0234D614 ; =ov02_0235AB78
+	ldr r0, _0234D614 ; =CellInfo_File
 	mov r1, #0
 	str r1, [r0, r4, lsl #2]
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_0234D614: .word ov02_0235AB78
-	arm_func_end Dwci_CeinlRelease
+_0234D614: .word CellInfo_File
+	arm_func_end DWCi_CEINlRelease
 
-	arm_func_start Dwci_CeinlSet
-Dwci_CeinlSet: ; 0x0234D618
+	arm_func_start DWCi_CEINlSet
+DWCi_CEINlSet: ; 0x0234D618
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #8
-	ldr r3, _0234D6A8 ; =ov02_0235AB78
+	ldr r3, _0234D6A8 ; =CellInfo_File
 	mov r5, r2
 	ldr r6, [r3, r0, lsl #2]
 	mov r2, r1, lsl #3
@@ -75,11 +75,11 @@ _0234D66C:
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
 	.align 2, 0
-_0234D6A8: .word ov02_0235AB78
-	arm_func_end Dwci_CeinlSet
+_0234D6A8: .word CellInfo_File
+	arm_func_end DWCi_CEINlSet
 
-	arm_func_start Dwci_CeinlSetExObj
-Dwci_CeinlSetExObj: ; 0x0234D6AC
+	arm_func_start DWCi_CEINlSetExObj
+DWCi_CEINlSetExObj: ; 0x0234D6AC
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -88,15 +88,15 @@ Dwci_CeinlSetExObj: ; 0x0234D6AC
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl Dwci_CeinlSet
+	bl DWCi_CEINlSet
 	mov r0, r4
 	ldmia sp!, {r4, r5, r6, pc}
-	arm_func_end Dwci_CeinlSetExObj
+	arm_func_end DWCi_CEINlSetExObj
 
-	arm_func_start Dwci_CeinlSetExCell
-Dwci_CeinlSetExCell: ; 0x0234D6D8
+	arm_func_start DWCi_CEINlSetExCell
+DWCi_CEINlSetExCell: ; 0x0234D6D8
 	stmdb sp!, {r4, r5, r6, lr}
-	ldr r3, _0234D71C ; =ov02_0235AB78
+	ldr r3, _0234D71C ; =CellInfo_File
 	mov r6, r0
 	mov r5, r1
 	ldr r3, [r3, r6, lsl #2]
@@ -109,9 +109,9 @@ Dwci_CeinlSetExCell: ; 0x0234D6D8
 	mov r2, r0
 	mov r0, r6
 	mov r1, r5
-	bl Dwci_CeinlSet
+	bl DWCi_CEINlSet
 	mov r0, r4
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
-_0234D71C: .word ov02_0235AB78
-	arm_func_end Dwci_CeinlSetExCell
+_0234D71C: .word CellInfo_File
+	arm_func_end DWCi_CEINlSetExCell

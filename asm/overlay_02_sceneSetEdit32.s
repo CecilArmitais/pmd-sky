@@ -66,7 +66,7 @@ _0233E548:
 	ldr r2, [r2]
 	str r0, [r2]
 	mov r0, #0
-	bl Dwci_CeinlSetExObj
+	bl DWCi_CEINlSetExObj
 	ldr r1, _0233E5B4 ; =MemSse
 	ldr r2, [r1]
 	str r0, [r2, #4]

@@ -32,6 +32,7 @@
 .public CN_ICON
 .public CN_SET
 .public C_POS
+.public CellInfo_File
 .public ClearArea1D
 .public ClearAreaLine
 .public ClearContinuous
@@ -72,6 +73,11 @@
 .public DWCi_BTNlIsEnd
 .public DWCi_BTNlSet
 .public DWCi_BTNlSetForce
+.public DWCi_CEINlRead
+.public DWCi_CEINlRelease
+.public DWCi_CEINlSet
+.public DWCi_CEINlSetExCell
+.public DWCi_CEINlSetExObj
 .public DWCi_CELLlDelete
 .public DWCi_CELLlEnd
 .public DWCi_CELLlForm
@@ -229,13 +235,16 @@
 .public DWCi_SceneOptMovConfirm1
 .public DWCi_SceneOptMovDisconnect
 .public DWCi_SceneOptMovFailure
+.public DWCi_SceneOptMovUser
 .public DWCi_SceneOptMovWait
+.public DWCi_SceneSetAossButton
 .public DWCi_SceneSetAossComplete
 .public DWCi_SceneSetApList
 .public DWCi_SceneSetEdit32
 .public DWCi_SceneSetEditAddress
 .public DWCi_SceneSetError
 .public DWCi_SceneSetList
+.public DWCi_SceneSetListSave
 .public DWCi_SceneSetRakuButton
 .public DWCi_SceneSetSearch
 .public DWCi_SceneSetSelectAp
@@ -261,11 +270,6 @@
 .public Dwci_AosslEnd
 .public Dwci_AosslInit
 .public Dwci_AosslStart
-.public Dwci_CeinlRead
-.public Dwci_CeinlRelease
-.public Dwci_CeinlSet
-.public Dwci_CeinlSetExCell
-.public Dwci_CeinlSetExObj
 .public Dwci_ChangeScene
 .public Dwci_Coord2Rect
 .public Dwci_EndUtility
@@ -383,9 +387,6 @@
 .public Dwci_QuelFormEx
 .public Dwci_QuelPopBack
 .public Dwci_QuelPushBack
-.public Dwci_SceneOptMovUser
-.public Dwci_SceneSetAossButton
-.public Dwci_SceneSetListSave
 .public Dwci_SceneSetRakuButton1
 .public Dwci_SceneSetRakuComplete
 .public Dwci_SceneSetRakuReady
@@ -851,7 +852,6 @@
 .public SceneSetAossButton_EndScene2
 .public SceneSetAossButton_InitGraphics
 .public SceneSetAossButton_Input
-.public SceneSetAossButton_ProcCancel
 .public SceneSetAossButton_ProcError
 .public SceneSetAossButton_ProcError1
 .public SceneSetAossButton_ProcInit
@@ -1575,7 +1575,6 @@
 .public ov02_0235AB60
 .public ov02_0235AB64
 .public ov02_0235AB6C
-.public ov02_0235AB78
 .public ov02_0235AB84
 .public ov02_0235AB8C
 .public ov02_0235AB90
@@ -1585,6 +1584,7 @@
 .public ov02_0235ABB4
 .public ov02_0235ABE8
 .public playSound
+.public procCancel
 .public procConfirm
 .public procConfirm1
 .public procErase

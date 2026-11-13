@@ -39,7 +39,7 @@ DWCi_KB10lInit: ; 0x02337184
 _02337200:
 	mov r0, r5
 	mov r1, r4
-	bl Dwci_CeinlSetExObj
+	bl DWCi_CEINlSetExObj
 	ldr r1, [r8]
 	add r1, r1, r6, lsl #2
 	str r0, [r1, #0x10]
@@ -68,7 +68,7 @@ _02337200:
 _02337270:
 	ldrb r1, [r5], #1
 	mov r0, r4
-	bl Dwci_CeinlSetExObj
+	bl DWCi_CEINlSetExObj
 	ldr r1, [r8]
 	add r1, r1, r6, lsl #2
 	str r0, [r1, #0x38]
@@ -101,7 +101,7 @@ _023372EC:
 	ldrb r1, [sb], #1
 	mov r0, r8
 	mov r2, r7
-	bl Dwci_CeinlSetExCell
+	bl DWCi_CEINlSetExCell
 	ldr r2, [r4]
 	mov r1, r6
 	add r2, r2, sl, lsl #2
@@ -181,7 +181,7 @@ _0233739C:
 	mov r0, #0
 	mov r1, #0x44
 	mov r2, #1
-	bl Dwci_CeinlSetExCell
+	bl DWCi_CEINlSetExCell
 	ldr r3, _023374A8 ; =MemKb10
 	mvn r1, #0
 	ldr r4, [r3]
@@ -1269,7 +1269,7 @@ Keyboard10_DispFocus: ; 0x023382A8
 	mov r2, r0
 	mov r1, r4
 	mov r0, #0
-	bl Dwci_CeinlSet
+	bl DWCi_CEINlSet
 	ldr r0, _02338328 ; =MemKb10
 	mvn r1, #0
 	ldr r0, [r0]

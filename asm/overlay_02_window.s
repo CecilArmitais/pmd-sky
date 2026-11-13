@@ -50,7 +50,7 @@ DWCi_WINlInitEx: ; 0x02349394
 	mov r0, #0
 	ldrb r1, [r1, sl]
 	mov r2, r0
-	bl Dwci_CeinlSetExCell
+	bl DWCi_CEINlSetExCell
 	ldr r3, _02349698 ; =MemWin
 	mvn r1, #0
 	ldr r4, [r3]
@@ -81,7 +81,7 @@ _023494B4:
 	ldrb r1, [sb], #1
 	mov r0, #0
 	mov r2, r0
-	bl Dwci_CeinlSetExCell
+	bl DWCi_CEINlSetExCell
 	ldr r2, [r4]
 	mov r1, r6
 	add r2, r2, r8, lsl #2
@@ -655,7 +655,7 @@ pushButton: ; 0x02349C64
 	add r1, r1, r3, lsl #1
 	ldrb r1, [r4, r1]
 	add r1, r1, #1
-	bl Dwci_CeinlSet
+	bl DWCi_CEINlSet
 	ldr r0, _02349D10 ; =MemWin
 	ldr r2, _02349D18 ; =Window_POS_TBL
 	ldr r0, [r0]

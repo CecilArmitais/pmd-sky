@@ -126,7 +126,7 @@ _02343F40:
 	mov r0, fp
 	mov r1, #0x11
 	mov r2, #1
-	bl Dwci_CeinlSetExCell
+	bl DWCi_CEINlSetExCell
 	ldr r1, [r4, #4]
 	add r3, sl, #3
 	add r1, r1, sl, lsl #2
@@ -150,7 +150,7 @@ _02343FB4:
 	ldrb r1, [r5, sb]
 	mov r0, #0
 	mov r2, #1
-	bl Dwci_CeinlSetExCell
+	bl DWCi_CEINlSetExCell
 	ldr r1, [r4, #4]
 	mov r2, sl, lsl #2
 	add r1, r1, sl, lsl #2
@@ -791,7 +791,7 @@ dispPushClear: ; 0x02344800
 	mov r2, r0
 	mov r0, #0
 	mov r1, #0x32
-	bl Dwci_CeinlSet
+	bl DWCi_CEINlSet
 	ldr r0, _02344884 ; =ov02_0235AB0C
 	add r3, r4, #3
 	ldr r2, [r0, #4]
@@ -842,7 +842,7 @@ procErase: ; 0x02344890
 	mov r2, r0
 	mov r0, #0
 	mov r1, #0x56
-	bl Dwci_CeinlSet
+	bl DWCi_CEINlSet
 	ldr r0, _023449EC ; =ov02_0235AB0C
 	mov ip, r4, lsl #2
 	ldr r0, [r0, #4]
@@ -884,7 +884,7 @@ _02344960:
 	mov r2, r0
 	mov r0, #0
 	mov r1, #0x11
-	bl Dwci_CeinlSet
+	bl DWCi_CEINlSet
 	ldr r0, _023449EC ; =ov02_0235AB0C
 	add r1, r4, #3
 	ldr r0, [r0, #4]

@@ -26,7 +26,7 @@ _0234D034:
 	ldr r1, [sl]
 	add r1, r1, sb
 	str r0, [r1, #0x224]
-	bl Dwci_LstlForm
+	bl DWCi_LSTlForm
 	ldr r2, [sl]
 	mov r1, r5
 	add r2, r2, sb
@@ -47,12 +47,12 @@ _0234D034:
 	add r1, r0, sb
 	ldr r0, [r1, #0x220]
 	add r1, r1, #0x200
-	bl Dwci_LstlPushFront
+	bl DWCi_LSTlPushFront
 	ldr r0, [sl]
 	add r1, r0, sb
 	ldr r0, [r1, #0x220]
 	add r1, r1, #0x210
-	bl Dwci_LstlPushBack
+	bl DWCi_LSTlPushBack
 	add sb, sb, #0x228
 	add r8, r8, #1
 	cmp r8, #2
@@ -72,7 +72,7 @@ _0234D0E8:
 	ldr r0, [r4]
 	add r0, r0, r6
 	ldr r0, [r0, #0x220]
-	bl Dwci_LstlDelete
+	bl DWCi_LSTlDelete
 	ldr r0, [r4]
 	add r0, r0, r6
 	ldr r0, [r0, #0x224]
@@ -128,7 +128,7 @@ _0234D198:
 	bhi _0234D1C4
 	mov r1, r4
 	str sb, [r4, #8]
-	bl Dwci_LstlInsert
+	bl DWCi_LSTlInsert
 	b _0234D1D0
 _0234D1C4:
 	mov r5, r0
@@ -165,7 +165,7 @@ _0234D214:
 	mov r0, r5
 	mov r1, r4
 	str r3, [r4, #8]
-	bl Dwci_LstlInsert
+	bl DWCi_LSTlInsert
 	b _0234D254
 _0234D248:
 	mov r5, sb
@@ -211,7 +211,7 @@ _0234D2AC:
 	blt _0234D2AC
 _0234D2CC:
 	mov r0, r5
-	bl Dwci_LstlErase
+	bl DWCi_LSTlErase
 	ldr r0, _0234D304 ; =MemCell
 	ldr r1, [r0]
 	add r0, r1, #0x228

@@ -172,7 +172,7 @@ Dwc_StartUtility: ; 0x023388B4
 	strb r1, [r0, #1]
 	bl Main_InitGame
 	bl Main_InitGraph
-	bl Dwci_SndlInit
+	bl DWCi_SNDlInit
 	ldr r0, _02338958 ; =DWCi_SceneInit
 	bl Dwci_ChangeScene
 	ldr r4, _02338950 ; =ov02_0235AA6C

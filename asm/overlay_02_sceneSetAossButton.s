@@ -10,7 +10,7 @@ Dwci_SceneSetAossButton: ; 0x0233C75C
 	mov r1, #0
 	strh r1, [r0, #2]
 	bl SceneSetAossButton_InitGraphics
-	bl Dwci_HLlLoadSet
+	bl DWCi_HLlLoadSet
 	mov r0, #0x36
 	sub r1, r0, #0x37
 	mov r2, #0
@@ -23,7 +23,7 @@ Dwci_SceneSetAossButton: ; 0x0233C75C
 	bl DWCi_ANIMElInitEx
 	bl Dwci_AosslInit
 	mov r0, #0xb
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _0233C7B8 ; =SceneSetAossButton_ProcInit
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -86,12 +86,12 @@ SceneSetAossButton_ProcInit: ; 0x0233C864
 	mov r2, r1
 	mov r0, #2
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #2
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlVisible
@@ -109,11 +109,11 @@ _0233C8B4: .word SceneSetAossButton_ProcInit1
 SceneSetAossButton_ProcInit1: ; 0x0233C8B8
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #1
@@ -181,7 +181,7 @@ _0233C9A0:
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_SndlStop
+	bl DWCi_SNDlStop
 	mov r1, #1
 	mov ip, #0
 	mov r2, r1
@@ -190,7 +190,7 @@ _0233C9A0:
 	str ip, [sp]
 	bl DWCi_WINlInitEx
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	bl DWCi_BTNlDisable
 	ldr r1, _0233CA04 ; =ov02_0235AACC
 	mov r0, #1
@@ -268,7 +268,7 @@ SceneSetAossButton_EndScene: ; 0x0233CA98
 	bl Dwci_TsklDeleteEx
 _0233CAB8:
 	mov r0, #8
-	bl Dwci_EfflWait
+	bl DWCi_EFFlWait
 	ldr r0, _0233CAD0 ; =SceneSetAossButton_EndScene1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -281,7 +281,7 @@ _0233CAD0: .word SceneSetAossButton_EndScene1
 SceneSetAossButton_EndScene1: ; 0x0233CAD4
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl DWCi_BTNlEnd
@@ -293,13 +293,13 @@ SceneSetAossButton_EndScene1: ; 0x0233CAD4
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 _0233CB10:
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	ldr r0, _0233CB34 ; =SceneSetAossButton_EndScene2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -312,7 +312,7 @@ _0233CB34: .word SceneSetAossButton_EndScene2
 SceneSetAossButton_EndScene2: ; 0x0233CB38
 	stmdb sp!, {r3, lr}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _0233CC08 ; =ov02_0235AACC
@@ -320,7 +320,7 @@ SceneSetAossButton_EndScene2: ; 0x0233CB38
 	cmp r0, #0
 	bne _0233CB6C
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 _0233CB6C:
@@ -389,7 +389,7 @@ SceneSetAossButton_ProcError: ; 0x0233CC30
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #6
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	bl DWCi_WINlEnd
 	ldr r0, _0233CC58 ; =SceneSetAossButton_ProcError1
 	bl Dwci_ChangeScene
@@ -425,7 +425,7 @@ SceneSetAossButton_ProcWait: ; 0x0233CC7C
 	ldrh r1, [r1, #2]
 	cmp r1, r0
 	ldmloia sp!, {r3, pc}
-	bl Dwci_SndlStop
+	bl DWCi_SNDlStop
 	ldr r0, _0233CCC4 ; =SceneSetAossButton_EndScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -438,9 +438,9 @@ _0233CCC4: .word SceneSetAossButton_EndScene
 	arm_func_start SceneSetAossButton_ProcCancel
 SceneSetAossButton_ProcCancel: ; 0x0233CCC8
 	stmdb sp!, {r3, lr}
-	bl Dwci_SndlStop
+	bl DWCi_SNDlStop
 	mov r0, #7
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r1, _0233CCF0 ; =ov02_0235AACC
 	mov r2, #0
 	ldr r0, _0233CCF4 ; =SceneSetAossButton_EndScene

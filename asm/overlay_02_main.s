@@ -85,7 +85,7 @@ _02338A20:
 	bl Dwci_TsklInit
 	bl DWCi_ARClInit
 	bl Dwci_IptlInit
-	bl Dwci_EfflInit
+	bl DWCi_EFFlInit
 	mov r0, #0x700
 	mov r1, #0x20
 	bl DWCi_HEAPlAllocEx
@@ -274,11 +274,11 @@ Main_ProcEnd: ; 0x02338D18
 	bl Dwci_SetLedNormal
 	bl Dwci_IptlEnd
 	bl Dwci_ItrlEnd
-	bl Dwci_SndlEnd
+	bl DWCi_SNDlEnd
 	bl DWCi_CELLlEnd
 	bl DWCi_OBJlEnd
 	bl Dwci_FntlEnd
-	bl Dwci_EfflEnd
+	bl DWCi_EFFlEnd
 	bl DWCi_ARClEnd
 	bl Dwci_TsklEnd
 	bl DWCi_HEAPlEnd

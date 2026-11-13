@@ -28,7 +28,7 @@ DWCi_WINlInitEx: ; 0x02349394
 	strb r7, [sp, #0x1f]
 	strb r6, [sp, #0x20]
 	strb r5, [sp, #0x21]
-	bl Dwci_MsglGetEx
+	bl DWCi_MSGlGetEx
 	str r0, [sp, #0x14]
 	mov r0, #0x20
 	mov r1, #4

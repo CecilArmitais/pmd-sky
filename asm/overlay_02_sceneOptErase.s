@@ -11,7 +11,7 @@ DWCi_SceneOptErase: ; 0x02339E44
 	strb r1, [r0]
 	bl SceneOptErase_InitGraphics
 	mov r0, #0x12
-	bl Dwci_HLlLoad
+	bl DWCi_HLlLoad
 	mov r0, #0x3b
 	sub r1, r0, #0x3c
 	mov r2, #0
@@ -70,12 +70,12 @@ SceneOptErase_ProcInit: ; 0x02339F0C
 	mov r2, r1
 	mov r0, #2
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #2
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlVisible
@@ -93,11 +93,11 @@ _02339F5C: .word SceneOptErase_ProcInit1
 SceneOptErase_ProcInit1: ; 0x02339F60
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #3
@@ -168,13 +168,13 @@ SceneOptErase_Button: ; 0x0233A014
 	ldmia sp!, {r3, pc}
 _0233A030:
 	mov r0, #7
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _0233A074 ; =SceneOptErase_EndScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233A044:
 	mov r0, #6
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	mov r2, #1
 	mov r1, #0
 	sub r3, r2, #2
@@ -195,7 +195,7 @@ SceneOptErase_EndScene: ; 0x0233A07C
 	stmdb sp!, {r3, lr}
 	bl DWCi_BTNlDisable
 	mov r0, #8
-	bl Dwci_EfflWait
+	bl DWCi_EFFlWait
 	ldr r0, _0233A098 ; =SceneOptErase_EndScene1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -207,7 +207,7 @@ _0233A098: .word SceneOptErase_EndScene1
 SceneOptErase_EndScene1: ; 0x0233A09C
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl DWCi_BTNlEnd
@@ -219,13 +219,13 @@ SceneOptErase_EndScene1: ; 0x0233A09C
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 _0233A0D8:
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	ldr r0, _0233A0FC ; =SceneOptErase_EndScene2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -238,7 +238,7 @@ _0233A0FC: .word SceneOptErase_EndScene2
 SceneOptErase_EndScene2: ; 0x0233A100
 	stmdb sp!, {r3, lr}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _0233A1AC ; =ov02_0235AAA4
@@ -246,7 +246,7 @@ SceneOptErase_EndScene2: ; 0x0233A100
 	cmp r0, #0
 	bne _0233A134
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 _0233A134:
@@ -297,14 +297,14 @@ procConfirm: ; 0x0233A1B8
 	cmp r0, #1
 	ldmneia sp!, {r3, pc}
 	mov r0, #0xe
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _0233A200 ; =ov02_0235AAA4
 	mov r1, #1
 	strb r1, [r0]
 	b _0233A1F0
 _0233A1E8:
 	mov r0, #7
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 _0233A1F0:
 	bl DWCi_WINlEnd
 	ldr r0, _0233A204 ; =procConfirm1

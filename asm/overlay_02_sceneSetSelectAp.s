@@ -15,7 +15,7 @@ DWCi_SceneSetSelectAp: ; 0x02343DB0
 	strb r2, [r0, #0x1d]
 	bl SceneSetSelectAp_InitGraphics
 	mov r0, #1
-	bl Dwci_HLlLoad
+	bl DWCi_HLlLoad
 	mov r0, #0x2f
 	sub r1, r0, #0x30
 	mov r2, #0
@@ -186,12 +186,12 @@ SceneSetSelectAp_ProcInit: ; 0x02344028
 	mov r2, r1
 	mov r0, #2
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #2
 	mov r1, #0
 	mov r2, #0x14
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlVisible
@@ -209,11 +209,11 @@ _02344078: .word SceneSetSelectAp_ProcInit1
 SceneSetSelectAp_ProcInit1: ; 0x0234407C
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
@@ -350,7 +350,7 @@ _0234421C:
 	b _02344308
 _02344234:
 	mov r0, #7
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _02344318 ; =ov02_0235AB0C
 	mov r1, #2
 	ldr r0, [r0, #4]
@@ -376,14 +376,14 @@ _02344264:
 	cmp r0, #0xff
 	bne _023442AC
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	mvn r0, #0
 	bl DWCi_BTNlSetForce
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
 _023442AC:
 	mov r0, #6
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	bl Dwci_Language__0233961C
 	ldr r1, _02344320 ; =SceneSetSelectAp_MSG_IDX
 	add ip, r4, #1
@@ -405,7 +405,7 @@ _023442F0:
 	bl DWCi_SETTINGlSetSetting
 _023442FC:
 	mov r0, #6
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	bl SceneSetSelectAp_DispPush
 _02344308:
 	ldr r0, _02344328 ; =SceneSetSelectAp_EndScene
@@ -432,7 +432,7 @@ SceneSetSelectAp_EndScene: ; 0x0234432C
 _02344348:
 	bl DWCi_BTNlDisable
 	mov r0, #8
-	bl Dwci_EfflWait
+	bl DWCi_EFFlWait
 	ldr r0, _02344364 ; =SceneSetSelectAp_EndScene1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -445,7 +445,7 @@ _02344364: .word SceneSetSelectAp_EndScene1
 SceneSetSelectAp_EndScene1: ; 0x02344368
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _023443E4 ; =ov02_0235AB0C
@@ -467,12 +467,12 @@ _023443B0:
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x14
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	ldr r0, _023443E8 ; =SceneSetSelectAp_EndScene2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -485,11 +485,11 @@ _023443E8: .word SceneSetSelectAp_EndScene2
 SceneSetSelectAp_EndScene2: ; 0x023443EC
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
 	bl DWCi_STEPlIsEnd
@@ -770,7 +770,7 @@ _023447E4:
 	cmp r1, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #8
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	bl SceneSetSelectAp_DispFocus
 	ldmia sp!, {r3, pc}
 	.align 2, 0
@@ -830,7 +830,7 @@ procErase: ; 0x02344890
 	cmp r0, #1
 	ldmneia sp!, {r4, pc}
 	mov r0, #0xe
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	mov r0, r4
 	bl DWCi_SETTINGlErasePage
 	ldr r0, _023449EC ; =ov02_0235AB0C
@@ -874,7 +874,7 @@ procErase: ; 0x02344890
 	b _023449DC
 _02344960:
 	mov r0, #7
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _023449EC ; =ov02_0235AB0C
 	mov r1, #0
 	ldr r0, [r0, #4]

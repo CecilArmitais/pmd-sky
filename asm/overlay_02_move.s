@@ -31,12 +31,12 @@ DWCi_MOVlInit: ; 0x02338FA0
 	ldr r0, _02339084 ; =DWCiMsgCmn
 	mov r1, r4
 	ldr r0, [r0]
-	bl Dwci_MsglGet
+	bl DWCi_MSGlGet
 	ldr r1, _02339084 ; =DWCiMsgCmn
 	str r0, [sp, #4]
 	ldr r0, [r1]
 	mov r1, #1
-	bl Dwci_MsglGet
+	bl DWCi_MSGlGet
 	str r0, [sp, #8]
 	bl Dwci_Language__02339674
 	strb r0, [sp, #0x18]

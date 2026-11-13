@@ -26,7 +26,7 @@ _023452E4:
 	ldr r0, [sp]
 	cmp r0, #0
 	bne _023452FC
-	bl Dwci_HLlLoadSet
+	bl DWCi_HLlLoadSet
 _023452FC:
 	mov r0, #0x2c
 	bl DWCi_CMNlMsgDraw
@@ -36,7 +36,7 @@ _023452FC:
 	mov r0, #0
 	bl DWCi_ICONlInit
 	mov r0, #0xc
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _02345330 ; =SceneSetTest_ProcInit
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -145,7 +145,7 @@ SceneSetTest_ProcInit: ; 0x0234547C
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
 	bl Dwci_GXlVisible
@@ -159,7 +159,7 @@ SceneSetTest_ProcInit: ; 0x0234547C
 	mov r2, r1
 	mov r0, #2
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlVisible
@@ -175,11 +175,11 @@ _023454E4: .word SceneSetTest_ProcInit1
 SceneSetTest_ProcInit1: ; 0x023454E8
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02345518 ; =SceneSetTest_ProcScene
@@ -220,7 +220,7 @@ SceneSetTest_EndScene: ; 0x0234553C
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	ldr r0, _02345560 ; =SceneSetTest_EndScene1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -232,7 +232,7 @@ _02345560: .word SceneSetTest_EndScene1
 SceneSetTest_EndScene1: ; 0x02345564
 	stmdb sp!, {r3, lr}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02345584 ; =SceneSetTest_EndScene2
@@ -303,7 +303,7 @@ SceneSetTest_TaskAc: ; 0x0234562C
 	ldmeqia sp!, {r3, r4, r5, pc}
 _02345650:
 	bl DWCi_ICONlEnd
-	bl Dwci_SndlStop
+	bl DWCi_SNDlStop
 	ldr r1, _023456C4 ; =ov02_0235AB1C
 	ldr r0, [r1, #4]
 	cmp r0, #0
@@ -313,7 +313,7 @@ _02345650:
 	mov r2, #1
 	mov r0, #0x11
 	strb r2, [r1]
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	b _023456AC
 _02345684:
 	cmp r0, #0
@@ -326,7 +326,7 @@ _02345694:
 	ldrge r0, _023456C8 ; =0xFFFF3BE9
 	bl Dwci_SetErrorCode
 	mov r0, #0x12
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 _023456AC:
 	ldr r0, _023456CC ; =SceneSetTest_EndScene
 	bl Dwci_ChangeScene

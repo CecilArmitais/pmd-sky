@@ -62,7 +62,7 @@ _023481BC:
 	ldr r0, [sp]
 	bl DWCi_STEPlChangeScr
 	mov r0, #0xd
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
 _0234825C: .word ov02_0235AB50

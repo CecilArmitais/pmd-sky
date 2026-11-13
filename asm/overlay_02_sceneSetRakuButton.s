@@ -10,7 +10,7 @@ DWCi_SceneSetRakuButton: ; 0x023429E8
 	mov r1, #0
 	strb r1, [r0]
 	bl SceneSetRakuButton_InitGraphics
-	bl Dwci_HLlLoadSet
+	bl DWCi_HLlLoadSet
 	mov r0, #0x25
 	bl DWCi_CMNlMsgDraw
 	mov r0, #1
@@ -67,7 +67,7 @@ SceneSetRakuButton_ProcInit: ; 0x02342AA4
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
 	bl Dwci_GXlVisible
@@ -82,7 +82,7 @@ _02342AD4: .word SceneSetRakuButton_ProcInit1
 SceneSetRakuButton_ProcInit1: ; 0x02342AD8
 	stmdb sp!, {r3, lr}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #1
@@ -151,9 +151,9 @@ SceneSetRakuButton_Button: ; 0x02342B88
 	bl DWCi_BTNlGet
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_SndlStop
+	bl DWCi_SNDlStop
 	mov r0, #7
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _02342BB0 ; =SceneSetRakuButton_EndScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -166,7 +166,7 @@ SceneSetRakuButton_EndScene: ; 0x02342BB4
 	stmdb sp!, {r3, lr}
 	bl DWCi_BTNlDisable
 	mov r0, #8
-	bl Dwci_EfflWait
+	bl DWCi_EFFlWait
 	ldr r0, _02342BD0 ; =SceneSetRakuButton_EndScene1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -178,7 +178,7 @@ _02342BD0: .word SceneSetRakuButton_EndScene1
 SceneSetRakuButton_EndScene1: ; 0x02342BD4
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02342C40 ; =ov02_0235AAF8
@@ -195,13 +195,13 @@ _02342BFC:
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 _02342C20:
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	ldr r0, _02342C44 ; =SceneSetRakuButton_EndScene2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -214,7 +214,7 @@ _02342C44: .word SceneSetRakuButton_EndScene2
 SceneSetRakuButton_EndScene2: ; 0x02342C48
 	stmdb sp!, {r3, lr}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02342D04 ; =ov02_0235AAF8
@@ -222,7 +222,7 @@ SceneSetRakuButton_EndScene2: ; 0x02342C48
 	cmp r0, #0
 	bne _02342C7C
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 _02342C7C:
@@ -248,7 +248,7 @@ _02342CB4:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _02342CEC
-	bl Dwci_RakulEnd
+	bl DWCi_RAKUlEnd
 	mov r0, #2
 	mov r1, #1
 	bl Dwci_SetParam
@@ -271,7 +271,7 @@ _02342D0C: .word Dwci_SceneSetRakuButton1
 	arm_func_start SceneSetRakuButton_CheckRaku
 SceneSetRakuButton_CheckRaku: ; 0x02342D10
 	stmdb sp!, {r3, lr}
-	bl Dwci_RakulGetState
+	bl DWCi_RAKUlGetState
 	cmp r0, #2
 	beq _02342D2C
 	cmp r0, #4
@@ -288,9 +288,9 @@ _02342D44:
 	ldr r0, _02342D88 ; =ov02_0235AAF8
 	mov r1, #0
 	strb r1, [r0]
-	bl Dwci_SndlStop
+	bl DWCi_SNDlStop
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	mov r1, #1
 	mov ip, #0
 	mov r2, r1
@@ -315,7 +315,7 @@ SceneSetRakuButton_ProcError: ; 0x02342D94
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #6
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	bl DWCi_WINlEnd
 	ldr r0, _02342DBC ; =SceneSetRakuButton_ProcError1
 	bl Dwci_ChangeScene

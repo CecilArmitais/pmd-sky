@@ -3,13 +3,13 @@
 
 	.text
 
-	arm_func_start Dwci_EfflInit
-Dwci_EfflInit: ; 0x0234D860
+	arm_func_start DWCi_EFFlInit
+DWCi_EFFlInit: ; 0x0234D860
 	stmdb sp!, {r3, lr}
 	mov r0, #0x18
 	mov r1, #4
 	bl DWCi_HEAPlAllocEx
-	ldr r2, _0234D89C ; =ov02_0235AB80
+	ldr r2, _0234D89C ; =MemEffect
 	mov r1, #0x3f
 	str r0, [r2]
 	ldr r0, _0234D8A0 ; =0x04000050
@@ -21,37 +21,37 @@ Dwci_EfflInit: ; 0x0234D860
 	bl G2x_SetBlendBrightness_
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_0234D89C: .word ov02_0235AB80
+_0234D89C: .word MemEffect
 _0234D8A0: .word 0x04000050
 _0234D8A4: .word 0x04001050
-	arm_func_end Dwci_EfflInit
+	arm_func_end DWCi_EFFlInit
 
-	arm_func_start Dwci_EfflEnd
-Dwci_EfflEnd: ; 0x0234D8A8
+	arm_func_start DWCi_EFFlEnd
+DWCi_EFFlEnd: ; 0x0234D8A8
 	ldr ip, _0234D8B4 ; =DWCi_HEAPlFree_
-	ldr r0, _0234D8B8 ; =ov02_0235AB80
+	ldr r0, _0234D8B8 ; =MemEffect
 	bx ip
 	.align 2, 0
 _0234D8B4: .word DWCi_HEAPlFree_
-_0234D8B8: .word ov02_0235AB80
-	arm_func_end Dwci_EfflEnd
+_0234D8B8: .word MemEffect
+	arm_func_end DWCi_EFFlEnd
 
-	arm_func_start Dwci_EfflCheck
-Dwci_EfflCheck: ; 0x0234D8BC
+	arm_func_start DWCi_EFFlCheck
+DWCi_EFFlCheck: ; 0x0234D8BC
 	cmp r0, #1
-	ldreq r0, _0234D8DC ; =ov02_0235AB80
+	ldreq r0, _0234D8DC ; =MemEffect
 	ldreq r0, [r0]
-	ldrne r0, _0234D8DC ; =ov02_0235AB80
+	ldrne r0, _0234D8DC ; =MemEffect
 	ldrne r0, [r0]
 	addne r0, r0, #0xc
 	ldrb r0, [r0, #9]
 	bx lr
 	.align 2, 0
-_0234D8DC: .word ov02_0235AB80
-	arm_func_end Dwci_EfflCheck
+_0234D8DC: .word MemEffect
+	arm_func_end DWCi_EFFlCheck
 
-	arm_func_start Dwci_EfflFade
-Dwci_EfflFade: ; 0x0234D8E0
+	arm_func_start DWCi_EFFlFade
+DWCi_EFFlFade: ; 0x0234D8E0
 	stmdb sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	ldr r4, _0234D9A4 ; =ov02_02352F1C
@@ -61,10 +61,10 @@ Dwci_EfflFade: ; 0x0234D8E0
 	ldrb lr, [r4, #9]
 	strb r0, [sp, #3]
 	cmp r1, #1
-	ldreq r0, _0234D9A8 ; =ov02_0235AB80
+	ldreq r0, _0234D9A8 ; =MemEffect
 	strb r6, [sp]
 	ldreq r6, [r0]
-	ldrne r0, _0234D9A8 ; =ov02_0235AB80
+	ldrne r0, _0234D9A8 ; =MemEffect
 	ldrb ip, [r4, #0xa]
 	ldrne r0, [r0]
 	mov r4, r3
@@ -89,7 +89,7 @@ _0234D960:
 	ldr r0, _0234D9B0 ; =0x04000050
 	bl G2x_SetBlendBrightness_
 _0234D96C:
-	ldr r1, _0234D9B4 ; =Effect_TaskFade
+	ldr r1, _0234D9B4 ; =taskFade
 	mov r2, r6
 	mov r0, #1
 	mov r3, #0xc8
@@ -105,14 +105,14 @@ _0234D96C:
 	ldmia sp!, {r3, r4, r5, r6, pc}
 	.align 2, 0
 _0234D9A4: .word ov02_02352F1C
-_0234D9A8: .word ov02_0235AB80
+_0234D9A8: .word MemEffect
 _0234D9AC: .word 0x04001050
 _0234D9B0: .word 0x04000050
-_0234D9B4: .word Effect_TaskFade
-	arm_func_end Dwci_EfflFade
+_0234D9B4: .word taskFade
+	arm_func_end DWCi_EFFlFade
 
-	arm_func_start Effect_TaskFade
-Effect_TaskFade: ; 0x0234D9B8
+	arm_func_start taskFade
+taskFade: ; 0x0234D9B8
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #8
 	ldr r2, _0234DAD0 ; =ov02_02352F1C
@@ -148,7 +148,7 @@ Effect_TaskFade: ; 0x0234D9B8
 	tst r0, #1
 	rsbne r1, r1, #0x10
 	tst r0, #0x10
-	ldr r0, _0234DAD4 ; =ov02_0235AB80
+	ldr r0, _0234DAD4 ; =MemEffect
 	rsbne r1, r1, #0
 	ldr r0, [r0]
 	cmp r4, r0
@@ -165,7 +165,7 @@ _0234DA6C:
 	cmp r1, r0
 	addlt sp, sp, #8
 	ldmltia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
-	ldr r0, _0234DAD4 ; =ov02_0235AB80
+	ldr r0, _0234DAD4 ; =MemEffect
 	ldrb r2, [r4, #8]
 	ldr r0, [r0]
 	add r1, sp, #0
@@ -189,22 +189,22 @@ _0234DAB4:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	.align 2, 0
 _0234DAD0: .word ov02_02352F1C
-_0234DAD4: .word ov02_0235AB80
+_0234DAD4: .word MemEffect
 _0234DAD8: .word 0x04001050
 _0234DADC: .word 0x04000050
-	arm_func_end Effect_TaskFade
+	arm_func_end taskFade
 
-	arm_func_start Dwci_EfflWait
-Dwci_EfflWait: ; 0x0234DAE0
+	arm_func_start DWCi_EFFlWait
+DWCi_EFFlWait: ; 0x0234DAE0
 	stmdb sp!, {r3, r4, r5, lr}
-	ldr r1, _0234DB30 ; =ov02_0235AB80
+	ldr r1, _0234DB30 ; =MemEffect
 	mov r5, r0
 	ldr r4, [r1]
 	ldrb r0, [r4, #9]
 	cmp r0, #0
 	movne r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
-	ldr r1, _0234DB34 ; =Effect_TaskWait
+	ldr r1, _0234DB34 ; =taskWait
 	mov r2, r4
 	mov r0, #1
 	mov r3, #0xc8
@@ -217,12 +217,12 @@ Dwci_EfflWait: ; 0x0234DAE0
 	strb r0, [r4, #9]
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_0234DB30: .word ov02_0235AB80
-_0234DB34: .word Effect_TaskWait
-	arm_func_end Dwci_EfflWait
+_0234DB30: .word MemEffect
+_0234DB34: .word taskWait
+	arm_func_end DWCi_EFFlWait
 
-	arm_func_start Effect_TaskWait
-Effect_TaskWait: ; 0x0234DB38
+	arm_func_start taskWait
+taskWait: ; 0x0234DB38
 	stmdb sp!, {r3, lr}
 	ldrsh r2, [r1, #4]
 	add r2, r2, #1
@@ -237,4 +237,4 @@ Effect_TaskWait: ; 0x0234DB38
 	mov r0, #1
 	bl Dwci_TsklDelete
 	ldmia sp!, {r3, pc}
-	arm_func_end Effect_TaskWait
+	arm_func_end taskWait

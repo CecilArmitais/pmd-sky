@@ -7,7 +7,7 @@
 Dwci_SceneSetListSave: ; 0x023427A8
 	stmdb sp!, {r3, lr}
 	bl SceneSetListSave_InitGraphics
-	bl Dwci_HLlLoadSet
+	bl DWCi_HLlLoadSet
 	bl DWCi_SETTINGlSet
 	ldr r0, _023427C4 ; =SceneSetListSave_ProcInit
 	bl Dwci_ChangeScene
@@ -65,12 +65,12 @@ SceneSetListSave_ProcInit: ; 0x0234285C
 	mov r2, r1
 	mov r0, #2
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #2
 	mov r1, #0
 	mov r2, #0x14
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlVisible
@@ -88,11 +88,11 @@ _023428AC: .word SceneSetListSave_ProcInit1
 SceneSetListSave_ProcInit1: ; 0x023428B0
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r2, #1
@@ -141,12 +141,12 @@ SceneSetListSave_EndScene: ; 0x02342930
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x14
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	ldr r0, _02342968 ; =SceneSetListSave_EndScene1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -158,11 +158,11 @@ _02342968: .word SceneSetListSave_EndScene1
 SceneSetListSave_EndScene1: ; 0x0234296C
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl DWCi_COMMENTlDelete

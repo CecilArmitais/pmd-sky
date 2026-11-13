@@ -3,18 +3,18 @@
 
 	.text
 
-	arm_func_start Dwci_RakulInit
-Dwci_RakulInit: ; 0x023393E0
+	arm_func_start DWCi_RAKUlInit
+DWCi_RAKUlInit: ; 0x023393E0
 	stmdb sp!, {r3, lr}
 	sub sp, sp, #8
 	mov r0, #0xc
 	sub r1, r0, #0x10
 	bl DWCi_HEAPlAllocEx
-	ldr r1, _0233943C ; =ov02_0235AA94
-	ldr ip, _02339440 ; =RakuRaku_CbConfig
+	ldr r1, _0233943C ; =Rakuraku_State
+	ldr ip, _02339440 ; =memFree
 	str r0, [r1]
-	ldr r2, _02339444 ; =RakuRaku_MemAlloc
-	ldr r3, _02339448 ; =RakuRaku_MemFree
+	ldr r2, _02339444 ; =cbConfig
+	ldr r3, _02339448 ; =memAlloc
 	str ip, [sp]
 	mov ip, #0x800
 	mov r0, #0xf
@@ -30,32 +30,32 @@ _0233942C:
 	add sp, sp, #8
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_0233943C: .word ov02_0235AA94
-_02339440: .word RakuRaku_CbConfig
-_02339444: .word RakuRaku_MemAlloc
-_02339448: .word RakuRaku_MemFree
-	arm_func_end Dwci_RakulInit
+_0233943C: .word Rakuraku_State
+_02339440: .word memFree
+_02339444: .word cbConfig
+_02339448: .word memAlloc
+	arm_func_end DWCi_RAKUlInit
 
-	arm_func_start Dwci_RakulEnd
-Dwci_RakulEnd: ; 0x0233944C
+	arm_func_start DWCi_RAKUlEnd
+DWCi_RAKUlEnd: ; 0x0233944C
 	stmdb sp!, {r3, lr}
 	blx Atermi_ApConfigEnd
 	cmp r0, #1
 	beq _02339460
 	bl OS_Terminate
 _02339460:
-	ldr r0, _0233946C ; =ov02_0235AA94
+	ldr r0, _0233946C ; =Rakuraku_State
 	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_0233946C: .word ov02_0235AA94
-	arm_func_end Dwci_RakulEnd
+_0233946C: .word Rakuraku_State
+	arm_func_end DWCi_RAKUlEnd
 
-	arm_func_start Dwci_RakulGetState
-Dwci_RakulGetState: ; 0x02339470
+	arm_func_start DWCi_RAKUlGetState
+DWCi_RAKUlGetState: ; 0x02339470
 	stmdb sp!, {r3, lr}
 	sub sp, sp, #0xe8
-	ldr r1, _02339528 ; =ov02_0235AA94
+	ldr r1, _02339528 ; =Rakuraku_State
 	ldr r1, [r1]
 	ldr r1, [r1]
 	cmp r1, #7
@@ -109,11 +109,11 @@ _02339520:
 	add sp, sp, #0xe8
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02339528: .word ov02_0235AA94
-	arm_func_end Dwci_RakulGetState
+_02339528: .word Rakuraku_State
+	arm_func_end DWCi_RAKUlGetState
 
-	arm_func_start Dwci_RakulSetResult
-Dwci_RakulSetResult: ; 0x0233952C
+	arm_func_start DWCi_RAKUlSetResult
+DWCi_RAKUlSetResult: ; 0x0233952C
 	stmdb sp!, {r3, lr}
 	sub sp, sp, #0xe8
 	add r0, sp, #0
@@ -126,32 +126,32 @@ _02339548:
 	bl DWCi_SETTINGlSetRaku
 	add sp, sp, #0xe8
 	ldmia sp!, {r3, pc}
-	arm_func_end Dwci_RakulSetResult
+	arm_func_end DWCi_RAKUlSetResult
 
-	arm_func_start RakuRaku_MemAlloc
-RakuRaku_MemAlloc: ; 0x02339558
-	ldr r3, _0233956C ; =ov02_0235AA94
+	arm_func_start cbConfig
+cbConfig: ; 0x02339558
+	ldr r3, _0233956C ; =Rakuraku_State
 	ldmia r0, {r0, r1, r2}
 	ldr r3, [r3]
 	stmia r3, {r0, r1, r2}
 	bx lr
 	.align 2, 0
-_0233956C: .word ov02_0235AA94
-	arm_func_end RakuRaku_MemAlloc
+_0233956C: .word Rakuraku_State
+	arm_func_end cbConfig
 
-	arm_func_start RakuRaku_MemFree
-RakuRaku_MemFree: ; 0x02339570
+	arm_func_start memAlloc
+memAlloc: ; 0x02339570
 	ldr ip, _0233957C ; =DWCi_HEAPlAllocEx
 	mov r1, #0x20
 	bx ip
 	.align 2, 0
 _0233957C: .word DWCi_HEAPlAllocEx
-	arm_func_end RakuRaku_MemFree
+	arm_func_end memAlloc
 
-	arm_func_start RakuRaku_CbConfig
-RakuRaku_CbConfig: ; 0x02339580
+	arm_func_start memFree
+memFree: ; 0x02339580
 	ldr ip, _02339588 ; =DWCi_HEAPlFree2
 	bx ip
 	.align 2, 0
 _02339588: .word DWCi_HEAPlFree2
-	arm_func_end RakuRaku_CbConfig
+	arm_func_end memFree

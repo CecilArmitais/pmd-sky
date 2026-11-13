@@ -547,12 +547,12 @@ _02335BF8:
 	cmp r0, #0
 	bne _02335C3C
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _02335C3C:
 	mov r0, #0
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _02335D84 ; =MemKb
 	add sp, sp, #8
 	ldr r0, [r0]
@@ -593,13 +593,13 @@ _02335CB4:
 	bne _02335CE0
 _02335CD0:
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _02335CE0:
 	ldr r0, _02335D98 ; =SKEY_TOUCH_SND
 	ldr r0, [r0, r4, lsl #2]
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _02335D84 ; =MemKb
 	add r1, r4, #0x2f
 	ldr r0, [r0]
@@ -626,7 +626,7 @@ _02335D28:
 	cmp r0, #0
 	beq _02335D68
 	mov r0, #0
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _02335D84 ; =MemKb
 	add r1, r7, #0x33
 	ldr r0, [r0]
@@ -863,7 +863,7 @@ pushCaps: ; 0x0233608C
 	movne r0, #2
 	bl changePage
 	mov r0, #1
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023360B8: .word MemKb
@@ -880,7 +880,7 @@ pushShift: ; 0x023360BC
 	moveq r0, #0
 	bl changePage
 	mov r0, #1
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023360E8: .word MemKb
@@ -959,7 +959,7 @@ _02336178:
 	cmp r1, #0
 	bne _02336218
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _023362DC ; =MemKb
 	mvn r1, #0
 	ldr r0, [r0]
@@ -1100,7 +1100,7 @@ _023363A8:
 	cmp r1, #0
 	bne _023363E8
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldmia sp!, {r4, pc}
 _023363E8:
 	ldrb r3, [r0, #0x11d]
@@ -1138,14 +1138,14 @@ _02336450:
 	cmp r1, #0
 	bne _02336480
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldmia sp!, {r4, pc}
 _02336468:
 	ldrb r1, [r0, #0x123]
 	cmp r1, #0
 	bne _02336480
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldmia sp!, {r4, pc}
 _02336480:
 	ldrb r0, [r0, #0x11d]
@@ -1180,7 +1180,7 @@ _023364C0:
 	cmp r0, #0
 	ldmneia sp!, {r4, pc}
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _02336564 ; =MemKb
 	mov r1, #1
 	ldr r0, [r0]
@@ -1870,7 +1870,7 @@ _02336E30:
 _02336E38:
 	bl Keyboard_DispFocus
 	mov r0, #8
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02336E48: .word MemKb

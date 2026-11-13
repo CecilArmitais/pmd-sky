@@ -10,11 +10,11 @@ Dwci_SceneSetRakuComplete: ; 0x02343230
 	mov r1, #0
 	strb r1, [r0]
 	bl SceneSetRakuComplete_InitGraphics
-	bl Dwci_HLlLoadSet
+	bl DWCi_HLlLoadSet
 	mov r0, #0x26
 	bl DWCi_CMNlMsgDraw
 	mov r0, #0x10
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _02343268 ; =SceneSetRakuComplete_ProcInit
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -67,7 +67,7 @@ SceneSetRakuComplete_ProcInit: ; 0x023432EC
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
 	bl Dwci_GXlVisible
@@ -82,7 +82,7 @@ _0234331C: .word SceneSetRakuComplete_ProcInit1
 SceneSetRakuComplete_ProcInit1: ; 0x02343320
 	stmdb sp!, {r3, lr}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02343340 ; =SceneSetRakuComplete_ProcScene
@@ -112,12 +112,12 @@ SceneSetRakuComplete_EndScene: ; 0x02343358
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	ldr r0, _02343390 ; =SceneSetRakuComplete_EndScene1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -129,11 +129,11 @@ _02343390: .word SceneSetRakuComplete_EndScene1
 SceneSetRakuComplete_EndScene1: ; 0x02343394
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0

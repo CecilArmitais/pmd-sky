@@ -8,7 +8,7 @@ DWCi_SceneOptInfo: ; 0x0233A454
 	stmdb sp!, {r3, lr}
 	bl SceneOptInfo_InitGraphics
 	mov r0, #0x11
-	bl Dwci_HLlLoad
+	bl DWCi_HLlLoad
 	mov r0, #0x3a
 	sub r1, r0, #0x3b
 	mov r2, #0
@@ -202,12 +202,12 @@ SceneOptInfo_ProcInit: ; 0x0233A70C
 	mov r2, r1
 	mov r0, #2
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #2
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlVisible
@@ -225,11 +225,11 @@ _0233A75C: .word SceneOptInfo_ProcInit1
 SceneOptInfo_ProcInit1: ; 0x0233A760
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #2
@@ -289,7 +289,7 @@ SceneOptInfo_Button: ; 0x0233A7FC
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #7
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _0233A820 ; =SceneOptInfo_EndScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -302,7 +302,7 @@ SceneOptInfo_EndScene: ; 0x0233A824
 	stmdb sp!, {r3, lr}
 	bl DWCi_BTNlDisable
 	mov r0, #8
-	bl Dwci_EfflWait
+	bl DWCi_EFFlWait
 	ldr r0, _0233A840 ; =SceneOptInfo_EndScene1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -314,7 +314,7 @@ _0233A840: .word SceneOptInfo_EndScene1
 SceneOptInfo_EndScene1: ; 0x0233A844
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl DWCi_BTNlEnd
@@ -322,12 +322,12 @@ SceneOptInfo_EndScene1: ; 0x0233A844
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	ldr r0, _0233A890 ; =SceneOptInfo_EndScene2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -339,11 +339,11 @@ _0233A890: .word SceneOptInfo_EndScene2
 SceneOptInfo_EndScene2: ; 0x0233A894
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl DWCi_BTNlIsEnd

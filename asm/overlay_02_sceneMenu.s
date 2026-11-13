@@ -8,7 +8,7 @@ DWCi_SceneMenu: ; 0x023398CC
 	stmdb sp!, {r3, lr}
 	bl SceneMenu_InitGraphics
 	mov r0, #0
-	bl Dwci_HLlLoad
+	bl DWCi_HLlLoad
 	mov r0, #0x2e
 	sub r1, r0, #0x2f
 	mov r2, #0
@@ -111,12 +111,12 @@ SceneMenu_ProcInit: ; 0x02339A34
 	mov r2, r1
 	mov r0, #2
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #2
 	mov r1, #0
 	mov r2, #0x14
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlVisible
@@ -134,11 +134,11 @@ _02339A84: .word SceneMenu_ProcInit1
 SceneMenu_ProcInit1: ; 0x02339A88
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
@@ -277,13 +277,13 @@ SceneMenu_Button: ; 0x02339C30
 	ldmia sp!, {r3, pc}
 _02339C4C:
 	mov r0, #7
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _02339C78 ; =Dwci_SceneEnd
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _02339C60:
 	mov r0, #6
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	bl SceneMenu_DispPushButton
 	ldr r0, _02339C7C ; =SceneMenu_EndScene
 	bl Dwci_ChangeScene
@@ -298,7 +298,7 @@ SceneMenu_EndScene: ; 0x02339C80
 	stmdb sp!, {r3, lr}
 	bl DWCi_BTNlDisable
 	mov r0, #8
-	bl Dwci_EfflWait
+	bl DWCi_EFFlWait
 	ldr r0, _02339C9C ; =SceneMenu_EndScene1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -310,19 +310,19 @@ _02339C9C: .word SceneMenu_EndScene1
 SceneMenu_EndScene1: ; 0x02339CA0
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r1, #1
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x16
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	ldr r0, _02339CE8 ; =SceneMenu_EndScene2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -334,11 +334,11 @@ _02339CE8: .word SceneMenu_EndScene2
 SceneMenu_EndScene2: ; 0x02339CEC
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl DWCi_FOCUSlDelete
@@ -390,7 +390,7 @@ SceneMenu_MoveFocus: ; 0x02339D94
 	ldrb r2, [r1]
 	eor r2, r2, #1
 	strb r2, [r1]
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _02339DF0 ; =ov02_0235AA9C
 	ldr ip, _02339DF4 ; =SceneMenu_R_FOCUS
 	ldrb r0, [r0]

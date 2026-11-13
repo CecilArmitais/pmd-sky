@@ -164,8 +164,8 @@ ov02_0235AA10:
 	.global MemFocus
 MemFocus:
 	.space 0x4
-	.global ov02_0235AA54
-ov02_0235AA54:
+	.global Headline_Buffer
+Headline_Buffer:
 	.space 0x4
 	.global MemIcon
 MemIcon:
@@ -185,14 +185,14 @@ ov02_0235AA68:
 	.global ov02_0235AA6C
 ov02_0235AA6C:
 	.space 0x20
-	.global ov02_0235AA8C
-ov02_0235AA8C:
+	.global MemMsg
+MemMsg:
 	.space 0x4
 	.global MemMov
 MemMov:
 	.space 0x4
-	.global ov02_0235AA94
-ov02_0235AA94:
+	.global Rakuraku_State
+Rakuraku_State:
 	.space 0x4
 	.global DWCiMsgCmn
 DWCiMsgCmn:
@@ -302,8 +302,8 @@ MemSearch:
 	.global MemSet
 MemSet:
 	.space 0x4
-	.global ov02_0235AB4C
-ov02_0235AB4C:
+	.global MemSnd
+MemSnd:
 	.space 0x4
 	.global ov02_0235AB50
 ov02_0235AB50:
@@ -335,8 +335,8 @@ MemCell:
 	.global ov02_0235AB78
 ov02_0235AB78:
 	.space 0x8
-	.global ov02_0235AB80
-ov02_0235AB80:
+	.global MemEffect
+MemEffect:
 	.space 0x4
 	.global ov02_0235AB84
 ov02_0235AB84:

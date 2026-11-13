@@ -523,12 +523,12 @@ _02337838:
 	cmp r0, #0
 	bne _0233787C
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _0233787C:
 	mov r0, #0
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _023379BC ; =MemKb10
 	add sp, sp, #8
 	ldr r0, [r0]
@@ -569,12 +569,12 @@ _023378F4:
 	bne _02337920
 _02337910:
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _02337920:
 	mov r0, #0
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _023379BC ; =MemKb10
 	add r1, r4, #0xa
 	ldr r0, [r0]
@@ -600,7 +600,7 @@ _02337960:
 	cmp r0, #0
 	beq _023379A0
 	mov r0, #0
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _023379BC ; =MemKb10
 	add r1, r7, #0xc
 	ldr r0, [r0]
@@ -822,7 +822,7 @@ _02337C30:
 	cmp r1, #0
 	bne _02337CC8
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _02337D84 ; =MemKb10
 	mvn r1, #0
 	ldr r0, [r0]
@@ -963,7 +963,7 @@ _02337E48:
 	ldmia sp!, {r3, pc}
 _02337E88:
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldmia sp!, {r3, pc}
 _02337E94:
 	sub r1, r2, #0xa
@@ -980,7 +980,7 @@ _02337E94:
 	bne _02337ED0
 _02337EC4:
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldmia sp!, {r3, pc}
 _02337ED0:
 	ldr r1, _02337F78 ; =Keyboard10_SKEY_OUT
@@ -1007,7 +1007,7 @@ _02337EF4:
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _02337F70 ; =MemKb10
 	mov r1, #1
 	ldr r0, [r0]
@@ -1338,7 +1338,7 @@ _023383A0:
 _023383C8:
 	bl Keyboard10_DispFocus
 	mov r0, #8
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023383D8: .word MemKb10

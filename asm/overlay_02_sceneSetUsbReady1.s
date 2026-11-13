@@ -12,7 +12,7 @@ Dwci_SceneSetUsbReady1: ; 0x02346174
 	strb r1, [r0]
 	bl SceneSetUsbReady1_InitGraphics
 	mov r0, #8
-	bl Dwci_HLlLoad
+	bl DWCi_HLlLoad
 	mov r0, #2
 	bl DWCi_CMNlStep
 	add r0, sp, #0x16
@@ -34,7 +34,7 @@ Dwci_SceneSetUsbReady1: ; 0x02346174
 	ldr r0, _02346200 ; =SceneSetUsbReady1_CbUsb
 	bl DWCi_USBAPlBegin
 	mov r0, #0xb
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _02346204 ; =SceneSetUsbReady1_ProcInit
 	bl Dwci_ChangeScene
 	add sp, sp, #0x6c
@@ -99,7 +99,7 @@ SceneSetUsbReady1_ProcInit: ; 0x023462B0
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
 	bl Dwci_GXlVisible
@@ -114,7 +114,7 @@ _023462E0: .word SceneSetUsbReady1_ProcInit1
 SceneSetUsbReady1_ProcInit1: ; 0x023462E4
 	stmdb sp!, {r3, lr}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #2
@@ -187,9 +187,9 @@ SceneSetUsbReady1_Button: ; 0x02346388
 	ldr r0, _023463CC ; =ov02_0235AB30
 	mov r1, #2
 	strb r1, [r0]
-	bl Dwci_SndlStop
+	bl DWCi_SNDlStop
 	mov r0, #7
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _023463D0 ; =SceneSetUsbReady1_EndScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -203,7 +203,7 @@ SceneSetUsbReady1_EndScene: ; 0x023463D4
 	stmdb sp!, {r3, lr}
 	bl DWCi_BTNlDisable
 	mov r0, #8
-	bl Dwci_EfflWait
+	bl DWCi_EFFlWait
 	ldr r0, _023463F0 ; =SceneSetUsbReady1_EndScene1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -215,7 +215,7 @@ _023463F0: .word SceneSetUsbReady1_EndScene1
 SceneSetUsbReady1_EndScene1: ; 0x023463F4
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl DWCi_BTNlEnd
@@ -229,13 +229,13 @@ SceneSetUsbReady1_EndScene1: ; 0x023463F4
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 _02346438:
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	ldr r0, _0234645C ; =SceneSetUsbReady1_EndScene2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -248,7 +248,7 @@ _0234645C: .word SceneSetUsbReady1_EndScene2
 SceneSetUsbReady1_EndScene2: ; 0x02346460
 	stmdb sp!, {r3, lr}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02346544 ; =ov02_0235AB30
@@ -256,7 +256,7 @@ SceneSetUsbReady1_EndScene2: ; 0x02346460
 	cmp r0, #2
 	bne _02346494
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 _02346494:
@@ -332,9 +332,9 @@ _02346574: ; jump table
 _02346584:
 	mov r0, #3
 	strb r0, [r1]
-	bl Dwci_SndlStop
+	bl DWCi_SNDlStop
 	mov r0, #0x12
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	mov r1, #1
 	mov ip, #0
 	mov r2, r1
@@ -349,12 +349,12 @@ _02346584:
 _023465C4:
 	mov r0, #1
 	strb r0, [r1]
-	bl Dwci_SndlStop
+	bl DWCi_SNDlStop
 	ldr r0, _02346638 ; =SceneSetUsbReady1_EndScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _023465DC:
-	bl Dwci_SndlStop
+	bl DWCi_SNDlStop
 	mov r0, #0
 	bl DWCi_USBAPlSetCallback
 	mov r2, #1
@@ -370,9 +370,9 @@ _023465DC:
 _02346610:
 	mov r0, #2
 	strb r0, [r1]
-	bl Dwci_SndlStop
+	bl DWCi_SNDlStop
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _02346638 ; =SceneSetUsbReady1_EndScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -390,7 +390,7 @@ SceneSetUsbReady1_ProcNotFound: ; 0x02346640
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #6
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	bl DWCi_WINlEnd
 	ldr r0, _02346668 ; =SceneSetUsbReady1_ProcNotFound1
 	bl Dwci_ChangeScene
@@ -424,14 +424,14 @@ SceneSetUsbReady1_ProcBoth__02346EB8: ; 0x0234668C
 	mov r2, #3
 	mov r0, #6
 	strb r2, [r1]
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	b _023466D0
 _023466BC:
 	ldr r1, _023466E0 ; =ov02_0235AB30
 	mov r2, #1
 	mov r0, #7
 	strb r2, [r1]
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 _023466D0:
 	bl DWCi_WINlEnd
 	ldr r0, _023466E4 ; =SceneSetUsbReady1_ProcBoth__02346F14
@@ -457,7 +457,7 @@ SceneSetUsbReady1_ProcBoth__02346F14: ; 0x023466E8
 	ldmia sp!, {r3, pc}
 _02346714:
 	mov r0, #0xb
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	bl DWCi_BTNlEnable
 	ldr r1, _02346740 ; =ov02_0235AB30
 	mov r2, #0

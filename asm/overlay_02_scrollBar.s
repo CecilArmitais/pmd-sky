@@ -170,9 +170,9 @@ _02346B44:
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0x16
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	mov r0, #0
-	bl Dwci_SndlSetVolume
+	bl DWCi_SNDlSetVolume
 	ldr r0, _02346C5C ; =MemSb
 	mov r2, #1
 	ldr r1, [r0]
@@ -289,7 +289,7 @@ _02346CD4:
 	strb r1, [r0, #0x1d]
 	ldmia sp!, {r3, r4, pc}
 _02346CFC:
-	bl Dwci_SndlStop
+	bl DWCi_SNDlStop
 	ldr r0, _02346D28 ; =MemSb
 	mov r3, #0
 	ldr r2, [r0]
@@ -322,7 +322,7 @@ playSound: ; 0x02346D30
 	rsb r1, r4, #6
 	bl FX_DivS32
 _02346D68:
-	bl Dwci_SndlSetVolume
+	bl DWCi_SNDlSetVolume
 	cmp r4, #2
 	mvnlt r1, #0xff
 	blt _02346D94
@@ -335,7 +335,7 @@ _02346D68:
 	sub r1, r0, #0x100
 _02346D94:
 	ldr r0, _02346DA4 ; =0x0000FFFF
-	bl Dwci_SndlSetPitch
+	bl DWCi_SNDlSetPitch
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02346DA0: .word MemSb

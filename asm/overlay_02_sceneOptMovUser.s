@@ -104,7 +104,7 @@ SceneOptMovUser_ProcInit: ; 0x0233C0BC
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
 	bl Dwci_GXlVisible
@@ -119,7 +119,7 @@ _0233C0EC: .word SceneOptMovUser_ProcInit1
 SceneOptMovUser_ProcInit1: ; 0x0233C0F0
 	stmdb sp!, {r3, lr}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _0233C110 ; =SceneOptMovUser_ProcInit2
@@ -159,14 +159,14 @@ _0233C15C:
 	mov r2, #0
 	mov r0, #7
 	strb r2, [r1, #1]
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	b _0233C188
 _0233C174:
 	ldr r1, _0233C1A0 ; =ov02_0235AAC4
 	mov r2, #1
 	mov r0, #0xe
 	strb r2, [r1, #1]
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 _0233C188:
 	mov r0, #0
 	bl DWCi_MOVlChangeCallback
@@ -203,13 +203,13 @@ SceneOptMovUser_EndScene: ; 0x0233C1B0
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 _0233C1E4:
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	ldr r0, _0233C208 ; =SceneOptMovUser_EndScene1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -222,11 +222,11 @@ _0233C208: .word SceneOptMovUser_EndScene1
 SceneOptMovUser_EndScene1: ; 0x0233C20C
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _0233C260 ; =ov02_0235AAC4

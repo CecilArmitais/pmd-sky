@@ -59,7 +59,7 @@ SceneSetTestCompletet_ProcInit: ; 0x02345790
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
 	bl Dwci_GXlVisible
@@ -74,7 +74,7 @@ _023457C0: .word SceneSetTestCompletet_ProcInit1
 SceneSetTestCompletet_ProcInit1: ; 0x023457C4
 	stmdb sp!, {r3, lr}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _023457E4 ; =SceneSetTestCompletet_ProcScene
@@ -112,12 +112,12 @@ _0234581C:
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	ldr r0, _02345850 ; =SceneSetTestCompletet_EndScene1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -129,11 +129,11 @@ _02345850: .word SceneSetTestCompletet_EndScene1
 SceneSetTestCompletet_EndScene1: ; 0x02345854
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl DWCi_STEPlIsEnd

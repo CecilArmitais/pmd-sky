@@ -218,7 +218,7 @@ _0233FF88:
 	mov r5, r0
 	ldr r0, [r1]
 	mov r1, r6
-	bl Dwci_MsglGet
+	bl DWCi_MSGlGet
 	ldr r3, _02340074 ; =ov02_0235AAE8
 	mov r4, r0
 	ldr r3, [r3]
@@ -289,7 +289,7 @@ SceneSetError_ProcInit: ; 0x023400A0
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
 	bl Dwci_GXlVisible
@@ -304,11 +304,11 @@ _023400D0: .word SceneSetError_ProcInit1
 SceneSetError_ProcInit1: ; 0x023400D4
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #4
@@ -368,7 +368,7 @@ SceneSetError_Button: ; 0x02340170
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #6
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _02340194 ; =SceneSetError_EndScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -381,7 +381,7 @@ SceneSetError_EndScene: ; 0x02340198
 	stmdb sp!, {r3, lr}
 	bl DWCi_BTNlDisable
 	mov r0, #8
-	bl Dwci_EfflWait
+	bl DWCi_EFFlWait
 	ldr r0, _023401B4 ; =SceneSetError_EndScene1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -393,7 +393,7 @@ _023401B4: .word SceneSetError_EndScene1
 SceneSetError_EndScene1: ; 0x023401B8
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl DWCi_BTNlEnd
@@ -401,12 +401,12 @@ SceneSetError_EndScene1: ; 0x023401B8
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	ldr r0, _02340204 ; =SceneSetError_EndScene2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -418,11 +418,11 @@ _02340204: .word SceneSetError_EndScene2
 SceneSetError_EndScene2: ; 0x02340208
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl DWCi_BTNlIsEnd

@@ -7,9 +7,9 @@
 DWCi_SceneInit: ; 0x0233963C
 	stmdb sp!, {r3, lr}
 	bl DWCi_SETTIGNlInit
-	bl Dwci_MsglInit
+	bl DWCi_MSGlInit
 	bl DWCi_FOCUSlInit
-	bl Dwci_HLlInit
+	bl DWCi_HLlInit
 	bl DWCi_COMMENTlInit
 	bl Dwci_Language__0233961C
 	cmp r0, #1
@@ -19,7 +19,7 @@ DWCi_SceneInit: ; 0x0233963C
 	cmp r0, #0
 	beq _02339684
 	ldr r0, _023397B4 ; =ov02_02353608
-	bl Dwci_MsglRead
+	bl DWCi_MSGlRead
 	ldr r1, _023397B8 ; =DWCiMsgCmn
 	str r0, [r1]
 	b _0233969C
@@ -27,7 +27,7 @@ _02339684:
 	bl Dwci_Language__0233961C
 	ldr r1, _023397BC ; =MSG_FILE
 	ldr r0, [r1, r0, lsl #2]
-	bl Dwci_MsglRead
+	bl DWCi_MSGlRead
 	ldr r1, _023397B8 ; =DWCiMsgCmn
 	str r0, [r1]
 _0233969C:
@@ -140,12 +140,12 @@ procFade: ; 0x0233981C
 	mov r2, r0
 	mov r1, #1
 	mov r3, #0x14
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #2
 	mov r2, r0
 	mov r1, #0
 	mov r3, #0x14
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	ldr r0, _02339854 ; =SceneInit_ProcWait
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -157,11 +157,11 @@ _02339854: .word SceneInit_ProcWait
 SceneInit_ProcWait: ; 0x02339858
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl Dwci_Entry

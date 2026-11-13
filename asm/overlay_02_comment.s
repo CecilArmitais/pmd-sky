@@ -41,7 +41,7 @@ DWCi_COMMENTlDispEx: ; 0x02334C3C
 	mov r1, r7
 	mov r2, r6
 	mov r3, r5
-	bl Dwci_MsglGetEx
+	bl DWCi_MSGlGetEx
 	mov r5, r0
 	bl DWCi_CMNlFontFlag
 	mov r1, #0x40

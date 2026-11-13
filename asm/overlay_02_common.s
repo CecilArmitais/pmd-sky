@@ -108,7 +108,7 @@ DWCi_CMNlMsgDraw: ; 0x02334E70
 	mov r5, r0
 	ldr r0, [r1]
 	mov r1, r4
-	bl Dwci_MsglGet
+	bl DWCi_MSGlGet
 	mov r4, r0
 	bl DWCi_CMNlFontFlag
 	mov r1, #0x70
@@ -143,7 +143,7 @@ DWCi_CMNlMsgNameDraw: ; 0x02334EE4
 	mov r4, r0
 	ldr r0, [r1]
 	mov r1, r6
-	bl Dwci_MsglGet
+	bl DWCi_MSGlGet
 	mov r6, r0
 	bl DWCi_CMNlFontFlag
 	mov r1, #0x5e

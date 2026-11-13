@@ -11,7 +11,7 @@ DWCi_SceneOptMenu: ; 0x0233A904
 	strb r1, [r0, #1]
 	bl SceneOptMenu_InitGraphics
 	mov r0, #0x10
-	bl Dwci_HLlLoad
+	bl DWCi_HLlLoad
 	mov r0, #3
 	bl DWCi_STEPlChangeScr
 	mov r0, #0x39
@@ -177,12 +177,12 @@ SceneOptMenu_ProcInit: ; 0x0233AB68
 	mov r2, r1
 	mov r0, #2
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #2
 	mov r1, #0
 	mov r2, #0x14
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlVisible
@@ -200,11 +200,11 @@ _0233ABB8: .word SceneOptMenu_ProcInit1
 SceneOptMenu_ProcInit1: ; 0x0233ABBC
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
@@ -329,7 +329,7 @@ SceneOptMenu_Button: ; 0x0233AD2C
 	ldmia sp!, {pc}
 _0233AD50:
 	mov r0, #7
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	b _0233ADB8
 _0233AD5C:
 	add r0, sp, #0
@@ -344,14 +344,14 @@ _0233AD5C:
 	cmpeq r1, #0
 	bne _0233ADA0
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	mvn r0, #0
 	bl DWCi_BTNlSetForce
 	add sp, sp, #0x14
 	ldmia sp!, {pc}
 _0233ADA0:
 	mov r0, #6
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	bl SceneOptMenu_DispPush
 	ldr r0, _0233ADC8 ; =ov02_0235AAA8
 	mov r1, #1
@@ -371,7 +371,7 @@ SceneOptMenu_EndScene: ; 0x0233ADD0
 	stmdb sp!, {r3, lr}
 	bl DWCi_BTNlDisable
 	mov r0, #8
-	bl Dwci_EfflWait
+	bl DWCi_EFFlWait
 	ldr r0, _0233ADEC ; =SceneOptMenu_EndScene1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -383,7 +383,7 @@ _0233ADEC: .word SceneOptMenu_EndScene1
 SceneOptMenu_EndScene1: ; 0x0233ADF0
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _0233AE4C ; =ov02_0235AAA8
@@ -396,12 +396,12 @@ _0233AE18:
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x14
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	ldr r0, _0233AE50 ; =SceneOptMenu_EndScene2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -414,11 +414,11 @@ _0233AE50: .word SceneOptMenu_EndScene2
 SceneOptMenu_EndScene2: ; 0x0233AE54
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl DWCi_BTNlIsEnd
@@ -507,7 +507,7 @@ _0233AF88:
 _0233AF9C:
 	strb r0, [r1]
 	mov r0, #8
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _0233AFDC ; =ov02_0235AAA8
 	ldr ip, _0233AFE0 ; =SceneOptMenu_R_FOCUS
 	ldrb r0, [r0]

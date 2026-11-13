@@ -59,7 +59,7 @@ SceneOptMovDisconnect_ProcInit: ; 0x0233BAB8
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
 	bl Dwci_GXlVisible
@@ -74,7 +74,7 @@ _0233BAE8: .word SceneOptMovDisconnect_ProcInit1
 SceneOptMovDisconnect_ProcInit1: ; 0x0233BAEC
 	stmdb sp!, {r3, lr}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl DWCi_MOVlIsEnd
@@ -107,12 +107,12 @@ SceneOptMovDisconnect_EndScene: ; 0x0233BB30
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	ldr r0, _0233BB68 ; =SceneOptMovDisconnect_EndScene1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -124,11 +124,11 @@ _0233BB68: .word SceneOptMovDisconnect_EndScene1
 SceneOptMovDisconnect_EndScene1: ; 0x0233BB6C
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0

@@ -30,7 +30,7 @@ DWCi_SceneSetSelectWay: ; 0x02344AF0
 	streqb r1, [r0]
 _02344B4C:
 	bl SceneSetSelectWay_InitGraphics
-	bl Dwci_HLlLoadSet
+	bl DWCi_HLlLoadSet
 	bl Dwci_Language__0233961C
 	mov r5, r0
 	ldrb r1, [r4, #0xf4]
@@ -154,12 +154,12 @@ SceneSetSelectWay_ProcInit: ; 0x02344D00
 	mov r2, r1
 	mov r0, #2
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #2
 	mov r1, #0
 	mov r2, #0x14
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlVisible
@@ -177,11 +177,11 @@ _02344D50: .word SceneSetSelectWay_ProcInit1
 SceneSetSelectWay_ProcInit1: ; 0x02344D54
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
@@ -342,11 +342,11 @@ SceneSetSelectWay_Button: ; 0x02344F54
 	ldmia sp!, {r3, pc}
 _02344F70:
 	mov r0, #7
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	b _02344F94
 _02344F7C:
 	mov r0, #6
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	bl SceneSetSelectWay_DispPush
 	ldr r0, _02344FA0 ; =ov02_0235AB14
 	mov r1, #1
@@ -365,7 +365,7 @@ SceneSetSelectWay_EndScene: ; 0x02344FA8
 	stmdb sp!, {r3, lr}
 	bl DWCi_BTNlDisable
 	mov r0, #8
-	bl Dwci_EfflWait
+	bl DWCi_EFFlWait
 	ldr r0, _02344FC4 ; =SceneSetSelectWay_EndScene1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -377,7 +377,7 @@ _02344FC4: .word SceneSetSelectWay_EndScene1
 SceneSetSelectWay_EndScene1: ; 0x02344FC8
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02345024 ; =ov02_0235AB14
@@ -390,12 +390,12 @@ _02344FF0:
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x14
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	ldr r0, _02345028 ; =SceneSetSelectWay_EndScene2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -408,11 +408,11 @@ _02345028: .word SceneSetSelectWay_EndScene2
 SceneSetSelectWay_EndScene2: ; 0x0234502C
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl DWCi_BTNlIsEnd
@@ -519,7 +519,7 @@ SceneSetSelectWay_MoveFocus: ; 0x0234515C
 	strb r1, [r0, #1]
 _023451BC:
 	mov r0, #8
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	mov r0, #1
 	bl Dwci_Flag
 	mov r6, r0

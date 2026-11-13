@@ -11,7 +11,7 @@ Dwci_SceneSetUsbReady: ; 0x02345DC8
 	strb r1, [r0]
 	bl SceneSetUsbReady_InitGraphics
 	mov r0, #8
-	bl Dwci_HLlLoad
+	bl DWCi_HLlLoad
 	mov r0, #0x38
 	sub r1, r0, #0x39
 	mov r2, #0
@@ -82,12 +82,12 @@ SceneSetUsbReady_ProcInit: ; 0x02345EC0
 	mov r2, r1
 	mov r0, #2
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #2
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlVisible
@@ -105,11 +105,11 @@ _02345F10: .word SceneSetUsbReady_ProcInit1
 SceneSetUsbReady_ProcInit1: ; 0x02345F14
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #6
@@ -180,11 +180,11 @@ SceneSetUsbReady_Button: ; 0x02345FC8
 	ldmia sp!, {r3, pc}
 _02345FE4:
 	mov r0, #7
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	b _02346004
 _02345FF0:
 	mov r0, #6
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _02346010 ; =ov02_0235AB2C
 	mov r1, #1
 	strb r1, [r0]
@@ -202,7 +202,7 @@ SceneSetUsbReady_EndScene: ; 0x02346018
 	stmdb sp!, {r3, lr}
 	bl DWCi_BTNlDisable
 	mov r0, #8
-	bl Dwci_EfflWait
+	bl DWCi_EFFlWait
 	ldr r0, _02346034 ; =SceneSetUsbReady_EndScene1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -214,7 +214,7 @@ _02346034: .word SceneSetUsbReady_EndScene1
 SceneSetUsbReady_EndScene1: ; 0x02346038
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl DWCi_BTNlEnd
@@ -226,13 +226,13 @@ SceneSetUsbReady_EndScene1: ; 0x02346038
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 _02346074:
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	ldr r0, _02346098 ; =SceneSetUsbReady_EndScene2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -245,7 +245,7 @@ _02346098: .word SceneSetUsbReady_EndScene2
 SceneSetUsbReady_EndScene2: ; 0x0234609C
 	stmdb sp!, {r3, lr}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02346148 ; =ov02_0235AB2C
@@ -253,7 +253,7 @@ SceneSetUsbReady_EndScene2: ; 0x0234609C
 	cmp r0, #0
 	bne _023460D0
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 _023460D0:

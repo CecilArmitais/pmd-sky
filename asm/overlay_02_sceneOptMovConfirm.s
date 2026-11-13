@@ -54,7 +54,7 @@ SceneOptMovConfirm_ProcInit: ; 0x0233B52C
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
 	bl Dwci_GXlVisible
@@ -69,11 +69,11 @@ _0233B55C: .word SceneOptMovConfirm_ProcInit1
 SceneOptMovConfirm_ProcInit1: ; 0x0233B560
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #4
@@ -133,7 +133,7 @@ SceneOptMovConfirm_Button: ; 0x0233B5FC
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #6
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _0233B620 ; =SceneOptMovConfirm_EndScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -146,7 +146,7 @@ SceneOptMovConfirm_EndScene: ; 0x0233B624
 	stmdb sp!, {r3, lr}
 	bl DWCi_BTNlDisable
 	mov r0, #8
-	bl Dwci_EfflWait
+	bl DWCi_EFFlWait
 	ldr r0, _0233B640 ; =SceneOptMovConfirm_EndScene1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -158,7 +158,7 @@ _0233B640: .word SceneOptMovConfirm_EndScene1
 SceneOptMovConfirm_EndScene1: ; 0x0233B644
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl DWCi_BTNlEnd
@@ -166,7 +166,7 @@ SceneOptMovConfirm_EndScene1: ; 0x0233B644
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	ldr r0, _0233B67C ; =SceneOptMovConfirm_EndScene2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -178,7 +178,7 @@ _0233B67C: .word SceneOptMovConfirm_EndScene2
 SceneOptMovConfirm_EndScene2: ; 0x0233B680
 	stmdb sp!, {r3, lr}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl DWCi_BTNlIsEnd

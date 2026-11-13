@@ -39,7 +39,7 @@ _0233E500:
 	bl SceneSetEdit32_InitGraphics
 	ldr r0, [sp, #8]
 	add r0, r0, #9
-	bl Dwci_HLlLoad
+	bl DWCi_HLlLoad
 	ldr r0, [sp, #4]
 	cmp r0, #1
 	bne _0233E530
@@ -147,12 +147,12 @@ SceneSetEdit32_ProcInit: ; 0x0233E678
 	mov r2, r1
 	mov r0, #2
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #2
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlVisible
@@ -170,16 +170,16 @@ _0233E6C8: .word SceneSetEdit32_ProcInit1
 SceneSetEdit32_ProcInit1: ; 0x0233E6CC
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl DWCi_KBlInit
 	mov r0, #0x14
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _0233E740 ; =MemSse
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x29]
@@ -255,7 +255,7 @@ _0233E7C4:
 	cmp r0, #0
 	beq _0233E91C
 	mov r0, #3
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r1, _0233E92C ; =MemSse
 	mov r0, #0
 	ldr r3, [r1]
@@ -277,7 +277,7 @@ _0233E81C:
 	b _0233E91C
 _0233E828:
 	mov r0, #7
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r1, _0233E92C ; =MemSse
 	ldr r0, _0233E930 ; =SceneSetEdit32_EndScene
 	ldr r1, [r1]
@@ -290,7 +290,7 @@ _0233E84C:
 	cmp r0, #0
 	beq _0233E874
 	mov r0, #6
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _0233E92C ; =MemSse
 	mov r1, #1
 	ldr r0, [r0]
@@ -302,7 +302,7 @@ _0233E874:
 	ldr r1, [r0]
 	mov r0, #9
 	strb r2, [r1, #0x2a]
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 _0233E88C:
 	ldr r0, _0233E92C ; =MemSse
 	ldr r1, _0233E934 ; =0xC1FFFCFF
@@ -322,7 +322,7 @@ _0233E8B8:
 	cmp r0, #0x20
 	beq _0233E91C
 	mov r0, #1
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r1, _0233E92C ; =MemSse
 	mov r0, #1
 	ldr r3, [r1]
@@ -361,7 +361,7 @@ SceneSetEdit32_Draw: ; 0x0233E938
 SceneSetEdit32_EndScene: ; 0x0233E93C
 	stmdb sp!, {r3, lr}
 	mov r0, #8
-	bl Dwci_EfflWait
+	bl DWCi_EFFlWait
 	ldr r0, _0233E954 ; =SceneSetEdit32_EndScene1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -373,12 +373,12 @@ _0233E954: .word SceneSetEdit32_EndScene1
 SceneSetEdit32_EndScene1: ; 0x0233E958
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl DWCi_KBlEnd
 	mov r0, #0x15
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _0233E984 ; =SceneSetEdit32_EndScene2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -634,11 +634,11 @@ SceneSetEdit32_ProcWin: ; 0x0233ECC0
 	ldmia sp!, {r3, pc}
 _0233ECF0:
 	mov r0, #7
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	b _0233ED04
 _0233ECFC:
 	mov r0, #0xe
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 _0233ED04:
 	bl DWCi_WINlEnd
 	ldr r0, _0233ED18 ; =SceneSetEdit32_ProcWin1
@@ -826,7 +826,7 @@ SceneSetEdit32_ProcError: ; 0x0233EF58
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #6
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	bl DWCi_WINlEnd
 	ldr r0, _0233EF80 ; =SceneSetEdit32_ProcError1
 	bl Dwci_ChangeScene

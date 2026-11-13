@@ -29,7 +29,7 @@ _0233CF2C:
 	ldr r1, [r1, #4]
 	strb r0, [r1, #0x51]
 	bl SceneSetApList_InitGraphics
-	bl Dwci_HLlLoadSet
+	bl DWCi_HLlLoadSet
 	mov r0, #0x34
 	sub r1, r0, #0x35
 	mov r2, #0
@@ -314,12 +314,12 @@ SceneSetApList_ProcInit: ; 0x0233D334
 	mov r2, r1
 	mov r0, #2
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #2
 	mov r1, #0
 	mov r2, #0x1d
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlVisible
@@ -337,11 +337,11 @@ _0233D384: .word SceneSetApList_ProcInit1
 SceneSetApList_ProcInit1: ; 0x0233D388
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
@@ -441,7 +441,7 @@ _0233D4B0:
 	cmp r5, r0
 	blt _0233D4EC
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	b _0233D514
 _0233D4EC:
 	mov r0, #1
@@ -618,7 +618,7 @@ _0233D718:
 	ldr r1, _0233D8B8 ; =ov02_0235AAD8
 	strh r0, [r1, #2]
 	mov r0, #0x13
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	bl drawApInfo
 	ldr r0, _0233D8B8 ; =ov02_0235AAD8
 	mov r1, #0x1c
@@ -658,7 +658,7 @@ _0233D7C4:
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _0233D8B8 ; =ov02_0235AAD8
 	mov r1, #1
 	ldr r0, [r0, #4]
@@ -666,7 +666,7 @@ _0233D7C4:
 	ldmia sp!, {r3, pc}
 _0233D800:
 	mov r0, #0x13
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	mov r0, #0
 	ldr r1, _0233D8BC ; =SceneSetApList_TaskUp
 	mov r2, r0
@@ -691,7 +691,7 @@ _0233D850:
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _0233D8B8 ; =ov02_0235AAD8
 	mov r1, #1
 	ldr r0, [r0, #4]
@@ -699,7 +699,7 @@ _0233D850:
 	ldmia sp!, {r3, pc}
 _0233D878:
 	mov r0, #0x13
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	mov r0, #0
 	ldr r1, _0233D8C0 ; =SceneSetApList_TaskDown
 	mov r2, r0
@@ -739,7 +739,7 @@ SceneSetApList_Button: ; 0x0233D8C4
 	ldmia sp!, {r3, pc}
 _0233D8FC:
 	mov r0, #7
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	b _0233D9B8
 _0233D908:
 	ldr r0, _0233D9C4 ; =ov02_0235AAD8
@@ -750,7 +750,7 @@ _0233D908:
 	mov r2, #1
 	mov r0, #6
 	strb r2, [r1, #0x54]
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	bl SceneSetApList_DispPushButton
 	b _0233D9B8
 _0233D934:
@@ -768,7 +768,7 @@ _0233D934:
 	cmp r0, #2
 	bne _0233D9A0
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	bl DWCi_SBlDisable
 	bl DWCi_BTNlDisable
 	mov r1, #1
@@ -787,7 +787,7 @@ _0233D9A0:
 	ldr r1, [r2, #4]
 	mov r0, #6
 	strb lr, [r1, #0x52]
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 _0233D9B8:
 	ldr r0, _0233D9CC ; =SceneSetApList_EndScene
 	bl Dwci_ChangeScene
@@ -803,7 +803,7 @@ SceneSetApList_EndScene: ; 0x0233D9D0
 	stmdb sp!, {r3, lr}
 	bl DWCi_BTNlDisable
 	mov r0, #8
-	bl Dwci_EfflWait
+	bl DWCi_EFFlWait
 	ldr r0, _0233D9EC ; =SceneSetApList_EndScene1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -815,7 +815,7 @@ _0233D9EC: .word SceneSetApList_EndScene1
 SceneSetApList_EndScene1: ; 0x0233D9F0
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _0233DA58 ; =ov02_0235AAD8
@@ -832,12 +832,12 @@ _0233DA24:
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x1d
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	ldr r0, _0233DA5C ; =SceneSetApList_EndScene2
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -850,11 +850,11 @@ _0233DA5C: .word SceneSetApList_EndScene2
 SceneSetApList_EndScene2: ; 0x0233DA60
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
 	bl DWCi_BTNlIsEnd
@@ -1407,7 +1407,7 @@ _0233E1F0:
 	streqb r0, [r1]
 	beq _0233E2BC
 	mov r0, #0x13
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	mov r0, #0
 	ldr r1, _0233E308 ; =SceneSetApList_TaskUp
 	mov r2, r0
@@ -1463,7 +1463,7 @@ _0233E2BC:
 	cmp r0, #0
 	ldmneia sp!, {r4, pc}
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _0233E304 ; =ov02_0235AAD8
 	mov r1, #1
 	ldr r0, [r0, #4]
@@ -1471,7 +1471,7 @@ _0233E2BC:
 	ldmia sp!, {r4, pc}
 _0233E2F4:
 	mov r0, #8
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	bl SceneSetApList_DispFocus
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -1491,7 +1491,7 @@ scrollUp: ; 0x0233E30C
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _0233E378 ; =ov02_0235AAD8
 	mov r1, #1
 	ldr r0, [r0, #4]
@@ -1499,7 +1499,7 @@ scrollUp: ; 0x0233E30C
 	ldmia sp!, {r3, pc}
 _0233E34C:
 	mov r0, #0x13
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	mov r0, #0
 	ldr r1, _0233E37C ; =SceneSetApList_TaskUp
 	mov r2, r0
@@ -1531,7 +1531,7 @@ _0233E3A8:
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #9
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _0233E3FC ; =ov02_0235AAD8
 	mov r1, #1
 	ldr r0, [r0, #4]
@@ -1539,7 +1539,7 @@ _0233E3A8:
 	ldmia sp!, {r3, pc}
 _0233E3D0:
 	mov r0, #0x13
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	mov r0, #0
 	ldr r1, _0233E400 ; =SceneSetApList_TaskDown
 	mov r2, r0
@@ -1578,7 +1578,7 @@ SceneSetApList_ProcError: ; 0x0233E434
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #6
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	bl DWCi_WINlEnd
 	ldr r0, _0233E45C ; =SceneSetApList_ProcError1
 	bl Dwci_ChangeScene

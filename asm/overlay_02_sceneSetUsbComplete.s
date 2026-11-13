@@ -11,11 +11,11 @@ Dwci_SceneSetUsbComplete: ; 0x02345BBC
 	strb r1, [r0]
 	bl SceneSetUsbComplete_InitGraphics
 	mov r0, #8
-	bl Dwci_HLlLoad
+	bl DWCi_HLlLoad
 	mov r0, #0x29
 	bl DWCi_CMNlMsgDraw
 	mov r0, #0x10
-	bl Dwci_SndlPlay
+	bl DWCi_SNDlPlay
 	ldr r0, _02345BF8 ; =SceneSetUsbComplete_ProcInit
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -68,7 +68,7 @@ SceneSetUsbComplete_ProcInit: ; 0x02345C7C
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
 	bl Dwci_GXlVisible
@@ -83,7 +83,7 @@ _02345CAC: .word SceneSetUsbComplete_ProcInit1
 SceneSetUsbComplete_ProcInit1: ; 0x02345CB0
 	stmdb sp!, {r3, lr}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02345CD0 ; =SceneSetUsbComplete_ProcScene
@@ -113,12 +113,12 @@ SceneSetUsbComplete_EndScene: ; 0x02345CE8
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	ldr r0, _02345D20 ; =SceneSetUsbComplete_EndScene1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -130,11 +130,11 @@ _02345D20: .word SceneSetUsbComplete_EndScene1
 SceneSetUsbComplete_EndScene1: ; 0x02345D24
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0

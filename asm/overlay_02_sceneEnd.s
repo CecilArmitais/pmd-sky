@@ -10,12 +10,12 @@ Dwci_SceneEnd: ; 0x0233958C
 	mov r1, #1
 	mov r2, #0x3f
 	mov r3, #0x14
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x3f
 	mov r3, #0x14
-	bl Dwci_EfflFade
+	bl DWCi_EFFlFade
 	ldr r0, _023395C4 ; =SceneEnd_EndScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -27,11 +27,11 @@ _023395C4: .word SceneEnd_EndScene
 SceneEnd_EndScene: ; 0x023395C8
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_EfflCheck
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
@@ -44,12 +44,12 @@ SceneEnd_EndScene: ; 0x023395C8
 	bl Dwci_CeinlRelease
 	mov r0, #0
 	bl Dwci_CeinlRelease
-	bl Dwci_HLlEnd
+	bl DWCi_HLlEnd
 	bl DWCi_FOCUSlEnd
 	ldr r0, _02339638 ; =DWCiMsgCmn
 	ldr r0, [r0]
-	bl Dwci_MsglRelease
-	bl Dwci_MsglEnd
+	bl DWCi_MSGlRelease
+	bl DWCi_MSGlEnd
 	bl DWCi_SETTIGNlEnd
 	bl Dwci_EndUtility
 	ldmia sp!, {r3, pc}

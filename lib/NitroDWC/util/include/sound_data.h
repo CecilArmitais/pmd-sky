@@ -1,0 +1,45 @@
+/* 
+WiFi GUI SOUND Header
+2005.9.5
+*/
+
+#ifndef SOUND_DATA_H_
+#define SOUND_DATA_H_
+
+//sound_data.sadl の内容をここから↓
+#define WAVE_SE	0
+#define BANK_SE	0
+#define IPL_SE	0
+#define	NCS_SE_KEYINPUT	0
+#define	NCS_SE_KEYINPUT_REL	1
+#define	NCS_SE_BACKSPACE	2
+#define	NCS_SE_BACKSPACE_REL	3
+#define	NCS_SE_ENTER	4
+#define	NCS_SE_ENTER_REL	5
+#define	NCS_SE_MENU_DECIDE	6
+#define	NCS_SE_MENU_CANCEL	7
+#define	NCS_SE_MENU_CURSOR	8
+#define	NCS_SE_SEND_ERROR	9
+#define	NCS_SE_DWCU_SEARCH	10
+#define	NCS_SE_DWCU_SETUP	11
+#define	NCS_SE_DWCU_TEST	12
+#define	NCS_SE_DWCU_STEP	13
+#define	NCS_SE_MENU_CH_DECIDE	14
+#define	NCS_SE_DWCU_SEARCH_FINISH	15
+#define	NCS_SE_DWCU_SETUP_FINISH	16
+#define	NCS_SE_DWCU_TEST_FINISH	17
+#define	NCS_SE_DWCU_SEARCH_ERROR	18
+#define	NCS_SE_SCROLL	19
+#define	NCS_SE_DWCU_KEYBOARD_APPEAR	20
+#define	NCS_SE_DWCU_KEYBOARD_VANISH	21
+#define	NCS_SE_DWCU_SCROLL_BAR	22
+//ここまでコピーし、最後のラベルを下記の”+1”の前に置き換える
+
+#define NCS_SE_LAST				(NCS_SE_DWCU_SCROLL_BAR+1)
+
+#define	NCS_SE_KEYINPUT_EX	NCS_SE_KEYINPUT
+#define	NCS_SE_KEYINPUT_EX_REL	NCS_SE_KEYINPUT_REL
+
+
+#endif
+

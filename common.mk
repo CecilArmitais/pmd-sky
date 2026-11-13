@@ -172,7 +172,7 @@ PRECOMPILE_OBJ_LIBOTHER_DIR := $(dir $(PRECOMPILE_OBJ_LIBOTHER))
 # Directories
 NITROSDK_SRC_SUBDIRS      := os mi snd fs gx fx rtc math std cp pxi dgt spi ctrdg card cht wm wbt mb init syscall
 NITROWIFI_SRC_SUBDIRS     := cps soc wcm stubs/md5
-NITRODWC_SRC_SUBDIRS      := base account bm ac auth gs/serverbrowsing gs gs/gt2 gs/gstats gs/common gs/gp gs/qr2 gs/natneg gs/ghttp
+NITRODWC_SRC_SUBDIRS      := base account bm ac auth util gs/serverbrowsing gs gs/gt2 gs/gstats gs/common gs/gp gs/qr2 gs/natneg gs/ghttp
 NITROSYSTEM_SRC_SUBDIRS   := fnd g2d snd
 
 LIB_SUBDIRS               := DSE NitroSDK MSL_C NitroDWC NitroWiFi NitroCrypto NitroSystem
@@ -326,7 +326,7 @@ NITROSDK_C_OBJS := $(filter $(BUILD_DIR)/lib/NitroSDK/%,$(LIB_C_OBJS))
 $(NITROSDK_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITROSDK) -c -o
 $(NITROWIFI_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITROSDK) -c -o
 $(NITROSYSTEM_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITROSYSTEM) -c -o
-$(NITRODWC_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITRODWC) -I$(WORK_DIR)/lib/NitroDWC/include/base -I$(WORK_DIR)/lib/NitroDWC/include/gs -c -o
+$(NITRODWC_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITRODWC) -I$(WORK_DIR)/lib/NitroDWC/include/base -I$(WORK_DIR)/lib/NitroDWC/include/gs -I$(WORK_DIR)/lib/NitroDWC/include/util -c -o
 
 ifeq ($(LIB_C_SRCS_LIST),)
 $(BUILD_DIR)/lib/NitroSDK/snd/src/snd_util.o: BUILD_C_LIB := $(subst -ipa file,,$(MW_COMPILE_LIB_NITROSDK)) -c -o

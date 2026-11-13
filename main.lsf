@@ -1025,7 +1025,7 @@ Overlay OVY_2
 	Object asm/overlay_02_effect.o
 	Object asm/overlay_02_font.o
 	Object asm/overlay_02_foundation.o
-	Object asm/overlay_02_graphics.o
+	Object lib/NitroDWC/util/src/graphics.o (.text)
 	Object asm/overlay_02_heap.o
 	Object asm/overlay_02_input.o
 	Object asm/overlay_02_interrupt.o

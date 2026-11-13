@@ -101,7 +101,7 @@ _0233C48C: .word SceneOptMovWait_ProcInit2
 	arm_func_start SceneOptMovWait_ProcInit2
 SceneOptMovWait_ProcInit2: ; 0x0233C490
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	ldmeqia sp!, {r3, pc}
@@ -129,14 +129,14 @@ SceneOptMovWait_Input: ; 0x0233C4C8
 	cmp r0, #0
 	beq _0233C4E8
 	mov r0, #0
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, pc}
 _0233C4E8:
 	bl Dwci_IsFold__0233CB70
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, pc}
 	arm_func_end SceneOptMovWait_Input
 
@@ -148,7 +148,7 @@ SceneOptMovWait_Draw: ; 0x0233C500
 	arm_func_start SceneOptMovWait_Button
 SceneOptMovWait_Button: ; 0x0233C504
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl Dwci_SndlStop
@@ -170,7 +170,7 @@ SceneOptMovWait_EndScene: ; 0x0233C530
 	bne _0233C548
 	bl Dwci_MovlEnd
 _0233C548:
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	mov r0, #8
 	bl Dwci_EfflWait
 	ldr r0, _0233C564 ; =SceneOptMovWait_EndScene1
@@ -196,7 +196,7 @@ SceneOptMovWait_EndScene1: ; 0x0233C568
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 _0233C598:
-	bl Dwci_BtnlEnd
+	bl DWCi_BTNlEnd
 	ldr r0, _0233C5E0 ; =ov02_0235AAC8
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -236,7 +236,7 @@ SceneOptMovWait_EndScene2: ; 0x0233C5E8
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 _0233C61C:
-	bl Dwci_BtnlIsEnd
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	ldr r0, _0233C6D0 ; =ov02_0235AAC8
@@ -269,7 +269,7 @@ _0233C670:
 	bne _0233C6A4
 	mov r0, #0
 	bl Dwci_SetParam
-	ldr r0, _0233C6D4 ; =Dwci_SceneOptMenu
+	ldr r0, _0233C6D4 ; =DWCi_SceneOptMenu
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233C6A4:
@@ -287,7 +287,7 @@ _0233C6C0:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233C6D0: .word ov02_0235AAC8
-_0233C6D4: .word Dwci_SceneOptMenu
+_0233C6D4: .word DWCi_SceneOptMenu
 _0233C6D8: .word Dwci_SceneOptMovFailure
 _0233C6DC: .word Dwci_SceneOptMovUser
 	arm_func_end SceneOptMovWait_EndScene2

@@ -91,11 +91,11 @@ _0233A328: .word SceneOptErase1_ProcInit2
 	arm_func_start SceneOptErase1_ProcInit2
 SceneOptErase1_ProcInit2: ; 0x0233A32C
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_BtnlEnable
+	bl DWCi_BTNlEnable
 	ldr r0, _0233A350 ; =SceneOptErase1_ProcScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -120,7 +120,7 @@ SceneOptErase1_Input: ; 0x0233A368
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, pc}
 	arm_func_end SceneOptErase1_Input
 
@@ -132,7 +132,7 @@ SceneOptErase1_Draw: ; 0x0233A388
 	arm_func_start SceneOptErase1_Button
 SceneOptErase1_Button: ; 0x0233A38C
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #6
@@ -147,7 +147,7 @@ _0233A3B0: .word SceneOptErase1_EndScene
 	arm_func_start SceneOptErase1_EndScene
 SceneOptErase1_EndScene: ; 0x0233A3B4
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	mov r0, #8
 	bl Dwci_EfflWait
 	ldr r0, _0233A3D0 ; =SceneOptErase1_EndScene1

@@ -174,7 +174,7 @@ _02339894:
 	mov r0, #0
 	mov r1, #1
 	bl Dwci_SetParam
-	ldr r0, _023398C4 ; =Dwci_SceneMenu
+	ldr r0, _023398C4 ; =DWCi_SceneMenu
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _023398AC:
@@ -185,6 +185,6 @@ _023398AC:
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_023398C4: .word Dwci_SceneMenu
+_023398C4: .word DWCi_SceneMenu
 _023398C8: .word Dwci_SceneSetSelectAp
 	arm_func_end SceneInit_ProcWait

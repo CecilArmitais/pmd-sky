@@ -143,11 +143,11 @@ SceneOptMovDisconnect_EndScene1: ; 0x0233BB6C
 	mov r0, #0
 	mov r1, #1
 	bl Dwci_SetParam
-	ldr r0, _0233BBCC ; =Dwci_SceneOptMenu
+	ldr r0, _0233BBCC ; =DWCi_SceneOptMenu
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_0233BBCC: .word Dwci_SceneOptMenu
+_0233BBCC: .word DWCi_SceneOptMenu
 	arm_func_end SceneOptMovDisconnect_EndScene1
 
 	arm_func_start SceneOptMovDisconnect_Wait

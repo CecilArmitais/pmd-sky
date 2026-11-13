@@ -128,11 +128,11 @@ _023435EC: .word SceneSetRakuReady_ProcInit2
 	arm_func_start SceneSetRakuReady_ProcInit2
 SceneSetRakuReady_ProcInit2: ; 0x023435F0
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_BtnlEnable
+	bl DWCi_BTNlEnable
 	ldr r0, _02343614 ; =SceneSetRakuReady_ProcScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -160,14 +160,14 @@ SceneSetRakuReady_Input: ; 0x02343638
 	cmp r0, #0
 	beq _02343658
 	mov r0, #0
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, pc}
 _02343658:
 	bl Dwci_IsFold__02343C64
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, pc}
 	arm_func_end SceneSetRakuReady_Input
 
@@ -179,7 +179,7 @@ SceneSetRakuReady_Draw: ; 0x02343670
 	arm_func_start SceneSetRakuReady_Button
 SceneSetRakuReady_Button: ; 0x02343674
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl Dwci_SndlStop
@@ -195,7 +195,7 @@ _0234369C: .word SceneSetRakuReady_EndScene
 	arm_func_start SceneSetRakuReady_EndScene
 SceneSetRakuReady_EndScene: ; 0x023436A0
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	mov r0, #8
 	bl Dwci_EfflWait
 	ldr r0, _023436BC ; =SceneSetRakuReady_EndScene1
@@ -216,7 +216,7 @@ SceneSetRakuReady_EndScene1: ; 0x023436C0
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _023436E8
-	bl Dwci_BtnlEnd
+	bl DWCi_BTNlEnd
 _023436E8:
 	ldr r0, _0234372C ; =ov02_0235AB04
 	ldrb r0, [r0]
@@ -257,7 +257,7 @@ SceneSetRakuReady_EndScene2: ; 0x02343734
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 _02343768:
-	bl Dwci_BtnlIsEnd
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	bl DWCi_ANIMElEnd
@@ -283,7 +283,7 @@ _023437A0:
 	mov r0, #2
 	mov r1, #1
 	bl Dwci_SetParam
-	ldr r0, _023437F4 ; =Dwci_SceneSetSelectWay
+	ldr r0, _023437F4 ; =DWCi_SceneSetSelectWay
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _023437D8:
@@ -295,7 +295,7 @@ _023437D8:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023437F0: .word ov02_0235AB04
-_023437F4: .word Dwci_SceneSetSelectWay
+_023437F4: .word DWCi_SceneSetSelectWay
 _023437F8: .word Dwci_SceneSetRakuButton
 	arm_func_end SceneSetRakuReady_EndScene2
 
@@ -329,7 +329,7 @@ _02343830:
 	mov r0, #0xd
 	str ip, [sp]
 	bl DWCi_WINlInitEx
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	ldr r0, _0234387C ; =SceneSetRakuReady_ProcError
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}

@@ -112,11 +112,11 @@ _02339F98: .word SceneOptErase_ProcInit2
 	arm_func_start SceneOptErase_ProcInit2
 SceneOptErase_ProcInit2: ; 0x02339F9C
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_BtnlEnable
+	bl DWCi_BTNlEnable
 	ldr r0, _02339FC0 ; =SceneOptErase_ProcScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -141,14 +141,14 @@ SceneOptErase_Input: ; 0x02339FD8
 	cmp r0, #0
 	beq _02339FF4
 	mov r0, #1
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 _02339FF4:
 	mov r0, #2
 	bl Dwci_IptlCheckTrigger
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, pc}
 	arm_func_end SceneOptErase_Input
 
@@ -160,7 +160,7 @@ SceneOptErase_Draw: ; 0x0233A010
 	arm_func_start SceneOptErase_Button
 SceneOptErase_Button: ; 0x0233A014
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	beq _0233A030
 	cmp r0, #1
@@ -181,7 +181,7 @@ _0233A044:
 	mov r0, #0x18
 	str r1, [sp]
 	bl DWCi_WINlInitEx
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	ldr r0, _0233A078 ; =SceneOptErase_ProcConfirm
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -193,7 +193,7 @@ _0233A078: .word SceneOptErase_ProcConfirm
 	arm_func_start SceneOptErase_EndScene
 SceneOptErase_EndScene: ; 0x0233A07C
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	mov r0, #8
 	bl Dwci_EfflWait
 	ldr r0, _0233A098 ; =SceneOptErase_EndScene1
@@ -210,7 +210,7 @@ SceneOptErase_EndScene1: ; 0x0233A09C
 	bl Dwci_EfflCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_BtnlEnd
+	bl DWCi_BTNlEnd
 	ldr r0, _0233A0F8 ; =ov02_0235AAA4
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -250,7 +250,7 @@ SceneOptErase_EndScene2: ; 0x0233A100
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 _0233A134:
-	bl Dwci_BtnlIsEnd
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
@@ -274,7 +274,7 @@ _0233A168:
 	mov r0, #0
 	bne _0233A19C
 	bl Dwci_SetParam
-	ldr r0, _0233A1B0 ; =Dwci_SceneOptMenu
+	ldr r0, _0233A1B0 ; =DWCi_SceneOptMenu
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233A19C:
@@ -284,7 +284,7 @@ _0233A19C:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233A1AC: .word ov02_0235AAA4
-_0233A1B0: .word Dwci_SceneOptMenu
+_0233A1B0: .word DWCi_SceneOptMenu
 _0233A1B4: .word Dwci_SceneOptErase1
 	arm_func_end SceneOptErase_EndScene2
 

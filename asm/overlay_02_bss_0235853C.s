@@ -152,8 +152,8 @@ ov02_0235A204:
 	.global MemAni
 MemAni:
 	.space 0x4
-	.global ov02_0235AA08
-ov02_0235AA08:
+	.global MemBtn
+MemBtn:
 	.space 0x4
 	.global ov02_0235AA0C
 ov02_0235AA0C:

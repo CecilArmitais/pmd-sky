@@ -129,11 +129,11 @@ _0234630C: .word SceneSetUsbReady1_ProcInit2
 	arm_func_start SceneSetUsbReady1_ProcInit2
 SceneSetUsbReady1_ProcInit2: ; 0x02346310
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_BtnlEnable
+	bl DWCi_BTNlEnable
 	ldr r0, _02346334 ; =SceneSetUsbReady1_ProcScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -158,14 +158,14 @@ SceneSetUsbReady1_Input: ; 0x0234634C
 	cmp r0, #0
 	beq _0234636C
 	mov r0, #0
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, pc}
 _0234636C:
 	bl Dwci_IsFold__02346980
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, pc}
 	arm_func_end SceneSetUsbReady1_Input
 
@@ -181,7 +181,7 @@ SceneSetUsbReady1_Button: ; 0x02346388
 	ldrb r0, [r0]
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _023463CC ; =ov02_0235AB30
@@ -201,7 +201,7 @@ _023463D0: .word SceneSetUsbReady1_EndScene
 	arm_func_start SceneSetUsbReady1_EndScene
 SceneSetUsbReady1_EndScene: ; 0x023463D4
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	mov r0, #8
 	bl Dwci_EfflWait
 	ldr r0, _023463F0 ; =SceneSetUsbReady1_EndScene1
@@ -218,7 +218,7 @@ SceneSetUsbReady1_EndScene1: ; 0x023463F4
 	bl Dwci_EfflCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_BtnlEnd
+	bl DWCi_BTNlEnd
 	ldr r0, _02346458 ; =ov02_0235AB30
 	ldrb r0, [r0]
 	add r0, r0, #0xfe
@@ -260,7 +260,7 @@ SceneSetUsbReady1_EndScene2: ; 0x02346460
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 _02346494:
-	bl Dwci_BtnlIsEnd
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	bl Dwci_UsbaplEnd
@@ -342,7 +342,7 @@ _02346584:
 	mov r0, #0x10
 	str ip, [sp]
 	bl DWCi_WINlInitEx
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	ldr r0, _02346634 ; =SceneSetUsbReady1_ProcNotFound
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -363,7 +363,7 @@ _023465DC:
 	mov r0, #0x11
 	str r1, [sp]
 	bl DWCi_WINlInitEx
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	ldr r0, _0234663C ; =SceneSetUsbReady1_ProcBoth__02346EB8
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -458,7 +458,7 @@ SceneSetUsbReady1_ProcBoth__02346F14: ; 0x023466E8
 _02346714:
 	mov r0, #0xb
 	bl Dwci_SndlPlay
-	bl Dwci_BtnlEnable
+	bl DWCi_BTNlEnable
 	ldr r1, _02346740 ; =ov02_0235AB30
 	mov r2, #0
 	ldr r0, _02346748 ; =SceneSetUsbReady1_CbUsb

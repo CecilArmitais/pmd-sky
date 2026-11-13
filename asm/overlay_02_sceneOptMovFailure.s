@@ -115,14 +115,14 @@ _0233BD60: .word SceneOptMovFailure_ProcInit2
 	arm_func_start SceneOptMovFailure_ProcInit2
 SceneOptMovFailure_ProcInit2: ; 0x0233BD64
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	ldmeqia sp!, {r3, pc}
 	bl Dwci_MovlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_BtnlEnable
+	bl DWCi_BTNlEnable
 	ldr r0, _0233BD94 ; =SceneOptMovFailure_ProcScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -147,14 +147,14 @@ SceneOptMovFailure_Input: ; 0x0233BDAC
 	cmp r0, #0
 	beq _0233BDC8
 	mov r0, #1
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 _0233BDC8:
 	mov r0, #2
 	bl Dwci_IptlCheckTrigger
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, pc}
 	arm_func_end SceneOptMovFailure_Input
 
@@ -166,7 +166,7 @@ SceneOptMovFailure_Draw: ; 0x0233BDE4
 	arm_func_start SceneOptMovFailure_Button
 SceneOptMovFailure_Button: ; 0x0233BDE8
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	beq _0233BE18
 	cmp r0, #1
@@ -195,7 +195,7 @@ _0233BE3C: .word SceneOptMovFailure_EndScene
 	arm_func_start SceneOptMovFailure_EndScene
 SceneOptMovFailure_EndScene: ; 0x0233BE40
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	mov r0, #8
 	bl Dwci_EfflWait
 	ldr r0, _0233BE5C ; =SceneOptMovFailure_EndScene1
@@ -212,7 +212,7 @@ SceneOptMovFailure_EndScene1: ; 0x0233BE60
 	bl Dwci_EfflCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_BtnlEnd
+	bl DWCi_BTNlEnd
 	ldr r0, _0233BEBC ; =ov02_0235AAC0
 	ldrb r0, [r0, #1]
 	cmp r0, #0
@@ -247,7 +247,7 @@ SceneOptMovFailure_EndScene2: ; 0x0233BEC4
 	bl Dwci_EfflCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_BtnlIsEnd
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
@@ -271,7 +271,7 @@ _0233BF1C:
 	mov r0, #0
 	bne _0233BF50
 	bl Dwci_SetParam
-	ldr r0, _0233BF64 ; =Dwci_SceneOptMenu
+	ldr r0, _0233BF64 ; =DWCi_SceneOptMenu
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233BF50:
@@ -281,6 +281,6 @@ _0233BF50:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233BF60: .word ov02_0235AAC0
-_0233BF64: .word Dwci_SceneOptMenu
+_0233BF64: .word DWCi_SceneOptMenu
 _0233BF68: .word Dwci_SceneOptMovWait
 	arm_func_end SceneOptMovFailure_EndScene2

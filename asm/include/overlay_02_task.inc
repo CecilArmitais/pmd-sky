@@ -13,8 +13,6 @@
 .public Button_TaskEnd
 .public Button_TaskEnd1
 .public Button_TaskMain
-.public Button_TaskRelease
-.public Button_TaskStart
 .public Button_TaskStart1
 .public CARD_LockRom
 .public CARD_UnlockRom
@@ -50,6 +48,14 @@
 .public DWCi_BACKUPlRead
 .public DWCi_BACKUPlWritePage
 .public DWCi_BM_GetWiFiInfo
+.public DWCi_BTNlDisable
+.public DWCi_BTNlEnable
+.public DWCi_BTNlEnd
+.public DWCi_BTNlGet
+.public DWCi_BTNlInit
+.public DWCi_BTNlIsEnd
+.public DWCi_BTNlSet
+.public DWCi_BTNlSetForce
 .public DWCi_CELLlDelete
 .public DWCi_CELLlEnd
 .public DWCi_CELLlForm
@@ -138,10 +144,14 @@
 .public DWCi_STEPlGet
 .public DWCi_STEPlIsEnd
 .public DWCi_SceneInit
+.public DWCi_SceneMenu
+.public DWCi_SceneOptMenu
 .public DWCi_SceneSetApList
 .public DWCi_SceneSetEdit32
 .public DWCi_SceneSetEditAddress
 .public DWCi_SceneSetList
+.public DWCi_SceneSetSearch
+.public DWCi_SceneSetSelectWay
 .public DWCi_SetListReturn
 .public DWCi_WINlEnd
 .public DWCi_WINlGet
@@ -158,14 +168,6 @@
 .public Dwci_ArclInit
 .public Dwci_ArclReadEx
 .public Dwci_ArclRelease
-.public Dwci_BtnlDisable
-.public Dwci_BtnlEnable
-.public Dwci_BtnlEnd
-.public Dwci_BtnlGet
-.public Dwci_BtnlInit
-.public Dwci_BtnlIsEnd
-.public Dwci_BtnlSet
-.public Dwci_BtnlSetForce
 .public Dwci_CeinlRead
 .public Dwci_CeinlRelease
 .public Dwci_CeinlSet
@@ -338,11 +340,9 @@
 .public Dwci_RakulSetResult
 .public Dwci_RepairVram
 .public Dwci_SceneEnd
-.public Dwci_SceneMenu
 .public Dwci_SceneOptErase
 .public Dwci_SceneOptErase1
 .public Dwci_SceneOptInfo
-.public Dwci_SceneOptMenu
 .public Dwci_SceneOptMovComm
 .public Dwci_SceneOptMovComplete
 .public Dwci_SceneOptMovConfirm
@@ -359,9 +359,7 @@
 .public Dwci_SceneSetRakuButton1
 .public Dwci_SceneSetRakuComplete
 .public Dwci_SceneSetRakuReady
-.public Dwci_SceneSetSearch
 .public Dwci_SceneSetSelectAp
-.public Dwci_SceneSetSelectWay
 .public Dwci_SceneSetTest
 .public Dwci_SceneSetTestCompletet
 .public Dwci_SceneSetTestConfirm
@@ -553,6 +551,7 @@
 .public Main_InitGraph
 .public Main_ProcEnd
 .public MemAni
+.public MemBtn
 .public MemCell
 .public MemFocus
 .public MemIcon
@@ -953,7 +952,6 @@
 .public SceneSetSearch_EndScene2
 .public SceneSetSearch_InitGraphics
 .public SceneSetSearch_Input
-.public SceneSetSearch_IsEnd
 .public SceneSetSearch_ProcError
 .public SceneSetSearch_ProcError1
 .public SceneSetSearch_ProcInit
@@ -1146,6 +1144,7 @@
 .public initScrollBar
 .public inputWinButton
 .public isEnablePush
+.public isEnd
 .public isOver
 .public isPush
 .public isTouch
@@ -1156,7 +1155,6 @@
 .public ov02_0232FD28
 .public ov02_0232FD40
 .public ov02_02359A0C
-.public ov02_0235AA08
 .public ov02_0235AA0C
 .public ov02_0235AA10
 .public ov02_0235AA54
@@ -1239,6 +1237,8 @@
 .public taskMain1
 .public taskMove
 .public taskPushCount
+.public taskRelease
 .public taskRenew
+.public taskStart
 .public taskTransfer
 .public taskV

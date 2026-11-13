@@ -323,11 +323,11 @@ _0234010C: .word SceneSetError_ProcInit2
 	arm_func_start SceneSetError_ProcInit2
 SceneSetError_ProcInit2: ; 0x02340110
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_BtnlEnable
+	bl DWCi_BTNlEnable
 	ldr r0, _02340134 ; =SceneSetError_ProcScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -352,7 +352,7 @@ SceneSetError_Input: ; 0x0234014C
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, pc}
 	arm_func_end SceneSetError_Input
 
@@ -364,7 +364,7 @@ SceneSetError_Draw: ; 0x0234016C
 	arm_func_start SceneSetError_Button
 SceneSetError_Button: ; 0x02340170
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #6
@@ -379,7 +379,7 @@ _02340194: .word SceneSetError_EndScene
 	arm_func_start SceneSetError_EndScene
 SceneSetError_EndScene: ; 0x02340198
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	mov r0, #8
 	bl Dwci_EfflWait
 	ldr r0, _023401B4 ; =SceneSetError_EndScene1
@@ -396,7 +396,7 @@ SceneSetError_EndScene1: ; 0x023401B8
 	bl Dwci_EfflCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_BtnlEnd
+	bl DWCi_BTNlEnd
 	mov r1, #1
 	mov r2, r1
 	mov r0, #3
@@ -425,7 +425,7 @@ SceneSetError_EndScene2: ; 0x02340208
 	bl Dwci_EfflCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_BtnlIsEnd
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0

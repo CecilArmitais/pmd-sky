@@ -1129,7 +1129,7 @@ _0234123C:
 	mov r0, #0
 	mov r1, #1
 	bl Dwci_SetParam
-	ldr r0, _0234128C ; =Dwci_SceneSetSelectWay
+	ldr r0, _0234128C ; =DWCi_SceneSetSelectWay
 	bl Dwci_ChangeScene
 _0234125C:
 	ldr r0, _02341290 ; =MemSsl
@@ -1145,7 +1145,7 @@ _0234127C: .word DWCi_SceneSetEditAddress
 _02341280: .word Dwci_SceneSetTest
 _02341284: .word Dwci_SceneSetListSave
 _02341288: .word Dwci_SceneSetSelectAp
-_0234128C: .word Dwci_SceneSetSelectWay
+_0234128C: .word DWCi_SceneSetSelectWay
 _02341290: .word MemSsl
 	arm_func_end SceneSetList_EndScene2
 

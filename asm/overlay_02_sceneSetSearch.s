@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneSetSearch
-Dwci_SceneSetSearch: ; 0x023438CC
+	arm_func_start DWCi_SceneSetSearch
+DWCi_SceneSetSearch: ; 0x023438CC
 	stmdb sp!, {r3, lr}
 	ldr r0, _0234392C ; =ov02_0235AB08
 	mov r1, #0
@@ -32,7 +32,7 @@ Dwci_SceneSetSearch: ; 0x023438CC
 	.align 2, 0
 _0234392C: .word ov02_0235AB08
 _02343930: .word SceneSetSearch_ProcInit
-	arm_func_end Dwci_SceneSetSearch
+	arm_func_end DWCi_SceneSetSearch
 
 	arm_func_start SceneSetSearch_InitGraphics
 SceneSetSearch_InitGraphics: ; 0x02343934
@@ -130,11 +130,11 @@ _02343A68: .word SceneSetSearch_ProcInit2
 	arm_func_start SceneSetSearch_ProcInit2
 SceneSetSearch_ProcInit2: ; 0x02343A6C
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_BtnlEnable
+	bl DWCi_BTNlEnable
 	ldr r0, _02343A90 ; =SceneSetSearch_ProcScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -148,12 +148,12 @@ SceneSetSearch_ProcScene: ; 0x02343A94
 	bl SceneSetSearch_Input
 	bl SceneSetSearch_Draw
 	bl SceneSetSearch_Button
-	bl SceneSetSearch_IsEnd
+	bl isEnd
 	ldmia sp!, {r3, pc}
 	arm_func_end SceneSetSearch_ProcScene
 
-	arm_func_start SceneSetSearch_IsEnd
-SceneSetSearch_IsEnd: ; 0x02343AAC
+	arm_func_start isEnd
+isEnd: ; 0x02343AAC
 	stmdb sp!, {r3, lr}
 	sub sp, sp, #8
 	ldr r0, _02343BC8 ; =ov02_0235AB08
@@ -181,7 +181,7 @@ SceneSetSearch_IsEnd: ; 0x02343AAC
 	bl DWCi_WINlInitEx
 	mov r0, #0x12
 	bl Dwci_SndlPlay
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	ldr r0, _02343BCC ; =SceneSetSearch_ProcError
 	bl Dwci_ChangeScene
 	add sp, sp, #8
@@ -214,7 +214,7 @@ _02343B58:
 	bl DWCi_WINlInitEx
 	mov r0, #0x12
 	bl Dwci_SndlPlay
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	ldr r0, _02343BCC ; =SceneSetSearch_ProcError
 	bl Dwci_ChangeScene
 	add sp, sp, #8
@@ -233,7 +233,7 @@ _02343BA4:
 _02343BC8: .word ov02_0235AB08
 _02343BCC: .word SceneSetSearch_ProcError
 _02343BD0: .word SceneSetSearch_EndScene
-	arm_func_end SceneSetSearch_IsEnd
+	arm_func_end isEnd
 
 	arm_func_start SceneSetSearch_Input
 SceneSetSearch_Input: ; 0x02343BD4
@@ -244,7 +244,7 @@ SceneSetSearch_Input: ; 0x02343BD4
 	ldmeqia sp!, {r3, pc}
 	bl Dwci_SndlStop
 	mov r0, #0
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, pc}
 	arm_func_end SceneSetSearch_Input
 
@@ -256,7 +256,7 @@ SceneSetSearch_Draw: ; 0x02343BF8
 	arm_func_start SceneSetSearch_Button
 SceneSetSearch_Button: ; 0x02343BFC
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl Dwci_SndlStop
@@ -272,7 +272,7 @@ _02343C24: .word SceneSetSearch_EndScene
 	arm_func_start SceneSetSearch_EndScene
 SceneSetSearch_EndScene: ; 0x02343C28
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	mov r0, #8
 	bl Dwci_EfflWait
 	ldr r0, _02343C44 ; =SceneSetSearch_EndScene1
@@ -289,7 +289,7 @@ SceneSetSearch_EndScene1: ; 0x02343C48
 	bl Dwci_EfflCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_BtnlEnd
+	bl DWCi_BTNlEnd
 	mov r1, #1
 	mov r2, r1
 	mov r0, #3
@@ -318,7 +318,7 @@ SceneSetSearch_EndScene2: ; 0x02343C98
 	bl Dwci_EfflCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_BtnlIsEnd
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 _02343CC8:
@@ -346,7 +346,7 @@ _02343CC8:
 	mov r0, #2
 	mov r1, #1
 	bl Dwci_SetParam
-	ldr r0, _02343D5C ; =Dwci_SceneSetSelectWay
+	ldr r0, _02343D5C ; =DWCi_SceneSetSelectWay
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _02343D34:
@@ -361,7 +361,7 @@ _02343D34:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02343D58: .word ov02_0235AB08
-_02343D5C: .word Dwci_SceneSetSelectWay
+_02343D5C: .word DWCi_SceneSetSelectWay
 _02343D60: .word DWCi_SceneSetApList
 	arm_func_end SceneSetSearch_EndScene2
 

@@ -97,11 +97,11 @@ _02342B00: .word SceneSetRakuButton_ProcInit2
 	arm_func_start SceneSetRakuButton_ProcInit2
 SceneSetRakuButton_ProcInit2: ; 0x02342B04
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_BtnlEnable
+	bl DWCi_BTNlEnable
 	ldr r0, _02342B28 ; =SceneSetRakuButton_ProcScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -129,14 +129,14 @@ SceneSetRakuButton_Input: ; 0x02342B4C
 	cmp r0, #0
 	beq _02342B6C
 	mov r0, #0
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, pc}
 _02342B6C:
 	bl Dwci_IsFold__023431F4
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, pc}
 	arm_func_end SceneSetRakuButton_Input
 
@@ -148,7 +148,7 @@ SceneSetRakuButton_Draw: ; 0x02342B84
 	arm_func_start SceneSetRakuButton_Button
 SceneSetRakuButton_Button: ; 0x02342B88
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	bl Dwci_SndlStop
@@ -164,7 +164,7 @@ _02342BB0: .word SceneSetRakuButton_EndScene
 	arm_func_start SceneSetRakuButton_EndScene
 SceneSetRakuButton_EndScene: ; 0x02342BB4
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	mov r0, #8
 	bl Dwci_EfflWait
 	ldr r0, _02342BD0 ; =SceneSetRakuButton_EndScene1
@@ -185,7 +185,7 @@ SceneSetRakuButton_EndScene1: ; 0x02342BD4
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _02342BFC
-	bl Dwci_BtnlEnd
+	bl DWCi_BTNlEnd
 _02342BFC:
 	ldr r0, _02342C40 ; =ov02_0235AAF8
 	ldrb r0, [r0]
@@ -226,7 +226,7 @@ SceneSetRakuButton_EndScene2: ; 0x02342C48
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 _02342C7C:
-	bl Dwci_BtnlIsEnd
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	bl DWCi_ANIMElEnd
@@ -252,7 +252,7 @@ _02342CB4:
 	mov r0, #2
 	mov r1, #1
 	bl Dwci_SetParam
-	ldr r0, _02342D08 ; =Dwci_SceneSetSelectWay
+	ldr r0, _02342D08 ; =DWCi_SceneSetSelectWay
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _02342CEC:
@@ -264,7 +264,7 @@ _02342CEC:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02342D04: .word ov02_0235AAF8
-_02342D08: .word Dwci_SceneSetSelectWay
+_02342D08: .word DWCi_SceneSetSelectWay
 _02342D0C: .word Dwci_SceneSetRakuButton1
 	arm_func_end SceneSetRakuButton_EndScene2
 
@@ -298,7 +298,7 @@ _02342D44:
 	mov r0, #0xd
 	str ip, [sp]
 	bl DWCi_WINlInitEx
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	ldr r0, _02342D90 ; =SceneSetRakuButton_ProcError
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}

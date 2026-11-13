@@ -91,7 +91,7 @@ Dwci_CmnlButton: ; 0x02334E38
 	addne sp, sp, #4
 	ldmneia sp!, {r3, r4, pc}
 	mov r0, r4
-	bl Dwci_BtnlInit
+	bl DWCi_BTNlInit
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
 	arm_func_end Dwci_CmnlButton

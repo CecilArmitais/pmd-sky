@@ -294,7 +294,7 @@ _0233C2F0:
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_GXlInvisible
-	ldr r0, _0233C328 ; =Dwci_SceneOptMenu
+	ldr r0, _0233C328 ; =DWCi_SceneOptMenu
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233C314:
@@ -304,7 +304,7 @@ _0233C314:
 	.align 2, 0
 _0233C320: .word ov02_0235AAC4
 _0233C324: .word Dwci_SceneOptMovFailure
-_0233C328: .word Dwci_SceneOptMenu
+_0233C328: .word DWCi_SceneOptMenu
 _0233C32C: .word Dwci_SceneOptMovComm
 	arm_func_end SceneOptMovUser_EndScene2
 

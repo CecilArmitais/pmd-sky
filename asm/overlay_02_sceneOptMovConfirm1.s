@@ -108,11 +108,11 @@ _0233B814: .word SceneOptMovConfirm1_ProcInit2
 	arm_func_start SceneOptMovConfirm1_ProcInit2
 SceneOptMovConfirm1_ProcInit2: ; 0x0233B818
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_BtnlEnable
+	bl DWCi_BTNlEnable
 	ldr r0, _0233B83C ; =SceneOptMovConfirm1_ProcScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -137,14 +137,14 @@ SceneOptMovConfirm1_Input: ; 0x0233B854
 	cmp r0, #0
 	beq _0233B870
 	mov r0, #1
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 _0233B870:
 	mov r0, #2
 	bl Dwci_IptlCheckTrigger
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, pc}
 	arm_func_end SceneOptMovConfirm1_Input
 
@@ -156,7 +156,7 @@ SceneOptMovConfirm1_Draw: ; 0x0233B88C
 	arm_func_start SceneOptMovConfirm1_Button
 SceneOptMovConfirm1_Button: ; 0x0233B890
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	beq _0233B8AC
 	cmp r0, #1
@@ -184,7 +184,7 @@ _0233B8DC: .word SceneOptMovConfirm1_EndScene
 	arm_func_start SceneOptMovConfirm1_EndScene
 SceneOptMovConfirm1_EndScene: ; 0x0233B8E0
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	mov r0, #8
 	bl Dwci_EfflWait
 	ldr r0, _0233B8FC ; =SceneOptMovConfirm1_EndScene1
@@ -201,7 +201,7 @@ SceneOptMovConfirm1_EndScene1: ; 0x0233B900
 	bl Dwci_EfflCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_BtnlEnd
+	bl DWCi_BTNlEnd
 	ldr r0, _0233B95C ; =ov02_0235AAB8
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -241,7 +241,7 @@ SceneOptMovConfirm1_EndScene2: ; 0x0233B964
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 _0233B998:
-	bl Dwci_BtnlIsEnd
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
@@ -265,7 +265,7 @@ _0233B9CC:
 	mov r0, #0
 	bne _0233BA00
 	bl Dwci_SetParam
-	ldr r0, _0233BA14 ; =Dwci_SceneOptMenu
+	ldr r0, _0233BA14 ; =DWCi_SceneOptMenu
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233BA00:
@@ -275,6 +275,6 @@ _0233BA00:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233BA10: .word ov02_0235AAB8
-_0233BA14: .word Dwci_SceneOptMenu
+_0233BA14: .word DWCi_SceneOptMenu
 _0233BA18: .word Dwci_SceneOptMovConfirm
 	arm_func_end SceneOptMovConfirm1_EndScene2

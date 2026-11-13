@@ -124,11 +124,11 @@ _02345F4C: .word SceneSetUsbReady_ProcInit2
 	arm_func_start SceneSetUsbReady_ProcInit2
 SceneSetUsbReady_ProcInit2: ; 0x02345F50
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_BtnlEnable
+	bl DWCi_BTNlEnable
 	ldr r0, _02345F74 ; =SceneSetUsbReady_ProcScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -153,14 +153,14 @@ SceneSetUsbReady_Input: ; 0x02345F8C
 	cmp r0, #0
 	beq _02345FA8
 	mov r0, #1
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 _02345FA8:
 	mov r0, #2
 	bl Dwci_IptlCheckTrigger
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, pc}
 	arm_func_end SceneSetUsbReady_Input
 
@@ -172,7 +172,7 @@ SceneSetUsbReady_Draw: ; 0x02345FC4
 	arm_func_start SceneSetUsbReady_Button
 SceneSetUsbReady_Button: ; 0x02345FC8
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	beq _02345FE4
 	cmp r0, #1
@@ -200,7 +200,7 @@ _02346014: .word SceneSetUsbReady_EndScene
 	arm_func_start SceneSetUsbReady_EndScene
 SceneSetUsbReady_EndScene: ; 0x02346018
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	mov r0, #8
 	bl Dwci_EfflWait
 	ldr r0, _02346034 ; =SceneSetUsbReady_EndScene1
@@ -217,7 +217,7 @@ SceneSetUsbReady_EndScene1: ; 0x02346038
 	bl Dwci_EfflCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_BtnlEnd
+	bl DWCi_BTNlEnd
 	ldr r0, _02346094 ; =ov02_0235AB2C
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -257,7 +257,7 @@ SceneSetUsbReady_EndScene2: ; 0x0234609C
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 _023460D0:
-	bl Dwci_BtnlIsEnd
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0

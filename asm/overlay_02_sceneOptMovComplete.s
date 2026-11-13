@@ -84,11 +84,11 @@ _0233B378: .word SceneOptMovComplete_ProcInit2
 	arm_func_start SceneOptMovComplete_ProcInit2
 SceneOptMovComplete_ProcInit2: ; 0x0233B37C
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_BtnlEnable
+	bl DWCi_BTNlEnable
 	ldr r0, _0233B3A0 ; =SceneOptMovComplete_ProcScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -113,7 +113,7 @@ SceneOptMovComplete_Input: ; 0x0233B3B8
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, pc}
 	arm_func_end SceneOptMovComplete_Input
 
@@ -125,7 +125,7 @@ SceneOptMovComplete_Draw: ; 0x0233B3D8
 	arm_func_start SceneOptMovComplete_Button
 SceneOptMovComplete_Button: ; 0x0233B3DC
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #6
@@ -140,7 +140,7 @@ _0233B400: .word SceneOptMovComplete_EndScene
 	arm_func_start SceneOptMovComplete_EndScene
 SceneOptMovComplete_EndScene: ; 0x0233B404
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	mov r0, #8
 	bl Dwci_EfflWait
 	ldr r0, _0233B420 ; =SceneOptMovComplete_EndScene1

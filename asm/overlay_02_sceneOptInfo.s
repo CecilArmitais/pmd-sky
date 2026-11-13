@@ -244,11 +244,11 @@ _0233A798: .word SceneOptInfo_ProcInit2
 	arm_func_start SceneOptInfo_ProcInit2
 SceneOptInfo_ProcInit2: ; 0x0233A79C
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_BtnlEnable
+	bl DWCi_BTNlEnable
 	ldr r0, _0233A7C0 ; =SceneOptInfo_ProcScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -273,7 +273,7 @@ SceneOptInfo_Input: ; 0x0233A7D8
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, pc}
 	arm_func_end SceneOptInfo_Input
 
@@ -285,7 +285,7 @@ SceneOptInfo_Draw: ; 0x0233A7F8
 	arm_func_start SceneOptInfo_Button
 SceneOptInfo_Button: ; 0x0233A7FC
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	mov r0, #7
@@ -300,7 +300,7 @@ _0233A820: .word SceneOptInfo_EndScene
 	arm_func_start SceneOptInfo_EndScene
 SceneOptInfo_EndScene: ; 0x0233A824
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	mov r0, #8
 	bl Dwci_EfflWait
 	ldr r0, _0233A840 ; =SceneOptInfo_EndScene1
@@ -317,7 +317,7 @@ SceneOptInfo_EndScene1: ; 0x0233A844
 	bl Dwci_EfflCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_BtnlEnd
+	bl DWCi_BTNlEnd
 	mov r1, #1
 	mov r2, r1
 	mov r0, #3
@@ -346,7 +346,7 @@ SceneOptInfo_EndScene2: ; 0x0233A894
 	bl Dwci_EfflCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_BtnlIsEnd
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
@@ -361,9 +361,9 @@ SceneOptInfo_EndScene2: ; 0x0233A894
 	mov r0, #0
 	mov r1, #1
 	bl Dwci_SetParam
-	ldr r0, _0233A900 ; =Dwci_SceneOptMenu
+	ldr r0, _0233A900 ; =DWCi_SceneOptMenu
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_0233A900: .word Dwci_SceneOptMenu
+_0233A900: .word DWCi_SceneOptMenu
 	arm_func_end SceneOptInfo_EndScene2

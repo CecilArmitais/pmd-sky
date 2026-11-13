@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneSetSelectWay
-Dwci_SceneSetSelectWay: ; 0x02344AF0
+	arm_func_start DWCi_SceneSetSelectWay
+DWCi_SceneSetSelectWay: ; 0x02344AF0
 	stmdb sp!, {r4, r5, r6, lr}
 	bl DWCi_SETTIGNlGet
 	ldr r1, _02344BF8 ; =ov02_0235AB14
@@ -35,7 +35,7 @@ _02344B4C:
 	mov r5, r0
 	ldrb r1, [r4, #0xf4]
 	mov r0, #0x32
-	ldr r3, _02344BFC ; =ov02_02352CCC
+	ldr r3, _02344BFC ; =SceneSetSelectWay_MSG_IDX
 	add r2, r1, #1
 	ldrsb r1, [r3, r5]
 	bl DWCi_COMMENTlDispEx
@@ -53,7 +53,7 @@ _02344B4C:
 	mov r0, #1
 	bl Dwci_Flag
 	mov r3, r0
-	ldr r1, _02344C00 ; =ov02_02352D14
+	ldr r1, _02344C00 ; =SceneSetSelectWay_R_FOCUS
 	ldr r0, _02344BF8 ; =ov02_0235AB14
 	add ip, r1, r6, lsl #5
 	ldrsb lr, [r0, #1]
@@ -74,13 +74,13 @@ _02344B4C:
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
 _02344BF8: .word ov02_0235AB14
-_02344BFC: .word ov02_02352CCC
-_02344C00: .word ov02_02352D14
+_02344BFC: .word SceneSetSelectWay_MSG_IDX
+_02344C00: .word SceneSetSelectWay_R_FOCUS
 _02344C04: .word ov02_02352D18
 _02344C08: .word ov02_02352D16
 _02344C0C: .word ov02_02352D1A
 _02344C10: .word SceneSetSelectWay_ProcInit
-	arm_func_end Dwci_SceneSetSelectWay
+	arm_func_end DWCi_SceneSetSelectWay
 
 	arm_func_start SceneSetSelectWay_InitGraphics
 SceneSetSelectWay_InitGraphics: ; 0x02344C14
@@ -196,11 +196,11 @@ _02344D8C: .word SceneSetSelectWay_ProcInit2
 	arm_func_start SceneSetSelectWay_ProcInit2
 SceneSetSelectWay_ProcInit2: ; 0x02344D90
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_BtnlEnable
+	bl DWCi_BTNlEnable
 	ldr r0, _02344DB4 ; =SceneSetSelectWay_ProcScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -221,7 +221,7 @@ SceneSetSelectWay_ProcScene: ; 0x02344DB8
 SceneSetSelectWay_Input: ; 0x02344DCC
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r6, #0
-	ldr r4, _02344F38 ; =ov02_02352CD4
+	ldr r4, _02344F38 ; =SceneSetSelectWay_R_TOUCH
 	mov r7, r6
 	mov r5, #1
 _02344DE0:
@@ -233,7 +233,7 @@ _02344DE0:
 	cmp r0, #0
 	beq _02344E80
 	mov r0, #1
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldr r1, _02344F3C ; =ov02_0235AB14
 	mov r0, #1
 	strb r6, [r1, #1]
@@ -249,7 +249,7 @@ _02344DE0:
 	bl Dwci_Flag
 	mov r3, r0
 	ldr r0, _02344F3C ; =ov02_0235AB14
-	ldr r1, _02344F40 ; =ov02_02352D14
+	ldr r1, _02344F40 ; =SceneSetSelectWay_R_FOCUS
 	ldrsb lr, [r0, #1]
 	ldr r0, _02344F44 ; =ov02_02352D16
 	add ip, r1, r6, lsl #5
@@ -275,7 +275,7 @@ _02344E80:
 	cmp r0, #0
 	beq _02344EAC
 	mov r0, #1
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _02344EAC:
 	mov r0, #2
@@ -283,7 +283,7 @@ _02344EAC:
 	cmp r0, #0
 	beq _02344EC8
 	mov r0, #0
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _02344EC8:
 	mov r0, #0x40
@@ -318,9 +318,9 @@ _02344F1C:
 	bl SceneSetSelectWay_MoveFocus
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_02344F38: .word ov02_02352CD4
+_02344F38: .word SceneSetSelectWay_R_TOUCH
 _02344F3C: .word ov02_0235AB14
-_02344F40: .word ov02_02352D14
+_02344F40: .word SceneSetSelectWay_R_FOCUS
 _02344F44: .word ov02_02352D16
 _02344F48: .word ov02_02352D18
 _02344F4C: .word ov02_02352D1A
@@ -334,7 +334,7 @@ SceneSetSelectWay_Draw: ; 0x02344F50
 	arm_func_start SceneSetSelectWay_Button
 SceneSetSelectWay_Button: ; 0x02344F54
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	beq _02344F70
 	cmp r0, #1
@@ -363,7 +363,7 @@ _02344FA4: .word SceneSetSelectWay_EndScene
 	arm_func_start SceneSetSelectWay_EndScene
 SceneSetSelectWay_EndScene: ; 0x02344FA8
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	mov r0, #8
 	bl Dwci_EfflWait
 	ldr r0, _02344FC4 ; =SceneSetSelectWay_EndScene1
@@ -384,7 +384,7 @@ SceneSetSelectWay_EndScene1: ; 0x02344FC8
 	ldrb r0, [r0, #2]
 	cmp r0, #0
 	beq _02344FF0
-	bl Dwci_BtnlEnd
+	bl DWCi_BTNlEnd
 _02344FF0:
 	mov r1, #1
 	mov r2, r1
@@ -415,7 +415,7 @@ SceneSetSelectWay_EndScene2: ; 0x0234502C
 	bl Dwci_EfflCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_BtnlIsEnd
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	bl DWCi_FOCUSlDelete
@@ -453,7 +453,7 @@ _023450D0:
 	mov r0, #2
 	mov r1, #1
 	bl Dwci_SetParam
-	ldr r0, _0234514C ; =Dwci_SceneSetSearch
+	ldr r0, _0234514C ; =DWCi_SceneSetSearch
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _023450E8:
@@ -485,7 +485,7 @@ _02345118:
 	.align 2, 0
 _02345144: .word ov02_0235AB14
 _02345148: .word Dwci_SceneSetSelectAp
-_0234514C: .word Dwci_SceneSetSearch
+_0234514C: .word DWCi_SceneSetSearch
 _02345150: .word Dwci_SceneSetAossButton
 _02345154: .word Dwci_SceneSetRakuReady
 _02345158: .word DWCi_SceneSetList
@@ -499,7 +499,7 @@ SceneSetSelectWay_MoveFocus: ; 0x0234515C
 	mov r0, #1
 	ldrsb r4, [r1, #1]
 	bl Dwci_Flag
-	ldr r2, _0234523C ; =ov02_02352CAA
+	ldr r2, _0234523C ; =SceneSetSelectWay_MOVE_TBL
 	mvn r1, #0
 	add r0, r2, r0, lsl #4
 	add r0, r0, r4, lsl #2
@@ -532,7 +532,7 @@ _023451BC:
 	mov r0, #1
 	bl Dwci_Flag
 	mov r3, r0
-	ldr r1, _02345240 ; =ov02_02352D14
+	ldr r1, _02345240 ; =SceneSetSelectWay_R_FOCUS
 	ldr r0, _02345238 ; =ov02_0235AB14
 	add ip, r1, r6, lsl #5
 	ldrsb lr, [r0, #1]
@@ -551,8 +551,8 @@ _023451BC:
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
 _02345238: .word ov02_0235AB14
-_0234523C: .word ov02_02352CAA
-_02345240: .word ov02_02352D14
+_0234523C: .word SceneSetSelectWay_MOVE_TBL
+_02345240: .word SceneSetSelectWay_R_FOCUS
 _02345244: .word ov02_02352D18
 _02345248: .word ov02_02352D16
 _0234524C: .word ov02_02352D1A

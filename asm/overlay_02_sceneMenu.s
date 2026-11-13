@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneMenu
-Dwci_SceneMenu: ; 0x023398CC
+	arm_func_start DWCi_SceneMenu
+DWCi_SceneMenu: ; 0x023398CC
 	stmdb sp!, {r3, lr}
 	bl SceneMenu_InitGraphics
 	mov r0, #0
@@ -16,7 +16,7 @@ Dwci_SceneMenu: ; 0x023398CC
 	mov r0, #4
 	bl DWCi_STEPlChangeScr
 	ldr r0, _02339930 ; =ov02_0235AA9C
-	ldr r3, _02339934 ; =ov02_0235291A
+	ldr r3, _02339934 ; =SceneMenu_R_FOCUS
 	ldrb r0, [r0]
 	ldr r1, _02339938 ; =ov02_0235291E
 	ldr r2, _0233993C ; =ov02_0235291C
@@ -32,12 +32,12 @@ Dwci_SceneMenu: ; 0x023398CC
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02339930: .word ov02_0235AA9C
-_02339934: .word ov02_0235291A
+_02339934: .word SceneMenu_R_FOCUS
 _02339938: .word ov02_0235291E
 _0233993C: .word ov02_0235291C
 _02339940: .word ov02_02352920
 _02339944: .word SceneMenu_ProcInit
-	arm_func_end Dwci_SceneMenu
+	arm_func_end DWCi_SceneMenu
 
 	arm_func_start SceneMenu_InitGraphics
 SceneMenu_InitGraphics: ; 0x02339948
@@ -153,11 +153,11 @@ _02339AC0: .word SceneMenu_ProcInit2
 	arm_func_start SceneMenu_ProcInit2
 SceneMenu_ProcInit2: ; 0x02339AC4
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_BtnlEnable
+	bl DWCi_BTNlEnable
 	ldr r0, _02339AE8 ; =SceneMenu_ProcScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -177,7 +177,7 @@ SceneMenu_ProcScene: ; 0x02339AEC
 	arm_func_start SceneMenu_Input
 SceneMenu_Input: ; 0x02339B00
 	stmdb sp!, {r3, r4, r5, lr}
-	ldr r5, _02339C14 ; =ov02_0235290A
+	ldr r5, _02339C14 ; =SceneMenu_R_TOUCH
 	mov r4, #0
 _02339B0C:
 	mov r0, r5
@@ -185,10 +185,10 @@ _02339B0C:
 	cmp r0, #0
 	beq _02339B5C
 	mov r0, #1
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	and r1, r4, #0xff
 	mov lr, r1, lsl #3
-	ldr r0, _02339C18 ; =ov02_0235291A
+	ldr r0, _02339C18 ; =SceneMenu_R_FOCUS
 	ldr r1, _02339C1C ; =ov02_0235291E
 	ldr r2, _02339C20 ; =ov02_0235291C
 	ldr r3, _02339C24 ; =ov02_02352920
@@ -210,7 +210,7 @@ _02339B5C:
 	cmp r0, #0
 	beq _02339B88
 	mov r0, #1
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, r4, r5, pc}
 _02339B88:
 	mov r0, #2
@@ -218,7 +218,7 @@ _02339B88:
 	cmp r0, #0
 	beq _02339BA4
 	mov r0, #0
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, r4, r5, pc}
 _02339BA4:
 	mov r0, #0x40
@@ -253,8 +253,8 @@ _02339BF8:
 	bl SceneMenu_MoveFocus
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_02339C14: .word ov02_0235290A
-_02339C18: .word ov02_0235291A
+_02339C14: .word SceneMenu_R_TOUCH
+_02339C18: .word SceneMenu_R_FOCUS
 _02339C1C: .word ov02_0235291E
 _02339C20: .word ov02_0235291C
 _02339C24: .word ov02_02352920
@@ -269,7 +269,7 @@ SceneMenu_Draw: ; 0x02339C2C
 	arm_func_start SceneMenu_Button
 SceneMenu_Button: ; 0x02339C30
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	beq _02339C4C
 	cmp r0, #1
@@ -296,7 +296,7 @@ _02339C7C: .word SceneMenu_EndScene
 	arm_func_start SceneMenu_EndScene
 SceneMenu_EndScene: ; 0x02339C80
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	mov r0, #8
 	bl Dwci_EfflWait
 	ldr r0, _02339C9C ; =SceneMenu_EndScene1
@@ -370,13 +370,13 @@ _02339D70:
 	mov r0, #0
 	mov r1, r0
 	bl Dwci_SetParam
-	ldr r0, _02339D90 ; =Dwci_SceneOptMenu
+	ldr r0, _02339D90 ; =DWCi_SceneOptMenu
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02339D88: .word ov02_0235AA9C
 _02339D8C: .word Dwci_SceneSetSelectAp
-_02339D90: .word Dwci_SceneOptMenu
+_02339D90: .word DWCi_SceneOptMenu
 	arm_func_end SceneMenu_EndScene2
 
 	arm_func_start SceneMenu_MoveFocus
@@ -392,7 +392,7 @@ SceneMenu_MoveFocus: ; 0x02339D94
 	strb r2, [r1]
 	bl Dwci_SndlPlay
 	ldr r0, _02339DF0 ; =ov02_0235AA9C
-	ldr ip, _02339DF4 ; =ov02_0235291A
+	ldr ip, _02339DF4 ; =SceneMenu_R_FOCUS
 	ldrb r0, [r0]
 	ldr r1, _02339DF8 ; =ov02_0235291E
 	ldr r2, _02339DFC ; =ov02_0235291C
@@ -406,7 +406,7 @@ SceneMenu_MoveFocus: ; 0x02339D94
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02339DF0: .word ov02_0235AA9C
-_02339DF4: .word ov02_0235291A
+_02339DF4: .word SceneMenu_R_FOCUS
 _02339DF8: .word ov02_0235291E
 _02339DFC: .word ov02_0235291C
 _02339E00: .word ov02_02352920

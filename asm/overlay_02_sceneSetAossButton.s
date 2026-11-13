@@ -128,7 +128,7 @@ _0233C8F0: .word SceneSetAossButton_ProcInit2
 	arm_func_start SceneSetAossButton_ProcInit2
 SceneSetAossButton_ProcInit2: ; 0x0233C8F4
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	ldmeqia sp!, {r3, pc}
@@ -191,7 +191,7 @@ _0233C9A0:
 	bl DWCi_WINlInitEx
 	mov r0, #9
 	bl Dwci_SndlPlay
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	ldr r1, _0233CA04 ; =ov02_0235AACC
 	mov r0, #1
 	ldr r1, [r1, #4]
@@ -216,14 +216,14 @@ SceneSetAossButton_Input: ; 0x0233CA10
 	cmp r0, #0
 	beq _0233CA30
 	mov r0, #0
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, pc}
 _0233CA30:
 	bl Dwci_IsFold__0233CF68
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, pc}
 	arm_func_end SceneSetAossButton_Input
 
@@ -235,7 +235,7 @@ SceneSetAossButton_Draw: ; 0x0233CA48
 	arm_func_start SceneSetAossButton_Button
 SceneSetAossButton_Button: ; 0x0233CA4C
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _0233CA90 ; =ov02_0235AACC
@@ -247,7 +247,7 @@ SceneSetAossButton_Button: ; 0x0233CA4C
 	ldr r0, _0233CA90 ; =ov02_0235AACC
 	mov r1, #0
 	str r1, [r0, #4]
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	ldr r0, _0233CA94 ; =SceneSetAossButton_ProcCancel
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -259,7 +259,7 @@ _0233CA94: .word SceneSetAossButton_ProcCancel
 	arm_func_start SceneSetAossButton_EndScene
 SceneSetAossButton_EndScene: ; 0x0233CA98
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	ldr r0, _0233CACC ; =ov02_0235AACC
 	ldr r1, [r0, #4]
 	cmp r1, #0
@@ -284,7 +284,7 @@ SceneSetAossButton_EndScene1: ; 0x0233CAD4
 	bl Dwci_EfflCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_BtnlEnd
+	bl DWCi_BTNlEnd
 	ldr r0, _0233CB30 ; =ov02_0235AACC
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -324,7 +324,7 @@ SceneSetAossButton_EndScene2: ; 0x0233CB38
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 _0233CB6C:
-	bl Dwci_BtnlIsEnd
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	ldr r0, _0233CC08 ; =ov02_0235AACC
@@ -355,7 +355,7 @@ _0233CBBC:
 	mov r0, #2
 	mov r1, #1
 	bl Dwci_SetParam
-	ldr r0, _0233CC0C ; =Dwci_SceneSetSelectWay
+	ldr r0, _0233CC0C ; =DWCi_SceneSetSelectWay
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233CBF0:
@@ -367,7 +367,7 @@ _0233CBF0:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233CC08: .word ov02_0235AACC
-_0233CC0C: .word Dwci_SceneSetSelectWay
+_0233CC0C: .word DWCi_SceneSetSelectWay
 _0233CC10: .word Dwci_SceneSetAossComplete
 	arm_func_end SceneSetAossButton_EndScene2
 

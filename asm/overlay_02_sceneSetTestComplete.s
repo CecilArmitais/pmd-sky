@@ -164,12 +164,12 @@ SceneSetTestCompletet_EndScene1: ; 0x02345854
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _023458E4:
-	ldr r0, _023458F4 ; =Dwci_SceneMenu
+	ldr r0, _023458F4 ; =DWCi_SceneMenu
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023458F0: .word DWCi_SceneSetList
-_023458F4: .word Dwci_SceneMenu
+_023458F4: .word DWCi_SceneMenu
 	arm_func_end SceneSetTestCompletet_EndScene1
 
 	arm_func_start SceneSetTestCompletet_Wait

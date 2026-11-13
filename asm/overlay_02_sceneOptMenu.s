@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneOptMenu
-Dwci_SceneOptMenu: ; 0x0233A904
+	arm_func_start DWCi_SceneOptMenu
+DWCi_SceneOptMenu: ; 0x0233A904
 	stmdb sp!, {r4, lr}
 	ldr r0, _0233A9B0 ; =ov02_0235AAA8
 	mov r1, #0
@@ -25,7 +25,7 @@ Dwci_SceneOptMenu: ; 0x0233A904
 	ldr r1, _0233A9B4 ; =0xFE00FF00
 	str r0, [r2, #8]
 	ldr r3, [r0]
-	ldr lr, _0233A9B8 ; =ov02_0235298E
+	ldr lr, _0233A9B8 ; =SceneOptMenu_R_FOCUS
 	and r1, r3, r1
 	orr r1, r1, #0x84
 	orr r1, r1, #0xe00000
@@ -51,12 +51,12 @@ Dwci_SceneOptMenu: ; 0x0233A904
 	.align 2, 0
 _0233A9B0: .word ov02_0235AAA8
 _0233A9B4: .word 0xFE00FF00
-_0233A9B8: .word ov02_0235298E
+_0233A9B8: .word SceneOptMenu_R_FOCUS
 _0233A9BC: .word ov02_02352992
 _0233A9C0: .word ov02_02352990
 _0233A9C4: .word ov02_02352994
 _0233A9C8: .word SceneOptMenu_ProcInit
-	arm_func_end Dwci_SceneOptMenu
+	arm_func_end DWCi_SceneOptMenu
 
 	arm_func_start SceneOptMenu_InitGraphics
 SceneOptMenu_InitGraphics: ; 0x0233A9CC
@@ -219,11 +219,11 @@ _0233ABF4: .word SceneOptMenu_ProcInit2
 	arm_func_start SceneOptMenu_ProcInit2
 SceneOptMenu_ProcInit2: ; 0x0233ABF8
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	ldmeqia sp!, {r3, pc}
-	bl Dwci_BtnlEnable
+	bl DWCi_BTNlEnable
 	ldr r0, _0233AC1C ; =SceneOptMenu_ProcScene
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -243,7 +243,7 @@ SceneOptMenu_ProcScene: ; 0x0233AC20
 	arm_func_start SceneOptMenu_Input
 SceneOptMenu_Input: ; 0x0233AC34
 	stmdb sp!, {r3, r4, r5, lr}
-	ldr r5, _0233AD10 ; =ov02_02352976
+	ldr r5, _0233AD10 ; =SceneOptMenu_R_TOUCH
 	mov r4, #0
 _0233AC40:
 	mov r0, r5
@@ -251,10 +251,10 @@ _0233AC40:
 	cmp r0, #0
 	beq _0233AC90
 	mov r0, #1
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	and r1, r4, #0xff
 	mov lr, r1, lsl #3
-	ldr r0, _0233AD14 ; =ov02_0235298E
+	ldr r0, _0233AD14 ; =SceneOptMenu_R_FOCUS
 	ldr r1, _0233AD18 ; =ov02_02352992
 	ldr r2, _0233AD1C ; =ov02_02352990
 	ldr r3, _0233AD20 ; =ov02_02352994
@@ -276,7 +276,7 @@ _0233AC90:
 	cmp r0, #0
 	beq _0233ACBC
 	mov r0, #1
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, r4, r5, pc}
 _0233ACBC:
 	mov r0, #2
@@ -284,7 +284,7 @@ _0233ACBC:
 	cmp r0, #0
 	beq _0233ACD8
 	mov r0, #0
-	bl Dwci_BtnlSet
+	bl DWCi_BTNlSet
 	ldmia sp!, {r3, r4, r5, pc}
 _0233ACD8:
 	mov r0, #0x40
@@ -303,8 +303,8 @@ _0233ACF4:
 	bl SceneOptMenu_MoveFocus
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_0233AD10: .word ov02_02352976
-_0233AD14: .word ov02_0235298E
+_0233AD10: .word SceneOptMenu_R_TOUCH
+_0233AD14: .word SceneOptMenu_R_FOCUS
 _0233AD18: .word ov02_02352992
 _0233AD1C: .word ov02_02352990
 _0233AD20: .word ov02_02352994
@@ -320,7 +320,7 @@ SceneOptMenu_Draw: ; 0x0233AD28
 SceneOptMenu_Button: ; 0x0233AD2C
 	stmdb sp!, {lr}
 	sub sp, sp, #0x14
-	bl Dwci_BtnlGet
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	beq _0233AD50
 	cmp r0, #1
@@ -346,7 +346,7 @@ _0233AD5C:
 	mov r0, #9
 	bl Dwci_SndlPlay
 	mvn r0, #0
-	bl Dwci_BtnlSetForce
+	bl DWCi_BTNlSetForce
 	add sp, sp, #0x14
 	ldmia sp!, {pc}
 _0233ADA0:
@@ -369,7 +369,7 @@ _0233ADCC: .word SceneOptMenu_EndScene
 	arm_func_start SceneOptMenu_EndScene
 SceneOptMenu_EndScene: ; 0x0233ADD0
 	stmdb sp!, {r3, lr}
-	bl Dwci_BtnlDisable
+	bl DWCi_BTNlDisable
 	mov r0, #8
 	bl Dwci_EfflWait
 	ldr r0, _0233ADEC ; =SceneOptMenu_EndScene1
@@ -390,7 +390,7 @@ SceneOptMenu_EndScene1: ; 0x0233ADF0
 	ldrb r0, [r0, #1]
 	cmp r0, #0
 	beq _0233AE18
-	bl Dwci_BtnlEnd
+	bl DWCi_BTNlEnd
 _0233AE18:
 	mov r1, #1
 	mov r2, r1
@@ -421,7 +421,7 @@ SceneOptMenu_EndScene2: ; 0x0233AE54
 	bl Dwci_EfflCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_BtnlIsEnd
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	ldr r0, _0233AF4C ; =ov02_0235AAA8
@@ -445,7 +445,7 @@ SceneOptMenu_EndScene2: ; 0x0233AE54
 	mov r0, #0
 	mov r1, r0
 	bl Dwci_SetParam
-	ldr r0, _0233AF50 ; =Dwci_SceneMenu
+	ldr r0, _0233AF50 ; =DWCi_SceneMenu
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233AEE4:
@@ -480,7 +480,7 @@ _0233AF34:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233AF4C: .word ov02_0235AAA8
-_0233AF50: .word Dwci_SceneMenu
+_0233AF50: .word DWCi_SceneMenu
 _0233AF54: .word Dwci_SceneOptInfo
 _0233AF58: .word Dwci_SceneOptErase
 _0233AF5C: .word Dwci_SceneOptMovConfirm1
@@ -509,7 +509,7 @@ _0233AF9C:
 	mov r0, #8
 	bl Dwci_SndlPlay
 	ldr r0, _0233AFDC ; =ov02_0235AAA8
-	ldr ip, _0233AFE0 ; =ov02_0235298E
+	ldr ip, _0233AFE0 ; =SceneOptMenu_R_FOCUS
 	ldrb r0, [r0]
 	ldr r1, _0233AFE4 ; =ov02_02352992
 	ldr r2, _0233AFE8 ; =ov02_02352990
@@ -523,7 +523,7 @@ _0233AF9C:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233AFDC: .word ov02_0235AAA8
-_0233AFE0: .word ov02_0235298E
+_0233AFE0: .word SceneOptMenu_R_FOCUS
 _0233AFE4: .word ov02_02352992
 _0233AFE8: .word ov02_02352990
 _0233AFEC: .word ov02_02352994
@@ -532,7 +532,7 @@ _0233AFEC: .word ov02_02352994
 	arm_func_start SceneOptMenu_DispPush
 SceneOptMenu_DispPush: ; 0x0233AFF0
 	ldr r0, _0233B010 ; =ov02_0235AAA8
-	ldr r1, _0233B014 ; =ov02_02352940
+	ldr r1, _0233B014 ; =SceneOptMenu_PALETTE_NUM
 	ldrb r2, [r0]
 	ldr ip, _0233B018 ; =Dwci_ScreenlCopyPalette
 	ldr r0, [r0, #4]
@@ -541,6 +541,6 @@ SceneOptMenu_DispPush: ; 0x0233AFF0
 	bx ip
 	.align 2, 0
 _0233B010: .word ov02_0235AAA8
-_0233B014: .word ov02_02352940
+_0233B014: .word SceneOptMenu_PALETTE_NUM
 _0233B018: .word Dwci_ScreenlCopyPalette
 	arm_func_end SceneOptMenu_DispPush

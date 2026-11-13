@@ -14,7 +14,7 @@ DWCi_MSGlInit: ; 0x02338E88
 	mov r0, #8
 	mov r2, #0xc
 	str r1, [r3]
-	bl Dwci_QuelFormEx
+	bl DWCi_QUElFormEx
 	ldr r1, _02338EC0 ; =MemMsg
 	ldr r1, [r1]
 	str r0, [r1, #0x60]
@@ -40,7 +40,7 @@ DWCi_MSGlRead: ; 0x02338ED8
 	mov r5, r0
 	ldr r0, [r1]
 	ldr r0, [r0, #0x60]
-	bl Dwci_QuelPopBack
+	bl DWCi_QUElPopBack
 	mov r4, r0
 	add r1, sp, #0
 	mov r0, r5
@@ -70,7 +70,7 @@ DWCi_MSGlRelease: ; 0x02338F30
 	mov r1, r4
 	ldr r0, [r0]
 	ldr r0, [r0, #0x60]
-	bl Dwci_QuelPushBack
+	bl DWCi_QUElPushBack
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02338F58: .word MemMsg

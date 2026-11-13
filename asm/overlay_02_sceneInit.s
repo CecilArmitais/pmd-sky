@@ -15,7 +15,7 @@ DWCi_SceneInit: ; 0x0233963C
 	cmp r0, #1
 	bne _02339684
 	mov r0, #2
-	bl Dwci_Flag
+	bl DWCi_Flag
 	cmp r0, #0
 	beq _02339684
 	ldr r0, _023397B4 ; =ov02_02353608
@@ -65,7 +65,7 @@ _0233969C:
 	ldr r0, _02339800 ; =ov02_023536E0
 	ldr r1, _02339804 ; =GX_LoadOBJPltt
 	bl DWCi_CMNlLoadResource
-	bl Dwci_Entry
+	bl DWCi_Entry
 	cmp r0, #0
 	beq _0233973C
 	cmp r0, #1
@@ -102,7 +102,7 @@ _02339758:
 	mov r1, #2
 	bl DWCi_GXlVisible
 	ldr r0, _02339818 ; =procFade
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023397B4: .word ov02_02353608
@@ -147,7 +147,7 @@ procFade: ; 0x0233981C
 	mov r3, #0x14
 	bl DWCi_EFFlFade
 	ldr r0, _02339854 ; =SceneInit_ProcWait
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02339854: .word SceneInit_ProcWait
@@ -164,7 +164,7 @@ SceneInit_ProcWait: ; 0x02339858
 	bl DWCi_EFFlCheck
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_Entry
+	bl DWCi_Entry
 	cmp r0, #0
 	beq _02339894
 	cmp r0, #1
@@ -175,14 +175,14 @@ _02339894:
 	mov r1, #1
 	bl Dwci_SetParam
 	ldr r0, _023398C4 ; =DWCi_SceneMenu
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _023398AC:
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_SetParam
 	ldr r0, _023398C8 ; =DWCi_SceneSetSelectAp
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023398C4: .word DWCi_SceneMenu

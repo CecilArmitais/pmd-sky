@@ -1,8 +1,7 @@
 #pragma once
 .public AC_CONFIG
 .public ARCHIVE_NAME
-.public AossAlloc
-.public AossFree
+.public AossInfo
 .public Aossi_EndLocal
 .public Aossi_Init
 .public Aossi_InitLocal
@@ -53,6 +52,9 @@
 .public DWCi_AC_InsertApInfo
 .public DWCi_ANIMElEnd
 .public DWCi_ANIMElInitEx
+.public DWCi_AOSSlEnd
+.public DWCi_AOSSlInit
+.public DWCi_AOSSlStart
 .public DWCi_ARClEnd
 .public DWCi_ARClInit
 .public DWCi_ARClReadEx
@@ -98,6 +100,7 @@
 .public DWCi_COMMENTlDelete
 .public DWCi_COMMENTlDispEx
 .public DWCi_COMMENTlInit
+.public DWCi_ChangeScene
 .public DWCi_Char
 .public DWCi_ClearVram
 .public DWCi_Coord2Rect
@@ -106,6 +109,8 @@
 .public DWCi_EFFlFade
 .public DWCi_EFFlInit
 .public DWCi_EFFlWait
+.public DWCi_EndUtility
+.public DWCi_Entry
 .public DWCi_FNTlClear
 .public DWCi_FNTlDelete
 .public DWCi_FNTlDeleteBg
@@ -125,6 +130,7 @@
 .public DWCi_FOCUSlDisp4
 .public DWCi_FOCUSlEnd
 .public DWCi_FOCUSlInit
+.public DWCi_Flag
 .public DWCi_GXlInvisible
 .public DWCi_GXlSetWndPlane
 .public DWCi_GXlSetWndPosition
@@ -206,6 +212,11 @@
 .public DWCi_OVRlAlloc
 .public DWCi_OVRlFree
 .public DWCi_OVRlInit
+.public DWCi_QUElDelete
+.public DWCi_QUElForm
+.public DWCi_QUElFormEx
+.public DWCi_QUElPopBack
+.public DWCi_QUElPushBack
 .public DWCi_RAKUlEnd
 .public DWCi_RAKUlGetState
 .public DWCi_RAKUlInit
@@ -311,6 +322,14 @@
 .public DWCi_SetLedNormal
 .public DWCi_SetLedWireless
 .public DWCi_SetListReturn
+.public DWCi_TSKlAct
+.public DWCi_TSKlChangeFunc
+.public DWCi_TSKlDelete
+.public DWCi_TSKlDeleteEx
+.public DWCi_TSKlEnd
+.public DWCi_TSKlForm
+.public DWCi_TSKlInit
+.public DWCi_TSKlOperate
 .public DWCi_USBAPlBegin
 .public DWCi_USBAPlEnd
 .public DWCi_USBAPlSetCallback
@@ -321,13 +340,6 @@
 .public DrawGlyph1D
 .public DrawGlyphLine
 .public Dwc_StartUtility
-.public Dwci_AosslEnd
-.public Dwci_AosslInit
-.public Dwci_AosslStart
-.public Dwci_ChangeScene
-.public Dwci_EndUtility
-.public Dwci_Entry
-.public Dwci_Flag
 .public Dwci_GetParam
 .public Dwci_GetParam2
 .public Dwci_IptlCheckFold
@@ -384,11 +396,6 @@
 .public Dwci_Mov_WH_StateOutStartParent
 .public Dwci_Mov_WH_StateOutStartParentMP
 .public Dwci_Mov_WH_StepDS
-.public Dwci_QuelDelete
-.public Dwci_QuelForm
-.public Dwci_QuelFormEx
-.public Dwci_QuelPopBack
-.public Dwci_QuelPushBack
 .public Dwci_SetParam
 .public Dwci_SetParam2
 .public Dwci_TPlCheck
@@ -397,14 +404,6 @@
 .public Dwci_TPlCheckRepeat
 .public Dwci_TPlCheckTrigger
 .public Dwci_TPlGet
-.public Dwci_TsklAct
-.public Dwci_TsklChangeFunc
-.public Dwci_TsklDelete
-.public Dwci_TsklDeleteEx
-.public Dwci_TsklEnd
-.public Dwci_TsklForm
-.public Dwci_TsklInit
-.public Dwci_TsklOperate
 .public FCS2CLM_TBL
 .public FONT_FILE
 .public FONT_FLAG
@@ -622,9 +621,11 @@
 .public MemSsl
 .public MemSssa
 .public MemStep
+.public MemTask
 .public MemUsb
 .public MemWin
 .public Move_TaskEnd
+.public NAME
 .public NNS_FndAllocFromExpHeapEx
 .public NNS_FndCreateExpHeapEx
 .public NNS_FndDestroyExpHeap
@@ -1144,8 +1145,6 @@
 .public TP_RequestAutoSamplingStopAsync
 .public TP_SetCalibrateParam
 .public TP_WaitBusy
-.public Task_DeleteTcb
-.public Task_FormTask
 .public USBAP_SSID
 .public Usbap_ESSID_EMPTY
 .public Usbap_SCAN_PRM
@@ -1197,6 +1196,8 @@
 .public _ull_mod
 .public acAlloc
 .public acFree
+.public aossAlloc
+.public aossFree
 .public applyForcus
 .public applyForcus1
 .public arrangeAddress
@@ -1215,6 +1216,7 @@
 .public changePage
 .public clearVram
 .public cmpBack
+.public deleteTcb
 .public dispCell
 .public dispObj
 .public dispPushClear
@@ -1228,6 +1230,7 @@
 .public drawSsid
 .public drawString
 .public drawWindow
+.public formTask
 .public getCharName
 .public initAc
 .public initObj
@@ -1269,7 +1272,6 @@
 .public ov02_02352578
 .public ov02_02352646
 .public ov02_02352880
-.public ov02_023528FC
 .public ov02_02352908
 .public ov02_0235291C
 .public ov02_0235291E
@@ -1524,7 +1526,6 @@
 .public ov02_0235AA0C
 .public ov02_0235AA10
 .public ov02_0235AA64
-.public ov02_0235AA68
 .public ov02_0235AA6C
 .public ov02_0235AA9C
 .public ov02_0235AAA4
@@ -1562,7 +1563,6 @@
 .public ov02_0235ABA4
 .public ov02_0235ABB0
 .public ov02_0235ABB4
-.public ov02_0235ABE8
 .public playSound
 .public procBoth
 .public procBoth1

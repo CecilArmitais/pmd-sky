@@ -42,7 +42,7 @@ DWCi_ICONlInit: ; 0x02335334
 	bic ip, ip, #0xc00
 	orr ip, ip, #0x800
 	strh ip, [lr, #4]
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _023353DC ; =MemIcon
 	ldr r1, [r1]
 	str r0, [r1, #4]
@@ -63,7 +63,7 @@ DWCi_ICONlEnd: ; 0x023353EC
 	ldmeqia sp!, {r3, pc}
 	ldr r1, [r0, #4]
 	mov r0, #0
-	bl Dwci_TsklDeleteEx
+	bl DWCi_TSKlDeleteEx
 	ldr r0, _02335428 ; =MemIcon
 	ldr r0, [r0]
 	ldr r0, [r0]

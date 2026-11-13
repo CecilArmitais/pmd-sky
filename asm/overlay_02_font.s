@@ -15,7 +15,7 @@ DWCi_FNTlInit: ; 0x0234DB70
 	mov r0, #0x20
 	mov r2, #0x30
 	str r4, [r3]
-	bl Dwci_QuelFormEx
+	bl DWCi_QUElFormEx
 	ldr r1, _0234DC68 ; =MemFont
 	ldr r1, [r1]
 	str r0, [r1, #0x670]
@@ -92,7 +92,7 @@ _0234DC80:
 	ldr r0, _0234DCB8 ; =MemFont
 	ldr r0, [r0]
 	ldr r0, [r0, #0x670]
-	bl Dwci_QuelDelete
+	bl DWCi_QUElDelete
 	ldr r0, _0234DCBC ; =MemFont
 	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, r4, r5, pc}
@@ -112,7 +112,7 @@ DWCi_FNTlFormEx: ; 0x0234DCC0
 	ldr r0, [r0, #0x670]
 	mov r5, r2
 	mov r8, r3
-	bl Dwci_QuelPopBack
+	bl DWCi_QUElPopBack
 	mov r4, r0
 	strb r6, [r4, #0x2e]
 	mul r1, r6, r5
@@ -171,7 +171,7 @@ DWCi_FNTlDelete: ; 0x0234DD9C
 	mov r1, r4
 	ldr r0, [r0]
 	ldr r0, [r0, #0x670]
-	bl Dwci_QuelPushBack
+	bl DWCi_QUElPushBack
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0234DDC4: .word MemFont
@@ -265,7 +265,7 @@ _0234DEB0:
 	add r2, r2, #0x400
 	add r2, r2, r8
 	mov r3, #0xc8
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	str r0, [r4, #0x2c]
 	mov r0, r4
 	add sp, sp, #0x10
@@ -327,7 +327,7 @@ DWCi_FNTlDeleteBg: ; 0x0234DFC8
 	mov r4, r0
 	ldr r1, [r4, #0x2c]
 	mov r0, #1
-	bl Dwci_TsklDeleteEx
+	bl DWCi_TSKlDeleteEx
 	ldr r0, _0234E028 ; =MemFont
 	ldr r0, [r0]
 	add r0, r0, #0x610

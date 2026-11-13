@@ -36,7 +36,7 @@ DWCi_SceneSetUsbReady1: ; 0x02346174
 	mov r0, #0xb
 	bl DWCi_SNDlPlay
 	ldr r0, _02346204 ; =SceneSetUsbReady1_ProcInit
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	add sp, sp, #0x6c
 	ldmia sp!, {pc}
 	.align 2, 0
@@ -104,7 +104,7 @@ SceneSetUsbReady1_ProcInit: ; 0x023462B0
 	mov r1, #0x15
 	bl DWCi_GXlVisible
 	ldr r0, _023462E0 ; =SceneSetUsbReady1_ProcInit1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023462E0: .word SceneSetUsbReady1_ProcInit1
@@ -120,7 +120,7 @@ SceneSetUsbReady1_ProcInit1: ; 0x023462E4
 	mov r0, #2
 	bl DWCi_CMNlButton
 	ldr r0, _0234630C ; =SceneSetUsbReady1_ProcInit2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234630C: .word SceneSetUsbReady1_ProcInit2
@@ -135,7 +135,7 @@ SceneSetUsbReady1_ProcInit2: ; 0x02346310
 	ldmeqia sp!, {r3, pc}
 	bl DWCi_BTNlEnable
 	ldr r0, _02346334 ; =SceneSetUsbReady1_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02346334: .word SceneSetUsbReady1_ProcScene
@@ -191,7 +191,7 @@ SceneSetUsbReady1_Button: ; 0x02346388
 	mov r0, #7
 	bl DWCi_SNDlPlay
 	ldr r0, _023463D0 ; =SceneSetUsbReady1_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023463CC: .word ov02_0235AB30
@@ -205,7 +205,7 @@ SceneSetUsbReady1_EndScene: ; 0x023463D4
 	mov r0, #8
 	bl DWCi_EFFlWait
 	ldr r0, _023463F0 ; =SceneSetUsbReady1_EndScene1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023463F0: .word SceneSetUsbReady1_EndScene1
@@ -237,7 +237,7 @@ _02346438:
 	mov r3, #8
 	bl DWCi_EFFlFade
 	ldr r0, _0234645C ; =SceneSetUsbReady1_EndScene2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02346458: .word ov02_0235AB30
@@ -289,7 +289,7 @@ _023464D8:
 	mov r1, #1
 	bl Dwci_SetParam
 	ldr r0, _02346548 ; =DWCi_SceneSetSelectAp
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _0234650C:
 	cmp r0, #3
@@ -298,14 +298,14 @@ _0234650C:
 	mov r1, #1
 	bl Dwci_SetParam
 	ldr r0, _0234654C ; =DWCi_SceneSetUsbReady
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _0234652C:
 	mov r0, #0
 	mov r1, r0
 	bl Dwci_SetParam
 	ldr r0, _02346550 ; =DWCi_SceneSetUsbComplete
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02346544: .word ov02_0235AB30
@@ -344,14 +344,14 @@ _02346584:
 	bl DWCi_WINlInitEx
 	bl DWCi_BTNlDisable
 	ldr r0, _02346634 ; =procNotFound
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _023465C4:
 	mov r0, #1
 	strb r0, [r1]
 	bl DWCi_SNDlStop
 	ldr r0, _02346638 ; =SceneSetUsbReady1_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _023465DC:
 	bl DWCi_SNDlStop
@@ -365,7 +365,7 @@ _023465DC:
 	bl DWCi_WINlInitEx
 	bl DWCi_BTNlDisable
 	ldr r0, _0234663C ; =procBoth
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _02346610:
 	mov r0, #2
@@ -374,7 +374,7 @@ _02346610:
 	mov r0, #9
 	bl DWCi_SNDlPlay
 	ldr r0, _02346638 ; =SceneSetUsbReady1_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02346630: .word ov02_0235AB30
@@ -393,7 +393,7 @@ procNotFound: ; 0x02346640
 	bl DWCi_SNDlPlay
 	bl DWCi_WINlEnd
 	ldr r0, _02346668 ; =procNotFound1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02346668: .word procNotFound1
@@ -406,7 +406,7 @@ procNotFound1: ; 0x0234666C
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02346688 ; =SceneSetUsbReady1_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02346688: .word SceneSetUsbReady1_EndScene
@@ -435,7 +435,7 @@ _023466BC:
 _023466D0:
 	bl DWCi_WINlEnd
 	ldr r0, _023466E4 ; =procBoth1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023466E0: .word ov02_0235AB30
@@ -453,7 +453,7 @@ procBoth1: ; 0x023466E8
 	cmp r0, #1
 	bne _02346714
 	ldr r0, _02346744 ; =SceneSetUsbReady1_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _02346714:
 	mov r0, #0xb
@@ -465,7 +465,7 @@ _02346714:
 	strb r2, [r1]
 	bl DWCi_USBAPlSetCallback
 	ldr r0, _0234674C ; =SceneSetUsbReady1_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02346740: .word ov02_0235AB30

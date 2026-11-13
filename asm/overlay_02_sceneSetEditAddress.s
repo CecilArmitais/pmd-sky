@@ -91,7 +91,7 @@ _0233F098:
 	bl SceneSetEditAddress_DispCaret
 	bl SceneSetEditAddress_DrawAddress
 	ldr r0, _0233F138 ; =SceneSetEditAddress_ProcInit
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	add sp, sp, #0x20
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
@@ -174,7 +174,7 @@ SceneSetEditAddress_ProcInit: ; 0x0233F1F8
 	mov r1, #0x15
 	bl DWCi_GXlVisible
 	ldr r0, _0233F248 ; =SceneSetEditAddress_ProcInit1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233F248: .word SceneSetEditAddress_ProcInit1
@@ -216,7 +216,7 @@ _0233F2BC:
 	bl DWCi_KB10lSetShift
 _0233F2C4:
 	ldr r0, _0233F2D4 ; =SceneSetEditAddress_ProcInit2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233F2D0: .word MemSsea
@@ -230,7 +230,7 @@ SceneSetEditAddress_ProcInit2: ; 0x0233F2D8
 	cmp r0, #0x1f
 	ldmeqia sp!, {r3, pc}
 	ldr r0, _0233F2F4 ; =SceneSetEditAddress_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233F2F4: .word SceneSetEditAddress_ProcScene
@@ -338,7 +338,7 @@ _0233F444:
 	strb r2, [r1, #0x15]
 	bl DWCi_SNDlPlay
 	ldr r0, _0233F610 ; =SceneSetEditAddress_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, r4, r5, pc}
 _0233F468:
 	bl SceneSetEditAddress_IsCorrect
@@ -373,7 +373,7 @@ _0233F4A8:
 	bl SceneSetEditAddress_DispCaret
 	bl arrangeAddress
 	ldr r0, _0233F610 ; =SceneSetEditAddress_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, r4, r5, pc}
 _0233F4E8:
 	ldr r0, _0233F60C ; =MemSsea
@@ -516,7 +516,7 @@ SceneSetEditAddress_EndScene: ; 0x0233F6B0
 	mov r0, #8
 	bl DWCi_EFFlWait
 	ldr r0, _0233F6C8 ; =SceneSetEditAddress_EndScene1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233F6C8: .word SceneSetEditAddress_EndScene1
@@ -533,7 +533,7 @@ SceneSetEditAddress_EndScene1: ; 0x0233F6CC
 	mov r0, #0x15
 	bl DWCi_SNDlPlay
 	ldr r0, _0233F6F8 ; =SceneSetEditAddress_EndScene2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233F6F8: .word SceneSetEditAddress_EndScene2
@@ -551,7 +551,7 @@ SceneSetEditAddress_EndScene2: ; 0x0233F6FC
 	cmp r0, #0
 	bne _0233F72C
 	ldr r0, _0233F77C ; =SceneSetEditAddress_EndScene3
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233F72C:
 	mov r2, #1
@@ -564,7 +564,7 @@ _0233F72C:
 	str ip, [sp]
 	bl DWCi_WINlInitEx
 	ldr r0, _0233F780 ; =SceneSetEditAddress_ProcError
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233F75C:
 	mov r0, #0x47
@@ -572,7 +572,7 @@ _0233F75C:
 	str ip, [sp]
 	bl DWCi_WINlInitEx
 	ldr r0, _0233F784 ; =SceneSetEditAddress_ProcWin
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233F778: .word MemSsea
@@ -615,7 +615,7 @@ SceneSetEditAddress_EndScene3: ; 0x0233F788
 	add r1, r1, #3
 	bl Dwci_SetParam2
 	ldr r0, _0233F824 ; =DWCi_SceneSetList
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldr r0, _0233F828 ; =MemSsea
 	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, pc}
@@ -732,7 +732,7 @@ _0233F980:
 _0233F988:
 	bl DWCi_WINlEnd
 	ldr r0, _0233F99C ; =SceneSetEditAddress_ProcWin1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233F998: .word MemSsea
@@ -764,7 +764,7 @@ SceneSetEditAddress_ProcWin1: ; 0x0233F9A0
 	ldr r0, _0233FA4C ; =SceneSetEditAddress_ProcInit1
 	and r1, r2, r1
 	str r1, [r3]
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	add sp, sp, #0x18
 	ldmia sp!, {r3, pc}
 _0233FA08:
@@ -779,7 +779,7 @@ _0233FA08:
 	add r0, r0, #8
 	blx r1
 	ldr r0, _0233FA50 ; =SceneSetEditAddress_EndScene3
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	add sp, sp, #0x18
 	ldmia sp!, {r3, pc}
 	.align 2, 0
@@ -936,7 +936,7 @@ SceneSetEditAddress_ProcError: ; 0x0233FC20
 	bl DWCi_SNDlPlay
 	bl DWCi_WINlEnd
 	ldr r0, _0233FC48 ; =SceneSetEditAddress_ProcError1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233FC48: .word SceneSetEditAddress_ProcError1
@@ -956,7 +956,7 @@ SceneSetEditAddress_ProcError1: ; 0x0233FC4C
 	ldr r2, [r3]
 	and r1, r2, r1
 	str r1, [r3]
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233FC84: .word MemSsea

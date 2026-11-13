@@ -27,7 +27,7 @@ DWCi_SceneSetSearch: ; 0x023438CC
 	mov r0, #0xa
 	bl DWCi_SNDlPlay
 	ldr r0, _02343930 ; =SceneSetSearch_ProcInit
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234392C: .word ov02_0235AB08
@@ -101,7 +101,7 @@ SceneSetSearch_ProcInit: ; 0x023439DC
 	mov r1, #0x15
 	bl DWCi_GXlVisible
 	ldr r0, _02343A2C ; =SceneSetSearch_ProcInit1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02343A2C: .word SceneSetSearch_ProcInit1
@@ -121,7 +121,7 @@ SceneSetSearch_ProcInit1: ; 0x02343A30
 	mov r0, #1
 	bl DWCi_CMNlButton
 	ldr r0, _02343A68 ; =SceneSetSearch_ProcInit2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02343A68: .word SceneSetSearch_ProcInit2
@@ -136,7 +136,7 @@ SceneSetSearch_ProcInit2: ; 0x02343A6C
 	ldmeqia sp!, {r3, pc}
 	bl DWCi_BTNlEnable
 	ldr r0, _02343A90 ; =SceneSetSearch_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02343A90: .word SceneSetSearch_ProcScene
@@ -183,7 +183,7 @@ isEnd: ; 0x02343AAC
 	bl DWCi_SNDlPlay
 	bl DWCi_BTNlDisable
 	ldr r0, _02343BCC ; =SceneSetSearch_ProcError
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	add sp, sp, #8
 	ldmia sp!, {r3, pc}
 _02343B2C:
@@ -216,7 +216,7 @@ _02343B58:
 	bl DWCi_SNDlPlay
 	bl DWCi_BTNlDisable
 	ldr r0, _02343BCC ; =SceneSetSearch_ProcError
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	add sp, sp, #8
 	ldmia sp!, {r3, pc}
 _02343BA4:
@@ -226,7 +226,7 @@ _02343BA4:
 	strb r2, [r1]
 	bl DWCi_SNDlPlay
 	ldr r0, _02343BD0 ; =SceneSetSearch_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	add sp, sp, #8
 	ldmia sp!, {r3, pc}
 	.align 2, 0
@@ -263,7 +263,7 @@ SceneSetSearch_Button: ; 0x02343BFC
 	mov r0, #7
 	bl DWCi_SNDlPlay
 	ldr r0, _02343C24 ; =SceneSetSearch_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02343C24: .word SceneSetSearch_EndScene
@@ -276,7 +276,7 @@ SceneSetSearch_EndScene: ; 0x02343C28
 	mov r0, #8
 	bl DWCi_EFFlWait
 	ldr r0, _02343C44 ; =SceneSetSearch_EndScene1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02343C44: .word SceneSetSearch_EndScene1
@@ -301,7 +301,7 @@ SceneSetSearch_EndScene1: ; 0x02343C48
 	mov r3, #8
 	bl DWCi_EFFlFade
 	ldr r0, _02343C94 ; =SceneSetSearch_EndScene2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02343C94: .word SceneSetSearch_EndScene2
@@ -347,7 +347,7 @@ _02343CC8:
 	mov r1, #1
 	bl Dwci_SetParam
 	ldr r0, _02343D5C ; =DWCi_SceneSetSelectWay
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _02343D34:
 	mov r0, #0
@@ -357,7 +357,7 @@ _02343D34:
 	mov r1, r0
 	bl Dwci_SetParam2
 	ldr r0, _02343D60 ; =DWCi_SceneSetApList
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02343D58: .word ov02_0235AB08
@@ -375,7 +375,7 @@ SceneSetSearch_ProcError: ; 0x02343D64
 	bl DWCi_SNDlPlay
 	bl DWCi_WINlEnd
 	ldr r0, _02343D8C ; =SceneSetSearch_ProcError1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02343D8C: .word SceneSetSearch_ProcError1
@@ -388,7 +388,7 @@ SceneSetSearch_ProcError1: ; 0x02343D90
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02343DAC ; =SceneSetSearch_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02343DAC: .word SceneSetSearch_EndScene

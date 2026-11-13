@@ -9,7 +9,7 @@ DWCi_SceneSetError: ; 0x0233FC90
 	bl SceneSetError_InitGraphics
 	bl drawMessage
 	ldr r0, _0233FCA8 ; =SceneSetError_ProcInit
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233FCA8: .word SceneSetError_ProcInit
@@ -294,7 +294,7 @@ SceneSetError_ProcInit: ; 0x023400A0
 	mov r1, #0x15
 	bl DWCi_GXlVisible
 	ldr r0, _023400D0 ; =SceneSetError_ProcInit1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023400D0: .word SceneSetError_ProcInit1
@@ -314,7 +314,7 @@ SceneSetError_ProcInit1: ; 0x023400D4
 	mov r0, #4
 	bl DWCi_CMNlButton
 	ldr r0, _0234010C ; =SceneSetError_ProcInit2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234010C: .word SceneSetError_ProcInit2
@@ -329,7 +329,7 @@ SceneSetError_ProcInit2: ; 0x02340110
 	ldmeqia sp!, {r3, pc}
 	bl DWCi_BTNlEnable
 	ldr r0, _02340134 ; =SceneSetError_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02340134: .word SceneSetError_ProcScene
@@ -370,7 +370,7 @@ SceneSetError_Button: ; 0x02340170
 	mov r0, #6
 	bl DWCi_SNDlPlay
 	ldr r0, _02340194 ; =SceneSetError_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02340194: .word SceneSetError_EndScene
@@ -383,7 +383,7 @@ SceneSetError_EndScene: ; 0x02340198
 	mov r0, #8
 	bl DWCi_EFFlWait
 	ldr r0, _023401B4 ; =SceneSetError_EndScene1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023401B4: .word SceneSetError_EndScene1
@@ -408,7 +408,7 @@ SceneSetError_EndScene1: ; 0x023401B8
 	mov r3, #8
 	bl DWCi_EFFlFade
 	ldr r0, _02340204 ; =SceneSetError_EndScene2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02340204: .word SceneSetError_EndScene2
@@ -447,7 +447,7 @@ SceneSetError_EndScene2: ; 0x02340208
 	mov r1, #1
 	bl Dwci_SetParam
 	ldr r0, _023402B4 ; =DWCi_SceneSetSelectAp
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _0234028C:
 	mov r1, #0
@@ -458,7 +458,7 @@ _0234028C:
 	mov r0, #0
 	bl DWCi_SetListReturn
 	ldr r0, _023402B8 ; =DWCi_SceneSetList
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023402B4: .word DWCi_SceneSetSelectAp

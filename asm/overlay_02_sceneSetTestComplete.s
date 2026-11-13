@@ -13,7 +13,7 @@ DWCi_SceneSetTestCompletet: ; 0x023456F4
 	mov r0, #0x2d
 	bl DWCi_CMNlMsgDraw
 	ldr r0, _02345720 ; =SceneSetTestComplete_ProcInit
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234571C: .word ov02_0235AB24
@@ -64,7 +64,7 @@ SceneSetTestComplete_ProcInit: ; 0x02345790
 	mov r1, #0x15
 	bl DWCi_GXlVisible
 	ldr r0, _023457C0 ; =SceneSetTestComplete_ProcInit1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023457C0: .word SceneSetTestComplete_ProcInit1
@@ -78,7 +78,7 @@ SceneSetTestComplete_ProcInit1: ; 0x023457C4
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _023457E4 ; =SceneSetTestComplete_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023457E4: .word SceneSetTestComplete_ProcScene
@@ -119,7 +119,7 @@ _0234581C:
 	mov r3, #8
 	bl DWCi_EFFlFade
 	ldr r0, _02345850 ; =SceneSetTestComplete_EndScene1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02345850: .word SceneSetTestComplete_EndScene1
@@ -161,11 +161,11 @@ SceneSetTestComplete_EndScene1: ; 0x02345854
 	mov r1, r0
 	bl Dwci_SetParam2
 	ldr r0, _023458F0 ; =DWCi_SceneSetList
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _023458E4:
 	ldr r0, _023458F4 ; =DWCi_SceneMenu
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023458F0: .word DWCi_SceneSetList
@@ -185,7 +185,7 @@ SceneSetTestComplete_Wait: ; 0x023458F8
 	add r1, sp, #0
 	mov r0, #0
 	bl Dwci_GetParam2
-	bl Dwci_Entry
+	bl DWCi_Entry
 	cmp r0, #0
 	beq _02345950
 	cmp r0, #1
@@ -194,11 +194,11 @@ SceneSetTestComplete_Wait: ; 0x023458F8
 	cmp r0, #0
 	beq _02345950
 	ldr r0, _02345960 ; =DWCi_SceneEnd
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _02345950:
 	ldr r0, _02345964 ; =SceneSetTestComplete_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234595C: .word ov02_0235AB24

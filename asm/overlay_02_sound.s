@@ -33,7 +33,7 @@ DWCi_SNDlInit: ; 0x02348024
 	ldr r1, _023480B0 ; =taskSound
 	mov r2, r0
 	mov r3, #0xc8
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _023480A8 ; =MemSnd
 	ldr r1, [r1]
 	str r0, [r1, #0x9c]
@@ -51,7 +51,7 @@ DWCi_SNDlEnd: ; 0x023480B4
 	mov r0, #0
 	ldr r1, [r1]
 	ldr r1, [r1, #0x9c]
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 	ldr r0, _023480DC ; =MemSnd
 	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, pc}

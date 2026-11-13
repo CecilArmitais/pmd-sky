@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_MovInit
-Dwci_MovInit: ; 0x0234BD34
+	arm_func_start DWCi_MOVInit
+DWCi_MOVInit: ; 0x0234BD34
 	stmdb sp!, {r4, lr}
 	ldr r2, _0234BE20 ; =ov02_0235AB6C
 	mov r4, r1
@@ -66,10 +66,10 @@ Dwci_MovInit: ; 0x0234BD34
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0234BE20: .word ov02_0235AB6C
-	arm_func_end Dwci_MovInit
+	arm_func_end DWCi_MOVInit
 
-	arm_func_start Dwci_MovFinalize
-Dwci_MovFinalize: ; 0x0234BE24
+	arm_func_start DWCi_MOVFinalize
+DWCi_MOVFinalize: ; 0x0234BE24
 	stmdb sp!, {r3, lr}
 	ldr r0, _0234BEFC ; =ov02_0235AB6C
 	ldr r2, [r0]
@@ -130,10 +130,10 @@ _0234BEE0:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234BEFC: .word ov02_0235AB6C
-	arm_func_end Dwci_MovFinalize
+	arm_func_end DWCi_MOVFinalize
 
-	arm_func_start Dwci_MovPrepare
-Dwci_MovPrepare: ; 0x0234BF00
+	arm_func_start _DWCi_MOVPrepare
+_DWCi_MOVPrepare: ; 0x0234BF00
 	stmdb sp!, {r3, lr}
 	ldr r0, _0234BF7C ; =ov02_0235AB6C
 	ldr r0, [r0]
@@ -167,10 +167,10 @@ Dwci_MovPrepare: ; 0x0234BF00
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234BF7C: .word ov02_0235AB6C
-	arm_func_end Dwci_MovPrepare
+	arm_func_end _DWCi_MOVPrepare
 
-	arm_func_start Dwci_MovStartAdmitChild
-Dwci_MovStartAdmitChild: ; 0x0234BF80
+	arm_func_start DWCi_MOVStartAdmitChild
+DWCi_MOVStartAdmitChild: ; 0x0234BF80
 	stmdb sp!, {r3, lr}
 	ldr r0, _0234BFC4 ; =ov02_0235AB6C
 	ldr r0, [r0]
@@ -180,7 +180,7 @@ Dwci_MovStartAdmitChild: ; 0x0234BF80
 	cmpne r0, #0x1d
 	movne r0, #0
 	ldmneia sp!, {r3, pc}
-	bl Dwci_MovPrepare
+	bl _DWCi_MOVPrepare
 	bl Dwci_Mov_WH_Initialize
 	ldr r0, _0234BFC4 ; =ov02_0235AB6C
 	mov r2, #2
@@ -190,10 +190,10 @@ Dwci_MovStartAdmitChild: ; 0x0234BF80
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234BFC4: .word ov02_0235AB6C
-	arm_func_end Dwci_MovStartAdmitChild
+	arm_func_end DWCi_MOVStartAdmitChild
 
-	arm_func_start Dwci_MovStartDownloadandBootChild
-Dwci_MovStartDownloadandBootChild: ; 0x0234BFC8
+	arm_func_start DWCi_MOVStartDownloadandBootChild
+DWCi_MOVStartDownloadandBootChild: ; 0x0234BFC8
 	stmdb sp!, {r3, lr}
 	ldr r0, _0234BFF8 ; =ov02_0235AB6C
 	ldr r1, [r0]
@@ -208,10 +208,10 @@ Dwci_MovStartDownloadandBootChild: ; 0x0234BFC8
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234BFF8: .word ov02_0235AB6C
-	arm_func_end Dwci_MovStartDownloadandBootChild
+	arm_func_end DWCi_MOVStartDownloadandBootChild
 
-	arm_func_start Dwci_MovFramework
-Dwci_MovFramework: ; 0x0234BFFC
+	arm_func_start DWCi_MOVFramework
+DWCi_MOVFramework: ; 0x0234BFFC
 	stmdb sp!, {r3, lr}
 	ldr r1, _0234C378 ; =ov02_0235AB6C
 	ldr r0, [r1]
@@ -261,7 +261,7 @@ _0234C0A4:
 	bne _0234C0C0
 	mov r1, #0
 	strb r1, [r0, #0xaac]
-	bl Dwci_MovStartAdmitChild
+	bl DWCi_MOVStartAdmitChild
 	ldmia sp!, {r3, pc}
 _0234C0C0:
 	cmp r2, #2
@@ -273,10 +273,10 @@ _0234C0C0:
 	strb r1, [r0, #0xa90]
 	ldmia sp!, {r3, pc}
 _0234C0E0:
-	bl Dwci_MovSearchChannel
+	bl _DWCi_MOVSearchChannel
 	ldmia sp!, {r3, pc}
 _0234C0E8:
-	bl Dwci_MovStartWaitChild
+	bl _DWCi_MOVStartWaitChild
 	ldr r0, _0234C378 ; =ov02_0235AB6C
 	mov r1, #4
 	ldr r0, [r0]
@@ -286,19 +286,19 @@ _0234C100:
 	ldr r1, [r0, #0xa98]
 	add r1, r1, #1
 	str r1, [r0, #0xa98]
-	bl Dwci_Mov_WaitandDownloadandBoot_Child
+	bl _DWCi_MOV_WaitandDownloadandBoot_Child
 	ldmia sp!, {r3, pc}
 _0234C114:
-	bl Dwci_Mov_WaitandDownloadandBoot_Child
+	bl _DWCi_MOV_WaitandDownloadandBoot_Child
 	ldmia sp!, {r3, pc}
 _0234C11C:
-	bl Dwci_Mov_ReadyMovUserID
+	bl _DWCi_MOV_ReadyMovUserID
 	ldmia sp!, {r3, pc}
 _0234C124:
-	bl Dwci_Mov_MovUserID
+	bl _DWCi_MOV_MovUserID
 	ldmia sp!, {r3, pc}
 _0234C12C:
-	bl Dwci_Mov_EraseFlashData
+	bl _DWCi_MOV_EraseFlashData
 	ldmia sp!, {r3, pc}
 _0234C134:
 	mov r2, #0
@@ -313,7 +313,7 @@ _0234C14C:
 	str r1, [r0, #0xa9c]
 	cmp r2, #0x1e
 	ldmlsia sp!, {r3, pc}
-	bl Dwci_MovEnd
+	bl _DWCi_MOVEnd
 	ldmia sp!, {r3, pc}
 _0234C168:
 	bl MB_EndToIdle
@@ -462,10 +462,10 @@ _0234C370:
 	.align 2, 0
 _0234C378: .word ov02_0235AB6C
 _0234C37C: .word 0x88888889
-	arm_func_end Dwci_MovFramework
+	arm_func_end DWCi_MOVFramework
 
-	arm_func_start Dwci_MovGetStatus
-Dwci_MovGetStatus: ; 0x0234C380
+	arm_func_start DWCi_MOVGetStatus
+DWCi_MOVGetStatus: ; 0x0234C380
 	ldr r2, _0234C3C0 ; =ov02_0235AB6C
 	ldr r3, [r2]
 	ldrb r3, [r3, #0xa90]
@@ -484,19 +484,19 @@ Dwci_MovGetStatus: ; 0x0234C380
 	bx lr
 	.align 2, 0
 _0234C3C0: .word ov02_0235AB6C
-	arm_func_end Dwci_MovGetStatus
+	arm_func_end DWCi_MOVGetStatus
 
-	arm_func_start Dwci_GetChildInfo
-Dwci_GetChildInfo: ; 0x0234C3C4
+	arm_func_start DWCi_GetChildInfo
+DWCi_GetChildInfo: ; 0x0234C3C4
 	ldr ip, _0234C3D0 ; =MB_CommGetChildUser
 	mov r0, #1
 	bx ip
 	.align 2, 0
 _0234C3D0: .word MB_CommGetChildUser
-	arm_func_end Dwci_GetChildInfo
+	arm_func_end DWCi_GetChildInfo
 
-	arm_func_start Dwci_MovSearchChannel
-Dwci_MovSearchChannel: ; 0x0234C3D4
+	arm_func_start _DWCi_MOVSearchChannel
+_DWCi_MOVSearchChannel: ; 0x0234C3D4
 	stmdb sp!, {r3, lr}
 	bl Dwci_Mov_WH_GetSystemState
 	cmp r0, #9
@@ -546,10 +546,10 @@ _0234C470:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234C478: .word ov02_0235AB6C
-	arm_func_end Dwci_MovSearchChannel
+	arm_func_end _DWCi_MOVSearchChannel
 
-	arm_func_start Dwci_MovStartWaitChild
-Dwci_MovStartWaitChild: ; 0x0234C47C
+	arm_func_start _DWCi_MOVStartWaitChild
+_DWCi_MOVStartWaitChild: ; 0x0234C47C
 	ldr r0, _0234C498 ; =ov02_0235AB6C
 	ldr ip, _0234C49C ; =DWCi_MOV_MBP_Init
 	ldr r2, [r0]
@@ -560,10 +560,10 @@ Dwci_MovStartWaitChild: ; 0x0234C47C
 	.align 2, 0
 _0234C498: .word ov02_0235AB6C
 _0234C49C: .word DWCi_MOV_MBP_Init
-	arm_func_end Dwci_MovStartWaitChild
+	arm_func_end _DWCi_MOVStartWaitChild
 
-	arm_func_start Dwci_Mov_WaitandDownloadandBoot_Child
-Dwci_Mov_WaitandDownloadandBoot_Child: ; 0x0234C4A0
+	arm_func_start _DWCi_MOV_WaitandDownloadandBoot_Child
+_DWCi_MOV_WaitandDownloadandBoot_Child: ; 0x0234C4A0
 	stmdb sp!, {r3, lr}
 	bl DWCi_MOV_MBP_GetState
 	cmp r0, #7
@@ -689,10 +689,10 @@ _0234C640:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234C654: .word ov02_0235AB6C
-	arm_func_end Dwci_Mov_WaitandDownloadandBoot_Child
+	arm_func_end _DWCi_MOV_WaitandDownloadandBoot_Child
 
-	arm_func_start Dwci_Mov_ReadyMovUserID
-Dwci_Mov_ReadyMovUserID: ; 0x0234C658
+	arm_func_start _DWCi_MOV_ReadyMovUserID
+_DWCi_MOV_ReadyMovUserID: ; 0x0234C658
 	stmdb sp!, {r3, lr}
 	bl Parent_InitDataShare
 	ldr r0, _0234C67C ; =JudgeConnectableChild
@@ -705,10 +705,10 @@ Dwci_Mov_ReadyMovUserID: ; 0x0234C658
 	.align 2, 0
 _0234C67C: .word JudgeConnectableChild
 _0234C680: .word ov02_0235AB6C
-	arm_func_end Dwci_Mov_ReadyMovUserID
+	arm_func_end _DWCi_MOV_ReadyMovUserID
 
-	arm_func_start Dwci_Mov_MovUserID
-Dwci_Mov_MovUserID: ; 0x0234C684
+	arm_func_start _DWCi_MOV_MovUserID
+_DWCi_MOV_MovUserID: ; 0x0234C684
 	stmdb sp!, {r3, lr}
 	bl Dwci_Mov_WH_GetSystemState
 	cmp r0, #6
@@ -746,7 +746,7 @@ _0234C6E0:
 	add r2, r3, r2, ror #28
 	add r2, ip, r2, lsl #6
 	bl Parent_StepDataShare
-	bl Parent_Data_Receive_Progress
+	bl Parent_data_receive_progress
 	ldr r0, _0234C85C ; =ov02_0235AB6C
 	ldr r1, [r0]
 	ldrb r0, [r1, #0xa90]
@@ -757,21 +757,21 @@ _0234C6E0:
 	movhi r0, #0x1b
 	strhib r0, [r1, #0xa90]
 	ldmhiia sp!, {r3, pc}
-	bl Parent_Get_Child_Data_Kind
+	bl Parent_get_child_data_kind
 	cmp r0, #0x10
 	beq _0234C750
-	bl Parent_Get_Child_Data_Kind
+	bl Parent_get_child_data_kind
 	cmp r0, #0x20
 	bne _0234C768
 _0234C750:
-	bl Parent_Get_Child_Data_Kind
+	bl Parent_get_child_data_kind
 	ldr r0, _0234C85C ; =ov02_0235AB6C
 	mov r1, #0xa
 	ldr r0, [r0]
 	strb r1, [r0, #0xa90]
 	ldmia sp!, {r3, pc}
 _0234C768:
-	bl Parent_Get_Child_Data_Kind
+	bl Parent_get_child_data_kind
 	cmp r0, #0x40
 	bne _0234C788
 	ldr r0, _0234C85C ; =ov02_0235AB6C
@@ -780,7 +780,7 @@ _0234C768:
 	strb r1, [r0, #0xa90]
 	ldmia sp!, {r3, pc}
 _0234C788:
-	bl Parent_Get_Child_Data_Kind
+	bl Parent_get_child_data_kind
 	cmp r0, #0xff
 	bne _0234C7A8
 	ldr r0, _0234C85C ; =ov02_0235AB6C
@@ -789,7 +789,7 @@ _0234C788:
 	strb r1, [r0, #0xa90]
 	ldmia sp!, {r3, pc}
 _0234C7A8:
-	bl Parent_Get_Child_Data_Kind
+	bl Parent_get_child_data_kind
 	cmp r0, #0x50
 	bne _0234C7C8
 	ldr r0, _0234C85C ; =ov02_0235AB6C
@@ -798,7 +798,7 @@ _0234C7A8:
 	strb r1, [r0, #0xa90]
 	ldmia sp!, {r3, pc}
 _0234C7C8:
-	bl Parent_Get_Child_Data_Kind
+	bl Parent_get_child_data_kind
 	cmp r0, #0x60
 	bne _0234C7E8
 	ldr r0, _0234C85C ; =ov02_0235AB6C
@@ -807,7 +807,7 @@ _0234C7C8:
 	strb r1, [r0, #0xa90]
 	ldmia sp!, {r3, pc}
 _0234C7E8:
-	bl Parent_Get_Child_Data_Kind
+	bl Parent_get_child_data_kind
 	cmp r0, #0x70
 	bne _0234C808
 	ldr r0, _0234C85C ; =ov02_0235AB6C
@@ -816,7 +816,7 @@ _0234C7E8:
 	strb r1, [r0, #0xa90]
 	ldmia sp!, {r3, pc}
 _0234C808:
-	bl Parent_Get_Child_Data_Kind
+	bl Parent_get_child_data_kind
 	cmp r0, #0
 	bne _0234C828
 	ldr r0, _0234C85C ; =ov02_0235AB6C
@@ -825,7 +825,7 @@ _0234C808:
 	strb r1, [r0, #0xa90]
 	ldmia sp!, {r3, pc}
 _0234C828:
-	bl Parent_Get_Child_Data_Kind
+	bl Parent_get_child_data_kind
 	cmp r0, #0xbd
 	bne _0234C848
 	ldr r0, _0234C85C ; =ov02_0235AB6C
@@ -841,10 +841,10 @@ _0234C848:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234C85C: .word ov02_0235AB6C
-	arm_func_end Dwci_Mov_MovUserID
+	arm_func_end _DWCi_MOV_MovUserID
 
-	arm_func_start Dwci_Mov_EraseFlashData
-Dwci_Mov_EraseFlashData: ; 0x0234C860
+	arm_func_start _DWCi_MOV_EraseFlashData
+_DWCi_MOV_EraseFlashData: ; 0x0234C860
 	ldr r0, _0234C874 ; =ov02_0235AB6C
 	mov r1, #0xc
 	ldr r0, [r0]
@@ -852,10 +852,10 @@ Dwci_Mov_EraseFlashData: ; 0x0234C860
 	bx lr
 	.align 2, 0
 _0234C874: .word ov02_0235AB6C
-	arm_func_end Dwci_Mov_EraseFlashData
+	arm_func_end _DWCi_MOV_EraseFlashData
 
-	arm_func_start Dwci_MovEnd
-Dwci_MovEnd: ; 0x0234C878
+	arm_func_start _DWCi_MOVEnd
+_DWCi_MOVEnd: ; 0x0234C878
 	stmdb sp!, {r3, lr}
 	bl Dwci_Mov_WH_GetSystemState
 	cmp r0, #1
@@ -869,7 +869,7 @@ Dwci_MovEnd: ; 0x0234C878
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234C8A4: .word ov02_0235AB6C
-	arm_func_end Dwci_MovEnd
+	arm_func_end _DWCi_MOVEnd
 
 	arm_func_start JudgeConnectableChild
 JudgeConnectableChild: ; 0x0234C8A8
@@ -1015,8 +1015,8 @@ _0234CA74:
 _0234CA8C: .word ov02_0235AB6C
 	arm_func_end Parent_StepDataShare
 
-	arm_func_start Parent_Data_Receive_Progress
-Parent_Data_Receive_Progress: ; 0x0234CA90
+	arm_func_start Parent_data_receive_progress
+Parent_data_receive_progress: ; 0x0234CA90
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	mov ip, #0
 	ldr r4, _0234CB70 ; =ov02_0235AB6C
@@ -1078,10 +1078,10 @@ _0234CB60:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _0234CB70: .word ov02_0235AB6C
-	arm_func_end Parent_Data_Receive_Progress
+	arm_func_end Parent_data_receive_progress
 
-	arm_func_start Parent_Get_Child_Data_Kind
-Parent_Get_Child_Data_Kind: ; 0x0234CB74
+	arm_func_start Parent_get_child_data_kind
+Parent_get_child_data_kind: ; 0x0234CB74
 	ldr r0, _0234CB88 ; =ov02_0235AB6C
 	ldr r0, [r0]
 	add r0, r0, #0x100
@@ -1089,4 +1089,4 @@ Parent_Get_Child_Data_Kind: ; 0x0234CB74
 	bx lr
 	.align 2, 0
 _0234CB88: .word ov02_0235AB6C
-	arm_func_end Parent_Get_Child_Data_Kind
+	arm_func_end Parent_get_child_data_kind

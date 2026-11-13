@@ -10,7 +10,7 @@ DWCi_SceneSetListSave: ; 0x023427A8
 	bl DWCi_HLlLoadSet
 	bl DWCi_SETTINGlSet
 	ldr r0, _023427C4 ; =SceneSetListSave_ProcInit
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023427C4: .word SceneSetListSave_ProcInit
@@ -78,7 +78,7 @@ SceneSetListSave_ProcInit: ; 0x0234285C
 	mov r1, #0x14
 	bl DWCi_GXlVisible
 	ldr r0, _023428AC ; =SceneSetListSave_ProcInit1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023428AC: .word SceneSetListSave_ProcInit1
@@ -103,7 +103,7 @@ SceneSetListSave_ProcInit1: ; 0x023428B0
 	str ip, [sp]
 	bl DWCi_WINlInitEx
 	ldr r0, _023428FC ; =SceneSetListSave_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023428FC: .word SceneSetListSave_ProcScene
@@ -118,7 +118,7 @@ SceneSetListSave_ProcScene: ; 0x02342900
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02342924 ; =SceneSetListSave_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02342924: .word SceneSetListSave_EndScene
@@ -148,7 +148,7 @@ SceneSetListSave_EndScene: ; 0x02342930
 	mov r3, #8
 	bl DWCi_EFFlFade
 	ldr r0, _02342968 ; =SceneSetListSave_EndScene1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02342968: .word SceneSetListSave_EndScene1
@@ -176,7 +176,7 @@ SceneSetListSave_EndScene1: ; 0x0234296C
 	mov r1, #1
 	bl Dwci_SetParam
 	ldr r0, _023429C4 ; =DWCi_SceneSetSelectAp
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023429C4: .word DWCi_SceneSetSelectAp

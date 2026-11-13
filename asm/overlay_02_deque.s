@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_QuelForm
-Dwci_QuelForm: ; 0x0234D720
+	arm_func_start DWCi_QUElForm
+DWCi_QUElForm: ; 0x0234D720
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	add r0, r4, #1
@@ -18,15 +18,15 @@ Dwci_QuelForm: ; 0x0234D720
 	strb r1, [r0, #2]
 	strb r1, [r0, #3]
 	ldmia sp!, {r4, pc}
-	arm_func_end Dwci_QuelForm
+	arm_func_end DWCi_QUElForm
 
-	arm_func_start Dwci_QuelFormEx
-Dwci_QuelFormEx: ; 0x0234D754
+	arm_func_start DWCi_QUElFormEx
+DWCi_QUElFormEx: ; 0x0234D754
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl Dwci_QuelForm
+	bl DWCi_QUElForm
 	cmp r6, #0
 	mov r2, #0
 	ble _0234D78C
@@ -40,10 +40,10 @@ _0234D774:
 _0234D78C:
 	strb r6, [r0, #3]
 	ldmia sp!, {r4, r5, r6, pc}
-	arm_func_end Dwci_QuelFormEx
+	arm_func_end DWCi_QUElFormEx
 
-	arm_func_start Dwci_QuelDelete
-Dwci_QuelDelete: ; 0x0234D794
+	arm_func_start DWCi_QUElDelete
+DWCi_QUElDelete: ; 0x0234D794
 	stmdb sp!, {r0, r1, r2, r3}
 	stmdb sp!, {r3, lr}
 	add r0, sp, #8
@@ -51,10 +51,10 @@ Dwci_QuelDelete: ; 0x0234D794
 	ldmia sp!, {r3, lr}
 	add sp, sp, #0x10
 	bx lr
-	arm_func_end Dwci_QuelDelete
+	arm_func_end DWCi_QUElDelete
 
-	arm_func_start Dwci_QuelPushBack
-Dwci_QuelPushBack: ; 0x0234D7B0
+	arm_func_start DWCi_QUElPushBack
+DWCi_QUElPushBack: ; 0x0234D7B0
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r5, r0
 	mov r0, #1
@@ -78,10 +78,10 @@ _0234D7EC:
 	strb r7, [r5, #3]
 	bl OS_EnableIrqMask
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end Dwci_QuelPushBack
+	arm_func_end DWCi_QUElPushBack
 
-	arm_func_start Dwci_QuelPopBack
-Dwci_QuelPopBack: ; 0x0234D808
+	arm_func_start DWCi_QUElPopBack
+DWCi_QUElPopBack: ; 0x0234D808
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r0, #1
@@ -105,4 +105,4 @@ _0234D850:
 	bl OS_EnableIrqMask
 	mov r0, r4
 	ldmia sp!, {r4, r5, r6, pc}
-	arm_func_end Dwci_QuelPopBack
+	arm_func_end DWCi_QUElPopBack

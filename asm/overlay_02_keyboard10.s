@@ -201,7 +201,7 @@ _0233739C:
 	ldr r1, _023374BC ; =Keyboard10_TaskStart0
 	mov r2, r0
 	mov r3, #0x78
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r2, _023374A8 ; =MemKb10
 	mov r1, #0xc0
 	ldr r2, [r2]
@@ -231,7 +231,7 @@ DWCi_KB10lEnd: ; 0x023374C0
 	ldr r1, _023374F0 ; =Keyboard10_TaskEnd0
 	ldr r0, [r0]
 	ldr r0, [r0, #0x5c]
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023374EC: .word MemKb10
@@ -320,7 +320,7 @@ _023375B0:
 	bl Keyboard10_Disp
 	ldr r1, _023375E0 ; =Keyboard10_TaskStart1
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -359,7 +359,7 @@ _02337634:
 	bl Keyboard10_Disp
 	ldr r1, _02337664 ; =Keyboard10_TaskStart2
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -398,7 +398,7 @@ _023376B8:
 	bl Keyboard10_Disp
 	ldr r1, _023376E8 ; =Keyboard10_TaskStart3
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -437,7 +437,7 @@ _0233773C:
 	bl Keyboard10_Disp
 	ldr r1, _0233776C ; =Keyboard10_TaskStart4
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -473,7 +473,7 @@ _023377BC:
 	bl Keyboard10_DispFocus
 	ldr r1, _023377E0 ; =Keyboard10_TaskMain
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -1371,7 +1371,7 @@ Keyboard10_TaskEnd0: ; 0x023383E0
 	ldmltia sp!, {r4, pc}
 	ldr r1, _02338454 ; =Keyboard10_TaskEnd1
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -1404,7 +1404,7 @@ Keyboard10_TaskEnd1: ; 0x02338458
 	ldmltia sp!, {r4, pc}
 	ldr r1, _023384C4 ; =Keyboard10_TaskEnd2
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -1437,7 +1437,7 @@ Keyboard10_TaskEnd2: ; 0x023384C8
 	ldmltia sp!, {r4, pc}
 	ldr r1, _02338534 ; =Keyboard10_TaskEnd3
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -1470,7 +1470,7 @@ Keyboard10_TaskEnd3: ; 0x02338538
 	ldmltia sp!, {r4, pc}
 	ldr r1, _023385A4 ; =Keyboard10_TaskEnd4
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -1503,7 +1503,7 @@ Keyboard10_TaskEnd4: ; 0x023385A8
 	ldmltia sp!, {r4, pc}
 	ldr r1, _02338614 ; =Keyboard10_TaskEnd5
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -1517,7 +1517,7 @@ Keyboard10_TaskEnd5: ; 0x02338618
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r1, r0
 	mov r0, #0
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 	ldr r4, _023386D0 ; =MemKb10
 	mov r5, #0
 _02338630:

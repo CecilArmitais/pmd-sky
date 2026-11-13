@@ -51,7 +51,7 @@ DWCi_SBlInit: ; 0x02346964
 	ldr r1, _02346A38 ; =Scrollbar_TaskMain
 	mov r2, r0
 	mov r3, #0x80
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	mov r1, r5
 	ldr r1, [r1]
 	str r0, [r1, #0xc]
@@ -69,7 +69,7 @@ DWCi_SBlEnd: ; 0x02346A3C
 	mov r0, #0
 	ldr r1, [r1]
 	ldr r1, [r1, #0xc]
-	bl Dwci_TsklDeleteEx
+	bl DWCi_TSKlDeleteEx
 	ldr r0, _02346A70 ; =MemSb
 	ldr r0, [r0]
 	ldr r0, [r0]

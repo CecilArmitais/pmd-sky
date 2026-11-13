@@ -22,7 +22,7 @@ _0234F354:
 	mov r0, r8
 	mov r2, r7
 	add r1, r1, sl
-	bl Dwci_QuelFormEx
+	bl DWCi_QUElFormEx
 	ldr r1, [r4]
 	add r1, r1, sl
 	str r0, [r1, #0x19c]
@@ -70,7 +70,7 @@ DWCi_OVRlAlloc: ; 0x0234F3E4
 	add r0, r0, sb
 	ldr r0, [r0, #0x19c]
 	mov r4, r3
-	bl Dwci_QuelPopBack
+	bl DWCi_QUElPopBack
 	add r1, r6, #3
 	bic r1, r1, #3
 	mov r6, r0
@@ -179,7 +179,7 @@ DWCi_OVRlFree: ; 0x0234F55C
 	mla r0, r4, r0, r1
 	ldr r0, [r0, #0x19c]
 	mov r1, r5
-	bl Dwci_QuelPushBack
+	bl DWCi_QUElPushBack
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0234F598: .word ov02_0235ABB0

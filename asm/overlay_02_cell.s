@@ -22,7 +22,7 @@ _0234D034:
 	mov r0, r7
 	mov r2, r6
 	add r1, r1, sb
-	bl Dwci_QuelFormEx
+	bl DWCi_QUElFormEx
 	ldr r1, [sl]
 	add r1, r1, sb
 	str r0, [r1, #0x224]
@@ -76,7 +76,7 @@ _0234D0E8:
 	ldr r0, [r4]
 	add r0, r0, r6
 	ldr r0, [r0, #0x224]
-	bl Dwci_QuelDelete
+	bl DWCi_QUElDelete
 	add r5, r5, #1
 	cmp r5, #2
 	add r6, r6, #0x228
@@ -101,7 +101,7 @@ DWCi_CELLlForm: ; 0x0234D12C
 	mov r5, r2
 	add r0, r0, r7
 	ldr r0, [r0, #0x224]
-	bl Dwci_QuelPopBack
+	bl DWCi_QUElPopBack
 	mov r4, r0
 	mov r0, #1
 	bl OS_DisableIrqMask
@@ -221,7 +221,7 @@ _0234D2CC:
 	mla r0, r4, r0, r1
 	ldr r0, [r0, #0x224]
 	mov r1, r5
-	bl Dwci_QuelPushBack
+	bl DWCi_QUElPushBack
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0234D300: .word 0xC1FFFCFF

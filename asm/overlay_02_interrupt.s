@@ -61,7 +61,7 @@ _0234F094: .word ov02_0235ABA4
 intrVBlank: ; 0x0234F098
 	stmdb sp!, {r3, lr}
 	mov r0, #1
-	bl Dwci_TsklAct
+	bl DWCi_TSKlAct
 	ldr r0, _0234F0BC ; =OS_IRQTable
 	add r0, r0, #0x3000
 	ldr r1, [r0, #0xff8]

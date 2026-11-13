@@ -19,7 +19,7 @@ DWCi_SceneOptMovWait: ; 0x0233C364
 	mov r0, #0xb
 	bl DWCi_SNDlPlay
 	ldr r0, _0233C3AC ; =SceneOptMovWait_ProcInit
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233C3A4: .word SceneOptMovWait_CbMov
@@ -76,7 +76,7 @@ SceneOptMovWait_ProcInit: ; 0x0233C430
 	mov r1, #0x15
 	bl DWCi_GXlVisible
 	ldr r0, _0233C460 ; =SceneOptMovWait_ProcInit1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233C460: .word SceneOptMovWait_ProcInit1
@@ -92,7 +92,7 @@ SceneOptMovWait_ProcInit1: ; 0x0233C464
 	mov r0, #1
 	bl DWCi_CMNlButton
 	ldr r0, _0233C48C ; =SceneOptMovWait_ProcInit2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233C48C: .word SceneOptMovWait_ProcInit2
@@ -106,7 +106,7 @@ SceneOptMovWait_ProcInit2: ; 0x0233C490
 	cmp r0, r1
 	ldmeqia sp!, {r3, pc}
 	ldr r0, _0233C4B0 ; =SceneOptMovWait_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233C4B0: .word SceneOptMovWait_ProcScene
@@ -155,7 +155,7 @@ SceneOptMovWait_Button: ; 0x0233C504
 	mov r0, #7
 	bl DWCi_SNDlPlay
 	ldr r0, _0233C52C ; =SceneOptMovWait_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233C52C: .word SceneOptMovWait_EndScene
@@ -174,7 +174,7 @@ _0233C548:
 	mov r0, #8
 	bl DWCi_EFFlWait
 	ldr r0, _0233C564 ; =SceneOptMovWait_EndScene1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233C560: .word ov02_0235AAC8
@@ -213,7 +213,7 @@ _0233C5C0:
 	mov r3, #8
 	bl DWCi_EFFlFade
 	ldr r0, _0233C5E4 ; =SceneOptMovWait_EndScene2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233C5E0: .word ov02_0235AAC8
@@ -270,7 +270,7 @@ _0233C670:
 	mov r0, #0
 	bl Dwci_SetParam
 	ldr r0, _0233C6D4 ; =DWCi_SceneOptMenu
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233C6A4:
 	cmp r0, #2
@@ -278,12 +278,12 @@ _0233C6A4:
 	bne _0233C6C0
 	bl Dwci_SetParam
 	ldr r0, _0233C6D8 ; =DWCi_SceneOptMovFailure
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233C6C0:
 	bl Dwci_SetParam
 	ldr r0, _0233C6DC ; =DWCi_SceneOptMovUser
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233C6D0: .word ov02_0235AAC8
@@ -315,7 +315,7 @@ _0233C720:
 	mov r0, #0
 	bl DWCi_MOVlChangeCallback
 	ldr r0, _0233C738 ; =SceneOptMovWait_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0233C734: .word ov02_0235AAC8

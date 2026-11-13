@@ -26,7 +26,7 @@ _023459A0:
 	bl DWCi_SETTINGlSet
 _023459B0:
 	ldr r0, _023459BC ; =SceneSetTestConfirm_ProcInit
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023459BC: .word SceneSetTestConfirm_ProcInit
@@ -84,7 +84,7 @@ SceneSetTestConfirm_ProcInit: ; 0x02345A2C
 	mov r1, #0x14
 	bl DWCi_GXlVisible
 	ldr r0, _02345A7C ; =SceneSetTestConfirm_ProcInit1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02345A7C: .word SceneSetTestConfirm_ProcInit1
@@ -121,7 +121,7 @@ SceneSetTestConfirm_ProcInit1: ; 0x02345A80
 	sub r3, r1, #2
 	bl DWCi_WINlInitEx
 	ldr r0, _02345B04 ; =SceneSetTestConfirm_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	add sp, sp, #0x14
 	ldmia sp!, {pc}
 	.align 2, 0
@@ -143,7 +143,7 @@ SceneSetTestConfirm_ProcScene: ; 0x02345B08
 	mov r0, #6
 	bl DWCi_SNDlPlay
 	ldr r0, _02345B40 ; =SceneSetTestConfirm_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02345B40: .word SceneSetTestConfirm_EndScene
@@ -171,7 +171,7 @@ SceneSetTestConfirm_EndScene: ; 0x02345B4C
 	mov r3, #8
 	bl DWCi_EFFlFade
 	ldr r0, _02345B7C ; =SceneSetTestConfirm_EndScene1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02345B7C: .word SceneSetTestConfirm_EndScene1
@@ -191,7 +191,7 @@ SceneSetTestConfirm_EndScene1: ; 0x02345B80
 	mov r1, #1
 	bl Dwci_SetParam
 	ldr r0, _02345BB8 ; =DWCi_SceneSetTest
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02345BB8: .word DWCi_SceneSetTest

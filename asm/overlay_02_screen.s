@@ -21,7 +21,7 @@ DWCi_SCREENlInit: ; 0x02346750
 	mov r0, #1
 	mov r2, #0
 	mov r3, #0x78
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _023467A8 ; =MemScr
 	ldr r1, [r1]
 	str r0, [r1]
@@ -39,7 +39,7 @@ DWCi_SCREENlEnd: ; 0x023467B0
 	mov r0, #1
 	ldr r1, [r1]
 	ldr r1, [r1]
-	bl Dwci_TsklDeleteEx
+	bl DWCi_TSKlDeleteEx
 	ldr r0, _023467D8 ; =MemScr
 	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, pc}
@@ -126,7 +126,7 @@ DWCi_SCREENlCopyPalette: ; 0x023468A0
 	mov r2, #0
 	mov r3, #0x78
 	str lr, [ip, #8]
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023468D4: .word MemScr
@@ -143,7 +143,7 @@ taskCopyPltt: ; 0x023468DC
 	bl MIi_CpuCopy16
 	mov r1, r4
 	mov r0, #1
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02346904: .word MemScr
@@ -152,7 +152,7 @@ _02346904: .word MemScr
 	arm_func_start DWCi_SCREENlSetPalette
 DWCi_SCREENlSetPalette: ; 0x02346908
 	ldr r2, _02346928 ; =MemScr
-	ldr ip, _0234692C ; =Dwci_TsklForm
+	ldr ip, _0234692C ; =DWCi_TSKlForm
 	str r0, [r2, #4]
 	ldr r1, _02346930 ; =taskSetPltt
 	mov r0, #1
@@ -161,7 +161,7 @@ DWCi_SCREENlSetPalette: ; 0x02346908
 	bx ip
 	.align 2, 0
 _02346928: .word MemScr
-_0234692C: .word Dwci_TsklForm
+_0234692C: .word DWCi_TSKlForm
 _02346930: .word taskSetPltt
 	arm_func_end DWCi_SCREENlSetPalette
 
@@ -176,7 +176,7 @@ taskSetPltt: ; 0x02346934
 	bl MIi_CpuCopy16
 	mov r1, r4
 	mov r0, #1
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02346960: .word MemScr

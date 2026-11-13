@@ -21,7 +21,7 @@ DWCi_SceneSetUsbReady: ; 0x02345DC8
 	mov r0, #0x27
 	bl DWCi_CMNlMsgDraw
 	ldr r0, _02345E14 ; =SceneSetUsbReady_ProcInit
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02345E10: .word ov02_0235AB2C
@@ -95,7 +95,7 @@ SceneSetUsbReady_ProcInit: ; 0x02345EC0
 	mov r1, #0x15
 	bl DWCi_GXlVisible
 	ldr r0, _02345F10 ; =SceneSetUsbReady_ProcInit1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02345F10: .word SceneSetUsbReady_ProcInit1
@@ -115,7 +115,7 @@ SceneSetUsbReady_ProcInit1: ; 0x02345F14
 	mov r0, #6
 	bl DWCi_CMNlButton
 	ldr r0, _02345F4C ; =SceneSetUsbReady_ProcInit2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02345F4C: .word SceneSetUsbReady_ProcInit2
@@ -130,7 +130,7 @@ SceneSetUsbReady_ProcInit2: ; 0x02345F50
 	ldmeqia sp!, {r3, pc}
 	bl DWCi_BTNlEnable
 	ldr r0, _02345F74 ; =SceneSetUsbReady_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02345F74: .word SceneSetUsbReady_ProcScene
@@ -190,7 +190,7 @@ _02345FF0:
 	strb r1, [r0]
 _02346004:
 	ldr r0, _02346014 ; =SceneSetUsbReady_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02346010: .word ov02_0235AB2C
@@ -204,7 +204,7 @@ SceneSetUsbReady_EndScene: ; 0x02346018
 	mov r0, #8
 	bl DWCi_EFFlWait
 	ldr r0, _02346034 ; =SceneSetUsbReady_EndScene1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02346034: .word SceneSetUsbReady_EndScene1
@@ -234,7 +234,7 @@ _02346074:
 	mov r3, #8
 	bl DWCi_EFFlFade
 	ldr r0, _02346098 ; =SceneSetUsbReady_EndScene2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02346094: .word ov02_0235AB2C
@@ -282,12 +282,12 @@ _02346104:
 	bne _02346138
 	bl Dwci_SetParam
 	ldr r0, _0234614C ; =DWCi_SceneSetSelectAp
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _02346138:
 	bl Dwci_SetParam
 	ldr r0, _02346150 ; =DWCi_SceneSetUsbReady1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02346148: .word ov02_0235AB2C

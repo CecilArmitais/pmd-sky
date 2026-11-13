@@ -38,7 +38,7 @@ _023452FC:
 	mov r0, #0xc
 	bl DWCi_SNDlPlay
 	ldr r0, _02345330 ; =SceneSetTest_ProcInit
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234532C: .word ov02_0235AB1C
@@ -129,7 +129,7 @@ _02345454:
 	ldr r1, _02345478 ; =taskAc
 	mov r2, r0
 	mov r3, #0x78
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	add sp, sp, #0x10
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -165,7 +165,7 @@ SceneSetTest_ProcInit: ; 0x0234547C
 	bl DWCi_GXlVisible
 _023454D8:
 	ldr r0, _023454E4 ; =SceneSetTest_ProcInit1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023454E4: .word SceneSetTest_ProcInit1
@@ -183,7 +183,7 @@ SceneSetTest_ProcInit1: ; 0x023454E8
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02345518 ; =SceneSetTest_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02345518: .word SceneSetTest_ProcScene
@@ -222,7 +222,7 @@ SceneSetTest_EndScene: ; 0x0234553C
 	mov r3, #8
 	bl DWCi_EFFlFade
 	ldr r0, _02345560 ; =SceneSetTest_EndScene1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02345560: .word SceneSetTest_EndScene1
@@ -236,7 +236,7 @@ SceneSetTest_EndScene1: ; 0x02345564
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02345584 ; =SceneSetTest_EndScene2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02345584: .word SceneSetTest_EndScene2
@@ -277,12 +277,12 @@ _023455B0:
 	bne _02345610
 	bl Dwci_SetParam
 	ldr r0, _02345624 ; =DWCi_SceneSetError
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r4, pc}
 _02345610:
 	bl Dwci_SetParam
 	ldr r0, _02345628 ; =DWCi_SceneSetTestCompletet
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02345620: .word ov02_0235AB1C
@@ -329,10 +329,10 @@ _02345694:
 	bl DWCi_SNDlPlay
 _023456AC:
 	ldr r0, _023456CC ; =SceneSetTest_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	mov r1, r4
 	mov r0, #0
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _023456C4: .word ov02_0235AB1C

@@ -25,7 +25,7 @@ _0234F1CC:
 	mov r0, r4
 	mov r2, r8
 	add r1, r1, r6
-	bl Dwci_QuelFormEx
+	bl DWCi_QUElFormEx
 	ldr r1, [r7]
 	add r6, r6, #0x400
 	add r1, r1, r5, lsl #2
@@ -37,7 +37,7 @@ _0234F1CC:
 	mov r0, #1
 	mov r2, #0
 	mov r3, #0xc8
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _0234F224 ; =MemObj
 	ldr r1, [r1]
 	str r0, [r1, #0x808]
@@ -78,7 +78,7 @@ DWCi_OBJlEnd: ; 0x0234F274
 	mov r0, #1
 	ldr r1, [r1]
 	ldr r1, [r1, #0x808]
-	bl Dwci_TsklDeleteEx
+	bl DWCi_TSKlDeleteEx
 	ldr r0, _0234F29C ; =MemObj
 	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, pc}
@@ -90,14 +90,14 @@ _0234F29C: .word MemObj
 	arm_func_start DWCi_OBJlFormGx
 DWCi_OBJlFormGx: ; 0x0234F2A0
 	ldr r1, _0234F2B8 ; =MemObj
-	ldr ip, _0234F2BC ; =Dwci_QuelPopBack
+	ldr ip, _0234F2BC ; =DWCi_QUElPopBack
 	ldr r1, [r1]
 	add r0, r1, r0, lsl #2
 	ldr r0, [r0, #0x800]
 	bx ip
 	.align 2, 0
 _0234F2B8: .word MemObj
-_0234F2BC: .word Dwci_QuelPopBack
+_0234F2BC: .word DWCi_QUElPopBack
 	arm_func_end DWCi_OBJlFormGx
 
 	arm_func_start DWCi_OBJlDelete
@@ -115,13 +115,13 @@ DWCi_OBJlDelete: ; 0x0234F2C0
 	cmp r1, r0
 	movhs r2, #1
 	add r0, r3, r2, lsl #2
-	ldr ip, _0234F308 ; =Dwci_QuelPushBack
+	ldr ip, _0234F308 ; =DWCi_QUElPushBack
 	ldr r0, [r0, #0x800]
 	bx ip
 	.align 2, 0
 _0234F300: .word 0xC1FFFCFF
 _0234F304: .word MemObj
-_0234F308: .word Dwci_QuelPushBack
+_0234F308: .word DWCi_QUElPushBack
 	arm_func_end DWCi_OBJlDelete
 
 	arm_func_start DWCi_OBJlGetOam

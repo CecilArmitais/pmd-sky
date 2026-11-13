@@ -114,7 +114,7 @@ _02340458:
 	mov r0, #1
 	mov r2, #0
 	mov r3, #0x6e
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r2, _023404B0 ; =ov02_0235AAEC
 	ldr r1, _023404C0 ; =taskPushCount
 	ldr r2, [r2, #8]
@@ -122,14 +122,14 @@ _02340458:
 	str r0, [r2, #0x3c]
 	mov r0, #0
 	mov r2, r0
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _023404B0 ; =ov02_0235AAEC
 	ldr r1, [r1, #8]
 	str r0, [r1]
 	bl drawWindow
 	bl SceneSetList_DispFocus
 	ldr r0, _023404C4 ; =SceneSetList_ProcInit
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, pc}
 	.align 2, 0
@@ -322,7 +322,7 @@ SceneSetList_ProcInit: ; 0x02340718
 	mov r1, #0x1d
 	bl DWCi_GXlVisible
 	ldr r0, _02340768 ; =SceneSetList_ProcInit1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02340768: .word SceneSetList_ProcInit1
@@ -340,7 +340,7 @@ SceneSetList_ProcInit1: ; 0x0234076C
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _0234079C ; =SceneSetList_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234079C: .word SceneSetList_ProcScene
@@ -387,7 +387,7 @@ _023407FC:
 	ldr r1, [r1, #8]
 	mov r2, #0xd
 	strb r2, [r1, #0x40]
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _02340830:
 	mov r0, #0x200
@@ -416,7 +416,7 @@ _0234087C:
 	ldr r1, _02340A28 ; =SceneSetList_TaskDown
 	mov r2, r0
 	mov r3, #0x78
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _02340A20 ; =ov02_0235AAEC
 	ldr r1, [r1, #8]
 	str r0, [r1, #0x38]
@@ -458,7 +458,7 @@ _02340918:
 	ldr r1, _02340A2C ; =SceneSetList_TaskUp
 	mov r2, r0
 	mov r3, #0x78
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _02340A20 ; =ov02_0235AAEC
 	ldr r1, [r1, #8]
 	str r0, [r1, #0x38]
@@ -640,7 +640,7 @@ _02340B54:
 	str ip, [sp]
 	bl DWCi_WINlInitEx
 	ldr r0, _02340C28 ; =SceneSetList_ProcError
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
 _02340BB0:
@@ -674,7 +674,7 @@ _02340BE8:
 _02340C10:
 	bl DWCi_SBlDisable
 	ldr r0, _02340C30 ; =SceneSetList_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
 	.align 2, 0
@@ -822,7 +822,7 @@ _02340DF8:
 	bge _02340E24
 	ldr r1, _02340F2C ; =SceneSetList_TaskUp
 	mov r2, r0
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _02340F24 ; =ov02_0235AAEC
 	ldr r1, [r1, #8]
 	str r0, [r1, #0x38]
@@ -830,7 +830,7 @@ _02340DF8:
 _02340E24:
 	ldr r1, _02340F30 ; =SceneSetList_TaskDown
 	mov r2, r0
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _02340F24 ; =ov02_0235AAEC
 	ldr r1, [r1, #8]
 	str r0, [r1, #0x38]
@@ -858,7 +858,7 @@ _02340E7C:
 	ldr r1, _02340F2C ; =SceneSetList_TaskUp
 	mov r2, r0
 	mov r3, #0x78
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _02340F24 ; =ov02_0235AAEC
 	ldr r1, [r1, #8]
 	str r0, [r1, #0x38]
@@ -886,7 +886,7 @@ _02340EE4:
 	ldr r1, _02340F30 ; =SceneSetList_TaskDown
 	mov r2, r0
 	mov r3, #0x78
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _02340F24 ; =ov02_0235AAEC
 	ldr r1, [r1, #8]
 	str r0, [r1, #0x38]
@@ -911,7 +911,7 @@ SceneSetList_EndScene: ; 0x02340F34
 	mov r0, #8
 	bl DWCi_EFFlWait
 	ldr r0, _02340F50 ; =SceneSetList_EndScene1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02340F50: .word SceneSetList_EndScene1
@@ -935,7 +935,7 @@ SceneSetList_EndScene1: ; 0x02340F54
 	mov r3, #8
 	bl DWCi_EFFlFade
 	ldr r0, _02340F9C ; =SceneSetList_EndScene2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02340F9C: .word SceneSetList_EndScene2
@@ -956,12 +956,12 @@ SceneSetList_EndScene2: ; 0x02340FA0
 	mov r0, #0
 	ldr r1, [r1, #8]
 	ldr r1, [r1]
-	bl Dwci_TsklDeleteEx
+	bl DWCi_TSKlDeleteEx
 	ldr r1, _02341268 ; =ov02_0235AAEC
 	mov r0, #1
 	ldr r1, [r1, #8]
 	ldr r1, [r1, #0x3c]
-	bl Dwci_TsklDeleteEx
+	bl DWCi_TSKlDeleteEx
 	ldr r4, _02341268 ; =ov02_0235AAEC
 	mov r5, #0
 _02340FF4:
@@ -1050,7 +1050,7 @@ _02341120:
 	mov r1, #0
 	bl Dwci_SetParam
 	ldr r0, _02341278 ; =DWCi_SceneSetEdit32
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	b _0234125C
 _0234113C:
 	sub r4, r0, #4
@@ -1063,7 +1063,7 @@ _0234113C:
 	mov r1, #0
 	bl Dwci_SetParam2
 	ldr r0, _0234127C ; =DWCi_SceneSetEditAddress
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	b _0234125C
 _0234116C:
 	bl DWCi_SETTIGNlGet
@@ -1104,13 +1104,13 @@ _023411E0:
 	mov r1, r0
 	bl Dwci_SetParam2
 	ldr r0, _02341280 ; =DWCi_SceneSetTest
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	b _0234125C
 _02341204:
 	mov r0, r1
 	bl Dwci_SetParam
 	ldr r0, _02341284 ; =DWCi_SceneSetListSave
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	b _0234125C
 _02341218:
 	ldrb r0, [r2, #1]
@@ -1120,7 +1120,7 @@ _02341218:
 	mov r1, #1
 	bl Dwci_SetParam
 	ldr r0, _02341288 ; =DWCi_SceneSetSelectAp
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	b _0234125C
 _0234123C:
 	bl DWCi_SETTIGNlGet
@@ -1130,7 +1130,7 @@ _0234123C:
 	mov r1, #1
 	bl Dwci_SetParam
 	ldr r0, _0234128C ; =DWCi_SceneSetSelectWay
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 _0234125C:
 	ldr r0, _02341290 ; =MemSsl
 	bl DWCi_HEAPlFree_
@@ -2082,7 +2082,7 @@ _02341F1C:
 	ldr r2, [r0, #8]
 	mov r0, #0
 	str r0, [r2, #0x38]
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _02341F74: .word ov02_0235AAEC
@@ -2129,7 +2129,7 @@ _02341FB8:
 	ldr r2, [r0, #8]
 	mov r0, #0
 	str r0, [r2, #0x38]
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02342018: .word ov02_0235AAEC
@@ -2449,7 +2449,7 @@ _02342424:
 	ldr r1, _02342544 ; =SceneSetList_TaskUp
 	mov r2, r0
 	mov r3, #0x78
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _02342540 ; =ov02_0235AAEC
 	ldr r1, [r1, #8]
 	str r0, [r1, #0x38]
@@ -2469,7 +2469,7 @@ _02342470:
 	ldr r1, _02342548 ; =SceneSetList_TaskDown
 	mov r2, r0
 	mov r3, #0x78
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _02342540 ; =ov02_0235AAEC
 	ldr r1, [r1, #8]
 	str r0, [r1, #0x38]
@@ -2681,7 +2681,7 @@ SceneSetList_ProcError: ; 0x02342738
 	ldr r0, [r0, #0xc]
 	bl DWCi_SCREENlSetPalette
 	ldr r0, _02342774 ; =SceneSetList_ProcError1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02342770: .word ov02_0235AAEC
@@ -2695,7 +2695,7 @@ SceneSetList_ProcError1: ; 0x02342778
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02342794 ; =SceneSetList_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02342794: .word SceneSetList_ProcScene

@@ -19,7 +19,7 @@ DWCi_SceneOptMovConfirm1: ; 0x0233B6D0
 	mov r0, #0x1b
 	bl DWCi_CMNlMsgDraw
 	ldr r0, _0233B714 ; =SceneOptMovConfirm1_ProcInit
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233B710: .word ov02_0235AAB8
@@ -83,7 +83,7 @@ SceneOptMovConfirm1_ProcInit: ; 0x0233B798
 	mov r1, #0x15
 	bl DWCi_GXlVisible
 	ldr r0, _0233B7E8 ; =SceneOptMovConfirm1_ProcInit1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233B7E8: .word SceneOptMovConfirm1_ProcInit1
@@ -99,7 +99,7 @@ SceneOptMovConfirm1_ProcInit1: ; 0x0233B7EC
 	mov r0, #3
 	bl DWCi_CMNlButton
 	ldr r0, _0233B814 ; =SceneOptMovConfirm1_ProcInit2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233B814: .word SceneOptMovConfirm1_ProcInit2
@@ -114,7 +114,7 @@ SceneOptMovConfirm1_ProcInit2: ; 0x0233B818
 	ldmeqia sp!, {r3, pc}
 	bl DWCi_BTNlEnable
 	ldr r0, _0233B83C ; =SceneOptMovConfirm1_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233B83C: .word SceneOptMovConfirm1_ProcScene
@@ -174,7 +174,7 @@ _0233B8B8:
 	strb r1, [r0]
 _0233B8CC:
 	ldr r0, _0233B8DC ; =SceneOptMovConfirm1_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233B8D8: .word ov02_0235AAB8
@@ -188,7 +188,7 @@ SceneOptMovConfirm1_EndScene: ; 0x0233B8E0
 	mov r0, #8
 	bl DWCi_EFFlWait
 	ldr r0, _0233B8FC ; =SceneOptMovConfirm1_EndScene1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233B8FC: .word SceneOptMovConfirm1_EndScene1
@@ -218,7 +218,7 @@ _0233B93C:
 	mov r3, #8
 	bl DWCi_EFFlFade
 	ldr r0, _0233B960 ; =SceneOptMovConfirm1_EndScene2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233B95C: .word ov02_0235AAB8
@@ -266,12 +266,12 @@ _0233B9CC:
 	bne _0233BA00
 	bl Dwci_SetParam
 	ldr r0, _0233BA14 ; =DWCi_SceneOptMenu
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233BA00:
 	bl Dwci_SetParam
 	ldr r0, _0233BA18 ; =DWCi_SceneOptMovConfirm
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233BA10: .word ov02_0235AAB8

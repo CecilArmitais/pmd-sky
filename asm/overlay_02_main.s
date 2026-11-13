@@ -82,7 +82,7 @@ _02338A20:
 	ldr r0, [r0, #4]
 	bl DWCi_HEAPlInit
 	bl DWCi_ITRlIntr
-	bl Dwci_TsklInit
+	bl DWCi_TSKlInit
 	bl DWCi_ARClInit
 	bl Dwci_IptlInit
 	bl DWCi_EFFlInit
@@ -280,7 +280,7 @@ Main_ProcEnd: ; 0x02338D18
 	bl DWCi_FNTlEnd
 	bl DWCi_EFFlEnd
 	bl DWCi_ARClEnd
-	bl Dwci_TsklEnd
+	bl DWCi_TSKlEnd
 	bl DWCi_HEAPlEnd
 	bl DWCi_RepairVram
 	ldmia sp!, {r3, pc}
@@ -288,14 +288,14 @@ Main_ProcEnd: ; 0x02338D18
 _02338D64: .word 0x04001000
 	arm_func_end Main_ProcEnd
 
-	arm_func_start Dwci_ChangeScene
-Dwci_ChangeScene: ; 0x02338D68
+	arm_func_start DWCi_ChangeScene
+DWCi_ChangeScene: ; 0x02338D68
 	ldr r1, _02338D74 ; =ov02_0235AA6C
 	str r0, [r1, #0xc]
 	bx lr
 	.align 2, 0
 _02338D74: .word ov02_0235AA6C
-	arm_func_end Dwci_ChangeScene
+	arm_func_end DWCi_ChangeScene
 
 	arm_func_start Dwci_SetParam
 Dwci_SetParam: ; 0x02338D78
@@ -356,8 +356,8 @@ Dwci_Language__0233961C: ; 0x02338DF0
 _02338DFC: .word ov02_0235AA6C
 	arm_func_end Dwci_Language__0233961C
 
-	arm_func_start Dwci_Entry
-Dwci_Entry: ; 0x02338E00
+	arm_func_start DWCi_Entry
+DWCi_Entry: ; 0x02338E00
 	ldr r0, _02338E14 ; =ov02_0235AA6C
 	ldr r0, [r0, #8]
 	mov r0, r0, lsl #0x1c
@@ -365,10 +365,10 @@ Dwci_Entry: ; 0x02338E00
 	bx lr
 	.align 2, 0
 _02338E14: .word ov02_0235AA6C
-	arm_func_end Dwci_Entry
+	arm_func_end DWCi_Entry
 
-	arm_func_start Dwci_Flag
-Dwci_Flag: ; 0x02338E18
+	arm_func_start DWCi_Flag
+DWCi_Flag: ; 0x02338E18
 	ldr r1, _02338E30 ; =ov02_0235AA6C
 	ldr r1, [r1, #8]
 	tst r0, r1, lsr #4
@@ -377,17 +377,17 @@ Dwci_Flag: ; 0x02338E18
 	bx lr
 	.align 2, 0
 _02338E30: .word ov02_0235AA6C
-	arm_func_end Dwci_Flag
+	arm_func_end DWCi_Flag
 
-	arm_func_start Dwci_EndUtility
-Dwci_EndUtility: ; 0x02338E34
+	arm_func_start DWCi_EndUtility
+DWCi_EndUtility: ; 0x02338E34
 	ldr r0, _02338E44 ; =ov02_0235AA6C
 	mov r1, #1
 	strb r1, [r0, #1]
 	bx lr
 	.align 2, 0
 _02338E44: .word ov02_0235AA6C
-	arm_func_end Dwci_EndUtility
+	arm_func_end DWCi_EndUtility
 
 	arm_func_start Dwci_Language__02339674
 Dwci_Language__02339674: ; 0x02338E48

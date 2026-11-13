@@ -17,7 +17,7 @@ DWCi_SceneSetUsbComplete: ; 0x02345BBC
 	mov r0, #0x10
 	bl DWCi_SNDlPlay
 	ldr r0, _02345BF8 ; =SceneSetUsbComplete_ProcInit
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02345BF4: .word ov02_0235AB28
@@ -73,7 +73,7 @@ SceneSetUsbComplete_ProcInit: ; 0x02345C7C
 	mov r1, #0x15
 	bl DWCi_GXlVisible
 	ldr r0, _02345CAC ; =SceneSetUsbComplete_ProcInit1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02345CAC: .word SceneSetUsbComplete_ProcInit1
@@ -87,7 +87,7 @@ SceneSetUsbComplete_ProcInit1: ; 0x02345CB0
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02345CD0 ; =SceneSetUsbComplete_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02345CD0: .word SceneSetUsbComplete_ProcScene
@@ -120,7 +120,7 @@ SceneSetUsbComplete_EndScene: ; 0x02345CE8
 	mov r3, #8
 	bl DWCi_EFFlFade
 	ldr r0, _02345D20 ; =SceneSetUsbComplete_EndScene1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02345D20: .word SceneSetUsbComplete_EndScene1
@@ -153,7 +153,7 @@ SceneSetUsbComplete_EndScene1: ; 0x02345D24
 	mov r1, #2
 	bl Dwci_SetParam2
 	ldr r0, _02345D90 ; =DWCi_SceneSetTestConfirm
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02345D90: .word DWCi_SceneSetTestConfirm
@@ -170,7 +170,7 @@ SceneSetUsbComplete_Wait: ; 0x02345D94
 	cmp r1, #0x78
 	ldmloia sp!, {r3, pc}
 	ldr r0, _02345DC4 ; =SceneSetUsbComplete_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02345DC0: .word ov02_0235AB28

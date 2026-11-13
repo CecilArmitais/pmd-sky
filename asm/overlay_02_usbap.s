@@ -84,7 +84,7 @@ _02348D3C:
 	ldr r1, _02348E2C ; =taskFirst
 	mov r2, r0
 	mov r3, #0x78
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _02348E1C ; =MemUsb
 	add sp, sp, #0x54
 	ldr r1, [r1]
@@ -173,7 +173,7 @@ _02348EE4:
 	cmp r1, #0
 	beq _02348F18
 	mov r0, #0
-	bl Dwci_TsklDeleteEx
+	bl DWCi_TSKlDeleteEx
 _02348F18:
 	ldr r0, _02348F40 ; =MemUsb
 	ldr r0, [r0]
@@ -504,7 +504,7 @@ _02349358:
 	mov r3, #1
 	add r2, r2, #0x1000
 	strb r3, [r2, #0xb96]
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
 _02349388: .word MemUsb

@@ -16,7 +16,7 @@ DWCi_SceneOptMovComm: ; 0x0233B01C
 	mov r0, #0xb
 	bl DWCi_SNDlPlay
 	ldr r0, _0233B050 ; =SceneOptMovComm_ProcInit
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233B050: .word SceneOptMovComm_ProcInit
@@ -71,7 +71,7 @@ SceneOptMovComm_ProcInit: ; 0x0233B0D4
 	mov r1, #0x15
 	bl DWCi_GXlVisible
 	ldr r0, _0233B104 ; =SceneOptMovComm_ProcInit1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233B104: .word SceneOptMovComm_ProcInit1
@@ -87,7 +87,7 @@ SceneOptMovComm_ProcInit1: ; 0x0233B108
 	ldr r0, _0233B130 ; =SceneOptMovComm_CbMov
 	bl DWCi_MOVlChangeCallback
 	ldr r0, _0233B134 ; =SceneOptMovComm_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233B130: .word SceneOptMovComm_CbMov
@@ -121,7 +121,7 @@ SceneOptMovComm_EndScene: ; 0x0233B150
 	mov r3, #8
 	bl DWCi_EFFlFade
 	ldr r0, _0233B174 ; =SceneOptMovComm_EndScene1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233B174: .word SceneOptMovComm_EndScene1
@@ -152,17 +152,17 @@ SceneOptMovComm_EndScene1: ; 0x0233B178
 	cmp r0, #0
 	bne _0233B1DC
 	ldr r0, _0233B200 ; =DWCi_SceneOptMovFailure
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233B1DC:
 	cmp r0, #2
 	bne _0233B1F0
 	ldr r0, _0233B204 ; =DWCi_SceneOptMovDisconnect
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233B1F0:
 	ldr r0, _0233B208 ; =DWCi_SceneOptMovComplete
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233B1FC: .word ov02_0235AAB4
@@ -206,7 +206,7 @@ _0233B274:
 	bl DWCi_MOVlChangeCallback
 	bl DWCi_MOVlEnd
 	ldr r0, _0233B290 ; =SceneOptMovComm_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233B28C: .word ov02_0235AAB4

@@ -43,8 +43,8 @@ DWCi_MOVlInit: ; 0x02338FA0
 	ldr r0, _0233907C ; =MemMov
 	add r1, sp, #0
 	ldr r0, [r0]
-	bl Dwci_MovInit
-	bl Dwci_MovStartAdmitChild
+	bl DWCi_MOVInit
+	bl DWCi_MOVStartAdmitChild
 	cmp r0, #0
 	bne _0233904C
 	bl OS_Terminate
@@ -53,7 +53,7 @@ _0233904C:
 	ldr r1, _02339088 ; =taskFramework
 	mov r2, r0
 	mov r3, #0x78
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _0233907C ; =MemMov
 	ldr r1, [r1]
 	add r1, r1, #0x1e000
@@ -70,14 +70,14 @@ _02339088: .word taskFramework
 
 	arm_func_start DWCi_MOVlEnd
 DWCi_MOVlEnd: ; 0x0233908C
-	ldr ip, _023390A4 ; =Dwci_TsklForm
+	ldr ip, _023390A4 ; =DWCi_TSKlForm
 	mov r0, #0
 	ldr r1, _023390A8 ; =Move_TaskEnd
 	mov r2, r0
 	mov r3, #0x78
 	bx ip
 	.align 2, 0
-_023390A4: .word Dwci_TsklForm
+_023390A4: .word DWCi_TSKlForm
 _023390A8: .word Move_TaskEnd
 	arm_func_end DWCi_MOVlEnd
 
@@ -85,7 +85,7 @@ _023390A8: .word Move_TaskEnd
 Move_TaskEnd: ; 0x023390AC
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl Dwci_MovFinalize
+	bl DWCi_MOVFinalize
 	cmp r0, #0
 	ldmeqia sp!, {r4, pc}
 	ldr r0, _023390E4 ; =MemMov
@@ -95,7 +95,7 @@ Move_TaskEnd: ; 0x023390AC
 	add r2, r0, #0x1e000
 	mov r0, #0
 	strb r3, [r2, #0x2a1]
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _023390E4: .word MemMov
@@ -126,10 +126,10 @@ _02339118: .word MemMov
 
 	arm_func_start DWCi_MOVlAdmitChild
 DWCi_MOVlAdmitChild: ; 0x0233911C
-	ldr ip, _02339124 ; =Dwci_MovStartDownloadandBootChild
+	ldr ip, _02339124 ; =DWCi_MOVStartDownloadandBootChild
 	bx ip
 	.align 2, 0
-_02339124: .word Dwci_MovStartDownloadandBootChild
+_02339124: .word DWCi_MOVStartDownloadandBootChild
 	arm_func_end DWCi_MOVlAdmitChild
 
 	arm_func_start DWCi_MOVlGetChild
@@ -148,7 +148,7 @@ taskFramework: ; 0x02339140
 	stmdb sp!, {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
-	bl Dwci_MovFramework
+	bl DWCi_MOVFramework
 	ldr r0, _023393D8 ; =MemMov
 	ldr r0, [r0]
 	add r0, r0, #0x1e000
@@ -169,7 +169,7 @@ taskFramework: ; 0x02339140
 _02339194:
 	add r0, sp, #1
 	add r1, sp, #0
-	bl Dwci_MovGetStatus
+	bl DWCi_MOVGetStatus
 	ldrb r0, [sp, #1]
 	cmp r0, #0x1a
 	bgt _02339228
@@ -225,7 +225,7 @@ _0233924C:
 	ldr r0, _023393D8 ; =MemMov
 	ldr r0, [r0]
 	add r4, r0, #0x2280
-	bl Dwci_GetChildInfo
+	bl DWCi_GetChildInfo
 	add r1, r4, #0x1c000
 	mov r2, #0x16
 	bl MIi_CpuCopy16
@@ -317,7 +317,7 @@ _02339378:
 _023393BC:
 	mov r1, r4
 	mov r0, #0
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 	ldr r0, _023393DC ; =MemMov
 	bl DWCi_HEAPlFree_
 _023393D0:

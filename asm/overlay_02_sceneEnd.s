@@ -17,7 +17,7 @@ DWCi_SceneEnd: ; 0x0233958C
 	mov r3, #0x14
 	bl DWCi_EFFlFade
 	ldr r0, _023395C4 ; =SceneEnd_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023395C4: .word SceneEnd_EndScene
@@ -36,10 +36,10 @@ SceneEnd_EndScene: ; 0x023395C8
 	ldmneia sp!, {r3, pc}
 	mov r0, #0
 	mov r1, r0
-	bl Dwci_TsklOperate
+	bl DWCi_TSKlOperate
 	mov r0, #1
 	mov r1, #0
-	bl Dwci_TsklOperate
+	bl DWCi_TSKlOperate
 	mov r0, #1
 	bl DWCi_CEINlRelease
 	mov r0, #0
@@ -51,7 +51,7 @@ SceneEnd_EndScene: ; 0x023395C8
 	bl DWCi_MSGlRelease
 	bl DWCi_MSGlEnd
 	bl DWCi_SETTIGNlEnd
-	bl Dwci_EndUtility
+	bl DWCi_EndUtility
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02339638: .word DWCiMsgCmn

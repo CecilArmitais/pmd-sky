@@ -96,7 +96,7 @@ _0234CC98:
 	ldr r1, [r1]
 	mov r2, #4
 	add r1, r1, #4
-	bl Dwci_QuelFormEx
+	bl DWCi_QUElFormEx
 	ldr r2, _0234CD1C ; =MemArchive
 	ldr r1, _0234CD38 ; =ov02_02354450
 	ldr r3, [r2]
@@ -239,7 +239,7 @@ DWCi_ARClReadEx: ; 0x0234CE84
 	mov r5, r1
 	ldr r0, [r0, #0x84]
 	mov r4, r2
-	bl Dwci_QuelPopBack
+	bl DWCi_QUElPopBack
 	add r0, sp, #4
 	bl FS_InitFile
 	add r0, sp, #4
@@ -306,7 +306,7 @@ DWCi_ARClRelease: ; 0x0234CF78
 	ldr r1, [sp, #8]
 	ldr r0, [r0]
 	ldr r0, [r0, #0x84]
-	bl Dwci_QuelPushBack
+	bl DWCi_QUElPushBack
 	ldmia sp!, {r3, lr}
 	add sp, sp, #0x10
 	bx lr

@@ -19,7 +19,7 @@ DWCi_SceneOptErase: ; 0x02339E44
 	mov r0, #0x17
 	bl DWCi_CMNlMsgDraw
 	ldr r0, _02339E88 ; =SceneOptErase_ProcInit
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02339E84: .word ov02_0235AAA4
@@ -83,7 +83,7 @@ SceneOptErase_ProcInit: ; 0x02339F0C
 	mov r1, #0x15
 	bl DWCi_GXlVisible
 	ldr r0, _02339F5C ; =SceneOptErase_ProcInit1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02339F5C: .word SceneOptErase_ProcInit1
@@ -103,7 +103,7 @@ SceneOptErase_ProcInit1: ; 0x02339F60
 	mov r0, #3
 	bl DWCi_CMNlButton
 	ldr r0, _02339F98 ; =SceneOptErase_ProcInit2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02339F98: .word SceneOptErase_ProcInit2
@@ -118,7 +118,7 @@ SceneOptErase_ProcInit2: ; 0x02339F9C
 	ldmeqia sp!, {r3, pc}
 	bl DWCi_BTNlEnable
 	ldr r0, _02339FC0 ; =SceneOptErase_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02339FC0: .word SceneOptErase_ProcScene
@@ -170,7 +170,7 @@ _0233A030:
 	mov r0, #7
 	bl DWCi_SNDlPlay
 	ldr r0, _0233A074 ; =SceneOptErase_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233A044:
 	mov r0, #6
@@ -183,7 +183,7 @@ _0233A044:
 	bl DWCi_WINlInitEx
 	bl DWCi_BTNlDisable
 	ldr r0, _0233A078 ; =procConfirm
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233A074: .word SceneOptErase_EndScene
@@ -197,7 +197,7 @@ SceneOptErase_EndScene: ; 0x0233A07C
 	mov r0, #8
 	bl DWCi_EFFlWait
 	ldr r0, _0233A098 ; =SceneOptErase_EndScene1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233A098: .word SceneOptErase_EndScene1
@@ -227,7 +227,7 @@ _0233A0D8:
 	mov r3, #8
 	bl DWCi_EFFlFade
 	ldr r0, _0233A0FC ; =SceneOptErase_EndScene2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233A0F8: .word ov02_0235AAA4
@@ -275,12 +275,12 @@ _0233A168:
 	bne _0233A19C
 	bl Dwci_SetParam
 	ldr r0, _0233A1B0 ; =DWCi_SceneOptMenu
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233A19C:
 	bl Dwci_SetParam
 	ldr r0, _0233A1B4 ; =DWCi_SceneOptErase1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233A1AC: .word ov02_0235AAA4
@@ -308,7 +308,7 @@ _0233A1E8:
 _0233A1F0:
 	bl DWCi_WINlEnd
 	ldr r0, _0233A204 ; =procConfirm1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233A200: .word ov02_0235AAA4
@@ -322,7 +322,7 @@ procConfirm1: ; 0x0233A208
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _0233A224 ; =SceneOptErase_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233A224: .word SceneOptErase_EndScene

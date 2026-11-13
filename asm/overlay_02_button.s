@@ -60,7 +60,7 @@ _02334640:
 	ldr r1, _023346A8 ; =taskStart
 	mov r2, r0
 	mov r3, #0x78
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _023346A0 ; =MemBtn
 	ldr r1, [r1]
 	str r0, [r1, #0xc]
@@ -77,7 +77,7 @@ DWCi_BTNlEnd: ; 0x023346AC
 	ldr r0, _023346D0 ; =MemBtn
 	mov r3, #1
 	ldr r2, [r0]
-	ldr ip, _023346D4 ; =Dwci_TsklChangeFunc
+	ldr ip, _023346D4 ; =DWCi_TSKlChangeFunc
 	strb r3, [r2, #0x19]
 	ldr r0, [r0]
 	ldr r1, _023346D8 ; =Button_TaskEnd
@@ -85,7 +85,7 @@ DWCi_BTNlEnd: ; 0x023346AC
 	bx ip
 	.align 2, 0
 _023346D0: .word MemBtn
-_023346D4: .word Dwci_TsklChangeFunc
+_023346D4: .word DWCi_TSKlChangeFunc
 _023346D8: .word Button_TaskEnd
 	arm_func_end DWCi_BTNlEnd
 
@@ -227,7 +227,7 @@ taskStart: ; 0x02334814
 	bl Button_Disp
 	ldr r1, _0233487C ; =Button_TaskStart1
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -253,7 +253,7 @@ Button_TaskStart1: ; 0x02334880
 	ldr r1, _023348CC ; =Button_TaskMain
 	mov r2, #0
 	strh r2, [r3, #0x14]
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023348C8: .word MemBtn
@@ -337,7 +337,7 @@ _02334928:
 	ldr r1, _02334A58 ; =taskRelease
 	mov r2, r0
 	mov r3, #0x6e
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _02334A3C ; =MemBtn
 	add sp, sp, #8
 	ldr r2, [r1]
@@ -389,7 +389,7 @@ Button_TaskEnd: ; 0x02334A5C
 	ldmltia sp!, {r4, pc}
 	ldr r1, _02334ABC ; =Button_TaskEnd1
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -402,14 +402,14 @@ Button_TaskEnd1: ; 0x02334AC0
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r1, r0
 	mov r0, #0
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 	ldr r0, _02334B30 ; =MemBtn
 	ldr r0, [r0]
 	ldr r1, [r0, #0x10]
 	cmp r1, #0
 	beq _02334AEC
 	mov r0, #0
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 _02334AEC:
 	ldr r4, _02334B30 ; =MemBtn
 	mov r5, #0
@@ -494,7 +494,7 @@ _02334BD8:
 	ldmeqia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	ldr r1, [sp]
 	str r0, [r2, #0x10]
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
 _02334C1C: .word MemBtn

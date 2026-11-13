@@ -15,7 +15,7 @@ DWCi_SceneOptInfo: ; 0x0233A454
 	bl DWCi_COMMENTlDispEx
 	bl drawInfo
 	ldr r0, _0233A484 ; =SceneOptInfo_ProcInit
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233A484: .word SceneOptInfo_ProcInit
@@ -215,7 +215,7 @@ SceneOptInfo_ProcInit: ; 0x0233A70C
 	mov r1, #0x15
 	bl DWCi_GXlVisible
 	ldr r0, _0233A75C ; =SceneOptInfo_ProcInit1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233A75C: .word SceneOptInfo_ProcInit1
@@ -235,7 +235,7 @@ SceneOptInfo_ProcInit1: ; 0x0233A760
 	mov r0, #2
 	bl DWCi_CMNlButton
 	ldr r0, _0233A798 ; =SceneOptInfo_ProcInit2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233A798: .word SceneOptInfo_ProcInit2
@@ -250,7 +250,7 @@ SceneOptInfo_ProcInit2: ; 0x0233A79C
 	ldmeqia sp!, {r3, pc}
 	bl DWCi_BTNlEnable
 	ldr r0, _0233A7C0 ; =SceneOptInfo_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233A7C0: .word SceneOptInfo_ProcScene
@@ -291,7 +291,7 @@ SceneOptInfo_Button: ; 0x0233A7FC
 	mov r0, #7
 	bl DWCi_SNDlPlay
 	ldr r0, _0233A820 ; =SceneOptInfo_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233A820: .word SceneOptInfo_EndScene
@@ -304,7 +304,7 @@ SceneOptInfo_EndScene: ; 0x0233A824
 	mov r0, #8
 	bl DWCi_EFFlWait
 	ldr r0, _0233A840 ; =SceneOptInfo_EndScene1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233A840: .word SceneOptInfo_EndScene1
@@ -329,7 +329,7 @@ SceneOptInfo_EndScene1: ; 0x0233A844
 	mov r3, #8
 	bl DWCi_EFFlFade
 	ldr r0, _0233A890 ; =SceneOptInfo_EndScene2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233A890: .word SceneOptInfo_EndScene2
@@ -362,7 +362,7 @@ SceneOptInfo_EndScene2: ; 0x0233A894
 	mov r1, #1
 	bl Dwci_SetParam
 	ldr r0, _0233A900 ; =DWCi_SceneOptMenu
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233A900: .word DWCi_SceneOptMenu

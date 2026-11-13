@@ -25,7 +25,7 @@ DWCi_SceneSetSelectAp: ; 0x02343DB0
 	bl initObj
 	bl SceneSetSelectAp_DispFocus
 	ldr r0, _02343E0C ; =SceneSetSelectAp_ProcInit
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02343E08: .word ov02_0235AB0C
@@ -199,7 +199,7 @@ SceneSetSelectAp_ProcInit: ; 0x02344028
 	mov r1, #0x14
 	bl DWCi_GXlVisible
 	ldr r0, _02344078 ; =SceneSetSelectAp_ProcInit1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02344078: .word SceneSetSelectAp_ProcInit1
@@ -219,7 +219,7 @@ SceneSetSelectAp_ProcInit1: ; 0x0234407C
 	mov r0, #0
 	bl DWCi_CMNlButton
 	ldr r0, _023440B4 ; =SceneSetSelectAp_ProcInit2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023440B4: .word SceneSetSelectAp_ProcInit2
@@ -237,7 +237,7 @@ SceneSetSelectAp_ProcInit2: ; 0x023440B8
 	ldmeqia sp!, {r3, pc}
 	bl DWCi_BTNlEnable
 	ldr r0, _023440E8 ; =SceneSetSelectAp_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023440E8: .word SceneSetSelectAp_ProcScene
@@ -342,7 +342,7 @@ SceneSetSelectAp_Button: ; 0x023441F8
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
 _0234421C:
-	bl Dwci_Entry
+	bl DWCi_Entry
 	cmp r0, #0
 	beq _02344234
 	cmp r0, #1
@@ -359,7 +359,7 @@ _02344234:
 _02344250:
 	bl DWCi_BTNlDisable
 	ldr r0, _0234431C ; =DWCi_SceneEnd
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
 _02344264:
@@ -396,7 +396,7 @@ _023442AC:
 	bl dispPushClear
 	bl DWCi_BTNlDisable
 	ldr r0, _02344324 ; =procErase
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
 _023442F0:
@@ -409,7 +409,7 @@ _023442FC:
 	bl SceneSetSelectAp_DispPush
 _02344308:
 	ldr r0, _02344328 ; =SceneSetSelectAp_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
 	.align 2, 0
@@ -434,7 +434,7 @@ _02344348:
 	mov r0, #8
 	bl DWCi_EFFlWait
 	ldr r0, _02344364 ; =SceneSetSelectAp_EndScene1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02344360: .word ov02_0235AB0C
@@ -474,7 +474,7 @@ _023443B0:
 	mov r3, #8
 	bl DWCi_EFFlFade
 	ldr r0, _023443E8 ; =SceneSetSelectAp_EndScene2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023443E4: .word ov02_0235AB0C
@@ -548,7 +548,7 @@ _02344474:
 	mov r1, r0
 	bl Dwci_SetParam
 	ldr r0, _0234457C ; =DWCi_SceneMenu
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	b _02344564
 _023444E8:
 	ldrb r0, [r0]
@@ -569,7 +569,7 @@ _02344508:
 	cmp r0, #0xff
 	bne _02344530
 	ldr r0, _02344580 ; =DWCi_SceneSetSelectWay
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	b _02344564
 _02344530:
 	mov r0, #0
@@ -578,14 +578,14 @@ _02344530:
 	mov r0, #0
 	bl DWCi_SetListReturn
 	ldr r0, _02344584 ; =DWCi_SceneSetList
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	b _02344564
 _02344550:
 	mov r0, #2
 	mov r1, #1
 	bl Dwci_SetParam
 	ldr r0, _02344588 ; =DWCi_SceneSetUsbReady
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 _02344564:
 	ldr r0, _0234458C ; =MemSssa
 	bl DWCi_HEAPlFree_
@@ -907,7 +907,7 @@ _02344960:
 _023449DC:
 	bl DWCi_WINlEnd
 	ldr r0, _023449F8 ; =procErase1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _023449EC: .word ov02_0235AB0C
@@ -924,7 +924,7 @@ procErase1: ; 0x023449FC
 	ldmneia sp!, {r3, pc}
 	bl DWCi_BTNlEnable
 	ldr r0, _02344A1C ; =SceneSetSelectAp_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02344A1C: .word SceneSetSelectAp_ProcScene

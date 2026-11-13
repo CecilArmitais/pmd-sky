@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_AosslInit
-Dwci_AosslInit: ; 0x023386D8
+	arm_func_start DWCi_AOSSlInit
+DWCi_AOSSlInit: ; 0x023386D8
 	stmdb sp!, {lr}
 	sub sp, sp, #0x104
 	mov r0, #0x26c
@@ -19,7 +19,7 @@ Dwci_AosslInit: ; 0x023386D8
 	bl MIi_CpuClear16
 	mov r3, #0x50
 	mov r2, #0xc
-	ldr r0, _023387DC ; =ov02_023528FC
+	ldr r0, _023387DC ; =NAME
 	add r1, sp, #4
 	strb r3, [sp]
 	strh r2, [sp, #2]
@@ -61,8 +61,8 @@ _02338744:
 	ldr r0, [r1, #4]
 	add r0, r0, #0x110
 	bl OS_GetMacAddress
-	ldr r0, _023387E0 ; =AossAlloc
-	ldr r1, _023387E4 ; =AossFree
+	ldr r0, _023387E0 ; =aossAlloc
+	ldr r1, _023387E4 ; =aossFree
 	blx Aossi_InitLocal
 	cmp r0, #0
 	addeq sp, sp, #0x104
@@ -72,13 +72,13 @@ _02338744:
 	ldmia sp!, {pc}
 	.align 2, 0
 _023387D8: .word ov02_0235AA64
-_023387DC: .word ov02_023528FC
-_023387E0: .word AossAlloc
-_023387E4: .word AossFree
-	arm_func_end Dwci_AosslInit
+_023387DC: .word NAME
+_023387E0: .word aossAlloc
+_023387E4: .word aossFree
+	arm_func_end DWCi_AOSSlInit
 
-	arm_func_start Dwci_AosslEnd
-Dwci_AosslEnd: ; 0x023387E8
+	arm_func_start DWCi_AOSSlEnd
+DWCi_AOSSlEnd: ; 0x023387E8
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	blx Aossi_EndLocal
@@ -95,16 +95,16 @@ Dwci_AosslEnd: ; 0x023387E8
 	add r0, r0, #0x100
 	bl DWCi_SETTINGlSetAoss
 _02338824:
-	ldr r0, _02338834 ; =ov02_0235AA68
+	ldr r0, _02338834 ; =AossInfo
 	bl DWCi_HEAPlFree_
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02338830: .word ov02_0235AA64
-_02338834: .word ov02_0235AA68
-	arm_func_end Dwci_AosslEnd
+_02338834: .word AossInfo
+	arm_func_end DWCi_AOSSlEnd
 
-	arm_func_start Dwci_AosslStart
-Dwci_AosslStart: ; 0x02338838
+	arm_func_start DWCi_AOSSlStart
+DWCi_AOSSlStart: ; 0x02338838
 	stmdb sp!, {r3, lr}
 	ldr r0, _02338894 ; =ov02_0235AA64
 	ldr r0, [r0, #4]
@@ -133,24 +133,24 @@ _0233888C:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02338894: .word ov02_0235AA64
-	arm_func_end Dwci_AosslStart
+	arm_func_end DWCi_AOSSlStart
 
-	arm_func_start AossAlloc
-AossAlloc: ; 0x02338898
+	arm_func_start aossAlloc
+aossAlloc: ; 0x02338898
 	ldr ip, _023388A4 ; =DWCi_HEAPlAllocEx
 	mov r1, #0x20
 	bx ip
 	.align 2, 0
 _023388A4: .word DWCi_HEAPlAllocEx
-	arm_func_end AossAlloc
+	arm_func_end aossAlloc
 
-	arm_func_start AossFree
-AossFree: ; 0x023388A8
+	arm_func_start aossFree
+aossFree: ; 0x023388A8
 	ldr ip, _023388B0 ; =DWCi_HEAPlFree2
 	bx ip
 	.align 2, 0
 _023388B0: .word DWCi_HEAPlFree2
-	arm_func_end AossFree
+	arm_func_end aossFree
 
 	arm_func_start Dwc_StartUtility
 Dwc_StartUtility: ; 0x023388B4
@@ -174,7 +174,7 @@ Dwc_StartUtility: ; 0x023388B4
 	bl Main_InitGraph
 	bl DWCi_SNDlInit
 	ldr r0, _02338958 ; =DWCi_SceneInit
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldr r4, _02338950 ; =ov02_0235AA6C
 	mov r5, #0
 _02338910:
@@ -182,7 +182,7 @@ _02338910:
 	ldr r0, [r4, #0xc]
 	blx r0
 	mov r0, r5
-	bl Dwci_TsklAct
+	bl DWCi_TSKlAct
 	bl Dwci_IptlCheckFold
 	bl DWCi_SetLedWireless
 	bl OS_WaitVBlankIntr

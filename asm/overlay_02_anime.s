@@ -48,7 +48,7 @@ DWCi_ANIMElInitEx: ; 0x023343DC
 	orr ip, ip, #0x8b
 	orr ip, ip, #0xe60000
 	str ip, [r4]
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _0233449C ; =MemAni
 	ldr r1, [r1]
 	str r0, [r1]
@@ -67,7 +67,7 @@ DWCi_ANIMElEnd: ; 0x023344AC
 	mov r0, #1
 	ldr r1, [r1]
 	ldr r1, [r1]
-	bl Dwci_TsklDeleteEx
+	bl DWCi_TSKlDeleteEx
 	ldr r0, _023344E0 ; =MemAni
 	ldr r0, [r0]
 	ldr r0, [r0, #4]

@@ -16,7 +16,7 @@ DWCi_SceneSetRakuButton: ; 0x023429E8
 	mov r0, #1
 	bl DWCi_ANIMElInitEx
 	ldr r0, _02342A20 ; =SceneSetRakuButton_ProcInit
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02342A1C: .word ov02_0235AAF8
@@ -72,7 +72,7 @@ SceneSetRakuButton_ProcInit: ; 0x02342AA4
 	mov r1, #0x15
 	bl DWCi_GXlVisible
 	ldr r0, _02342AD4 ; =SceneSetRakuButton_ProcInit1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02342AD4: .word SceneSetRakuButton_ProcInit1
@@ -88,7 +88,7 @@ SceneSetRakuButton_ProcInit1: ; 0x02342AD8
 	mov r0, #1
 	bl DWCi_CMNlButton
 	ldr r0, _02342B00 ; =SceneSetRakuButton_ProcInit2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02342B00: .word SceneSetRakuButton_ProcInit2
@@ -103,7 +103,7 @@ SceneSetRakuButton_ProcInit2: ; 0x02342B04
 	ldmeqia sp!, {r3, pc}
 	bl DWCi_BTNlEnable
 	ldr r0, _02342B28 ; =SceneSetRakuButton_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02342B28: .word SceneSetRakuButton_ProcScene
@@ -155,7 +155,7 @@ SceneSetRakuButton_Button: ; 0x02342B88
 	mov r0, #7
 	bl DWCi_SNDlPlay
 	ldr r0, _02342BB0 ; =SceneSetRakuButton_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02342BB0: .word SceneSetRakuButton_EndScene
@@ -168,7 +168,7 @@ SceneSetRakuButton_EndScene: ; 0x02342BB4
 	mov r0, #8
 	bl DWCi_EFFlWait
 	ldr r0, _02342BD0 ; =SceneSetRakuButton_EndScene1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02342BD0: .word SceneSetRakuButton_EndScene1
@@ -203,7 +203,7 @@ _02342C20:
 	mov r3, #8
 	bl DWCi_EFFlFade
 	ldr r0, _02342C44 ; =SceneSetRakuButton_EndScene2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02342C40: .word ov02_0235AAF8
@@ -253,14 +253,14 @@ _02342CB4:
 	mov r1, #1
 	bl Dwci_SetParam
 	ldr r0, _02342D08 ; =DWCi_SceneSetSelectWay
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _02342CEC:
 	mov r0, #0
 	mov r1, r0
 	bl Dwci_SetParam
 	ldr r0, _02342D0C ; =DWCi_SceneSetRakuButton1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02342D04: .word ov02_0235AAF8
@@ -282,7 +282,7 @@ _02342D2C:
 	mov r2, #1
 	ldr r0, _02342D8C ; =SceneSetRakuButton_EndScene
 	strb r2, [r1]
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _02342D44:
 	ldr r0, _02342D88 ; =ov02_0235AAF8
@@ -300,7 +300,7 @@ _02342D44:
 	bl DWCi_WINlInitEx
 	bl DWCi_BTNlDisable
 	ldr r0, _02342D90 ; =SceneSetRakuButton_ProcError
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02342D88: .word ov02_0235AAF8
@@ -318,7 +318,7 @@ SceneSetRakuButton_ProcError: ; 0x02342D94
 	bl DWCi_SNDlPlay
 	bl DWCi_WINlEnd
 	ldr r0, _02342DBC ; =SceneSetRakuButton_ProcError1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02342DBC: .word SceneSetRakuButton_ProcError1
@@ -331,7 +331,7 @@ SceneSetRakuButton_ProcError1: ; 0x02342DC0
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _02342DDC ; =SceneSetRakuButton_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02342DDC: .word SceneSetRakuButton_EndScene

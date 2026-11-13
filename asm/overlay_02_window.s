@@ -184,7 +184,7 @@ _02349514:
 	beq _02349670
 	ldr r1, _023496B8 ; =taskV
 	mov r3, #0x78
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _02349698 ; =MemWin
 	add sp, sp, #0x24
 	ldr r1, [r1]
@@ -193,7 +193,7 @@ _02349514:
 _02349670:
 	ldr r1, _023496BC ; =taskMove
 	mov r3, #0x78
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _02349698 ; =MemWin
 	ldr r1, [r1]
 	str r0, [r1, #0x14]
@@ -221,12 +221,12 @@ DWCi_WINlEnd: ; 0x023496C0
 	mov r0, #0
 	ldr r1, [r1]
 	ldr r1, [r1, #0x14]
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 	ldr r1, _02349700 ; =Window_TaskEnd
 	mov r0, #1
 	mov r2, #0
 	mov r3, #0x78
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _023496FC ; =MemWin
 	ldr r1, [r1]
 	str r0, [r1, #0x14]
@@ -279,7 +279,7 @@ taskV: ; 0x02349734
 	ldmgtia sp!, {r4, pc}
 	ldr r1, _02349790 ; =taskMove
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02349788: .word MemWin
@@ -325,20 +325,20 @@ _023497F4:
 	bne _0234982C
 	ldr r1, _02349860 ; =taskMain1
 	mov r2, r0
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _02349858 ; =MemWin
 	b _0234983C
 _0234982C:
 	ldr r1, _02349864 ; =Window_TaskMain
 	mov r2, r0
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _02349858 ; =MemWin
 _0234983C:
 	ldr r1, [r1]
 	str r0, [r1, #0x14]
 	mov r1, r4
 	mov r0, #1
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -465,12 +465,12 @@ taskMain1: ; 0x023499C4
 	cmp r0, #0x78
 	ldmloia sp!, {r3, pc}
 	mov r0, #0
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 	ldr r1, _02349A2C ; =Window_TaskEnd
 	mov r0, #1
 	mov r2, #0
 	mov r3, #0x78
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _02349A28 ; =MemWin
 	ldr r1, [r1]
 	str r0, [r1, #0x14]
@@ -702,7 +702,7 @@ Window_TaskEnd: ; 0x02349D24
 	cmp r1, #8
 	ldmloia sp!, {r3, pc}
 	ldr r1, _02349D5C ; =Window_TaskEnd1
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02349D58: .word MemWin
@@ -736,13 +736,13 @@ Window_TaskEnd1: ; 0x02349D60
 	beq _02349DD0
 	ldr r1, _02349DE8 ; =Window_TaskEnd2
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 _02349DD0:
 	ldr r1, _02349DEC ; =Window_TaskEnd3
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -771,7 +771,7 @@ Window_TaskEnd2: ; 0x02349DF0
 	ldmltia sp!, {r4, pc}
 	ldr r1, _02349E48 ; =Window_TaskEnd3
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02349E40: .word MemWin
@@ -821,7 +821,7 @@ _02349ED0:
 	bl DWCi_FNTlDelete
 	mov r1, r6
 	mov r0, #1
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 	ldr r0, _02349EF8 ; =MemWin
 	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}

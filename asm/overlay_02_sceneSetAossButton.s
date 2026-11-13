@@ -21,11 +21,11 @@ DWCi_SceneSetAossButton: ; 0x0233C75C
 	bl DWCi_CMNlMsgDraw
 	mov r0, #0
 	bl DWCi_ANIMElInitEx
-	bl Dwci_AosslInit
+	bl DWCi_AOSSlInit
 	mov r0, #0xb
 	bl DWCi_SNDlPlay
 	ldr r0, _0233C7B8 ; =SceneSetAossButton_ProcInit
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233C7B4: .word ov02_0235AACC
@@ -99,7 +99,7 @@ SceneSetAossButton_ProcInit: ; 0x0233C864
 	mov r1, #0x15
 	bl DWCi_GXlVisible
 	ldr r0, _0233C8B4 ; =SceneSetAossButton_ProcInit1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233C8B4: .word SceneSetAossButton_ProcInit1
@@ -119,7 +119,7 @@ SceneSetAossButton_ProcInit1: ; 0x0233C8B8
 	mov r0, #1
 	bl DWCi_CMNlButton
 	ldr r0, _0233C8F0 ; =SceneSetAossButton_ProcInit2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233C8F0: .word SceneSetAossButton_ProcInit2
@@ -136,11 +136,11 @@ SceneSetAossButton_ProcInit2: ; 0x0233C8F4
 	mov r0, #1
 	mov r2, #0
 	mov r3, #0x78
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _0233C934 ; =ov02_0235AACC
 	str r0, [r1, #4]
 	ldr r0, _0233C938 ; =SceneSetAossButton_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233C930: .word SceneSetAossButton_TaskVBlank
@@ -154,7 +154,7 @@ SceneSetAossButton_ProcScene: ; 0x0233C93C
 	bl SceneSetAossButton_Input
 	bl SceneSetAossButton_Draw
 	bl SceneSetAossButton_Button
-	bl Dwci_AosslStart
+	bl DWCi_AOSSlStart
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	cmp r0, #1
@@ -169,12 +169,12 @@ _0233C96C:
 	ldmeqia sp!, {r3, pc}
 	mov r0, #1
 	strb r0, [r2]
-	bl Dwci_TsklDeleteEx
+	bl DWCi_TSKlDeleteEx
 	ldr r1, _0233CA04 ; =ov02_0235AACC
 	mov r2, #0
 	ldr r0, _0233CA08 ; =SceneSetAossButton_ProcWait
 	str r2, [r1, #4]
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233C9A0:
 	ldr r0, _0233CA04 ; =ov02_0235AACC
@@ -195,12 +195,12 @@ _0233C9A0:
 	ldr r1, _0233CA04 ; =ov02_0235AACC
 	mov r0, #1
 	ldr r1, [r1, #4]
-	bl Dwci_TsklDeleteEx
+	bl DWCi_TSKlDeleteEx
 	ldr r1, _0233CA04 ; =ov02_0235AACC
 	mov r2, #0
 	ldr r0, _0233CA0C ; =SceneSetAossButton_ProcError
 	str r2, [r1, #4]
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233CA04: .word ov02_0235AACC
@@ -243,13 +243,13 @@ SceneSetAossButton_Button: ; 0x0233CA4C
 	cmp r1, #0
 	ldmeqia sp!, {r3, pc}
 	mov r0, #1
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 	ldr r0, _0233CA90 ; =ov02_0235AACC
 	mov r1, #0
 	str r1, [r0, #4]
 	bl DWCi_BTNlDisable
 	ldr r0, _0233CA94 ; =procCancel
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233CA90: .word ov02_0235AACC
@@ -265,12 +265,12 @@ SceneSetAossButton_EndScene: ; 0x0233CA98
 	cmp r1, #0
 	beq _0233CAB8
 	mov r0, #1
-	bl Dwci_TsklDeleteEx
+	bl DWCi_TSKlDeleteEx
 _0233CAB8:
 	mov r0, #8
 	bl DWCi_EFFlWait
 	ldr r0, _0233CAD0 ; =SceneSetAossButton_EndScene1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233CACC: .word ov02_0235AACC
@@ -301,7 +301,7 @@ _0233CB10:
 	mov r3, #8
 	bl DWCi_EFFlFade
 	ldr r0, _0233CB34 ; =SceneSetAossButton_EndScene2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233CB30: .word ov02_0235AACC
@@ -332,7 +332,7 @@ _0233CB6C:
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
-	bl Dwci_AosslEnd
+	bl DWCi_AOSSlEnd
 	bl DWCi_ANIMElEnd
 	mov r0, #0
 	bl DWCi_FNTlDeleteBgLcd
@@ -356,14 +356,14 @@ _0233CBBC:
 	mov r1, #1
 	bl Dwci_SetParam
 	ldr r0, _0233CC0C ; =DWCi_SceneSetSelectWay
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233CBF0:
 	mov r0, #0
 	mov r1, r0
 	bl Dwci_SetParam
 	ldr r0, _0233CC10 ; =DWCi_SceneSetAossComplete
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233CC08: .word ov02_0235AACC
@@ -376,7 +376,7 @@ SceneSetAossButton_TaskVBlank: ; 0x0233CC14
 	stmdb sp!, {r3, lr}
 	bl Dwci_IptlRead
 	mov r0, #0
-	bl Dwci_TsklAct
+	bl DWCi_TSKlAct
 	bl SceneSetAossButton_Input
 	bl SceneSetAossButton_Button
 	ldmia sp!, {r3, pc}
@@ -392,7 +392,7 @@ SceneSetAossButton_ProcError: ; 0x0233CC30
 	bl DWCi_SNDlPlay
 	bl DWCi_WINlEnd
 	ldr r0, _0233CC58 ; =SceneSetAossButton_ProcError1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233CC58: .word SceneSetAossButton_ProcError1
@@ -405,7 +405,7 @@ SceneSetAossButton_ProcError1: ; 0x0233CC5C
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, _0233CC78 ; =SceneSetAossButton_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233CC78: .word SceneSetAossButton_EndScene
@@ -427,7 +427,7 @@ SceneSetAossButton_ProcWait: ; 0x0233CC7C
 	ldmloia sp!, {r3, pc}
 	bl DWCi_SNDlStop
 	ldr r0, _0233CCC4 ; =SceneSetAossButton_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233CCBC: .word ov02_0235AACC
@@ -445,7 +445,7 @@ procCancel: ; 0x0233CCC8
 	mov r2, #0
 	ldr r0, _0233CCF4 ; =SceneSetAossButton_EndScene
 	strb r2, [r1]
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233CCF0: .word ov02_0235AACC

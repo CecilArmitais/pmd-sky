@@ -14,7 +14,7 @@ DWCi_HLlInit: ; 0x023351DC
 	str r0, [r2]
 	ldr r0, _02335248 ; =ov02_02353304
 	bl DWCi_CMNlLoadResource
-	bl Dwci_Entry
+	bl DWCi_Entry
 	cmp r0, #0
 	beq _02335218
 	cmp r0, #1
@@ -70,7 +70,7 @@ DWCi_HLlLoad: ; 0x02335268
 	ldr r1, _023352C0 ; =Headline_TaskLoad
 	mov r2, #0
 	mov r3, #0x78
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _023352B8: .word Headline_FILE_NAME
@@ -113,7 +113,7 @@ Headline_TaskLoad: ; 0x023352F4
 	bl GX_LoadBG1Scr
 	mov r1, r4
 	mov r0, #1
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02335330: .word Headline_Buffer

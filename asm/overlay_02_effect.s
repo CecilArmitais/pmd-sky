@@ -93,7 +93,7 @@ _0234D96C:
 	mov r2, r6
 	mov r0, #1
 	mov r3, #0xc8
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	str r0, [r6]
 	mov r0, #0
 	strh r0, [r6, #4]
@@ -184,7 +184,7 @@ _0234DAB4:
 	mov r1, r5
 	mov r0, #1
 	strb r2, [r4, #9]
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	.align 2, 0
@@ -208,7 +208,7 @@ DWCi_EFFlWait: ; 0x0234DAE0
 	mov r2, r4
 	mov r0, #1
 	mov r3, #0xc8
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	str r0, [r4]
 	mov r0, #0
 	strh r0, [r4, #4]
@@ -235,6 +235,6 @@ taskWait: ; 0x0234DB38
 	strb r2, [r1, #9]
 	mov r1, r0
 	mov r0, #1
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 	ldmia sp!, {r3, pc}
 	arm_func_end taskWait

@@ -13,7 +13,7 @@ DWCi_SceneOptMovDisconnect: ; 0x0233BA1C
 	mov r0, #0x21
 	bl DWCi_CMNlMsgDraw
 	ldr r0, _0233BA48 ; =SceneOptMovDisconnect_ProcInit
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233BA44: .word ov02_0235AABC
@@ -64,7 +64,7 @@ SceneOptMovDisconnect_ProcInit: ; 0x0233BAB8
 	mov r1, #0x15
 	bl DWCi_GXlVisible
 	ldr r0, _0233BAE8 ; =SceneOptMovDisconnect_ProcInit1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233BAE8: .word SceneOptMovDisconnect_ProcInit1
@@ -81,7 +81,7 @@ SceneOptMovDisconnect_ProcInit1: ; 0x0233BAEC
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	ldr r0, _0233BB18 ; =SceneOptMovDisconnect_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233BB18: .word SceneOptMovDisconnect_ProcScene
@@ -114,7 +114,7 @@ SceneOptMovDisconnect_EndScene: ; 0x0233BB30
 	mov r3, #8
 	bl DWCi_EFFlFade
 	ldr r0, _0233BB68 ; =SceneOptMovDisconnect_EndScene1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233BB68: .word SceneOptMovDisconnect_EndScene1
@@ -144,7 +144,7 @@ SceneOptMovDisconnect_EndScene1: ; 0x0233BB6C
 	mov r1, #1
 	bl Dwci_SetParam
 	ldr r0, _0233BBCC ; =DWCi_SceneOptMenu
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233BBCC: .word DWCi_SceneOptMenu
@@ -161,7 +161,7 @@ SceneOptMovDisconnect_Wait: ; 0x0233BBD0
 	cmp r1, #0x78
 	ldmloia sp!, {r3, pc}
 	ldr r0, _0233BC00 ; =SceneOptMovDisconnect_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0233BBFC: .word ov02_0235AABC

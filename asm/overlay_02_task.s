@@ -3,14 +3,14 @@
 
 	.text
 
-	arm_func_start Dwci_TsklInit
-Dwci_TsklInit: ; 0x0234F88C
+	arm_func_start DWCi_TSKlInit
+DWCi_TSKlInit: ; 0x0234F88C
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov r0, #0x80
 	mov r1, #4
 	bl DWCi_HEAPlAllocEx
 	mov r8, #0
-	ldr r4, _0234F998 ; =ov02_0235ABE8
+	ldr r4, _0234F998 ; =MemTask
 	ldr sb, _0234F99C ; =ov02_02352F3C
 	mov sl, r8
 	str r0, [r4]
@@ -35,11 +35,11 @@ _0234F8C0:
 	ldrb r0, [sb]
 	add r1, r1, r8, lsl #6
 	ldr r1, [r1, #0x3c]
-	bl Dwci_QuelFormEx
+	bl DWCi_QUElFormEx
 	ldr r1, [r4]
 	str r0, [r1, r8, lsl #6]
 	ldrb r0, [sb], #1
-	bl Dwci_QuelForm
+	bl DWCi_QUElForm
 	ldr r1, [r4]
 	add r1, r1, r8, lsl #6
 	str r0, [r1, #4]
@@ -74,14 +74,14 @@ _0234F8C0:
 	blt _0234F8C0
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_0234F998: .word ov02_0235ABE8
+_0234F998: .word MemTask
 _0234F99C: .word ov02_02352F3C
-	arm_func_end Dwci_TsklInit
+	arm_func_end DWCi_TSKlInit
 
-	arm_func_start Dwci_TsklEnd
-Dwci_TsklEnd: ; 0x0234F9A0
+	arm_func_start DWCi_TSKlEnd
+DWCi_TSKlEnd: ; 0x0234F9A0
 	stmdb sp!, {r3, r4, r5, lr}
-	ldr r4, _0234F9E0 ; =ov02_0235ABE8
+	ldr r4, _0234F9E0 ; =MemTask
 	mov r5, #0
 _0234F9AC:
 	ldr r0, [r4]
@@ -90,22 +90,22 @@ _0234F9AC:
 	bl DWCi_LSTlDelete
 	ldr r0, [r4]
 	ldr r0, [r0, r5, lsl #6]
-	bl Dwci_QuelDelete
+	bl DWCi_QUElDelete
 	add r5, r5, #1
 	cmp r5, #2
 	blt _0234F9AC
-	ldr r0, _0234F9E4 ; =ov02_0235ABE8
+	ldr r0, _0234F9E4 ; =MemTask
 	bl DWCi_HEAPlFree_
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_0234F9E0: .word ov02_0235ABE8
-_0234F9E4: .word ov02_0235ABE8
-	arm_func_end Dwci_TsklEnd
+_0234F9E0: .word MemTask
+_0234F9E4: .word MemTask
+	arm_func_end DWCi_TSKlEnd
 
-	arm_func_start Dwci_TsklAct
-Dwci_TsklAct: ; 0x0234F9E8
+	arm_func_start DWCi_TSKlAct
+DWCi_TSKlAct: ; 0x0234F9E8
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
-	ldr r5, _0234FA94 ; =ov02_0235ABE8
+	ldr r5, _0234FA94 ; =MemTask
 	mov r6, r0
 	ldr r0, [r5]
 	add r2, r0, r6, lsl #6
@@ -134,15 +134,15 @@ _0234FA40:
 	mov r5, #0
 	cmp r1, #0
 	ldmleia sp!, {r3, r4, r5, r6, r7, pc}
-	ldr r7, _0234FA94 ; =ov02_0235ABE8
+	ldr r7, _0234FA94 ; =MemTask
 _0234FA5C:
 	add r0, r4, r0
 	ldr r0, [r0, #4]
-	bl Dwci_QuelPopBack
+	bl DWCi_QUElPopBack
 	movs r1, r0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r6
-	bl Task_DeleteTcb
+	bl deleteTcb
 	ldr r0, [r7]
 	add r5, r5, #1
 	add r1, r4, r0
@@ -151,29 +151,29 @@ _0234FA5C:
 	blt _0234FA5C
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_0234FA94: .word ov02_0235ABE8
-	arm_func_end Dwci_TsklAct
+_0234FA94: .word MemTask
+	arm_func_end DWCi_TSKlAct
 
-	arm_func_start Dwci_TsklForm
-Dwci_TsklForm: ; 0x0234FA98
+	arm_func_start DWCi_TSKlForm
+DWCi_TSKlForm: ; 0x0234FA98
 	stmdb sp!, {r3, lr}
 	mov ip, #0
 	str ip, [sp]
-	bl Task_FormTask
+	bl formTask
 	ldmia sp!, {r3, pc}
-	arm_func_end Dwci_TsklForm
+	arm_func_end DWCi_TSKlForm
 
-	arm_func_start Task_FormTask
-Task_FormTask: ; 0x0234FAAC
+	arm_func_start formTask
+formTask: ; 0x0234FAAC
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
-	ldr r4, _0234FB34 ; =ov02_0235ABE8
+	ldr r4, _0234FB34 ; =MemTask
 	mov r7, r0
 	ldr r0, [r4]
 	mov r8, r1
 	ldr r0, [r0, r7, lsl #6]
 	mov r5, r2
 	mov r6, r3
-	bl Dwci_QuelPopBack
+	bl DWCi_QUElPopBack
 	mov r4, r0
 	str r8, [r4, #8]
 	str r5, [r4, #0xc]
@@ -182,7 +182,7 @@ Task_FormTask: ; 0x0234FAAC
 	mov r0, #1
 	strb r1, [r4, #0x11]
 	bl OS_DisableIrqMask
-	ldr r1, _0234FB34 ; =ov02_0235ABE8
+	ldr r1, _0234FB34 ; =MemTask
 	mov r5, r0
 	ldr r0, [r1]
 	add r0, r0, r7, lsl #6
@@ -203,38 +203,38 @@ _0234FB24:
 	mov r0, r4
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
-_0234FB34: .word ov02_0235ABE8
-	arm_func_end Task_FormTask
+_0234FB34: .word MemTask
+	arm_func_end formTask
 
-	arm_func_start Dwci_TsklChangeFunc
-Dwci_TsklChangeFunc: ; 0x0234FB38
+	arm_func_start DWCi_TSKlChangeFunc
+DWCi_TSKlChangeFunc: ; 0x0234FB38
 	str r1, [r0, #8]
 	bx lr
-	arm_func_end Dwci_TsklChangeFunc
+	arm_func_end DWCi_TSKlChangeFunc
 
-	arm_func_start Dwci_TsklDelete
-Dwci_TsklDelete: ; 0x0234FB40
-	ldr r2, _0234FB58 ; =ov02_0235ABE8
-	ldr ip, _0234FB5C ; =Dwci_QuelPushBack
+	arm_func_start DWCi_TSKlDelete
+DWCi_TSKlDelete: ; 0x0234FB40
+	ldr r2, _0234FB58 ; =MemTask
+	ldr ip, _0234FB5C ; =DWCi_QUElPushBack
 	ldr r2, [r2]
 	add r0, r2, r0, lsl #6
 	ldr r0, [r0, #4]
 	bx ip
 	.align 2, 0
-_0234FB58: .word ov02_0235ABE8
-_0234FB5C: .word Dwci_QuelPushBack
-	arm_func_end Dwci_TsklDelete
+_0234FB58: .word MemTask
+_0234FB5C: .word DWCi_QUElPushBack
+	arm_func_end DWCi_TSKlDelete
 
-	arm_func_start Dwci_TsklDeleteEx
-Dwci_TsklDeleteEx: ; 0x0234FB60
-	ldr ip, _0234FB68 ; =Task_DeleteTcb
+	arm_func_start DWCi_TSKlDeleteEx
+DWCi_TSKlDeleteEx: ; 0x0234FB60
+	ldr ip, _0234FB68 ; =deleteTcb
 	bx ip
 	.align 2, 0
-_0234FB68: .word Task_DeleteTcb
-	arm_func_end Dwci_TsklDeleteEx
+_0234FB68: .word deleteTcb
+	arm_func_end DWCi_TSKlDeleteEx
 
-	arm_func_start Task_DeleteTcb
-Task_DeleteTcb: ; 0x0234FB6C
+	arm_func_start deleteTcb
+deleteTcb: ; 0x0234FB6C
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r4, r1
 	ldrb r1, [r4, #0x11]
@@ -246,26 +246,26 @@ Task_DeleteTcb: ; 0x0234FB6C
 _0234FB8C:
 	mov r0, r4
 	bl DWCi_LSTlErase
-	ldr r0, _0234FBAC ; =ov02_0235ABE8
+	ldr r0, _0234FBAC ; =MemTask
 	mov r1, r4
 	ldr r0, [r0]
 	ldr r0, [r0, r5, lsl #6]
-	bl Dwci_QuelPushBack
+	bl DWCi_QUElPushBack
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_0234FBAC: .word ov02_0235ABE8
-	arm_func_end Task_DeleteTcb
+_0234FBAC: .word MemTask
+	arm_func_end deleteTcb
 
-	arm_func_start Dwci_TsklOperate
-Dwci_TsklOperate: ; 0x0234FBB0
-	ldr r2, _0234FBC4 ; =ov02_0235ABE8
+	arm_func_start DWCi_TSKlOperate
+DWCi_TSKlOperate: ; 0x0234FBB0
+	ldr r2, _0234FBC4 ; =MemTask
 	ldr r2, [r2]
 	add r0, r2, r0, lsl #6
 	strb r1, [r0, #0x38]
 	bx lr
 	.align 2, 0
-_0234FBC4: .word ov02_0235ABE8
-	arm_func_end Dwci_TsklOperate
+_0234FBC4: .word MemTask
+	arm_func_end DWCi_TSKlOperate
 	; 0x0234FBC8
 
 	.rodata
@@ -1163,8 +1163,8 @@ Keyboard10_MOVE_TBL:
 Keyboard10_KEY_OUT:
 	.byte 0x37, 0x38, 0x39, 0x34, 0x35, 0x36, 0x31, 0x32
 	.byte 0x33, 0x30, 0x00, 0x00
-	.global ov02_023528FC
-ov02_023528FC:
+	.global NAME
+NAME:
 	.byte 0x4E, 0x49, 0x4E, 0x54, 0x45, 0x4E, 0x44, 0x4F, 0x2D, 0x44, 0x53, 0x00
 	.global ov02_02352908
 ov02_02352908:

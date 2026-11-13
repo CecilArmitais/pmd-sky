@@ -28,7 +28,7 @@ DWCi_SceneMenu: ; 0x023398CC
 	ldrh r3, [r3, ip]
 	bl DWCi_FOCUSlDisp4
 	ldr r0, _02339944 ; =SceneMenu_ProcInit
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02339930: .word ov02_0235AA9C
@@ -124,7 +124,7 @@ SceneMenu_ProcInit: ; 0x02339A34
 	mov r1, #0x14
 	bl DWCi_GXlVisible
 	ldr r0, _02339A84 ; =SceneMenu_ProcInit1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02339A84: .word SceneMenu_ProcInit1
@@ -144,7 +144,7 @@ SceneMenu_ProcInit1: ; 0x02339A88
 	mov r0, #0
 	bl DWCi_CMNlButton
 	ldr r0, _02339AC0 ; =SceneMenu_ProcInit2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02339AC0: .word SceneMenu_ProcInit2
@@ -159,7 +159,7 @@ SceneMenu_ProcInit2: ; 0x02339AC4
 	ldmeqia sp!, {r3, pc}
 	bl DWCi_BTNlEnable
 	ldr r0, _02339AE8 ; =SceneMenu_ProcScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02339AE8: .word SceneMenu_ProcScene
@@ -279,14 +279,14 @@ _02339C4C:
 	mov r0, #7
 	bl DWCi_SNDlPlay
 	ldr r0, _02339C78 ; =DWCi_SceneEnd
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _02339C60:
 	mov r0, #6
 	bl DWCi_SNDlPlay
 	bl SceneMenu_DispPushButton
 	ldr r0, _02339C7C ; =SceneMenu_EndScene
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02339C78: .word DWCi_SceneEnd
@@ -300,7 +300,7 @@ SceneMenu_EndScene: ; 0x02339C80
 	mov r0, #8
 	bl DWCi_EFFlWait
 	ldr r0, _02339C9C ; =SceneMenu_EndScene1
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02339C9C: .word SceneMenu_EndScene1
@@ -324,7 +324,7 @@ SceneMenu_EndScene1: ; 0x02339CA0
 	mov r3, #8
 	bl DWCi_EFFlFade
 	ldr r0, _02339CE8 ; =SceneMenu_EndScene2
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02339CE8: .word SceneMenu_EndScene2
@@ -364,14 +364,14 @@ _02339D58:
 	mov r1, #0
 	bl Dwci_SetParam
 	ldr r0, _02339D8C ; =DWCi_SceneSetSelectAp
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _02339D70:
 	mov r0, #0
 	mov r1, r0
 	bl Dwci_SetParam
 	ldr r0, _02339D90 ; =DWCi_SceneOptMenu
-	bl Dwci_ChangeScene
+	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02339D88: .word ov02_0235AA9C

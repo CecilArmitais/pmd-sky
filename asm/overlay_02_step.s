@@ -55,7 +55,7 @@ _023481BC:
 	ldr r1, _0234826C ; =taskBegin0
 	mov r2, r0
 	mov r3, #0x78
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _0234825C ; =ov02_0235AB50
 	ldr r1, [r1, #4]
 	str r0, [r1, #0x14]
@@ -129,7 +129,7 @@ _0234830C:
 	blt _0234830C
 	ldr r1, _02348350 ; =taskBegin1
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
@@ -195,7 +195,7 @@ _023483F0:
 	blt _023483F0
 	ldr r1, _02348434 ; =taskBegin2
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
@@ -261,7 +261,7 @@ _023484D4:
 	blt _023484D4
 	ldr r1, _02348518 ; =taskBegin3
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
@@ -327,7 +327,7 @@ _023485B8:
 	blt _023485B8
 	ldr r1, _023485FC ; =taskBegin4
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
@@ -375,7 +375,7 @@ _02348664:
 	bl DWCi_CELLlSetPosition
 	ldr r1, _0234869C ; =taskBegin5
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -388,7 +388,7 @@ taskBegin5: ; 0x023486A0
 	stmdb sp!, {r3, lr}
 	mov r1, r0
 	mov r0, #0
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 	ldr r0, _023486C4 ; =ov02_0235AB50
 	mov r1, #0
 	ldr r0, [r0, #4]
@@ -409,7 +409,7 @@ DWCi_STEPlEnd: ; 0x023486C8
 	mov r2, r0
 	mov r3, #0x78
 	strb lr, [ip, #0x18]
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldr r1, _02348700 ; =ov02_0235AB50
 	ldr r1, [r1, #4]
 	str r0, [r1, #0x14]
@@ -523,7 +523,7 @@ _0234884C:
 	bl DWCi_CELLlSetPosition
 	ldr r1, _02348880 ; =Step_TaskEnd1
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
@@ -585,7 +585,7 @@ _02348918:
 	blt _02348918
 	ldr r1, _0234895C ; =Step_TaskEnd2
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
@@ -648,7 +648,7 @@ _023489F4:
 	blt _023489F4
 	ldr r1, _02348A38 ; =Step_TaskEnd3
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
@@ -711,7 +711,7 @@ _02348AD0:
 	blt _02348AD0
 	ldr r1, _02348B14 ; =Step_TaskEnd4
 	mov r0, r4
-	bl Dwci_TsklChangeFunc
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
@@ -760,7 +760,7 @@ _02348B5C:
 	ldmltia sp!, {r4, r5, r6, r7, r8, pc}
 	mov r1, r5
 	mov r0, #0
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 	ldr r4, _02348BE0 ; =ov02_0235AB50
 	mov r5, #0
 _02348BB8:
@@ -812,7 +812,7 @@ DWCi_STEPlChangeScr: ; 0x02348C1C
 	mov r0, #1
 	mov r2, #0
 	mov r3, #0x78
-	bl Dwci_TsklForm
+	bl DWCi_TSKlForm
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02348C58: .word Step_FILE_NAME
@@ -838,7 +838,7 @@ taskChange: ; 0x02348C64
 	bl DWCi_ARClRelease
 	mov r1, r4
 	mov r0, #1
-	bl Dwci_TsklDelete
+	bl DWCi_TSKlDelete
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02348CAC: .word ov02_0235AB50

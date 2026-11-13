@@ -179,8 +179,8 @@ MemKb10:
 	.global ov02_0235AA64
 ov02_0235AA64:
 	.space 0x4
-	.global ov02_0235AA68
-ov02_0235AA68:
+	.global AossInfo
+AossInfo:
 	.space 0x4
 	.global ov02_0235AA6C
 ov02_0235AA6C:
@@ -365,6 +365,6 @@ ov02_0235ABB0:
 	.global ov02_0235ABB4
 ov02_0235ABB4:
 	.space 0x34
-	.global ov02_0235ABE8
-ov02_0235ABE8:
+	.global MemTask
+MemTask:
 	.space 0x18

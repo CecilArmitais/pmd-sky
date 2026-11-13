@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneSetUsbReady1
-Dwci_SceneSetUsbReady1: ; 0x02346174
+	arm_func_start DWCi_SceneSetUsbReady1
+DWCi_SceneSetUsbReady1: ; 0x02346174
 	stmdb sp!, {lr}
 	sub sp, sp, #0x6c
 	ldr r0, _023461FC ; =ov02_0235AB30
@@ -31,7 +31,7 @@ Dwci_SceneSetUsbReady1: ; 0x02346174
 	bl DWCi_CMNlMsgNameDraw
 	mov r0, #0
 	bl DWCi_ANIMElInitEx
-	ldr r0, _02346200 ; =SceneSetUsbReady1_CbUsb
+	ldr r0, _02346200 ; =cbUsb
 	bl DWCi_USBAPlBegin
 	mov r0, #0xb
 	bl DWCi_SNDlPlay
@@ -41,9 +41,9 @@ Dwci_SceneSetUsbReady1: ; 0x02346174
 	ldmia sp!, {pc}
 	.align 2, 0
 _023461FC: .word ov02_0235AB30
-_02346200: .word SceneSetUsbReady1_CbUsb
+_02346200: .word cbUsb
 _02346204: .word SceneSetUsbReady1_ProcInit
-	arm_func_end Dwci_SceneSetUsbReady1
+	arm_func_end DWCi_SceneSetUsbReady1
 
 	arm_func_start SceneSetUsbReady1_InitGraphics
 SceneSetUsbReady1_InitGraphics: ; 0x02346208
@@ -297,7 +297,7 @@ _0234650C:
 	mov r0, #2
 	mov r1, #1
 	bl Dwci_SetParam
-	ldr r0, _0234654C ; =Dwci_SceneSetUsbReady
+	ldr r0, _0234654C ; =DWCi_SceneSetUsbReady
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _0234652C:
@@ -310,12 +310,12 @@ _0234652C:
 	.align 2, 0
 _02346544: .word ov02_0235AB30
 _02346548: .word DWCi_SceneSetSelectAp
-_0234654C: .word Dwci_SceneSetUsbReady
+_0234654C: .word DWCi_SceneSetUsbReady
 _02346550: .word DWCi_SceneSetUsbComplete
 	arm_func_end SceneSetUsbReady1_EndScene2
 
-	arm_func_start SceneSetUsbReady1_CbUsb
-SceneSetUsbReady1_CbUsb: ; 0x02346554
+	arm_func_start cbUsb
+cbUsb: ; 0x02346554
 	stmdb sp!, {r3, lr}
 	ldr r1, _02346630 ; =ov02_0235AB30
 	ldrb r2, [r1]
@@ -343,7 +343,7 @@ _02346584:
 	str ip, [sp]
 	bl DWCi_WINlInitEx
 	bl DWCi_BTNlDisable
-	ldr r0, _02346634 ; =SceneSetUsbReady1_ProcNotFound
+	ldr r0, _02346634 ; =procNotFound
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _023465C4:
@@ -364,7 +364,7 @@ _023465DC:
 	str r1, [sp]
 	bl DWCi_WINlInitEx
 	bl DWCi_BTNlDisable
-	ldr r0, _0234663C ; =SceneSetUsbReady1_ProcBoth__02346EB8
+	ldr r0, _0234663C ; =procBoth
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 _02346610:
@@ -378,13 +378,13 @@ _02346610:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02346630: .word ov02_0235AB30
-_02346634: .word SceneSetUsbReady1_ProcNotFound
+_02346634: .word procNotFound
 _02346638: .word SceneSetUsbReady1_EndScene
-_0234663C: .word SceneSetUsbReady1_ProcBoth__02346EB8
-	arm_func_end SceneSetUsbReady1_CbUsb
+_0234663C: .word procBoth
+	arm_func_end cbUsb
 
-	arm_func_start SceneSetUsbReady1_ProcNotFound
-SceneSetUsbReady1_ProcNotFound: ; 0x02346640
+	arm_func_start procNotFound
+procNotFound: ; 0x02346640
 	stmdb sp!, {r3, lr}
 	bl DWCi_WINlGet
 	cmp r0, #0
@@ -392,15 +392,15 @@ SceneSetUsbReady1_ProcNotFound: ; 0x02346640
 	mov r0, #6
 	bl DWCi_SNDlPlay
 	bl DWCi_WINlEnd
-	ldr r0, _02346668 ; =SceneSetUsbReady1_ProcNotFound1
+	ldr r0, _02346668 ; =procNotFound1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02346668: .word SceneSetUsbReady1_ProcNotFound1
-	arm_func_end SceneSetUsbReady1_ProcNotFound
+_02346668: .word procNotFound1
+	arm_func_end procNotFound
 
-	arm_func_start SceneSetUsbReady1_ProcNotFound1
-SceneSetUsbReady1_ProcNotFound1: ; 0x0234666C
+	arm_func_start procNotFound1
+procNotFound1: ; 0x0234666C
 	stmdb sp!, {r3, lr}
 	bl DWCi_WINlIsInit
 	cmp r0, #0
@@ -410,10 +410,10 @@ SceneSetUsbReady1_ProcNotFound1: ; 0x0234666C
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02346688: .word SceneSetUsbReady1_EndScene
-	arm_func_end SceneSetUsbReady1_ProcNotFound1
+	arm_func_end procNotFound1
 
-	arm_func_start SceneSetUsbReady1_ProcBoth__02346EB8
-SceneSetUsbReady1_ProcBoth__02346EB8: ; 0x0234668C
+	arm_func_start procBoth
+procBoth: ; 0x0234668C
 	stmdb sp!, {r3, lr}
 	bl DWCi_WINlGet
 	cmp r0, #0
@@ -434,16 +434,16 @@ _023466BC:
 	bl DWCi_SNDlPlay
 _023466D0:
 	bl DWCi_WINlEnd
-	ldr r0, _023466E4 ; =SceneSetUsbReady1_ProcBoth__02346F14
+	ldr r0, _023466E4 ; =procBoth1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023466E0: .word ov02_0235AB30
-_023466E4: .word SceneSetUsbReady1_ProcBoth__02346F14
-	arm_func_end SceneSetUsbReady1_ProcBoth__02346EB8
+_023466E4: .word procBoth1
+	arm_func_end procBoth
 
-	arm_func_start SceneSetUsbReady1_ProcBoth__02346F14
-SceneSetUsbReady1_ProcBoth__02346F14: ; 0x023466E8
+	arm_func_start procBoth1
+procBoth1: ; 0x023466E8
 	stmdb sp!, {r3, lr}
 	bl DWCi_WINlIsInit
 	cmp r0, #0
@@ -461,7 +461,7 @@ _02346714:
 	bl DWCi_BTNlEnable
 	ldr r1, _02346740 ; =ov02_0235AB30
 	mov r2, #0
-	ldr r0, _02346748 ; =SceneSetUsbReady1_CbUsb
+	ldr r0, _02346748 ; =cbUsb
 	strb r2, [r1]
 	bl DWCi_USBAPlSetCallback
 	ldr r0, _0234674C ; =SceneSetUsbReady1_ProcScene
@@ -470,6 +470,6 @@ _02346714:
 	.align 2, 0
 _02346740: .word ov02_0235AB30
 _02346744: .word SceneSetUsbReady1_EndScene
-_02346748: .word SceneSetUsbReady1_CbUsb
+_02346748: .word cbUsb
 _0234674C: .word SceneSetUsbReady1_ProcScene
-	arm_func_end SceneSetUsbReady1_ProcBoth__02346F14
+	arm_func_end procBoth1

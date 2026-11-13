@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneSetRakuReady
-Dwci_SceneSetRakuReady: ; 0x02343458
+	arm_func_start DWCi_SceneSetRakuReady
+DWCi_SceneSetRakuReady: ; 0x02343458
 	stmdb sp!, {r3, lr}
 	ldr r0, _023434AC ; =ov02_0235AB04
 	mov r1, #0
@@ -29,7 +29,7 @@ Dwci_SceneSetRakuReady: ; 0x02343458
 	.align 2, 0
 _023434AC: .word ov02_0235AB04
 _023434B0: .word SceneSetRakuReady_ProcInit
-	arm_func_end Dwci_SceneSetRakuReady
+	arm_func_end DWCi_SceneSetRakuReady
 
 	arm_func_start SceneSetRakuReady_InitGraphics
 SceneSetRakuReady_InitGraphics: ; 0x023434B4

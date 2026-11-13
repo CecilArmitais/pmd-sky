@@ -584,7 +584,7 @@ _02344550:
 	mov r0, #2
 	mov r1, #1
 	bl Dwci_SetParam
-	ldr r0, _02344588 ; =Dwci_SceneSetUsbReady
+	ldr r0, _02344588 ; =DWCi_SceneSetUsbReady
 	bl Dwci_ChangeScene
 _02344564:
 	ldr r0, _0234458C ; =MemSssa
@@ -597,7 +597,7 @@ _02344578: .word GX_LoadOBJPltt
 _0234457C: .word DWCi_SceneMenu
 _02344580: .word DWCi_SceneSetSelectWay
 _02344584: .word DWCi_SceneSetList
-_02344588: .word Dwci_SceneSetUsbReady
+_02344588: .word DWCi_SceneSetUsbReady
 _0234458C: .word MemSssa
 	arm_func_end SceneSetSelectAp_EndScene2
 

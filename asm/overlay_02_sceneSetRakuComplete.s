@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneSetRakuComplete
-Dwci_SceneSetRakuComplete: ; 0x02343230
+	arm_func_start DWCi_SceneSetRakuComplete
+DWCi_SceneSetRakuComplete: ; 0x02343230
 	stmdb sp!, {r3, lr}
 	ldr r0, _02343264 ; =ov02_0235AB00
 	mov r1, #0
@@ -21,7 +21,7 @@ Dwci_SceneSetRakuComplete: ; 0x02343230
 	.align 2, 0
 _02343264: .word ov02_0235AB00
 _02343268: .word SceneSetRakuComplete_ProcInit
-	arm_func_end Dwci_SceneSetRakuComplete
+	arm_func_end DWCi_SceneSetRakuComplete
 
 	arm_func_start SceneSetRakuComplete_InitGraphics
 SceneSetRakuComplete_InitGraphics: ; 0x0234326C

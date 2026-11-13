@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneSetUsbReady
-Dwci_SceneSetUsbReady: ; 0x02345DC8
+	arm_func_start DWCi_SceneSetUsbReady
+DWCi_SceneSetUsbReady: ; 0x02345DC8
 	stmdb sp!, {r3, lr}
 	ldr r0, _02345E10 ; =ov02_0235AB2C
 	mov r1, #0
@@ -26,7 +26,7 @@ Dwci_SceneSetUsbReady: ; 0x02345DC8
 	.align 2, 0
 _02345E10: .word ov02_0235AB2C
 _02345E14: .word SceneSetUsbReady_ProcInit
-	arm_func_end Dwci_SceneSetUsbReady
+	arm_func_end DWCi_SceneSetUsbReady
 
 	arm_func_start SceneSetUsbReady_InitGraphics
 SceneSetUsbReady_InitGraphics: ; 0x02345E18
@@ -286,13 +286,13 @@ _02346104:
 	ldmia sp!, {r3, pc}
 _02346138:
 	bl Dwci_SetParam
-	ldr r0, _02346150 ; =Dwci_SceneSetUsbReady1
+	ldr r0, _02346150 ; =DWCi_SceneSetUsbReady1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02346148: .word ov02_0235AB2C
 _0234614C: .word DWCi_SceneSetSelectAp
-_02346150: .word Dwci_SceneSetUsbReady1
+_02346150: .word DWCi_SceneSetUsbReady1
 	arm_func_end SceneSetUsbReady_EndScene2
 
 	arm_func_start Dwci_IsFold__02346980

@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwci_SceneSetRakuButton1
-Dwci_SceneSetRakuButton1: ; 0x02342E00
+	arm_func_start DWCi_SceneSetRakuButton1
+DWCi_SceneSetRakuButton1: ; 0x02342E00
 	stmdb sp!, {r3, lr}
 	ldr r0, _02342E34 ; =ov02_0235AAFC
 	mov r1, #0
@@ -21,7 +21,7 @@ Dwci_SceneSetRakuButton1: ; 0x02342E00
 	.align 2, 0
 _02342E34: .word ov02_0235AAFC
 _02342E38: .word SceneSetRakuButton1_ProcInit
-	arm_func_end Dwci_SceneSetRakuButton1
+	arm_func_end DWCi_SceneSetRakuButton1
 
 	arm_func_start SceneSetRakuButton1_InitGraphics
 SceneSetRakuButton1_InitGraphics: ; 0x02342E3C
@@ -251,13 +251,13 @@ _023430E8:
 	mov r0, #0
 	mov r1, r0
 	bl Dwci_SetParam
-	ldr r0, _02343108 ; =Dwci_SceneSetRakuComplete
+	ldr r0, _02343108 ; =DWCi_SceneSetRakuComplete
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02343100: .word ov02_0235AAFC
 _02343104: .word DWCi_SceneSetSelectWay
-_02343108: .word Dwci_SceneSetRakuComplete
+_02343108: .word DWCi_SceneSetRakuComplete
 	arm_func_end SceneSetRakuButton1_EndScene2
 
 	arm_func_start SceneSetRakuButton1_CheckRaku

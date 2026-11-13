@@ -252,6 +252,9 @@
 .public DWCi_SceneSetList
 .public DWCi_SceneSetListSave
 .public DWCi_SceneSetRakuButton
+.public DWCi_SceneSetRakuButton1
+.public DWCi_SceneSetRakuComplete
+.public DWCi_SceneSetRakuReady
 .public DWCi_SceneSetSearch
 .public DWCi_SceneSetSelectAp
 .public DWCi_SceneSetSelectWay
@@ -259,6 +262,7 @@
 .public DWCi_SceneSetTestCompletet
 .public DWCi_SceneSetTestConfirm
 .public DWCi_SceneSetUsbComplete
+.public DWCi_SceneSetUsbReady
 .public DWCi_SetErrorCode
 .public DWCi_SetLedNormal
 .public DWCi_SetLedWireless
@@ -393,10 +397,6 @@
 .public Dwci_QuelFormEx
 .public Dwci_QuelPopBack
 .public Dwci_QuelPushBack
-.public Dwci_SceneSetRakuButton1
-.public Dwci_SceneSetRakuComplete
-.public Dwci_SceneSetRakuReady
-.public Dwci_SceneSetUsbReady
 .public Dwci_ScreenlCopy
 .public Dwci_ScreenlCopyPalette
 .public Dwci_ScreenlEnd

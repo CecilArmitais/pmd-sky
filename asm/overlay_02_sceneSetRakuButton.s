@@ -259,13 +259,13 @@ _02342CEC:
 	mov r0, #0
 	mov r1, r0
 	bl Dwci_SetParam
-	ldr r0, _02342D0C ; =Dwci_SceneSetRakuButton1
+	ldr r0, _02342D0C ; =DWCi_SceneSetRakuButton1
 	bl Dwci_ChangeScene
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02342D04: .word ov02_0235AAF8
 _02342D08: .word DWCi_SceneSetSelectWay
-_02342D0C: .word Dwci_SceneSetRakuButton1
+_02342D0C: .word DWCi_SceneSetRakuButton1
 	arm_func_end SceneSetRakuButton_EndScene2
 
 	arm_func_start SceneSetRakuButton_CheckRaku

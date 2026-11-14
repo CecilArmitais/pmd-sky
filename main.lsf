@@ -1029,7 +1029,7 @@ Overlay OVY_2
 	Object asm/overlay_02_heap.o
 	Object asm/overlay_02_input.o
 	Object asm/overlay_02_interrupt.o
-	Object asm/overlay_02_list.o
+	Object lib/NitroDWC/util/src/list_1.o (.text)
 	Object asm/overlay_02_obj.o
 	Object asm/overlay_02_objVram.o
 	Object asm/overlay_02_str.o

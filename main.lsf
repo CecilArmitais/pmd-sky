@@ -1021,7 +1021,7 @@ Overlay OVY_2
 	Object asm/overlay_02_archive.o
 	Object asm/overlay_02_cell.o
 	Object asm/overlay_02_cellInfo.o
-	Object asm/overlay_02_deque.o
+	Object lib/NitroDWC/util/src/deque.o (.text)
 	Object asm/overlay_02_effect.o
 	Object asm/overlay_02_font.o
 	Object asm/overlay_02_foundation.o

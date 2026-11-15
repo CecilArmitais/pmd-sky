@@ -462,7 +462,6 @@
 .public GXx_SetMasterBrightness_
 .public Headline_Buffer
 .public Headline_TaskLoad
-.public Heap_Heap
 .public JudgeConnectableChild
 .public Keyboard10_ChangeColor
 .public Keyboard10_Disp

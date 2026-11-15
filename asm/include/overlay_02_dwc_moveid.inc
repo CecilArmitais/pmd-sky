@@ -489,7 +489,6 @@
 .public Headline_Buffer
 .public Headline_FILE_NAME
 .public Headline_TaskLoad
-.public Heap_Heap
 .public KONT_FILE
 .public Keyboard10_BTN_OUT
 .public Keyboard10_CL_BTN

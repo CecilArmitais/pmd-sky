@@ -1921,7 +1921,6 @@
 .public CellInfo_File
 .public MemEffect
 .public MemFont
-.public Heap_Heap
 .public ov02_0235AB8C
 .public MemInput
 .public ov02_0235AB94

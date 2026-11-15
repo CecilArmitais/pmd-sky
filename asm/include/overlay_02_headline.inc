@@ -490,7 +490,6 @@
 .public GXx_SetMasterBrightness_
 .public Headline_Buffer
 .public Headline_FILE_NAME
-.public Heap_Heap
 .public JudgeConnectableChild
 .public KONT_FILE
 .public Keyboard10_BTN_OUT

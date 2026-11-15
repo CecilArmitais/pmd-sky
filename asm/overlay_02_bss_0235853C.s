@@ -326,12 +326,3 @@ ov02_0235AB64:
 	.global ov02_0235AB6C
 ov02_0235AB6C:
 	.space 0x4
-	.global MemArchive
-MemArchive:
-	.space 0x4
-	.global MemCell
-MemCell:
-	.space 0x4
-	.global CellInfo_File
-CellInfo_File:
-	.space 0x8

@@ -320,9 +320,3 @@ MemWin:
 	.global ov02_0235AB60
 ov02_0235AB60:
 	.space 0x4
-	.global ov02_0235AB64
-ov02_0235AB64:
-	.space 0x8
-	.global ov02_0235AB6C
-ov02_0235AB6C:
-	.space 0x4

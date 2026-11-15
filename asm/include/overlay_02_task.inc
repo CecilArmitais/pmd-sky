@@ -1180,7 +1180,6 @@
 .public ov02_0235AB30
 .public ov02_0235AB50
 .public ov02_0235AB60
-.public ov02_0235AB64
 .public ov02_0235AB6C
 .public ov02_0235AB8C
 .public ov02_0235AB94

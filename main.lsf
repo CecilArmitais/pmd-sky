@@ -1024,7 +1024,7 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/deque.o (.text)
 	Object asm/overlay_02_effect.o
 	Object asm/overlay_02_font.o
-	Object asm/overlay_02_foundation.o
+	Object lib/NitroDWC/util/src/foundation.o (.text)
 	Object lib/NitroDWC/util/src/graphics.o (.text)
 	Object asm/overlay_02_heap.o
 	Object asm/overlay_02_input.o
@@ -1035,6 +1035,8 @@ Overlay OVY_2
 	Object asm/overlay_02_str.o
 	Object asm/overlay_02_sub.o
 	Object asm/overlay_02_task.o
+	Object lib/NitroDWC/util/src/foundation.o (.rodata)
+	Object asm/overlay_02_rodata_02352F3C.o
 	Object lib/NitroSystem/snd/src/main.o (.bss)
 	Object lib/NitroSystem/snd/src/resource_mgr.o (.bss)
 	Object lib/NitroSystem/snd/src/player.o (.bss)

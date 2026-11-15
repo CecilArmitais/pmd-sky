@@ -1022,7 +1022,7 @@ Overlay OVY_2
 	Object asm/overlay_02_cell.o
 	Object asm/overlay_02_cellInfo.o
 	Object lib/NitroDWC/util/src/deque.o (.text)
-	Object asm/overlay_02_effect.o
+	Object lib/NitroDWC/util/src/effect.o (.text)
 	Object asm/overlay_02_font.o
 	Object lib/NitroDWC/util/src/foundation.o (.text)
 	Object lib/NitroDWC/util/src/graphics.o (.text)
@@ -1035,6 +1035,8 @@ Overlay OVY_2
 	Object asm/overlay_02_str.o
 	Object asm/overlay_02_sub.o
 	Object asm/overlay_02_task.o
+	Object lib/NitroDWC/util/src/effect.o (.rodata)
+	Object asm/overlay_02_rodata_02352F28.o
 	Object lib/NitroDWC/util/src/foundation.o (.rodata)
 	Object asm/overlay_02_rodata_02352F3C.o
 	Object lib/NitroSystem/snd/src/main.o (.bss)
@@ -1046,6 +1048,8 @@ Overlay OVY_2
 	Object lib/NitroSystem/snd/src/sndarc_loader.o (.bss)
 	Object lib/NitroSystem/snd/src/sndarc_stream.o (.bss)
 	Object asm/overlay_02_bss_0235853C.o
+	Object lib/NitroDWC/util/src/effect.o (.bss)
+	Object asm/overlay_02_bss_0235AB84.o
 	Object lib/NitroDWC/util/src/objVram.o (.bss)
 	Object asm/overlay_02_bss_0235ABB4.o
 }

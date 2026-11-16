@@ -578,7 +578,6 @@
 .public MemAni
 .public MemArchive
 .public MemBtn
-.public MemCell
 .public MemEffect
 .public MemFocus
 .public MemFont

@@ -243,14 +243,14 @@ _023430BC:
 	bne _023430E8
 	mov r0, #2
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _02343104 ; =DWCi_SceneSetSelectWay
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _023430E8:
 	mov r0, #0
 	mov r1, r0
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _02343108 ; =DWCi_SceneSetRakuComplete
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}

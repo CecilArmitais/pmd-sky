@@ -972,7 +972,7 @@ Overlay OVY_2
 	Object asm/overlay_02_move.o
 	Object asm/overlay_02_rakuraku.o
 	Object asm/overlay_02_sceneEnd.o
-	Object asm/overlay_02_sceneInit.o
+	Object lib/NitroDWC/util/src/sceneInit.o (.text)
 	Object asm/overlay_02_sceneMenu.o
 	Object asm/overlay_02_sceneOptErase.o
 	Object asm/overlay_02_sceneOptErase1.o
@@ -1035,6 +1035,8 @@ Overlay OVY_2
 	Object asm/overlay_02_str.o
 	Object asm/overlay_02_sub.o
 	Object asm/overlay_02_task.o
+	Object lib/NitroDWC/util/src/sceneInit.o (.data)
+	Object asm/overlay_02_data_02353720.o
 	Object lib/NitroDWC/util/src/anime.o (.rodata)
 	Object asm/overlay_02_rodata_02352490.o
 	Object lib/NitroDWC/util/src/dwc_mov_wh.o (.data)
@@ -1056,6 +1058,8 @@ Overlay OVY_2
 	Object asm/overlay_02_bss_0235853C.o
 	Object lib/NitroDWC/util/src/anime.o (.bss)
 	Object asm/overlay_02_bss_0235AA08.o
+	Object lib/NitroDWC/util/src/sceneInit.o (.bss)
+	Object asm/overlay_02_bss_0235AA9C.o
 	Object lib/NitroDWC/util/src/dwc_mov_wh.o (.bss)
 	Object asm/overlay_02_bss_0235AB6C.o
 	Object lib/NitroDWC/util/src/archive.o (.bss)

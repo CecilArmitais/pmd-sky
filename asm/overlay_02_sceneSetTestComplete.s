@@ -150,7 +150,7 @@ SceneSetTestComplete_EndScene1: ; 0x02345854
 	bl DWCi_GXlInvisible
 	mov r0, #2
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	add r1, sp, #0
 	mov r0, #0
 	bl Dwci_GetParam2

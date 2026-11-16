@@ -19,7 +19,7 @@ DWCi_FNTlInit: ; 0x0234DB70
 	ldr r1, _0234DC68 ; =MemFont
 	ldr r1, [r1]
 	str r0, [r1, #0x670]
-	bl Dwci_Language__0233961C
+	bl DWCi_Language
 	cmp r0, #6
 	mov r4, #4
 	bne _0234DC10

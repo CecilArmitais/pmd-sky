@@ -362,14 +362,14 @@ SceneMenu_EndScene2: ; 0x02339CEC
 _02339D58:
 	mov r0, #1
 	mov r1, #0
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _02339D8C ; =DWCi_SceneSetSelectAp
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _02339D70:
 	mov r0, #0
 	mov r1, r0
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _02339D90 ; =DWCi_SceneOptMenu
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}

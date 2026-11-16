@@ -15,7 +15,7 @@ DWCi_Char: ; 0x02334D48
 	cmp r0, #0x78
 	ldreq r0, _02334DA0 ; =ov02_0235AA10
 	ldmeqia sp!, {r4, pc}
-	bl Dwci_Language__0233961C
+	bl DWCi_Language
 	ldrb r1, [r4, #5]
 	cmp r1, #0x79
 	bne _02334D8C
@@ -104,7 +104,7 @@ DWCi_CMNlMsgDraw: ; 0x02334E70
 	mov r0, #0
 	mov r1, r0
 	bl DWCi_FNTlFormBgEx
-	ldr r1, _02334EE0 ; =DWCiMsgCmn
+	ldr r1, _02334EE0 ; =MsgCmn
 	mov r5, r0
 	ldr r0, [r1]
 	mov r1, r4
@@ -127,7 +127,7 @@ DWCi_CMNlMsgDraw: ; 0x02334E70
 	add sp, sp, #0x10
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_02334EE0: .word DWCiMsgCmn
+_02334EE0: .word MsgCmn
 	arm_func_end DWCi_CMNlMsgDraw
 
 	arm_func_start DWCi_CMNlMsgNameDraw
@@ -139,7 +139,7 @@ DWCi_CMNlMsgNameDraw: ; 0x02334EE4
 	mov r6, r1
 	mov r1, r0
 	bl DWCi_FNTlFormBgEx
-	ldr r1, _02334F90 ; =DWCiMsgCmn
+	ldr r1, _02334F90 ; =MsgCmn
 	mov r4, r0
 	ldr r0, [r1]
 	mov r1, r6
@@ -157,9 +157,9 @@ DWCi_CMNlMsgNameDraw: ; 0x02334EE4
 	mov r3, #0xe6
 	str r6, [sp, #0xc]
 	bl DWCi_FNTlDrawRect
-	bl Dwci_Language__0233961C
+	bl DWCi_Language
 	mov r6, r0
-	bl Dwci_Language__0233961C
+	bl DWCi_Language
 	ldr r1, _02334F94 ; =0x00000209
 	mov r3, r0, lsl #2
 	stmia sp, {r1, r5}
@@ -176,7 +176,7 @@ DWCi_CMNlMsgNameDraw: ; 0x02334EE4
 	add sp, sp, #0x10
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
-_02334F90: .word DWCiMsgCmn
+_02334F90: .word MsgCmn
 _02334F94: .word 0x00000209
 _02334F98: .word ov02_023524F2
 _02334F9C: .word Common_C_MESSAGE_U
@@ -185,7 +185,7 @@ _02334F9C: .word Common_C_MESSAGE_U
 	arm_func_start DWCi_CMNlFontFlag
 DWCi_CMNlFontFlag: ; 0x02334FA0
 	stmdb sp!, {r3, lr}
-	bl Dwci_Language__0233961C
+	bl DWCi_Language
 	ldr r1, _02334FB4 ; =FONT_FLAG
 	ldr r0, [r1, r0, lsl #2]
 	ldmia sp!, {r3, pc}

@@ -268,7 +268,7 @@ _0233C670:
 	cmp r0, #0
 	bne _0233C6A4
 	mov r0, #0
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0233C6D4 ; =DWCi_SceneOptMenu
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -276,12 +276,12 @@ _0233C6A4:
 	cmp r0, #2
 	mov r0, #0
 	bne _0233C6C0
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0233C6D8 ; =DWCi_SceneOptMovFailure
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233C6C0:
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0233C6DC ; =DWCi_SceneOptMovUser
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}

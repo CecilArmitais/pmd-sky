@@ -279,7 +279,7 @@ _0233C294:
 _0233C2C8:
 	mov r0, #0
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0233C320 ; =ov02_0235AAC4
 	ldrb r1, [r0]
 	cmp r1, #0

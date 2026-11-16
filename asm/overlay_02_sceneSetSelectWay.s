@@ -15,7 +15,7 @@ DWCi_SceneSetSelectWay: ; 0x02344AF0
 	cmp r2, #0
 	moveq r0, #1
 	streqb r0, [r1]
-	bl Dwci_Language__0233961C
+	bl DWCi_Language
 	cmp r0, #0
 	beq _02344B4C
 	ldr r0, _02344BF8 ; =ov02_0235AB14
@@ -31,7 +31,7 @@ DWCi_SceneSetSelectWay: ; 0x02344AF0
 _02344B4C:
 	bl SceneSetSelectWay_InitGraphics
 	bl DWCi_HLlLoadSet
-	bl Dwci_Language__0233961C
+	bl DWCi_Language
 	mov r5, r0
 	ldrb r1, [r4, #0xf4]
 	mov r0, #0x32
@@ -435,7 +435,7 @@ SceneSetSelectWay_EndScene2: ; 0x0234502C
 	bne _023450B0
 	mov r0, #2
 	mov r1, #0
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _02345148 ; =DWCi_SceneSetSelectAp
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -452,28 +452,28 @@ _023450C0: ; jump table
 _023450D0:
 	mov r0, #2
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0234514C ; =DWCi_SceneSetSearch
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _023450E8:
 	mov r0, #2
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _02345150 ; =DWCi_SceneSetAossButton
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _02345100:
 	mov r0, #2
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _02345154 ; =DWCi_SceneSetRakuReady
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _02345118:
 	mov r0, #2
 	mov r1, #0
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	mov r0, #0
 	mov r1, r0
 	bl Dwci_SetParam2

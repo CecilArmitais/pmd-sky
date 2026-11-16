@@ -444,7 +444,7 @@ SceneOptMenu_EndScene2: ; 0x0233AE54
 	bne _0233AEE4
 	mov r0, #0
 	mov r1, r0
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0233AF50 ; =DWCi_SceneMenu
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -460,21 +460,21 @@ _0233AEE4:
 _0233AF04:
 	mov r0, #0
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0233AF54 ; =DWCi_SceneOptInfo
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233AF1C:
 	mov r0, #0
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0233AF58 ; =DWCi_SceneOptErase
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233AF34:
 	mov r0, #0
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0233AF5C ; =DWCi_SceneOptMovConfirm1
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}

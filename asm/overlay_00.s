@@ -770,14 +770,14 @@ ov00_022BD264: ; 0x022BD264
 _022BD270: .word ov00_023187A0
 	arm_func_end ov00_022BD264
 
-	arm_func_start DWCi_Language
-DWCi_Language: ; 0x022BD274
+	arm_func_start ov00_022BD274
+ov00_022BD274: ; 0x022BD274
 	ldr r0, _022BD280 ; =ov00_023187A0
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
 _022BD280: .word ov00_023187A0
-	arm_func_end DWCi_Language
+	arm_func_end ov00_022BD274
 
 	arm_func_start ov00_022BD284
 ov00_022BD284: ; 0x022BD284

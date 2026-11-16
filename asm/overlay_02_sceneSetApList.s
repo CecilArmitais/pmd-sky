@@ -922,7 +922,7 @@ _0233DADC:
 	bl DWCi_SETTINGlSetSetting
 	mov r0, #2
 	mov r1, #0
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0233DC48 ; =DWCi_SceneSetSelectWay
 	bl DWCi_ChangeScene
 	b _0233DC34
@@ -933,7 +933,7 @@ _0233DB8C:
 	bl DWCi_SEARCHlEnd
 	mov r0, #0
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0233DC4C ; =DWCi_SceneSetSearch
 	bl DWCi_ChangeScene
 	b _0233DC34
@@ -945,7 +945,7 @@ _0233DBB4:
 	bl DWCi_SETTINGlSetSsid
 	mov r0, #0
 	mov r1, r0
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r1, _0233DC40 ; =ov02_0235AAD8
 	mov r0, #0x2a
 	ldr r2, [r1, #4]
@@ -957,7 +957,7 @@ _0233DBB4:
 	cmp r0, #0
 	mov r0, #0
 	beq _0233DC1C
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	mov r0, #1
 	mov r1, r0
 	bl Dwci_SetParam2
@@ -965,7 +965,7 @@ _0233DBB4:
 	bl DWCi_ChangeScene
 	b _0233DC34
 _0233DC1C:
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	mov r0, #0
 	mov r1, #1
 	bl Dwci_SetParam2

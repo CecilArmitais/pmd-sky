@@ -142,7 +142,7 @@ SceneOptMovDisconnect_EndScene1: ; 0x0233BB6C
 	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0233BBCC ; =DWCi_SceneOptMenu
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}

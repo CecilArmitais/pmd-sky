@@ -28,11 +28,11 @@ DWCi_MOVlInit: ; 0x02338FA0
 	stmia ip!, {r0, r1, r2, r3}
 	ldmia lr, {r0, r1, r2}
 	stmia ip, {r0, r1, r2}
-	ldr r0, _02339084 ; =DWCiMsgCmn
+	ldr r0, _02339084 ; =MsgCmn
 	mov r1, r4
 	ldr r0, [r0]
 	bl DWCi_MSGlGet
-	ldr r1, _02339084 ; =DWCiMsgCmn
+	ldr r1, _02339084 ; =MsgCmn
 	str r0, [sp, #4]
 	ldr r0, [r1]
 	mov r1, #1
@@ -64,7 +64,7 @@ _0233904C:
 _02339078: .word 0x0001E2A4
 _0233907C: .word MemMov
 _02339080: .word MOVDATA
-_02339084: .word DWCiMsgCmn
+_02339084: .word MsgCmn
 _02339088: .word taskFramework
 	arm_func_end DWCi_MOVlInit
 

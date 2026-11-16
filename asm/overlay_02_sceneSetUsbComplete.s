@@ -148,7 +148,7 @@ SceneSetUsbComplete_EndScene1: ; 0x02345D24
 	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, r0
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	mov r0, #0
 	mov r1, #2
 	bl Dwci_SetParam2

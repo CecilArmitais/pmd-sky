@@ -609,7 +609,7 @@ SceneSetEditAddress_EndScene3: ; 0x0233F788
 	addge r0, r0, #1
 	strge r0, [sp]
 	mov r0, #2
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r1, [sp]
 	mov r0, #0
 	add r1, r1, #3

@@ -25,7 +25,7 @@ DWCi_SceneSetList: ; 0x023402CC
 	ldrb r0, [r0, #1]
 	cmp r0, #0
 	bne _0234033C
-	bl Dwci_Language__0233961C
+	bl DWCi_Language
 	ldr r1, _023404B4 ; =SceneSetList_MSG_IDX
 	ldrb r2, [r4, #0xf4]
 	ldrsb r1, [r1, r0]
@@ -1048,7 +1048,7 @@ _02341120:
 	bl Dwci_SetParam2
 	mov r0, #2
 	mov r1, #0
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _02341278 ; =DWCi_SceneSetEdit32
 	bl DWCi_ChangeScene
 	b _0234125C
@@ -1058,7 +1058,7 @@ _0234113C:
 	subhs r4, r4, #2
 	mov r0, #2
 	mov r1, #0
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	mov r0, r4
 	mov r1, #0
 	bl Dwci_SetParam2
@@ -1099,7 +1099,7 @@ _023411C4:
 _023411E0:
 	mov r0, #2
 	mov r1, #0
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	mov r0, #0
 	mov r1, r0
 	bl Dwci_SetParam2
@@ -1108,7 +1108,7 @@ _023411E0:
 	b _0234125C
 _02341204:
 	mov r0, r1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _02341284 ; =DWCi_SceneSetListSave
 	bl DWCi_ChangeScene
 	b _0234125C
@@ -1118,7 +1118,7 @@ _02341218:
 	bne _0234123C
 	mov r0, #2
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _02341288 ; =DWCi_SceneSetSelectAp
 	bl DWCi_ChangeScene
 	b _0234125C
@@ -1128,7 +1128,7 @@ _0234123C:
 	bl DWCi_SETTINGlSetSetting
 	mov r0, #0
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0234128C ; =DWCi_SceneSetSelectWay
 	bl DWCi_ChangeScene
 _0234125C:

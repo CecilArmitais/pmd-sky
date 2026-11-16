@@ -280,12 +280,12 @@ _02346104:
 	cmp r0, #0
 	mov r0, #2
 	bne _02346138
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0234614C ; =DWCi_SceneSetSelectAp
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _02346138:
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _02346150 ; =DWCi_SceneSetUsbReady1
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}

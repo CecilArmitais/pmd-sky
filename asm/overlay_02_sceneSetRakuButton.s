@@ -251,14 +251,14 @@ _02342CB4:
 	bl DWCi_RAKUlEnd
 	mov r0, #2
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _02342D08 ; =DWCi_SceneSetSelectWay
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _02342CEC:
 	mov r0, #0
 	mov r1, r0
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _02342D0C ; =DWCi_SceneSetRakuButton1
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}

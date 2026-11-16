@@ -208,13 +208,13 @@ _0233FE78:
 	movge r6, #2
 	movlt r6, #0
 _0233FF88:
-	bl Dwci_Language__0233961C
+	bl DWCi_Language
 	mov r2, r0
 	ldr r1, _0234008C ; =FONT_TBL
 	mov r0, #0
 	ldrb r1, [r1, r2]
 	bl DWCi_FNTlFormBgEx
-	ldr r1, _02340090 ; =DWCiMsgCmn
+	ldr r1, _02340090 ; =MsgCmn
 	mov r5, r0
 	ldr r0, [r1]
 	mov r1, r6
@@ -231,11 +231,11 @@ _0233FF88:
 	add r1, sp, #0x10
 	mov r2, #8
 	bl DWCi_STRlConvertStringAsciiToUnicode
-	bl Dwci_Language__0233961C
+	bl DWCi_Language
 	mov r1, r0, lsl #2
 	ldr r0, _02340098 ; =ov02_02352ABA
 	ldrh r7, [r0, r1]
-	bl Dwci_Language__0233961C
+	bl DWCi_Language
 	mov r3, r0, lsl #2
 	ldr r1, _0234009C ; =SceneSetError_C_CODE
 	mov r0, #0xa
@@ -276,7 +276,7 @@ _02340080: .word 0xFFFF3CB1
 _02340084: .word 0xFFFF3866
 _02340088: .word 0xFFFF34DD
 _0234008C: .word FONT_TBL
-_02340090: .word DWCiMsgCmn
+_02340090: .word MsgCmn
 _02340094: .word ov02_023539FC
 _02340098: .word ov02_02352ABA
 _0234009C: .word SceneSetError_C_CODE
@@ -445,13 +445,13 @@ SceneSetError_EndScene2: ; 0x02340208
 	mov r0, #2
 	beq _0234028C
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _023402B4 ; =DWCi_SceneSetSelectAp
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _0234028C:
 	mov r1, #0
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	mov r0, #0
 	mov r1, r0
 	bl Dwci_SetParam2

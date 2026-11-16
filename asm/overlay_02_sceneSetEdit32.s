@@ -475,7 +475,7 @@ SceneSetEdit32_EndScene3: ; 0x0233EA60
 	bne _0233EAE4
 	mov r0, #2
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r1, [sp, #4]
 	mov r0, #0
 	bl Dwci_SetParam2
@@ -490,7 +490,7 @@ _0233EAE4:
 	mov r0, #0
 	bne _0233EB1C
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	mov r0, #1
 	mov r1, #0
 	bl Dwci_SetParam2
@@ -499,7 +499,7 @@ _0233EAE4:
 	b _0233EB38
 _0233EB1C:
 	mov r1, r0
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	mov r0, #0
 	mov r1, #1
 	bl Dwci_SetParam2

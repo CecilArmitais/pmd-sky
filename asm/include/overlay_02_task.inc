@@ -31,7 +31,7 @@
 .public DWC_BACKUPlCheckAddress
 .public DWC_BACKUPlCheckIp
 .public DWC_BM_Init
-.public DWCiMsgCmn
+.public MsgCmn
 .public DWCi_AC_InsertApInfo
 .public DWCi_ANIMElEnd
 .public DWCi_ANIMElInitEx
@@ -381,9 +381,9 @@
 .public Dwci_IsFold__023431F4
 .public Dwci_IsFold__02343C64
 .public Dwci_IsFold__02346980
-.public Dwci_Language__0233961C
+.public DWCi_Language
 .public Dwci_Language__02339674
-.public Dwci_SetParam
+.public DWCi_SetParam_
 .public Dwci_SetParam2
 .public FS_ChangeDir
 .public FS_CloseFile
@@ -621,7 +621,6 @@
 .public RTC_Init
 .public Rakuraku_State
 .public SceneEnd_EndScene
-.public SceneInit_ProcWait
 .public SceneMenu_Button
 .public SceneMenu_DispPushButton
 .public SceneMenu_Draw
@@ -1193,7 +1192,6 @@
 .public procConfirm1
 .public procErase
 .public procErase1
-.public procFade
 .public procNotFound
 .public procNotFound1
 .public pushButton

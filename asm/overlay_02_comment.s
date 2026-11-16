@@ -35,7 +35,7 @@ DWCi_COMMENTlDispEx: ; 0x02334C3C
 	mov r1, #0
 	str r3, [r2]
 	bl DWCi_FNTlFormBgEx
-	ldr r1, _02334D0C ; =DWCiMsgCmn
+	ldr r1, _02334D0C ; =MsgCmn
 	mov r4, r0
 	ldr r0, [r1]
 	mov r1, r7
@@ -68,7 +68,7 @@ _02334CFC: .word ov02_023530D0
 _02334D00: .word GXS_LoadBG0Scr
 _02334D04: .word 0x01920000
 _02334D08: .word 0x04001010
-_02334D0C: .word DWCiMsgCmn
+_02334D0C: .word MsgCmn
 	arm_func_end DWCi_COMMENTlDispEx
 
 	arm_func_start DWCi_COMMENTlDelete

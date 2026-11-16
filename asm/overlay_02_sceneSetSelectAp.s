@@ -384,7 +384,7 @@ _02344264:
 _023442AC:
 	mov r0, #6
 	bl DWCi_SNDlPlay
-	bl Dwci_Language__0233961C
+	bl DWCi_Language
 	ldr r1, _02344320 ; =SceneSetSelectAp_MSG_IDX
 	add ip, r4, #1
 	ldrsb r3, [r1, r0]
@@ -546,7 +546,7 @@ _02344474:
 	bne _023444E8
 	mov r0, #0
 	mov r1, r0
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0234457C ; =DWCi_SceneMenu
 	bl DWCi_ChangeScene
 	b _02344564
@@ -563,7 +563,7 @@ _023444F8: ; jump table
 _02344508:
 	mov r0, #2
 	mov r1, #0
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	bl DWCi_SETTIGNlGet
 	ldrb r0, [r0, #0xe7]
 	cmp r0, #0xff
@@ -583,7 +583,7 @@ _02344530:
 _02344550:
 	mov r0, #2
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _02344588 ; =DWCi_SceneSetUsbReady
 	bl DWCi_ChangeScene
 _02344564:

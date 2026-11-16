@@ -8,7 +8,7 @@ DWCi_WINlInitEx: ; 0x02349394
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x24
 	ldr r5, _02349690 ; =ov02_02352E54
-	ldr r4, _02349694 ; =DWCiMsgCmn
+	ldr r4, _02349694 ; =MsgCmn
 	ldrb sl, [r5, #4]
 	ldrb sb, [r5, #5]
 	ldrb r8, [r5, #6]
@@ -201,7 +201,7 @@ _02349670:
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
 _02349690: .word ov02_02352E54
-_02349694: .word DWCiMsgCmn
+_02349694: .word MsgCmn
 _02349698: .word MemWin
 _0234969C: .word 0x04000050
 _023496A0: .word CELL_WINDOW

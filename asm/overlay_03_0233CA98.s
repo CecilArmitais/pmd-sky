@@ -4863,7 +4863,7 @@ ov03_02340CD8: ; 0x02340CD8
 	bl ov03_02340DB4
 	cmp r0, #1
 	bne _02340D28
-	bl DWCi_Language
+	bl ov00_022BD274
 	cmp r0, #0
 	beq _02340D20
 	ldr r0, _02340DAC ; =ov03_02346BC8
@@ -4878,7 +4878,7 @@ _02340D20:
 _02340D28:
 	cmp r0, #2
 	ldmneia sp!, {r3, pc}
-	bl DWCi_Language
+	bl ov00_022BD274
 	cmp r0, #0
 	beq _02340D54
 	ldr r0, _02340DAC ; =ov03_02346BC8
@@ -7527,7 +7527,7 @@ _023432F4:
 	bl ov01_023375D0
 	cmp r4, #0x1d
 	bne _02343358
-	bl DWCi_Language
+	bl ov00_022BD274
 	cmp r0, #0
 	ldreq r0, _02342FD0 ; =ov03_02346BC8
 	moveq r1, #2
@@ -7734,7 +7734,7 @@ _023435FC:
 	bl ov01_023375D0
 	cmp r4, #0x1d
 	bne _02343668
-	bl DWCi_Language
+	bl ov00_022BD274
 	cmp r0, #0
 	beq _02343650
 	ldr r0, _02342FD0 ; =ov03_02346BC8

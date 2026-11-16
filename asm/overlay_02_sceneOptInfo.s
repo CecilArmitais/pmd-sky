@@ -360,7 +360,7 @@ SceneOptInfo_EndScene2: ; 0x0233A894
 	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0233A900 ; =DWCi_SceneOptMenu
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}

@@ -189,7 +189,7 @@ SceneSetTestConfirm_EndScene1: ; 0x02345B80
 	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _02345BB8 ; =DWCi_SceneSetTest
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}

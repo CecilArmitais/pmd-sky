@@ -354,14 +354,14 @@ _0233CBBC:
 	bne _0233CBF0
 	mov r0, #2
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0233CC0C ; =DWCi_SceneSetSelectWay
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233CBF0:
 	mov r0, #0
 	mov r1, r0
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0233CC10 ; =DWCi_SceneSetAossComplete
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}

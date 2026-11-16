@@ -27,7 +27,7 @@
 .public ov00_022BCA80
 .public ov00_022BCBAC
 .public ov00_022BD264
-.public DWCi_Language
+.public ov00_022BD274
 .public ov00_022BD780
 .public ov01_0232E94C
 .public ov01_0232F3F4

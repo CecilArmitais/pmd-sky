@@ -275,12 +275,12 @@ _023455B0:
 	cmp r0, #0
 	mov r0, #0
 	bne _02345610
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _02345624 ; =DWCi_SceneSetError
 	bl DWCi_ChangeScene
 	ldmia sp!, {r4, pc}
 _02345610:
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _02345628 ; =DWCi_SceneSetTestCompletet
 	bl DWCi_ChangeScene
 	ldmia sp!, {r4, pc}

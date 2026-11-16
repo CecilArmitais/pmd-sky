@@ -1695,7 +1695,7 @@ ov01_02338B08: ; 0x02338B08
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	beq _02338BDC
-	bl DWCi_Language
+	bl ov00_022BD274
 	cmp r0, #0
 	bne _02338BBC
 	mov r5, #0
@@ -1754,7 +1754,7 @@ _02338BBC:
 	mov r1, #0
 	str r1, [r0, #4]
 _02338BDC:
-	bl DWCi_Language
+	bl ov00_022BD274
 	add sp, sp, #0x50
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0

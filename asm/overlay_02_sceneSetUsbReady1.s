@@ -287,7 +287,7 @@ _023464D8:
 	bne _0234650C
 	mov r0, #2
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _02346548 ; =DWCi_SceneSetSelectAp
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
@@ -296,14 +296,14 @@ _0234650C:
 	bne _0234652C
 	mov r0, #2
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0234654C ; =DWCi_SceneSetUsbReady
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _0234652C:
 	mov r0, #0
 	mov r1, r0
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _02346550 ; =DWCi_SceneSetUsbComplete
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}

@@ -146,7 +146,7 @@ SceneOptMovComm_EndScene1: ; 0x0233B178
 	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #1
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0233B1FC ; =ov02_0235AAB4
 	ldrb r0, [r0]
 	cmp r0, #0

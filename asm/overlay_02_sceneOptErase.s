@@ -273,12 +273,12 @@ _0233A168:
 	cmp r0, #0
 	mov r0, #0
 	bne _0233A19C
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0233A1B0 ; =DWCi_SceneOptMenu
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233A19C:
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0233A1B4 ; =DWCi_SceneOptErase1
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}

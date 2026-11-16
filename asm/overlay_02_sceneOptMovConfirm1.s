@@ -264,12 +264,12 @@ _0233B9CC:
 	cmp r0, #0
 	mov r0, #0
 	bne _0233BA00
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0233BA14 ; =DWCi_SceneOptMenu
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}
 _0233BA00:
-	bl Dwci_SetParam
+	bl DWCi_SetParam_
 	ldr r0, _0233BA18 ; =DWCi_SceneOptMovConfirm
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}

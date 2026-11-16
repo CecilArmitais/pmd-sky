@@ -71,8 +71,6 @@ enum DWCSetType {
 BOOL DWCi_BM_GetApInfo(DWCMemPage *buf);
 void DWCi_BM_GetWiFiInfo(DWCWiFiInfo *buf);
 BOOL DWCi_BM_SetWiFiInfo(const DWCWiFiInfo *info, void *work);
-BOOL DWCi_AUTH_GetNewWiFiInfo(DWCWiFiInfo *wifiinfo);
-BOOL DWCi_AUTH_MakeWiFiID(void *work);
 BOOL DWCi_BACKUPlInit(void *work);
 BOOL DWCi_BACKUPlRead(DWCMemMap *mem);
 BOOL DWCi_BACKUPlWritePage(const DWCMemMap *data, const BOOL *page, void *work);

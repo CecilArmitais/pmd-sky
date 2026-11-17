@@ -455,8 +455,6 @@
 .public GX_SetGraphicsMode
 .public GX_VBlankIntr
 .public GXx_SetMasterBrightness_
-.public Headline_Buffer
-.public Headline_TaskLoad
 .public JudgeConnectableChild
 .public Keyboard10_ChangeColor
 .public Keyboard10_Disp

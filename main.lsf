@@ -967,7 +967,6 @@ Overlay OVY_2
 	Object asm/overlay_02_keyboard.o
 	Object asm/overlay_02_keyboard10.o
 	Object lib/NitroDWC/util/src/libAoss.o (.text)
-	Object asm/overlay_02_frag_Dwc_StartUtility.o
 	Object asm/overlay_02_main.o
 	Object lib/NitroDWC/util/src/message.o (.text)
 	Object asm/overlay_02_move.o

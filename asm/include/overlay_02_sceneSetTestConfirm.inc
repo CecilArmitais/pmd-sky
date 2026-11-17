@@ -1275,7 +1275,6 @@
 .public ov02_0235307C
 .public ov02_02353088
 .public ov02_023530C8
-.public ov02_023530D0
 .public ov02_023530E4
 .public ov02_023530F8
 .public ov02_0235310C
@@ -1419,7 +1418,6 @@
 .public ov02_02354484
 .public ov02_02354494
 .public ov02_02359A0C
-.public ov02_0235AA0C
 .public ov02_0235AA10
 .public ov02_0235AA64
 .public ov02_0235AA6C

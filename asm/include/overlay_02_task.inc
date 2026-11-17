@@ -1113,7 +1113,6 @@
 .public ov02_0232FD40
 .public ov02_02352F3C
 .public ov02_02359A0C
-.public ov02_0235AA0C
 .public ov02_0235AA10
 .public ov02_0235AA64
 .public ov02_0235AA6C

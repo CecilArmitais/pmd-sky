@@ -607,7 +607,6 @@
 .public MemSssa
 .public MemStep
 .public MemTask
-.public MemUsb
 .public Move_TaskEnd
 .public NAME
 .public NNS_FndAllocFromExpHeapEx
@@ -1117,10 +1116,6 @@
 .public TP_RequestAutoSamplingStopAsync
 .public TP_SetCalibrateParam
 .public TP_WaitBusy
-.public USBAP_SSID
-.public Usbap_ESSID_EMPTY
-.public Usbap_SCAN_PRM
-.public Usbap_StartScan
 .public WHi_MeasureChannel
 .public WM_Disconnect
 .public WM_End
@@ -1174,7 +1169,6 @@
 .public cbRead
 .public cbReadRom
 .public cbUsb
-.public cbWm
 .public cbWrite
 .public changePage
 .public clearVram
@@ -1481,8 +1475,6 @@
 .public readKey
 .public readTouch
 .public renewInfo
-.public scanFirst
-.public scanWait
 .public scrollDown
 .public scrollUp
 .public soAlloc
@@ -1499,7 +1491,6 @@
 .public taskBegin5
 .public taskChange
 .public taskFade
-.public taskFirst
 .public taskFramework
 .public taskPushCount
 .public taskRenew

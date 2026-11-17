@@ -1342,11 +1342,6 @@
 .public taskAnime
 .public deleteTcb
 .public formTask
-.public cbWm
-.public scanFirst
-.public scanWait
-.public Usbap_StartScan
-.public taskFirst
 .public userProc
 .public WCM_Bssid_Any
 .public WCM_CleanupAsync
@@ -1553,9 +1548,6 @@
 .public Step_CELL_IDX
 .public PL_CELL
 .public C_POS
-.public Usbap_ESSID_EMPTY
-.public USBAP_SSID
-.public Usbap_SCAN_PRM
 .public ARCHIVE_NAME
 .public ov02_02352F1C
 .public START_CHR
@@ -1824,7 +1816,6 @@
 .public MemSnd
 .public ov02_0235AB50
 .public MemStep
-.public MemUsb
 .public ov02_0235AB60
 .public ov02_0235AB6C
 .public MemArchive

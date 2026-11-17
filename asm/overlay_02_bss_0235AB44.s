@@ -14,6 +14,3 @@ ov02_0235AB50:
 	.global MemStep
 MemStep:
 	.space 0x4
-	.global MemUsb
-MemUsb:
-	.space 0x4

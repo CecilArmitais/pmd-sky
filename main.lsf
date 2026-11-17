@@ -1011,7 +1011,7 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/scrollBar.o (.text)
 	Object lib/NitroDWC/util/src/search_1.o (.text)
 	Object asm/overlay_02_setting.o
-	Object asm/overlay_02_sound.o
+	Object lib/NitroDWC/util/src/sound.o (.text)
 	Object lib/NitroDWC/util/src/step.o (.text)
 	Object lib/NitroDWC/util/src/usbap.o (.text)
 	Object lib/NitroDWC/util/src/window.o (.text)
@@ -1040,6 +1040,7 @@ Overlay OVY_2
 	Object asm/overlay_02_task_data_02353318.o
 	Object lib/NitroDWC/util/src/sceneInit.o (.data)
 	Object asm/overlay_02_data_02353720.o
+	Object lib/NitroDWC/util/src/sound.o (.data)
 	Object lib/NitroDWC/util/src/step.o (.data)
 	Object asm/overlay_02_data_02353DE4.o
 	Object lib/NitroDWC/util/src/anime.o (.rodata)
@@ -1088,6 +1089,7 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/scrollBar.o (.bss)
 	Object lib/NitroDWC/util/src/search_1.o (.bss)
 	Object asm/overlay_02_bss_0235AB48.o
+	Object lib/NitroDWC/util/src/sound.o (.bss)
 	Object lib/NitroDWC/util/src/step.o (.bss)
 	Object lib/NitroDWC/util/src/usbap.o (.bss)
 	Object lib/NitroDWC/util/src/window.o (.bss)

@@ -592,7 +592,6 @@
 .public MemMov
 .public MemObj
 .public MemSet
-.public MemSnd
 .public MemSsal
 .public MemSse
 .public MemSsea
@@ -1326,7 +1325,6 @@
 .public ov02_02353D18
 .public ov02_02353D30
 .public ov02_02353D44
-.public ov02_02353D54
 .public ov02_02353DE4
 .public ov02_02353DF8
 .public ov02_02353E0C
@@ -1423,7 +1421,6 @@
 .public taskFade
 .public taskFramework
 .public taskPushCount
-.public taskSound
 .public taskTransfer
 .public taskWait
 .public userProc

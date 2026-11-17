@@ -1310,7 +1310,6 @@
 .public Setting_Write
 .public soAlloc
 .public soFree
-.public taskSound
 .public StoreNetParam
 .public clearVram
 .public TP_CheckError
@@ -1631,7 +1630,6 @@
 .public ov02_02353D18
 .public ov02_02353D30
 .public ov02_02353D44
-.public ov02_02353D54
 .public ov02_02353DE4
 .public ov02_02353DF8
 .public ov02_02353E0C
@@ -1756,7 +1754,6 @@
 .public ov02_0235AB2C
 .public ov02_0235AB30
 .public MemSet
-.public MemSnd
 .public ov02_0235AB60
 .public ov02_0235AB6C
 .public MemArchive

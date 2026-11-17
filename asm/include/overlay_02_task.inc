@@ -536,7 +536,6 @@
 .public MemMov
 .public MemObj
 .public MemSet
-.public MemSnd
 .public MemSsal
 .public MemSse
 .public MemSsea
@@ -1165,7 +1164,6 @@
 .public taskFade
 .public taskFramework
 .public taskPushCount
-.public taskSound
 .public taskTransfer
 .public taskWait
 .public userProc

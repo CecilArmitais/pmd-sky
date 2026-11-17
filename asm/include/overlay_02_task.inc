@@ -544,7 +544,6 @@
 .public MemKb10
 .public MemMov
 .public MemObj
-.public MemSb
 .public MemSearch
 .public MemSet
 .public MemSnd
@@ -1022,8 +1021,6 @@
 .public SceneSetUsbReady_ProcInit1
 .public SceneSetUsbReady_ProcInit2
 .public SceneSetUsbReady_ProcScene
-.public Scrollbar_Disp
-.public Scrollbar_TaskMain
 .public Search_Callback
 .public Search_StartScan
 .public SelectChannel
@@ -1097,7 +1094,6 @@
 .public calcColumnIdx
 .public calcIdxColumn
 .public calcParam
-.public calcRect
 .public cbRead
 .public cbReadRom
 .public cbUsb
@@ -1129,11 +1125,8 @@
 .public isEnd
 .public isOver
 .public isPush
-.public isTouch
-.public isTrigger
 .public memcmp
 .public memset
-.public moveBar
 .public ov02_0232FD40
 .public ov02_02352F3C
 .public ov02_02359A0C
@@ -1175,7 +1168,6 @@
 .public ov02_0235ABA4
 .public ov02_0235ABB0
 .public ov02_0235ABB4
-.public playSound
 .public procBoth
 .public procBoth1
 .public procCancel
@@ -1199,10 +1191,8 @@
 .public scanWait
 .public scrollDown
 .public scrollUp
-.public setBar
 .public soAlloc
 .public soFree
-.public stepBar
 .public strlen
 .public strncpy
 .public taskAc

@@ -10,7 +10,6 @@
 .public AossInfo
 .public Aoss_Alloc
 .public BACK_POS
-.public BAR_LENGTH
 .public Button_BUTTON_NUM
 .public Button_CELL_BUTTON
 .public Button_C_BUTTON
@@ -24,7 +23,6 @@
 .public CARD_LockRom
 .public CARD_UnlockRom
 .public CARDi_ReadRom
-.public CELL_BAR
 .public CELL_LV
 .public CELL_WEP
 .public CELL_WINDOW
@@ -607,7 +605,6 @@
 .public MemKb10
 .public MemMov
 .public MemObj
-.public MemSb
 .public MemSearch
 .public MemSet
 .public MemSnd
@@ -1116,8 +1113,6 @@
 .public SceneSetUsbReady_ProcInit1
 .public SceneSetUsbReady_ProcInit2
 .public SceneSetUsbReady_ProcScene
-.public Scrollbar_Disp
-.public Scrollbar_TaskMain
 .public Search_ESSID_EMPTY
 .public Search_SCAN_PRM
 .public SelectChannel
@@ -1207,7 +1202,6 @@
 .public calcColumnIdx
 .public calcIdxColumn
 .public calcParam
-.public calcRect
 .public cbRead
 .public cbReadRom
 .public cbUsb
@@ -1241,11 +1235,8 @@
 .public isEnd
 .public isOver
 .public isPush
-.public isTouch
-.public isTrigger
 .public memcmp
 .public memset
-.public moveBar
 .public ov02_0232FD40
 .public ov02_0234FC58
 .public ov02_0234FC5C
@@ -1511,7 +1502,6 @@
 .public ov02_0235ABA4
 .public ov02_0235ABB0
 .public ov02_0235ABB4
-.public playSound
 .public procBoth
 .public procBoth1
 .public procCancel
@@ -1534,10 +1524,8 @@
 .public scanWait
 .public scrollDown
 .public scrollUp
-.public setBar
 .public soAlloc
 .public soFree
-.public stepBar
 .public strlen
 .public strncpy
 .public taskAc

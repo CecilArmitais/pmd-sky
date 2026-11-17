@@ -1298,16 +1298,7 @@
 .public SceneSetUsbReady_ProcScene
 .public scrollDown
 .public scrollUp
-.public calcRect
 .public DWCi_SBlSet
-.public Scrollbar_Disp
-.public isTouch
-.public isTrigger
-.public moveBar
-.public playSound
-.public setBar
-.public stepBar
-.public Scrollbar_TaskMain
 .public Search_Callback
 .public renewInfo
 .public Search_StartScan
@@ -1579,8 +1570,6 @@
 .public ov02_02352D1A
 .public AC_CONFIG
 .public ov02_02352D60
-.public CELL_BAR
-.public BAR_LENGTH
 .public WPA_BODY
 .public Search_ESSID_EMPTY
 .public Search_SCAN_PRM
@@ -1872,7 +1861,6 @@
 .public ov02_0235AB28
 .public ov02_0235AB2C
 .public ov02_0235AB30
-.public MemSb
 .public MemSearch
 .public MemSet
 .public MemSnd

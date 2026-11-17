@@ -1292,9 +1292,6 @@
 .public scrollDown
 .public scrollUp
 .public DWCi_SBlSet
-.public Search_Callback
-.public renewInfo
-.public Search_StartScan
 .public SelectChannel
 .public SendBroadcast
 .public SendFrame
@@ -1541,9 +1538,6 @@
 .public ov02_02352D1A
 .public AC_CONFIG
 .public ov02_02352D60
-.public WPA_BODY
-.public Search_ESSID_EMPTY
-.public Search_SCAN_PRM
 .public SETTING_NONE
 .public Step_CELL_IDX
 .public PL_CELL
@@ -1809,7 +1803,6 @@
 .public ov02_0235AB28
 .public ov02_0235AB2C
 .public ov02_0235AB30
-.public MemSearch
 .public MemSet
 .public MemSnd
 .public ov02_0235AB50

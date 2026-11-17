@@ -1,7 +1,4 @@
 	.bss
-	.global MemSearch
-MemSearch:
-	.space 0x4
 	.global MemSet
 MemSet:
 	.space 0x4

@@ -538,7 +538,6 @@
 .public MemKb10
 .public MemMov
 .public MemObj
-.public MemSearch
 .public MemSet
 .public MemSnd
 .public MemSsal
@@ -1013,8 +1012,6 @@
 .public SceneSetUsbReady_ProcInit1
 .public SceneSetUsbReady_ProcInit2
 .public SceneSetUsbReady_ProcScene
-.public Search_Callback
-.public Search_StartScan
 .public SelectChannel
 .public Setting_Write
 .public Step_TaskEnd0
@@ -1167,7 +1164,6 @@
 .public pushWinButton
 .public readKey
 .public readTouch
-.public renewInfo
 .public scrollDown
 .public scrollUp
 .public soAlloc

@@ -596,7 +596,6 @@
 .public MemKb10
 .public MemMov
 .public MemObj
-.public MemSearch
 .public MemSet
 .public MemSnd
 .public MemSsal
@@ -1090,10 +1089,6 @@
 .public SceneSetUsbReady1_ProcInit1
 .public SceneSetUsbReady1_ProcInit2
 .public SceneSetUsbReady1_ProcScene
-.public Search_Callback
-.public Search_ESSID_EMPTY
-.public Search_SCAN_PRM
-.public Search_StartScan
 .public SelectChannel
 .public Setting_Write
 .public Step_CELL_IDX
@@ -1138,7 +1133,6 @@
 .public WM_StartParent
 .public WM_StartScanEx
 .public WM_StepDataSharing
-.public WPA_BODY
 .public Y_IPT
 .public _DWCi_MOVEnd
 .public _DWCi_MOVPrepare
@@ -1468,7 +1462,6 @@
 .public pushWinButton
 .public readKey
 .public readTouch
-.public renewInfo
 .public scrollDown
 .public scrollUp
 .public soAlloc

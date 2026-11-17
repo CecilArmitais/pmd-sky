@@ -10,16 +10,6 @@
 .public AossInfo
 .public Aoss_Alloc
 .public BACK_POS
-.public Button_BUTTON_NUM
-.public Button_CELL_BUTTON
-.public Button_C_BUTTON
-.public Button_Disp
-.public Button_POS_TBL
-.public Button_S_BUTTON
-.public Button_TaskEnd
-.public Button_TaskEnd1
-.public Button_TaskMain
-.public Button_TaskStart1
 .public CARD_LockRom
 .public CARD_UnlockRom
 .public CARDi_ReadRom
@@ -600,7 +590,6 @@
 .public Main_ProcEnd
 .public MemAni
 .public MemArchive
-.public MemBtn
 .public MemEffect
 .public MemFont
 .public MemIcon
@@ -1245,7 +1234,6 @@
 .public ov02_0235188C
 .public ov02_02351C8C
 .public ov02_0235208C
-.public ov02_0235249A
 .public ov02_023524F2
 .public ov02_0235253C
 .public ov02_02352564
@@ -1538,10 +1526,8 @@
 .public taskMain1
 .public taskMove
 .public taskPushCount
-.public taskRelease
 .public taskRenew
 .public taskSound
-.public taskStart
 .public taskTransfer
 .public taskV
 .public taskWait

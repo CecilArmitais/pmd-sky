@@ -75,13 +75,6 @@
 .public ATERMi_ApConfigStart
 .public AutoConfigThread
 .public AutoConfigThreadEx
-.public Button_Disp
-.public Button_TaskEnd
-.public Button_TaskEnd1
-.public Button_TaskMain
-.public taskRelease
-.public taskStart
-.public Button_TaskStart1
 .public CARD_LockRom
 .public CARD_UnlockRom
 .public CARDi_ReadRom
@@ -1449,12 +1442,6 @@
 .public ov02_02351C8C
 .public ov02_0235208C
 .public PLT_ANIME
-.public Button_S_BUTTON
-.public Button_C_BUTTON
-.public ov02_0235249A
-.public Button_CELL_BUTTON
-.public Button_POS_TBL
-.public Button_BUTTON_NUM
 .public FONT_FLAG
 .public Common_C_MESSAGE_U
 .public ov02_023524F2
@@ -1818,7 +1805,6 @@
 .public ov02_02359A0C
 .public ov02_0235A204
 .public MemAni
-.public MemBtn
 .public ov02_0235AA0C
 .public ov02_0235AA10
 .public Headline_Buffer

@@ -7,11 +7,6 @@
 .public ATERMi_ApConfigStart
 .public AossInfo
 .public Aoss_Alloc
-.public Button_Disp
-.public Button_TaskEnd
-.public Button_TaskEnd1
-.public Button_TaskMain
-.public Button_TaskStart1
 .public CARD_LockRom
 .public CARD_UnlockRom
 .public CARDi_ReadRom
@@ -535,7 +530,6 @@
 .public Main_ProcEnd
 .public MemAni
 .public MemArchive
-.public MemBtn
 .public MemEffect
 .public MemFont
 .public MemIcon
@@ -1210,10 +1204,8 @@
 .public taskMain1
 .public taskMove
 .public taskPushCount
-.public taskRelease
 .public taskRenew
 .public taskSound
-.public taskStart
 .public taskTransfer
 .public taskV
 .public taskWait

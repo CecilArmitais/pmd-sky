@@ -591,7 +591,6 @@
 .public readTouch
 .public InsertPlayerList
 .public InsertPrioList
-.public intrVBlank
 .public isOver
 .public IsSearchCommand
 .public JudgeConnectableChild
@@ -1758,7 +1757,6 @@
 .public ov02_0235AB8C
 .public MemInput
 .public ov02_0235AB94
-.public ov02_0235ABA4
 .public MemObj
 .public ov02_0235ABB0
 .public ov02_0235ABB4

@@ -1142,7 +1142,6 @@
 .public initAc
 .public initObj
 .public initScrollBar
-.public intrVBlank
 .public isEnd
 .public isOver
 .public memcmp
@@ -1371,7 +1370,6 @@
 .public ov02_0235AB6C
 .public ov02_0235AB8C
 .public ov02_0235AB94
-.public ov02_0235ABA4
 .public ov02_0235ABB0
 .public ov02_0235ABB4
 .public procBoth

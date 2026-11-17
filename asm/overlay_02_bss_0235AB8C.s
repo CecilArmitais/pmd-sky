@@ -8,9 +8,3 @@ MemInput:
 	.global ov02_0235AB94
 ov02_0235AB94:
 	.space 0x10
-	.global ov02_0235ABA4
-ov02_0235ABA4:
-	.space 0x8
-	.global MemObj
-MemObj:
-	.space 0x4

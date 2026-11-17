@@ -1028,7 +1028,7 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/graphics.o (.text)
 	Object lib/NitroDWC/util/src/heap_1.o (.text)
 	Object asm/overlay_02_input.o
-	Object asm/overlay_02_interrupt.o
+	Object lib/NitroDWC/util/src/interrupt.o (.text)
 	Object lib/NitroDWC/util/src/list_1.o (.text)
 	Object asm/overlay_02_obj.o
 	Object lib/NitroDWC/util/src/objVram.o (.text)
@@ -1107,6 +1107,8 @@ Overlay OVY_2
 	Object asm/overlay_02_bss_0235AB84.o
 	Object lib/NitroDWC/util/src/heap_1.o (.bss)
 	Object asm/overlay_02_bss_0235AB8C.o
+	Object lib/NitroDWC/util/src/interrupt.o (.bss)
+	Object asm/overlay_02_bss_0235ABAC.o
 	Object lib/NitroDWC/util/src/objVram.o (.bss)
 	Object asm/overlay_02_bss_0235ABB4.o
 }

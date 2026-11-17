@@ -1159,7 +1159,6 @@
 .public initObj
 .public initScrollBar
 .public inputWinButton
-.public intrVBlank
 .public isEnablePush
 .public isEnd
 .public isOver
@@ -1390,7 +1389,6 @@
 .public ov02_0235AB6C
 .public ov02_0235AB8C
 .public ov02_0235AB94
-.public ov02_0235ABA4
 .public ov02_0235ABB0
 .public ov02_0235ABB4
 .public procBoth

@@ -18,7 +18,6 @@
 .public CLM2FCS_TBL
 .public CN_ICON
 .public CN_SET
-.public C_POS
 .public CellInfo_File
 .public ClearArea1D
 .public ClearAreaLine
@@ -604,7 +603,6 @@
 .public MemSsea
 .public MemSsl
 .public MemSssa
-.public MemStep
 .public MemTask
 .public Move_TaskEnd
 .public NAME
@@ -657,7 +655,6 @@
 .public OS_Terminate
 .public OS_WaitVBlankIntr
 .public PLT_ANIME
-.public PL_CELL
 .public PM_ForceToPowerOff
 .public PM_GetLEDPattern
 .public PM_SetLCDPower
@@ -1092,13 +1089,6 @@
 .public SceneSetUsbReady_ProcScene
 .public SelectChannel
 .public Setting_Write
-.public Step_CELL_IDX
-.public Step_FILE_NAME
-.public Step_TaskEnd0
-.public Step_TaskEnd1
-.public Step_TaskEnd2
-.public Step_TaskEnd3
-.public Step_TaskEnd4
 .public TP_CheckError
 .public TP_GetCalibratedPoint
 .public TP_GetLatestIndexInAuto
@@ -1371,11 +1361,6 @@
 .public ov02_02353D30
 .public ov02_02353D44
 .public ov02_02353D54
-.public ov02_02353D6C
-.public ov02_02353D80
-.public ov02_02353D94
-.public ov02_02353DA8
-.public ov02_02353DBC
 .public ov02_02353DE4
 .public ov02_02353DF8
 .public ov02_02353E0C
@@ -1437,7 +1422,6 @@
 .public ov02_0235AB28
 .public ov02_0235AB2C
 .public ov02_0235AB30
-.public ov02_0235AB50
 .public ov02_0235AB60
 .public ov02_0235AB6C
 .public ov02_0235AB8C
@@ -1470,13 +1454,6 @@
 .public strncpy
 .public taskAc
 .public taskAnime
-.public taskBegin0
-.public taskBegin1
-.public taskBegin2
-.public taskBegin3
-.public taskBegin4
-.public taskBegin5
-.public taskChange
 .public taskFade
 .public taskFramework
 .public taskPushCount

@@ -545,7 +545,6 @@
 .public MemSsea
 .public MemSsl
 .public MemSssa
-.public MemStep
 .public MemTask
 .public Move_TaskEnd
 .public NNS_FndAllocFromExpHeapEx
@@ -1014,11 +1013,6 @@
 .public SceneSetUsbReady_ProcScene
 .public SelectChannel
 .public Setting_Write
-.public Step_TaskEnd0
-.public Step_TaskEnd1
-.public Step_TaskEnd2
-.public Step_TaskEnd3
-.public Step_TaskEnd4
 .public TP_CheckError
 .public TP_GetCalibratedPoint
 .public TP_GetLatestIndexInAuto
@@ -1139,7 +1133,6 @@
 .public ov02_0235AB28
 .public ov02_0235AB2C
 .public ov02_0235AB30
-.public ov02_0235AB50
 .public ov02_0235AB60
 .public ov02_0235AB6C
 .public ov02_0235AB8C
@@ -1172,13 +1165,6 @@
 .public strncpy
 .public taskAc
 .public taskAnime
-.public taskBegin0
-.public taskBegin1
-.public taskBegin2
-.public taskBegin3
-.public taskBegin4
-.public taskBegin5
-.public taskChange
 .public taskFade
 .public taskFramework
 .public taskPushCount

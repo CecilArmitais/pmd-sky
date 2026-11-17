@@ -5,9 +5,3 @@ MemSet:
 	.global MemSnd
 MemSnd:
 	.space 0x4
-	.global ov02_0235AB50
-ov02_0235AB50:
-	.space 0x4
-	.global MemStep
-MemStep:
-	.space 0x4

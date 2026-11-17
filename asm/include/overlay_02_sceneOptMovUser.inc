@@ -611,7 +611,6 @@
 .public MemMov
 .public MemObj
 .public MemSb
-.public MemScr
 .public MemSearch
 .public MemSet
 .public MemSnd
@@ -1109,7 +1108,6 @@
 .public SceneSetUsbReady_ProcInit1
 .public SceneSetUsbReady_ProcInit2
 .public SceneSetUsbReady_ProcScene
-.public Screen_TaskLoad
 .public Scrollbar_Disp
 .public Scrollbar_TaskMain
 .public Search_Callback
@@ -1546,7 +1544,6 @@
 .public taskBegin4
 .public taskBegin5
 .public taskChange
-.public taskCopyPltt
 .public taskFade
 .public taskFirst
 .public taskFramework
@@ -1555,7 +1552,6 @@
 .public taskPushCount
 .public taskRelease
 .public taskRenew
-.public taskSetPltt
 .public taskSound
 .public taskStart
 .public taskTransfer

@@ -1007,7 +1007,7 @@ Overlay OVY_2
 	Object asm/overlay_02_sceneSetUsbComplete.o
 	Object asm/overlay_02_sceneSetUsbReady.o
 	Object asm/overlay_02_sceneSetUsbReady1.o
-	Object asm/overlay_02_screen.o
+	Object lib/NitroDWC/util/src/screen.o (.text)
 	Object asm/overlay_02_scrollBar.o
 	Object asm/overlay_02_search.o
 	Object asm/overlay_02_setting.o
@@ -1067,6 +1067,8 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/rakuraku.o (.bss)
 	Object lib/NitroDWC/util/src/sceneInit.o (.bss)
 	Object asm/overlay_02_bss_0235AA9C.o
+	Object lib/NitroDWC/util/src/screen.o (.bss)
+	Object asm/overlay_02_bss_0235AB40.o
 	Object lib/NitroDWC/util/src/dwc_mov_wh.o (.bss)
 	Object asm/overlay_02_bss_0235AB6C.o
 	Object lib/NitroDWC/util/src/archive.o (.bss)

@@ -1296,9 +1296,6 @@
 .public SceneSetUsbReady_ProcInit1
 .public SceneSetUsbReady_ProcInit2
 .public SceneSetUsbReady_ProcScene
-.public taskCopyPltt
-.public Screen_TaskLoad
-.public taskSetPltt
 .public scrollDown
 .public scrollUp
 .public calcRect
@@ -1875,7 +1872,6 @@
 .public ov02_0235AB28
 .public ov02_0235AB2C
 .public ov02_0235AB30
-.public MemScr
 .public MemSb
 .public MemSearch
 .public MemSet

@@ -32,9 +32,3 @@ AossInfo:
 	.global ov02_0235AA6C
 ov02_0235AA6C:
 	.space 0x20
-	.global MemMsg
-MemMsg:
-	.space 0x4
-	.global MemMov
-MemMov:
-	.space 0x4

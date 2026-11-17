@@ -968,7 +968,7 @@ Overlay OVY_2
 	Object asm/overlay_02_keyboard10.o
 	Object asm/overlay_02_libAoss.o
 	Object asm/overlay_02_main.o
-	Object asm/overlay_02_message.o
+	Object lib/NitroDWC/util/src/message.o (.text)
 	Object asm/overlay_02_move.o
 	Object lib/NitroDWC/util/src/rakuraku.o (.text)
 	Object asm/overlay_02_sceneEnd.o
@@ -1058,6 +1058,8 @@ Overlay OVY_2
 	Object asm/overlay_02_bss_0235853C.o
 	Object lib/NitroDWC/util/src/anime.o (.bss)
 	Object asm/overlay_02_bss_0235AA08.o
+	Object lib/NitroDWC/util/src/message.o (.bss)
+	Object asm/overlay_02_bss_0235AA90.o
 	Object lib/NitroDWC/util/src/rakuraku.o (.bss)
 	Object lib/NitroDWC/util/src/sceneInit.o (.bss)
 	Object asm/overlay_02_bss_0235AA9C.o

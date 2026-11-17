@@ -606,7 +606,6 @@
 .public MemKb
 .public MemKb10
 .public MemMov
-.public MemMsg
 .public MemObj
 .public MemSb
 .public MemScr

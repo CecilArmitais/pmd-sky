@@ -1844,7 +1844,6 @@
 .public ov02_0235AA64
 .public AossInfo
 .public ov02_0235AA6C
-.public MemMsg
 .public MemMov
 .public MsgCmn
 .public ov02_0235AA9C

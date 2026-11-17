@@ -549,7 +549,6 @@
 .public MemStep
 .public MemTask
 .public MemUsb
-.public MemWin
 .public Move_TaskEnd
 .public NNS_FndAllocFromExpHeapEx
 .public NNS_FndCreateExpHeapEx
@@ -1060,12 +1059,6 @@
 .public WM_StartParent
 .public WM_StartScanEx
 .public WM_StepDataSharing
-.public Window_Disp
-.public Window_TaskEnd
-.public Window_TaskEnd1
-.public Window_TaskEnd2
-.public Window_TaskEnd3
-.public Window_TaskMain
 .public _DWCi_MOVEnd
 .public _DWCi_MOVPrepare
 .public _DWCi_MOVSearchChannel
@@ -1096,7 +1089,6 @@
 .public changePage
 .public clearVram
 .public cmpBack
-.public dispCell
 .public dispObj
 .public dispPushClear
 .public drapApObj
@@ -1171,7 +1163,6 @@
 .public procErase1
 .public procNotFound
 .public procNotFound1
-.public pushButton
 .public pushButtonYesNo
 .public pushCaps
 .public pushDnsAuto
@@ -1201,12 +1192,9 @@
 .public taskFade
 .public taskFirst
 .public taskFramework
-.public taskMain1
-.public taskMove
 .public taskPushCount
 .public taskRenew
 .public taskSound
 .public taskTransfer
-.public taskV
 .public taskWait
 .public userProc

@@ -15,7 +15,6 @@
 .public CARDi_ReadRom
 .public CELL_LV
 .public CELL_WEP
-.public CELL_WINDOW
 .public CLM2FCS_TBL
 .public CN_ICON
 .public CN_SET
@@ -609,7 +608,6 @@
 .public MemStep
 .public MemTask
 .public MemUsb
-.public MemWin
 .public Move_TaskEnd
 .public NAME
 .public NNS_FndAllocFromExpHeapEx
@@ -673,7 +671,6 @@
 .public Parent_get_child_data_kind
 .public RTC_Init
 .public R_BUTTON
-.public R_WIN1
 .public SETTING_NONE
 .public SKEY_TOUCH_SND
 .public START_CHR
@@ -1148,21 +1145,6 @@
 .public WM_StartScanEx
 .public WM_StepDataSharing
 .public WPA_BODY
-.public Window_BUTTON_NUM
-.public Window_CELL_BUTTON
-.public Window_C_BUTTON
-.public Window_C_WIN
-.public Window_Disp
-.public Window_IPT_KEY
-.public Window_POS_TBL
-.public Window_S_BUTTON
-.public Window_S_CHAR
-.public Window_S_WIN
-.public Window_TaskEnd
-.public Window_TaskEnd1
-.public Window_TaskEnd2
-.public Window_TaskEnd3
-.public Window_TaskMain
 .public Y_IPT
 .public _DWCi_MOVEnd
 .public _DWCi_MOVPrepare
@@ -1195,7 +1177,6 @@
 .public clearVram
 .public cmpBack
 .public deleteTcb
-.public dispCell
 .public dispObj
 .public dispPushClear
 .public drapApObj
@@ -1282,12 +1263,6 @@
 .public ov02_02352D18
 .public ov02_02352D1A
 .public ov02_02352D60
-.public ov02_02352E54
-.public ov02_02352E71
-.public ov02_02352E9A
-.public ov02_02352EB2
-.public ov02_02352ECA
-.public ov02_02352EE2
 .public ov02_02352F1C
 .public ov02_02352F2E
 .public ov02_02352F3C
@@ -1492,7 +1467,6 @@
 .public procErase1
 .public procNotFound
 .public procNotFound1
-.public pushButton
 .public pushButtonYesNo
 .public pushCaps
 .public pushDnsAuto
@@ -1522,12 +1496,9 @@
 .public taskFade
 .public taskFirst
 .public taskFramework
-.public taskMain1
-.public taskMove
 .public taskPushCount
 .public taskRenew
 .public taskSound
 .public taskTransfer
-.public taskV
 .public taskWait
 .public userProc

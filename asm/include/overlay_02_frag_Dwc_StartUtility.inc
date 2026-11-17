@@ -1,0 +1,17 @@
+#pragma once
+.public DWC_Auth_GetCustomNas
+.public DWC_Auth_SetCustomNas
+.public DWCi_ChangeScene
+.public DWCi_IPTlCheckFold
+.public DWCi_IPTlRead
+.public DWCi_SNDlInit
+.public DWCi_SceneInit
+.public DWCi_SetLedWireless
+.public DWCi_TSKlAct
+.public Main_CheckParam
+.public Main_InitGame
+.public Main_InitGraph
+.public Main_ProcEnd
+.public OS_WaitVBlankIntr
+.public ov02_023534FC
+.public ov02_0235AA6C

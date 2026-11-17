@@ -5,7 +5,6 @@
 .public ATERMi_ApConfigEnd
 .public ATERMi_ApConfigGetResult
 .public ATERMi_ApConfigStart
-.public AossInfo
 .public Aoss_Alloc
 .public CARD_LockRom
 .public CARD_UnlockRom
@@ -1056,8 +1055,6 @@
 .public _ull_mod
 .public acAlloc
 .public acFree
-.public aossAlloc
-.public aossFree
 .public applyForcus
 .public applyForcus1
 .public arrangeAddress
@@ -1101,7 +1098,6 @@
 .public ov02_02352F3C
 .public ov02_02359A0C
 .public ov02_0235AA10
-.public ov02_0235AA64
 .public ov02_0235AA6C
 .public ov02_0235AA9C
 .public ov02_0235AAA4

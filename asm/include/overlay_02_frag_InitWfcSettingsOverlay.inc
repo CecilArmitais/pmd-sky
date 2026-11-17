@@ -5,8 +5,6 @@
 .public AlarmCallback__023308B8
 .public AlarmCallback__02331B84
 .public AllocSeqPlayer
-.public aossAlloc
-.public aossFree
 .public AOSS_Bind
 .public AOSS_Close
 .public AOSS_Disconnect
@@ -1449,7 +1447,6 @@
 .public ov02_02352880
 .public Keyboard10_MOVE_TBL
 .public Keyboard10_KEY_OUT
-.public NAME
 .public ov02_02352908
 .public SceneMenu_R_TOUCH
 .public SceneMenu_R_FOCUS
@@ -1717,8 +1714,6 @@
 .public ov02_0235AA10
 .public MemKb
 .public MemKb10
-.public ov02_0235AA64
-.public AossInfo
 .public ov02_0235AA6C
 .public MemMov
 .public MsgCmn

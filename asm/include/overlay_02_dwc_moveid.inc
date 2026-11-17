@@ -7,7 +7,6 @@
 .public ATERMi_ApConfigEnd
 .public ATERMi_ApConfigGetResult
 .public ATERMi_ApConfigStart
-.public AossInfo
 .public Aoss_Alloc
 .public BACK_POS
 .public CARD_LockRom
@@ -592,7 +591,6 @@
 .public MemSssa
 .public MemTask
 .public Move_TaskEnd
-.public NAME
 .public NNS_FndAllocFromExpHeapEx
 .public NNS_FndCreateExpHeapEx
 .public NNS_FndDestroyExpHeap
@@ -1123,8 +1121,6 @@
 .public _ull_mod
 .public acAlloc
 .public acFree
-.public aossAlloc
-.public aossFree
 .public applyForcus
 .public applyForcus1
 .public arrangeAddress
@@ -1359,7 +1355,6 @@
 .public ov02_02354494
 .public ov02_02359A0C
 .public ov02_0235AA10
-.public ov02_0235AA64
 .public ov02_0235AA6C
 .public ov02_0235AA9C
 .public ov02_0235AAA4

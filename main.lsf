@@ -966,7 +966,8 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/icon.o (.text)
 	Object asm/overlay_02_keyboard.o
 	Object asm/overlay_02_keyboard10.o
-	Object asm/overlay_02_libAoss.o
+	Object lib/NitroDWC/util/src/libAoss.o (.text)
+	Object asm/overlay_02_frag_Dwc_StartUtility.o
 	Object asm/overlay_02_main.o
 	Object lib/NitroDWC/util/src/message.o (.text)
 	Object asm/overlay_02_move.o
@@ -1049,6 +1050,8 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/focus.o (.rodata)
 	Object lib/NitroDWC/util/src/icon.o (.rodata)
 	Object asm/overlay_02_rodata_02352528.o
+	Object lib/NitroDWC/util/src/libAoss.o (.rodata)
+	Object asm/overlay_02_rodata_02352908.o
 	Object lib/NitroDWC/util/src/scrollBar.o (.rodata)
 	Object lib/NitroDWC/util/src/search_1.o (.rodata)
 	Object asm/overlay_02_rodata_02352DC4.o
@@ -1080,6 +1083,8 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/headline.o (.bss)
 	Object lib/NitroDWC/util/src/icon.o (.bss)
 	Object asm/overlay_02_bss_0235AA5C.o
+	Object lib/NitroDWC/util/src/libAoss.o (.bss)
+	Object asm/overlay_02_bss_0235AA6C.o
 	Object lib/NitroDWC/util/src/message.o (.bss)
 	Object asm/overlay_02_bss_0235AA90.o
 	Object lib/NitroDWC/util/src/rakuraku.o (.bss)

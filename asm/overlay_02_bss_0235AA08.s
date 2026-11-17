@@ -38,6 +38,3 @@ MemMsg:
 	.global MemMov
 MemMov:
 	.space 0x4
-	.global Rakuraku_State
-Rakuraku_State:
-	.space 0x4

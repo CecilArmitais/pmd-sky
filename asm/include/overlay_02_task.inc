@@ -618,7 +618,6 @@
 .public Parent_data_receive_progress
 .public Parent_get_child_data_kind
 .public RTC_Init
-.public Rakuraku_State
 .public SceneEnd_EndScene
 .public SceneMenu_Button
 .public SceneMenu_DispPushButton
@@ -1103,7 +1102,6 @@
 .public calcIdxColumn
 .public calcParam
 .public calcRect
-.public cbConfig
 .public cbRead
 .public cbReadRom
 .public cbUsb
@@ -1137,8 +1135,6 @@
 .public isPush
 .public isTouch
 .public isTrigger
-.public memAlloc
-.public memFree
 .public memcmp
 .public memset
 .public moveBar

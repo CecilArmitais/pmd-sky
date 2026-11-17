@@ -674,7 +674,6 @@
 .public RTC_Init
 .public R_BUTTON
 .public R_WIN1
-.public Rakuraku_State
 .public SETTING_NONE
 .public SKEY_TOUCH_SND
 .public START_CHR
@@ -1202,7 +1201,6 @@
 .public calcIdxColumn
 .public calcParam
 .public calcRect
-.public cbConfig
 .public cbRead
 .public cbReadRom
 .public cbUsb
@@ -1238,8 +1236,6 @@
 .public isPush
 .public isTouch
 .public isTrigger
-.public memAlloc
-.public memFree
 .public memcmp
 .public memset
 .public moveBar

@@ -811,9 +811,6 @@
 .public RC4init
 .public RTC_GetTime
 .public RTC_Init
-.public memFree
-.public cbConfig
-.public memAlloc
 .public RecvMessage
 .public rijndaelDecrypt
 .public rijndaelEncrypt
@@ -1849,7 +1846,6 @@
 .public ov02_0235AA6C
 .public MemMsg
 .public MemMov
-.public Rakuraku_State
 .public MsgCmn
 .public ov02_0235AA9C
 .public ov02_0235AAA4

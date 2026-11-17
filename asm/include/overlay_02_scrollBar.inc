@@ -686,7 +686,6 @@
 .public RTC_Init
 .public R_BUTTON
 .public R_WIN1
-.public Rakuraku_State
 .public SETTING_NONE
 .public SKEY_TOUCH_SND
 .public START_CHR
@@ -1211,7 +1210,6 @@
 .public calcColumnIdx
 .public calcIdxColumn
 .public calcParam
-.public cbConfig
 .public cbRead
 .public cbReadRom
 .public cbUsb
@@ -1245,8 +1243,6 @@
 .public isEnd
 .public isOver
 .public isPush
-.public memAlloc
-.public memFree
 .public memcmp
 .public memset
 .public ov02_0232FD40

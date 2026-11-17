@@ -1,0 +1,15 @@
+#pragma once
+.public acAlloc
+.public acFree
+.public DWCi_SETTINGlGetDnsP
+.public DWCi_SETTINGlGetDnsS
+.public DWCi_SETTINGlGetGateway
+.public DWCi_SETTINGlGetIp
+.public DWCi_SETTINGlGetNetMask
+.public DWCi_SETTINGlSetDnsP
+.public DWCi_SETTINGlSetDnsS
+.public DWCi_SETTINGlSetGateway
+.public DWCi_SETTINGlSetIp
+.public DWCi_SETTINGlSetNetMask
+.public DWCi_SETTINGlSetSsid
+.public DWCi_SETTINGlSetWep

@@ -537,7 +537,6 @@
 .public MemArchive
 .public MemBtn
 .public MemEffect
-.public MemFocus
 .public MemFont
 .public MemIcon
 .public MemInput

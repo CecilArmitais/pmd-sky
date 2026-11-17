@@ -433,7 +433,6 @@
 .public FX_DivS32
 .public FX_Init
 .public FX_ModS32
-.public Focus_CELL_IDX
 .public Font_S_CANV
 .public Font_TaskLoad
 .public G2S_GetBG0ScrPtr
@@ -605,7 +604,6 @@
 .public MemArchive
 .public MemBtn
 .public MemEffect
-.public MemFocus
 .public MemFont
 .public MemIcon
 .public MemInput

@@ -1471,7 +1471,6 @@
 .public Common_C_MESSAGE_U
 .public ov02_023524F2
 .public LANG_TBL
-.public Focus_CELL_IDX
 .public CN_ICON
 .public Keyboard_CL_KEY
 .public Keyboard_CL_BTN
@@ -1836,7 +1835,6 @@
 .public MemBtn
 .public ov02_0235AA0C
 .public ov02_0235AA10
-.public MemFocus
 .public Headline_Buffer
 .public MemIcon
 .public MemKb

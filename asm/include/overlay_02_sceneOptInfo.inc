@@ -16,7 +16,6 @@
 .public CELL_LV
 .public CELL_WEP
 .public CLM2FCS_TBL
-.public CN_ICON
 .public CN_SET
 .public CellInfo_File
 .public ClearArea1D
@@ -590,7 +589,6 @@
 .public MemArchive
 .public MemEffect
 .public MemFont
-.public MemIcon
 .public MemInput
 .public MemKb
 .public MemKb10
@@ -1457,7 +1455,6 @@
 .public taskFade
 .public taskFramework
 .public taskPushCount
-.public taskRenew
 .public taskSound
 .public taskTransfer
 .public taskWait

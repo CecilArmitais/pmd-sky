@@ -586,7 +586,6 @@
 .public GetWPAData
 .public Get_WLLA_SSID_PARAM
 .public Headline_TaskLoad
-.public taskRenew
 .public InitAtermApcNetwork
 .public InitCharCanvas
 .public initScrollBar
@@ -1415,7 +1414,6 @@
 .public Common_C_MESSAGE_U
 .public ov02_023524F2
 .public LANG_TBL
-.public CN_ICON
 .public Keyboard_CL_KEY
 .public Keyboard_CL_BTN
 .public Keyboard_CN_BTN
@@ -1743,7 +1741,6 @@
 .public MemAni
 .public ov02_0235AA10
 .public Headline_Buffer
-.public MemIcon
 .public MemKb
 .public MemKb10
 .public ov02_0235AA64

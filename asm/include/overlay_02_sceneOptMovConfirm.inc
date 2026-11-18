@@ -1142,7 +1142,6 @@
 .public cbUsb
 .public cbWrite
 .public changePage
-.public clearVram
 .public cmpBack
 .public deleteTcb
 .public dispObj
@@ -1394,7 +1393,6 @@
 .public ov02_0235AB8C
 .public ov02_0235AB94
 .public ov02_0235ABB0
-.public ov02_0235ABB4
 .public procBoth
 .public procBoth1
 .public procCancel

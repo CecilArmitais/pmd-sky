@@ -1308,7 +1308,6 @@
 .public soAlloc
 .public soFree
 .public StoreNetParam
-.public clearVram
 .public TP_CheckError
 .public TP_GetCalibratedPoint
 .public TP_GetLatestIndexInAuto
@@ -1759,7 +1758,6 @@
 .public ov02_0235AB94
 .public MemObj
 .public ov02_0235ABB0
-.public ov02_0235ABB4
 .public MemTask
 .public strcpy
 .public strlen

@@ -38,7 +38,7 @@ DWCi_MOVlInit: ; 0x02338FA0
 	mov r1, #1
 	bl DWCi_MSGlGet
 	str r0, [sp, #8]
-	bl Dwci_Language__02339674
+	bl kDWCi_Language
 	strb r0, [sp, #0x18]
 	ldr r0, _0233907C ; =MemMov
 	add r1, sp, #0

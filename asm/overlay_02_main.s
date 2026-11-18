@@ -437,8 +437,8 @@ DWCi_EndUtility: ; 0x02338E34
 _02338E44: .word ov02_0235AA6C
 	arm_func_end DWCi_EndUtility
 
-	arm_func_start Dwci_Language__02339674
-Dwci_Language__02339674: ; 0x02338E48
+	arm_func_start kDWCi_Language
+kDWCi_Language: ; 0x02338E48
 	ldr r0, _02338E84 ; =ov02_0235AA6C
 	ldrb r1, [r0]
 	cmp r1, #6
@@ -457,4 +457,4 @@ _02338E78:
 	bx lr
 	.align 2, 0
 _02338E84: .word ov02_0235AA6C
-	arm_func_end Dwci_Language__02339674
+	arm_func_end kDWCi_Language

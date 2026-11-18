@@ -390,7 +390,7 @@
 .public Dwci_IsFold__02343C64
 .public Dwci_IsFold__02346980
 .public DWCi_Language
-.public Dwci_Language__02339674
+.public kDWCi_Language
 .public DWCi_SetParam_
 .public Dwci_SetParam2
 .public FCS2CLM_TBL

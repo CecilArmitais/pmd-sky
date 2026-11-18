@@ -259,7 +259,7 @@
 .public DWCi_KBlSetErase
 .public DWCi_KBlSetInput
 .public DWCi_Language
-.public Dwci_Language__02339674
+.public kDWCi_Language
 .public DWCi_LSTlDelete
 .public DWCi_LSTlErase
 .public DWCi_LSTlForm

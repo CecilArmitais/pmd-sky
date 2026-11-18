@@ -102,5 +102,7 @@ bool  DWCi_Flag(u32 flag);
 //-----------------------------------------------------------------------------
 void  DWCi_EndUtility();
 
+u8  kDWCi_Language();
+
 
 #endif         // MAIN_H

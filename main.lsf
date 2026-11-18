@@ -971,7 +971,7 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/message.o (.text)
 	Object lib/NitroDWC/util/src/move.o (.text)
 	Object lib/NitroDWC/util/src/rakuraku.o (.text)
-	Object asm/overlay_02_sceneEnd.o
+	Object lib/NitroDWC/util/src/sceneEnd.o (.text)
 	Object lib/NitroDWC/util/src/sceneInit.o (.text)
 	Object asm/overlay_02_sceneMenu.o
 	Object asm/overlay_02_sceneOptErase.o

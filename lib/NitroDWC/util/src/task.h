@@ -89,5 +89,7 @@ void  DWCi_TSKlDelete(int kind, TASK task);
 //-----------------------------------------------------------------------------
 void  DWCi_TSKlDeleteEx(int kind, TASK task);
 
+void  DWCi_TSKlOperate(int kind, u8 operate);
+
 
 #endif         // TASK_H

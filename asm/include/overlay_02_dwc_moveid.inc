@@ -644,7 +644,6 @@
 .public SETTING_NONE
 .public SKEY_TOUCH_SND
 .public START_CHR
-.public SceneEnd_EndScene
 .public SceneMenu_Button
 .public SceneMenu_DispPushButton
 .public SceneMenu_Draw

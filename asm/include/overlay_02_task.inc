@@ -597,7 +597,6 @@
 .public Parent_data_receive_progress
 .public Parent_get_child_data_kind
 .public RTC_Init
-.public SceneEnd_EndScene
 .public SceneMenu_Button
 .public SceneMenu_DispPushButton
 .public SceneMenu_Draw

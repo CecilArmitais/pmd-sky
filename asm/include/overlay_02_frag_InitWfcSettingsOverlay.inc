@@ -844,7 +844,6 @@
 .public SOC_Startup
 .public SOC_U32to4U8
 .public ScanAP
-.public SceneEnd_EndScene
 .public SceneMenu_Button
 .public SceneMenu_DispPushButton
 .public SceneMenu_Draw

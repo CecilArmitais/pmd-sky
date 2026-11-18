@@ -655,7 +655,6 @@
 .public SETTING_NONE
 .public SKEY_TOUCH_SND
 .public START_CHR
-.public SceneEnd_EndScene
 .public SceneMenu_R_FOCUS
 .public SceneMenu_R_TOUCH
 .public SceneOptErase1_Button

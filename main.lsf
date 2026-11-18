@@ -980,7 +980,7 @@ Overlay OVY_2
 	Object asm/overlay_02_sceneOptMenu.o
 	Object asm/overlay_02_sceneOptMovComm.o
 	Object asm/overlay_02_sceneOptMovComplete.o
-	Object asm/overlay_02_sceneOptMovConfirm.o
+	Object lib/NitroDWC/util/src/sceneOptMovConfirm.o (.text)
 	Object asm/overlay_02_sceneOptMovConfirm1.o
 	Object asm/overlay_02_sceneOptMovDisconnect.o
 	Object asm/overlay_02_sceneOptMovFailure.o

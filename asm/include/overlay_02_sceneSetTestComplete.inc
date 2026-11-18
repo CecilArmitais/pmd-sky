@@ -751,17 +751,6 @@
 .public SceneOptMovConfirm1_ProcInit1
 .public SceneOptMovConfirm1_ProcInit2
 .public SceneOptMovConfirm1_ProcScene
-.public SceneOptMovConfirm_Button
-.public SceneOptMovConfirm_Draw
-.public SceneOptMovConfirm_EndScene
-.public SceneOptMovConfirm_EndScene1
-.public SceneOptMovConfirm_EndScene2
-.public SceneOptMovConfirm_InitGraphics
-.public SceneOptMovConfirm_Input
-.public SceneOptMovConfirm_ProcInit
-.public SceneOptMovConfirm_ProcInit1
-.public SceneOptMovConfirm_ProcInit2
-.public SceneOptMovConfirm_ProcScene
 .public SceneOptMovDisconnect_Draw
 .public SceneOptMovDisconnect_EndScene
 .public SceneOptMovDisconnect_EndScene1

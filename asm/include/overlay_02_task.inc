@@ -532,7 +532,6 @@
 .public MemInput
 .public MemKb
 .public MemKb10
-.public MemMov
 .public MemObj
 .public MemSet
 .public MemSsal
@@ -541,7 +540,6 @@
 .public MemSsl
 .public MemSssa
 .public MemTask
-.public Move_TaskEnd
 .public NNS_FndAllocFromExpHeapEx
 .public NNS_FndCreateExpHeapEx
 .public NNS_FndDestroyExpHeap
@@ -1153,7 +1151,6 @@
 .public taskAc
 .public taskAnime
 .public taskFade
-.public taskFramework
 .public taskPushCount
 .public taskTransfer
 .public taskWait

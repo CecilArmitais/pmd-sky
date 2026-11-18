@@ -677,8 +677,6 @@
 .public MakeSendSeqID
 .public MemAlloc
 .public MemFree
-.public Move_TaskEnd
-.public taskFramework
 .public NNS_FndAllocFromExpHeapEx
 .public NNS_FndAllocFromFrmHeapEx
 .public NNS_FndAppendListObject
@@ -1543,10 +1541,6 @@
 .public ov02_02353434
 .public ov02_02353498
 .public ov02_023534FC
-.public ov02_0235351C
-.public ov02_02353530
-.public ov02_02353548
-.public MOVDATA
 .public ov02_02353720
 .public ov02_02353738
 .public ov02_02353750
@@ -1708,7 +1702,6 @@
 .public MemKb
 .public MemKb10
 .public ov02_0235AA6C
-.public MemMov
 .public MsgCmn
 .public ov02_0235AA9C
 .public ov02_0235AAA4

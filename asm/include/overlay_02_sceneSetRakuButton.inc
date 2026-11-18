@@ -572,7 +572,6 @@
 .public MIi_CpuCopy16
 .public MIi_CpuCopy32
 .public MIi_CpuCopyFast
-.public MOVDATA
 .public Main_CheckParam
 .public Main_InitGame
 .public Main_InitGraph
@@ -584,7 +583,6 @@
 .public MemInput
 .public MemKb
 .public MemKb10
-.public MemMov
 .public MemObj
 .public MemSet
 .public MemSsal
@@ -593,7 +591,6 @@
 .public MemSsl
 .public MemSssa
 .public MemTask
-.public Move_TaskEnd
 .public NNS_FndAllocFromExpHeapEx
 .public NNS_FndCreateExpHeapEx
 .public NNS_FndDestroyExpHeap
@@ -1243,9 +1240,6 @@
 .public ov02_02353434
 .public ov02_02353498
 .public ov02_023534FC
-.public ov02_0235351C
-.public ov02_02353530
-.public ov02_02353548
 .public ov02_02353720
 .public ov02_02353738
 .public ov02_02353750
@@ -1410,7 +1404,6 @@
 .public taskAc
 .public taskAnime
 .public taskFade
-.public taskFramework
 .public taskPushCount
 .public taskTransfer
 .public taskWait

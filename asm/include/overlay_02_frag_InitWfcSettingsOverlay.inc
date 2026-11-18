@@ -1293,8 +1293,6 @@
 .public TP_SetCalibrateParam
 .public TP_WaitBusy
 .public taskAnime
-.public deleteTcb
-.public formTask
 .public userProc
 .public WCM_Bssid_Any
 .public WCM_CleanupAsync
@@ -1495,7 +1493,6 @@
 .public Font_S_CANV
 .public ov02_02352F2E
 .public DWCi_R_SCR
-.public ov02_02352F3C
 .public ov02_02352F60
 .public ov02_02352F64
 .public ov02_02352F6C
@@ -1723,7 +1720,6 @@
 .public ov02_0235AB94
 .public MemObj
 .public ov02_0235ABB0
-.public MemTask
 .public strcpy
 .public strlen
 .public strncpy

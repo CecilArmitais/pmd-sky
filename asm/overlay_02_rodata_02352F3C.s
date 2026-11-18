@@ -1,4 +1,0 @@
-	.rodata
-	.global ov02_02352F3C
-ov02_02352F3C:
-	.byte 0x80, 0x20, 0x00, 0x00

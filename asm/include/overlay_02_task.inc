@@ -539,7 +539,6 @@
 .public MemSsea
 .public MemSsl
 .public MemSssa
-.public MemTask
 .public NNS_FndAllocFromExpHeapEx
 .public NNS_FndCreateExpHeapEx
 .public NNS_FndDestroyExpHeap
@@ -1068,7 +1067,6 @@
 .public memcmp
 .public memset
 .public ov02_0232FD40
-.public ov02_02352F3C
 .public ov02_02359A0C
 .public ov02_0235AA6C
 .public ov02_0235AA9C

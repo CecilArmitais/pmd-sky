@@ -14,6 +14,7 @@
 // インクルード
 //=============================================================================
 #include  <nitro.h>
+#include  <stdbool.h>
 #include  "interrupt.h"
 #include  "task.h"
 

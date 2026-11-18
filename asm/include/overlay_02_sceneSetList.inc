@@ -590,7 +590,6 @@
 .public MemSsea
 .public MemSsl
 .public MemSssa
-.public MemTask
 .public NNS_FndAllocFromExpHeapEx
 .public NNS_FndCreateExpHeapEx
 .public NNS_FndDestroyExpHeap
@@ -1099,7 +1098,6 @@
 .public cbWrite
 .public changePage
 .public cmpBack
-.public deleteTcb
 .public dispPushClear
 .public drapApObj
 .public drawAp
@@ -1107,7 +1105,6 @@
 .public drawInfo
 .public drawMessage
 .public drawSsid
-.public formTask
 .public getCharName
 .public initAc
 .public initObj
@@ -1178,7 +1175,6 @@
 .public ov02_02352D60
 .public ov02_02352F1C
 .public ov02_02352F2E
-.public ov02_02352F3C
 .public ov02_02352F60
 .public ov02_02352F64
 .public ov02_02352F6C

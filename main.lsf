@@ -960,7 +960,7 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/anime.o (.text)
 	Object lib/NitroDWC/util/src/button.o (.text)
 	Object lib/NitroDWC/util/src/comment.o (.text)
-	Object asm/overlay_02_common.o
+	Object lib/NitroDWC/util/src/common.o (.text)
 	Object lib/NitroDWC/util/src/focus.o (.text)
 	Object lib/NitroDWC/util/src/headline.o (.text)
 	Object lib/NitroDWC/util/src/icon.o (.text)
@@ -1045,7 +1045,7 @@ Overlay OVY_2
 	Object asm/overlay_02_data_02353DE4.o
 	Object lib/NitroDWC/util/src/anime.o (.rodata)
 	Object lib/NitroDWC/util/src/button.o (.rodata)
-	Object asm/overlay_02_rodata_023524C4.o
+	Object lib/NitroDWC/util/src/common.o (.rodata)
 	Object lib/NitroDWC/util/src/focus.o (.rodata)
 	Object lib/NitroDWC/util/src/icon.o (.rodata)
 	Object asm/overlay_02_rodata_02352528.o
@@ -1077,7 +1077,7 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/anime.o (.bss)
 	Object lib/NitroDWC/util/src/button.o (.bss)
 	Object lib/NitroDWC/util/src/comment.o (.bss)
-	Object asm/overlay_02_bss_0235AA10.o
+	Object lib/NitroDWC/util/src/common.o (.bss)
 	Object lib/NitroDWC/util/src/focus.o (.bss)
 	Object lib/NitroDWC/util/src/headline.o (.bss)
 	Object lib/NitroDWC/util/src/icon.o (.bss)

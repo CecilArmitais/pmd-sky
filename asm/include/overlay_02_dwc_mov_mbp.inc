@@ -21,7 +21,6 @@
 .public ClearAreaLine
 .public ClearContinuous
 .public ClearLine
-.public Common_C_MESSAGE_U
 .public DC_FlushRange
 .public DC_InvalidateRange
 .public DWC_AC_Create
@@ -369,7 +368,7 @@
 .public DrawGlyph1D
 .public DrawGlyphLine
 .public Dwc_StartUtility
-.public Dwci_GetParam
+.public DWCi_GetParam_
 .public Dwci_GetParam2
 .public Dwci_IsFold__0233CB70
 .public Dwci_IsFold__023431F4
@@ -381,7 +380,6 @@
 .public Dwci_SetParam2
 .public FCS2CLM_TBL
 .public FONT_FILE
-.public FONT_FLAG
 .public FONT_TBL
 .public FS_ChangeDir
 .public FS_CloseFile
@@ -535,7 +533,6 @@
 .public Keyboard_Touch
 .public Keyboard_TouchRelease
 .public Keyboard_TouchTriger
-.public LANG_TBL
 .public MATH_CalcCRC16
 .public MATHi_CRC16InitTableRev
 .public MB_CommGetChildUser
@@ -1175,7 +1172,6 @@
 .public ov02_0235188C
 .public ov02_02351C8C
 .public ov02_0235208C
-.public ov02_023524F2
 .public ov02_0235253C
 .public ov02_02352564
 .public ov02_02352568
@@ -1353,7 +1349,6 @@
 .public ov02_02354484
 .public ov02_02354494
 .public ov02_02359A0C
-.public ov02_0235AA10
 .public ov02_0235AA6C
 .public ov02_0235AA9C
 .public ov02_0235AAA4

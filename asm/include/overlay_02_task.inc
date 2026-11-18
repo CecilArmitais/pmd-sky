@@ -369,7 +369,7 @@
 .public DrawGlyph1D
 .public DrawGlyphLine
 .public Dwc_StartUtility
-.public Dwci_GetParam
+.public DWCi_GetParam_
 .public Dwci_GetParam2
 .public Dwci_IsFold__0233CB70
 .public Dwci_IsFold__023431F4
@@ -1095,7 +1095,6 @@
 .public ov02_0232FD40
 .public ov02_02352F3C
 .public ov02_02359A0C
-.public ov02_0235AA10
 .public ov02_0235AA6C
 .public ov02_0235AA9C
 .public ov02_0235AAA4

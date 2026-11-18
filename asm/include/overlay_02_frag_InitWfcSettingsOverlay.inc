@@ -213,7 +213,7 @@
 .public DWCi_GXlSetWndPosition
 .public DWCi_GXlVisible
 .public DWCi_GetChildInfo
-.public Dwci_GetParam
+.public DWCi_GetParam_
 .public Dwci_GetParam2
 .public DWCi_HLlEnd
 .public DWCi_HLlInit
@@ -1404,10 +1404,6 @@
 .public ov02_02351C8C
 .public ov02_0235208C
 .public PLT_ANIME
-.public FONT_FLAG
-.public Common_C_MESSAGE_U
-.public ov02_023524F2
-.public LANG_TBL
 .public Keyboard_CL_KEY
 .public Keyboard_CL_BTN
 .public Keyboard_CN_BTN
@@ -1709,7 +1705,6 @@
 .public ov02_02359A0C
 .public ov02_0235A204
 .public MemAni
-.public ov02_0235AA10
 .public MemKb
 .public MemKb10
 .public ov02_0235AA6C

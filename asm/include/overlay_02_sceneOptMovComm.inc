@@ -720,17 +720,6 @@
 .public SceneOptMenu_ProcScene
 .public SceneOptMenu_R_FOCUS
 .public SceneOptMenu_R_TOUCH
-.public SceneOptMovComplete_Button
-.public SceneOptMovComplete_Draw
-.public SceneOptMovComplete_EndScene
-.public SceneOptMovComplete_EndScene1
-.public SceneOptMovComplete_EndScene2
-.public SceneOptMovComplete_InitGraphics
-.public SceneOptMovComplete_Input
-.public SceneOptMovComplete_ProcInit
-.public SceneOptMovComplete_ProcInit1
-.public SceneOptMovComplete_ProcInit2
-.public SceneOptMovComplete_ProcScene
 .public SceneOptMovConfirm1_Button
 .public SceneOptMovConfirm1_Draw
 .public SceneOptMovConfirm1_EndScene

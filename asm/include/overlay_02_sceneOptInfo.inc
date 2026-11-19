@@ -472,7 +472,6 @@
 .public GX_SetGraphicsMode
 .public GX_VBlankIntr
 .public GXx_SetMasterBrightness_
-.public JudgeConnectableChild
 .public KONT_FILE
 .public Keyboard10_BTN_OUT
 .public Keyboard10_CL_BTN
@@ -643,10 +642,6 @@
 .public PM_SetLCDPower
 .public PMi_SendLEDPatternCommand
 .public ParentStateCallback
-.public Parent_InitDataShare
-.public Parent_StepDataShare
-.public Parent_data_receive_progress
-.public Parent_get_child_data_kind
 .public RTC_Init
 .public R_BUTTON
 .public SETTING_NONE
@@ -1085,14 +1080,6 @@
 .public WM_StartScanEx
 .public WM_StepDataSharing
 .public Y_IPT
-.public _DWCi_MOVEnd
-.public _DWCi_MOVPrepare
-.public _DWCi_MOVSearchChannel
-.public _DWCi_MOVStartWaitChild
-.public _DWCi_MOV_EraseFlashData
-.public _DWCi_MOV_MovUserID
-.public _DWCi_MOV_ReadyMovUserID
-.public _DWCi_MOV_WaitandDownloadandBoot_Child
 .public _ll_udiv
 .public _ull_mod
 .public acAlloc
@@ -1348,7 +1335,6 @@
 .public ov02_0235AB2C
 .public ov02_0235AB30
 .public ov02_0235AB60
-.public ov02_0235AB6C
 .public ov02_0235AB8C
 .public ov02_0235AB94
 .public ov02_0235ABB0

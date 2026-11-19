@@ -1017,7 +1017,7 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/window.o (.text)
 	Object asm/overlay_02_dwc_mov_mbp.o
 	Object lib/NitroDWC/util/src/dwc_mov_wh.o (.text)
-	Object asm/overlay_02_dwc_moveid.o
+	Object lib/NitroDWC/util/src/dwc_moveid.o (.text)
 	Object lib/NitroDWC/util/src/archive.o (.text)
 	Object lib/NitroDWC/util/src/cell.o (.text)
 	Object lib/NitroDWC/util/src/cellInfo.o (.text)
@@ -1101,7 +1101,7 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/window.o (.bss)
 	Object asm/overlay_02_bss_0235AB60.o
 	Object lib/NitroDWC/util/src/dwc_mov_wh.o (.bss)
-	Object asm/overlay_02_bss_0235AB6C.o
+	Object lib/NitroDWC/util/src/dwc_moveid.o (.bss)
 	Object lib/NitroDWC/util/src/archive.o (.bss)
 	Object lib/NitroDWC/util/src/cell.o (.bss)
 	Object lib/NitroDWC/util/src/cellInfo.o (.bss)

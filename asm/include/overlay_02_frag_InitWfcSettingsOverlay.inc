@@ -266,17 +266,12 @@
 .public DWCi_LSTlInsert
 .public DWCi_LSTlPushBack
 .public DWCi_LSTlPushFront
-.public _DWCi_MOVEnd
 .public DWCi_MOVFinalize
 .public DWCi_MOVFramework
 .public DWCi_MOVGetStatus
 .public DWCi_MOVInit
-.public _DWCi_MOVPrepare
-.public _DWCi_MOVSearchChannel
 .public DWCi_MOVStartAdmitChild
 .public DWCi_MOVStartDownloadandBootChild
-.public _DWCi_MOVStartWaitChild
-.public _DWCi_MOV_EraseFlashData
 .public DWCi_MOV_MBP_AcceptChild
 .public DWCi_MOV_MBP_Cancel
 .public DWCi_MOV_MBP_ChangeState
@@ -294,8 +289,6 @@
 .public DWCi_MOV_MBP_StartDownload
 .public DWCi_MOV_MBP_StartDownloadAll
 .public DWCi_MOV_MBP_StartRebootAll
-.public _DWCi_MOV_MovUserID
-.public _DWCi_MOV_ReadyMovUserID
 .public DWCi_MOV_WH_ChangeSysState
 .public DWCi_MOV_WH_End
 .public DWCi_MOV_WH_Finalize
@@ -337,7 +330,6 @@
 .public DWCi_MOV_WH_StateOutStartParent
 .public DWCi_MOV_WH_StateOutStartParentMP
 .public DWCi_MOV_WH_StepDS
-.public _DWCi_MOV_WaitandDownloadandBoot_Child
 .public DWCi_MOVlAdmitChild
 .public DWCi_MOVlChangeCallback
 .public DWCi_MOVlEnd
@@ -593,7 +585,6 @@
 .public InsertPrioList
 .public isOver
 .public IsSearchCommand
-.public JudgeConnectableChild
 .public Keyboard10_ChangeColor
 .public Keyboard10_Disp
 .public Keyboard10_DispFocus
@@ -784,10 +775,6 @@
 .public PacketDataSet
 .public ParentStateCallback
 .public MBPi_CheckAllReboot
-.public Parent_data_receive_progress
-.public Parent_get_child_data_kind
-.public Parent_InitDataShare
-.public Parent_StepDataShare
 .public PlayerHeapDisposeCallback
 .public pushWinButton
 .public PutHex
@@ -1709,7 +1696,6 @@
 .public ov02_0235AB30
 .public MemSet
 .public ov02_0235AB60
-.public ov02_0235AB6C
 .public MemArchive
 .public MemEffect
 .public MemFont

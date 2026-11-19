@@ -144,7 +144,6 @@
 .public DWCi_InputCoord
 .public DWCi_InputRect
 .public DWCi_IsFold__0233CF68
-.public DWCi_IsFold__0234360C
 .public DWCi_KB10lEnd
 .public DWCi_KB10lGet
 .public DWCi_KB10lInit
@@ -804,20 +803,6 @@
 .public SceneSetList_TaskDown
 .public SceneSetList_TaskUp
 .public SceneSetList_TaskVBlank
-.public SceneSetRakuButton1_Button
-.public SceneSetRakuButton1_CheckRaku
-.public SceneSetRakuButton1_Draw
-.public SceneSetRakuButton1_EndScene
-.public SceneSetRakuButton1_EndScene1
-.public SceneSetRakuButton1_EndScene2
-.public SceneSetRakuButton1_InitGraphics
-.public SceneSetRakuButton1_Input
-.public SceneSetRakuButton1_ProcError
-.public SceneSetRakuButton1_ProcError1
-.public SceneSetRakuButton1_ProcInit
-.public SceneSetRakuButton1_ProcInit1
-.public SceneSetRakuButton1_ProcInit2
-.public SceneSetRakuButton1_ProcScene
 .public SceneSetRakuReady_Button
 .public SceneSetRakuReady_CheckRaku
 .public SceneSetRakuReady_Draw
@@ -1115,7 +1100,6 @@
 .public ov02_02353A80
 .public ov02_02353A98
 .public ov02_02353AB0
-.public ov02_02353AD8
 .public ov02_02353B00
 .public ov02_02353B18
 .public ov02_02353B30
@@ -1180,7 +1164,6 @@
 .public ov02_0235AAD8
 .public ov02_0235AAE8
 .public ov02_0235AAEC
-.public ov02_0235AAFC
 .public ov02_0235AB04
 .public ov02_0235AB08
 .public ov02_0235AB0C

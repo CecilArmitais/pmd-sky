@@ -951,14 +951,6 @@
 .public SceneSetAossButton_ProcScene
 .public SceneSetAossButton_ProcWait
 .public SceneSetAossButton_TaskVBlank
-.public SceneSetAossComplete_Draw
-.public SceneSetAossComplete_EndScene
-.public SceneSetAossComplete_EndScene1
-.public SceneSetAossComplete_InitGraphics
-.public SceneSetAossComplete_ProcInit
-.public SceneSetAossComplete_ProcInit1
-.public SceneSetAossComplete_ProcScene
-.public SceneSetAossComplete_Wait
 .public SceneSetApList_Button
 .public SceneSetApList_DispFocus
 .public SceneSetApList_DispPushButton
@@ -1500,7 +1492,6 @@
 .public ov02_02353890
 .public ov02_023538A8
 .public ov02_023538C0
-.public ov02_023538D4
 .public ov02_023538E8
 .public ov02_02353900
 .public ov02_02353914
@@ -1651,7 +1642,6 @@
 .public ov02_0235AAC4
 .public ov02_0235AAC8
 .public ov02_0235AACC
-.public ov02_0235AAD4
 .public ov02_0235AAD8
 .public MemSsal
 .public MemSse

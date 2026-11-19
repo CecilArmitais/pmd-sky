@@ -987,7 +987,7 @@ Overlay OVY_2
 	Object asm/overlay_02_sceneOptMovUser.o
 	Object asm/overlay_02_sceneOptMovWait.o
 	Object asm/overlay_02_sceneSetAossButton.o
-	Object asm/overlay_02_sceneSetAossComplete.o
+	Object lib/NitroDWC/util/src/sceneSetAossComplete.o (.text)
 	Object asm/overlay_02_sceneSetApList.o
 	Object asm/overlay_02_sceneSetEdit32.o
 	Object asm/overlay_02_sceneSetEditAddress.o
@@ -1046,6 +1046,8 @@ Overlay OVY_2
 	Object asm/overlay_02_data_0235378C.o
 	Object lib/NitroDWC/util/src/sceneOptMovDisconnect.o (.data)
 	Object asm/overlay_02_data_02353854.o
+	Object lib/NitroDWC/util/src/sceneSetAossComplete.o (.data)
+	Object asm/overlay_02_data_023538E8.o
 	Object lib/NitroDWC/util/src/sound.o (.data)
 	Object lib/NitroDWC/util/src/step.o (.data)
 	Object asm/overlay_02_data_02353DE4.o
@@ -1097,6 +1099,8 @@ Overlay OVY_2
 	Object asm/overlay_02_bss_0235AA9C.o
 	Object lib/NitroDWC/util/src/sceneOptMovDisconnect.o (.bss)
 	Object asm/overlay_02_bss_0235AAC0.o
+	Object lib/NitroDWC/util/src/sceneSetAossComplete.o (.bss)
+	Object asm/overlay_02_bss_0235AAD8.o
 	Object lib/NitroDWC/util/src/screen.o (.bss)
 	Object lib/NitroDWC/util/src/scrollBar.o (.bss)
 	Object lib/NitroDWC/util/src/search_1.o (.bss)

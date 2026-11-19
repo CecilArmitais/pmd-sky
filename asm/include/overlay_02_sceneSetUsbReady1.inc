@@ -720,14 +720,6 @@
 .public SceneOptMovConfirm1_ProcInit1
 .public SceneOptMovConfirm1_ProcInit2
 .public SceneOptMovConfirm1_ProcScene
-.public SceneOptMovDisconnect_Draw
-.public SceneOptMovDisconnect_EndScene
-.public SceneOptMovDisconnect_EndScene1
-.public SceneOptMovDisconnect_InitGraphics
-.public SceneOptMovDisconnect_ProcInit
-.public SceneOptMovDisconnect_ProcInit1
-.public SceneOptMovDisconnect_ProcScene
-.public SceneOptMovDisconnect_Wait
 .public SceneOptMovFailure_Button
 .public SceneOptMovFailure_Draw
 .public SceneOptMovFailure_EndScene
@@ -1202,7 +1194,6 @@
 .public ov02_02353800
 .public ov02_02353818
 .public ov02_0235382C
-.public ov02_02353840
 .public ov02_02353854
 .public ov02_02353868
 .public ov02_0235387C
@@ -1301,7 +1292,6 @@
 .public ov02_0235AAA8
 .public ov02_0235AAB4
 .public ov02_0235AAB8
-.public ov02_0235AABC
 .public ov02_0235AAC0
 .public ov02_0235AAC4
 .public ov02_0235AAC8

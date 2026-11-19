@@ -662,17 +662,6 @@
 .public SceneMenu_ProcScene
 .public SceneMenu_R_FOCUS
 .public SceneMenu_R_TOUCH
-.public SceneOptErase_Button
-.public SceneOptErase_Draw
-.public SceneOptErase_EndScene
-.public SceneOptErase_EndScene1
-.public SceneOptErase_EndScene2
-.public SceneOptErase_InitGraphics
-.public SceneOptErase_Input
-.public SceneOptErase_ProcInit
-.public SceneOptErase_ProcInit1
-.public SceneOptErase_ProcInit2
-.public SceneOptErase_ProcScene
 .public SceneOptInfo_Button
 .public SceneOptInfo_Draw
 .public SceneOptInfo_EndScene
@@ -1115,7 +1104,6 @@
 .public ov02_02353720
 .public ov02_02353738
 .public ov02_02353750
-.public ov02_02353764
 .public ov02_0235378C
 .public ov02_023537A0
 .public ov02_023537C0
@@ -1210,7 +1198,6 @@
 .public ov02_02359A0C
 .public ov02_0235AA6C
 .public ov02_0235AA9C
-.public ov02_0235AAA4
 .public ov02_0235AAA8
 .public ov02_0235AAC8
 .public ov02_0235AACC
@@ -1233,8 +1220,6 @@
 .public procBoth
 .public procBoth1
 .public procCancel
-.public procConfirm
-.public procConfirm1
 .public procErase
 .public procErase1
 .public procNotFound

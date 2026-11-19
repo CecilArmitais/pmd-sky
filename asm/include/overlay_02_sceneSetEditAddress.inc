@@ -384,7 +384,6 @@
 .public Dwc_StartUtility
 .public DWCi_GetParam_
 .public DWCi_GetParam2_
-.public Dwci_IsFold__02343C64
 .public DWCi_Language
 .public kDWCi_Language
 .public DWCi_SetParam_
@@ -777,20 +776,6 @@
 .public SceneSetList_TaskDown
 .public SceneSetList_TaskUp
 .public SceneSetList_TaskVBlank
-.public SceneSetRakuReady_Button
-.public SceneSetRakuReady_CheckRaku
-.public SceneSetRakuReady_Draw
-.public SceneSetRakuReady_EndScene
-.public SceneSetRakuReady_EndScene1
-.public SceneSetRakuReady_EndScene2
-.public SceneSetRakuReady_InitGraphics
-.public SceneSetRakuReady_Input
-.public SceneSetRakuReady_ProcError
-.public SceneSetRakuReady_ProcError1
-.public SceneSetRakuReady_ProcInit
-.public SceneSetRakuReady_ProcInit1
-.public SceneSetRakuReady_ProcInit2
-.public SceneSetRakuReady_ProcScene
 .public SceneSetSearch_Button
 .public SceneSetSearch_Draw
 .public SceneSetSearch_EndScene
@@ -1046,9 +1031,6 @@
 .public ov02_02353A44
 .public ov02_02353A58
 .public ov02_02353A70
-.public ov02_02353B00
-.public ov02_02353B18
-.public ov02_02353B30
 .public ov02_02353B44
 .public ov02_02353B5C
 .public ov02_02353B74
@@ -1104,7 +1086,6 @@
 .public ov02_0235AAD8
 .public ov02_0235AAE8
 .public ov02_0235AAEC
-.public ov02_0235AB04
 .public ov02_0235AB08
 .public ov02_0235AB0C
 .public ov02_0235AB14

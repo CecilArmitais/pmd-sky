@@ -31,7 +31,6 @@
 .public DWC_BACKUPlCheckAddress
 .public DWC_BACKUPlCheckIp
 .public DWC_BM_Init
-.public Dwci_IsFold__023431F4
 .public MsgCmn
 .public DWCi_AC_InsertApInfo
 .public DWCi_ANIMElEnd
@@ -812,20 +811,6 @@
 .public SceneSetRakuButton1_ProcInit1
 .public SceneSetRakuButton1_ProcInit2
 .public SceneSetRakuButton1_ProcScene
-.public SceneSetRakuButton_Button
-.public SceneSetRakuButton_CheckRaku
-.public SceneSetRakuButton_Draw
-.public SceneSetRakuButton_EndScene
-.public SceneSetRakuButton_EndScene1
-.public SceneSetRakuButton_EndScene2
-.public SceneSetRakuButton_InitGraphics
-.public SceneSetRakuButton_Input
-.public SceneSetRakuButton_ProcError
-.public SceneSetRakuButton_ProcError1
-.public SceneSetRakuButton_ProcInit
-.public SceneSetRakuButton_ProcInit1
-.public SceneSetRakuButton_ProcInit2
-.public SceneSetRakuButton_ProcScene
 .public SceneSetRakuReady_Button
 .public SceneSetRakuReady_CheckRaku
 .public SceneSetRakuReady_Draw
@@ -1123,7 +1108,6 @@
 .public ov02_02353A80
 .public ov02_02353A98
 .public ov02_02353AB0
-.public ov02_02353AC4
 .public ov02_02353AD8
 .public ov02_02353B00
 .public ov02_02353B18
@@ -1189,7 +1173,6 @@
 .public ov02_0235AAD8
 .public ov02_0235AAE8
 .public ov02_0235AAEC
-.public ov02_0235AAF8
 .public ov02_0235AAFC
 .public ov02_0235AB04
 .public ov02_0235AB08

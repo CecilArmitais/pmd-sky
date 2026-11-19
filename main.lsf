@@ -994,7 +994,7 @@ Overlay OVY_2
 	Object asm/overlay_02_sceneSetError.o
 	Object asm/overlay_02_sceneSetList.o
 	Object asm/overlay_02_sceneSetListSave.o
-	Object asm/overlay_02_sceneSetRakuButton.o
+	Object lib/NitroDWC/util/src/sceneSetRakuButton.o (.text)
 	Object asm/overlay_02_sceneSetRakuButton1.o
 	Object lib/NitroDWC/util/src/sceneSetRakuComplete.o (.text)
 	Object asm/overlay_02_sceneSetRakuReady.o
@@ -1054,6 +1054,8 @@ Overlay OVY_2
 	Object asm/overlay_02_data_02353890.o
 	Object lib/NitroDWC/util/src/sceneSetAossComplete.o (.data)
 	Object asm/overlay_02_data_023538E8.o
+	Object lib/NitroDWC/util/src/sceneSetRakuButton.o (.data)
+	Object asm/overlay_02_data_02353AD8.o
 	Object lib/NitroDWC/util/src/sceneSetRakuComplete.o (.data)
 	Object asm/overlay_02_data_02353B00.o
 	Object lib/NitroDWC/util/src/sceneSetTestComplete.o (.data)
@@ -1120,6 +1122,8 @@ Overlay OVY_2
 	Object asm/overlay_02_bss_0235AACC.o
 	Object lib/NitroDWC/util/src/sceneSetAossComplete.o (.bss)
 	Object asm/overlay_02_bss_0235AAD8.o
+	Object lib/NitroDWC/util/src/sceneSetRakuButton.o (.bss)
+	Object asm/overlay_02_bss_0235AAFC.o
 	Object lib/NitroDWC/util/src/sceneSetRakuComplete.o (.bss)
 	Object asm/overlay_02_bss_0235AB04.o
 	Object lib/NitroDWC/util/src/sceneSetTestComplete.o (.bss)

@@ -20,9 +20,3 @@ ov02_0235AAEC:
 	.global MemSsl
 MemSsl:
 	.space 0x4
-	.global ov02_0235AAF8
-ov02_0235AAF8:
-	.space 0x4
-	.global ov02_0235AAFC
-ov02_0235AAFC:
-	.space 0x4

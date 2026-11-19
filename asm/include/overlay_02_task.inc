@@ -637,17 +637,6 @@
 .public SceneOptMenu_ProcInit1
 .public SceneOptMenu_ProcInit2
 .public SceneOptMenu_ProcScene
-.public SceneOptMovConfirm1_Button
-.public SceneOptMovConfirm1_Draw
-.public SceneOptMovConfirm1_EndScene
-.public SceneOptMovConfirm1_EndScene1
-.public SceneOptMovConfirm1_EndScene2
-.public SceneOptMovConfirm1_InitGraphics
-.public SceneOptMovConfirm1_Input
-.public SceneOptMovConfirm1_ProcInit
-.public SceneOptMovConfirm1_ProcInit1
-.public SceneOptMovConfirm1_ProcInit2
-.public SceneOptMovConfirm1_ProcScene
 .public SceneOptMovUser_CbMov
 .public SceneOptMovUser_Draw
 .public SceneOptMovUser_EndScene
@@ -986,7 +975,6 @@
 .public ov02_0235AA9C
 .public ov02_0235AAA4
 .public ov02_0235AAA8
-.public ov02_0235AAB8
 .public ov02_0235AAC4
 .public ov02_0235AAC8
 .public ov02_0235AACC

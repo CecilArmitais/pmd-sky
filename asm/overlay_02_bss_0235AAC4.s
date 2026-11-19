@@ -1,7 +1,4 @@
 	.bss
-	.global ov02_0235AAC0
-ov02_0235AAC0:
-	.space 0x4
 	.global ov02_0235AAC4
 ov02_0235AAC4:
 	.space 0x4

@@ -644,17 +644,6 @@
 .public START_CHR
 .public SceneMenu_R_FOCUS
 .public SceneMenu_R_TOUCH
-.public SceneOptInfo_Button
-.public SceneOptInfo_Draw
-.public SceneOptInfo_EndScene
-.public SceneOptInfo_EndScene1
-.public SceneOptInfo_EndScene2
-.public SceneOptInfo_InitGraphics
-.public SceneOptInfo_Input
-.public SceneOptInfo_ProcInit
-.public SceneOptInfo_ProcInit1
-.public SceneOptInfo_ProcInit2
-.public SceneOptInfo_ProcScene
 .public SceneOptMenu_Button
 .public SceneOptMenu_DispPush
 .public SceneOptMenu_Draw
@@ -896,7 +885,6 @@
 .public drawApInfo
 .public drawColumnChar
 .public drawColumnObj
-.public drawInfo
 .public drawMessage
 .public drawSsid
 .public drawString
@@ -995,10 +983,6 @@
 .public ov02_02353720
 .public ov02_02353738
 .public ov02_02353750
-.public ov02_0235378C
-.public ov02_023537A0
-.public ov02_023537C0
-.public ov02_023537D4
 .public ov02_023537E8
 .public ov02_02353800
 .public ov02_02353890

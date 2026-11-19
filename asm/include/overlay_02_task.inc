@@ -597,17 +597,6 @@
 .public SceneMenu_ProcInit1
 .public SceneMenu_ProcInit2
 .public SceneMenu_ProcScene
-.public SceneOptInfo_Button
-.public SceneOptInfo_Draw
-.public SceneOptInfo_EndScene
-.public SceneOptInfo_EndScene1
-.public SceneOptInfo_EndScene2
-.public SceneOptInfo_InitGraphics
-.public SceneOptInfo_Input
-.public SceneOptInfo_ProcInit
-.public SceneOptInfo_ProcInit1
-.public SceneOptInfo_ProcInit2
-.public SceneOptInfo_ProcScene
 .public SceneOptMenu_Button
 .public SceneOptMenu_DispPush
 .public SceneOptMenu_Draw
@@ -828,7 +817,6 @@
 .public drawApInfo
 .public drawColumnChar
 .public drawColumnObj
-.public drawInfo
 .public drawMessage
 .public drawSsid
 .public drawString

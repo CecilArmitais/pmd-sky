@@ -704,14 +704,6 @@
 .public SceneSetError_ProcInit1
 .public SceneSetError_ProcInit2
 .public SceneSetError_ProcScene
-.public SceneSetListSave_Draw
-.public SceneSetListSave_EndScene
-.public SceneSetListSave_EndScene1
-.public SceneSetListSave_InitGraphics
-.public SceneSetListSave_Input
-.public SceneSetListSave_ProcInit
-.public SceneSetListSave_ProcInit1
-.public SceneSetListSave_ProcScene
 .public SceneSetList_DispFocus
 .public SceneSetList_DispPushButton
 .public SceneSetList_Draw

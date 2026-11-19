@@ -771,14 +771,6 @@
 .public SceneSetError_ProcInit1
 .public SceneSetError_ProcInit2
 .public SceneSetError_ProcScene
-.public SceneSetListSave_Draw
-.public SceneSetListSave_EndScene
-.public SceneSetListSave_EndScene1
-.public SceneSetListSave_InitGraphics
-.public SceneSetListSave_Input
-.public SceneSetListSave_ProcInit
-.public SceneSetListSave_ProcInit1
-.public SceneSetListSave_ProcScene
 .public SceneSetList_CELL_IDX
 .public SceneSetList_MSG_IDX
 .public SceneSetList_PALETTE_NUM
@@ -1064,9 +1056,6 @@
 .public ov02_02353A44
 .public ov02_02353A58
 .public ov02_02353A70
-.public ov02_02353A80
-.public ov02_02353A98
-.public ov02_02353AB0
 .public ov02_02353B00
 .public ov02_02353B18
 .public ov02_02353B30

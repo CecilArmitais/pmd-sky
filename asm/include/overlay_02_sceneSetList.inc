@@ -773,19 +773,6 @@
 .public SceneSetList_MSG_IDX
 .public SceneSetList_PALETTE_NUM
 .public SceneSetList_R_FOCUS
-.public SceneSetSearch_Button
-.public SceneSetSearch_Draw
-.public SceneSetSearch_EndScene
-.public SceneSetSearch_EndScene1
-.public SceneSetSearch_EndScene2
-.public SceneSetSearch_InitGraphics
-.public SceneSetSearch_Input
-.public SceneSetSearch_ProcError
-.public SceneSetSearch_ProcError1
-.public SceneSetSearch_ProcInit
-.public SceneSetSearch_ProcInit1
-.public SceneSetSearch_ProcInit2
-.public SceneSetSearch_ProcScene
 .public SceneSetSelectAp_Button
 .public SceneSetSelectAp_C_CELL
 .public SceneSetSelectAp_DispFocus
@@ -900,7 +887,6 @@
 .public initAc
 .public initObj
 .public initScrollBar
-.public isEnd
 .public isOver
 .public memcmp
 .public memset
@@ -1017,9 +1003,6 @@
 .public ov02_02353A44
 .public ov02_02353A58
 .public ov02_02353A70
-.public ov02_02353B44
-.public ov02_02353B5C
-.public ov02_02353B74
 .public ov02_02353B88
 .public ov02_02353B9C
 .public ov02_02353BB4
@@ -1072,7 +1055,6 @@
 .public ov02_0235AAD8
 .public ov02_0235AAE8
 .public ov02_0235AAEC
-.public ov02_0235AB08
 .public ov02_0235AB0C
 .public ov02_0235AB14
 .public ov02_0235AB1C

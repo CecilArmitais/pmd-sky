@@ -722,19 +722,6 @@
 .public SceneSetList_TaskDown
 .public SceneSetList_TaskUp
 .public SceneSetList_TaskVBlank
-.public SceneSetSearch_Button
-.public SceneSetSearch_Draw
-.public SceneSetSearch_EndScene
-.public SceneSetSearch_EndScene1
-.public SceneSetSearch_EndScene2
-.public SceneSetSearch_InitGraphics
-.public SceneSetSearch_Input
-.public SceneSetSearch_ProcError
-.public SceneSetSearch_ProcError1
-.public SceneSetSearch_ProcInit
-.public SceneSetSearch_ProcInit1
-.public SceneSetSearch_ProcInit2
-.public SceneSetSearch_ProcScene
 .public SceneSetSelectAp_Button
 .public SceneSetSelectAp_DispFocus
 .public SceneSetSelectAp_DispPush
@@ -852,7 +839,6 @@
 .public initScrollBar
 .public inputWinButton
 .public isEnablePush
-.public isEnd
 .public isOver
 .public isPush
 .public memcmp
@@ -866,7 +852,6 @@
 .public ov02_0235AAD8
 .public ov02_0235AAE8
 .public ov02_0235AAEC
-.public ov02_0235AB08
 .public ov02_0235AB0C
 .public ov02_0235AB14
 .public ov02_0235AB1C

@@ -1711,7 +1711,6 @@
 .public ov02_0235AB60
 .public ov02_0235AB6C
 .public MemArchive
-.public CellInfo_File
 .public MemEffect
 .public MemFont
 .public ov02_0235AB8C

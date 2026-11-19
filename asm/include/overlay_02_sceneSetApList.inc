@@ -16,7 +16,6 @@
 .public CELL_WEP
 .public CLM2FCS_TBL
 .public CN_SET
-.public CellInfo_File
 .public ClearArea1D
 .public ClearAreaLine
 .public ClearContinuous

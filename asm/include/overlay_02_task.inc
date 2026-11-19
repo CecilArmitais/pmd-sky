@@ -9,7 +9,6 @@
 .public CARD_LockRom
 .public CARD_UnlockRom
 .public CARDi_ReadRom
-.public CellInfo_File
 .public ClearArea1D
 .public ClearAreaLine
 .public ClearContinuous

@@ -385,7 +385,6 @@
 .public Dwc_StartUtility
 .public DWCi_GetParam_
 .public DWCi_GetParam2_
-.public Dwci_IsFold__0233CB70
 .public Dwci_IsFold__023431F4
 .public Dwci_IsFold__02343C64
 .public Dwci_IsFold__02346980
@@ -676,18 +675,6 @@
 .public SceneOptMenu_PALETTE_NUM
 .public SceneOptMenu_R_FOCUS
 .public SceneOptMenu_R_TOUCH
-.public SceneOptMovWait_Button
-.public SceneOptMovWait_CbMov
-.public SceneOptMovWait_Draw
-.public SceneOptMovWait_EndScene
-.public SceneOptMovWait_EndScene1
-.public SceneOptMovWait_EndScene2
-.public SceneOptMovWait_InitGraphics
-.public SceneOptMovWait_Input
-.public SceneOptMovWait_ProcInit
-.public SceneOptMovWait_ProcInit1
-.public SceneOptMovWait_ProcInit2
-.public SceneOptMovWait_ProcScene
 .public SceneSetAossButton_Button
 .public SceneSetAossButton_Draw
 .public SceneSetAossButton_EndScene
@@ -1105,7 +1092,6 @@
 .public ov02_023537D4
 .public ov02_023537E8
 .public ov02_02353800
-.public ov02_0235387C
 .public ov02_02353890
 .public ov02_023538A8
 .public ov02_023538C0
@@ -1194,7 +1180,6 @@
 .public ov02_0235AA6C
 .public ov02_0235AA9C
 .public ov02_0235AAA8
-.public ov02_0235AAC8
 .public ov02_0235AACC
 .public ov02_0235AAD8
 .public ov02_0235AAE8

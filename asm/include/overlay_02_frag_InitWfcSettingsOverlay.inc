@@ -773,7 +773,6 @@
 .public OS_UnlockMutex
 .public OS_WaitVBlankIntr
 .public OS_WakeupThreadDirect
-.public taskTransfer
 .public PM_AppendPostSleepCallback
 .public PM_DeletePostSleepCallback
 .public PM_DeletePreSleepCallback
@@ -1718,7 +1717,6 @@
 .public ov02_0235AB8C
 .public MemInput
 .public ov02_0235AB94
-.public MemObj
 .public ov02_0235ABB0
 .public strcpy
 .public strlen

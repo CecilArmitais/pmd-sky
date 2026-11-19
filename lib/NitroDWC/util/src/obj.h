@@ -63,7 +63,7 @@ OBJ  DWCi_OBJlForm(int lcd, const OBJATTR* attr);
 //        attr  - OBJ アトリビュート
 // 返値 :
 //-----------------------------------------------------------------------------
-OBJ  DWCi_OBJlFormGx(int lcd, const GXOamAttr* attr);
+OBJ  DWCi_OBJlFormGx(int lcd);
 
 //-----------------------------------------------------------------------------
 // 機能 : OBJ 削除

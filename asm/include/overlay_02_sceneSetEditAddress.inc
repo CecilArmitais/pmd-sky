@@ -584,7 +584,6 @@
 .public MemInput
 .public MemKb
 .public MemKb10
-.public MemObj
 .public MemSet
 .public MemSsal
 .public MemSse
@@ -1373,6 +1372,5 @@
 .public taskAnime
 .public taskFade
 .public taskPushCount
-.public taskTransfer
 .public taskWait
 .public userProc

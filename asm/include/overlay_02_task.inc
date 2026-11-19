@@ -908,14 +908,6 @@
 .public SceneSetTest_ProcInit
 .public SceneSetTest_ProcInit1
 .public SceneSetTest_ProcScene
-.public SceneSetUsbComplete_Draw
-.public SceneSetUsbComplete_EndScene
-.public SceneSetUsbComplete_EndScene1
-.public SceneSetUsbComplete_InitGraphics
-.public SceneSetUsbComplete_ProcInit
-.public SceneSetUsbComplete_ProcInit1
-.public SceneSetUsbComplete_ProcScene
-.public SceneSetUsbComplete_Wait
 .public SceneSetUsbReady1_Button
 .public SceneSetUsbReady1_Draw
 .public SceneSetUsbReady1_EndScene
@@ -1039,7 +1031,6 @@
 .public ov02_0235AB0C
 .public ov02_0235AB14
 .public ov02_0235AB1C
-.public ov02_0235AB28
 .public ov02_0235AB2C
 .public ov02_0235AB30
 .public ov02_0235AB60

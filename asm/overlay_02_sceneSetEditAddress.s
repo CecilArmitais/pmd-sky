@@ -31,7 +31,7 @@ DWCi_SceneSetEditAddress: ; 0x0233EFC8
 	mov r1, #0
 	str r0, [r2]
 	add r0, sp, #0
-	bl Dwci_GetParam2
+	bl DWCi_GetParam2_
 	ldr r0, _0233F130 ; =MemSsea
 	ldr r2, [sp]
 	add r1, sp, #0xc
@@ -602,7 +602,7 @@ SceneSetEditAddress_EndScene3: ; 0x0233F788
 	bl DWCi_GXlInvisible
 	add r0, sp, #0
 	mov r1, #0
-	bl Dwci_GetParam2
+	bl DWCi_GetParam2_
 	ldr r0, [sp]
 	mov r1, #1
 	cmp r0, #3
@@ -613,7 +613,7 @@ SceneSetEditAddress_EndScene3: ; 0x0233F788
 	ldr r1, [sp]
 	mov r0, #0
 	add r1, r1, #3
-	bl Dwci_SetParam2
+	bl DWCi_SetParam2_
 	ldr r0, _0233F824 ; =DWCi_SceneSetList
 	bl DWCi_ChangeScene
 	ldr r0, _0233F828 ; =MemSsea
@@ -770,7 +770,7 @@ SceneSetEditAddress_ProcWin1: ; 0x0233F9A0
 _0233FA08:
 	add r0, sp, #0
 	mov r1, #0
-	bl Dwci_GetParam2
+	bl DWCi_GetParam2_
 	ldr r0, _0233FA44 ; =MemSsea
 	ldr r2, [sp]
 	add r1, sp, #4
@@ -877,7 +877,7 @@ _0233FB58:
 	bl DWCi_SETTINGlConvAddress
 	add r0, sp, #4
 	mov r1, #0
-	bl Dwci_GetParam2
+	bl DWCi_GetParam2_
 	ldr r0, [sp, #4]
 	cmp r0, #1
 	bne _0233FBFC

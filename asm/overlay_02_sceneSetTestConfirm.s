@@ -9,7 +9,7 @@ DWCi_SceneSetTestConfirm: ; 0x02345968
 	bl DWCi_SEARCHlEnd
 	add r1, sp, #0
 	mov r0, #0
-	bl Dwci_GetParam2
+	bl DWCi_GetParam2_
 	bl SceneSetTestConfirm_InitGraphics
 	mov r0, #0x31
 	sub r1, r0, #0x32
@@ -110,7 +110,7 @@ SceneSetTestConfirm_ProcInit1: ; 0x02345A80
 	ldmneia sp!, {pc}
 	add r1, sp, #4
 	mov r0, #0
-	bl Dwci_GetParam2
+	bl DWCi_GetParam2_
 	mov r0, #0
 	str r0, [sp]
 	mov r1, #1

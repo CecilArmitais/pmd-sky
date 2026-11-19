@@ -13,7 +13,7 @@ DWCi_SceneSetApList: ; 0x0233CEEC
 	mov r1, #0
 	str r0, [r2, #4]
 	add r0, sp, #0
-	bl Dwci_GetParam2
+	bl DWCi_GetParam2_
 	ldr r0, [sp]
 	cmp r0, #0
 	bne _0233CF2C
@@ -960,7 +960,7 @@ _0233DBB4:
 	bl DWCi_SetParam_
 	mov r0, #1
 	mov r1, r0
-	bl Dwci_SetParam2
+	bl DWCi_SetParam2_
 	ldr r0, _0233DC50 ; =DWCi_SceneSetEdit32
 	bl DWCi_ChangeScene
 	b _0233DC34
@@ -968,7 +968,7 @@ _0233DC1C:
 	bl DWCi_SetParam_
 	mov r0, #0
 	mov r1, #1
-	bl Dwci_SetParam2
+	bl DWCi_SetParam2_
 	ldr r0, _0233DC54 ; =DWCi_SceneSetTestConfirm
 	bl DWCi_ChangeScene
 _0233DC34:

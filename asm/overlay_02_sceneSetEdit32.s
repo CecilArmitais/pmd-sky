@@ -19,7 +19,7 @@ DWCi_SceneSetEdit32: ; 0x0233E488
 	add r1, sp, #4
 	str r0, [r2]
 	add r0, sp, #8
-	bl Dwci_GetParam2
+	bl DWCi_GetParam2_
 	ldr r0, [sp, #8]
 	cmp r0, #0
 	bne _0233E500
@@ -425,7 +425,7 @@ _0233E9D8:
 _0233EA0C:
 	add r1, sp, #4
 	mov r0, #0
-	bl Dwci_GetParam2
+	bl DWCi_GetParam2_
 	mov r0, #0
 	str r0, [sp]
 	mov r2, #1
@@ -469,7 +469,7 @@ SceneSetEdit32_EndScene3: ; 0x0233EA60
 	bl DWCi_GXlInvisible
 	add r0, sp, #4
 	add r1, sp, #0
-	bl Dwci_GetParam2
+	bl DWCi_GetParam2_
 	ldr r0, [sp]
 	cmp r0, #0
 	bne _0233EAE4
@@ -478,7 +478,7 @@ SceneSetEdit32_EndScene3: ; 0x0233EA60
 	bl DWCi_SetParam_
 	ldr r1, [sp, #4]
 	mov r0, #0
-	bl Dwci_SetParam2
+	bl DWCi_SetParam2_
 	ldr r0, _0233EB54 ; =DWCi_SceneSetList
 	bl DWCi_ChangeScene
 	b _0233EB38
@@ -493,7 +493,7 @@ _0233EAE4:
 	bl DWCi_SetParam_
 	mov r0, #1
 	mov r1, #0
-	bl Dwci_SetParam2
+	bl DWCi_SetParam2_
 	ldr r0, _0233EB58 ; =DWCi_SceneSetApList
 	bl DWCi_ChangeScene
 	b _0233EB38
@@ -502,7 +502,7 @@ _0233EB1C:
 	bl DWCi_SetParam_
 	mov r0, #0
 	mov r1, #1
-	bl Dwci_SetParam2
+	bl DWCi_SetParam2_
 	ldr r0, _0233EB5C ; =DWCi_SceneSetTestConfirm
 	bl DWCi_ChangeScene
 _0233EB38:
@@ -679,7 +679,7 @@ SceneSetEdit32_ProcWin1: ; 0x0233ED1C
 _0233ED80:
 	add r0, sp, #0
 	mov r1, #0
-	bl Dwci_GetParam2
+	bl DWCi_GetParam2_
 	ldr r0, _0233EDBC ; =MemSse
 	ldr r2, [sp]
 	add r1, sp, #4
@@ -705,7 +705,7 @@ SceneSetEdit32_IsCorrect: ; 0x0233EDCC
 	sub sp, sp, #8
 	add r0, sp, #4
 	add r1, sp, #0
-	bl Dwci_GetParam2
+	bl DWCi_GetParam2_
 	ldr r0, [sp]
 	cmp r0, #1
 	bne _0233EDFC
@@ -716,7 +716,7 @@ SceneSetEdit32_IsCorrect: ; 0x0233EDCC
 _0233EDFC:
 	add r0, sp, #4
 	add r1, sp, #0
-	bl Dwci_GetParam2
+	bl DWCi_GetParam2_
 	ldr r0, [sp, #4]
 	cmp r0, #0
 	bne _0233EE34

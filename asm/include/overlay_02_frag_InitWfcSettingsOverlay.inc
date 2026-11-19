@@ -214,7 +214,7 @@
 .public DWCi_GXlVisible
 .public DWCi_GetChildInfo
 .public DWCi_GetParam_
-.public Dwci_GetParam2
+.public DWCi_GetParam2_
 .public DWCi_HLlEnd
 .public DWCi_HLlInit
 .public DWCi_HLlLoad
@@ -418,7 +418,7 @@
 .public DWCi_SetLedWireless
 .public DWCi_SetListReturn
 .public DWCi_SetParam_
-.public Dwci_SetParam2
+.public DWCi_SetParam2_
 .public DWCi_SETTIGNlEnd
 .public DWCi_SETTIGNlGet
 .public DWCi_SETTIGNlInit

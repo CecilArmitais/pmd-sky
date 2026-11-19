@@ -12,7 +12,7 @@ DWCi_SceneSetTest: ; 0x023452A8
 	bl SceneSetTest_InitGraphics
 	add r1, sp, #0
 	mov r0, #0
-	bl Dwci_GetParam2
+	bl DWCi_GetParam2_
 	ldr r0, [sp]
 	cmp r0, #0
 	bne _023452E4
@@ -104,7 +104,7 @@ initAc: ; 0x023453DC
 	bl MIi_CpuCopy32
 	add r1, sp, #0
 	mov r0, #0
-	bl Dwci_GetParam2
+	bl DWCi_GetParam2_
 	ldr r0, [sp]
 	cmp r0, #2
 	moveq r0, #4
@@ -151,7 +151,7 @@ SceneSetTest_ProcInit: ; 0x0234547C
 	bl DWCi_GXlVisible
 	add r1, sp, #0
 	mov r0, #0
-	bl Dwci_GetParam2
+	bl DWCi_GetParam2_
 	ldr r0, [sp]
 	cmp r0, #0
 	bne _023454D8

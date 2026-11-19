@@ -369,7 +369,7 @@
 .public DrawGlyphLine
 .public Dwc_StartUtility
 .public DWCi_GetParam_
-.public Dwci_GetParam2
+.public DWCi_GetParam2_
 .public Dwci_IsFold__0233CB70
 .public Dwci_IsFold__023431F4
 .public Dwci_IsFold__02343C64
@@ -377,7 +377,7 @@
 .public DWCi_Language
 .public kDWCi_Language
 .public DWCi_SetParam_
-.public Dwci_SetParam2
+.public DWCi_SetParam2_
 .public FS_ChangeDir
 .public FS_CloseFile
 .public FS_Init

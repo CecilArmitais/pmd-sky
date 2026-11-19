@@ -288,7 +288,7 @@ calcParam: ; 0x023406DC
 	bl DWCi_SETTIGNlGet
 	add r1, sp, #0
 	mov r0, #0
-	bl Dwci_GetParam2
+	bl DWCi_GetParam2_
 	ldr r0, [sp]
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
@@ -1045,7 +1045,7 @@ _023410E8: ; jump table
 	b _02341204 ; case 12
 	b _02341218 ; case 13
 _02341120:
-	bl Dwci_SetParam2
+	bl DWCi_SetParam2_
 	mov r0, #2
 	mov r1, #0
 	bl DWCi_SetParam_
@@ -1061,7 +1061,7 @@ _0234113C:
 	bl DWCi_SetParam_
 	mov r0, r4
 	mov r1, #0
-	bl Dwci_SetParam2
+	bl DWCi_SetParam2_
 	ldr r0, _0234127C ; =DWCi_SceneSetEditAddress
 	bl DWCi_ChangeScene
 	b _0234125C
@@ -1102,7 +1102,7 @@ _023411E0:
 	bl DWCi_SetParam_
 	mov r0, #0
 	mov r1, r0
-	bl Dwci_SetParam2
+	bl DWCi_SetParam2_
 	ldr r0, _02341280 ; =DWCi_SceneSetTest
 	bl DWCi_ChangeScene
 	b _0234125C

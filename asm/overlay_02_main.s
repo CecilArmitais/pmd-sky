@@ -370,18 +370,18 @@ DWCi_GetParam_: ; 0x02338D8C
 _02338DB0: .word ov02_0235AA6C
 	arm_func_end DWCi_GetParam_
 
-	arm_func_start Dwci_SetParam2
-Dwci_SetParam2: ; 0x02338DB4
+	arm_func_start DWCi_SetParam2_
+DWCi_SetParam2_: ; 0x02338DB4
 	ldr r2, _02338DC4 ; =ov02_0235AA6C
 	str r0, [r2, #0x18]
 	str r1, [r2, #0x1c]
 	bx lr
 	.align 2, 0
 _02338DC4: .word ov02_0235AA6C
-	arm_func_end Dwci_SetParam2
+	arm_func_end DWCi_SetParam2_
 
-	arm_func_start Dwci_GetParam2
-Dwci_GetParam2: ; 0x02338DC8
+	arm_func_start DWCi_GetParam2_
+DWCi_GetParam2_: ; 0x02338DC8
 	cmp r0, #0
 	ldrne r2, _02338DEC ; =ov02_0235AA6C
 	ldrne r2, [r2, #0x18]
@@ -393,7 +393,7 @@ Dwci_GetParam2: ; 0x02338DC8
 	bx lr
 	.align 2, 0
 _02338DEC: .word ov02_0235AA6C
-	arm_func_end Dwci_GetParam2
+	arm_func_end DWCi_GetParam2_
 
 	arm_func_start DWCi_Language
 DWCi_Language: ; 0x02338DF0

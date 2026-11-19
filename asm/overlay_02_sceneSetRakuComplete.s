@@ -150,7 +150,7 @@ SceneSetRakuComplete_EndScene1: ; 0x02343394
 	bl DWCi_SetParam_
 	mov r0, #0
 	mov r1, #1
-	bl Dwci_SetParam2
+	bl DWCi_SetParam2_
 	ldr r0, _02343400 ; =DWCi_SceneSetTestConfirm
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}

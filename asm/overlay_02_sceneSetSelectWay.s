@@ -476,7 +476,7 @@ _02345118:
 	bl DWCi_SetParam_
 	mov r0, #0
 	mov r1, r0
-	bl Dwci_SetParam2
+	bl DWCi_SetParam2_
 	mov r0, #1
 	bl DWCi_SetListReturn
 	ldr r0, _02345158 ; =DWCi_SceneSetList

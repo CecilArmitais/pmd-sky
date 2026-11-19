@@ -145,7 +145,7 @@ SceneSetAossComplete_EndScene1: ; 0x0233CE48
 	bl DWCi_SetParam_
 	mov r0, #0
 	mov r1, #1
-	bl Dwci_SetParam2
+	bl DWCi_SetParam2_
 	ldr r0, _0233CEB4 ; =DWCi_SceneSetTestConfirm
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}

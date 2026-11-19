@@ -355,7 +355,7 @@ _02343D34:
 	bl DWCi_SetParam_
 	mov r0, #0
 	mov r1, r0
-	bl Dwci_SetParam2
+	bl DWCi_SetParam2_
 	ldr r0, _02343D60 ; =DWCi_SceneSetApList
 	bl DWCi_ChangeScene
 	ldmia sp!, {r3, pc}

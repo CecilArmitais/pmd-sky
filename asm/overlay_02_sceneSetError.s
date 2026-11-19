@@ -58,7 +58,7 @@ drawMessage: ; 0x0233FD2C
 	sub sp, sp, #0x2c
 	add r1, sp, #0x18
 	mov r0, #0
-	bl Dwci_GetParam2
+	bl DWCi_GetParam2_
 	ldr r0, _02340074 ; =ov02_0235AAE8
 	ldr r2, _02340078 ; =0xFFFFB17D
 	ldr r1, [r0]
@@ -439,7 +439,7 @@ SceneSetError_EndScene2: ; 0x02340208
 	bl DWCi_GXlInvisible
 	add r1, sp, #0
 	mov r0, #0
-	bl Dwci_GetParam2
+	bl DWCi_GetParam2_
 	ldr r0, [sp]
 	cmp r0, #0
 	mov r0, #2
@@ -454,7 +454,7 @@ _0234028C:
 	bl DWCi_SetParam_
 	mov r0, #0
 	mov r1, r0
-	bl Dwci_SetParam2
+	bl DWCi_SetParam2_
 	mov r0, #0
 	bl DWCi_SetListReturn
 	ldr r0, _023402B8 ; =DWCi_SceneSetList

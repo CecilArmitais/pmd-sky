@@ -602,17 +602,6 @@
 .public SceneMenu_ProcInit1
 .public SceneMenu_ProcInit2
 .public SceneMenu_ProcScene
-.public SceneOptErase1_Button
-.public SceneOptErase1_Draw
-.public SceneOptErase1_EndScene
-.public SceneOptErase1_EndScene1
-.public SceneOptErase1_EndScene2
-.public SceneOptErase1_InitGraphics
-.public SceneOptErase1_Input
-.public SceneOptErase1_ProcInit
-.public SceneOptErase1_ProcInit1
-.public SceneOptErase1_ProcInit2
-.public SceneOptErase1_ProcScene
 .public SceneOptErase_Button
 .public SceneOptErase_Draw
 .public SceneOptErase_EndScene

@@ -662,17 +662,6 @@
 .public SceneMenu_ProcScene
 .public SceneMenu_R_FOCUS
 .public SceneMenu_R_TOUCH
-.public SceneOptErase1_Button
-.public SceneOptErase1_Draw
-.public SceneOptErase1_EndScene
-.public SceneOptErase1_EndScene1
-.public SceneOptErase1_EndScene2
-.public SceneOptErase1_InitGraphics
-.public SceneOptErase1_Input
-.public SceneOptErase1_ProcInit
-.public SceneOptErase1_ProcInit1
-.public SceneOptErase1_ProcInit2
-.public SceneOptErase1_ProcScene
 .public SceneOptErase_Button
 .public SceneOptErase_Draw
 .public SceneOptErase_EndScene
@@ -1202,7 +1191,6 @@
 .public ov02_02353738
 .public ov02_02353750
 .public ov02_02353764
-.public ov02_02353778
 .public ov02_0235378C
 .public ov02_023537A0
 .public ov02_023537C0

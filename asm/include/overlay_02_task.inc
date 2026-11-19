@@ -828,14 +828,6 @@
 .public SceneSetRakuButton_ProcInit1
 .public SceneSetRakuButton_ProcInit2
 .public SceneSetRakuButton_ProcScene
-.public SceneSetRakuComplete_Draw
-.public SceneSetRakuComplete_EndScene
-.public SceneSetRakuComplete_EndScene1
-.public SceneSetRakuComplete_InitGraphics
-.public SceneSetRakuComplete_ProcInit
-.public SceneSetRakuComplete_ProcInit1
-.public SceneSetRakuComplete_ProcScene
-.public SceneSetRakuComplete_Wait
 .public SceneSetRakuReady_Button
 .public SceneSetRakuReady_CheckRaku
 .public SceneSetRakuReady_Draw
@@ -1025,7 +1017,6 @@
 .public ov02_0235AAEC
 .public ov02_0235AAF8
 .public ov02_0235AAFC
-.public ov02_0235AB00
 .public ov02_0235AB04
 .public ov02_0235AB08
 .public ov02_0235AB0C

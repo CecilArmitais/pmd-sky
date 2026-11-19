@@ -31,6 +31,7 @@
 .public DWC_BACKUPlCheckAddress
 .public DWC_BACKUPlCheckIp
 .public DWC_BM_Init
+.public DWCi_IsFold__0233CF68
 .public MsgCmn
 .public DWCi_AC_InsertApInfo
 .public DWCi_ANIMElEnd
@@ -384,7 +385,6 @@
 .public Dwc_StartUtility
 .public DWCi_GetParam_
 .public DWCi_GetParam2_
-.public Dwci_IsFold__0233CB70
 .public Dwci_IsFold__023431F4
 .public Dwci_IsFold__02343C64
 .public Dwci_IsFold__02346980

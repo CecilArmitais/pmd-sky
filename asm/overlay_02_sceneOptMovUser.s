@@ -317,16 +317,3 @@ SceneOptMovUser_CbMov: ; 0x0233C330
 	.align 2, 0
 _0233C340: .word ov02_0235AAC4
 	arm_func_end SceneOptMovUser_CbMov
-
-	arm_func_start Dwci_IsFold__0233CB70
-Dwci_IsFold__0233CB70: ; 0x0233C344
-	ldr r0, _0233C360 ; =0x027FFFA8
-	ldrh r0, [r0]
-	and r0, r0, #0x8000
-	movs r0, r0, asr #0xf
-	movne r0, #1
-	moveq r0, #0
-	bx lr
-	.align 2, 0
-_0233C360: .word 0x027FFFA8
-	arm_func_end Dwci_IsFold__0233CB70

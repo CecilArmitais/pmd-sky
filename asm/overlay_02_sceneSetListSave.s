@@ -181,16 +181,3 @@ SceneSetListSave_EndScene1: ; 0x0234296C
 	.align 2, 0
 _023429C4: .word DWCi_SceneSetSelectAp
 	arm_func_end SceneSetListSave_EndScene1
-
-	arm_func_start Dwci_IsFold__023431F4
-Dwci_IsFold__023431F4: ; 0x023429C8
-	ldr r0, _023429E4 ; =0x027FFFA8
-	ldrh r0, [r0]
-	and r0, r0, #0x8000
-	movs r0, r0, asr #0xf
-	movne r0, #1
-	moveq r0, #0
-	bx lr
-	.align 2, 0
-_023429E4: .word 0x027FFFA8
-	arm_func_end Dwci_IsFold__023431F4

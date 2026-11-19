@@ -31,6 +31,7 @@
 .public DWC_BACKUPlCheckAddress
 .public DWC_BACKUPlCheckIp
 .public DWC_BM_Init
+.public Dwci_IsFold__02343C64
 .public MsgCmn
 .public DWCi_AC_InsertApInfo
 .public DWCi_ANIMElEnd

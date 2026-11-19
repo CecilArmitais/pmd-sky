@@ -294,16 +294,3 @@ _02346148: .word ov02_0235AB2C
 _0234614C: .word DWCi_SceneSetSelectAp
 _02346150: .word DWCi_SceneSetUsbReady1
 	arm_func_end SceneSetUsbReady_EndScene2
-
-	arm_func_start Dwci_IsFold__02346980
-Dwci_IsFold__02346980: ; 0x02346154
-	ldr r0, _02346170 ; =0x027FFFA8
-	ldrh r0, [r0]
-	and r0, r0, #0x8000
-	movs r0, r0, asr #0xf
-	movne r0, #1
-	moveq r0, #0
-	bx lr
-	.align 2, 0
-_02346170: .word 0x027FFFA8
-	arm_func_end Dwci_IsFold__02346980

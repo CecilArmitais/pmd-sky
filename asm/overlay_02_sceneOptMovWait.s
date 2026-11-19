@@ -3,6 +3,19 @@
 
 	.text
 
+	arm_func_start Dwci_IsFold__0233CB70
+Dwci_IsFold__0233CB70: ; 0x0233C344
+	ldr r0, _0233C360 ; =0x027FFFA8
+	ldrh r0, [r0]
+	and r0, r0, #0x8000
+	movs r0, r0, asr #0xf
+	movne r0, #1
+	moveq r0, #0
+	bx lr
+	.align 2, 0
+_0233C360: .word 0x027FFFA8
+	arm_func_end Dwci_IsFold__0233CB70
+
 	arm_func_start DWCi_SceneOptMovWait
 DWCi_SceneOptMovWait: ; 0x0233C364
 	stmdb sp!, {r3, lr}
@@ -321,16 +334,3 @@ _0233C720:
 _0233C734: .word ov02_0235AAC8
 _0233C738: .word SceneOptMovWait_EndScene
 	arm_func_end SceneOptMovWait_CbMov
-
-	arm_func_start DWCi_IsFold__0233CF68
-DWCi_IsFold__0233CF68: ; 0x0233C73C
-	ldr r0, _0233C758 ; =0x027FFFA8
-	ldrh r0, [r0]
-	and r0, r0, #0x8000
-	movs r0, r0, asr #0xf
-	movne r0, #1
-	moveq r0, #0
-	bx lr
-	.align 2, 0
-_0233C758: .word 0x027FFFA8
-	arm_func_end DWCi_IsFold__0233CF68

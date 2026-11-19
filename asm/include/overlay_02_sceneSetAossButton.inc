@@ -143,7 +143,6 @@
 .public DWCi_ITRlIntr
 .public DWCi_InputCoord
 .public DWCi_InputRect
-.public DWCi_IsFold__0233CF68
 .public DWCi_IsFold__0234360C
 .public DWCi_KB10lEnd
 .public DWCi_KB10lGet

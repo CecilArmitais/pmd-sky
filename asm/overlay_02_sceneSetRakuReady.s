@@ -3,6 +3,19 @@
 
 	.text
 
+	arm_func_start Dwci_IsFold__02343C64
+Dwci_IsFold__02343C64: ; 0x02343438
+	ldr r0, _02343454 ; =0x027FFFA8
+	ldrh r0, [r0]
+	and r0, r0, #0x8000
+	movs r0, r0, asr #0xf
+	movne r0, #1
+	moveq r0, #0
+	bx lr
+	.align 2, 0
+_02343454: .word 0x027FFFA8
+	arm_func_end Dwci_IsFold__02343C64
+
 	arm_func_start DWCi_SceneSetRakuReady
 DWCi_SceneSetRakuReady: ; 0x02343458
 	stmdb sp!, {r3, lr}

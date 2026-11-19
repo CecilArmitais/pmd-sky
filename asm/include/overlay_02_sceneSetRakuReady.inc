@@ -387,7 +387,6 @@
 .public DWCi_GetParam2_
 .public Dwci_IsFold__0233CB70
 .public Dwci_IsFold__023431F4
-.public Dwci_IsFold__02343C64
 .public Dwci_IsFold__02346980
 .public DWCi_Language
 .public kDWCi_Language

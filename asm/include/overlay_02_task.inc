@@ -807,17 +807,6 @@
 .public SceneSetUsbReady1_ProcInit1
 .public SceneSetUsbReady1_ProcInit2
 .public SceneSetUsbReady1_ProcScene
-.public SceneSetUsbReady_Button
-.public SceneSetUsbReady_Draw
-.public SceneSetUsbReady_EndScene
-.public SceneSetUsbReady_EndScene1
-.public SceneSetUsbReady_EndScene2
-.public SceneSetUsbReady_InitGraphics
-.public SceneSetUsbReady_Input
-.public SceneSetUsbReady_ProcInit
-.public SceneSetUsbReady_ProcInit1
-.public SceneSetUsbReady_ProcInit2
-.public SceneSetUsbReady_ProcScene
 .public SelectChannel
 .public Setting_Write
 .public TP_CheckError
@@ -910,7 +899,6 @@
 .public ov02_0235AB0C
 .public ov02_0235AB14
 .public ov02_0235AB1C
-.public ov02_0235AB2C
 .public ov02_0235AB30
 .public ov02_0235AB60
 .public ov02_0235AB8C

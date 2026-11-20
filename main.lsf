@@ -988,7 +988,7 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/sceneOptMovWait.o (.text)
 	Object asm/overlay_02_sceneSetAossButton.o
 	Object lib/NitroDWC/util/src/sceneSetAossComplete.o (.text)
-	Object asm/overlay_02_sceneSetApList.o
+	Object lib/NitroDWC/util/src/sceneSetApList.o (.text)
 	Object asm/overlay_02_sceneSetEdit32.o
 	Object asm/overlay_02_sceneSetEditAddress.o
 	Object asm/overlay_02_sceneSetError.o
@@ -1054,7 +1054,8 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/sceneOptMovWait.o (.data)
 	Object asm/overlay_02_data_02353890.o
 	Object lib/NitroDWC/util/src/sceneSetAossComplete.o (.data)
-	Object asm/overlay_02_data_023538E8.o
+	Object lib/NitroDWC/util/src/sceneSetApList.o (.data)
+	Object asm/overlay_02_data_02353900.o
 	Object lib/NitroDWC/util/src/sceneSetListSave.o (.data)
 	Object lib/NitroDWC/util/src/sceneSetRakuButton.o (.data)
 	Object lib/NitroDWC/util/src/sceneSetRakuButton1.o (.data)
@@ -1082,7 +1083,8 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/libAoss.o (.rodata)
 	Object lib/NitroDWC/util/src/sceneMenu.o (.rodata)
 	Object lib/NitroDWC/util/src/sceneOptMenu.o (.rodata)
-	Object asm/overlay_02_rodata_023529A8.o
+	Object lib/NitroDWC/util/src/sceneSetApList.o (.rodata)
+	Object asm/overlay_02_rodata_02352A30.o
 	Object lib/NitroDWC/util/src/sceneSetSelectAp.o (.rodata)
 	Object lib/NitroDWC/util/src/sceneSetSelectWay.o (.rodata)
 	Object asm/overlay_02_rodata_02352D54.o
@@ -1135,7 +1137,8 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/sceneOptMovWait.o (.bss)
 	Object asm/overlay_02_bss_0235AACC.o
 	Object lib/NitroDWC/util/src/sceneSetAossComplete.o (.bss)
-	Object asm/overlay_02_bss_0235AAD8.o
+	Object lib/NitroDWC/util/src/sceneSetApList.o (.bss)
+	Object asm/overlay_02_bss_0235AAE0.o
 	Object lib/NitroDWC/util/src/sceneSetRakuButton.o (.bss)
 	Object lib/NitroDWC/util/src/sceneSetRakuButton1.o (.bss)
 	Object lib/NitroDWC/util/src/sceneSetRakuComplete.o (.bss)

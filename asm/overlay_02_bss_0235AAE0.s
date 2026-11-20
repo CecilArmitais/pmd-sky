@@ -1,10 +1,4 @@
 	.bss
-	.global ov02_0235AAD8
-ov02_0235AAD8:
-	.space 0x4
-	.global MemSsal
-MemSsal:
-	.space 0x4
 	.global MemSse
 MemSse:
 	.space 0x4

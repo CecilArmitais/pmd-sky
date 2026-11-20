@@ -737,14 +737,6 @@
 .public SceneSetSelectWay_ProcInit1
 .public SceneSetSelectWay_ProcInit2
 .public SceneSetSelectWay_ProcScene
-.public SceneSetTestConfirm_Draw
-.public SceneSetTestConfirm_EndScene
-.public SceneSetTestConfirm_EndScene1
-.public SceneSetTestConfirm_InitGraphics
-.public SceneSetTestConfirm_Input
-.public SceneSetTestConfirm_ProcInit
-.public SceneSetTestConfirm_ProcInit1
-.public SceneSetTestConfirm_ProcScene
 .public SceneSetTest_Button
 .public SceneSetTest_Draw
 .public SceneSetTest_EndScene

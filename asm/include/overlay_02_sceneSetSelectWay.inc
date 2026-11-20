@@ -803,14 +803,6 @@
 .public SceneSetSelectWay_MSG_IDX
 .public SceneSetSelectWay_R_FOCUS
 .public SceneSetSelectWay_R_TOUCH
-.public SceneSetTestConfirm_Draw
-.public SceneSetTestConfirm_EndScene
-.public SceneSetTestConfirm_EndScene1
-.public SceneSetTestConfirm_InitGraphics
-.public SceneSetTestConfirm_Input
-.public SceneSetTestConfirm_ProcInit
-.public SceneSetTestConfirm_ProcInit1
-.public SceneSetTestConfirm_ProcScene
 .public SceneSetTest_Button
 .public SceneSetTest_Draw
 .public SceneSetTest_EndScene
@@ -954,7 +946,6 @@
 .public ov02_02352D16
 .public ov02_02352D18
 .public ov02_02352D1A
-.public ov02_02352D60
 .public ov02_02352F1C
 .public ov02_02352F2E
 .public ov02_02352F60
@@ -1015,7 +1006,6 @@
 .public ov02_02353C3C
 .public ov02_02353C54
 .public ov02_02353C6C
-.public ov02_02353C94
 .public ov02_02353DE4
 .public ov02_02353DF8
 .public ov02_02353E0C

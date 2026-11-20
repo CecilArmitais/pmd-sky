@@ -1,7 +1,4 @@
 	.bss
-	.global MemSse
-MemSse:
-	.space 0x4
 	.global MemSsea
 MemSsea:
 	.space 0x4

@@ -593,17 +593,6 @@
 .public SceneSetAossButton_ProcScene
 .public SceneSetAossButton_ProcWait
 .public SceneSetAossButton_TaskVBlank
-.public SceneSetError_Button
-.public SceneSetError_Draw
-.public SceneSetError_EndScene
-.public SceneSetError_EndScene1
-.public SceneSetError_EndScene2
-.public SceneSetError_InitGraphics
-.public SceneSetError_Input
-.public SceneSetError_ProcInit
-.public SceneSetError_ProcInit1
-.public SceneSetError_ProcInit2
-.public SceneSetError_ProcScene
 .public SceneSetTest_Button
 .public SceneSetTest_Draw
 .public SceneSetTest_EndScene
@@ -660,7 +649,6 @@
 .public cbWrite
 .public changePage
 .public cmpBack
-.public drawMessage
 .public initAc
 .public memcmp
 .public memset
@@ -668,7 +656,6 @@
 .public ov02_02359A0C
 .public ov02_0235AA6C
 .public ov02_0235AACC
-.public ov02_0235AAE8
 .public ov02_0235AB1C
 .public ov02_0235AB60
 .public ov02_0235AB8C

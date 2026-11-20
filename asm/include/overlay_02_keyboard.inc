@@ -379,7 +379,6 @@
 .public DWCi_SetParam_
 .public DWCi_SetParam2_
 .public FONT_FILE
-.public FONT_TBL
 .public FS_ChangeDir
 .public FS_CloseFile
 .public FS_Init
@@ -616,18 +615,6 @@
 .public SceneSetAossButton_ProcScene
 .public SceneSetAossButton_ProcWait
 .public SceneSetAossButton_TaskVBlank
-.public SceneSetError_Button
-.public SceneSetError_C_CODE
-.public SceneSetError_Draw
-.public SceneSetError_EndScene
-.public SceneSetError_EndScene1
-.public SceneSetError_EndScene2
-.public SceneSetError_InitGraphics
-.public SceneSetError_Input
-.public SceneSetError_ProcInit
-.public SceneSetError_ProcInit1
-.public SceneSetError_ProcInit2
-.public SceneSetError_ProcScene
 .public SceneSetTest_Button
 .public SceneSetTest_Draw
 .public SceneSetTest_EndScene
@@ -683,7 +670,6 @@
 .public cbReadRom
 .public cbWrite
 .public cmpBack
-.public drawMessage
 .public initAc
 .public memcmp
 .public memset
@@ -708,7 +694,6 @@
 .public ov02_02352578
 .public ov02_02352646
 .public ov02_02352880
-.public ov02_02352ABA
 .public ov02_02352F1C
 .public ov02_02352F2E
 .public ov02_02352F60
@@ -733,8 +718,6 @@
 .public ov02_02353890
 .public ov02_023538A8
 .public ov02_023538C0
-.public ov02_023539E8
-.public ov02_023539FC
 .public ov02_02353C3C
 .public ov02_02353C54
 .public ov02_02353C6C
@@ -772,7 +755,6 @@
 .public ov02_02359A0C
 .public ov02_0235AA6C
 .public ov02_0235AACC
-.public ov02_0235AAE8
 .public ov02_0235AB1C
 .public ov02_0235AB60
 .public ov02_0235AB8C

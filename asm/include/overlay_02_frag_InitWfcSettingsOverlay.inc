@@ -127,7 +127,6 @@
 .public DisconnectAP
 .public DrawGlyph1D
 .public DrawGlyphLine
-.public drawMessage
 .public Dwc_StartUtility
 .public DWCi_ANIMElEnd
 .public DWCi_ANIMElInitEx
@@ -830,17 +829,6 @@
 .public SceneSetAossButton_ProcScene
 .public SceneSetAossButton_ProcWait
 .public SceneSetAossButton_TaskVBlank
-.public SceneSetError_Button
-.public SceneSetError_Draw
-.public SceneSetError_EndScene
-.public SceneSetError_EndScene1
-.public SceneSetError_EndScene2
-.public SceneSetError_InitGraphics
-.public SceneSetError_Input
-.public SceneSetError_ProcInit
-.public SceneSetError_ProcInit1
-.public SceneSetError_ProcInit2
-.public SceneSetError_ProcScene
 .public SceneSetTest_Button
 .public SceneSetTest_Draw
 .public SceneSetTest_EndScene
@@ -1004,9 +992,6 @@
 .public ov02_02352880
 .public Keyboard10_MOVE_TBL
 .public Keyboard10_KEY_OUT
-.public FONT_TBL
-.public SceneSetError_C_CODE
-.public ov02_02352ABA
 .public AC_CONFIG
 .public ARCHIVE_NAME
 .public ov02_02352F1C
@@ -1039,8 +1024,6 @@
 .public ov02_02353890
 .public ov02_023538A8
 .public ov02_023538C0
-.public ov02_023539E8
-.public ov02_023539FC
 .public ov02_02353C3C
 .public ov02_02353C54
 .public ov02_02353C6C
@@ -1133,7 +1116,6 @@
 .public ov02_0235AA6C
 .public MsgCmn
 .public ov02_0235AACC
-.public ov02_0235AAE8
 .public ov02_0235AB1C
 .public ov02_0235AB60
 .public MemArchive

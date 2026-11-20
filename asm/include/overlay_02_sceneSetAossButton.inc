@@ -576,7 +576,6 @@
 .public MemInput
 .public MemKb
 .public MemKb10
-.public MemSet
 .public MemSsal
 .public MemSse
 .public MemSsea
@@ -638,7 +637,6 @@
 .public ParentStateCallback
 .public RTC_Init
 .public R_BUTTON
-.public SETTING_NONE
 .public SKEY_TOUCH_SND
 .public START_CHR
 .public SceneMenu_Button
@@ -821,7 +819,6 @@
 .public SceneSetTest_ProcInit1
 .public SceneSetTest_ProcScene
 .public SelectChannel
-.public Setting_Write
 .public TP_CheckError
 .public TP_GetCalibratedPoint
 .public TP_GetLatestIndexInAuto
@@ -865,7 +862,6 @@
 .public applyForcus
 .public applyForcus1
 .public arrangeAddress
-.public ascii2hex
 .public atoi
 .public calcColumnIdx
 .public calcIdxColumn
@@ -1017,7 +1013,6 @@
 .public ov02_02353C54
 .public ov02_02353C6C
 .public ov02_02353C94
-.public ov02_02353D44
 .public ov02_02353DE4
 .public ov02_02353DF8
 .public ov02_02353E0C

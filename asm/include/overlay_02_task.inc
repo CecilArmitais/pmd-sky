@@ -525,7 +525,6 @@
 .public MemInput
 .public MemKb
 .public MemKb10
-.public MemSet
 .public MemSsal
 .public MemSse
 .public MemSsea
@@ -757,7 +756,6 @@
 .public SceneSetTest_ProcInit1
 .public SceneSetTest_ProcScene
 .public SelectChannel
-.public Setting_Write
 .public TP_CheckError
 .public TP_GetCalibratedPoint
 .public TP_GetLatestIndexInAuto
@@ -800,7 +798,6 @@
 .public applyForcus
 .public applyForcus1
 .public arrangeAddress
-.public ascii2hex
 .public atoi
 .public calcColumnIdx
 .public calcIdxColumn

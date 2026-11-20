@@ -1038,8 +1038,6 @@
 .public SetStaData
 .public Set_WLLA_BSS_INFO
 .public Set_WLLA_LINK_STAT
-.public ascii2hex
-.public Setting_Write
 .public soAlloc
 .public soFree
 .public StoreNetParam
@@ -1246,7 +1244,6 @@
 .public ov02_02352D1A
 .public AC_CONFIG
 .public ov02_02352D60
-.public SETTING_NONE
 .public ARCHIVE_NAME
 .public ov02_02352F1C
 .public START_CHR
@@ -1315,7 +1312,6 @@
 .public ov02_02353C54
 .public ov02_02353C6C
 .public ov02_02353C94
-.public ov02_02353D44
 .public ov02_02353DE4
 .public ov02_02353DF8
 .public ov02_02353E0C
@@ -1418,7 +1414,6 @@
 .public MemSssa
 .public ov02_0235AB14
 .public ov02_0235AB1C
-.public MemSet
 .public ov02_0235AB60
 .public MemArchive
 .public MemEffect

@@ -1,4 +1,0 @@
-	.rodata
-	.global SETTING_NONE
-SETTING_NONE:
-	.byte 0x00, 0x00, 0x00, 0x00

@@ -698,19 +698,6 @@
 .public SceneSetSelectAp_ProcInit1
 .public SceneSetSelectAp_ProcInit2
 .public SceneSetSelectAp_ProcScene
-.public SceneSetSelectWay_Button
-.public SceneSetSelectWay_DispPush
-.public SceneSetSelectWay_Draw
-.public SceneSetSelectWay_EndScene
-.public SceneSetSelectWay_EndScene1
-.public SceneSetSelectWay_EndScene2
-.public SceneSetSelectWay_InitGraphics
-.public SceneSetSelectWay_Input
-.public SceneSetSelectWay_MoveFocus
-.public SceneSetSelectWay_ProcInit
-.public SceneSetSelectWay_ProcInit1
-.public SceneSetSelectWay_ProcInit2
-.public SceneSetSelectWay_ProcScene
 .public SceneSetTest_Button
 .public SceneSetTest_Draw
 .public SceneSetTest_EndScene
@@ -802,7 +789,6 @@
 .public ov02_0235AAE8
 .public ov02_0235AAEC
 .public ov02_0235AB0C
-.public ov02_0235AB14
 .public ov02_0235AB1C
 .public ov02_0235AB60
 .public ov02_0235AB8C

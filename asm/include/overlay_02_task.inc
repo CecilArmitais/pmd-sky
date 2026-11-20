@@ -596,19 +596,6 @@
 .public SceneMenu_ProcInit1
 .public SceneMenu_ProcInit2
 .public SceneMenu_ProcScene
-.public SceneOptMenu_Button
-.public SceneOptMenu_DispPush
-.public SceneOptMenu_Draw
-.public SceneOptMenu_EndScene
-.public SceneOptMenu_EndScene1
-.public SceneOptMenu_EndScene2
-.public SceneOptMenu_InitGraphics
-.public SceneOptMenu_Input
-.public SceneOptMenu_MoveFocus
-.public SceneOptMenu_ProcInit
-.public SceneOptMenu_ProcInit1
-.public SceneOptMenu_ProcInit2
-.public SceneOptMenu_ProcScene
 .public SceneSetAossButton_Button
 .public SceneSetAossButton_Draw
 .public SceneSetAossButton_EndScene
@@ -824,7 +811,6 @@
 .public ov02_02359A0C
 .public ov02_0235AA6C
 .public ov02_0235AA9C
-.public ov02_0235AAA8
 .public ov02_0235AACC
 .public ov02_0235AAD8
 .public ov02_0235AAE8

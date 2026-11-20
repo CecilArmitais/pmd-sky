@@ -583,19 +583,6 @@
 .public PMi_SendLEDPatternCommand
 .public ParentStateCallback
 .public RTC_Init
-.public SceneMenu_Button
-.public SceneMenu_DispPushButton
-.public SceneMenu_Draw
-.public SceneMenu_EndScene
-.public SceneMenu_EndScene1
-.public SceneMenu_EndScene2
-.public SceneMenu_InitGraphics
-.public SceneMenu_Input
-.public SceneMenu_MoveFocus
-.public SceneMenu_ProcInit
-.public SceneMenu_ProcInit1
-.public SceneMenu_ProcInit2
-.public SceneMenu_ProcScene
 .public SceneSetAossButton_Button
 .public SceneSetAossButton_Draw
 .public SceneSetAossButton_EndScene
@@ -810,7 +797,6 @@
 .public ov02_0232FD40
 .public ov02_02359A0C
 .public ov02_0235AA6C
-.public ov02_0235AA9C
 .public ov02_0235AACC
 .public ov02_0235AAD8
 .public ov02_0235AAE8

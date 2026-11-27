@@ -561,8 +561,6 @@
 .public Get_WLLA_SSID_PARAM
 .public InitAtermApcNetwork
 .public InitCharCanvas
-.public readKey
-.public readTouch
 .public InsertPlayerList
 .public InsertPrioList
 .public IsSearchCommand
@@ -1105,9 +1103,6 @@
 .public ov02_0235AB1C
 .public MemArchive
 .public MemEffect
-.public ov02_0235AB8C
-.public MemInput
-.public ov02_0235AB94
 .public ov02_0235ABB0
 .public strcpy
 .public strlen

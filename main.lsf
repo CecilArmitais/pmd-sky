@@ -1027,7 +1027,7 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/foundation.o (.text)
 	Object lib/NitroDWC/util/src/graphics.o (.text)
 	Object lib/NitroDWC/util/src/heap_1.o (.text)
-	Object asm/overlay_02_input.o
+	Object lib/NitroDWC/util/src/input.o (.text)
 	Object lib/NitroDWC/util/src/interrupt.o (.text)
 	Object lib/NitroDWC/util/src/list_1.o (.text)
 	Object lib/NitroDWC/util/src/obj.o (.text)
@@ -1179,7 +1179,7 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/effect.o (.bss)
 	Object lib/NitroDWC/util/src/font.o (.bss)
 	Object lib/NitroDWC/util/src/heap_1.o (.bss)
-	Object asm/overlay_02_bss_0235AB8C.o
+	Object lib/NitroDWC/util/src/input.o (.bss)
 	Object lib/NitroDWC/util/src/interrupt.o (.bss)
 	Object lib/NitroDWC/util/src/obj.o (.bss)
 	Object lib/NitroDWC/util/src/objVram.o (.bss)

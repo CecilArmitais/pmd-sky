@@ -532,7 +532,6 @@
 .public MemAni
 .public MemArchive
 .public MemEffect
-.public MemInput
 .public MemKb
 .public MemKb10
 .public NNS_FndAllocFromExpHeapEx
@@ -741,14 +740,10 @@
 .public ov02_0235AA6C
 .public ov02_0235AACC
 .public ov02_0235AB1C
-.public ov02_0235AB8C
-.public ov02_0235AB94
 .public ov02_0235ABB0
 .public procCancel
 .public pushCaps
 .public pushShift
-.public readKey
-.public readTouch
 .public soAlloc
 .public soFree
 .public strlen

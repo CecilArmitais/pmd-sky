@@ -986,7 +986,7 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/sceneOptMovFailure.o (.text)
 	Object lib/NitroDWC/util/src/sceneOptMovUser.o (.text)
 	Object lib/NitroDWC/util/src/sceneOptMovWait.o (.text)
-	Object asm/overlay_02_sceneSetAossButton.o
+	Object lib/NitroDWC/util/src/sceneSetAossButton.o (.text)
 	Object lib/NitroDWC/util/src/sceneSetAossComplete.o (.text)
 	Object lib/NitroDWC/util/src/sceneSetApList.o (.text)
 	Object lib/NitroDWC/util/src/sceneSetEdit32.o (.text)
@@ -1053,7 +1053,7 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/sceneOptMovFailure.o (.data)
 	Object lib/NitroDWC/util/src/sceneOptMovUser.o (.data)
 	Object lib/NitroDWC/util/src/sceneOptMovWait.o (.data)
-	Object asm/overlay_02_data_02353890.o
+	Object lib/NitroDWC/util/src/sceneSetAossButton.o (.data)
 	Object lib/NitroDWC/util/src/sceneSetAossComplete.o (.data)
 	Object lib/NitroDWC/util/src/sceneSetApList.o (.data)
 	Object lib/NitroDWC/util/src/sceneSetEdit32.o (.data)
@@ -1146,7 +1146,7 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/sceneOptMovFailure.o (.bss)
 	Object lib/NitroDWC/util/src/sceneOptMovUser.o (.bss)
 	Object lib/NitroDWC/util/src/sceneOptMovWait.o (.bss)
-	Object asm/overlay_02_bss_0235AACC.o
+	Object lib/NitroDWC/util/src/sceneSetAossButton.o (.bss)
 	Object lib/NitroDWC/util/src/sceneSetAossComplete.o (.bss)
 	Object lib/NitroDWC/util/src/sceneSetApList.o (.bss)
 	Object lib/NitroDWC/util/src/sceneSetEdit32.o (.bss)

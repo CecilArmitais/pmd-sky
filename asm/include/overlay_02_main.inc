@@ -162,7 +162,6 @@
 .public DWCi_MOVStartDownloadandBootChild
 .public DWCi_MOV_MBP_AcceptChild
 .public DWCi_MOV_MBP_Cancel
-.public DWCi_MOV_MBP_ChangeState
 .public DWCi_MOV_MBP_GetChildBmp
 .public DWCi_MOV_MBP_GetChildInfo
 .public DWCi_MOV_MBP_GetChildState
@@ -172,7 +171,6 @@
 .public DWCi_MOV_MBP_IsBootableAll
 .public DWCi_MOV_MBP_KickChild
 .public DWCi_MOV_MBP_MemInit
-.public DWCi_MOV_MBP_RegistFile
 .public DWCi_MOV_MBP_Start
 .public DWCi_MOV_MBP_StartDownload
 .public DWCi_MOV_MBP_StartDownloadAll
@@ -528,7 +526,6 @@
 .public Keyboard_TouchTriger
 .public MATH_CalcCRC16
 .public MATHi_CRC16InitTableRev
-.public MBPi_CheckAllReboot
 .public MB_CommGetChildUser
 .public MB_CommIsBootable
 .public MB_CommResponseRequest
@@ -609,7 +606,6 @@
 .public PM_GetLEDPattern
 .public PM_SetLCDPower
 .public PMi_SendLEDPatternCommand
-.public ParentStateCallback
 .public RTC_Init
 .public SKEY_TOUCH_SND
 .public START_CHR
@@ -740,7 +736,6 @@
 .public ov02_02353E0C
 .public ov02_02353E24
 .public ov02_02353E3C
-.public ov02_02353E54
 .public ov02_02353EC8
 .public ov02_02353EE0
 .public ov02_02353EFC
@@ -770,7 +765,6 @@
 .public ov02_0235AA6C
 .public ov02_0235AACC
 .public ov02_0235AB1C
-.public ov02_0235AB60
 .public ov02_0235AB8C
 .public ov02_0235AB94
 .public ov02_0235ABB0

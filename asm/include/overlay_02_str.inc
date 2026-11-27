@@ -380,7 +380,6 @@
 .public kDWCi_Language
 .public DWCi_SetParam_
 .public DWCi_SetParam2_
-.public FONT_FILE
 .public FS_ChangeDir
 .public FS_CloseFile
 .public FS_Init
@@ -399,8 +398,6 @@
 .public FX_DivS32
 .public FX_Init
 .public FX_ModS32
-.public Font_S_CANV
-.public Font_TaskLoad
 .public G2S_GetBG0ScrPtr
 .public G2_GetBG0CharPtr
 .public G2_GetBG0ScrPtr
@@ -457,7 +454,6 @@
 .public GX_SetGraphicsMode
 .public GX_VBlankIntr
 .public GXx_SetMasterBrightness_
-.public KONT_FILE
 .public Keyboard10_BTN_OUT
 .public Keyboard10_CL_BTN
 .public Keyboard10_CL_KEY
@@ -562,7 +558,6 @@
 .public MemAni
 .public MemArchive
 .public MemEffect
-.public MemFont
 .public MemInput
 .public MemKb
 .public MemKb10
@@ -620,7 +615,6 @@
 .public PMi_SendLEDPatternCommand
 .public RTC_Init
 .public SKEY_TOUCH_SND
-.public START_CHR
 .public SceneSetAossButton_Button
 .public SceneSetAossButton_Draw
 .public SceneSetAossButton_EndScene
@@ -717,7 +711,6 @@
 .public ov02_02352646
 .public ov02_02352880
 .public ov02_02352F1C
-.public ov02_02352F2E
 .public ov02_02352F60
 .public ov02_02352F64
 .public ov02_02352F6C
@@ -770,9 +763,6 @@
 .public ov02_02354450
 .public ov02_02354458
 .public ov02_02354460
-.public ov02_02354474
-.public ov02_02354484
-.public ov02_02354494
 .public ov02_02359A0C
 .public ov02_0235AA6C
 .public ov02_0235AACC

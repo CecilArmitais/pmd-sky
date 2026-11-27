@@ -389,7 +389,6 @@
 .public FX_DivS32
 .public FX_Init
 .public FX_ModS32
-.public Font_TaskLoad
 .public G2S_GetBG0ScrPtr
 .public G2_GetBG0CharPtr
 .public G2_GetBG0ScrPtr
@@ -518,7 +517,6 @@
 .public MemAni
 .public MemArchive
 .public MemEffect
-.public MemFont
 .public MemInput
 .public MemKb
 .public MemKb10

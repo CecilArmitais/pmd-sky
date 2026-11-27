@@ -484,7 +484,6 @@
 .public FX_DivS32
 .public FX_Init
 .public FX_ModS32
-.public Font_TaskLoad
 .public ForceStopSeq
 .public Free
 .public FreeAtermApcNetwork
@@ -991,9 +990,6 @@
 .public AC_CONFIG
 .public ARCHIVE_NAME
 .public ov02_02352F1C
-.public START_CHR
-.public Font_S_CANV
-.public ov02_02352F2E
 .public DWCi_R_SCR
 .public ov02_02352F60
 .public ov02_02352F64
@@ -1050,11 +1046,6 @@
 .public ov02_02354450
 .public ov02_02354458
 .public ov02_02354460
-.public KONT_FILE
-.public FONT_FILE
-.public ov02_02354474
-.public ov02_02354484
-.public ov02_02354494
 .public ov02_0235853C
 .public ov02_02358540
 .public ov02_0235855C
@@ -1114,7 +1105,6 @@
 .public ov02_0235AB1C
 .public MemArchive
 .public MemEffect
-.public MemFont
 .public ov02_0235AB8C
 .public MemInput
 .public ov02_0235AB94

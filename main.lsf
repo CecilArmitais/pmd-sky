@@ -1023,7 +1023,7 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/cellInfo.o (.text)
 	Object lib/NitroDWC/util/src/deque.o (.text)
 	Object lib/NitroDWC/util/src/effect.o (.text)
-	Object asm/overlay_02_font.o
+	Object lib/NitroDWC/util/src/font.o (.text)
 	Object lib/NitroDWC/util/src/foundation.o (.text)
 	Object lib/NitroDWC/util/src/graphics.o (.text)
 	Object lib/NitroDWC/util/src/heap_1.o (.text)
@@ -1106,9 +1106,9 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/dwc_mov_wh.o (.data)
 	Object lib/NitroDWC/util/src/archive.o (.rodata)
 	Object lib/NitroDWC/util/src/archive.o (.data)
-	Object asm/overlay_02_data_02354464.o
+	Object lib/NitroDWC/util/src/font.o (.data)
 	Object lib/NitroDWC/util/src/effect.o (.rodata)
-	Object asm/overlay_02_rodata_02352F28.o
+	Object lib/NitroDWC/util/src/font.o (.rodata)
 	Object lib/NitroDWC/util/src/foundation.o (.rodata)
 	Object lib/NitroDWC/util/src/task.o (.rodata)
 	Object lib/NitroSystem/snd/src/main.o (.bss)
@@ -1177,7 +1177,7 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/cell.o (.bss)
 	Object lib/NitroDWC/util/src/cellInfo.o (.bss)
 	Object lib/NitroDWC/util/src/effect.o (.bss)
-	Object asm/overlay_02_bss_0235AB84.o
+	Object lib/NitroDWC/util/src/font.o (.bss)
 	Object lib/NitroDWC/util/src/heap_1.o (.bss)
 	Object asm/overlay_02_bss_0235AB8C.o
 	Object lib/NitroDWC/util/src/interrupt.o (.bss)

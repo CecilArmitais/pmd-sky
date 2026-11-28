@@ -1,6 +1,4 @@
 #pragma once
-.public acAlloc
-.public acFree
 .public AddKey
 .public AlarmCallback__023308B8
 .public AlarmCallback__02331B84
@@ -761,18 +759,6 @@
 .public SOC_Startup
 .public SOC_U32to4U8
 .public ScanAP
-.public SceneSetTest_Button
-.public SceneSetTest_Draw
-.public SceneSetTest_EndScene
-.public SceneSetTest_EndScene1
-.public SceneSetTest_EndScene2
-.public initAc
-.public SceneSetTest_InitGraphics
-.public SceneSetTest_Input
-.public SceneSetTest_ProcInit
-.public SceneSetTest_ProcInit1
-.public SceneSetTest_ProcScene
-.public taskAc
 .public DWCi_SBlSet
 .public SelectChannel
 .public SendBroadcast
@@ -886,7 +872,6 @@
 .public ov02_02351C8C
 .public ov02_0235208C
 .public PLT_ANIME
-.public AC_CONFIG
 .public ARCHIVE_NAME
 .public ov02_02352F1C
 .public DWCi_R_SCR
@@ -903,9 +888,6 @@
 .public ov02_02353088
 .public ov02_023530C8
 .public ov02_023534FC
-.public ov02_02353C3C
-.public ov02_02353C54
-.public ov02_02353C6C
 .public ov02_02353DE4
 .public ov02_02353DF8
 .public ov02_02353E0C
@@ -986,7 +968,6 @@
 .public MemAni
 .public ov02_0235AA6C
 .public MsgCmn
-.public ov02_0235AB1C
 .public MemArchive
 .public MemEffect
 .public ov02_0235ABB0

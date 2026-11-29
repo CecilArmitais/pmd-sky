@@ -898,7 +898,6 @@ Overlay OVY_0
 	Object lib/NitroDWC/base/src/dwc_ghttp.o (.bss)
 	Object lib/NitroDWC/bm/src/dwc_backup.o (.bss)
 	Object lib/NitroDWC/bm/src/dwc_backup.o (.bss)
-	Object ovy00_vendor/overlay_00_bss_023276EE.o
 	Object lib/NitroDWC/bm/src/dwc_backup.o (.bss)
 	Object ovy00_vendor/overlay_00_bss_02327720.o
 	Object lib/NitroDWC/gs/common/src/nonport.o (.bss)

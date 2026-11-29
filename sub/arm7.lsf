@@ -94,7 +94,6 @@ Autoload WRAM
 	Object asm/wram_bss_03809030.o
 	Object lib/NitroSDK/card/src/card_common.o (.bss)
 	Object lib/NitroSDK/card/src/card_spi.o (.bss)
-	Object asm/wram_bss_03809674.o
 	Object lib/NitroSDK/card/src/card_rom.o (.bss)
 	Object lib/NitroSDK/card/src/ARM7/card_pullOut.o (.bss)
 	Object lib/NitroSDK/spi/src/ARM7/spi.o (.bss)

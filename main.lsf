@@ -1032,7 +1032,7 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/list_1.o (.text)
 	Object lib/NitroDWC/util/src/obj.o (.text)
 	Object lib/NitroDWC/util/src/objVram.o (.text)
-	Object asm/overlay_02_str.o
+	Object lib/NitroDWC/util/src/str.o (.text)
 	Object lib/NitroDWC/util/src/sub.o (.text)
 	Object lib/NitroDWC/util/src/task.o (.text)
 	Object asm/overlay_02_task.o

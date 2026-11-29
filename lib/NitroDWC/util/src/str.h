@@ -18,7 +18,7 @@
 // •Ô’l : int     - •¶Žš—ñ‚Ì’·‚³
 //-----------------------------------------------------------------------------
 int  DWCi_STRlNLen(const char* s, int maxlen);
-int  DWCi_STRlConvertStringAsciiToUnicode(wchar_t* dst, const char* src, int num);
+int  DWCi_STRlConvertStringAsciiToUnicode(wchar_t* dst, const char* src, int len);
 
 
 #endif         // STR_H

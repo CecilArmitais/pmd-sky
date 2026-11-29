@@ -1076,9 +1076,7 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/setting.o (.data)
 	Object lib/NitroDWC/util/src/sound.o (.data)
 	Object lib/NitroDWC/util/src/step.o (.data)
-	Object asm/overlay_02_data_02353DE4.o
 	Object lib/NitroDWC/util/src/dwc_mov_mbp.o (.data)
-	Object asm/overlay_02_data_02353EC8.o
 	Object lib/NitroDWC/util/src/anime.o (.rodata)
 	Object lib/NitroDWC/util/src/button.o (.rodata)
 	Object lib/NitroDWC/util/src/common.o (.rodata)

@@ -27,7 +27,7 @@ InitWfcSettingsOverlay: ; 0x02329520
 	mov r1, #0
 	mov r2, #0x10
 #endif
-	bl Dwc_StartUtility
+	bl DWC_StartUtility
 	mov r0, r4
 	bl MemFree
 	ldmia sp!, {r4, pc}

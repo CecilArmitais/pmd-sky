@@ -10,7 +10,7 @@ OPTFLAGS_SDK   := -O4,p
 include config.mk
 
 ALL_BUILDDIRS  := $(BUILD_DIR)/lib
-EXTRA_LIB_OBJS := $(BUILD_DIR)/lib/NitroDWC/util/src/heap_1.o $(BUILD_DIR)/lib/NitroDWC/util/src/list_1.o $(BUILD_DIR)/lib/NitroDWC/util/src/search_1.o
+EXTRA_LIB_OBJS := $(BUILD_DIR)/lib/NitroDWC/util/src/heap_1.o $(BUILD_DIR)/lib/NitroDWC/util/src/list_1.o $(BUILD_DIR)/lib/NitroDWC/util/src/search_1.o $(BUILD_DIR)/lib/NitroDWC/util/src/main_1.o
 include common.mk
 include filesystem.mk
 
@@ -21,6 +21,9 @@ $(BUILD_DIR)/lib/NitroDWC/util/src/list_1.o: $(BUILD_DIR)/lib/NitroDWC/util/src/
 	cp $< $@
 
 $(BUILD_DIR)/lib/NitroDWC/util/src/search_1.o: $(BUILD_DIR)/lib/NitroDWC/util/src/search.o
+	cp $< $@
+
+$(BUILD_DIR)/lib/NitroDWC/util/src/main_1.o: $(BUILD_DIR)/lib/NitroDWC/util/src/main.o
 	cp $< $@
 
 ROM             := $(BUILD_DIR)/$(buildname).nds

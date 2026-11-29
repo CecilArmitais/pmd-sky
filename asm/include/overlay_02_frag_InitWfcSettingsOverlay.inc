@@ -125,7 +125,7 @@
 .public DisconnectAP
 .public DrawGlyph1D
 .public DrawGlyphLine
-.public Dwc_StartUtility
+.public DWC_StartUtility
 .public DWCi_ANIMElEnd
 .public DWCi_ANIMElInitEx
 .public DWCi_AOSSlEnd
@@ -592,10 +592,6 @@
 .public MY_MD5Final
 .public MY_MD5Init
 .public MY_MD5Update
-.public Main_CheckParam
-.public Main_InitGame
-.public Main_InitGraph
-.public Main_ProcEnd
 .public MakeKey
 .public MakeSendSeqID
 .public MemAlloc
@@ -887,7 +883,6 @@
 .public ov02_0235307C
 .public ov02_02353088
 .public ov02_023530C8
-.public ov02_023534FC
 .public ov02_02353DE4
 .public ov02_02353DF8
 .public ov02_02353E0C
@@ -966,7 +961,6 @@
 .public ov02_02359A0C
 .public ov02_0235A204
 .public MemAni
-.public ov02_0235AA6C
 .public MsgCmn
 .public MemArchive
 .public MemEffect

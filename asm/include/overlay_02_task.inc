@@ -363,7 +363,7 @@
 .public DWCi_WINlIsInit
 .public DrawGlyph1D
 .public DrawGlyphLine
-.public Dwc_StartUtility
+.public DWC_StartUtility
 .public DWCi_GetParam_
 .public DWCi_GetParam2_
 .public DWCi_Language
@@ -467,10 +467,6 @@
 .public MIi_CpuCopy16
 .public MIi_CpuCopy32
 .public MIi_CpuCopyFast
-.public Main_CheckParam
-.public Main_InitGame
-.public Main_InitGraph
-.public Main_ProcEnd
 .public MemAni
 .public MemArchive
 .public MemEffect
@@ -573,7 +569,6 @@
 .public memset
 .public ov02_0232FD40
 .public ov02_02359A0C
-.public ov02_0235AA6C
 .public ov02_0235ABB0
 .public soAlloc
 .public soFree

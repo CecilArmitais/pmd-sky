@@ -771,7 +771,7 @@ Overlay OVY_0
 	Object lib/NitroDWC/gs/src/md5c.o (.rodata)
 	Object lib/NitroDWC/gs/common/src/nonport.o (.rodata)
 	Object lib/NitroDWC/gs/common/src/gsSHA1.o (.rodata)
-	Object ovy00_vendor/overlay_00_rodata_02318484.o (.rodata)
+	Object lib/NitroDWC/gs/common/src/gsSSL.o (.rodata)
 	Object lib/NitroDWC/gs/ghttp/src/ghttpPost.o (.rodata)
 	Object lib/NitroDWC/gs/ghttp/src/ghttpProcess.o (.rodata)
 	Object lib/NitroDWC/gs/gstats/src/gstats.o (.rodata)

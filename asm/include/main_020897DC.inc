@@ -36,5 +36,5 @@
 .public _020B333C
 .public errno
 .public _msl_strnicmp__02086FFC
-.public NotANumber
+.public nan
 .public sub_020895F4

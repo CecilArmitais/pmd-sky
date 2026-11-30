@@ -149,7 +149,7 @@ _020868A8:
 	mov r0, r0, lsr #0x1e
 	tst r0, #1
 	beq _020868E0
-	bl _flush_line_buffered_output_files
+	bl __flush_line_buffered_output_files
 	cmp r0, #0
 	beq _020868E0
 	mov r0, #1
@@ -227,7 +227,7 @@ _020869C0:
 	mov r0, r7
 	mov r1, sl
 	mov r2, sl
-	bl _load_buffer
+	bl __load_buffer
 	cmp r0, #0
 	beq _02086A14
 	cmp r0, #1
@@ -277,7 +277,7 @@ _02086A68:
 	mov r0, r7
 	mov r2, #1
 	str r4, [r7, #0x20]
-	bl _load_buffer
+	bl __load_buffer
 	cmp r0, #0
 	beq _02086AD4
 	cmp r0, #1
@@ -300,7 +300,7 @@ _02086AD4:
 	str r6, [r7, #0x1c]
 	str sl, [r7, #0x20]
 	add r5, r5, r1
-	bl _prep_buffer
+	bl __prep_buffer
 	mov r0, #0
 	str r0, [r7, #0x28]
 _02086AF4:
@@ -349,7 +349,7 @@ fflush: ; 0x02086B7C
 	stmdb sp!, {r4, lr}
 	movs r4, r0
 	bne _02086B90
-	bl _flush_all
+	bl __flush_all
 	ldmia sp!, {r4, pc}
 _02086B90:
 	ldrb r0, [r4, #0xd]
@@ -393,7 +393,7 @@ _02086BB4:
 _02086C20:
 	mov r0, r4
 	mov r1, #0
-	bl _flush_buffer
+	bl __flush_buffer
 	cmp r0, #0
 	mov r0, #0
 	beq _02086C4C
@@ -601,7 +601,7 @@ _02086ED0:
 	cmp r1, #1
 	bne _02086F20
 	mov r1, #0
-	bl _flush_buffer
+	bl __flush_buffer
 	cmp r0, #0
 	beq _02086F20
 	mov r0, #1

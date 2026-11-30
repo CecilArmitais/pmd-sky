@@ -541,7 +541,8 @@ Static main
 	Object lib/NitroSDK/cht/src/pictocatch.o
 	Object lib/NitroSDK/std/src/std_string.o
 	Object lib/NitroSDK/std/src/std_sprintf.o (.text)
-	Object lib/MSL_C/asm/msl.o
+	Object lib/MSL_C/asm/MSL_ARM_math_arm.o
+	Object lib/MSL_C/asm/MSL_Common_ansi_files.o
 	Object lib/MSL_C/src/arith.o
     Object lib/MSL_C/asm/MSL_Common_buffer_io.o
 	Object asm/main_02086568.o

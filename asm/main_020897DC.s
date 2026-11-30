@@ -645,7 +645,7 @@ _0208A020:
 	ldr r1, [sp, #0x28]
 	cmp r1, #0
 	beq _0208A054
-	bl NotANumber
+	bl nan
 	mov r2, r0
 	mov r0, #0
 	mov r3, r1
@@ -653,7 +653,7 @@ _0208A020:
 	bl _dsub
 	b _0208A058
 _0208A054:
-	bl NotANumber
+	bl nan
 _0208A058:
 	ldr r2, [sp, #0x2c]
 	add r2, r2, r5

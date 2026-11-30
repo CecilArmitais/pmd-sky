@@ -257,12 +257,12 @@
 .public __vsprintf_internal_slice
 .public __call_static_initializers
 .public _dec2num
-.public _flush_all
-.public _flush_buffer
-.public _flush_line_buffered_output_files
+.public __flush_all
+.public __flush_buffer
+.public __flush_line_buffered_output_files
 .public _fread
 .public _fseek
-.public _load_buffer
+.public __load_buffer
 .public _num2dec
 .public _strtold
 .public _strtoul
@@ -282,7 +282,7 @@
 .public longlong2str
 .public memset
 .public MISSION_FLOOR_RANKS_AND_ITEM_LISTS_1
-.public NotANumber
+.public nan
 .public NOTE_MODIFY_FLAG_MSG
 .public rewind
 .public snprintf

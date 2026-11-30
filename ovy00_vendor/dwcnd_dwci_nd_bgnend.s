@@ -8,7 +8,7 @@ strAlloc: ; 0x022EFC3C
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	bl DWCi_Ndi_strlen
-	ldr r1, _022EFC84 ; =ov00_02327724
+	ldr r1, _022EFC84 ; =cleanupCallback
 	mov r4, r0
 	ldr r2, [r1, #0xc]
 	add r0, r4, #1
@@ -25,13 +25,13 @@ _022EFC7C:
 	mov r0, r5
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
-_022EFC84: .word ov00_02327724
+_022EFC84: .word cleanupCallback
 	arm_func_end strAlloc
 
 	arm_func_start DWCi_NdStartup
 DWCi_NdStartup: ; 0x022EFC88
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
-	ldr ip, _022EFE18 ; =ov00_02327724
+	ldr ip, _022EFE18 ; =cleanupCallback
 	mov r5, r0
 	mov r4, r1
 	str r5, [ip, #0xc]
@@ -47,37 +47,37 @@ DWCi_NdStartup: ; 0x022EFC88
 	sub r0, r1, #1
 	str r0, [ip, #0x24]
 	str r1, [ip, #8]
-	ldr r0, _022EFE1C ; =ov00_02327764
+	ldr r0, _022EFE1C ; =DWCi_Ndi_macaddr
 	mov r7, r2
 	mov r6, r3
 	str r1, [ip, #0x10]
 	bl DWCi_Ndi_getMacAddress
-	ldr r0, _022EFE20 ; =ov00_023277AC
+	ldr r0, _022EFE20 ; =DWCi_Ndi_userAgent
 	bl DWCi_Ndi_getUserAgent
 	mov r0, r7
 	bl strAlloc
-	ldr r1, _022EFE18 ; =ov00_02327724
+	ldr r1, _022EFE18 ; =cleanupCallback
 	cmp r0, #0
 	str r0, [r1, #0x10]
 	beq _022EFDD4
 	mov r0, r6
 	bl strAlloc
-	ldr r1, _022EFE18 ; =ov00_02327724
+	ldr r1, _022EFE18 ; =cleanupCallback
 	cmp r0, #0
 	str r0, [r1, #8]
 	beq _022EFDD4
 	ldr r1, [sp, #0x18]
-	ldr r0, _022EFE24 ; =ov00_02327758
+	ldr r0, _022EFE24 ; =DWCi_Ndi_dwcgamecd
 	mov r2, #4
 	bl DWCi_Ndi_encodeBASE64
-	ldr r1, _022EFE24 ; =ov00_02327758
+	ldr r1, _022EFE24 ; =DWCi_Ndi_dwcgamecd
 	mov r2, #0
 	strb r2, [r1, r0]
 	ldr r1, [sp, #0x1c]
-	ldr r0, _022EFE28 ; =ov00_02327790
+	ldr r0, _022EFE28 ; =DWCi_Ndi_password
 	mov r2, #0x10
 	bl DWCi_Ndi_encodeBASE64
-	ldr r1, _022EFE28 ; =ov00_02327790
+	ldr r1, _022EFE28 ; =DWCi_Ndi_password
 	mov r2, #0
 	strb r2, [r1, r0]
 	bl DWCi_Ndi_initHttpCallback
@@ -92,9 +92,9 @@ DWCi_NdStartup: ; 0x022EFC88
 	bl NHTTP_Startup
 	cmp r0, #0
 	beq _022EFD9C
-	ldr r0, _022EFE2C ; =ov00_02327778
+	ldr r0, _022EFE2C ; =DWCi_Ndi_strApinfo
 	bl DWCi_Ndi_getApInfo
-	ldr r1, _022EFE18 ; =ov00_02327724
+	ldr r1, _022EFE18 ; =cleanupCallback
 	str r0, [r1, #4]
 	mov r0, #1
 	str r0, [r1, #0x14]
@@ -102,46 +102,46 @@ DWCi_NdStartup: ; 0x022EFC88
 _022EFD9C:
 	bl DWCi_Ndi_exitLockGlobal
 _022EFDA0:
-	ldr r1, _022EFE18 ; =ov00_02327724
+	ldr r1, _022EFE18 ; =cleanupCallback
 	ldr r0, [r1, #8]
 	ldr r1, [r1, #0x20]
 	blx r1
-	ldr r1, _022EFE18 ; =ov00_02327724
+	ldr r1, _022EFE18 ; =cleanupCallback
 	ldr r0, [r1, #0x10]
 	ldr r1, [r1, #0x20]
 	blx r1
-	ldr r0, _022EFE18 ; =ov00_02327724
+	ldr r0, _022EFE18 ; =cleanupCallback
 	mov r1, #8
 	str r1, [r0, #0x1c]
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 _022EFDD4:
-	ldr r1, _022EFE18 ; =ov00_02327724
+	ldr r1, _022EFE18 ; =cleanupCallback
 	ldr r0, [r1, #8]
 	cmp r0, #0
 	beq _022EFDEC
 	ldr r1, [r1, #0x20]
 	blx r1
 _022EFDEC:
-	ldr r1, _022EFE18 ; =ov00_02327724
+	ldr r1, _022EFE18 ; =cleanupCallback
 	ldr r0, [r1, #0x10]
 	cmp r0, #0
 	beq _022EFE04
 	ldr r1, [r1, #0x20]
 	blx r1
 _022EFE04:
-	ldr r0, _022EFE18 ; =ov00_02327724
+	ldr r0, _022EFE18 ; =cleanupCallback
 	mov r1, #1
 	str r1, [r0, #0x1c]
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_022EFE18: .word ov00_02327724
-_022EFE1C: .word ov00_02327764
-_022EFE20: .word ov00_023277AC
-_022EFE24: .word ov00_02327758
-_022EFE28: .word ov00_02327790
-_022EFE2C: .word ov00_02327778
+_022EFE18: .word cleanupCallback
+_022EFE1C: .word DWCi_Ndi_macaddr
+_022EFE20: .word DWCi_Ndi_userAgent
+_022EFE24: .word DWCi_Ndi_dwcgamecd
+_022EFE28: .word DWCi_Ndi_password
+_022EFE2C: .word DWCi_Ndi_strApinfo
 	arm_func_end DWCi_NdStartup
 
 	arm_func_start nhttpCleanupCallback
@@ -150,25 +150,25 @@ nhttpCleanupCallback: ; 0x022EFE30
 	bl DWCi_Ndi_freeAttr
 	bl DWCi_Ndi_exitLockGlobal
 	bl DWCi_Ndi_exitHttpCallback
-	ldr r1, _022EFE70 ; =ov00_02327724
+	ldr r1, _022EFE70 ; =cleanupCallback
 	ldr r0, [r1, #8]
 	ldr r1, [r1, #0x20]
 	blx r1
-	ldr r1, _022EFE70 ; =ov00_02327724
+	ldr r1, _022EFE70 ; =cleanupCallback
 	ldr r0, [r1, #0x10]
 	ldr r1, [r1, #0x20]
 	blx r1
-	ldr r0, _022EFE70 ; =ov00_02327724
+	ldr r0, _022EFE70 ; =cleanupCallback
 	ldr r0, [r0]
 	blx r0
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_022EFE70: .word ov00_02327724
+_022EFE70: .word cleanupCallback
 	arm_func_end nhttpCleanupCallback
 
 	arm_func_start DWCi_NdCleanupAsync
 DWCi_NdCleanupAsync: ; 0x022EFE74
-	ldr r1, _022EFE90 ; =ov00_02327724
+	ldr r1, _022EFE90 ; =cleanupCallback
 	mov r2, #0
 	str r2, [r1, #0x14]
 	str r0, [r1]
@@ -176,7 +176,7 @@ DWCi_NdCleanupAsync: ; 0x022EFE74
 	ldr r0, _022EFE98 ; =nhttpCleanupCallback
 	bx ip
 	.align 2, 0
-_022EFE90: .word ov00_02327724
+_022EFE90: .word cleanupCallback
 _022EFE94: .word NHTTP_CleanupAsync
 _022EFE98: .word nhttpCleanupCallback
 	arm_func_end DWCi_NdCleanupAsync

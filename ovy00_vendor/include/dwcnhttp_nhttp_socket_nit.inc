@@ -9,4 +9,4 @@
 .public SOC_Send
 .public SOC_Shutdown
 .public SOC_Socket
-.public ov00_02328320
+.public ssl_seed

@@ -36,10 +36,10 @@ DWCi_Ndi_intToStrFigure: ; 0x022F11A8
 	mov r4, r5
 	mov r0, r5
 _022F11E0:
-	ldr r1, _022F127C ; =ov00_02318324
+	ldr r1, _022F127C ; =rdx
 	add r1, r1, r4, lsl #3
 	ldr r6, [r1, #4]
-	ldr r1, _022F127C ; =ov00_02318324
+	ldr r1, _022F127C ; =rdx
 	cmp r8, r6
 	ldr r7, [r1, r4, lsl #3]
 	cmpeq sb, r7
@@ -79,7 +79,7 @@ _022F1258:
 	.align 2, 0
 _022F1274: .word 0x01634578
 _022F1278: .word 0x5D8A0000
-_022F127C: .word ov00_02318324
+_022F127C: .word rdx
 	arm_func_end DWCi_Ndi_intToStrFigure
 
 	arm_func_start DWCi_Ndi_hexToStrFigure

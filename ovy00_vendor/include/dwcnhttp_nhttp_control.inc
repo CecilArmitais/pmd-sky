@@ -1,7 +1,7 @@
 #pragma once
+.public NHTTPi_alloc
 .public NHTTPi_compareToken
+.public NHTTPi_error
 .public NHTTPi_memfind
+.public NHTTPi_strMultipartBound
 .public NHTTPi_strlen
-.public ov00_023183B7
-.public ov00_02327944
-.public ov00_02327948

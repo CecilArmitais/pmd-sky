@@ -13,14 +13,14 @@ SslAuthCallback: ; 0x022F298C
 	arm_func_start NHTTPi_SetSSLseed
 NHTTPi_SetSSLseed: ; 0x022F2998
 	stmdb sp!, {r3, lr}
-	ldr r0, _022F29B4 ; =ov00_02328320
+	ldr r0, _022F29B4 ; =ssl_seed
 	bl OS_GetLowEntropyData
-	ldr r0, _022F29B4 ; =ov00_02328320
+	ldr r0, _022F29B4 ; =ssl_seed
 	mov r1, #0x20
 	bl CPS_SslAddRandomSeed
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_022F29B4: .word ov00_02328320
+_022F29B4: .word ssl_seed
 	arm_func_end NHTTPi_SetSSLseed
 
 	arm_func_start NHTTPi_SocOpen

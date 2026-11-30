@@ -768,8 +768,13 @@ Overlay OVY_0
 	Object lib/NitroDWC/bm/src/dwc_bm_init.o (.rodata)
 	Object lib/NitroDWC/bm/src/util_wifiidtool.o (.rodata)
 	Object ovy00_vendor/dwcranking_rodata.o
-	Object ovy00_vendor/dwcnd_rodata.o
-	Object ovy00_vendor/dwcnhttp_rodata.o
+	Object ovy00_vendor/dwcnd_dwci_nd_base64_rodata.o
+	Object ovy00_vendor/dwcnd_dwci_nd_dwc_nitr_rodata.o
+	Object ovy00_vendor/dwcnd_dwci_nd_fileapi_rodata.o
+	Object ovy00_vendor/dwcnd_dwci_nd_string_rodata.o
+	Object ovy00_vendor/dwcnhttp_nhttp_request_rodata.o
+	Object ovy00_vendor/dwcnhttp_nhttp_thread_rodata.o
+	Object ovy00_vendor/dwcnhttp_nhttp_token_rodata.o
 	Object lib/NitroDWC/gs/src/md5c.o (.rodata)
 	Object lib/NitroDWC/gs/common/src/nonport.o (.rodata)
 	Object lib/NitroDWC/gs/common/src/gsSHA1.o (.rodata)
@@ -789,7 +794,9 @@ Overlay OVY_0
 	Object lib/NitroWiFi/soc/src/socl_bind.o (.data)
 	Object lib/NitroWiFi/soc/src/socl_const.o (.data)
 	Object lib/NitroWiFi/soc/src/soc.o (.data)
-	Object ovy00_vendor/ssl_data.o
+	Object ovy00_vendor/ssl_ssl_data.o
+	Object ovy00_vendor/ssl_md5_data.o
+	Object ovy00_vendor/ssl_sha1_data.o
 	Object lib/NitroDWC/ac/src/makelist.o (.data)
 	Object lib/NitroDWC/ac/src/test.o (.data)
 	Object lib/NitroDWC/ac/src/shop_usb.o (.data)
@@ -823,9 +830,13 @@ Overlay OVY_0
 	Object lib/NitroDWC/base/src/dwc_match.o (.data)
 	Object lib/NitroDWC/base/src/dwc_transport.o (.data)
 	Object ovy00_vendor/dwcranking_data.o
-	Object ovy00_vendor/overlay_00_data_0231A44C.o
-	Object ovy00_vendor/dwcnd_data.o
-	Object ovy00_vendor/dwcnhttp_data.o
+	Object ovy00_vendor/dwcnd_dwci_nd_ca_data.o
+	Object ovy00_vendor/dwcnd_dwci_nd_dwc_nitr_data.o
+	Object ovy00_vendor/dwcnd_dwci_nd_fileapi_data.o
+	Object ovy00_vendor/dwcnd_dwci_nd_filelist_data.o
+	Object ovy00_vendor/dwcnhttp_nhttp_request_data.o
+	Object ovy00_vendor/dwcnhttp_nhttp_response_data.o
+	Object ovy00_vendor/dwcnhttp_nhttp_thread_data.o
 	Object lib/NitroDWC/gs/common/src/nonport.o (.data)
 	Object lib/NitroDWC/gs/common/src/gsAvailable.o (.data)
 	Object lib/NitroDWC/gs/ghttp/src/ghttpBuffer.o (.data)
@@ -905,8 +916,14 @@ Overlay OVY_0
 	Object lib/NitroDWC/bm/src/dwc_backup.o (.bss)
 	Object lib/NitroDWC/bm/src/dwc_backup.o (.bss)
 	Object ovy00_vendor/dwcranking_bss.o
-	Object ovy00_vendor/dwcnd_bss.o
-	Object ovy00_vendor/dwcnhttp_bss.o
+	Object ovy00_vendor/dwcnd_dwci_nd_bgnend_bss.o
+	Object ovy00_vendor/dwcnd_dwci_nd_dwc_nitr_bss.o
+	Object ovy00_vendor/dwcnd_dwci_nd_fileapi_bss.o
+	Object ovy00_vendor/dwcnd_dwci_nd_os_nitro_bss.o
+	Object ovy00_vendor/dwcnhttp_nhttp_bgnend_bss.o
+	Object ovy00_vendor/dwcnhttp_nhttp_os_nitro_bss.o
+	Object ovy00_vendor/dwcnhttp_nhttp_socket_nit_bss.o
+	Object ovy00_vendor/dwcnhttp_nhttp_thread_bss.o
 	Object lib/NitroDWC/gs/common/src/nonport.o (.bss)
 	Object lib/NitroDWC/gs/common/src/gsAvailable.o (.bss)
 	Object lib/NitroDWC/gs/common/src/gsLargeInt.o (.bss)

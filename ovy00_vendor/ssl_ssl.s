@@ -9,7 +9,7 @@ find_session_from_id: ; 0x022CFAEC
 	mov r7, r0
 	bl OS_DisableInterrupts
 	mov r4, #0
-	ldr r6, _022CFB7C ; =ov00_02326AC8
+	ldr r6, _022CFB7C ; =session
 	mov r5, r0
 	strb r4, [r7, #0x30]
 	mov r8, #0x20
@@ -45,7 +45,7 @@ _022CFB70:
 	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
-_022CFB7C: .word ov00_02326AC8
+_022CFB7C: .word session
 	arm_func_end find_session_from_id
 
 	arm_func_start find_session_from_IP
@@ -56,7 +56,7 @@ find_session_from_IP: ; 0x022CFB80
 	mov r6, r2
 	bl OS_DisableInterrupts
 	mov r1, #0
-	ldr r5, _022CFC1C ; =ov00_02326AC8
+	ldr r5, _022CFC1C ; =session
 	mov r4, r0
 	strb r1, [r8, #0x30]
 _022CFBA4:
@@ -93,7 +93,7 @@ _022CFC10:
 	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
-_022CFC1C: .word ov00_02326AC8
+_022CFC1C: .word session
 	arm_func_end find_session_from_IP
 
 	arm_func_start cache_session
@@ -105,7 +105,7 @@ cache_session: ; 0x022CFC20
 	bl OS_DisableInterrupts
 	mov r4, r0
 	bl OS_GetTick
-	ldr sb, _022CFD08 ; =ov00_02326AC8
+	ldr sb, _022CFD08 ; =session
 	mov r5, r0, lsr #0x10
 	mov r2, #0
 	mov r0, r2
@@ -161,7 +161,7 @@ _022CFCC8:
 	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	.align 2, 0
-_022CFD08: .word ov00_02326AC8
+_022CFD08: .word session
 	arm_func_end cache_session
 
 	arm_func_start purge_session
@@ -169,7 +169,7 @@ purge_session: ; 0x022CFD0C
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	bl OS_DisableInterrupts
-	ldr r7, _022CFD70 ; =ov00_02326AC8
+	ldr r7, _022CFD70 ; =session
 	mov r6, r0
 	mov r5, #0
 	mov r4, #0x20
@@ -195,7 +195,7 @@ _022CFD64:
 	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
-_022CFD70: .word ov00_02326AC8
+_022CFD70: .word session
 	arm_func_end purge_session
 
 	arm_func_start date2sec
@@ -219,26 +219,26 @@ _022CFDA8: .word 0x386D4380
 
 	arm_func_start CPS_GetSslHandshakePriority
 CPS_GetSslHandshakePriority: ; 0x022CFDAC
-	ldr r0, _022CFDB8 ; =ov00_023188CC
+	ldr r0, _022CFDB8 ; =pairlist
 	ldr r0, [r0, #4]
 	bx lr
 	.align 2, 0
-_022CFDB8: .word ov00_023188CC
+_022CFDB8: .word pairlist
 	arm_func_end CPS_GetSslHandshakePriority
 
 	arm_func_start CPS_SetSslHandshakePriority
 CPS_SetSslHandshakePriority: ; 0x022CFDBC
-	ldr r1, _022CFDC8 ; =ov00_023188CC
+	ldr r1, _022CFDC8 ; =pairlist
 	str r0, [r1, #4]
 	bx lr
 	.align 2, 0
-_022CFDC8: .word ov00_023188CC
+_022CFDC8: .word pairlist
 	arm_func_end CPS_SetSslHandshakePriority
 
 	arm_func_start enter_computebound
 enter_computebound: ; 0x022CFDCC
 	stmdb sp!, {r3, r4, r5, lr}
-	ldr r0, _022CFE10 ; =ov00_023188CC
+	ldr r0, _022CFE10 ; =pairlist
 	ldr r0, [r0, #4]
 	cmp r0, #0x20
 	mvnhs r0, #0
@@ -247,7 +247,7 @@ enter_computebound: ; 0x022CFDCC
 	ldr r5, [r0, #4]
 	mov r0, r5
 	bl OS_GetThreadPriority
-	ldr r1, _022CFE10 ; =ov00_023188CC
+	ldr r1, _022CFE10 ; =pairlist
 	mov r4, r0
 	ldr r1, [r1, #4]
 	mov r0, r5
@@ -255,7 +255,7 @@ enter_computebound: ; 0x022CFDCC
 	mov r0, r4
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_022CFE10: .word ov00_023188CC
+_022CFE10: .word pairlist
 _022CFE14: .word OSi_ThreadInfo
 	arm_func_end enter_computebound
 
@@ -575,7 +575,7 @@ _022D0218:
 	b _022D04C4
 _022D0228:
 	ldr r6, [sp, #4]
-	ldr sl, _022D04D8 ; =ov00_023188D4
+	ldr sl, _022D04D8 ; =object
 	mov r5, #0
 _022D0234:
 	ldr r7, [sl, r5, lsl #2]
@@ -770,7 +770,7 @@ _022D04C4:
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_022D04D8: .word ov00_023188D4
+_022D04D8: .word object
 	arm_func_end cert_item
 
 	arm_func_start validate_signature
@@ -1231,7 +1231,7 @@ _022D0B14:
 	arm_func_start select_method
 select_method: ; 0x022D0B1C
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
-	ldr r4, _022D0B78 ; =ov00_023188CC
+	ldr r4, _022D0B78 ; =pairlist
 	mov r8, r0
 	mov r7, r1
 	mov r6, r2
@@ -1245,7 +1245,7 @@ _022D0B34:
 	bl has_method
 	cmp r0, #0
 	beq _022D0B64
-	ldr r0, _022D0B78 ; =ov00_023188CC
+	ldr r0, _022D0B78 ; =pairlist
 	mov r1, r5, lsl #1
 	ldrh r0, [r0, r1]
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
@@ -1256,7 +1256,7 @@ _022D0B64:
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
-_022D0B78: .word ov00_023188CC
+_022D0B78: .word pairlist
 	arm_func_end select_method
 
 	arm_func_start version_ok
@@ -2575,7 +2575,7 @@ _022D1DD0: .word 0x00004805
 set_random: ; 0x022D1DD4
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x74
-	ldr r2, _022D1EF4 ; =ov00_02326AC0
+	ldr r2, _022D1EF4 ; =pool_initialized
 	mov sl, r0
 	ldrb r0, [r2]
 	mov sb, r1
@@ -2604,7 +2604,7 @@ _022D1E38:
 	addle sp, sp, #0x74
 	mov r1, #0x14
 	ldmleia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	ldr r5, _022D1EFC ; =ov00_02326C38
+	ldr r5, _022D1EFC ; =pool
 	add r6, sp, #0x18
 	mov fp, r1
 	add r4, sp, #4
@@ -2622,7 +2622,7 @@ _022D1E5C:
 	mov r0, r6
 	mov r1, r4
 	bl CPSi_sha1_result_prng
-	ldr lr, _022D1F00 ; =ov00_02326C4B
+	ldr lr, _022D1F00 ; =pool + 0x13
 	mov r3, #1
 	mov r2, #0x13
 	add ip, sp, #0x17
@@ -2650,10 +2650,10 @@ _022D1ED0:
 	add sp, sp, #0x74
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_022D1EF4: .word ov00_02326AC0
+_022D1EF4: .word pool_initialized
 _022D1EF8: .word CPSiRand32ctx
-_022D1EFC: .word ov00_02326C38
-_022D1F00: .word ov00_02326C4B
+_022D1EFC: .word pool
+_022D1F00: .word pool + 0x13
 	arm_func_end set_random
 
 	arm_func_start CPS_SslAddRandomSeed
@@ -2666,7 +2666,7 @@ CPS_SslAddRandomSeed: ; 0x022D1F04
 	bl CPSi_sha1_init
 	bl OS_DisableInterrupts
 	mov r4, r0
-	ldr r1, _022D1F6C ; =ov00_02326C38
+	ldr r1, _022D1F6C ; =pool
 	add r0, sp, #0
 	mov r2, #0x14
 	bl CPSi_sha1_calc
@@ -2674,19 +2674,19 @@ CPS_SslAddRandomSeed: ; 0x022D1F04
 	mov r2, r5
 	add r0, sp, #0
 	bl CPSi_sha1_calc
-	ldr r1, _022D1F6C ; =ov00_02326C38
+	ldr r1, _022D1F6C ; =pool
 	add r0, sp, #0
 	bl CPSi_sha1_result
 	mov r0, r4
 	bl OS_RestoreInterrupts
-	ldr r0, _022D1F70 ; =ov00_02326AC0
+	ldr r0, _022D1F70 ; =pool_initialized
 	mov r1, #1
 	strb r1, [r0]
 	add sp, sp, #0x5c
 	ldmia sp!, {r3, r4, r5, r6, pc}
 	.align 2, 0
-_022D1F6C: .word ov00_02326C38
-_022D1F70: .word ov00_02326AC0
+_022D1F6C: .word pool
+_022D1F70: .word pool_initialized
 	arm_func_end CPS_SslAddRandomSeed
 
 	arm_func_start send_change_cipher_spec_and_finished
@@ -2833,7 +2833,7 @@ _022D2184:
 	strb r6, [r0]
 	mov r1, #4
 	strb r1, [r0, #1]
-	ldr r2, _022D2258 ; =ov00_023188CC
+	ldr r2, _022D2258 ; =pairlist
 	add r0, r0, #2
 _022D219C:
 	mov r3, r6, lsl #1
@@ -2884,7 +2884,7 @@ _022D219C:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
 _022D2254: .word CPSiAlloc
-_022D2258: .word ov00_023188CC
+_022D2258: .word pairlist
 _022D225C: .word CPSiFree
 	arm_func_end send_client_hello
 
@@ -2898,7 +2898,7 @@ send_client_key_exchange: ; 0x022D2260
 	cmp r0, #0
 	beq _022D2294
 	mov r2, #0
-	ldr r0, _022D2514 ; =ov00_02318150
+	ldr r0, _022D2514 ; =alert_nocert
 	mov r3, r2
 	mov r1, #7
 	str sl, [sp]
@@ -3070,7 +3070,7 @@ _022D24B4:
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_022D2514: .word ov00_02318150
+_022D2514: .word alert_nocert
 _022D2518: .word CPSiAlloc
 _022D251C: .word CPSiFree
 	arm_func_end send_client_key_exchange
@@ -3559,7 +3559,7 @@ CPSi_SslPeriodical: ; 0x022D2B74
 	mov r5, r0
 	bl OS_DisableInterrupts
 	mov r4, #0
-	ldr r6, _022D2C48 ; =ov00_02326AC8
+	ldr r6, _022D2C48 ; =session
 	ldr r1, _022D2C4C ; =0x000003BD
 	mov r2, r4
 _022D2B90:
@@ -3613,7 +3613,7 @@ _022D2C38:
 	bne _022D2BD4
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
-_022D2C48: .word ov00_02326AC8
+_022D2C48: .word session
 _022D2C4C: .word 0x000003BD
 _022D2C50: .word OSi_ThreadInfo
 	arm_func_end CPSi_SslPeriodical
@@ -3621,12 +3621,12 @@ _022D2C50: .word OSi_ThreadInfo
 	arm_func_start CPSi_SslCleanup
 CPSi_SslCleanup: ; 0x022D2C54
 	ldr ip, _022D2C68 ; =MI_CpuFill8
-	ldr r0, _022D2C6C ; =ov00_02326AC8
+	ldr r0, _022D2C6C ; =session
 	mov r1, #0
 	mov r2, #0x170
 	bx ip
 	.align 2, 0
 _022D2C68: .word MI_CpuFill8
-_022D2C6C: .word ov00_02326AC8
+_022D2C6C: .word session
 	arm_func_end CPSi_SslCleanup
 

@@ -42,14 +42,14 @@ _022F14A0:
 	cmp r4, #0
 	strne r7, [r5, #0xc]
 	bne _022F152C
-	ldr r1, _022F1534 ; =ov00_02327948
+	ldr r1, _022F1534 ; =NHTTPi_alloc
 	mov r0, r6
 	ldr r2, [r1]
 	mov r1, #4
 	blx r2
 	cmp r0, #0
 	bne _022F14DC
-	ldr r0, _022F1538 ; =ov00_02327944
+	ldr r0, _022F1538 ; =NHTTPi_error
 	mov r1, #1
 	str r1, [r0]
 	mov r0, #0
@@ -79,8 +79,8 @@ _022F152C:
 	mov r0, #1
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
 	.align 2, 0
-_022F1534: .word ov00_02327948
-_022F1538: .word ov00_02327944
+_022F1534: .word NHTTPi_alloc
+_022F1538: .word NHTTPi_error
 	arm_func_end addHdrList
 
 	arm_func_start NHTTPi_getHdrFromList
@@ -137,7 +137,7 @@ checkTagPost: ; 0x022F15B4
 	cmp r0, #0
 	movlt r0, #1
 	ldmltia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	ldr r6, _022F1650 ; =ov00_023183B7
+	ldr r6, _022F1650 ; =NHTTPi_strMultipartBound + 0x13
 	mov fp, #0x13
 	mov r4, #0x12
 _022F15F0:
@@ -168,7 +168,7 @@ _022F1638:
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_022F1650: .word ov00_023183B7
+_022F1650: .word NHTTPi_strMultipartBound + 0x13
 	arm_func_end checkTagPost
 
 	arm_func_start NHTTP_AddHeaderField

@@ -6,12 +6,12 @@
 	arm_func_start DWCi_Ndi_initLockGlobal
 DWCi_Ndi_initLockGlobal: ; 0x022F0FF4
 	stmdb sp!, {r3, lr}
-	ldr r0, _022F1008 ; =ov00_02327928
+	ldr r0, _022F1008 ; =g_MutexAttr
 	bl OS_InitMutex
 	mov r0, #1
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_022F1008: .word ov00_02327928
+_022F1008: .word g_MutexAttr
 	arm_func_end DWCi_Ndi_initLockGlobal
 
 	arm_func_start DWCi_Ndi_exitLockGlobal
@@ -22,36 +22,36 @@ DWCi_Ndi_exitLockGlobal: ; 0x022F100C
 	arm_func_start DWCi_Ndi_lockGlobal
 DWCi_Ndi_lockGlobal: ; 0x022F1010
 	ldr ip, _022F101C ; =OS_LockMutex
-	ldr r0, _022F1020 ; =ov00_02327928
+	ldr r0, _022F1020 ; =g_MutexAttr
 	bx ip
 	.align 2, 0
 _022F101C: .word OS_LockMutex
-_022F1020: .word ov00_02327928
+_022F1020: .word g_MutexAttr
 	arm_func_end DWCi_Ndi_lockGlobal
 
 	arm_func_start DWCi_Ndi_unlockGlobal
 DWCi_Ndi_unlockGlobal: ; 0x022F1024
 	ldr ip, _022F1030 ; =OS_UnlockMutex
-	ldr r0, _022F1034 ; =ov00_02327928
+	ldr r0, _022F1034 ; =g_MutexAttr
 	bx ip
 	.align 2, 0
 _022F1030: .word OS_UnlockMutex
-_022F1034: .word ov00_02327928
+_022F1034: .word g_MutexAttr
 	arm_func_end DWCi_Ndi_unlockGlobal
 
 	arm_func_start DWCi_Ndi_initHttpCallback
 DWCi_Ndi_initHttpCallback: ; 0x022F1038
 	stmdb sp!, {r3, lr}
-	ldr r0, _022F1058 ; =ov00_02327910
+	ldr r0, _022F1058 ; =g_MutexHttp
 	bl OS_InitMutex
-	ldr r0, _022F105C ; =ov00_0232790C
+	ldr r0, _022F105C ; =g_rightHTTPComm
 	mov r1, #0
 	str r1, [r0]
 	mov r0, #1
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_022F1058: .word ov00_02327910
-_022F105C: .word ov00_0232790C
+_022F1058: .word g_MutexHttp
+_022F105C: .word g_rightHTTPComm
 	arm_func_end DWCi_Ndi_initHttpCallback
 
 	arm_func_start DWCi_Ndi_exitHttpCallback
@@ -62,40 +62,40 @@ DWCi_Ndi_exitHttpCallback: ; 0x022F1060
 	arm_func_start DWCi_Ndi_prepareHttpCallback
 DWCi_Ndi_prepareHttpCallback: ; 0x022F1064
 	stmdb sp!, {r4, lr}
-	ldr r0, _022F10A4 ; =ov00_02327910
+	ldr r0, _022F10A4 ; =g_MutexHttp
 	bl OS_LockMutex
-	ldr r0, _022F10A8 ; =ov00_0232790C
+	ldr r0, _022F10A8 ; =g_rightHTTPComm
 	ldr r0, [r0]
 	cmp r0, #0
 	moveq r4, #1
 	movne r4, #0
 	cmp r4, #0
-	ldrne r0, _022F10A8 ; =ov00_0232790C
+	ldrne r0, _022F10A8 ; =g_rightHTTPComm
 	movne r1, #1
 	strne r1, [r0]
-	ldr r0, _022F10A4 ; =ov00_02327910
+	ldr r0, _022F10A4 ; =g_MutexHttp
 	bl OS_UnlockMutex
 	mov r0, r4
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_022F10A4: .word ov00_02327910
-_022F10A8: .word ov00_0232790C
+_022F10A4: .word g_MutexHttp
+_022F10A8: .word g_rightHTTPComm
 	arm_func_end DWCi_Ndi_prepareHttpCallback
 
 	arm_func_start DWCi_Ndi_unprepareHttpCallback
 DWCi_Ndi_unprepareHttpCallback: ; 0x022F10AC
 	stmdb sp!, {r3, lr}
-	ldr r0, _022F10D0 ; =ov00_02327910
+	ldr r0, _022F10D0 ; =g_MutexHttp
 	bl OS_LockMutex
-	ldr r1, _022F10D4 ; =ov00_0232790C
+	ldr r1, _022F10D4 ; =g_rightHTTPComm
 	mov r2, #0
-	ldr r0, _022F10D0 ; =ov00_02327910
+	ldr r0, _022F10D0 ; =g_MutexHttp
 	str r2, [r1]
 	bl OS_UnlockMutex
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_022F10D0: .word ov00_02327910
-_022F10D4: .word ov00_0232790C
+_022F10D0: .word g_MutexHttp
+_022F10D4: .word g_rightHTTPComm
 	arm_func_end DWCi_Ndi_unprepareHttpCallback
 
 	arm_func_start DWCi_Ndi_kickThread

@@ -91,7 +91,7 @@ DWCi_Ndi_encodeBASE64: ; 0x022EFA1C
 	cmp r0, #0
 	ble _022EFB00
 	mov r5, #0
-	ldr sl, _022EFB10 ; =ov00_023182A8
+	ldr sl, _022EFB10 ; =szBASE64
 	mov r4, r5
 	mov fp, #0x2a
 _022EFA5C:
@@ -142,7 +142,7 @@ _022EFB00:
 	strb r1, [sb]
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_022EFB10: .word ov00_023182A8
+_022EFB10: .word szBASE64
 	arm_func_end DWCi_Ndi_encodeBASE64
 
 	arm_func_start DWCi_Ndi_decodeBASE64

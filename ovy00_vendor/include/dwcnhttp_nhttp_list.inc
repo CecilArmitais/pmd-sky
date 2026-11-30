@@ -1,7 +1,7 @@
 #pragma once
+.public NHTTPi_alloc
 .public NHTTPi_destroyRequestObject
+.public NHTTPi_free
 .public NHTTPi_getHdrFromList
-.public ov00_02327948
-.public ov00_0232794C
-.public ov00_0232795C
-.public ov00_02327960
+.public NHTTPi_idRequest
+.public NHTTPi_reqQueue

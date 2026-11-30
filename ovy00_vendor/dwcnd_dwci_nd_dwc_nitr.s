@@ -21,12 +21,12 @@ _022EFEF0:
 	subs r2, r2, #1
 	bne _022EFEF0
 	ldrb r1, [ip]
-	ldr r0, _022EFFCC ; =ov00_023277D0
+	ldr r0, _022EFFCC ; =ap
 	strb r1, [r3]
 	bl DWC_GetApInfo
 	cmp r0, #0
 	beq _022EFFBC
-	ldr r0, _022EFFD0 ; =ov00_023277D0
+	ldr r0, _022EFFD0 ; =ap
 	ldr r1, [r0]
 	cmp r1, #0
 	blt _022EFF48
@@ -42,12 +42,12 @@ _022EFF48:
 	add r0, sp, #0
 	bl DWCi_Ndi_intToStr
 _022EFF60:
-	ldr r0, _022EFFD0 ; =ov00_023277D0
+	ldr r0, _022EFFD0 ; =ap
 	ldr r0, [r0]
 	cmp r0, #4
 	cmpne r0, #8
 	bne _022EFFA0
-	ldr r0, _022EFFD0 ; =ov00_023277D0
+	ldr r0, _022EFFD0 ; =ap
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	blt _022EFF90
@@ -55,7 +55,7 @@ _022EFF60:
 	addlt r0, r0, #0x30
 	strltb r0, [sp, #3]
 _022EFF90:
-	ldr r1, _022EFFD4 ; =ov00_023277D8
+	ldr r1, _022EFFD4 ; =ap + 0x8
 	add r0, sp, #4
 	mov r2, #9
 	bl DWCi_Ndi_memcpy
@@ -73,9 +73,9 @@ _022EFFBC:
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _022EFFC8: .word ov00_023182EC
-_022EFFCC: .word ov00_023277D0
-_022EFFD0: .word ov00_023277D0
-_022EFFD4: .word ov00_023277D8
+_022EFFCC: .word ap
+_022EFFD0: .word ap
+_022EFFD4: .word ap + 0x8
 	arm_func_end DWCi_Ndi_getApInfo
 
 	arm_func_start DWCi_Ndi_getDSdesc

@@ -585,7 +585,7 @@ CPSi_sha1_result: ; 0x022D3A88
 	mov r2, #8
 	bl char_from_long
 	ldr r0, [r5, #0x18]
-	ldr r1, _022D3AEC ; =ov00_02318AB4
+	ldr r1, _022D3AEC ; =padding
 	mov r0, r0, lsr #3
 	and r0, r0, #0x3f
 	cmp r0, #0x38
@@ -603,14 +603,14 @@ CPSi_sha1_result: ; 0x022D3A88
 	bl char_from_long
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_022D3AEC: .word ov00_02318AB4
+_022D3AEC: .word padding
 	arm_func_end CPSi_sha1_result
 
 	arm_func_start CPSi_sha1_result_prng
 CPSi_sha1_result_prng: ; 0x022D3AF0
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r4, r1
-	ldr r1, _022D3B1C ; =ov00_02318AB5
+	ldr r1, _022D3B1C ; =padding + 0x1
 	mov r5, r0
 	mov r2, #0x2c
 	bl CPSi_sha1_calc
@@ -620,6 +620,6 @@ CPSi_sha1_result_prng: ; 0x022D3AF0
 	bl char_from_long
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_022D3B1C: .word ov00_02318AB5
+_022D3B1C: .word padding + 0x1
 	arm_func_end CPSi_sha1_result_prng
 

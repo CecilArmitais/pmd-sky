@@ -13,7 +13,7 @@ saveBuf: ; 0x022F2C60
 	mov r7, r3
 	cmp r5, #0
 	ble _022F2D08
-	ldr r4, _022F2D10 ; =ov00_02328388
+	ldr r4, _022F2D10 ; =g_commBuf
 	mov fp, #0
 _022F2C88:
 	ldr r0, [sl, #4]
@@ -53,7 +53,7 @@ _022F2D08:
 	ldr r0, [sp, #0x28]
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_022F2D10: .word ov00_02328388
+_022F2D10: .word g_commBuf
 	arm_func_end saveBuf
 
 	arm_func_start skipLineBuf
@@ -105,23 +105,23 @@ freeSslConnection: ; 0x022F2DA0
 	ldr r0, [r4, #0x800]
 	cmp r0, #0
 	beq _022F2DC4
-	ldr r1, _022F2DD8 ; =ov00_0232794C
+	ldr r1, _022F2DD8 ; =NHTTPi_free
 	ldr r1, [r1]
 	blx r1
 _022F2DC4:
-	ldr r1, _022F2DD8 ; =ov00_0232794C
+	ldr r1, _022F2DD8 ; =NHTTPi_free
 	mov r0, r4
 	ldr r1, [r1]
 	blx r1
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_022F2DD8: .word ov00_0232794C
+_022F2DD8: .word NHTTPi_free
 	arm_func_end freeSslConnection
 
 	arm_func_start putSocketToCloseQue
 putSocketToCloseQue: ; 0x022F2DDC
 	stmdb sp!, {r4, r5, r6, lr}
-	ldr r2, _022F2E70 ; =ov00_02328340
+	ldr r2, _022F2E70 ; =sdClosingQue_Wp
 	mov r6, r0
 	ldmia r2, {r0, r2}
 	add r0, r0, #1
@@ -129,16 +129,16 @@ putSocketToCloseQue: ; 0x022F2DDC
 	mov r5, r1
 	cmp r4, r2
 	bne _022F2E38
-	ldr r1, _022F2E74 ; =ov00_02328348
+	ldr r1, _022F2E74 ; =sdClosingQue
 	mov r0, #0
 	ldr r1, [r1, r2, lsl #3]
 	bl NHTTPi_SocCloseWait
-	ldr r0, _022F2E70 ; =ov00_02328340
-	ldr r1, _022F2E78 ; =ov00_0232834C
+	ldr r0, _022F2E70 ; =sdClosingQue_Wp
+	ldr r1, _022F2E78 ; =sdClosingQue + 0x4
 	ldr r0, [r0, #4]
 	ldr r0, [r1, r0, lsl #3]
 	bl freeSslConnection
-	ldr r0, _022F2E70 ; =ov00_02328340
+	ldr r0, _022F2E70 ; =sdClosingQue_Wp
 	ldr r1, [r0, #4]
 	add r1, r1, #1
 	and r1, r1, #7
@@ -147,10 +147,10 @@ _022F2E38:
 	ldr r0, [r5]
 	cmp r0, #0
 	ldmeqia sp!, {r4, r5, r6, pc}
-	ldr r0, _022F2E70 ; =ov00_02328340
-	ldr r1, _022F2E74 ; =ov00_02328348
+	ldr r0, _022F2E70 ; =sdClosingQue_Wp
+	ldr r1, _022F2E74 ; =sdClosingQue
 	ldr ip, [r0]
-	ldr r2, _022F2E78 ; =ov00_0232834C
+	ldr r2, _022F2E78 ; =sdClosingQue + 0x4
 	str r6, [r1, ip, lsl #3]
 	ldr r3, [r5]
 	mov r1, #0
@@ -159,19 +159,19 @@ _022F2E38:
 	str r4, [r0]
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
-_022F2E70: .word ov00_02328340
-_022F2E74: .word ov00_02328348
-_022F2E78: .word ov00_0232834C
+_022F2E70: .word sdClosingQue_Wp
+_022F2E74: .word sdClosingQue
+_022F2E78: .word sdClosingQue + 0x4
 	arm_func_end putSocketToCloseQue
 
 	arm_func_start clearCloseQue
 clearCloseQue: ; 0x022F2E7C
 	stmdb sp!, {r4, r5, r6, lr}
-	ldr r6, _022F2ED4 ; =ov00_02328340
+	ldr r6, _022F2ED4 ; =sdClosingQue_Wp
 	ldmia r6, {r0, r1}
 	cmp r0, r1
 	ldmeqia sp!, {r4, r5, r6, pc}
-	ldr r4, _022F2ED8 ; =ov00_02328348
+	ldr r4, _022F2ED8 ; =sdClosingQue
 	mov r5, #0
 _022F2E98:
 	ldr r1, [r4, r1, lsl #3]
@@ -190,19 +190,19 @@ _022F2E98:
 	bne _022F2E98
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
-_022F2ED4: .word ov00_02328340
-_022F2ED8: .word ov00_02328348
+_022F2ED4: .word sdClosingQue_Wp
+_022F2ED8: .word sdClosingQue
 	arm_func_end clearCloseQue
 
 	arm_func_start NHTTPi_CommThreadProc
 NHTTPi_CommThreadProc: ; 0x022F2EDC
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x4c
-	ldr r2, _022F3DFC ; =ov00_02328340
+	ldr r2, _022F3DFC ; =sdClosingQue_Wp
 	mov r0, #0
 	str r0, [sp, #0x3c]
 	str r0, [r2]
-	ldr r1, _022F3E00 ; =ov00_02327954
+	ldr r1, _022F3E00 ; =NHTTPi_isThreadEnd
 	mvn r6, #0
 	str r0, [r2, #4]
 	ldr r1, [r1]
@@ -221,7 +221,7 @@ _022F2F20:
 	beq _022F2F44
 	ldr r4, [r0, #8]
 	ldr r8, [r0, #0xc]
-	ldr r1, _022F3E04 ; =ov00_02327950
+	ldr r1, _022F3E04 ; =NHTTPi_reqCurrent
 	str r0, [r1]
 _022F2F44:
 	bl NHTTPi_unlockReqList
@@ -321,7 +321,7 @@ _022F307C:
 	str r0, [r8, #0x20]
 _022F30B0:
 	bl NHTTPi_lockReqList
-	ldr r0, _022F3E04 ; =ov00_02327950
+	ldr r0, _022F3E04 ; =NHTTPi_reqCurrent
 	ldr r0, [r0]
 	str r6, [r0, #0x10]
 	bl NHTTPi_unlockReqList
@@ -350,7 +350,7 @@ _022F30FC:
 _022F3118:
 	bl NHTTPi_SetSSLseed
 	bl NHTTPi_lockReqList
-	ldr r0, _022F3E04 ; =ov00_02327950
+	ldr r0, _022F3E04 ; =NHTTPi_reqCurrent
 	ldr r0, [r0]
 	str r6, [r0, #0x10]
 	bl NHTTPi_unlockReqList
@@ -546,7 +546,7 @@ _022F33DC:
 	cmp r0, #0
 	blt _022F40CC
 	beq _022F2FE4
-	ldr r1, _022F3E2C ; =ov00_0232794C
+	ldr r1, _022F3E2C ; =NHTTPi_free
 	mov r0, r7
 	ldr r1, [r1]
 	blx r1
@@ -743,7 +743,7 @@ _022F3690:
 	beq _022F2FE4
 	mov r0, #0x26
 	str r0, [sp]
-	ldr r3, _022F3E3C ; =ov00_023183BC
+	ldr r3, _022F3E3C ; =strPostDispos
 	mov r0, r8
 	mov r1, r6
 	mov r2, r5
@@ -780,7 +780,7 @@ _022F373C:
 	beq _022F3798
 	mov r0, #0x4b
 	str r0, [sp]
-	ldr r3, _022F3E44 ; =ov00_023183E4
+	ldr r3, _022F3E44 ; =strPostTypeBin
 	mov r0, r8
 	mov r1, r6
 	mov r2, r5
@@ -944,7 +944,7 @@ _022F39C4:
 	ble _022F39F4
 	mov r0, #0
 	str r0, [sp]
-	ldr r2, _022F3E54 ; =ov00_02328388
+	ldr r2, _022F3E54 ; =g_commBuf
 	mov r0, r8
 	mov r1, r6
 	bl NHTTPi_SocSend
@@ -991,14 +991,14 @@ _022F3A6C:
 	mov r0, #0x204
 	mov r1, #4
 	beq _022F3AA0
-	ldr r2, _022F3E5C ; =ov00_02327948
+	ldr r2, _022F3E5C ; =NHTTPi_alloc
 	ldr r2, [r2]
 	blx r2
 	str r0, [r5]
 	mov r5, r0
 	b _022F3AB4
 _022F3AA0:
-	ldr r2, _022F3E5C ; =ov00_02327948
+	ldr r2, _022F3E5C ; =NHTTPi_alloc
 	ldr r2, [r2]
 	blx r2
 	mov r5, r0
@@ -1056,23 +1056,23 @@ _022F3B00:
 	ldr r0, [sb]
 	cmp r0, #0
 	beq _022F40CC
-	ldr r1, _022F3E54 ; =ov00_02328388
+	ldr r1, _022F3E54 ; =g_commBuf
 	mov r0, sb
 	mov r2, #0
 	mov r3, #0xe
 	bl NHTTPi_loadFromHdrRecvBuf
 	cmp r0, #0
 	beq _022F40CC
-	ldr r0, _022F3E54 ; =ov00_02328388
+	ldr r0, _022F3E54 ; =g_commBuf
 	ldr r1, _022F3E60 ; =ov00_0231A6F4
 	mov r2, #5
 	bl NHTTPi_strnicmp
 	cmp r0, #0
-	ldreq r0, _022F3E54 ; =ov00_02328388
+	ldreq r0, _022F3E54 ; =g_commBuf
 	ldreqsb r0, [r0, #8]
 	cmpeq r0, #0x20
 	bne _022F40CC
-	ldr r0, _022F3E64 ; =ov00_02328391
+	ldr r0, _022F3E64 ; =g_commBuf + 0x9
 	mov r1, #3
 	bl NHTTPi_strToInt
 	cmp r0, #0
@@ -1097,13 +1097,13 @@ _022F3B00:
 	cmp r5, #0
 	ble _022F3C54
 	ldr r2, [sp, #0x34]
-	ldr r1, _022F3E54 ; =ov00_02328388
+	ldr r1, _022F3E54 ; =g_commBuf
 	mov r0, sb
 	mov r3, r5
 	bl NHTTPi_loadFromHdrRecvBuf
 	cmp r0, #0
 	beq _022F40CC
-	ldr r0, _022F3E54 ; =ov00_02328388
+	ldr r0, _022F3E54 ; =g_commBuf
 	mov r1, r5
 	bl NHTTPi_strToInt
 	movs r5, r0
@@ -1122,7 +1122,7 @@ _022F3C5C:
 	cmp r0, #0
 	beq _022F40CC
 	bge _022F3CBC
-	ldr r0, _022F3E54 ; =ov00_02328388
+	ldr r0, _022F3E54 ; =g_commBuf
 	mov r2, #0
 	ldrsb r1, [r0, #5]
 	ldrsb r3, [r0, #7]
@@ -1227,9 +1227,9 @@ _022F3DF0:
 	str r0, [sp, #4]
 	b _022F40CC
 	.align 2, 0
-_022F3DFC: .word ov00_02328340
-_022F3E00: .word ov00_02327954
-_022F3E04: .word ov00_02327950
+_022F3DFC: .word sdClosingQue_Wp
+_022F3E00: .word NHTTPi_isThreadEnd
+_022F3E04: .word NHTTPi_reqCurrent
 _022F3E08: .word 0x0000CC8D
 _022F3E0C: .word ov00_0231A630
 _022F3E10: .word ov00_0231A638
@@ -1239,21 +1239,21 @@ _022F3E1C: .word ov00_0231A64C
 _022F3E20: .word ov00_0231A658
 _022F3E24: .word ov00_0231A660
 _022F3E28: .word ov00_0231A664
-_022F3E2C: .word ov00_0232794C
+_022F3E2C: .word NHTTPi_free
 _022F3E30: .word ov00_0231A668
 _022F3E34: .word ov00_0231A698
 _022F3E38: .word ov00_0231A6CC
-_022F3E3C: .word ov00_023183BC
+_022F3E3C: .word strPostDispos
 _022F3E40: .word ov00_0231A6E0
-_022F3E44: .word ov00_023183E4
+_022F3E44: .word strPostTypeBin
 _022F3E48: .word ov00_0231A6E4
 _022F3E4C: .word ov00_0231A6EC
 _022F3E50: .word ov00_0231A6F0
-_022F3E54: .word ov00_02328388
+_022F3E54: .word g_commBuf
 _022F3E58: .word 0x000001FF
-_022F3E5C: .word ov00_02327948
+_022F3E5C: .word NHTTPi_alloc
 _022F3E60: .word ov00_0231A6F4
-_022F3E64: .word ov00_02328391
+_022F3E64: .word g_commBuf + 0x9
 _022F3E68: .word ov00_0231A6FC
 _022F3E6C: .word ov00_0231A70C
 _022F3E70: .word ov00_0231A718
@@ -1265,7 +1265,7 @@ _022F3E7C:
 	str r0, [sp, #4]
 	beq _022F4020
 	mov r7, #0
-	ldr r5, _022F3E54 ; =ov00_02328388
+	ldr r5, _022F3E54 ; =g_commBuf
 	add r4, sp, #0x40
 	mov sl, r7
 _022F3E9C:
@@ -1381,7 +1381,7 @@ _022F4020:
 	cmp r0, #0
 	bne _022F40CC
 	mov r5, #0
-	ldr r4, _022F3E54 ; =ov00_02328388
+	ldr r4, _022F3E54 ; =g_commBuf
 	mov sl, #1
 	mov r7, r5
 _022F4044:
@@ -1422,12 +1422,12 @@ _022F40B8:
 	beq _022F4044
 _022F40CC:
 	bl NHTTPi_lockReqList
-	ldr r0, _022F3E04 ; =ov00_02327950
-	ldr r1, _022F3E2C ; =ov00_0232794C
+	ldr r0, _022F3E04 ; =NHTTPi_reqCurrent
+	ldr r1, _022F3E2C ; =NHTTPi_free
 	ldr r0, [r0]
 	ldr r1, [r1]
 	blx r1
-	ldr r0, _022F3E04 ; =ov00_02327950
+	ldr r0, _022F3E04 ; =NHTTPi_reqCurrent
 	mov r1, #0
 	str r1, [r0]
 	bl NHTTPi_unlockReqList
@@ -1464,7 +1464,7 @@ _022F4154:
 	beq _022F417C
 	mov r0, #0
 	str r0, [sb, #8]
-	ldr r1, _022F41D8 ; =ov00_02327944
+	ldr r1, _022F41D8 ; =NHTTPi_error
 	ldr r0, [sp, #4]
 	str r0, [r1]
 _022F417C:
@@ -1477,7 +1477,7 @@ _022F417C:
 	mov r2, r4
 	blx r5
 _022F419C:
-	ldr r0, _022F3E00 ; =ov00_02327954
+	ldr r0, _022F3E00 ; =NHTTPi_isThreadEnd
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _022F2F20
@@ -1495,6 +1495,6 @@ _022F41CC:
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_022F41D8: .word ov00_02327944
+_022F41D8: .word NHTTPi_error
 	arm_func_end NHTTPi_CommThreadProc
 

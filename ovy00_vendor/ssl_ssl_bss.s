@@ -1,17 +1,17 @@
 	.include "asm/macros.inc"
-	.include "include/sb_serverlist.inc"
+	.include "include/ssl_ssl_bss.inc"
 
 	.bss
 
-	.global ov00_02326AC0
-ov00_02326AC0:
-	.space 0x8
-	.global ov00_02326AC8
-ov00_02326AC8:
+	.global pool_initialized
+pool_initialized:
+	.space 0x4
+	.global cnt
+cnt:
+	.space 0x4
+	.global session
+session:
 	.space 0x170
-	.global ov00_02326C38
-ov00_02326C38:
-	.space 0x13
-	.global ov00_02326C4B
-ov00_02326C4B:
-	.space 0x1
+	.global pool
+pool:
+	.space 0x14

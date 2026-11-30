@@ -7,7 +7,6 @@
 .public DWCi_Ndi_memclr
 .public DWCi_Ndi_memcpy
 .public OS_SNPrintf
+.public ap
 .public ov00_023182EC
 .public ov00_0231A534
-.public ov00_023277D0
-.public ov00_023277D8

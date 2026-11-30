@@ -10,7 +10,7 @@ DWCi_NdCancelAsync: ; 0x022EFE9C
 	cmp r0, #0
 	bne _022EFEC8
 	bl DWCi_Ndi_lockGlobal
-	ldr r0, _022EFED4 ; =ov00_02327748
+	ldr r0, _022EFED4 ; =DWCi_Ndi_nhttpid
 	ldr r4, [r0]
 	bl DWCi_Ndi_unlockGlobal
 	mov r0, r4
@@ -21,6 +21,6 @@ _022EFEC8:
 	mov r0, #0
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_022EFED4: .word ov00_02327748
+_022EFED4: .word DWCi_Ndi_nhttpid
 	arm_func_end DWCi_NdCancelAsync
 

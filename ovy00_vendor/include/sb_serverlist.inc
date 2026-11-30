@@ -73,12 +73,6 @@
 .public ov00_02318138
 .public ov00_02318780
 .public ov00_02318830
-.public ov00_023188C4
-.public ov00_023188C8
-.public ov00_023188EC
-.public ov00_023188F4
-.public ov00_02318900
-.public ov00_0231890C
 .public ov00_02318B00
 .public ov00_02318B1C
 .public ov00_02318B2C
@@ -147,10 +141,6 @@
 .public ov00_02319F9C
 .public ov00_02319FB0
 .public ov00_02319FE0
-.public ov00_0231A44C
-.public ov00_0231A450
-.public ov00_0231A464
-.public ov00_0231A4B4
 .public ov00_0231BE28
 .public ov08_0233E230
 .public ov08_0233E2BC

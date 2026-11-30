@@ -36,16 +36,16 @@ CPSi_md5_block: ; 0x022D2CA0
 	ldmia r3, {r4, r5, r6, r7}
 	bl long_from_char_md5__dup
 	mov r3, #0
-	ldr lr, _022D30B4 ; =ov00_02318934
+	ldr lr, _022D30B4 ; =itab
 	mov ip, r3
 	add r2, sp, #4
 _022D2CD0:
-	ldr r1, _022D30B8 ; =ov00_023189B4
+	ldr r1, _022D30B8 ; =ktab
 	ldrb r0, [lr]
 	add sb, r1, r3, lsl #2
 	eor r1, r6, r7
 	and r8, r5, r1
-	ldr r1, _022D30B8 ; =ov00_023189B4
+	ldr r1, _022D30B8 ; =ktab
 	ldr r0, [r2, r0, lsl #2]
 	ldr sl, [r1, r3, lsl #2]
 	eor r1, r7, r8
@@ -96,8 +96,8 @@ _022D2CD0:
 	add r3, r3, #4
 	cmp ip, #4
 	blt _022D2CD0
-	ldr r0, _022D30B4 ; =ov00_02318934
-	ldr lr, _022D30B8 ; =ov00_023189B4
+	ldr r0, _022D30B4 ; =itab
+	ldr lr, _022D30B8 ; =ktab
 	mov fp, #0
 	add sl, r0, r3
 	add sb, sp, #4
@@ -156,8 +156,8 @@ _022D2DC4:
 	add fp, fp, #1
 	cmp fp, #4
 	blt _022D2DC4
-	ldr r0, _022D30B4 ; =ov00_02318934
-	ldr r1, _022D30B8 ; =ov00_023189B4
+	ldr r0, _022D30B4 ; =itab
+	ldr r1, _022D30B8 ; =ktab
 	add r2, r0, r3
 	mov r8, #0
 	add r0, sp, #4
@@ -212,17 +212,17 @@ _022D2EB0:
 	orr r5, r5, sb, lsl #23
 	add r5, r6, r5
 	blt _022D2EB0
-	ldr r0, _022D30B4 ; =ov00_02318934
+	ldr r0, _022D30B4 ; =itab
 	mov sb, #0
 	add r8, r0, r3
 	add r2, sp, #4
 _022D2F88:
-	ldr r1, _022D30B8 ; =ov00_023189B4
+	ldr r1, _022D30B8 ; =ktab
 	ldrb r0, [r8]
 	add fp, r1, r3, lsl #2
 	mvn r1, r7
 	orr sl, r5, r1
-	ldr r1, _022D30B8 ; =ov00_023189B4
+	ldr r1, _022D30B8 ; =ktab
 	ldr r0, [r2, r0, lsl #2]
 	ldr ip, [r1, r3, lsl #2]
 	eor r1, r6, sl
@@ -293,8 +293,8 @@ _022D2F88:
 	add sp, sp, #0x44
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_022D30B4: .word ov00_02318934
-_022D30B8: .word ov00_023189B4
+_022D30B4: .word itab
+_022D30B8: .word ktab
 	arm_func_end CPSi_md5_block
 
 	arm_func_start CPSi_md5_init
@@ -383,7 +383,7 @@ CPSi_md5_result: ; 0x022D31BC
 	mov r2, #8
 	bl char_from_long_md5__dup
 	ldr r0, [r5, #0x10]
-	ldr r1, _022D3220 ; =ov00_02318974
+	ldr r1, _022D3220 ; =padding_md5__dup
 	mov r0, r0, lsr #3
 	and r0, r0, #0x3f
 	cmp r0, #0x38
@@ -401,6 +401,6 @@ CPSi_md5_result: ; 0x022D31BC
 	bl char_from_long_md5__dup
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_022D3220: .word ov00_02318974
+_022D3220: .word padding_md5__dup
 	arm_func_end CPSi_md5_result
 

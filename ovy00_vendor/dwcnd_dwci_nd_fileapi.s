@@ -177,42 +177,42 @@ _022F02D4:
 	ldr r0, [sb, #0x20]
 	cmp r0, #0
 	beq _022F02EC
-	ldr r1, _022F03AC ; =ov00_02327744
+	ldr r1, _022F03AC ; =DWCi_Ndi_free
 	ldr r1, [r1]
 	blx r1
 _022F02EC:
 	ldr r0, [sb, #0x1c]
 	cmp r0, #0
 	beq _022F0304
-	ldr r1, _022F03AC ; =ov00_02327744
+	ldr r1, _022F03AC ; =DWCi_Ndi_free
 	ldr r1, [r1]
 	blx r1
 _022F0304:
-	ldr r1, _022F03AC ; =ov00_02327744
+	ldr r1, _022F03AC ; =DWCi_Ndi_free
 	ldr r0, [sb, #0x18]
 	ldr r1, [r1]
 	blx r1
 	b _022F0328
 _022F0318:
-	ldr r1, _022F03AC ; =ov00_02327744
+	ldr r1, _022F03AC ; =DWCi_Ndi_free
 	ldr r0, [sb, #0x10]
 	ldr r1, [r1]
 	blx r1
 _022F0328:
 	bl DWCi_Ndi_lockGlobal
-	ldr r0, _022F03B0 ; =ov00_02327748
+	ldr r0, _022F03B0 ; =DWCi_Ndi_nhttpid
 	mvn r1, #0
 	str r1, [r0]
 	bl DWCi_Ndi_unlockGlobal
 	mov r0, sl
 	bl NHTTP_DestroyResponse
-	ldr r1, _022F03AC ; =ov00_02327744
+	ldr r1, _022F03AC ; =DWCi_Ndi_free
 	mov r0, sb
 	ldr r1, [r1]
 	blx r1
 	bl DWCi_Ndi_unprepareHttpCallback
 	cmp r4, #0
-	ldrne r0, _022F03B4 ; =ov00_02327740
+	ldrne r0, _022F03B4 ; =DWCi_Ndi_error
 	strne r4, [r0]
 	ldr r0, [sp, #8]
 	cmp r0, #0
@@ -234,9 +234,9 @@ _022F0384:
 _022F03A0: .word ov00_0231A550
 _022F03A4: .word 0x0000012E
 _022F03A8: .word ov00_0231A560
-_022F03AC: .word ov00_02327744
-_022F03B0: .word ov00_02327748
-_022F03B4: .word ov00_02327740
+_022F03AC: .word DWCi_Ndi_free
+_022F03B0: .word DWCi_Ndi_nhttpid
+_022F03B4: .word DWCi_Ndi_error
 	arm_func_end req_callback
 
 	arm_func_start freeHttp
@@ -246,13 +246,13 @@ freeHttp: ; 0x022F03B8
 	mov r0, r1
 	bl NHTTP_DestroyRequest
 	bl DWCi_Ndi_unprepareHttpCallback
-	ldr r1, _022F03E0 ; =ov00_02327744
+	ldr r1, _022F03E0 ; =DWCi_Ndi_free
 	mov r0, r4
 	ldr r1, [r1]
 	blx r1
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_022F03E0: .word ov00_02327744
+_022F03E0: .word DWCi_Ndi_free
 	arm_func_end freeHttp
 
 	arm_func_start setupHttp
@@ -261,35 +261,35 @@ setupHttp: ; 0x022F03E4
 	sub sp, sp, #8
 	mov r8, r0
 	mov r7, r1
-	ldr r0, _022F0710 ; =ov00_0232780C
-	ldr r1, _022F0714 ; =ov00_02327818
+	ldr r0, _022F0710 ; =rhgamecode
+	ldr r1, _022F0714 ; =userid
 	mov r6, r2
 	mov r5, r3
 	bl DWCi_Ndi_getDSdesc
 	cmp r0, #0
 	bne _022F0428
-	ldr r0, _022F0718 ; =ov00_02327740
+	ldr r0, _022F0718 ; =DWCi_Ndi_error
 	mov r1, #8
 	str r1, [r0]
 	add sp, sp, #8
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 _022F0428:
-	ldr r1, _022F071C ; =ov00_02327730
+	ldr r1, _022F071C ; =DWCi_Ndi_alloc
 	mov r0, #0x24
 	ldr r2, [r1]
 	mov r1, #4
 	blx r2
 	movs r4, r0
 	bne _022F045C
-	ldr r0, _022F0718 ; =ov00_02327740
+	ldr r0, _022F0718 ; =DWCi_Ndi_error
 	mov r1, #1
 	str r1, [r0]
 	add sp, sp, #8
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 _022F045C:
-	ldr r0, _022F0720 ; =ov00_0232773C
+	ldr r0, _022F0720 ; =DWCi_Ndi_dlcallback
 	mov r1, #0
 	ldr r0, [r0]
 	str r0, [r4, #8]
@@ -297,11 +297,11 @@ _022F045C:
 	bl DWCi_Ndi_prepareHttpCallback
 	cmp r0, #0
 	bne _022F04A4
-	ldr r1, _022F0724 ; =ov00_02327744
+	ldr r1, _022F0724 ; =DWCi_Ndi_free
 	mov r0, r4
 	ldr r1, [r1]
 	blx r1
-	ldr r0, _022F0718 ; =ov00_02327740
+	ldr r0, _022F0718 ; =DWCi_Ndi_error
 	mov r1, #2
 	str r1, [r0]
 	add sp, sp, #8
@@ -309,7 +309,7 @@ _022F045C:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 _022F04A4:
 	ldr r1, _022F0728 ; =req_callback
-	ldr r0, _022F072C ; =ov00_02327734
+	ldr r0, _022F072C ; =DWCi_Ndi_serverURL
 	stmia sp, {r1, r4}
 	ldr r0, [r0]
 	ldr r3, [sp, #0x20]
@@ -319,18 +319,18 @@ _022F04A4:
 	movs r5, r0
 	bne _022F04F8
 	bl DWCi_Ndi_unprepareHttpCallback
-	ldr r1, _022F0724 ; =ov00_02327744
+	ldr r1, _022F0724 ; =DWCi_Ndi_free
 	mov r0, r4
 	ldr r1, [r1]
 	blx r1
-	ldr r0, _022F0718 ; =ov00_02327740
+	ldr r0, _022F0718 ; =DWCi_Ndi_error
 	mov r1, #3
 	str r1, [r0]
 	add sp, sp, #8
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 _022F04F8:
-	ldr r1, _022F0730 ; =ov00_0231A54C
+	ldr r1, _022F0730 ; =ca_array
 	str r4, [r8]
 	mov r2, #1
 	str r5, [r7]
@@ -338,30 +338,30 @@ _022F04F8:
 	cmp r0, #0
 	beq _022F06EC
 	ldr r1, _022F0734 ; =ov00_0231A56C
-	ldr r2, _022F0738 ; =ov00_023277AC
+	ldr r2, _022F0738 ; =DWCi_Ndi_userAgent
 	mov r0, r5
 	bl NHTTP_AddHeaderField
 	cmp r0, #0
 	beq _022F06EC
 	ldr r1, _022F073C ; =ov00_0231A578
-	ldr r2, _022F0740 ; =ov00_02327758
+	ldr r2, _022F0740 ; =DWCi_Ndi_dwcgamecd
 	mov r0, r5
 	bl NHTTP_AddPostDataAscii
 	cmp r0, #0
 	beq _022F06EC
 	ldr r1, _022F0744 ; =ov00_0231A580
-	ldr r2, _022F0710 ; =ov00_0232780C
+	ldr r2, _022F0710 ; =rhgamecode
 	mov r0, r5
 	bl NHTTP_AddPostDataAscii
 	cmp r0, #0
 	beq _022F06EC
 	ldr r1, _022F0748 ; =ov00_0231A58C
-	ldr r2, _022F074C ; =ov00_02327790
+	ldr r2, _022F074C ; =DWCi_Ndi_password
 	mov r0, r5
 	bl NHTTP_AddPostDataAscii
 	cmp r0, #0
 	beq _022F06EC
-	ldr r0, _022F0750 ; =ov00_0232772C
+	ldr r0, _022F0750 ; =DWCi_Ndi_authtoken
 	ldr r1, _022F0754 ; =ov00_0231A594
 	ldr r2, [r0]
 	mov r0, r5
@@ -369,13 +369,13 @@ _022F04F8:
 	cmp r0, #0
 	beq _022F06EC
 	ldr r1, _022F0758 ; =ov00_0231A59C
-	ldr r2, _022F0714 ; =ov00_02327818
+	ldr r2, _022F0714 ; =userid
 	mov r0, r5
 	bl NHTTP_AddPostDataAscii
 	cmp r0, #0
 	beq _022F06EC
 	ldr r1, _022F075C ; =ov00_0231A5A4
-	ldr r2, _022F0760 ; =ov00_02327764
+	ldr r2, _022F0760 ; =DWCi_Ndi_macaddr
 	mov r0, r5
 	bl NHTTP_AddPostDataAscii
 	cmp r0, #0
@@ -386,7 +386,7 @@ _022F04F8:
 	bl NHTTP_AddPostDataAscii
 	cmp r0, #0
 	beq _022F06EC
-	ldr r0, _022F0768 ; =ov00_0232774C
+	ldr r0, _022F0768 ; =DWCi_Ndi_dlattr
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _022F05FC
@@ -396,7 +396,7 @@ _022F04F8:
 	cmp r0, #0
 	beq _022F06EC
 _022F05FC:
-	ldr r0, _022F0768 ; =ov00_0232774C
+	ldr r0, _022F0768 ; =DWCi_Ndi_dlattr
 	ldr r2, [r0, #4]
 	cmp r2, #0
 	beq _022F0620
@@ -406,7 +406,7 @@ _022F05FC:
 	cmp r0, #0
 	beq _022F06EC
 _022F0620:
-	ldr r0, _022F0768 ; =ov00_0232774C
+	ldr r0, _022F0768 ; =DWCi_Ndi_dlattr
 	ldr r2, [r0, #8]
 	cmp r2, #0
 	beq _022F0644
@@ -416,12 +416,12 @@ _022F0620:
 	cmp r0, #0
 	beq _022F06EC
 _022F0644:
-	ldr r0, _022F0778 ; =ov00_02327728
+	ldr r0, _022F0778 ; =DWCi_Ndi_isExistApinfo
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _022F066C
 	ldr r1, _022F077C ; =ov00_0231A5CC
-	ldr r2, _022F0780 ; =ov00_02327778
+	ldr r2, _022F0780 ; =DWCi_Ndi_strApinfo
 	mov r0, r5
 	bl NHTTP_AddPostDataAscii
 	cmp r0, #0
@@ -434,7 +434,7 @@ _022F066C:
 	mov r6, r0
 	cmp r6, #0x40
 	ble _022F06AC
-	ldr r2, _022F0718 ; =ov00_02327740
+	ldr r2, _022F0718 ; =DWCi_Ndi_error
 	mov r3, #7
 	mov r0, r4
 	mov r1, r5
@@ -444,15 +444,15 @@ _022F066C:
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 _022F06AC:
-	ldr r0, _022F0784 ; =ov00_02327830
+	ldr r0, _022F0784 ; =optionaldatabuf
 	mov r1, #0x59
 	bl DWCi_Ndi_memclr
 	ldr r1, [sp, #0x24]
-	ldr r0, _022F0784 ; =ov00_02327830
+	ldr r0, _022F0784 ; =optionaldatabuf
 	mov r2, r6
 	bl DWCi_Ndi_encodeBASE64
 	ldr r1, _022F0788 ; =ov00_0231A5D4
-	ldr r2, _022F0784 ; =ov00_02327830
+	ldr r2, _022F0784 ; =optionaldatabuf
 	mov r0, r5
 	bl NHTTP_AddPostDataAscii
 	cmp r0, #0
@@ -465,43 +465,43 @@ _022F06EC:
 	mov r0, r4
 	mov r1, r5
 	bl freeHttp
-	ldr r0, _022F0718 ; =ov00_02327740
+	ldr r0, _022F0718 ; =DWCi_Ndi_error
 	mov r1, #1
 	str r1, [r0]
 	mov r0, #0
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
-_022F0710: .word ov00_0232780C
-_022F0714: .word ov00_02327818
-_022F0718: .word ov00_02327740
-_022F071C: .word ov00_02327730
-_022F0720: .word ov00_0232773C
-_022F0724: .word ov00_02327744
+_022F0710: .word rhgamecode
+_022F0714: .word userid
+_022F0718: .word DWCi_Ndi_error
+_022F071C: .word DWCi_Ndi_alloc
+_022F0720: .word DWCi_Ndi_dlcallback
+_022F0724: .word DWCi_Ndi_free
 _022F0728: .word req_callback
-_022F072C: .word ov00_02327734
-_022F0730: .word ov00_0231A54C
+_022F072C: .word DWCi_Ndi_serverURL
+_022F0730: .word ca_array
 _022F0734: .word ov00_0231A56C
-_022F0738: .word ov00_023277AC
+_022F0738: .word DWCi_Ndi_userAgent
 _022F073C: .word ov00_0231A578
-_022F0740: .word ov00_02327758
+_022F0740: .word DWCi_Ndi_dwcgamecd
 _022F0744: .word ov00_0231A580
 _022F0748: .word ov00_0231A58C
-_022F074C: .word ov00_02327790
-_022F0750: .word ov00_0232772C
+_022F074C: .word DWCi_Ndi_password
+_022F0750: .word DWCi_Ndi_authtoken
 _022F0754: .word ov00_0231A594
 _022F0758: .word ov00_0231A59C
 _022F075C: .word ov00_0231A5A4
-_022F0760: .word ov00_02327764
+_022F0760: .word DWCi_Ndi_macaddr
 _022F0764: .word ov00_0231A5AC
-_022F0768: .word ov00_0232774C
+_022F0768: .word DWCi_Ndi_dlattr
 _022F076C: .word ov00_0231A5B4
 _022F0770: .word ov00_0231A5BC
 _022F0774: .word ov00_0231A5C4
-_022F0778: .word ov00_02327728
+_022F0778: .word DWCi_Ndi_isExistApinfo
 _022F077C: .word ov00_0231A5CC
-_022F0780: .word ov00_02327778
-_022F0784: .word ov00_02327830
+_022F0780: .word DWCi_Ndi_strApinfo
+_022F0784: .word optionaldatabuf
 _022F0788: .word ov00_0231A5D4
 	arm_func_end setupHttp
 
@@ -513,7 +513,7 @@ runHttp: ; 0x022F078C
 	bl DWCi_Ndi_lockGlobal
 	mov r0, r4
 	bl NHTTP_SendRequestAsync
-	ldr r1, _022F07E4 ; =ov00_02327748
+	ldr r1, _022F07E4 ; =DWCi_Ndi_nhttpid
 	str r0, [r5]
 	str r0, [r1]
 	bl DWCi_Ndi_unlockGlobal
@@ -524,14 +524,14 @@ runHttp: ; 0x022F078C
 	mov r0, r5
 	mov r1, r4
 	bl freeHttp
-	ldr r0, _022F07E8 ; =ov00_02327740
+	ldr r0, _022F07E8 ; =DWCi_Ndi_error
 	mov r1, #3
 	str r1, [r0]
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_022F07E4: .word ov00_02327748
-_022F07E8: .word ov00_02327740
+_022F07E4: .word DWCi_Ndi_nhttpid
+_022F07E8: .word DWCi_Ndi_error
 	arm_func_end runHttp
 
 	arm_func_start DWCi_NdGetFileListNumAsync
@@ -542,8 +542,8 @@ DWCi_NdGetFileListNumAsync: ; 0x022F07EC
 	mov r4, r0
 	str ip, [sp]
 	mov ip, #0
-	ldr r2, _022F0860 ; =ov00_023182FC
-	ldr r3, _022F0864 ; =ov00_0232788C
+	ldr r2, _022F0860 ; =DWCiNd_action_count
+	ldr r3, _022F0864 ; =listnumRecvbuf
 	add r0, sp, #0xc
 	add r1, sp, #8
 	str ip, [sp, #4]
@@ -566,8 +566,8 @@ DWCi_NdGetFileListNumAsync: ; 0x022F07EC
 	add sp, sp, #0x10
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_022F0860: .word ov00_023182FC
-_022F0864: .word ov00_0232788C
+_022F0860: .word DWCiNd_action_count
+_022F0864: .word listnumRecvbuf
 	arm_func_end DWCi_NdGetFileListNumAsync
 
 	arm_func_start DWCi_NdGetFileListAsync
@@ -576,7 +576,7 @@ DWCi_NdGetFileListAsync: ; 0x022F0868
 	sub sp, sp, #0x1c
 	mov r4, r2
 	mov r6, r1
-	ldr r1, _022F0B14 ; =ov00_02327730
+	ldr r1, _022F0B14 ; =DWCi_Ndi_alloc
 	mov r7, r4, lsl #8
 	cmp r7, #0x80
 	ldr r2, [r1]
@@ -587,7 +587,7 @@ DWCi_NdGetFileListAsync: ; 0x022F0868
 	blx r2
 	movs r8, r0
 	bne _022F08BC
-	ldr r0, _022F0B18 ; =ov00_02327740
+	ldr r0, _022F0B18 ; =DWCi_Ndi_error
 	mov r1, #1
 	str r1, [r0]
 	add sp, sp, #0x1c
@@ -599,18 +599,18 @@ _022F08BC:
 	bl DWCi_Ndi_intToStr
 	mov r6, r0
 	bl DWCi_Ndi_getEncodeLenBASE64
-	ldr r1, _022F0B14 ; =ov00_02327730
+	ldr r1, _022F0B14 ; =DWCi_Ndi_alloc
 	add r0, r0, #1
 	ldr r2, [r1]
 	mov r1, #4
 	blx r2
 	movs sb, r0
 	bne _022F0914
-	ldr r1, _022F0B1C ; =ov00_02327744
+	ldr r1, _022F0B1C ; =DWCi_Ndi_free
 	mov r0, r8
 	ldr r1, [r1]
 	blx r1
-	ldr r0, _022F0B18 ; =ov00_02327740
+	ldr r0, _022F0B18 ; =DWCi_Ndi_error
 	mov r1, #1
 	str r1, [r0]
 	add sp, sp, #0x1c
@@ -627,22 +627,22 @@ _022F0914:
 	bl DWCi_Ndi_intToStr
 	mov r6, r0
 	bl DWCi_Ndi_getEncodeLenBASE64
-	ldr r1, _022F0B14 ; =ov00_02327730
+	ldr r1, _022F0B14 ; =DWCi_Ndi_alloc
 	add r0, r0, #1
 	ldr r2, [r1]
 	mov r1, #4
 	blx r2
 	movs sl, r0
 	bne _022F0990
-	ldr r1, _022F0B1C ; =ov00_02327744
+	ldr r1, _022F0B1C ; =DWCi_Ndi_free
 	mov r0, sb
 	ldr r1, [r1]
 	blx r1
-	ldr r1, _022F0B1C ; =ov00_02327744
+	ldr r1, _022F0B1C ; =DWCi_Ndi_free
 	mov r0, r8
 	ldr r1, [r1]
 	blx r1
-	ldr r0, _022F0B18 ; =ov00_02327740
+	ldr r0, _022F0B18 ; =DWCi_Ndi_error
 	mov r1, #1
 	str r1, [r0]
 	add sp, sp, #0x1c
@@ -655,7 +655,7 @@ _022F0990:
 	mov r6, #0
 	strb r6, [sl, r0]
 	str r7, [sp]
-	ldr r2, _022F0B20 ; =ov00_02318308
+	ldr r2, _022F0B20 ; =DWCiNd_action_list
 	add r0, sp, #0xc
 	add r1, sp, #8
 	mov r3, r8
@@ -663,15 +663,15 @@ _022F0990:
 	bl setupHttp
 	cmp r0, #0
 	bne _022F0A04
-	ldr r1, _022F0B1C ; =ov00_02327744
+	ldr r1, _022F0B1C ; =DWCi_Ndi_free
 	mov r0, sl
 	ldr r1, [r1]
 	blx r1
-	ldr r1, _022F0B1C ; =ov00_02327744
+	ldr r1, _022F0B1C ; =DWCi_Ndi_free
 	mov r0, sb
 	ldr r1, [r1]
 	blx r1
-	ldr r1, _022F0B1C ; =ov00_02327744
+	ldr r1, _022F0B1C ; =DWCi_Ndi_free
 	mov r0, r8
 	ldr r1, [r1]
 	blx r1
@@ -711,15 +711,15 @@ _022F0A04:
 	addne sp, sp, #0x1c
 	movne r0, #1
 	ldmneia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, pc}
-	ldr r1, _022F0B1C ; =ov00_02327744
+	ldr r1, _022F0B1C ; =DWCi_Ndi_free
 	mov r0, sl
 	ldr r1, [r1]
 	blx r1
-	ldr r1, _022F0B1C ; =ov00_02327744
+	ldr r1, _022F0B1C ; =DWCi_Ndi_free
 	mov r0, sb
 	ldr r1, [r1]
 	blx r1
-	ldr r1, _022F0B1C ; =ov00_02327744
+	ldr r1, _022F0B1C ; =DWCi_Ndi_free
 	mov r0, r8
 	ldr r1, [r1]
 	blx r1
@@ -727,32 +727,32 @@ _022F0A04:
 	mov r0, r6
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, pc}
 _022F0AC0:
-	ldr r1, _022F0B1C ; =ov00_02327744
+	ldr r1, _022F0B1C ; =DWCi_Ndi_free
 	mov r0, sl
 	ldr r1, [r1]
 	blx r1
-	ldr r1, _022F0B1C ; =ov00_02327744
+	ldr r1, _022F0B1C ; =DWCi_Ndi_free
 	mov r0, sb
 	ldr r1, [r1]
 	blx r1
-	ldr r1, _022F0B1C ; =ov00_02327744
+	ldr r1, _022F0B1C ; =DWCi_Ndi_free
 	mov r0, r8
 	ldr r1, [r1]
 	blx r1
 	ldr r0, [sp, #0xc]
 	ldr r1, [sp, #8]
 	bl freeHttp
-	ldr r0, _022F0B18 ; =ov00_02327740
+	ldr r0, _022F0B18 ; =DWCi_Ndi_error
 	mov r1, #1
 	str r1, [r0]
 	mov r0, #0
 	add sp, sp, #0x1c
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, pc}
 	.align 2, 0
-_022F0B14: .word ov00_02327730
-_022F0B18: .word ov00_02327740
-_022F0B1C: .word ov00_02327744
-_022F0B20: .word ov00_02318308
+_022F0B14: .word DWCi_Ndi_alloc
+_022F0B18: .word DWCi_Ndi_error
+_022F0B1C: .word DWCi_Ndi_free
+_022F0B20: .word DWCiNd_action_list
 _022F0B24: .word ov00_0231A5E4
 _022F0B28: .word ov00_0231A5EC
 	arm_func_end DWCi_NdGetFileListAsync
@@ -767,7 +767,7 @@ DWCi_NdGetFileAsync: ; 0x022F0B2C
 	mov r7, r3
 	cmp r2, r4
 	bhs _022F0B64
-	ldr r0, _022F0CDC ; =ov00_02327740
+	ldr r0, _022F0CDC ; =DWCi_Ndi_error
 	mov r1, #7
 	str r1, [r0]
 	add sp, sp, #0x10
@@ -778,7 +778,7 @@ _022F0B64:
 	mov r4, r0
 	cmp r4, #0x20
 	ble _022F0B8C
-	ldr r0, _022F0CDC ; =ov00_02327740
+	ldr r0, _022F0CDC ; =DWCi_Ndi_error
 	mov r1, #7
 	str r1, [r0]
 	add sp, sp, #0x10
@@ -791,14 +791,14 @@ _022F0B8C:
 	bl DWCi_Ndi_getEncodeLenBASE64
 	mov r6, r0
 _022F0BA0:
-	ldr r1, _022F0CE0 ; =ov00_02327730
+	ldr r1, _022F0CE0 ; =DWCi_Ndi_alloc
 	add r0, r6, #1
 	ldr r2, [r1]
 	mov r1, #4
 	blx r2
 	movs r5, r0
 	bne _022F0BD4
-	ldr r0, _022F0CDC ; =ov00_02327740
+	ldr r0, _022F0CDC ; =DWCi_Ndi_error
 	mov r1, #1
 	str r1, [r0]
 	add sp, sp, #0x10
@@ -806,7 +806,7 @@ _022F0BA0:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 _022F0BD4:
 	ldr r1, [sb, #0xac]
-	ldr r2, _022F0CE4 ; =ov00_02318314
+	ldr r2, _022F0CE4 ; =DWCiNd_action_contents
 	str r1, [sp]
 	add r0, sp, #0xc
 	add r1, sp, #8
@@ -815,7 +815,7 @@ _022F0BD4:
 	bl setupHttp
 	cmp r0, #0
 	bne _022F0C18
-	ldr r1, _022F0CE8 ; =ov00_02327744
+	ldr r1, _022F0CE8 ; =DWCi_Ndi_free
 	mov r0, r5
 	ldr r1, [r1]
 	blx r1
@@ -853,7 +853,7 @@ _022F0C50:
 	addne sp, sp, #0x10
 	movne r0, #1
 	ldmneia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
-	ldr r1, _022F0CE8 ; =ov00_02327744
+	ldr r1, _022F0CE8 ; =DWCi_Ndi_free
 	mov r0, r5
 	ldr r1, [r1]
 	blx r1
@@ -864,21 +864,21 @@ _022F0CA8:
 	ldr r0, [sp, #0xc]
 	ldr r1, [sp, #8]
 	bl freeHttp
-	ldr r1, _022F0CE8 ; =ov00_02327744
+	ldr r1, _022F0CE8 ; =DWCi_Ndi_free
 	mov r0, r5
 	ldr r1, [r1]
 	blx r1
-	ldr r0, _022F0CDC ; =ov00_02327740
+	ldr r0, _022F0CDC ; =DWCi_Ndi_error
 	mov r1, #1
 	str r1, [r0]
 	mov r0, #0
 	add sp, sp, #0x10
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	.align 2, 0
-_022F0CDC: .word ov00_02327740
-_022F0CE0: .word ov00_02327730
-_022F0CE4: .word ov00_02318314
-_022F0CE8: .word ov00_02327744
+_022F0CDC: .word DWCi_Ndi_error
+_022F0CE0: .word DWCi_Ndi_alloc
+_022F0CE4: .word DWCiNd_action_contents
+_022F0CE8: .word DWCi_Ndi_free
 _022F0CEC: .word ov00_0231A5F0
 	arm_func_end DWCi_NdGetFileAsync
 

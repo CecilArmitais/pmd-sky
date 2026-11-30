@@ -1,5 +1,6 @@
 #pragma once
 .public NHTTPi_CommThreadProc
+.public NHTTPi_isThreadEnd
 .public OS_CreateThread
 .public OS_InitMessageQueue
 .public OS_InitMutex
@@ -10,8 +11,7 @@
 .public OS_SendMessage
 .public OS_UnlockMutex
 .public OS_WakeupThreadDirect
-.public ov00_02327954
-.public ov00_02328224
-.public ov00_02328228
-.public ov00_02328240
-.public ov00_02328260
+.public g_CommThread
+.public g_CommThreadMessageArray
+.public g_CommThreadMessageQueue
+.public g_MutexIdList

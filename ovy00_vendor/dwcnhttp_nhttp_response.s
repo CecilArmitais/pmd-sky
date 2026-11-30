@@ -10,7 +10,7 @@ NHTTP_DestroyResponse: ; 0x022F26E0
 	ldr r0, [r4, #0x1c]
 	cmp r0, #0
 	beq _022F2710
-	ldr r5, _022F2754 ; =ov00_0232794C
+	ldr r5, _022F2754 ; =NHTTPi_free
 _022F26F8:
 	ldr r6, [r0]
 	ldr r1, [r5]
@@ -22,24 +22,24 @@ _022F2710:
 	ldr r0, [r4, #0x10]
 	cmp r0, #0
 	beq _022F2728
-	ldr r1, _022F2754 ; =ov00_0232794C
+	ldr r1, _022F2754 ; =NHTTPi_free
 	ldr r1, [r1]
 	blx r1
 _022F2728:
 	ldr r0, [r4, #0x14]
 	cmp r0, #0
 	beq _022F2740
-	ldr r1, _022F2754 ; =ov00_0232794C
+	ldr r1, _022F2754 ; =NHTTPi_free
 	ldr r1, [r1]
 	blx r1
 _022F2740:
-	ldr r1, _022F2754 ; =ov00_0232794C
+	ldr r1, _022F2754 ; =NHTTPi_free
 	mov r0, r4
 	ldr r1, [r1]
 	blx r1
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
-_022F2754: .word ov00_0232794C
+_022F2754: .word NHTTPi_free
 	arm_func_end NHTTP_DestroyResponse
 
 	arm_func_start NHTTPi_getHeaderValue
@@ -131,7 +131,7 @@ NHTTP_GetHeaderField: ; 0x022F2864
 	ldr r0, [r7, #0x14]
 	cmp r0, #0
 	beq _022F28A4
-	ldr r1, _022F295C ; =ov00_0232794C
+	ldr r1, _022F295C ; =NHTTPi_free
 	ldr r1, [r1]
 	blx r1
 	mov r0, #0
@@ -143,7 +143,7 @@ _022F28A4:
 	bl NHTTPi_getHeaderValue
 	movs r4, r0
 	bmi _022F2900
-	ldr r1, _022F2960 ; =ov00_02327948
+	ldr r1, _022F2960 ; =NHTTPi_alloc
 	add r0, r4, #1
 	ldr r2, [r1]
 	mov r1, #4
@@ -167,7 +167,7 @@ _022F2900:
 	cmp r0, #0
 	mvnne r0, #0
 	ldmneia sp!, {r3, r4, r5, r6, r7, pc}
-	ldr r1, _022F2960 ; =ov00_02327948
+	ldr r1, _022F2960 ; =NHTTPi_alloc
 	mov r0, #4
 	ldr r2, [r1]
 	mov r1, r0
@@ -185,8 +185,8 @@ _022F2900:
 	str r1, [r5]
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_022F295C: .word ov00_0232794C
-_022F2960: .word ov00_02327948
+_022F295C: .word NHTTPi_free
+_022F2960: .word NHTTPi_alloc
 _022F2964: .word ov00_0231A620
 	arm_func_end NHTTP_GetHeaderField
 

@@ -6,7 +6,7 @@
 	arm_func_start NHTTPi_setReqQueue
 NHTTPi_setReqQueue: ; 0x022F1708
 	stmdb sp!, {r3, r4, r5, lr}
-	ldr r1, _022F17B0 ; =ov00_02327948
+	ldr r1, _022F17B0 ; =NHTTPi_alloc
 	mov r4, r0
 	ldr r2, [r1]
 	mov r0, #0x14
@@ -15,7 +15,7 @@ NHTTPi_setReqQueue: ; 0x022F1708
 	blx r2
 	cmp r0, #0
 	beq _022F17A8
-	ldr r1, _022F17B4 ; =ov00_02327960
+	ldr r1, _022F17B4 ; =NHTTPi_reqQueue
 	ldr r2, [r1]
 	cmp r2, #0
 	streq r0, [r0]
@@ -32,7 +32,7 @@ NHTTPi_setReqQueue: ; 0x022F1708
 	ldr r1, [r1]
 	str r0, [r1]
 _022F1770:
-	ldr r1, _022F17B8 ; =ov00_0232795C
+	ldr r1, _022F17B8 ; =NHTTPi_idRequest
 	mvn r2, #0
 	ldr ip, [r1]
 	ldr r3, [r1]
@@ -50,14 +50,14 @@ _022F17A8:
 	mov r0, r5
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_022F17B0: .word ov00_02327948
-_022F17B4: .word ov00_02327960
-_022F17B8: .word ov00_0232795C
+_022F17B0: .word NHTTPi_alloc
+_022F17B4: .word NHTTPi_reqQueue
+_022F17B8: .word NHTTPi_idRequest
 	arm_func_end NHTTPi_setReqQueue
 
 	arm_func_start NHTTPi_findReqQueue
 NHTTPi_findReqQueue: ; 0x022F17BC
-	ldr r1, _022F1810 ; =ov00_02327960
+	ldr r1, _022F1810 ; =NHTTPi_reqQueue
 	mov r2, #0
 	ldr r3, [r1]
 	cmp r3, #0
@@ -81,7 +81,7 @@ _022F1808:
 	mov r0, r2
 	bx lr
 	.align 2, 0
-_022F1810: .word ov00_02327960
+_022F1810: .word NHTTPi_reqQueue
 	arm_func_end NHTTPi_findReqQueue
 
 	arm_func_start NHTTPi_freeReqQueue
@@ -91,7 +91,7 @@ NHTTPi_freeReqQueue: ; 0x022F1814
 	bl NHTTPi_findReqQueue
 	movs r4, r0
 	beq _022F18A4
-	ldr r0, _022F18AC ; =ov00_02327960
+	ldr r0, _022F18AC ; =NHTTPi_reqQueue
 	ldr r2, [r0]
 	ldr r1, [r2]
 	cmp r2, r1
@@ -115,7 +115,7 @@ _022F186C:
 	ldr r6, [r0, #0x30]
 	ldr r7, [r0, #0x2c]
 	bl NHTTPi_destroyRequestObject
-	ldr r1, _022F18B0 ; =ov00_0232794C
+	ldr r1, _022F18B0 ; =NHTTPi_free
 	mov r0, r4
 	ldr r1, [r1]
 	blx r1
@@ -128,14 +128,14 @@ _022F18A4:
 	mov r0, r5
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_022F18AC: .word ov00_02327960
-_022F18B0: .word ov00_0232794C
+_022F18AC: .word NHTTPi_reqQueue
+_022F18B0: .word NHTTPi_free
 	arm_func_end NHTTPi_freeReqQueue
 
 	arm_func_start NHTTPi_allFreeReqQueue
 NHTTPi_allFreeReqQueue: ; 0x022F18B4
 	stmdb sp!, {r4, lr}
-	ldr r4, _022F18E0 ; =ov00_02327960
+	ldr r4, _022F18E0 ; =NHTTPi_reqQueue
 	ldr r0, [r4]
 	cmp r0, #0
 	ldmeqia sp!, {r4, pc}
@@ -147,16 +147,16 @@ _022F18C8:
 	bne _022F18C8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_022F18E0: .word ov00_02327960
+_022F18E0: .word NHTTPi_reqQueue
 	arm_func_end NHTTPi_allFreeReqQueue
 
 	arm_func_start NHTTPi_getReqFromReqQueue
 NHTTPi_getReqFromReqQueue: ; 0x022F18E4
 	ldr ip, _022F18F0 ; =NHTTPi_getHdrFromList
-	ldr r0, _022F18F4 ; =ov00_02327960
+	ldr r0, _022F18F4 ; =NHTTPi_reqQueue
 	bx ip
 	.align 2, 0
 _022F18F0: .word NHTTPi_getHdrFromList
-_022F18F4: .word ov00_02327960
+_022F18F4: .word NHTTPi_reqQueue
 	arm_func_end NHTTPi_getReqFromReqQueue
 

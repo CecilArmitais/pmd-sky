@@ -37,9 +37,9 @@
 .public RTC_GetTime
 .public _02000C1C
 .public memcmp
-.public ov00_02318150
-.public ov00_023188CC
-.public ov00_023188D4
+.public alert_nocert
+.public pairlist
+.public object
 .public ov00_02318918
 .public ov00_0231891C
 .public ov00_02318920
@@ -48,9 +48,8 @@
 .public CPSiAlloc
 .public CPSiFree
 .public CPSiRand32ctx
-.public ov00_02326AC0
-.public ov00_02326AC8
-.public ov00_02326C38
-.public ov00_02326C4B
+.public pool_initialized
+.public session
+.public pool
 .public strcmp
 .public strlen

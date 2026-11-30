@@ -4,8 +4,8 @@
 .public NHTTPi_destroyCommThread
 .public NHTTPi_exitLockReqList
 .public NHTTPi_initLockReqList
+.public NHTTPi_isOpened
 .public OS_CreateThread
 .public OS_WakeupThreadDirect
-.public ov00_02327940
-.public ov00_02327964
-.public ov00_02328224
+.public g_CleanupThread
+.public g_CommThreadMessageArray

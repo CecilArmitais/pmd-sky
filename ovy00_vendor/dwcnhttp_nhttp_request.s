@@ -15,33 +15,33 @@ NHTTP_CreateRequest: ; 0x022F1E94
 	mov r7, #0
 	cmpne r0, #2
 	beq _022F1ECC
-	ldr r0, _022F23DC ; =ov00_02327944
+	ldr r0, _022F23DC ; =NHTTPi_error
 	mov r1, #0xb
 	str r1, [r0]
 	b _022F2358
 _022F1ECC:
 	cmp r4, #0
 	bne _022F1EE4
-	ldr r0, _022F23DC ; =ov00_02327944
+	ldr r0, _022F23DC ; =NHTTPi_error
 	mov r1, #0xb
 	str r1, [r0]
 	b _022F2358
 _022F1EE4:
-	ldr r1, _022F23E0 ; =ov00_02327948
+	ldr r1, _022F23E0 ; =NHTTPi_alloc
 	mov r0, #0x58
 	ldr r2, [r1]
 	mov r1, #4
 	blx r2
 	movs r7, r0
 	bne _022F1F10
-	ldr r0, _022F23DC ; =ov00_02327944
+	ldr r0, _022F23DC ; =NHTTPi_error
 	mov r1, #1
 	str r1, [r0]
 	b _022F2358
 _022F1F10:
 	mov r1, #0x58
 	bl NHTTPi_memclr
-	ldr r1, _022F23E0 ; =ov00_02327948
+	ldr r1, _022F23E0 ; =NHTTPi_alloc
 	mov r0, #0x420
 	ldr r2, [r1]
 	mov r1, #4
@@ -49,7 +49,7 @@ _022F1F10:
 	str r0, [r7, #0x30]
 	cmp r0, #0
 	bne _022F1F48
-	ldr r0, _022F23DC ; =ov00_02327944
+	ldr r0, _022F23DC ; =NHTTPi_error
 	mov r1, #1
 	str r1, [r0]
 	b _022F2358
@@ -65,7 +65,7 @@ _022F1F48:
 	mov r4, r0
 	cmp r4, #7
 	bgt _022F1F84
-	ldr r0, _022F23DC ; =ov00_02327944
+	ldr r0, _022F23DC ; =NHTTPi_error
 	mov r1, #4
 	str r1, [r0]
 	b _022F2358
@@ -85,7 +85,7 @@ _022F1F84:
 	bl NHTTPi_strnicmp
 	cmp r0, #0
 	beq _022F1FD0
-	ldr r0, _022F23DC ; =ov00_02327944
+	ldr r0, _022F23DC ; =NHTTPi_error
 	mov r1, #4
 	str r1, [r0]
 	b _022F2358
@@ -100,7 +100,7 @@ _022F1FE4:
 	cmp r4, #0
 	add r6, fp, r8
 	bgt _022F2004
-	ldr r0, _022F23DC ; =ov00_02327944
+	ldr r0, _022F23DC ; =NHTTPi_error
 	mov r1, #4
 	str r1, [r0]
 	b _022F2358
@@ -123,7 +123,7 @@ _022F2014:
 	movs r0, r0, asr #0x18
 	sub sl, sl, #1
 	bpl _022F2058
-	ldr r0, _022F23DC ; =ov00_02327944
+	ldr r0, _022F23DC ; =NHTTPi_error
 	mov r1, #4
 	str r1, [r0]
 	b _022F2358
@@ -147,12 +147,12 @@ _022F2078:
 _022F208C:
 	cmp sl, #0
 	beq _022F20A4
-	ldr r0, _022F23DC ; =ov00_02327944
+	ldr r0, _022F23DC ; =NHTTPi_error
 	mov r1, #4
 	str r1, [r0]
 	b _022F2358
 _022F20A4:
-	ldr r0, _022F23E0 ; =ov00_02327948
+	ldr r0, _022F23E0 ; =NHTTPi_alloc
 	add r1, r8, r4
 	sub r1, r1, sb, lsl #1
 	ldr r2, [r0]
@@ -162,7 +162,7 @@ _022F20A4:
 	str r0, [r7, #0x24]
 	cmp r0, #0
 	bne _022F20DC
-	ldr r0, _022F23DC ; =ov00_02327944
+	ldr r0, _022F23DC ; =NHTTPi_error
 	mov r1, #1
 	str r1, [r0]
 	b _022F2358
@@ -274,7 +274,7 @@ _022F2220:
 	ldr r1, _022F23EC ; =0x0000FFFF
 	cmp r0, r1
 	ble _022F2274
-	ldr r0, _022F23DC ; =ov00_02327944
+	ldr r0, _022F23DC ; =NHTTPi_error
 	mov r1, #4
 	str r1, [r0]
 	b _022F2358
@@ -286,7 +286,7 @@ _022F2280:
 	ldr r0, [r7, #8]
 	cmp r0, #0
 	beq _022F2328
-	ldr r0, _022F23E0 ; =ov00_02327948
+	ldr r0, _022F23E0 ; =NHTTPi_alloc
 	ldr r3, [r7, #0xc]
 	ldr r2, [r0]
 	mov r0, #0x830
@@ -296,14 +296,14 @@ _022F2280:
 	str r0, [r7, #0x20]
 	cmp r0, #0
 	bne _022F22C4
-	ldr r0, _022F23DC ; =ov00_02327944
+	ldr r0, _022F23DC ; =NHTTPi_error
 	mov r1, #1
 	str r1, [r0]
 	b _022F2358
 _022F22C4:
 	mov r1, #0x830
 	bl NHTTPi_memclr
-	ldr r1, _022F23E0 ; =ov00_02327948
+	ldr r1, _022F23E0 ; =NHTTPi_alloc
 	add r0, r4, #1
 	ldr r2, [r1]
 	mov r1, #4
@@ -314,7 +314,7 @@ _022F22C4:
 	ldr r0, [r0, #0x800]
 	cmp r0, #0
 	bne _022F2308
-	ldr r0, _022F23DC ; =ov00_02327944
+	ldr r0, _022F23DC ; =NHTTPi_error
 	mov r1, #1
 	str r1, [r0]
 	b _022F2358
@@ -328,7 +328,7 @@ _022F2308:
 	ldr r0, [r0, #0x800]
 	strb r1, [r0, r4]
 _022F2328:
-	ldr r1, _022F23F0 ; =ov00_023183A4
+	ldr r1, _022F23F0 ; =NHTTPi_strMultipartBound
 	add r0, r7, #0x44
 	mov r2, #0x14
 	bl NHTTPi_memcpy
@@ -349,11 +349,11 @@ _022F2358:
 	ldr r0, [r0, #0x800]
 	cmp r0, #0
 	beq _022F2384
-	ldr r1, _022F23F4 ; =ov00_0232794C
+	ldr r1, _022F23F4 ; =NHTTPi_free
 	ldr r1, [r1]
 	blx r1
 _022F2384:
-	ldr r1, _022F23F4 ; =ov00_0232794C
+	ldr r1, _022F23F4 ; =NHTTPi_free
 	ldr r0, [r7, #0x20]
 	ldr r1, [r1]
 	blx r1
@@ -361,18 +361,18 @@ _022F2394:
 	ldr r0, [r7, #0x24]
 	cmp r0, #0
 	beq _022F23AC
-	ldr r1, _022F23F4 ; =ov00_0232794C
+	ldr r1, _022F23F4 ; =NHTTPi_free
 	ldr r1, [r1]
 	blx r1
 _022F23AC:
 	ldr r0, [r7, #0x30]
 	cmp r0, #0
 	beq _022F23C4
-	ldr r1, _022F23F4 ; =ov00_0232794C
+	ldr r1, _022F23F4 ; =NHTTPi_free
 	ldr r1, [r1]
 	blx r1
 _022F23C4:
-	ldr r1, _022F23F4 ; =ov00_0232794C
+	ldr r1, _022F23F4 ; =NHTTPi_free
 	mov r0, r7
 	ldr r1, [r1]
 	blx r1
@@ -380,19 +380,19 @@ _022F23D4:
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_022F23DC: .word ov00_02327944
-_022F23E0: .word ov00_02327948
+_022F23DC: .word NHTTPi_error
+_022F23E0: .word NHTTPi_alloc
 _022F23E4: .word ov00_0231A60C
 _022F23E8: .word ov00_0231A614
 _022F23EC: .word 0x0000FFFF
-_022F23F0: .word ov00_023183A4
-_022F23F4: .word ov00_0232794C
+_022F23F0: .word NHTTPi_strMultipartBound
+_022F23F4: .word NHTTPi_free
 	arm_func_end NHTTP_CreateRequest
 
 	arm_func_start NHTTP_DestroyRequest
 NHTTP_DestroyRequest: ; 0x022F23F8
 	stmdb sp!, {r4, lr}
-	ldr r1, _022F241C ; =ov00_0232794C
+	ldr r1, _022F241C ; =NHTTPi_free
 	mov r4, r0
 	ldr r0, [r4, #0x30]
 	ldr r1, [r1]
@@ -401,7 +401,7 @@ NHTTP_DestroyRequest: ; 0x022F23F8
 	bl NHTTPi_destroyRequestObject
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_022F241C: .word ov00_0232794C
+_022F241C: .word NHTTPi_free
 	arm_func_end NHTTP_DestroyRequest
 
 	arm_func_start deleteStrList
@@ -409,7 +409,7 @@ deleteStrList: ; 0x022F2420
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	movs r7, r0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
-	ldr r4, _022F2470 ; =ov00_0232794C
+	ldr r4, _022F2470 ; =NHTTPi_free
 	mov r5, #0
 _022F2434:
 	ldr r0, [r7]
@@ -430,7 +430,7 @@ _022F2464:
 	bne _022F2434
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_022F2470: .word ov00_0232794C
+_022F2470: .word NHTTPi_free
 	arm_func_end deleteStrList
 
 	arm_func_start NHTTPi_destroyRequestObject
@@ -447,27 +447,27 @@ NHTTPi_destroyRequestObject: ; 0x022F2474
 	ldr r0, [r0, #0x800]
 	cmp r0, #0
 	beq _022F24B0
-	ldr r1, _022F24E8 ; =ov00_0232794C
+	ldr r1, _022F24E8 ; =NHTTPi_free
 	ldr r1, [r1]
 	blx r1
 _022F24B0:
-	ldr r1, _022F24E8 ; =ov00_0232794C
+	ldr r1, _022F24E8 ; =NHTTPi_free
 	ldr r0, [r4, #0x20]
 	ldr r1, [r1]
 	blx r1
 _022F24C0:
-	ldr r1, _022F24E8 ; =ov00_0232794C
+	ldr r1, _022F24E8 ; =NHTTPi_free
 	ldr r0, [r4, #0x24]
 	ldr r1, [r1]
 	blx r1
-	ldr r1, _022F24E8 ; =ov00_0232794C
+	ldr r1, _022F24E8 ; =NHTTPi_free
 	mov r0, r4
 	ldr r1, [r1]
 	blx r1
 	mov r0, #1
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_022F24E8: .word ov00_0232794C
+_022F24E8: .word NHTTPi_free
 	arm_func_end NHTTPi_destroyRequestObject
 
 	arm_func_start NHTTP_SendRequestAsync
@@ -477,7 +477,7 @@ NHTTP_SendRequestAsync: ; 0x022F24EC
 	ldr r0, [r5]
 	cmp r0, #0
 	beq _022F2514
-	ldr r0, _022F2574 ; =ov00_02327944
+	ldr r0, _022F2574 ; =NHTTPi_error
 	mov r1, #0xb
 	str r1, [r0]
 	sub r0, r1, #0xc
@@ -488,7 +488,7 @@ _022F2514:
 	ldreq r0, [r5, #0x38]
 	cmpeq r0, #0
 	bne _022F253C
-	ldr r0, _022F2574 ; =ov00_02327944
+	ldr r0, _022F2574 ; =NHTTPi_error
 	mov r1, #0xb
 	str r1, [r0]
 	sub r0, r1, #0xc
@@ -498,7 +498,7 @@ _022F253C:
 	mov r0, r5
 	bl NHTTPi_setReqQueue
 	movs r4, r0
-	ldrmi r0, _022F2574 ; =ov00_02327944
+	ldrmi r0, _022F2574 ; =NHTTPi_error
 	movmi r1, #1
 	strmi r1, [r0]
 	bmi _022F2568
@@ -510,7 +510,7 @@ _022F2568:
 	mov r0, r4
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_022F2574: .word ov00_02327944
+_022F2574: .word NHTTPi_error
 	arm_func_end NHTTP_SendRequestAsync
 
 	arm_func_start NHTTP_CancelRequestAsync
@@ -519,7 +519,7 @@ NHTTP_CancelRequestAsync: ; 0x022F2578
 	mov r4, r0
 	mov r5, #0
 	bl NHTTPi_lockReqList
-	ldr r0, _022F25F0 ; =ov00_02327950
+	ldr r0, _022F25F0 ; =NHTTPi_reqCurrent
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _022F25D0
@@ -548,14 +548,14 @@ _022F25E4:
 	mov r0, r5
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_022F25F0: .word ov00_02327950
+_022F25F0: .word NHTTPi_reqCurrent
 	arm_func_end NHTTP_CancelRequestAsync
 
 	arm_func_start NHTTPi_cancelAllRequests
 NHTTPi_cancelAllRequests: ; 0x022F25F4
 	stmdb sp!, {r3, lr}
 	bl NHTTPi_lockReqList
-	ldr r0, _022F2644 ; =ov00_02327950
+	ldr r0, _022F2644 ; =NHTTPi_reqCurrent
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _022F2638
@@ -575,6 +575,6 @@ _022F2638:
 	bl NHTTPi_unlockReqList
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_022F2644: .word ov00_02327950
+_022F2644: .word NHTTPi_reqCurrent
 	arm_func_end NHTTPi_cancelAllRequests
 

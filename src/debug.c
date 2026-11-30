@@ -1,7 +1,6 @@
 #include "debug.h"
+#include <string.h>
 
-extern u8* strcpy(u8* dest, const u8* src);
-extern u8* strcat(u8* dest, const u8* src);
 extern void WaitForever(void);
 
 extern u8 STRING_DEBUG_EMPTY;

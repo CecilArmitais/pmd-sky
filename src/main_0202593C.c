@@ -2,9 +2,7 @@
 #include "main_02025788.h"
 #include "main_0200330C.h"
 #include "file_rom.h"
-
-u8* strcpy(u8* dest, u8* src);
-u8* strncpy(u8* dest, u8* src, u32 n);
+#include <string.h>
 
 extern u16 _022A59B8[];
 extern u8 _022A5A08[];

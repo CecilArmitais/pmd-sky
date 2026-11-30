@@ -17,13 +17,10 @@ extern void sub_02002F0C();
 extern void sub_02003ECC();
 extern void sub_020082F4(u32*);
 extern void sub_0204A5D0();
-extern void FX_Init();
-extern void OS_InitTick();
 extern void sub_02008DAC();
 extern void Debug_Init();
 extern void Debug_Print0(u32*, u32, u32);
 extern void InitMemAllocTableVeneer();
-extern void OS_Halt();
 
 void NitroMain(void)
 {

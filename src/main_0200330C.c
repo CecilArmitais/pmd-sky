@@ -3,6 +3,7 @@
 #include "main_0200224C.h"
 #include "main_0200238C.h"
 #include <debug.h>
+#include <nitro.h>
 
 struct unk_020AEFDC {
     OSMutex field_0x0;
@@ -42,9 +43,6 @@ extern struct unk_020027E8 _020AF154;
 extern u8 _0229B248[0x4000];
 extern u8 _0229F248[0x4000];
 extern u8 _020924D8[];
-
-void OS_SetIrqFunction(u32 mask, void (*func)(void));
-u32 OS_EnableIrqMask(u32 mask);
 
 bool8 GetHeldButtons(s32 index, u16 *out);
 void GetReleasedStylus(struct unk_02006C1C *out);

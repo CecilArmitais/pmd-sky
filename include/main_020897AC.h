@@ -1,6 +1,6 @@
 #ifndef PMDSKY_MAIN_020897AC_H
 #define PMDSKY_MAIN_020897AC_H
 
-char* strcat(char* dest, const char* src);
+#include <string.h>
 
 #endif //PMDSKY_MAIN_020897AC_H

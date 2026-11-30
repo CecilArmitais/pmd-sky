@@ -5,6 +5,7 @@
 #include "item_util_1.h"
 #include "main_0200D81C.h"
 #include <stdarg.h>
+#include <string.h>
 
 extern s16 RandRangeSafe(s32, s32);
 extern s16 _020A18BC[10];
@@ -252,8 +253,6 @@ s32 GetActualSellPrice(struct item* item)
     return GetItemSellPrice(item->id);
 }
 
-extern u8* strcpy(u8*, u8*);
-extern u8* strncpy(u8* dest, u8* src, u32 n);
 extern struct bag_items* BAG_ITEMS_PTR_MIRROR;
 extern s32 sub_0200EB64(s16 a);
 extern void MoneyQuantityToString__02023B30(u8* buf, s32 quantity);

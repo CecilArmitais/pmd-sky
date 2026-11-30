@@ -1,6 +1,6 @@
 #ifndef PMDSKY_MAIN_02089678_H
 #define PMDSKY_MAIN_02089678_H
 
-u32 strlen(const char* str);
+#include <string.h>
 
 #endif //PMDSKY_MAIN_02089678_H

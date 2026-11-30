@@ -145,7 +145,8 @@ LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/wm/src/ARM7/wmsp_system.c \
 	../lib/NitroSDK/fs/src/fs_file.c \
 	../lib/NitroSDK/os/src/ARM7/os_terminate.c \
-	../lib/NitroSDK/components/ichneumon/src/main.c
+	../lib/NitroSDK/components/ichneumon/src/main.c \
+	../lib/NitroSDK/init/src/ARM7/crt0.c
 MWCFLAGS_C_EXTRA := -DSDK_TS -DSDK_CODE_ARM -DSDK_FINALROM -DSDK_CW -DSDK_CW_FORCE_EXPORT_SUPPORT -DNNS_FINALROM -DSDK_NOINIT -fp soft -sym on
 
 include ../common.mk

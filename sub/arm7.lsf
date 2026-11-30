@@ -2,6 +2,7 @@ Static arm7
 {
 	Address 0x02380000
 	StackSize 1024 1024
+	Object lib/NitroSDK/init/src/ARM7/crt0.o (.rodata)
 }
 
 Autoload WRAM

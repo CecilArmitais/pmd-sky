@@ -417,7 +417,7 @@ $(RESPONSE): $(LSF) $(RESPONSE_TEMPLATE)
 ifeq ($(LIB_C_SRCS_LIST),)
 CRT0_OBJ := lib/NitroSDK/init/src/crt0.o
 else
-CRT0_OBJ := lib/asm/crt0.o
+CRT0_OBJ := lib/NitroSDK/init/src/ARM7/crt0.o
 endif
 
 $(NEF): $(LCF) $(RESPONSE) $(ALL_OBJS)

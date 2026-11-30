@@ -1,5 +1,5 @@
 	.include "asm/macros.inc"
-	.include "include/dwcranking_dwc_ranksession.inc"
+	.include "include/dwcenc_dwc_encsession.inc"
 
 	.text
 
@@ -24,39 +24,39 @@ _022EEB38: .word 0xAAAAAAAB
 
 	arm_func_start my_randinit
 my_randinit: ; 0x022EEB3C
-	ldr r1, _022EEB4C ; =ov00_02327720
+	ldr r1, _022EEB4C ; =s_local_seed
 	orr r0, r0, r0, lsl #16
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_022EEB4C: .word ov00_02327720
+_022EEB4C: .word s_local_seed
 	arm_func_end my_randinit
 
 	arm_func_start my_rand
 my_rand: ; 0x022EEB50
 	stmdb sp!, {r3, lr}
-	ldr r1, _022EEB88 ; =ov00_0231A2C4
-	ldr r0, _022EEB8C ; =ov00_02327720
+	ldr r1, _022EEB88 ; =g_session
+	ldr r0, _022EEB8C ; =s_local_seed
 	ldr r3, [r1, #0x4c]
 	ldr r2, [r1, #0x48]
 	ldr r0, [r0]
 	ldr r1, [r1, #0x50]
 	mla r0, r2, r0, r3
 	bl _u32_div_f
-	ldr r0, _022EEB8C ; =ov00_02327720
+	ldr r0, _022EEB8C ; =s_local_seed
 	mov r2, r1, asr #0x10
 	str r1, [r0]
 	and r0, r2, #0xff
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_022EEB88: .word ov00_0231A2C4
-_022EEB8C: .word ov00_02327720
+_022EEB88: .word g_session
+_022EEB8C: .word s_local_seed
 	arm_func_end my_rand
 
-	arm_func_start DWCi_RankingValidateKey
-DWCi_RankingValidateKey: ; 0x022EEB90
+	arm_func_start DWCi_EncValidateKey
+DWCi_EncValidateKey: ; 0x022EEB90
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
-	ldr r4, _022EEC80 ; =ov00_0231A2C4
+	ldr r4, _022EEC80 ; =g_session
 	mov ip, #0
 	str ip, [r4, #0x10]
 	ldr r4, [sp, #0x18]
@@ -93,11 +93,11 @@ _022EEBFC:
 	cmp r2, #1
 	movne r0, #0
 	ldmneia sp!, {r4, r5, r6, r7, r8, pc}
-	ldr r0, _022EEC84 ; =ov00_0231A2D8
+	ldr r0, _022EEC84 ; =g_session + 0x14
 	mov r1, r8
 	mov r2, #0x20
 	bl strncpy
-	ldr r3, _022EEC88 ; =ov00_0231A2F8
+	ldr r3, _022EEC88 ; =g_session + 0x34
 	mov r2, #0xa
 _022EEC3C:
 	ldrb r1, [r7]
@@ -108,7 +108,7 @@ _022EEC3C:
 	strb r0, [r3, #1]
 	add r3, r3, #2
 	bne _022EEC3C
-	ldr r1, _022EEC80 ; =ov00_0231A2C4
+	ldr r1, _022EEC80 ; =g_session
 	ldr r0, [sp, #0x1c]
 	str r6, [r1, #0x48]
 	str r5, [r1, #0x4c]
@@ -118,13 +118,13 @@ _022EEC3C:
 	str r0, [r1, #0x10]
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
-_022EEC80: .word ov00_0231A2C4
-_022EEC84: .word ov00_0231A2D8
-_022EEC88: .word ov00_0231A2F8
-	arm_func_end DWCi_RankingValidateKey
+_022EEC80: .word g_session
+_022EEC84: .word g_session + 0x14
+_022EEC88: .word g_session + 0x34
+	arm_func_end DWCi_EncValidateKey
 
-	arm_func_start Dwci_RankingSessionCompleteCallback_Helper
-Dwci_RankingSessionCompleteCallback_Helper: ; 0x022EEC8C
+	arm_func_start DWCi_EncSessionValidateResponse
+DWCi_EncSessionValidateResponse: ; 0x022EEC8C
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x50
 	ldr r4, _022EEE30 ; =ov00_02318284
@@ -157,7 +157,7 @@ _022EECA8:
 	addeq sp, sp, #0x50
 	moveq r0, #0
 	ldmeqia sp!, {r4, r5, r6, r7, r8, pc}
-	ldr r8, _022EEE34 ; =ov00_0231A2F8
+	ldr r8, _022EEE34 ; =g_session + 0x34
 	mov r3, r7
 	mov r2, #0xa
 _022EED14:
@@ -177,7 +177,7 @@ _022EED14:
 	mov r0, r4
 	bl b64size
 	add r1, r7, #0x14
-	ldr r3, _022EEE34 ; =ov00_0231A2F8
+	ldr r3, _022EEE34 ; =g_session + 0x34
 	add r8, r1, r0
 	mov r2, #0xa
 _022EED60:
@@ -228,7 +228,7 @@ _022EEDC0:
 	addne sp, sp, #0x50
 	movne r0, #0
 	ldmneia sp!, {r4, r5, r6, r7, r8, pc}
-	ldr r1, _022EEE38 ; =ov00_0231A2C4
+	ldr r1, _022EEE38 ; =g_session
 	mov r0, #1
 	str r6, [r1, #0x6c]
 	str r4, [r1, #0x70]
@@ -236,20 +236,20 @@ _022EEDC0:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
 _022EEE30: .word ov00_02318284
-_022EEE34: .word ov00_0231A2F8
-_022EEE38: .word ov00_0231A2C4
-	arm_func_end Dwci_RankingSessionCompleteCallback_Helper
+_022EEE34: .word g_session + 0x34
+_022EEE38: .word g_session
+	arm_func_end DWCi_EncSessionValidateResponse
 
-	arm_func_start DWCi_RankingSessionProgressCallback
-DWCi_RankingSessionProgressCallback: ; 0x022EEE3C
+	arm_func_start DWCi_EncSessionProgressCallback
+DWCi_EncSessionProgressCallback: ; 0x022EEE3C
 	bx lr
-	arm_func_end DWCi_RankingSessionProgressCallback
+	arm_func_end DWCi_EncSessionProgressCallback
 
-	arm_func_start DWCi_RankingSessionCompleteCallback
-DWCi_RankingSessionCompleteCallback: ; 0x022EEE40
+	arm_func_start DWCi_EncSessionCompleteCallback
+DWCi_EncSessionCompleteCallback: ; 0x022EEE40
 	stmdb sp!, {r3, r4, r5, lr}
 	sub sp, sp, #0x48
-	ldr r3, _022EF0B0 ; =ov00_0231A2C4
+	ldr r3, _022EF0B0 ; =g_session
 	mvn r4, #0
 	str r4, [r3, #0xc]
 	ldr ip, [r3, #4]
@@ -284,7 +284,7 @@ _022EEEA8:
 	subs r2, r2, #1
 	bne _022EEEA8
 	ldrb r0, [r3]
-	ldr r3, _022EF0B8 ; =ov00_0231A2F8
+	ldr r3, _022EF0B8 ; =g_session + 0x34
 	add ip, sp, #0x11
 	strb r0, [lr]
 	mov r2, #0xa
@@ -306,7 +306,7 @@ _022EEEDC:
 	mov r2, #0x34
 	bl MATH_CalcSHA1
 	mov r0, #0
-	ldr r2, _022EF0B0 ; =ov00_0231A2C4
+	ldr r2, _022EF0B0 ; =g_session
 	mov r1, r0
 	add lr, sp, #0
 _022EEF2C:
@@ -327,15 +327,15 @@ _022EEF2C:
 	blt _022EEF2C
 	ldr r0, _022EF0BC ; =ov00_0231A368
 	bl strlen
-	ldr r1, _022EF0B0 ; =ov00_0231A2C4
+	ldr r1, _022EF0B0 ; =g_session
 	mov r4, #0x26
 	ldr r3, [r1, #0x5c]
 	mov r2, #0x29
 	strb r4, [r3, -r0]
 	ldr r1, [r1, #0x5c]
-	ldr r0, _022EF0C0 ; =ov00_0231A33C
+	ldr r0, _022EF0C0 ; =g_session + 0x78
 	bl strncpy
-	ldr r0, _022EF0B0 ; =ov00_0231A2C4
+	ldr r0, _022EF0B0 ; =g_session
 	mov r1, #6
 	str r1, [r0, #4]
 	b _022EEFA8
@@ -358,35 +358,35 @@ _022EEFB8:
 	bne _022EEFF4
 	mov r0, r5
 	bl DWCi_GsFree
-	ldr r0, _022EF0B0 ; =ov00_0231A2C4
+	ldr r0, _022EF0B0 ; =g_session
 	mov r1, #1
 	str r1, [r0, #4]
 	add sp, sp, #0x48
 	ldmia sp!, {r3, r4, r5, pc}
 _022EEFF4:
-	ldr r0, _022EF0B0 ; =ov00_0231A2C4
+	ldr r0, _022EF0B0 ; =g_session
 	ldr r0, [r0, #0x64]
 	cmp r0, #0
 	beq _022EF014
 	bl DWCi_GsFree
-	ldr r0, _022EF0B0 ; =ov00_0231A2C4
+	ldr r0, _022EF0B0 ; =g_session
 	mov r1, #0
 	str r1, [r0, #0x64]
 _022EF014:
 	mov r0, r5
 	mov r1, r4
-	bl Dwci_RankingSessionCompleteCallback_Helper
+	bl DWCi_EncSessionValidateResponse
 	cmp r0, #0
 	bne _022EF044
 	mov r0, r5
 	bl DWCi_GsFree
-	ldr r0, _022EF0B0 ; =ov00_0231A2C4
+	ldr r0, _022EF0B0 ; =g_session
 	mov r1, #1
 	str r1, [r0, #4]
 	add sp, sp, #0x48
 	ldmia sp!, {r3, r4, r5, pc}
 _022EF044:
-	ldr r0, _022EF0B0 ; =ov00_0231A2C4
+	ldr r0, _022EF0B0 ; =g_session
 	ldr r2, [r0, #0x74]
 	cmp r2, #0
 	beq _022EF084
@@ -397,13 +397,13 @@ _022EF044:
 	bne _022EF084
 	mov r0, r5
 	bl DWCi_GsFree
-	ldr r0, _022EF0B0 ; =ov00_0231A2C4
+	ldr r0, _022EF0B0 ; =g_session
 	mov r1, #1
 	str r1, [r0, #4]
 	add sp, sp, #0x48
 	ldmia sp!, {r3, r4, r5, pc}
 _022EF084:
-	ldr r0, _022EF0B0 ; =ov00_0231A2C4
+	ldr r0, _022EF0B0 ; =g_session
 	mov r1, #8
 	str r5, [r0, #0x64]
 	str r4, [r0, #0x68]
@@ -416,16 +416,16 @@ _022EF0A0:
 	add sp, sp, #0x48
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_022EF0B0: .word ov00_0231A2C4
+_022EF0B0: .word g_session
 _022EF0B4: .word ov00_02318295
-_022EF0B8: .word ov00_0231A2F8
+_022EF0B8: .word g_session + 0x34
 _022EF0BC: .word ov00_0231A368
-_022EF0C0: .word ov00_0231A33C
+_022EF0C0: .word g_session + 0x78
 _022EF0C4: .word ov00_0231A370
-	arm_func_end DWCi_RankingSessionCompleteCallback
+	arm_func_end DWCi_EncSessionCompleteCallback
 
-	arm_func_start DWCi_RankingSessionEncrypt
-DWCi_RankingSessionEncrypt: ; 0x022EF0C8
+	arm_func_start DWCi_EncSessionEncrypt
+DWCi_EncSessionEncrypt: ; 0x022EF0C8
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
 	ldr r4, [sp, #0x20]
 	mov sb, r2
@@ -490,7 +490,7 @@ _022EF188:
 	strb r0, [r2, #4]
 	blt _022EF188
 _022EF1A8:
-	ldr r1, _022EF20C ; =ov00_0231A2C4
+	ldr r1, _022EF20C ; =g_session
 	mov r0, r5
 	ldr r2, [r1, #0x54]
 	mov r1, r4
@@ -516,16 +516,16 @@ _022EF1A8:
 	mov r0, r1
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
 	.align 2, 0
-_022EF20C: .word ov00_0231A2C4
-	arm_func_end DWCi_RankingSessionEncrypt
+_022EF20C: .word g_session
+	arm_func_end DWCi_EncSessionEncrypt
 
-	arm_func_start DWCi_RankingSessionInitialize
-DWCi_RankingSessionInitialize: ; 0x022EF210
+	arm_func_start DWCi_EncSessionInitialize
+DWCi_EncSessionInitialize: ; 0x022EF210
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x28
 	mov r5, #0
 	add r4, sp, #8
-	ldr r2, _022EF370 ; =ov00_0231A2C4
+	ldr r2, _022EF370 ; =g_session
 	sub r3, r5, #1
 	strb r5, [r4]
 	strb r5, [r4, #1]
@@ -602,10 +602,10 @@ _022EF29C:
 	mov r3, r6
 	add r0, r4, #0x34
 	add r1, sp, #0x11
-	bl DWCi_RankingValidateKey
+	bl DWCi_EncValidateKey
 	mov r0, #0
 	bl DWC_InitGHTTP
-	ldr r0, _022EF370 ; =ov00_0231A2C4
+	ldr r0, _022EF370 ; =g_session
 	mov r2, #3
 	mov r1, #1
 	str r2, [r0, #4]
@@ -613,17 +613,17 @@ _022EF29C:
 	add sp, sp, #0x28
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_022EF370: .word ov00_0231A2C4
+_022EF370: .word g_session
 _022EF374: .word ov00_0231A3C4
 _022EF378: .word ov00_0231A378
 _022EF37C: .word ov00_0231A3A0
-	arm_func_end DWCi_RankingSessionInitialize
+	arm_func_end DWCi_EncSessionInitialize
 
-	arm_func_start DWCi_RankingSessionProcess
-DWCi_RankingSessionProcess: ; 0x022EF380
+	arm_func_start DWCi_EncSessionProcess
+DWCi_EncSessionProcess: ; 0x022EF380
 	stmdb sp!, {r3, lr}
 	sub sp, sp, #8
-	ldr r0, _022EF49C ; =ov00_0231A2C4
+	ldr r0, _022EF49C ; =g_session
 	ldr r1, [r0, #4]
 	cmp r1, #8
 	addls pc, pc, r1, lsl #2
@@ -647,15 +647,15 @@ _022EF3C0:
 	bl DWCi_SetError
 	b _022EF48C
 _022EF3DC:
-	ldr r2, _022EF4A4 ; =DWCi_RankingSessionCompleteCallback
+	ldr r2, _022EF4A4 ; =DWCi_EncSessionCompleteCallback
 	mov r1, #0
 	str r2, [sp]
 	str r1, [sp, #4]
 	ldr r0, [r0, #0x58]
-	ldr r3, _022EF4A8 ; =DWCi_RankingSessionProgressCallback
+	ldr r3, _022EF4A8 ; =DWCi_EncSessionProgressCallback
 	mov r2, r1
 	bl DWC_GetGHTTPDataEx
-	ldr r1, _022EF49C ; =ov00_0231A2C4
+	ldr r1, _022EF49C ; =g_session
 	cmp r0, #0
 	str r0, [r1, #0xc]
 	movge r0, #5
@@ -667,20 +667,20 @@ _022EF41C:
 	bl DWC_ProcessGHTTP
 	cmp r0, #0
 	bne _022EF48C
-	ldr r0, _022EF49C ; =ov00_0231A2C4
+	ldr r0, _022EF49C ; =g_session
 	mov r1, #1
 	str r1, [r0, #4]
 	b _022EF48C
 _022EF438:
-	ldr r2, _022EF4A4 ; =DWCi_RankingSessionCompleteCallback
+	ldr r2, _022EF4A4 ; =DWCi_EncSessionCompleteCallback
 	mov r1, #0
 	str r2, [sp]
 	str r1, [sp, #4]
 	ldr r0, [r0, #0x58]
-	ldr r3, _022EF4A8 ; =DWCi_RankingSessionProgressCallback
+	ldr r3, _022EF4A8 ; =DWCi_EncSessionProgressCallback
 	mov r2, r1
 	bl DWC_GetGHTTPDataEx
-	ldr r1, _022EF49C ; =ov00_0231A2C4
+	ldr r1, _022EF49C ; =g_session
 	cmp r0, #0
 	str r0, [r1, #0xc]
 	movge r0, #7
@@ -691,89 +691,89 @@ _022EF438:
 _022EF478:
 	bl DWC_ProcessGHTTP
 	cmp r0, #0
-	ldreq r0, _022EF49C ; =ov00_0231A2C4
+	ldreq r0, _022EF49C ; =g_session
 	moveq r1, #1
 	streq r1, [r0, #4]
 _022EF48C:
-	ldr r0, _022EF49C ; =ov00_0231A2C4
+	ldr r0, _022EF49C ; =g_session
 	ldr r0, [r0, #4]
 	add sp, sp, #8
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_022EF49C: .word ov00_0231A2C4
+_022EF49C: .word g_session
 _022EF4A0: .word 0xFFFEA048
-_022EF4A4: .word DWCi_RankingSessionCompleteCallback
-_022EF4A8: .word DWCi_RankingSessionProgressCallback
-	arm_func_end DWCi_RankingSessionProcess
+_022EF4A4: .word DWCi_EncSessionCompleteCallback
+_022EF4A8: .word DWCi_EncSessionProgressCallback
+	arm_func_end DWCi_EncSessionProcess
 
-	arm_func_start DWCi_RankingSessionCancel
-DWCi_RankingSessionCancel: ; 0x022EF4AC
+	arm_func_start DWCi_EncSessionCancel
+DWCi_EncSessionCancel: ; 0x022EF4AC
 	stmdb sp!, {r3, lr}
-	ldr r0, _022EF4D4 ; =ov00_0231A2C4
+	ldr r0, _022EF4D4 ; =g_session
 	ldr r0, [r0, #0xc]
 	cmp r0, #0
 	blt _022EF4C4
 	bl DWC_CancelGHTTPRequest
 _022EF4C4:
-	ldr r0, _022EF4D4 ; =ov00_0231A2C4
+	ldr r0, _022EF4D4 ; =g_session
 	mov r1, #0
 	str r1, [r0, #4]
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_022EF4D4: .word ov00_0231A2C4
-	arm_func_end DWCi_RankingSessionCancel
+_022EF4D4: .word g_session
+	arm_func_end DWCi_EncSessionCancel
 
-	arm_func_start DWCi_RankingSessionShutdown
-DWCi_RankingSessionShutdown: ; 0x022EF4D8
+	arm_func_start DWCi_EncSessionShutdown
+DWCi_EncSessionShutdown: ; 0x022EF4D8
 	stmdb sp!, {r3, lr}
-	ldr r0, _022EF544 ; =ov00_0231A2C4
+	ldr r0, _022EF544 ; =g_session
 	ldr r1, [r0, #0x58]
 	cmp r1, #0
 	beq _022EF504
 	mov r0, #7
 	mov r2, #0
 	bl DWC_Free
-	ldr r0, _022EF544 ; =ov00_0231A2C4
+	ldr r0, _022EF544 ; =g_session
 	mov r1, #0
 	str r1, [r0, #0x58]
 _022EF504:
-	ldr r0, _022EF544 ; =ov00_0231A2C4
+	ldr r0, _022EF544 ; =g_session
 	ldr r0, [r0, #0x64]
 	cmp r0, #0
 	beq _022EF528
 	bl DWCi_GsFree
-	ldr r0, _022EF544 ; =ov00_0231A2C4
+	ldr r0, _022EF544 ; =g_session
 	mov r1, #0
 	str r1, [r0, #0x68]
 	str r1, [r0, #0x64]
 _022EF528:
 	bl DWC_ShutdownGHTTP
-	ldr r0, _022EF544 ; =ov00_0231A2C4
+	ldr r0, _022EF544 ; =g_session
 	mov r1, #2
 	str r1, [r0, #4]
 	mov r1, #0
 	str r1, [r0, #8]
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_022EF544: .word ov00_0231A2C4
-	arm_func_end DWCi_RankingSessionShutdown
+_022EF544: .word g_session
+	arm_func_end DWCi_EncSessionShutdown
 
-	arm_func_start DWCi_RankingSessionGetResponse
-DWCi_RankingSessionGetResponse: ; 0x022EF548
-	ldr r1, _022EF55C ; =ov00_0231A2C4
+	arm_func_start DWCi_EncSessionGetResponse
+DWCi_EncSessionGetResponse: ; 0x022EF548
+	ldr r1, _022EF55C ; =g_session
 	ldr r2, [r1, #0x70]
 	str r2, [r0]
 	ldr r0, [r1, #0x6c]
 	bx lr
 	.align 2, 0
-_022EF55C: .word ov00_0231A2C4
-	arm_func_end DWCi_RankingSessionGetResponse
+_022EF55C: .word g_session
+	arm_func_end DWCi_EncSessionGetResponse
 
-	arm_func_start DWCi_RankingSessionPutAsync
-DWCi_RankingSessionPutAsync: ; 0x022EF560
+	arm_func_start DWCi_EncSessionGetPrivateAsync
+DWCi_EncSessionGetPrivateAsync: ; 0x022EF560
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x34
-	ldr r4, _022EF784 ; =ov00_0231A2C4
+	ldr r4, _022EF784 ; =g_session
 	mov sl, r0
 	ldr r0, [r4, #0x10]
 	mov sb, r1
@@ -814,11 +814,11 @@ _022EF5B4:
 	mov r0, sl
 	bl strlen
 	str r0, [sp, #0x18]
-	ldr r0, _022EF784 ; =ov00_0231A2C4
+	ldr r0, _022EF784 ; =g_session
 	ldr r0, [r0]
 	bl strlen
 	mov r4, r0
-	ldr r0, _022EF798 ; =ov00_0231A2D8
+	ldr r0, _022EF798 ; =g_session + 0x14
 	bl strlen
 	add r1, r4, r0
 	ldr r0, [sp, #0x18]
@@ -832,7 +832,7 @@ _022EF5B4:
 	add r1, r7, r0
 	mov r0, #7
 	bl DWC_Alloc
-	ldr r1, _022EF784 ; =ov00_0231A2C4
+	ldr r1, _022EF784 ; =g_session
 	cmp r0, #0
 	str r0, [r1, #0x58]
 	addeq sp, sp, #0x34
@@ -843,21 +843,21 @@ _022EF5B4:
 	str sb, [sp, #4]
 	str r3, [sp, #8]
 	ldr r2, _022EF7A0 ; =ov00_0231A448
-	ldr r3, _022EF798 ; =ov00_0231A2D8
+	ldr r3, _022EF798 ; =g_session + 0x14
 	str r2, [sp, #0xc]
 	ldr r2, [r1]
 	ldr r1, _022EF7A4 ; =ov00_0231A400
 	bl sprintf
-	ldr r0, _022EF784 ; =ov00_0231A2C4
+	ldr r0, _022EF784 ; =g_session
 	ldr r4, [r0, #0x58]
 	mov r0, r4
 	bl strlen
 	add r2, r4, r0
-	ldr r1, _022EF784 ; =ov00_0231A2C4
+	ldr r1, _022EF784 ; =g_session
 	ldr r0, _022EF788 ; =ov00_0231A3EC
 	str r2, [r1, #0x60]
 	bl strlen
-	ldr r4, _022EF784 ; =ov00_0231A2C4
+	ldr r4, _022EF784 ; =g_session
 	ldr r3, [sp, #0x10]
 	ldr r5, [r4, #0x60]
 	add r1, sp, #0x1c
@@ -869,7 +869,7 @@ _022EF5B4:
 	str r8, [sp]
 	ldr r0, [r4, #0x60]
 	mov r2, #8
-	bl DWCi_RankingSessionEncrypt
+	bl DWCi_EncSessionEncrypt
 	cmp r0, #2
 	bne _022EF71C
 	mov r1, r4
@@ -888,7 +888,7 @@ _022EF71C:
 	cmp r0, #0
 	beq _022EF74C
 	mov r0, r4
-	ldr r1, _022EF7A8 ; =ov00_0231A33C
+	ldr r1, _022EF7A8 ; =g_session + 0x78
 	ldr r0, [r0, #0x5c]
 	mov r2, #0x28
 	bl memcpy
@@ -907,34 +907,34 @@ _022EF74C:
 	str r2, [r1, #4]
 _022EF76C:
 	ldr r2, [sp, #0x58]
-	ldr r1, _022EF784 ; =ov00_0231A2C4
+	ldr r1, _022EF784 ; =g_session
 	mov r0, #0
 	str r2, [r1, #0x74]
 	add sp, sp, #0x34
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_022EF784: .word ov00_0231A2C4
+_022EF784: .word g_session
 _022EF788: .word ov00_0231A3EC
 _022EF78C: .word ov00_0231A368
 _022EF790: .word ov00_0231A3F4
 _022EF794: .word ov00_0231A3F8
-_022EF798: .word ov00_0231A2D8
+_022EF798: .word g_session + 0x14
 _022EF79C: .word ov00_0231A41C
 _022EF7A0: .word ov00_0231A448
 _022EF7A4: .word ov00_0231A400
-_022EF7A8: .word ov00_0231A33C
-	arm_func_end DWCi_RankingSessionPutAsync
+_022EF7A8: .word g_session + 0x78
+	arm_func_end DWCi_EncSessionGetPrivateAsync
 
-	arm_func_start DWCi_RankingSessionGetAsync
-DWCi_RankingSessionGetAsync: ; 0x022EF7AC
+	arm_func_start DWCi_EncSessionGetAsync
+DWCi_EncSessionGetAsync: ; 0x022EF7AC
 	stmdb sp!, {r3, lr}
 	sub sp, sp, #8
 	ldr lr, [sp, #0x10]
 	mov ip, #0
 	str lr, [sp]
 	str ip, [sp, #4]
-	bl DWCi_RankingSessionPutAsync
+	bl DWCi_EncSessionGetPrivateAsync
 	add sp, sp, #8
 	ldmia sp!, {r3, pc}
-	arm_func_end DWCi_RankingSessionGetAsync
+	arm_func_end DWCi_EncSessionGetAsync
 

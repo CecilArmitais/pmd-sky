@@ -1578,19 +1578,19 @@ _022BD964: .word DWC_ShutdownFriendsMatch
 
 	arm_func_start ov00_022BD968
 ov00_022BD968: ; 0x022BD968
-	ldr ip, _022BD978 ; =DWCi_RankingSessionInitialize
+	ldr ip, _022BD978 ; =DWCi_EncSessionInitialize
 	ldr r1, _022BD97C ; =ov00_02317F5C
 	mov r0, #0
 	bx ip
 	.align 2, 0
-_022BD978: .word DWCi_RankingSessionInitialize
+_022BD978: .word DWCi_EncSessionInitialize
 _022BD97C: .word ov00_02317F5C
 	arm_func_end ov00_022BD968
 
 	arm_func_start ov00_022BD980
 ov00_022BD980: ; 0x022BD980
 	stmdb sp!, {r3, lr}
-	bl DWCi_RankingSessionShutdown
+	bl DWCi_EncSessionShutdown
 	ldr r0, _022BD998 ; =ov00_023187A0
 	mov r1, #0
 	strb r1, [r0, #1]
@@ -1604,7 +1604,7 @@ ov00_022BD99C: ; 0x022BD99C
 	stmdb sp!, {r3, lr}
 	ldr ip, [sp, #8]
 	str ip, [sp]
-	bl DWCi_RankingSessionGetAsync
+	bl DWCi_EncSessionGetAsync
 	cmp r0, #3
 	addls pc, pc, r0, lsl #2
 	b _022BD9E0
@@ -1630,7 +1630,7 @@ _022BD9E0:
 	arm_func_start ov00_022BD9E8
 ov00_022BD9E8: ; 0x022BD9E8
 	stmdb sp!, {r3, lr}
-	bl DWCi_RankingSessionProcess
+	bl DWCi_EncSessionProcess
 	cmp r0, #8
 	addls pc, pc, r0, lsl #2
 	b _022BDA60
@@ -1675,10 +1675,10 @@ _022BDA60:
 
 	arm_func_start ov00_022BDA68
 ov00_022BDA68: ; 0x022BDA68
-	ldr ip, _022BDA70 ; =DWCi_RankingSessionGetResponse
+	ldr ip, _022BDA70 ; =DWCi_EncSessionGetResponse
 	bx ip
 	.align 2, 0
-_022BDA70: .word DWCi_RankingSessionGetResponse
+_022BDA70: .word DWCi_EncSessionGetResponse
 	arm_func_end ov00_022BDA68
 
 	arm_func_start ov00_022BDA74
@@ -1688,7 +1688,7 @@ ov00_022BDA74: ; 0x022BDA74
 	ldrb r0, [r0, #1]
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
-	bl DWCi_RankingSessionCancel
+	bl DWCi_EncSessionCancel
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022BDA90: .word ov00_023187A0

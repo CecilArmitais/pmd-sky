@@ -678,7 +678,7 @@ Overlay OVY_0
 	Object lib/NitroDWC/bm/src/dwc_backup.o (.text)
 	Object lib/NitroDWC/bm/src/dwc_bm_init.o (.text)
 	Object lib/NitroDWC/bm/src/util_wifiidtool.o (.text)
-	Object ovy00_vendor/dwcranking_dwc_ranksession.o
+	Object ovy00_vendor/dwcenc_dwc_encsession.o
 	Object ovy00_vendor/dwcnd_dwci_nd_attr.o
 	Object ovy00_vendor/dwcnd_dwci_nd_base64.o
 	Object ovy00_vendor/dwcnd_dwci_nd_bgnend.o
@@ -768,7 +768,7 @@ Overlay OVY_0
 	Object lib/NitroDWC/ac/src/WDS.o (.rodata)
 	Object lib/NitroDWC/bm/src/dwc_bm_init.o (.rodata)
 	Object lib/NitroDWC/bm/src/util_wifiidtool.o (.rodata)
-	Object ovy00_vendor/dwcranking_rodata.o
+	Object ovy00_vendor/dwcenc_dwc_encsession_rodata.o
 	Object ovy00_vendor/dwcnd_dwci_nd_base64_rodata.o
 	Object ovy00_vendor/dwcnd_dwci_nd_dwc_nitr_rodata.o
 	Object ovy00_vendor/dwcnd_dwci_nd_fileapi_rodata.o
@@ -830,7 +830,7 @@ Overlay OVY_0
 	Object lib/NitroDWC/base/src/dwc_friend.o (.data)
 	Object lib/NitroDWC/base/src/dwc_match.o (.data)
 	Object lib/NitroDWC/base/src/dwc_transport.o (.data)
-	Object ovy00_vendor/dwcranking_data.o
+	Object ovy00_vendor/dwcenc_dwc_encsession_data.o
 	Object ovy00_vendor/dwcnd_dwci_nd_ca_data.o
 	Object ovy00_vendor/dwcnd_dwci_nd_dwc_nitr_data.o
 	Object ovy00_vendor/dwcnd_dwci_nd_fileapi_data.o
@@ -916,7 +916,7 @@ Overlay OVY_0
 	Object lib/NitroDWC/bm/src/dwc_backup.o (.bss)
 	Object lib/NitroDWC/bm/src/dwc_backup.o (.bss)
 	Object lib/NitroDWC/bm/src/dwc_backup.o (.bss)
-	Object ovy00_vendor/dwcranking_bss.o
+	Object ovy00_vendor/dwcenc_dwc_encsession_bss.o
 	Object ovy00_vendor/dwcnd_dwci_nd_bgnend_bss.o
 	Object ovy00_vendor/dwcnd_dwci_nd_dwc_nitr_bss.o
 	Object ovy00_vendor/dwcnd_dwci_nd_fileapi_bss.o

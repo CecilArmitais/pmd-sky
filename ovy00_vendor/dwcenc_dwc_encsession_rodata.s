@@ -1,5 +1,5 @@
 	.include "asm/macros.inc"
-	.include "include/sb_serverlist.inc"
+	.include "include/dwcenc_dwc_encsession_rodata.inc"
 
 	.rodata
 

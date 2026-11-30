@@ -12,13 +12,10 @@
 .public DWCi_SetError
 .public MATH_CalcSHA1
 .public _u32_div_f
+.public g_session
 .public memcpy
 .public ov00_02318284
 .public ov00_02318295
-.public ov00_0231A2C4
-.public ov00_0231A2D8
-.public ov00_0231A2F8
-.public ov00_0231A33C
 .public ov00_0231A368
 .public ov00_0231A370
 .public ov00_0231A378
@@ -30,7 +27,7 @@
 .public ov00_0231A400
 .public ov00_0231A41C
 .public ov00_0231A448
-.public ov00_02327720
+.public s_local_seed
 .public snprintf
 .public sprintf
 .public strlen

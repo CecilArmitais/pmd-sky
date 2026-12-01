@@ -240,7 +240,6 @@ Static main
 	Object lib/NitroSDK/os/src/os_reset.o (.bss)
 	Object lib/NitroSDK/os/src/os_vramExclusive.o (.bss)
 	Object lib/NitroSDK/snd/src/snd_main.o (.bss)
-	Object asm/main_bss_022B9A08.o
 	Object lib/NitroSDK/snd/src/snd_command.o (.bss)
 	Object lib/NitroSDK/snd/src/snd_alarm.o (.bss)
 	Object lib/NitroSDK/snd/src/snd_work.o (.bss)
@@ -503,12 +502,10 @@ Static main
 	Object lib/NitroSDK/spi/src/tp.o (.bss)
 	Object lib/NitroSDK/spi/src/pm.o (.bss)
 	Object lib/NitroSDK/rtc/src/external.o (.bss)
-	Object asm/main_bss_022BB748.o
 	Object lib/NitroSDK/card/src/card_common.o (.bss)
 	Object lib/NitroSDK/card/src/card_rom.o (.bss)
 	Object lib/NitroSDK/card/src/card_pullOut.o (.bss)
 	Object lib/NitroSDK/ctrdg/src/ctrdg.o (.bss)
-	Object asm/main_bss_022BC050.o
 	Object lib/NitroSDK/ctrdg/src/ctrdg_proc.o (.bss)
 	Object lib/NitroSDK/ctrdg/src/ctrdg_task.o (.bss)
 	Object asm/main_bss_022BC650.o

@@ -1,11 +1,11 @@
 #pragma once
 .public _02000BC4
 .public _020B2BB4
-.public _020B2ED4
-.public _020B2FBC
+.public __files
+.public __float_nan
 .public cardi_common
 .public CTRDGi_Work
-.public _022BC650
+.public __cs_id
 .public __global_destructor_chain
 .public _f2d
 .public _ll_udiv

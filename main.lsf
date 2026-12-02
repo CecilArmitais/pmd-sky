@@ -508,7 +508,10 @@ Static main
 	Object lib/NitroSDK/ctrdg/src/ctrdg.o (.bss)
 	Object lib/NitroSDK/ctrdg/src/ctrdg_proc.o (.bss)
 	Object lib/NitroSDK/ctrdg/src/ctrdg_task.o (.bss)
-	Object asm/main_bss_022BC650.o
+	Object lib/MSL_C/asm/MSL_ARM_critical_regions_bss.o
+	Object lib/MSL_C/asm/MSL_Common_ansi_files_bss.o
+	Object lib/MSL_C/asm/MSL_Common_errno_bss.o
+	Object lib/MSL_C/asm/NITRO_Runtime_staticinitialize_bss.o
 	Object lib/NitroSDK/dgt/src/hash1.o (.text)
 	Object lib/NitroSDK/dgt/src/hash2.o (.text)
 	Object lib/NitroSDK/dgt/src/hmac.o (.text)
@@ -554,7 +557,8 @@ Static main
 	Object lib/NitroSDK/fs/src/fs_command_default.o (.rodata)
 	Object lib/NitroSDK/fs/src/fs_overlay.o (.rodata)
 	Object lib/NitroSDK/dgt/src/hash2.o (.rodata)
-	Object asm/main_rodata_020AECB0.o
+	Object lib/MSL_C/asm/MSL_Common_ctype_rodata.o
+	Object asm/main_rodata_020AEEB0.o
 	Object asm/main_rodata_020AFCE4.o
 	Object lib/NitroSDK/gx/src/gx.o (.data)
 	Object lib/NitroSDK/os/src/os_irqTable.o (.data)
@@ -566,7 +570,12 @@ Static main
 	Object lib/NitroSDK/dgt/src/hash2.o (.data)
 	Object lib/NitroSDK/rtc/src/convert.o (.data)
 	Object lib/NitroSDK/card/src/card_rom.o (.data)
-	Object asm/main_data_020B2ED4.o
+	Object lib/MSL_C/asm/MSL_Common_ansi_files_data.o
+	Object lib/MSL_C/asm/MSL_Common_float_data.o
+	Object lib/MSL_C/asm/MSL_Common_locale_data.o
+	Object lib/MSL_C/asm/MSL_Common_printf_data.o
+	Object lib/MSL_C/asm/MSL_Common_rand_data.o
+	Object lib/MSL_C/asm/MSL_Common_ansi_fp_data.o
 }
 
 Autoload ITCM

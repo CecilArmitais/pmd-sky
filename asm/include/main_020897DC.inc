@@ -8,10 +8,10 @@
 .public _020AEED0
 .public _020AEEE0
 .public _020AEEF0
-.public _020B2FB8
-.public _020B2FBC
+.public __float_huge
+.public __float_nan
 .public _020B2FC0
-.public _020B3228
+.public pow_10
 .public _020B3268
 .public _020B3298
 .public _020B32C0

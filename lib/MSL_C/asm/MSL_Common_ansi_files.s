@@ -6,7 +6,7 @@
 	arm_func_start __flush_line_buffered_output_files
 __flush_line_buffered_output_files: ; 0x02086468
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
-	ldr r0, _020864F0 ; =_020B2ED4
+	ldr r0, _020864F0 ; =__files
 	mov r4, #0
 	mov r5, #1
 	mov r8, r0
@@ -43,13 +43,13 @@ _020864E0:
 	mov r0, r4
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	.align 2, 0
-_020864F0: .word _020B2ED4
+_020864F0: .word __files
 	arm_func_end __flush_line_buffered_output_files
 
 	arm_func_start __flush_all
 __flush_all: ; 0x020864F4
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
-	ldr r0, _02086558 ; =_020B2ED4
+	ldr r0, _02086558 ; =__files
 	mov r4, #0
 	mov r5, #1
 	mov r8, r0
@@ -77,6 +77,6 @@ _02086548:
 	mov r0, r4
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	.align 2, 0
-_02086558: .word _020B2ED4
+_02086558: .word __files
 	arm_func_end __flush_all
 

@@ -1,3 +1,3 @@
 #pragma once
-.public _020B2ED4
+.public __files
 .public fflush

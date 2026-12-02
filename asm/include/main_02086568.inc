@@ -2,9 +2,7 @@
 
 .public __lower_mapC
 .public __ctype_mapC
-.public _020B2ED4
-.public _020B2F20
-.public _020B2F6C
+.public __files
 .public _020B301C
 .public _020B31E4
 .public _020B31EC
@@ -17,9 +15,9 @@
 .public _020B3218
 .public _020B321C
 .public _020B3220
-.public _022BC650
-.public _022BC674
-.public _022BC698
+.public __cs_id
+.public __cs_ref
+.public __cs
 .public errno
 .public _deq
 .public _dls
@@ -38,7 +36,7 @@
 .public OS_TryLockMutex
 .public OS_UnlockMutex
 .public OSi_ThreadInfo
-.public RAND_SEQUENCE_NUM
+.public random_next
 .public strchr
 .public strlen
 .public strncpy

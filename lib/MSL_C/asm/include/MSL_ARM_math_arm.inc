@@ -1,3 +1,3 @@
 #pragma once
-.public _020B2FBC
+.public __float_nan
 .public _f2d

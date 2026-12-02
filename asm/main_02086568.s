@@ -6,7 +6,7 @@
 	arm_func_start fread
 fread: ; 0x020866B4
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
-	ldr r4, _020867AC ; =_020B2ED4
+	ldr r4, _020867AC ; =__files
 	mov r7, r3
 	cmp r7, r4
 	moveq r6, #2
@@ -14,7 +14,7 @@ fread: ; 0x020866B4
 	movne r6, #5
 	mov r0, #0x18
 	mul r4, r6, r0
-	ldr r5, _020867B0 ; =_022BC698
+	ldr r5, _020867B0 ; =__cs
 	mov sb, r1
 	add r0, r5, r4
 	mov r8, r2
@@ -22,9 +22,9 @@ fread: ; 0x020866B4
 	cmp r0, #0
 	bne _02086718
 	ldr r0, _020867B4 ; =OSi_ThreadInfo
-	ldr r2, _020867B8 ; =_022BC650
+	ldr r2, _020867B8 ; =__cs_id
 	ldr r1, [r0, #4]
-	ldr r0, _020867BC ; =_022BC674
+	ldr r0, _020867BC ; =__cs_ref
 	ldr r3, [r1, #0x6c]
 	mov r1, #1
 	str r3, [r2, r6, lsl #2]
@@ -32,13 +32,13 @@ fread: ; 0x020866B4
 	b _02086770
 _02086718:
 	ldr r0, _020867B4 ; =OSi_ThreadInfo
-	ldr r1, _020867B8 ; =_022BC650
+	ldr r1, _020867B8 ; =__cs_id
 	ldr r0, [r0, #4]
 	ldr r1, [r1, r6, lsl #2]
 	ldr r0, [r0, #0x6c]
 	cmp r1, r0
 	bne _02086748
-	ldr r1, _020867BC ; =_022BC674
+	ldr r1, _020867BC ; =__cs_ref
 	ldr r0, [r1, r6, lsl #2]
 	add r0, r0, #1
 	str r0, [r1, r6, lsl #2]
@@ -47,9 +47,9 @@ _02086748:
 	add r0, r5, r4
 	bl OS_LockMutex
 	ldr r0, _020867B4 ; =OSi_ThreadInfo
-	ldr r2, _020867B8 ; =_022BC650
+	ldr r2, _020867B8 ; =__cs_id
 	ldr r1, [r0, #4]
-	ldr r0, _020867BC ; =_022BC674
+	ldr r0, _020867BC ; =__cs_ref
 	ldr r3, [r1, #0x6c]
 	mov r1, #1
 	str r3, [r2, r6, lsl #2]
@@ -60,7 +60,7 @@ _02086770:
 	mov r2, r8
 	mov r3, r7
 	bl _fread
-	ldr r1, _020867BC ; =_022BC674
+	ldr r1, _020867BC ; =__cs_ref
 	mov r7, r0
 	ldr r0, [r1, r6, lsl #2]
 	subs r0, r0, #1
@@ -72,11 +72,11 @@ _020867A4:
 	mov r0, r7
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, pc}
 	.align 2, 0
-_020867AC: .word _020B2ED4
-_020867B0: .word _022BC698
+_020867AC: .word __files
+_020867B0: .word __cs
 _020867B4: .word OSi_ThreadInfo
-_020867B8: .word _022BC650
-_020867BC: .word _022BC674
+_020867B8: .word __cs_id
+_020867BC: .word __cs_ref
 	arm_func_end fread
 
 	arm_func_start _fread
@@ -495,31 +495,31 @@ _02086D64: .word errno
 	arm_func_start ftell
 ftell: ; 0x02086D68
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
-	ldr r1, _02086E68 ; =_020B2ED4
+	ldr r1, _02086E68 ; =__files
 	mov r7, r0
 	cmp r7, r1
 	moveq r6, #2
 	beq _02086DA0
-	ldr r0, _02086E6C ; =_020B2F20
+	ldr r0, _02086E6C ; =__files + 0x4C
 	cmp r7, r0
 	moveq r6, #3
 	beq _02086DA0
-	ldr r0, _02086E70 ; =_020B2F6C
+	ldr r0, _02086E70 ; =__files + 0x98
 	cmp r7, r0
 	moveq r6, #4
 	movne r6, #5
 _02086DA0:
 	mov r0, #0x18
 	mul r4, r6, r0
-	ldr r5, _02086E74 ; =_022BC698
+	ldr r5, _02086E74 ; =__cs
 	add r0, r5, r4
 	bl OS_TryLockMutex
 	cmp r0, #0
 	bne _02086DE0
 	ldr r0, _02086E78 ; =OSi_ThreadInfo
-	ldr r2, _02086E7C ; =_022BC650
+	ldr r2, _02086E7C ; =__cs_id
 	ldr r1, [r0, #4]
-	ldr r0, _02086E80 ; =_022BC674
+	ldr r0, _02086E80 ; =__cs_ref
 	ldr r3, [r1, #0x6c]
 	mov r1, #1
 	str r3, [r2, r6, lsl #2]
@@ -527,13 +527,13 @@ _02086DA0:
 	b _02086E38
 _02086DE0:
 	ldr r0, _02086E78 ; =OSi_ThreadInfo
-	ldr r1, _02086E7C ; =_022BC650
+	ldr r1, _02086E7C ; =__cs_id
 	ldr r0, [r0, #4]
 	ldr r1, [r1, r6, lsl #2]
 	ldr r0, [r0, #0x6c]
 	cmp r1, r0
 	bne _02086E10
-	ldr r1, _02086E80 ; =_022BC674
+	ldr r1, _02086E80 ; =__cs_ref
 	ldr r0, [r1, r6, lsl #2]
 	add r0, r0, #1
 	str r0, [r1, r6, lsl #2]
@@ -542,9 +542,9 @@ _02086E10:
 	add r0, r5, r4
 	bl OS_LockMutex
 	ldr r0, _02086E78 ; =OSi_ThreadInfo
-	ldr r2, _02086E7C ; =_022BC650
+	ldr r2, _02086E7C ; =__cs_id
 	ldr r1, [r0, #4]
-	ldr r0, _02086E80 ; =_022BC674
+	ldr r0, _02086E80 ; =__cs_ref
 	ldr r3, [r1, #0x6c]
 	mov r1, #1
 	str r3, [r2, r6, lsl #2]
@@ -552,7 +552,7 @@ _02086E10:
 _02086E38:
 	mov r0, r7
 	bl _ftell
-	ldr r1, _02086E80 ; =_022BC674
+	ldr r1, _02086E80 ; =__cs_ref
 	mov r7, r0
 	ldr r0, [r1, r6, lsl #2]
 	subs r0, r0, #1
@@ -564,13 +564,13 @@ _02086E60:
 	mov r0, r7
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_02086E68: .word _020B2ED4
-_02086E6C: .word _020B2F20
-_02086E70: .word _020B2F6C
-_02086E74: .word _022BC698
+_02086E68: .word __files
+_02086E6C: .word __files + 0x4C
+_02086E70: .word __files + 0x98
+_02086E74: .word __cs
 _02086E78: .word OSi_ThreadInfo
-_02086E7C: .word _022BC650
-_02086E80: .word _022BC674
+_02086E7C: .word __cs_id
+_02086E80: .word __cs_ref
 	arm_func_end ftell
 
 	arm_func_start _fseek
@@ -712,33 +712,33 @@ _02087068: .word errno
 	arm_func_start fseek
 fseek: ; 0x0208706C
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
-	ldr r3, _0208717C ; =_020B2ED4
+	ldr r3, _0208717C ; =__files
 	mov sb, r0
 	cmp sb, r3
 	mov r8, r1
 	mov r7, r2
 	moveq r6, #2
 	beq _020870AC
-	ldr r0, _02087180 ; =_020B2F20
+	ldr r0, _02087180 ; =__files + 0x4C
 	cmp sb, r0
 	moveq r6, #3
 	beq _020870AC
-	ldr r0, _02087184 ; =_020B2F6C
+	ldr r0, _02087184 ; =__files + 0x98
 	cmp sb, r0
 	moveq r6, #4
 	movne r6, #5
 _020870AC:
 	mov r0, #0x18
 	mul r4, r6, r0
-	ldr r5, _02087188 ; =_022BC698
+	ldr r5, _02087188 ; =__cs
 	add r0, r5, r4
 	bl OS_TryLockMutex
 	cmp r0, #0
 	bne _020870EC
 	ldr r0, _0208718C ; =OSi_ThreadInfo
-	ldr r2, _02087190 ; =_022BC650
+	ldr r2, _02087190 ; =__cs_id
 	ldr r1, [r0, #4]
-	ldr r0, _02087194 ; =_022BC674
+	ldr r0, _02087194 ; =__cs_ref
 	ldr r3, [r1, #0x6c]
 	mov r1, #1
 	str r3, [r2, r6, lsl #2]
@@ -746,13 +746,13 @@ _020870AC:
 	b _02087144
 _020870EC:
 	ldr r0, _0208718C ; =OSi_ThreadInfo
-	ldr r1, _02087190 ; =_022BC650
+	ldr r1, _02087190 ; =__cs_id
 	ldr r0, [r0, #4]
 	ldr r1, [r1, r6, lsl #2]
 	ldr r0, [r0, #0x6c]
 	cmp r1, r0
 	bne _0208711C
-	ldr r1, _02087194 ; =_022BC674
+	ldr r1, _02087194 ; =__cs_ref
 	ldr r0, [r1, r6, lsl #2]
 	add r0, r0, #1
 	str r0, [r1, r6, lsl #2]
@@ -761,9 +761,9 @@ _0208711C:
 	add r0, r5, r4
 	bl OS_LockMutex
 	ldr r0, _0208718C ; =OSi_ThreadInfo
-	ldr r2, _02087190 ; =_022BC650
+	ldr r2, _02087190 ; =__cs_id
 	ldr r1, [r0, #4]
-	ldr r0, _02087194 ; =_022BC674
+	ldr r0, _02087194 ; =__cs_ref
 	ldr r3, [r1, #0x6c]
 	mov r1, #1
 	str r3, [r2, r6, lsl #2]
@@ -773,7 +773,7 @@ _02087144:
 	mov r1, r8
 	mov r2, r7
 	bl _fseek
-	ldr r1, _02087194 ; =_022BC674
+	ldr r1, _02087194 ; =__cs_ref
 	mov r7, r0
 	ldr r0, [r1, r6, lsl #2]
 	subs r0, r0, #1
@@ -785,13 +785,13 @@ _02087174:
 	mov r0, r7
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	.align 2, 0
-_0208717C: .word _020B2ED4
-_02087180: .word _020B2F20
-_02087184: .word _020B2F6C
-_02087188: .word _022BC698
+_0208717C: .word __files
+_02087180: .word __files + 0x4C
+_02087184: .word __files + 0x98
+_02087188: .word __cs
 _0208718C: .word OSi_ThreadInfo
-_02087190: .word _022BC650
-_02087194: .word _022BC674
+_02087190: .word __cs_id
+_02087194: .word __cs_ref
 	arm_func_end fseek
 
 	arm_func_start rewind
@@ -3455,7 +3455,7 @@ sprintf: ; 0x02089584
 
 	arm_func_start rand
 rand: ; 0x020895B0
-	ldr r2, _020895D8 ; =RAND_SEQUENCE_NUM
+	ldr r2, _020895D8 ; =random_next
 	ldr r0, _020895DC ; =0x41C64E6D
 	ldr r3, [r2]
 	ldr r1, _020895E0 ; =0x00007FFF
@@ -3466,18 +3466,18 @@ rand: ; 0x020895B0
 	and r0, r1, r0, lsr #16
 	bx lr
 	.align 2, 0
-_020895D8: .word RAND_SEQUENCE_NUM
+_020895D8: .word random_next
 _020895DC: .word 0x41C64E6D
 _020895E0: .word 0x00007FFF
 	arm_func_end rand
 
 	arm_func_start srand
 srand: ; 0x020895E4
-	ldr r1, _020895F0 ; =RAND_SEQUENCE_NUM
+	ldr r1, _020895F0 ; =random_next
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_020895F0: .word RAND_SEQUENCE_NUM
+_020895F0: .word random_next
 	arm_func_end srand
 
 	arm_func_start sub_020895F4

@@ -509,14 +509,14 @@ _02089E54:
 	ldr r0, [sp, #0x28]
 	cmp r0, #0
 	beq _02089E84
-	ldr r1, _0208AACC ; =_020B2FB8
+	ldr r1, _0208AACC ; =__float_huge
 	mov r0, #0
 	ldr r1, [r1]
 	bl _fsub
 	bl _f2d
 	b _02089E90
 _02089E84:
-	ldr r0, _0208AACC ; =_020B2FB8
+	ldr r0, _0208AACC ; =__float_huge
 	ldr r0, [r0]
 	bl _f2d
 _02089E90:
@@ -1415,7 +1415,7 @@ _0208AABC: .word _020AEEB5
 _0208AAC0: .word _020AEEB0
 _0208AAC4: .word __ctype_mapC
 _0208AAC8: .word __upper_mapC
-_0208AACC: .word _020B2FB8
+_0208AACC: .word __float_huge
 _0208AAD0: .word 0x00007FFF
 _0208AAD4: .word 0x00000E2C
 _0208AAD8: .word 0x0000018E
@@ -2353,7 +2353,7 @@ _0208B760:
 	add r7, r0, #1
 	orrs r0, r7, r5
 	bne _0208B798
-	ldr r0, _0208B9C4 ; =_020B2FBC
+	ldr r0, _0208B9C4 ; =__float_nan
 	ldr r1, _0208B9C8 ; =errno
 	ldr r0, [r0]
 	mov r2, #0x21
@@ -2508,7 +2508,7 @@ _0208B9B4: .word 0x7FF00000
 _0208B9B8: .word 0x43400000
 _0208B9BC: .word 0xFFFFFC01
 _0208B9C0: .word 0x3FE00000
-_0208B9C4: .word _020B2FBC
+_0208B9C4: .word __float_nan
 _0208B9C8: .word errno
 _0208B9CC: .word 0x41E00000
 _0208B9D0: .word 0x3FEFFFFF
@@ -4609,7 +4609,7 @@ _0208D768:
 	mov r5, #0
 	cmp r0, #0
 	ldreq r4, _0208DCE4 ; =0x3FF00000
-	ldr r0, _0208DCEC ; =_020B2FB8
+	ldr r0, _0208DCEC ; =__float_huge
 	ldrne r4, _0208DCE8 ; =0xBFF00000
 	ldr r0, [r0]
 	bl _f2d
@@ -4684,7 +4684,7 @@ _0208D840:
 	mov r5, #0
 	cmp r0, #0
 	ldreq r4, _0208DCE4 ; =0x3FF00000
-	ldr r0, _0208DCEC ; =_020B2FB8
+	ldr r0, _0208DCEC ; =__float_huge
 	ldrne r4, _0208DCE8 ; =0xBFF00000
 	ldr r0, [r0]
 	bl _f2d
@@ -4720,7 +4720,7 @@ _0208D8F8:
 	mla r6, r0, r6, r1
 	blt _0208D8F8
 _0208D90C:
-	ldr r0, _0208DCF8 ; =_020B3228
+	ldr r0, _0208DCF8 ; =pow_10
 	ldr r1, [sp, #0xc]
 	add r3, r0, r7, lsl #3
 	ldr r2, [r3, #-8]
@@ -4987,10 +4987,10 @@ _0208DCD4:
 	.align 2, 0
 _0208DCE4: .word 0x3FF00000
 _0208DCE8: .word 0xBFF00000
-_0208DCEC: .word _020B2FB8
+_0208DCEC: .word __float_huge
 _0208DCF0: .word 0x7FF00000
 _0208DCF4: .word _020B333C
-_0208DCF8: .word _020B3228
+_0208DCF8: .word pow_10
 _0208DCFC: .word 0x40140000
 _0208DD00: .word 0x7FEFFFFF
 	arm_func_end _dec2num

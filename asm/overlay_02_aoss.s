@@ -122,7 +122,7 @@ _0232DE2E:
 	ldr r0, [r0, #0x14]
 	bl AOSS_FREE
 	bl aoss_release
-	ldr r0, _0232DE78 ; =ov02_02352F64
+	ldr r0, _0232DE78 ; =s_sFd
 	mov r1, #0
 	ldr r0, [r0]
 	mvn r1, r1
@@ -139,7 +139,7 @@ _0232DE68: .word AOSSi_Free
 _0232DE6C: .word 0x00000116
 _0232DE70: .word 0x000005F8
 _0232DE74: .word SecurityType
-_0232DE78: .word ov02_02352F64
+_0232DE78: .word s_sFd
 	thumb_func_end AOSSi_Init
 
 	thumb_func_start AOSS_Init_old
@@ -447,7 +447,7 @@ _0232E0CE:
 	add r1, r0, #0
 	mov r2, #0
 	bl AOSS_Socket
-	ldr r1, _0232E1F0 ; =ov02_02352F64
+	ldr r1, _0232E1F0 ; =s_sFd
 	cmp r0, #0
 	str r0, [r1]
 	bge _0232E108
@@ -495,7 +495,7 @@ _0232E134:
 	bl AOSS_Htons
 	add r1, sp, #0x2c
 	strh r0, [r1, #2]
-	ldr r0, _0232E1F0 ; =ov02_02352F64
+	ldr r0, _0232E1F0 ; =s_sFd
 	add r1, sp, #0x2c
 	ldr r0, [r0]
 	mov r2, #8
@@ -552,7 +552,7 @@ _0232E1B8:
 _0232E1C8:
 	b _0232E444
 _0232E1CA:
-	ldr r0, _0232E1F0 ; =ov02_02352F64
+	ldr r0, _0232E1F0 ; =s_sFd
 	b _0232E200
 	nop
 _0232E1D0: .word ov02_0234FC58
@@ -563,7 +563,7 @@ _0232E1E0: .word SecurityType
 _0232E1E4: .word 0x00000116
 _0232E1E8: .word bssList
 _0232E1EC: .word 0xC0A80B65
-_0232E1F0: .word ov02_02352F64
+_0232E1F0: .word s_sFd
 _0232E1F4: .word 0x0000FFFF
 _0232E1F8: .word 0x00005790
 _0232E1FC: .word randContext + 0x8
@@ -576,7 +576,7 @@ _0232E200:
 	bl AOSS_Close
 _0232E20E:
 	mov r1, #0
-	ldr r0, _0232E540 ; =ov02_02352F64
+	ldr r0, _0232E540 ; =s_sFd
 	mvn r1, r1
 	str r1, [r0]
 	bl AOSS_Disconnect
@@ -777,7 +777,7 @@ _0232E3A2:
 	add r1, r0, #0
 	mov r2, #0
 	bl AOSS_Socket
-	ldr r1, _0232E540 ; =ov02_02352F64
+	ldr r1, _0232E540 ; =s_sFd
 	cmp r0, #0
 	str r0, [r1]
 	bge _0232E3D2
@@ -825,7 +825,7 @@ _0232E3FE:
 	bl AOSS_Htons
 	add r1, sp, #0x2c
 	strh r0, [r1, #2]
-	ldr r0, _0232E540 ; =ov02_02352F64
+	ldr r0, _0232E540 ; =s_sFd
 	add r1, sp, #0x2c
 	ldr r0, [r0]
 	mov r2, #8
@@ -842,7 +842,7 @@ _0232E3FE:
 	mvn r0, r0
 	pop {r3, r4, r5, r6, r7, pc}
 _0232E444:
-	ldr r3, _0232E540 ; =ov02_02352F64
+	ldr r3, _0232E540 ; =s_sFd
 	ldr r0, [sp, #0x24]
 	ldr r3, [r3]
 	add r1, sp, #0x60
@@ -873,7 +873,7 @@ _0232E47A:
 	bl AOSS_Memset
 	add r0, sp, #0x3c
 	bl AOSS_FD_ZERO
-	ldr r0, _0232E540 ; =ov02_02352F64
+	ldr r0, _0232E540 ; =s_sFd
 	add r1, sp, #0x3c
 	ldr r0, [r0]
 	bl AOSS_FD_SET
@@ -885,7 +885,7 @@ _0232E47A:
 	str r0, [sp, #0x38]
 	add r0, sp, #0x34
 	str r0, [sp]
-	ldr r0, _0232E540 ; =ov02_02352F64
+	ldr r0, _0232E540 ; =s_sFd
 	add r3, r2, #0
 	ldr r0, [r0]
 	add r0, r0, #1
@@ -931,14 +931,14 @@ _0232E4F4:
 	str r0, [sp]
 	add r0, sp, #0x44
 	str r0, [sp, #4]
-	ldr r0, _0232E540 ; =ov02_02352F64
+	ldr r0, _0232E540 ; =s_sFd
 	ldr r1, [sp, #0x18]
 	ldr r0, [r0]
 	ldr r2, _0232E55C ; =0x000005DC
 	add r1, #0xc
 	mov r3, #0
 	bl AOSS_Recvfrom
-	ldr r1, _0232E540 ; =ov02_02352F64
+	ldr r1, _0232E540 ; =s_sFd
 	lsl r0, r0, #0x10
 	ldr r2, [r1]
 	ldr r1, [sp, #0x18]
@@ -948,7 +948,7 @@ _0232E4F4:
 	ldr r1, [sp, #0x18]
 	add r2, sp, #0x50
 	str r0, [r1, #4]
-	ldr r0, _0232E540 ; =ov02_02352F64
+	ldr r0, _0232E540 ; =s_sFd
 	add r3, sp, #0xb0
 	ldr r0, [r0]
 	str r0, [sp]
@@ -960,7 +960,7 @@ _0232E4F4:
 	mov r5, #0
 	b _0232E7D2
 	nop
-_0232E540: .word ov02_02352F64
+_0232E540: .word s_sFd
 _0232E544: .word 0x00000116
 _0232E548: .word bssList
 _0232E54C: .word randContext + 0x8
@@ -984,14 +984,14 @@ _0232E572:
 	beq _0232E578
 	b _0232E78E
 _0232E578:
-	ldr r0, _0232E87C ; =ov02_02352F64
+	ldr r0, _0232E87C ; =s_sFd
 	ldr r0, [r0]
 	cmp r0, r5
 	beq _0232E584
 	bl AOSS_Close
 _0232E584:
 	mov r1, #0
-	ldr r0, _0232E87C ; =ov02_02352F64
+	ldr r0, _0232E87C ; =s_sFd
 	mvn r1, r1
 	str r1, [r0]
 	bl AOSS_Disconnect
@@ -1172,7 +1172,7 @@ _0232E6F2:
 	add r1, r0, #0
 	mov r2, #0
 	bl AOSS_Socket
-	ldr r1, _0232E87C ; =ov02_02352F64
+	ldr r1, _0232E87C ; =s_sFd
 	cmp r0, #0
 	str r0, [r1]
 	bge _0232E71C
@@ -1220,7 +1220,7 @@ _0232E748:
 	bl AOSS_Htons
 	add r1, sp, #0x2c
 	strh r0, [r1, #2]
-	ldr r0, _0232E87C ; =ov02_02352F64
+	ldr r0, _0232E87C ; =s_sFd
 	add r1, sp, #0x2c
 	ldr r0, [r0]
 	mov r2, #8
@@ -1273,7 +1273,7 @@ _0232E7C8:
 	bl AOSSi_Sleep
 	b _0232E17A
 _0232E7D2:
-	ldr r0, _0232E87C ; =ov02_02352F64
+	ldr r0, _0232E87C ; =s_sFd
 	mov r1, #0
 	ldr r0, [r0]
 	mvn r1, r1
@@ -1282,7 +1282,7 @@ _0232E7D2:
 	bl AOSS_Close
 _0232E7E2:
 	mov r1, #0
-	ldr r0, _0232E87C ; =ov02_02352F64
+	ldr r0, _0232E87C ; =s_sFd
 	mvn r1, r1
 	str r1, [r0]
 	bl AOSS_Disconnect
@@ -1363,7 +1363,7 @@ _0232E874:
 	add sp, #0xc8
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
-_0232E87C: .word ov02_02352F64
+_0232E87C: .word s_sFd
 _0232E880: .word 0x00000116
 _0232E884: .word SecurityType
 _0232E888: .word bssList
@@ -1863,12 +1863,12 @@ AOSS_StatusExclusion: ; 0x0232EC54
 	mvn r1, r1
 	cmp r0, r1
 	bne _0232EC66
-	ldr r1, _0232EC7C ; =ov02_02352F64
+	ldr r1, _0232EC7C ; =s_sFd
 	str r0, [r1, #4]
 	mov r0, #0
 	pop {r3, pc}
 _0232EC66:
-	ldr r1, _0232EC7C ; =ov02_02352F64
+	ldr r1, _0232EC7C ; =s_sFd
 	ldr r2, [r1, #4]
 	cmp r2, r0
 	beq _0232EC76
@@ -1879,7 +1879,7 @@ _0232EC76:
 	mov r0, #0
 	pop {r3, pc}
 	nop
-_0232EC7C: .word ov02_02352F64
+_0232EC7C: .word s_sFd
 	thumb_func_end AOSS_StatusExclusion
 
 	thumb_func_start RecvMessage
@@ -2923,7 +2923,7 @@ GetSecurityData: ; 0x0232F418
 	sub r0, r5, #2
 	pop {r4, r5, r6, r7, pc}
 _0232F430:
-	ldr r7, _0232F520 ; =ov02_02352F60
+	ldr r7, _0232F520 ; =AttrNo
 _0232F432:
 	ldr r2, [sp]
 	ldrb r0, [r4]
@@ -3048,7 +3048,7 @@ _0232F51C:
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 	.align 2, 0
-_0232F520: .word ov02_02352F60
+_0232F520: .word AttrNo
 _0232F524: .word SecurityType
 	thumb_func_end GetSecurityData
 
@@ -4121,17 +4121,17 @@ AOSS_SetIPAddr: ; 0x0232FD50
 	add r5, r1, #0
 	add r4, r2, #0
 	bl AOSS_Htonl
-	ldr r1, _0232FD9C ; =ov02_02352F64
+	ldr r1, _0232FD9C ; =s_sFd
 	str r0, [r1, #0x18]
 	add r0, r5, #0
 	bl AOSS_Htonl
-	ldr r1, _0232FD9C ; =ov02_02352F64
+	ldr r1, _0232FD9C ; =s_sFd
 	str r0, [r1, #0x1c]
 	add r0, r4, #0
 	bl AOSS_Htonl
-	ldr r1, _0232FD9C ; =ov02_02352F64
+	ldr r1, _0232FD9C ; =s_sFd
 	str r0, [r1, #0x20]
-	ldr r0, _0232FDA0 ; =ov02_02352F6C
+	ldr r0, _0232FDA0 ; =soconfig
 	blx SOC_Startup
 	cmp r0, #0
 	bge _0232FD82
@@ -4154,8 +4154,8 @@ _0232FD98:
 	mov r0, #0
 	pop {r3, r4, r5, pc}
 	.align 2, 0
-_0232FD9C: .word ov02_02352F64
-_0232FDA0: .word ov02_02352F6C
+_0232FD9C: .word s_sFd
+_0232FDA0: .word soconfig
 _0232FDA4: .word CPSMyIp
 	thumb_func_end AOSS_SetIPAddr
 
@@ -4514,7 +4514,7 @@ Set_WLLA_BSS_INFO: ; 0x0232FFB8
 	mov r2, #6
 	bl MIi_CpuCopy16
 	mov r1, #0
-	ldr r2, _02330040 ; =ov02_02352FD8
+	ldr r2, _02330040 ; =rateset_table
 	add r0, r1, #0
 	mov r6, #0x80
 _0232FFE6:
@@ -4567,7 +4567,7 @@ _02330038:
 	str r0, [r4, #0x50]
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
-_02330040: .word ov02_02352FD8
+_02330040: .word rateset_table
 	thumb_func_end Set_WLLA_BSS_INFO
 
 	thumb_func_start Get_WLLA_SSID_PARAM
@@ -7320,7 +7320,7 @@ _02331492:
 	mov r7, #0
 _023314AA:
 	bl GetTickCount
-	ldr r1, _0233157C ; =ov02_02353008
+	ldr r1, _0233157C ; =lpElementData
 	ldr r1, [r1, #0xc]
 	cmp r0, r1
 	blo _023314BC
@@ -7409,7 +7409,7 @@ _02331542:
 	ldr r0, _02331570 ; =btAutoResult
 	mov r1, #1
 	str r1, [r0, #0x20]
-	ldr r0, _02331580 ; =ov02_0235301C
+	ldr r0, _02331580 ; =AtermSOConfig
 	blx SOC_Startup
 	cmp r0, #0
 	bge _02331564
@@ -7428,8 +7428,8 @@ _0233156A:
 _02331570: .word btAutoResult
 _02331574: .word 0x003FEC42
 _02331578: .word AlarmCallback__02331B84
-_0233157C: .word ov02_02353008
-_02331580: .word ov02_0235301C
+_0233157C: .word lpElementData
+_02331580: .word AtermSOConfig
 	thumb_func_end ConnectAP
 
 	thumb_func_start DisconnectAP
@@ -7630,10 +7630,10 @@ _023316E8:
 	ldr r1, [r5]
 	mov r0, #0
 	strb r0, [r7, r1]
-	ldr r0, _023317B0 ; =ov02_02353074
+	ldr r0, _023317B0 ; =gszStealth
 	bl strlen
 	add r2, r0, #0
-	ldr r1, _023317B0 ; =ov02_02353074
+	ldr r1, _023317B0 ; =gszStealth
 	add r0, r7, #0
 	bl memcmp
 	cmp r0, #0
@@ -7658,7 +7658,7 @@ _02331724:
 	ldr r0, [r0]
 	cmp r0, #0
 	bls _02331788
-	ldr r7, _023317B0 ; =ov02_02353074
+	ldr r7, _023317B0 ; =gszStealth
 	add r5, sp, #0x28
 _02331734:
 	add r0, r5, #0
@@ -7722,7 +7722,7 @@ _023317A8:
 	add sp, #0x6c
 	pop {r4, r5, r6, r7, pc}
 	nop
-_023317B0: .word ov02_02353074
+_023317B0: .word gszStealth
 	thumb_func_end CheckAccessPoint
 
 	thumb_func_start ScanAP
@@ -7761,7 +7761,7 @@ _023317EE:
 	b _023319DA
 _023317F4:
 	bl GetTickCount
-	ldr r1, _02331A30 ; =ov02_02353008
+	ldr r1, _02331A30 ; =lpElementData
 	ldr r1, [r1, #0xc]
 	cmp r0, r1
 	bhs _023318DE
@@ -7793,7 +7793,7 @@ _02331834:
 	mov r0, #0xa
 	bl OS_Sleep
 	bl GetTickCount
-	ldr r1, _02331A30 ; =ov02_02353008
+	ldr r1, _02331A30 ; =lpElementData
 	ldr r1, [r1, #0xc]
 	cmp r0, r1
 	bhs _023318C8
@@ -8018,7 +8018,7 @@ _023319EA:
 	cmp r0, #0x1e
 	bge _023319FC
 	bl GetTickCount
-	ldr r1, _02331A30 ; =ov02_02353008
+	ldr r1, _02331A30 ; =lpElementData
 	ldr r1, [r1, #0xc]
 	cmp r0, r1
 	bls _02331A02
@@ -8052,7 +8052,7 @@ _02331A26:
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
 _02331A2C: .word btAutoResult
-_02331A30: .word ov02_02353008
+_02331A30: .word lpElementData
 _02331A34: .word 0x0030BFFE
 _02331A38: .word 0x000FFB10
 _02331A3C: .word AlarmCallback__02331B84
@@ -8615,7 +8615,7 @@ _02331E22:
 	add r2, r2, #1
 	sub r1, r1, #1
 	bne _02331E22
-	ldr r0, _02331E98 ; =ov02_02353008
+	ldr r0, _02331E98 ; =lpElementData
 	mov r1, #1
 	ldr r0, [r0]
 	add r2, sp, #4
@@ -8653,7 +8653,7 @@ _02331E7A:
 	mov r0, #0
 	str r0, [sp]
 	add r0, r4, #0
-	ldr r4, _02331E98 ; =ov02_02353008
+	ldr r4, _02331E98 ; =lpElementData
 	ldr r2, _02331EA4 ; =ElementData
 	ldr r4, [r4]
 	mov r1, #2
@@ -8664,7 +8664,7 @@ _02331E7A:
 	pop {r4, pc}
 	.align 2, 0
 _02331E94: .word ov02_0234FC5C
-_02331E98: .word ov02_02353008
+_02331E98: .word lpElementData
 _02331E9C: .word btAutoResult
 _02331EA0: .word btAdapterMAC
 _02331EA4: .word ElementData
@@ -8782,7 +8782,7 @@ _02331F66:
 	strb r0, [r4, #0xa]
 	ldrb r0, [r1, #5]
 	strb r0, [r4, #0xb]
-	ldr r0, _02331FAC ; =ov02_02353008
+	ldr r0, _02331FAC ; =lpElementData
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	beq _02331F98
@@ -8801,7 +8801,7 @@ _02331F98:
 _02331FA0: .word ov02_023530C8
 _02331FA4: .word gAPMac
 _02331FA8: .word btAdapterMAC
-_02331FAC: .word ov02_02353008
+_02331FAC: .word lpElementData
 	thumb_func_end GetMacEncKey
 
 	thumb_func_start GetWLanSetElement
@@ -9475,7 +9475,7 @@ _02332488:
 	b _02332772
 _02332490:
 	bl GetTickCount
-	ldr r1, _02332710 ; =ov02_02353008
+	ldr r1, _02332710 ; =lpElementData
 	ldr r1, [r1, #0xc]
 	cmp r0, r1
 	blo _023324AC
@@ -9511,7 +9511,7 @@ _023324AC:
 	bl GetTickCount
 	ldr r1, _02332720 ; =0x00007530
 	add r1, r0, r1
-	ldr r0, _02332710 ; =ov02_02353008
+	ldr r0, _02332710 ; =lpElementData
 	str r1, [r0, #0xc]
 	ldr r0, _02332708 ; =btAutoResult
 	mov r1, #5
@@ -9538,7 +9538,7 @@ _023324F8:
 	b _02332772
 _0233251C:
 	bl GetTickCount
-	ldr r1, _02332710 ; =ov02_02353008
+	ldr r1, _02332710 ; =lpElementData
 	ldr r1, [r1, #0xc]
 	cmp r0, r1
 	blo _02332538
@@ -9598,7 +9598,7 @@ _0233257C:
 	str r1, [r0, #0x1c]
 	mov r1, #5
 	str r1, [r0, #0x38]
-	ldr r0, _02332710 ; =ov02_02353008
+	ldr r0, _02332710 ; =lpElementData
 	sub r1, r1, #6
 	str r1, [r0, #0xc]
 	bl SendNotify
@@ -9776,7 +9776,7 @@ _023326EC:
 	.align 2, 0
 _02332708: .word btAutoResult
 _0233270C: .word 0x000001E6
-_02332710: .word ov02_02353008
+_02332710: .word lpElementData
 _02332714: .word aMacEncKey
 _02332718: .word FrameData
 _0233271C: .word bDualCfg
@@ -9859,14 +9859,14 @@ _023327BE:
 _023327C2:
 	str r1, [r0, #0x38]
 	mov r1, #0
-	ldr r0, _023327D8 ; =ov02_02353008
+	ldr r0, _023327D8 ; =lpElementData
 	mvn r1, r1
 	str r1, [r0, #0xc]
 	bl SendNotify
 	pop {r4, pc}
 	nop
 _023327D4: .word btAutoResult
-_023327D8: .word ov02_02353008
+_023327D8: .word lpElementData
 	thumb_func_end AutoConfigThread
 
 	thumb_func_start keywrap_encrypt
@@ -10422,8 +10422,8 @@ rijndaelKeySetupEnc: ; 0x02332B94
 	str r2, [r0, #0xc]
 	cmp r1, #0x80
 	bne _02332C78
-	ldr r5, _02332E44 ; =ov02_0234FC64
-	ldr r2, _02332E48 ; =ov02_0235188C
+	ldr r5, _02332E44 ; =rcon
+	ldr r2, _02332E48 ; =Te4
 _02332C00:
 	ldr r4, [r0, #0xc]
 	ldr r3, [r5]
@@ -10511,8 +10511,8 @@ _02332C78:
 	str r2, [r0, #0x14]
 	cmp r1, #0xc0
 	bne _02332D34
-	ldr r5, _02332E44 ; =ov02_0234FC64
-	ldr r3, _02332E48 ; =ov02_0235188C
+	ldr r5, _02332E44 ; =rcon
+	ldr r3, _02332E48 ; =Te4
 _02332CAC:
 	ldr r4, [r0, #0x14]
 	ldr r6, [r5]
@@ -10610,8 +10610,8 @@ _02332D34:
 	lsl r2, r2, #8
 	cmp r1, r2
 	bne _02332E3E
-	ldr r5, _02332E44 ; =ov02_0234FC64
-	ldr r3, _02332E48 ; =ov02_0235188C
+	ldr r5, _02332E44 ; =rcon
+	ldr r3, _02332E48 ; =Te4
 _02332D6C:
 	ldr r4, [r0, #0x1c]
 	ldr r6, [r5]
@@ -10724,8 +10724,8 @@ _02332E3E:
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_02332E44: .word ov02_0234FC64
-_02332E48: .word ov02_0235188C
+_02332E44: .word rcon
+_02332E48: .word Te4
 	thumb_func_end rijndaelKeySetupEnc
 
 	thumb_func_start rijndaelKeySetupDec
@@ -10773,8 +10773,8 @@ _02332E92:
 	bgt _02332E9E
 	b _02332FC2
 _02332E9E:
-	ldr r2, _02332FC8 ; =ov02_0235188C
-	ldr r7, _02332FCC ; =ov02_0235008C
+	ldr r2, _02332FC8 ; =Te4
+	ldr r7, _02332FCC ; =Td3
 _02332EA2:
 	add r4, #0x10
 	ldr r3, [r4]
@@ -10790,7 +10790,7 @@ _02332EA2:
 	ldr r0, [r2, r0]
 	lsl r0, r0, #0x18
 	lsr r5, r0, #0x16
-	ldr r0, _02332FD0 ; =ov02_0234FC8C
+	ldr r0, _02332FD0 ; =Td2
 	ldr r6, [r0, r5]
 	lsr r0, r3, #0x18
 	lsl r0, r0, #2
@@ -10801,11 +10801,11 @@ _02332EA2:
 	lsl r0, r0, #0x18
 	ldr r3, [r2, r3]
 	lsr r5, r0, #0x16
-	ldr r0, _02332FD4 ; =ov02_02351C8C
+	ldr r0, _02332FD4 ; =Td0
 	lsl r3, r3, #0x18
 	ldr r0, [r0, r5]
 	lsr r5, r3, #0x16
-	ldr r3, _02332FD8 ; =ov02_0235208C
+	ldr r3, _02332FD8 ; =Td1
 	ldr r3, [r3, r5]
 	eor r0, r3
 	eor r0, r6
@@ -10824,7 +10824,7 @@ _02332EA2:
 	ldr r0, [r2, r0]
 	lsl r0, r0, #0x18
 	lsr r5, r0, #0x16
-	ldr r0, _02332FD0 ; =ov02_0234FC8C
+	ldr r0, _02332FD0 ; =Td2
 	ldr r6, [r0, r5]
 	lsr r0, r3, #0x18
 	lsl r0, r0, #2
@@ -10835,11 +10835,11 @@ _02332EA2:
 	lsl r0, r0, #0x18
 	ldr r3, [r2, r3]
 	lsr r5, r0, #0x16
-	ldr r0, _02332FD4 ; =ov02_02351C8C
+	ldr r0, _02332FD4 ; =Td0
 	lsl r3, r3, #0x18
 	ldr r0, [r0, r5]
 	lsr r5, r3, #0x16
-	ldr r3, _02332FD8 ; =ov02_0235208C
+	ldr r3, _02332FD8 ; =Td1
 	ldr r3, [r3, r5]
 	eor r0, r3
 	eor r0, r6
@@ -10858,7 +10858,7 @@ _02332EA2:
 	ldr r0, [r2, r0]
 	lsl r0, r0, #0x18
 	lsr r5, r0, #0x16
-	ldr r0, _02332FD0 ; =ov02_0234FC8C
+	ldr r0, _02332FD0 ; =Td2
 	ldr r6, [r0, r5]
 	lsr r0, r3, #0x18
 	lsl r0, r0, #2
@@ -10869,11 +10869,11 @@ _02332EA2:
 	lsl r0, r0, #0x18
 	ldr r3, [r2, r3]
 	lsr r5, r0, #0x16
-	ldr r0, _02332FD4 ; =ov02_02351C8C
+	ldr r0, _02332FD4 ; =Td0
 	lsl r3, r3, #0x18
 	ldr r0, [r0, r5]
 	lsr r5, r3, #0x16
-	ldr r3, _02332FD8 ; =ov02_0235208C
+	ldr r3, _02332FD8 ; =Td1
 	ldr r3, [r3, r5]
 	eor r0, r3
 	eor r0, r6
@@ -10892,7 +10892,7 @@ _02332EA2:
 	ldr r0, [r2, r0]
 	lsl r0, r0, #0x18
 	lsr r5, r0, #0x16
-	ldr r0, _02332FD0 ; =ov02_0234FC8C
+	ldr r0, _02332FD0 ; =Td2
 	ldr r6, [r0, r5]
 	lsr r0, r3, #0x18
 	lsl r0, r0, #2
@@ -10903,11 +10903,11 @@ _02332EA2:
 	lsl r0, r0, #0x18
 	ldr r3, [r2, r3]
 	lsr r5, r0, #0x16
-	ldr r0, _02332FD4 ; =ov02_02351C8C
+	ldr r0, _02332FD4 ; =Td0
 	lsl r3, r3, #0x18
 	ldr r0, [r0, r5]
 	lsr r5, r3, #0x16
-	ldr r3, _02332FD8 ; =ov02_0235208C
+	ldr r3, _02332FD8 ; =Td1
 	ldr r3, [r3, r5]
 	eor r0, r3
 	eor r0, r6
@@ -10924,11 +10924,11 @@ _02332FC2:
 	mov r0, ip
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
-_02332FC8: .word ov02_0235188C
-_02332FCC: .word ov02_0235008C
-_02332FD0: .word ov02_0234FC8C
-_02332FD4: .word ov02_02351C8C
-_02332FD8: .word ov02_0235208C
+_02332FC8: .word Te4
+_02332FCC: .word Td3
+_02332FD0: .word Td2
+_02332FD4: .word Td0
+_02332FD8: .word Td1
 	thumb_func_end rijndaelKeySetupDec
 
 	thumb_func_start rijndaelEncrypt
@@ -10993,25 +10993,25 @@ rijndaelEncrypt: ; 0x02332FDC
 _0233304E:
 	lsl r1, r6, #0x18
 	lsr r2, r1, #0x16
-	ldr r1, _02333384 ; =ov02_0235148C
+	ldr r1, _02333384 ; =Te3
 	ldr r4, [r0, #0x10]
 	ldr r3, [r1, r2]
 	lsr r1, r5, #8
 	lsl r1, r1, #0x18
 	lsr r2, r1, #0x16
-	ldr r1, _02333388 ; =ov02_0235108C
+	ldr r1, _02333388 ; =Te2
 	ldr r1, [r1, r2]
 	str r1, [sp, #0x40]
 	ldr r1, [sp, #0xc]
 	lsr r1, r1, #0x18
 	lsl r2, r1, #2
-	ldr r1, _0233338C ; =ov02_0235088C
+	ldr r1, _0233338C ; =Te0
 	ldr r7, [r1, r2]
 	ldr r1, [sp, #8]
 	lsr r1, r1, #0x10
 	lsl r1, r1, #0x18
 	lsr r2, r1, #0x16
-	ldr r1, _02333390 ; =ov02_02350C8C
+	ldr r1, _02333390 ; =Te1
 	ldr r1, [r1, r2]
 	add r2, r7, #0
 	eor r2, r1
@@ -11024,23 +11024,23 @@ _0233304E:
 	ldr r4, [r0, #0x14]
 	lsl r1, r1, #0x18
 	lsr r2, r1, #0x16
-	ldr r1, _02333384 ; =ov02_0235148C
+	ldr r1, _02333384 ; =Te3
 	ldr r3, [r1, r2]
 	lsr r1, r6, #8
 	lsl r1, r1, #0x18
 	lsr r2, r1, #0x16
-	ldr r1, _02333388 ; =ov02_0235108C
+	ldr r1, _02333388 ; =Te2
 	ldr r1, [r1, r2]
 	str r1, [sp, #0x48]
 	ldr r1, [sp, #8]
 	lsr r1, r1, #0x18
 	lsl r2, r1, #2
-	ldr r1, _0233338C ; =ov02_0235088C
+	ldr r1, _0233338C ; =Te0
 	ldr r7, [r1, r2]
 	lsr r1, r5, #0x10
 	lsl r1, r1, #0x18
 	lsr r2, r1, #0x16
-	ldr r1, _02333390 ; =ov02_02350C8C
+	ldr r1, _02333390 ; =Te1
 	ldr r1, [r1, r2]
 	add r2, r7, #0
 	eor r2, r1
@@ -11053,23 +11053,23 @@ _0233304E:
 	ldr r4, [r0, #0x18]
 	lsl r1, r1, #0x18
 	lsr r2, r1, #0x16
-	ldr r1, _02333384 ; =ov02_0235148C
+	ldr r1, _02333384 ; =Te3
 	ldr r3, [r1, r2]
 	ldr r1, [sp, #0xc]
 	lsr r1, r1, #8
 	lsl r1, r1, #0x18
 	lsr r2, r1, #0x16
-	ldr r1, _02333388 ; =ov02_0235108C
+	ldr r1, _02333388 ; =Te2
 	ldr r1, [r1, r2]
 	str r1, [sp, #0x14]
 	lsr r1, r5, #0x18
 	lsl r2, r1, #2
-	ldr r1, _0233338C ; =ov02_0235088C
+	ldr r1, _0233338C ; =Te0
 	ldr r7, [r1, r2]
 	lsr r1, r6, #0x10
 	lsl r1, r1, #0x18
 	lsr r2, r1, #0x16
-	ldr r1, _02333390 ; =ov02_02350C8C
+	ldr r1, _02333390 ; =Te1
 	ldr r1, [r1, r2]
 	add r2, r7, #0
 	eor r2, r1
@@ -11081,24 +11081,24 @@ _0233304E:
 	eor r2, r1
 	lsl r1, r5, #0x18
 	lsr r3, r1, #0x16
-	ldr r1, _02333384 ; =ov02_0235148C
+	ldr r1, _02333384 ; =Te3
 	add r0, #0x20
 	ldr r3, [r1, r3]
 	ldr r1, [sp, #8]
 	lsr r1, r1, #8
 	lsl r1, r1, #0x18
 	lsr r4, r1, #0x16
-	ldr r1, _02333388 ; =ov02_0235108C
+	ldr r1, _02333388 ; =Te2
 	ldr r1, [r1, r4]
 	lsr r4, r6, #0x18
 	lsl r5, r4, #2
-	ldr r4, _0233338C ; =ov02_0235088C
+	ldr r4, _0233338C ; =Te0
 	ldr r6, [r4, r5]
 	ldr r4, [sp, #0xc]
 	lsr r4, r4, #0x10
 	lsl r4, r4, #0x18
 	lsr r5, r4, #0x16
-	ldr r4, _02333390 ; =ov02_02350C8C
+	ldr r4, _02333390 ; =Te1
 	ldr r4, [r4, r5]
 	eor r4, r6
 	eor r1, r4
@@ -11110,25 +11110,25 @@ _0233304E:
 	beq _02333218
 	lsl r3, r1, #0x18
 	lsr r5, r3, #0x16
-	ldr r3, _02333384 ; =ov02_0235148C
+	ldr r3, _02333384 ; =Te3
 	ldr r4, [r0]
 	ldr r3, [r3, r5]
 	lsr r5, r2, #8
 	lsl r5, r5, #0x18
 	lsr r6, r5, #0x16
-	ldr r5, _02333388 ; =ov02_0235108C
+	ldr r5, _02333388 ; =Te2
 	ldr r7, [r5, r6]
 	ldr r5, [sp, #0x10]
 	lsr r5, r5, #0x18
 	lsl r6, r5, #2
-	ldr r5, _0233338C ; =ov02_0235088C
+	ldr r5, _0233338C ; =Te0
 	ldr r5, [r5, r6]
 	str r5, [sp, #0x18]
 	ldr r5, [sp, #0x44]
 	lsr r5, r5, #0x10
 	lsl r5, r5, #0x18
 	lsr r6, r5, #0x16
-	ldr r5, _02333390 ; =ov02_02350C8C
+	ldr r5, _02333390 ; =Te1
 	ldr r6, [r5, r6]
 	ldr r5, [sp, #0x18]
 	eor r5, r6
@@ -11140,23 +11140,23 @@ _0233304E:
 	ldr r4, [r0, #4]
 	lsl r3, r3, #0x18
 	lsr r5, r3, #0x16
-	ldr r3, _02333384 ; =ov02_0235148C
+	ldr r3, _02333384 ; =Te3
 	ldr r3, [r3, r5]
 	lsr r5, r1, #8
 	lsl r5, r5, #0x18
 	lsr r6, r5, #0x16
-	ldr r5, _02333388 ; =ov02_0235108C
+	ldr r5, _02333388 ; =Te2
 	ldr r7, [r5, r6]
 	ldr r5, [sp, #0x44]
 	lsr r5, r5, #0x18
 	lsl r6, r5, #2
-	ldr r5, _0233338C ; =ov02_0235088C
+	ldr r5, _0233338C ; =Te0
 	ldr r5, [r5, r6]
 	str r5, [sp, #0x1c]
 	lsr r5, r2, #0x10
 	lsl r5, r5, #0x18
 	lsr r6, r5, #0x16
-	ldr r5, _02333390 ; =ov02_02350C8C
+	ldr r5, _02333390 ; =Te1
 	ldr r6, [r5, r6]
 	ldr r5, [sp, #0x1c]
 	eor r5, r6
@@ -11168,24 +11168,24 @@ _0233304E:
 	ldr r6, [r0, #8]
 	lsl r3, r3, #0x18
 	lsr r4, r3, #0x16
-	ldr r3, _02333384 ; =ov02_0235148C
+	ldr r3, _02333384 ; =Te3
 	ldr r5, [r3, r4]
 	ldr r3, [sp, #0x10]
 	lsr r3, r3, #8
 	lsl r3, r3, #0x18
 	lsr r4, r3, #0x16
-	ldr r3, _02333388 ; =ov02_0235108C
+	ldr r3, _02333388 ; =Te2
 	ldr r3, [r3, r4]
 	str r3, [sp, #0x20]
 	lsr r3, r2, #0x18
 	lsl r4, r3, #2
-	ldr r3, _0233338C ; =ov02_0235088C
+	ldr r3, _0233338C ; =Te0
 	lsl r2, r2, #0x18
 	ldr r7, [r3, r4]
 	lsr r3, r1, #0x10
 	lsl r3, r3, #0x18
 	lsr r4, r3, #0x16
-	ldr r3, _02333390 ; =ov02_02350C8C
+	ldr r3, _02333390 ; =Te1
 	lsr r1, r1, #0x18
 	ldr r3, [r3, r4]
 	add r4, r7, #0
@@ -11197,22 +11197,22 @@ _0233304E:
 	add r5, r6, #0
 	eor r5, r3
 	lsr r3, r2, #0x16
-	ldr r2, _02333384 ; =ov02_0235148C
+	ldr r2, _02333384 ; =Te3
 	ldr r3, [r2, r3]
 	ldr r2, [sp, #0x44]
 	lsr r2, r2, #8
 	lsl r2, r2, #0x18
 	lsr r4, r2, #0x16
-	ldr r2, _02333388 ; =ov02_0235108C
+	ldr r2, _02333388 ; =Te2
 	ldr r2, [r2, r4]
 	lsl r4, r1, #2
-	ldr r1, _0233338C ; =ov02_0235088C
+	ldr r1, _0233338C ; =Te0
 	ldr r6, [r1, r4]
 	ldr r1, [sp, #0x10]
 	lsr r1, r1, #0x10
 	lsl r1, r1, #0x18
 	lsr r4, r1, #0x16
-	ldr r1, _02333390 ; =ov02_02350C8C
+	ldr r1, _02333390 ; =Te1
 	ldr r1, [r1, r4]
 	eor r1, r6
 	eor r1, r2
@@ -11226,7 +11226,7 @@ _02333218:
 	str r3, [sp, #0x24]
 	lsl r3, r1, #0x18
 	lsr r4, r3, #0x16
-	ldr r3, _02333394 ; =ov02_0235188C
+	ldr r3, _02333394 ; =Te4
 	lsl r6, r6, #0x10
 	ldr r4, [r3, r4]
 	lsl r4, r4, #0x18
@@ -11404,11 +11404,11 @@ _02333218:
 	add sp, #0x4c
 	pop {r4, r5, r6, r7, pc}
 	.align 2, 0
-_02333384: .word ov02_0235148C
-_02333388: .word ov02_0235108C
-_0233338C: .word ov02_0235088C
-_02333390: .word ov02_02350C8C
-_02333394: .word ov02_0235188C
+_02333384: .word Te3
+_02333388: .word Te2
+_0233338C: .word Te0
+_02333390: .word Te1
+_02333394: .word Te4
 	thumb_func_end rijndaelEncrypt
 
 	thumb_func_start rijndaelDecrypt
@@ -11477,23 +11477,23 @@ _0233340E:
 	ldr r5, [r0, #0x10]
 	lsl r1, r1, #0x18
 	lsr r2, r1, #0x16
-	ldr r1, _02333740 ; =ov02_0235008C
+	ldr r1, _02333740 ; =Td3
 	ldr r4, [r1, r2]
 	ldr r1, [sp, #0x40]
 	lsr r1, r1, #8
 	lsl r1, r1, #0x18
 	lsr r2, r1, #0x16
-	ldr r1, _02333744 ; =ov02_0234FC8C
+	ldr r1, _02333744 ; =Td2
 	ldr r3, [r1, r2]
 	ldr r1, [sp, #0xc]
 	lsr r1, r1, #0x18
 	lsl r2, r1, #2
-	ldr r1, _02333748 ; =ov02_02351C8C
+	ldr r1, _02333748 ; =Td0
 	ldr r7, [r1, r2]
 	lsr r1, r6, #0x10
 	lsl r1, r1, #0x18
 	lsr r2, r1, #0x16
-	ldr r1, _0233374C ; =ov02_0235208C
+	ldr r1, _0233374C ; =Td1
 	ldr r1, [r1, r2]
 	eor r1, r7
 	eor r1, r3
@@ -11504,23 +11504,23 @@ _0233340E:
 	ldr r5, [r0, #0x14]
 	lsl r1, r1, #0x18
 	lsr r2, r1, #0x16
-	ldr r1, _02333740 ; =ov02_0235008C
+	ldr r1, _02333740 ; =Td3
 	ldr r4, [r1, r2]
 	lsr r1, r6, #8
 	lsl r1, r1, #0x18
 	lsr r2, r1, #0x16
-	ldr r1, _02333744 ; =ov02_0234FC8C
+	ldr r1, _02333744 ; =Td2
 	ldr r3, [r1, r2]
 	ldr r1, [sp, #8]
 	lsr r1, r1, #0x18
 	lsl r2, r1, #2
-	ldr r1, _02333748 ; =ov02_02351C8C
+	ldr r1, _02333748 ; =Td0
 	ldr r7, [r1, r2]
 	ldr r1, [sp, #0xc]
 	lsr r1, r1, #0x10
 	lsl r1, r1, #0x18
 	lsr r2, r1, #0x16
-	ldr r1, _0233374C ; =ov02_0235208C
+	ldr r1, _0233374C ; =Td1
 	ldr r1, [r1, r2]
 	eor r1, r7
 	eor r1, r3
@@ -11529,26 +11529,26 @@ _0233340E:
 	str r1, [sp, #0x44]
 	lsl r1, r6, #0x18
 	lsr r2, r1, #0x16
-	ldr r1, _02333740 ; =ov02_0235008C
+	ldr r1, _02333740 ; =Td3
 	ldr r3, [r0, #0x18]
 	ldr r2, [r1, r2]
 	ldr r1, [sp, #0xc]
 	lsr r1, r1, #8
 	lsl r1, r1, #0x18
 	lsr r4, r1, #0x16
-	ldr r1, _02333744 ; =ov02_0234FC8C
+	ldr r1, _02333744 ; =Td2
 	ldr r1, [r1, r4]
 	str r1, [sp, #0x14]
 	ldr r1, [sp, #0x40]
 	lsr r1, r1, #0x18
 	lsl r4, r1, #2
-	ldr r1, _02333748 ; =ov02_02351C8C
+	ldr r1, _02333748 ; =Td0
 	ldr r1, [r1, r4]
 	ldr r4, [sp, #8]
 	lsr r4, r4, #0x10
 	lsl r4, r4, #0x18
 	lsr r5, r4, #0x16
-	ldr r4, _0233374C ; =ov02_0235208C
+	ldr r4, _0233374C ; =Td1
 	ldr r4, [r4, r5]
 	eor r4, r1
 	ldr r1, [sp, #0x14]
@@ -11560,24 +11560,24 @@ _0233340E:
 	ldr r3, [r0, #0x1c]
 	lsl r1, r1, #0x18
 	lsr r4, r1, #0x16
-	ldr r1, _02333740 ; =ov02_0235008C
+	ldr r1, _02333740 ; =Td3
 	add r0, #0x20
 	ldr r1, [r1, r4]
 	ldr r4, [sp, #8]
 	lsr r4, r4, #8
 	lsl r4, r4, #0x18
 	lsr r5, r4, #0x16
-	ldr r4, _02333744 ; =ov02_0234FC8C
+	ldr r4, _02333744 ; =Td2
 	ldr r7, [r4, r5]
 	lsr r4, r6, #0x18
 	lsl r5, r4, #2
-	ldr r4, _02333748 ; =ov02_02351C8C
+	ldr r4, _02333748 ; =Td0
 	ldr r6, [r4, r5]
 	ldr r4, [sp, #0x40]
 	lsr r4, r4, #0x10
 	lsl r4, r4, #0x18
 	lsr r5, r4, #0x16
-	ldr r4, _0233374C ; =ov02_0235208C
+	ldr r4, _0233374C ; =Td1
 	ldr r4, [r4, r5]
 	eor r4, r6
 	eor r4, r7
@@ -11591,23 +11591,23 @@ _0233340E:
 	ldr r4, [r0]
 	lsl r3, r3, #0x18
 	lsr r5, r3, #0x16
-	ldr r3, _02333740 ; =ov02_0235008C
+	ldr r3, _02333740 ; =Td3
 	ldr r3, [r3, r5]
 	lsr r5, r2, #8
 	lsl r5, r5, #0x18
 	lsr r6, r5, #0x16
-	ldr r5, _02333744 ; =ov02_0234FC8C
+	ldr r5, _02333744 ; =Td2
 	ldr r7, [r5, r6]
 	ldr r5, [sp, #0x10]
 	lsr r5, r5, #0x18
 	lsl r6, r5, #2
-	ldr r5, _02333748 ; =ov02_02351C8C
+	ldr r5, _02333748 ; =Td0
 	ldr r5, [r5, r6]
 	str r5, [sp, #0x18]
 	lsr r5, r1, #0x10
 	lsl r5, r5, #0x18
 	lsr r6, r5, #0x16
-	ldr r5, _0233374C ; =ov02_0235208C
+	ldr r5, _0233374C ; =Td1
 	ldr r6, [r5, r6]
 	ldr r5, [sp, #0x18]
 	eor r5, r6
@@ -11617,25 +11617,25 @@ _0233340E:
 	str r3, [sp, #0xc]
 	lsl r3, r2, #0x18
 	lsr r5, r3, #0x16
-	ldr r3, _02333740 ; =ov02_0235008C
+	ldr r3, _02333740 ; =Td3
 	ldr r4, [r0, #4]
 	ldr r3, [r3, r5]
 	lsr r5, r1, #8
 	lsl r5, r5, #0x18
 	lsr r6, r5, #0x16
-	ldr r5, _02333744 ; =ov02_0234FC8C
+	ldr r5, _02333744 ; =Td2
 	ldr r7, [r5, r6]
 	ldr r5, [sp, #0x44]
 	lsr r5, r5, #0x18
 	lsl r6, r5, #2
-	ldr r5, _02333748 ; =ov02_02351C8C
+	ldr r5, _02333748 ; =Td0
 	ldr r5, [r5, r6]
 	str r5, [sp, #0x1c]
 	ldr r5, [sp, #0x10]
 	lsr r5, r5, #0x10
 	lsl r5, r5, #0x18
 	lsr r6, r5, #0x16
-	ldr r5, _0233374C ; =ov02_0235208C
+	ldr r5, _0233374C ; =Td1
 	ldr r6, [r5, r6]
 	ldr r5, [sp, #0x1c]
 	eor r5, r6
@@ -11645,7 +11645,7 @@ _0233340E:
 	str r3, [sp, #8]
 	lsl r3, r1, #0x18
 	lsr r4, r3, #0x16
-	ldr r3, _02333740 ; =ov02_0235008C
+	ldr r3, _02333740 ; =Td3
 	ldr r6, [r0, #8]
 	ldr r5, [r3, r4]
 	ldr r3, [sp, #0x10]
@@ -11653,12 +11653,12 @@ _0233340E:
 	lsr r3, r3, #8
 	lsl r3, r3, #0x18
 	lsr r4, r3, #0x16
-	ldr r3, _02333744 ; =ov02_0234FC8C
+	ldr r3, _02333744 ; =Td2
 	ldr r3, [r3, r4]
 	str r3, [sp, #0x20]
 	lsr r3, r2, #0x18
 	lsl r4, r3, #2
-	ldr r3, _02333748 ; =ov02_02351C8C
+	ldr r3, _02333748 ; =Td0
 	lsr r2, r2, #0x10
 	ldr r7, [r3, r4]
 	ldr r3, [sp, #0x44]
@@ -11666,7 +11666,7 @@ _0233340E:
 	lsr r3, r3, #0x10
 	lsl r3, r3, #0x18
 	lsr r4, r3, #0x16
-	ldr r3, _0233374C ; =ov02_0235208C
+	ldr r3, _0233374C ; =Td1
 	ldr r3, [r3, r4]
 	add r4, r7, #0
 	eor r4, r3
@@ -11679,19 +11679,19 @@ _0233340E:
 	ldr r5, [r0, #0xc]
 	lsl r3, r3, #0x18
 	lsr r4, r3, #0x16
-	ldr r3, _02333740 ; =ov02_0235008C
+	ldr r3, _02333740 ; =Td3
 	ldr r4, [r3, r4]
 	ldr r3, [sp, #0x44]
 	lsr r3, r3, #8
 	lsl r3, r3, #0x18
 	lsr r6, r3, #0x16
-	ldr r3, _02333744 ; =ov02_0234FC8C
+	ldr r3, _02333744 ; =Td2
 	ldr r3, [r3, r6]
 	lsl r6, r1, #2
-	ldr r1, _02333748 ; =ov02_02351C8C
+	ldr r1, _02333748 ; =Td0
 	ldr r1, [r1, r6]
 	lsr r6, r2, #0x16
-	ldr r2, _0233374C ; =ov02_0235208C
+	ldr r2, _0233374C ; =Td1
 	ldr r2, [r2, r6]
 	add r6, r5, #0
 	eor r1, r2
@@ -11707,7 +11707,7 @@ _023335D2:
 	lsl r6, r6, #0x10
 	lsl r3, r3, #0x18
 	lsr r4, r3, #0x16
-	ldr r3, _02333750 ; =ov02_0235048C
+	ldr r3, _02333750 ; =Td4
 	ldr r4, [r3, r4]
 	lsl r4, r4, #0x18
 	lsr r4, r4, #0x18
@@ -11883,11 +11883,11 @@ _023335D2:
 	add sp, #0x48
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
-_02333740: .word ov02_0235008C
-_02333744: .word ov02_0234FC8C
-_02333748: .word ov02_02351C8C
-_0233374C: .word ov02_0235208C
-_02333750: .word ov02_0235048C
+_02333740: .word Td3
+_02333744: .word Td2
+_02333748: .word Td0
+_0233374C: .word Td1
+_02333750: .word Td4
 	thumb_func_end rijndaelDecrypt
 
 	thumb_func_start MY_MD5Init
@@ -11998,7 +11998,7 @@ _02333816:
 	mov r0, #0x78
 _02333818:
 	sub r2, r0, r1
-	ldr r1, _02333844 ; =ov02_02353088
+	ldr r1, _02333844 ; =PADDING
 	add r0, r4, #0
 	bl MY_MD5Update
 	add r0, r4, #0
@@ -12016,7 +12016,7 @@ _02333818:
 	add sp, #8
 	pop {r3, r4, r5, pc}
 	.align 2, 0
-_02333844: .word ov02_02353088
+_02333844: .word PADDING
 	thumb_func_end MY_MD5Final
 
 	thumb_func_start MD5Transform
@@ -13260,7 +13260,7 @@ ATERMi_ApConfigStart: ; 0x023341F8
 	mvn r0, r0
 	pop {r4, r5, r6, pc}
 _02334212:
-	ldr r5, _023342CC ; =ov02_02353008
+	ldr r5, _023342CC ; =lpElementData
 	ldr r0, _023342C8 ; =btAutoResult
 	mov r6, #7
 	str r1, [r5, #0x10]
@@ -13326,7 +13326,7 @@ _0233426C:
 	ldr r1, _023342D8 ; =0x0000EA60
 	ldr r5, _023342DC ; =gAtermApConfigParam
 	add r1, r0, r1
-	ldr r0, _023342CC ; =ov02_02353008
+	ldr r0, _023342CC ; =lpElementData
 	add r4, r6, #0
 	str r1, [r0, #0xc]
 	mov r0, #0
@@ -13351,7 +13351,7 @@ _023342AA:
 	pop {r4, r5, r6, pc}
 	.align 2, 0
 _023342C8: .word btAutoResult
-_023342CC: .word ov02_02353008
+_023342CC: .word lpElementData
 _023342D0: .word gAtermThread
 _023342D4: .word AutoConfigThread
 _023342D8: .word 0x0000EA60
@@ -13441,7 +13441,7 @@ ATERMi_ApConfigGetState: ; 0x02334374
 	ldr r0, _023343A4 ; =btAutoResult
 	ldr r0, [r0, #0x38]
 	str r0, [r4]
-	ldr r0, _023343A8 ; =ov02_02353008
+	ldr r0, _023343A8 ; =lpElementData
 	ldr r1, [r0, #0xc]
 	mov r0, #0
 	mvn r0, r0
@@ -13450,7 +13450,7 @@ ATERMi_ApConfigGetState: ; 0x02334374
 	b _02334396
 _0233438C:
 	bl GetTickCount
-	ldr r1, _023343A8 ; =ov02_02353008
+	ldr r1, _023343A8 ; =lpElementData
 	ldr r1, [r1, #0xc]
 	sub r0, r1, r0
 _02334396:
@@ -13462,7 +13462,7 @@ _02334396:
 	pop {r4, pc}
 	nop
 _023343A4: .word btAutoResult
-_023343A8: .word ov02_02353008
+_023343A8: .word lpElementData
 	thumb_func_end ATERMi_ApConfigGetState
 
 	thumb_func_start ATERMi_ApConfigGetResult

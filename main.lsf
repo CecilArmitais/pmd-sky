@@ -1065,7 +1065,11 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/str.o (.text)
 	Object lib/NitroDWC/util/src/sub.o (.text)
 	Object lib/NitroDWC/util/src/task.o (.text)
-	Object asm/overlay_02_task.o
+	Object asm/overlay_02_aoss_aoss_rodata.o
+	Object asm/overlay_02_aoss_atermset_rodata.o
+	Object asm/overlay_02_aoss_aoss_data.o
+	Object asm/overlay_02_aoss_aosslink_data.o
+	Object asm/overlay_02_aoss_atermset_data.o
 	Object lib/NitroDWC/util/src/comment.o (.data)
 	Object lib/NitroDWC/util/src/headline.o (.data)
 	Object lib/NitroDWC/util/src/keyboard.o (.data)

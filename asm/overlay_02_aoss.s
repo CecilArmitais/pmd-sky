@@ -6,23 +6,23 @@
 	thumb_func_start AOSS_MALLOC
 AOSS_MALLOC: ; 0x0232DD6C
 	push {r3, lr}
-	ldr r1, _0232DD78 ; =ov02_02359320
+	ldr r1, _0232DD78 ; =AOSSi_Alloc
 	ldr r1, [r1]
 	blx r1
 	pop {r3, pc}
 	nop
-_0232DD78: .word ov02_02359320
+_0232DD78: .word AOSSi_Alloc
 	thumb_func_end AOSS_MALLOC
 
 	thumb_func_start AOSS_FREE
 AOSS_FREE: ; 0x0232DD7C
 	push {r3, lr}
-	ldr r1, _0232DD88 ; =ov02_0235932C
+	ldr r1, _0232DD88 ; =AOSSi_Free
 	ldr r1, [r1]
 	blx r1
 	pop {r3, pc}
 	nop
-_0232DD88: .word ov02_0235932C
+_0232DD88: .word AOSSi_Free
 	thumb_func_end AOSS_FREE
 
 	thumb_func_start AOSSi_Init
@@ -74,11 +74,11 @@ _0232DDDC:
 _0232DDE2:
 	mov r1, #0
 _0232DDE4:
-	ldr r0, _0232DE64 ; =ov02_02359320
+	ldr r0, _0232DE64 ; =AOSSi_Alloc
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0232DDF4
-	ldr r0, _0232DE68 ; =ov02_0235932C
+	ldr r0, _0232DE68 ; =AOSSi_Free
 	ldr r0, [r0]
 	cmp r0, #0
 	bne _0232DDF8
@@ -100,7 +100,7 @@ _0232DDF8:
 _0232DE10:
 	ldr r0, _0232DE70 ; =0x000005F8
 	bl AOSS_MALLOC
-	ldr r1, _0232DE74 ; =ov02_0235853C
+	ldr r1, _0232DE74 ; =SecurityType
 	cmp r0, #0
 	str r0, [r1, #0x14]
 	bne _0232DE2E
@@ -118,7 +118,7 @@ _0232DE2E:
 	add r0, r4, #0
 	bl AOSS_Init_old
 	add r4, r0, #0
-	ldr r0, _0232DE74 ; =ov02_0235853C
+	ldr r0, _0232DE74 ; =SecurityType
 	ldr r0, [r0, #0x14]
 	bl AOSS_FREE
 	bl aoss_release
@@ -134,11 +134,11 @@ _0232DE5A:
 	pop {r4, pc}
 	nop
 _0232DE60: .word 0x00000106
-_0232DE64: .word ov02_02359320
-_0232DE68: .word ov02_0235932C
+_0232DE64: .word AOSSi_Alloc
+_0232DE68: .word AOSSi_Free
 _0232DE6C: .word 0x00000116
 _0232DE70: .word 0x000005F8
-_0232DE74: .word ov02_0235853C
+_0232DE74: .word SecurityType
 _0232DE78: .word ov02_02352F64
 	thumb_func_end AOSSi_Init
 
@@ -235,7 +235,7 @@ _0232DF10:
 _0232DF26:
 	ldr r0, [sp, #8]
 	bl aoss_data_init
-	ldr r0, _0232E1E0 ; =ov02_0235853C
+	ldr r0, _0232E1E0 ; =SecurityType
 	ldr r1, [r0, #0x2c]
 	mov r0, #1
 	and r0, r1
@@ -261,7 +261,7 @@ _0232DF52:
 	ldrsh r6, [r1, r0]
 	mov r0, #0x30
 	ldrsh r7, [r1, r0]
-	ldr r5, _0232E1E0 ; =ov02_0235853C
+	ldr r5, _0232E1E0 ; =SecurityType
 _0232DF66:
 	ldr r0, [r5, #4]
 	cmp r0, #0
@@ -270,7 +270,7 @@ _0232DF66:
 	mov r0, #0
 	str r0, [r5, #4]
 _0232DF74:
-	ldr r0, _0232E1E8 ; =ov02_02358540
+	ldr r0, _0232E1E8 ; =bssList
 	bl AOSSi_WLANGetBSSList
 	mov r1, #0
 	mvn r1, r1
@@ -343,7 +343,7 @@ _0232DFDE:
 _0232E00C:
 	mov r0, #0x58
 	bl AOSS_MALLOC
-	ldr r1, _0232E1E0 ; =ov02_0235853C
+	ldr r1, _0232E1E0 ; =SecurityType
 	cmp r0, #0
 	str r0, [r1, #0xc]
 	bne _0232E02E
@@ -366,7 +366,7 @@ _0232E02E:
 	mov r4, #0
 	cmp r5, #0
 	ble _0232E086
-	ldr r7, _0232E1E0 ; =ov02_0235853C
+	ldr r7, _0232E1E0 ; =SecurityType
 _0232E044:
 	ldr r1, [r7, #0xc]
 	add r0, sp, #0x74
@@ -512,7 +512,7 @@ _0232E134:
 	mvn r0, r0
 	pop {r3, r4, r5, r6, r7, pc}
 _0232E17A:
-	ldr r0, _0232E1E0 ; =ov02_0235853C
+	ldr r0, _0232E1E0 ; =SecurityType
 	mov r1, #0
 	ldr r0, [r0, #0x14]
 	mov r2, #0x14
@@ -539,12 +539,12 @@ _0232E17A:
 	mov r1, #0x30
 	add r0, sp, #0x2c
 	ldrsh r7, [r0, r1]
-	ldr r5, _0232E1E0 ; =ov02_0235853C
+	ldr r5, _0232E1E0 ; =SecurityType
 _0232E1B8:
 	ldr r0, [sp, #0x24]
 	cmp r0, #1
 	bne _0232E1C8
-	ldr r1, _0232E1FC ; =ov02_0235855C
+	ldr r1, _0232E1FC ; =randContext + 0x8
 	mov r0, #0x1c
 	ldrsb r0, [r1, r0]
 	cmp r0, #1
@@ -559,14 +559,14 @@ _0232E1D0: .word ov02_0234FC58
 _0232E1D4: .word 0x00000106
 _0232E1D8: .word 0x0000010A
 _0232E1DC: .word 0x0000010E
-_0232E1E0: .word ov02_0235853C
+_0232E1E0: .word SecurityType
 _0232E1E4: .word 0x00000116
-_0232E1E8: .word ov02_02358540
+_0232E1E8: .word bssList
 _0232E1EC: .word 0xC0A80B65
 _0232E1F0: .word ov02_02352F64
 _0232E1F4: .word 0x0000FFFF
 _0232E1F8: .word 0x00005790
-_0232E1FC: .word ov02_0235855C
+_0232E1FC: .word randContext + 0x8
 _0232E200:
 	mov r1, #0
 	ldr r0, [r0]
@@ -614,7 +614,7 @@ _0232E252:
 	mov r0, #0
 	str r0, [r5, #4]
 _0232E260:
-	ldr r0, _0232E548 ; =ov02_02358540
+	ldr r0, _0232E548 ; =bssList
 	bl AOSSi_WLANGetBSSList
 	mov r1, #0
 	mvn r1, r1
@@ -769,7 +769,7 @@ _0232E372:
 	mvn r0, r0
 	pop {r3, r4, r5, r6, r7, pc}
 _0232E3A2:
-	ldr r0, _0232E54C ; =ov02_0235855C
+	ldr r0, _0232E54C ; =randContext + 0x8
 	mov r1, #1
 	strb r1, [r0, #0x1c]
 	bl aoss_release
@@ -962,8 +962,8 @@ _0232E4F4:
 	nop
 _0232E540: .word ov02_02352F64
 _0232E544: .word 0x00000116
-_0232E548: .word ov02_02358540
-_0232E54C: .word ov02_0235855C
+_0232E548: .word bssList
+_0232E54C: .word randContext + 0x8
 _0232E550: .word 0x0000FFFF
 _0232E554: .word 0x00005790
 _0232E558: .word 0x000005F8
@@ -1013,7 +1013,7 @@ _0232E5A8:
 	add r1, sp, #0x2c
 	mov r0, #0x30
 	ldrsh r7, [r1, r0]
-	ldr r5, _0232E884 ; =ov02_0235853C
+	ldr r5, _0232E884 ; =SecurityType
 _0232E5B8:
 	ldr r0, [r5, #4]
 	cmp r0, #0
@@ -1022,7 +1022,7 @@ _0232E5B8:
 	mov r0, #0
 	str r0, [r5, #4]
 _0232E5C6:
-	ldr r0, _0232E888 ; =ov02_02358540
+	ldr r0, _0232E888 ; =bssList
 	bl AOSSi_WLANGetBSSList
 	mov r1, #0
 	mvn r1, r1
@@ -1075,7 +1075,7 @@ _0232E622:
 _0232E630:
 	mov r0, #0x58
 	bl AOSS_MALLOC
-	ldr r1, _0232E884 ; =ov02_0235853C
+	ldr r1, _0232E884 ; =SecurityType
 	cmp r0, #0
 	str r0, [r1, #0xc]
 	bne _0232E652
@@ -1098,7 +1098,7 @@ _0232E652:
 	mov r4, #0
 	cmp r5, #0
 	ble _0232E6AA
-	ldr r7, _0232E884 ; =ov02_0235853C
+	ldr r7, _0232E884 ; =SecurityType
 _0232E668:
 	ldr r1, [r7, #0xc]
 	add r0, sp, #0x74
@@ -1148,7 +1148,7 @@ _0232E6AA:
 	mvn r0, r0
 	pop {r3, r4, r5, r6, r7, pc}
 _0232E6C8:
-	ldr r1, _0232E884 ; =ov02_0235853C
+	ldr r1, _0232E884 ; =SecurityType
 	ldr r0, [sp, #0x1c]
 	ldr r1, [r1, #0x38]
 	add r2, r0, #0
@@ -1365,8 +1365,8 @@ _0232E874:
 	nop
 _0232E87C: .word ov02_02352F64
 _0232E880: .word 0x00000116
-_0232E884: .word ov02_0235853C
-_0232E888: .word ov02_02358540
+_0232E884: .word SecurityType
+_0232E888: .word bssList
 _0232E88C: .word 0x0000FFFF
 _0232E890: .word 0x00005790
 	thumb_func_end AOSS_Init_old
@@ -1391,45 +1391,45 @@ _0232E8AA:
 	thumb_func_start aoss_release
 aoss_release: ; 0x0232E8AC
 	push {r3, lr}
-	ldr r0, _0232E8D4 ; =ov02_0235853C
+	ldr r0, _0232E8D4 ; =SecurityType
 	ldr r0, [r0, #0xc]
 	cmp r0, #0
 	beq _0232E8C0
 	bl AOSS_FREE
-	ldr r0, _0232E8D4 ; =ov02_0235853C
+	ldr r0, _0232E8D4 ; =SecurityType
 	mov r1, #0
 	str r1, [r0, #0xc]
 _0232E8C0:
-	ldr r0, _0232E8D4 ; =ov02_0235853C
+	ldr r0, _0232E8D4 ; =SecurityType
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	beq _0232E8D2
 	bl AOSS_FREE
-	ldr r0, _0232E8D4 ; =ov02_0235853C
+	ldr r0, _0232E8D4 ; =SecurityType
 	mov r1, #0
 	str r1, [r0, #4]
 _0232E8D2:
 	pop {r3, pc}
 	.align 2, 0
-_0232E8D4: .word ov02_0235853C
+_0232E8D4: .word SecurityType
 	thumb_func_end aoss_release
 
 	thumb_func_start aoss_data_init
 aoss_data_init: ; 0x0232E8D8
 	push {r4, lr}
 	add r4, r0, #0
-	ldr r0, _0232E91C ; =ov02_0235929C
+	ldr r0, _0232E91C ; =gSeqID
 	mov r1, #0
 	mov r2, #8
 	bl AOSS_Memset
-	ldr r0, _0232E920 ; =ov02_0235853C
+	ldr r0, _0232E920 ; =SecurityType
 	mov r1, #1
 	str r1, [r0, #0x10]
-	ldr r0, _0232E924 ; =ov02_02358560
+	ldr r0, _0232E924 ; =gData
 	mov r1, #0
 	mov r2, #0x1c
 	bl AOSS_Memset
-	ldr r1, _0232E920 ; =ov02_0235853C
+	ldr r1, _0232E920 ; =SecurityType
 	add r0, r4, #6
 	str r0, [r1, #0x24]
 	ldrh r0, [r4, #4]
@@ -1440,7 +1440,7 @@ aoss_data_init: ; 0x0232E8D8
 	and r0, r2
 	str r0, [r1, #0x2c]
 	ldrb r2, [r4, #2]
-	ldr r0, _0232E928 ; =ov02_0235855C
+	ldr r0, _0232E928 ; =randContext + 0x8
 	strb r2, [r0, #0x1d]
 	ldr r2, _0232E92C ; =0xC0A80B01
 	str r3, [r1, #0x30]
@@ -1448,29 +1448,29 @@ aoss_data_init: ; 0x0232E8D8
 	strb r3, [r0, #0x1c]
 	pop {r4, pc}
 	nop
-_0232E91C: .word ov02_0235929C
-_0232E920: .word ov02_0235853C
-_0232E924: .word ov02_02358560
-_0232E928: .word ov02_0235855C
+_0232E91C: .word gSeqID
+_0232E920: .word SecurityType
+_0232E924: .word gData
+_0232E928: .word randContext + 0x8
 _0232E92C: .word 0xC0A80B01
 	thumb_func_end aoss_data_init
 
 	thumb_func_start aoss_set_error
 aoss_set_error: ; 0x0232E930
-	ldr r1, _0232E938 ; =ov02_0235853C
+	ldr r1, _0232E938 ; =SecurityType
 	str r0, [r1, #0x10]
 	bx lr
 	nop
-_0232E938: .word ov02_0235853C
+_0232E938: .word SecurityType
 	thumb_func_end aoss_set_error
 
 	thumb_func_start aoss_get_error
 aoss_get_error: ; 0x0232E93C
-	ldr r0, _0232E944 ; =ov02_0235853C
+	ldr r0, _0232E944 ; =SecurityType
 	ldr r0, [r0, #0x10]
 	bx lr
 	nop
-_0232E944: .word ov02_0235853C
+_0232E944: .word SecurityType
 	thumb_func_end aoss_get_error
 
 	thumb_func_start AOSS_seq_data_copy
@@ -1478,13 +1478,13 @@ AOSS_seq_data_copy: ; 0x0232E948
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	add r7, r0, #0
-	ldr r0, _0232EB20 ; =ov02_02358E64
+	ldr r0, _0232EB20 ; =SecurityInfo + 0x268
 	ldr r2, _0232EB24 ; =0x00000117
 	str r0, [sp, #4]
-	ldr r0, _0232EB28 ; =ov02_02358ED4
+	ldr r0, _0232EB28 ; =SecurityInfo + 0x2D8
 	add r4, r7, r2
-	ldr r6, _0232EB2C ; =ov02_02358C04
-	ldr r5, _0232EB30 ; =ov02_02358D34
+	ldr r6, _0232EB2C ; =SecurityInfo + 0x8
+	ldr r5, _0232EB30 ; =SecurityInfo + 0x138
 	str r0, [sp]
 	bne _0232E968
 	mov r0, #0
@@ -1492,7 +1492,7 @@ AOSS_seq_data_copy: ; 0x0232E948
 	mvn r0, r0
 	pop {r3, r4, r5, r6, r7, pc}
 _0232E968:
-	ldr r1, _0232EB34 ; =ov02_0235853C
+	ldr r1, _0232EB34 ; =SecurityType
 	add r2, #0x3d
 	ldr r0, [r1, #0x2c]
 	ldr r1, [r1, #0x30]
@@ -1689,12 +1689,12 @@ _0232EB0C:
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_0232EB20: .word ov02_02358E64
+_0232EB20: .word SecurityInfo + 0x268
 _0232EB24: .word 0x00000117
-_0232EB28: .word ov02_02358ED4
-_0232EB2C: .word ov02_02358C04
-_0232EB30: .word ov02_02358D34
-_0232EB34: .word ov02_0235853C
+_0232EB28: .word SecurityInfo + 0x2D8
+_0232EB2C: .word SecurityInfo + 0x8
+_0232EB30: .word SecurityInfo + 0x138
+_0232EB34: .word SecurityType
 _0232EB38: .word 0x00000133
 _0232EB3C: .word 0x00000116
 	thumb_func_end AOSS_seq_data_copy
@@ -2041,7 +2041,7 @@ _0232EDA4:
 	add r0, r6, #0
 	pop {r3, r4, r5, r6, r7, pc}
 _0232EDB2:
-	ldr r1, _0232EDF4 ; =ov02_0235857C
+	ldr r1, _0232EDF4 ; =ProductInfo
 	add r0, r4, #4
 	bl GetProductInfo
 	cmp r0, #0
@@ -2065,15 +2065,15 @@ _0232EDDC:
 	ldrh r0, [r7, #0xc]
 	bl AOSS_Ntohs
 	bl GetSecurityType
-	ldr r1, _0232EDF8 ; =ov02_0235853C
+	ldr r1, _0232EDF8 ; =SecurityType
 	str r0, [r1]
 	mov r0, #0
 	str r0, [r5]
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
-_0232EDF4: .word ov02_0235857C
-_0232EDF8: .word ov02_0235853C
+_0232EDF4: .word ProductInfo
+_0232EDF8: .word SecurityType
 	thumb_func_end AstsSetInitRes
 
 	thumb_func_start AstsSetSecureRes
@@ -2146,15 +2146,15 @@ _0232EE7C:
 	pop {r3, r4, r5, r6, r7, pc}
 _0232EE82:
 	mov r2, #0x6a
-	ldr r0, _0232EEC8 ; =ov02_02358BFC
+	ldr r0, _0232EEC8 ; =SecurityInfo
 	mov r1, #0
 	lsl r2, r2, #4
 	bl AOSS_Memset
 	ldrh r0, [r7, #0xa]
 	bl AOSS_Ntohs
 	add r2, r0, #0
-	ldr r0, _0232EECC ; =ov02_0235857C
-	ldr r3, _0232EEC8 ; =ov02_02358BFC
+	ldr r0, _0232EECC ; =ProductInfo
+	ldr r3, _0232EEC8 ; =SecurityInfo
 	str r0, [sp]
 	mov r0, #0
 	add r1, r4, #0
@@ -2167,7 +2167,7 @@ _0232EE82:
 	add r0, r6, #0
 	pop {r3, r4, r5, r6, r7, pc}
 _0232EEB2:
-	ldr r0, _0232EED0 ; =ov02_0235853C
+	ldr r0, _0232EED0 ; =SecurityType
 	ldr r1, [r0, #0x30]
 	ldr r0, [r0, #0x2c]
 	tst r0, r1
@@ -2180,9 +2180,9 @@ _0232EEC0:
 	mov r0, #2
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_0232EEC8: .word ov02_02358BFC
-_0232EECC: .word ov02_0235857C
-_0232EED0: .word ov02_0235853C
+_0232EEC8: .word SecurityInfo
+_0232EECC: .word ProductInfo
+_0232EED0: .word SecurityType
 	thumb_func_end AstsSetSecureRes
 
 	thumb_func_start AstsRestartRes
@@ -2312,7 +2312,7 @@ _0232EFB6:
 	lsl r1, r1, #0xc
 	cmp r0, r1
 	bne _0232EFDE
-	ldr r0, _0232F068 ; =ov02_0235929C
+	ldr r0, _0232F068 ; =gSeqID
 	add r1, sp, #0xc
 	mov r2, #8
 	bl AOSS_Memcpy
@@ -2340,7 +2340,7 @@ _0232EFF0:
 _0232F00C:
 	add r0, r4, #2
 	str r0, [sp]
-	ldr r0, _0232F068 ; =ov02_0235929C
+	ldr r0, _0232F068 ; =gSeqID
 	add r1, r7, #0
 	str r0, [sp, #4]
 	mov r0, #8
@@ -2380,14 +2380,14 @@ _0232F05E:
 	pop {r4, r5, r6, r7, pc}
 	nop
 _0232F064: .word ov02_02352FD0
-_0232F068: .word ov02_0235929C
+_0232F068: .word gSeqID
 	thumb_func_end DecodePacket
 
 	thumb_func_start CheckSeqID
 CheckSeqID: ; 0x0232F06C
 	push {r4, r5, r6, lr}
 	mov r4, #0
-	ldr r6, _0232F0AC ; =ov02_0235929C
+	ldr r6, _0232F0AC ; =gSeqID
 	add r5, r4, #0
 	add r3, r4, #0
 _0232F076:
@@ -2404,7 +2404,7 @@ _0232F080:
 _0232F088:
 	cmp r5, #0
 	beq _0232F09C
-	ldr r0, _0232F0AC ; =ov02_0235929C
+	ldr r0, _0232F0AC ; =gSeqID
 	mov r2, #6
 	bl AOSS_Memcmp
 	cmp r0, #0
@@ -2421,7 +2421,7 @@ _0232F0A6:
 	add r0, r4, #0
 	pop {r4, r5, r6, pc}
 	nop
-_0232F0AC: .word ov02_0235929C
+_0232F0AC: .word gSeqID
 	thumb_func_end CheckSeqID
 
 	thumb_func_start CheckRecvSeqID
@@ -2532,7 +2532,7 @@ _0232F178:
 	add r1, r2, #0
 	bl aoss_get_bin
 	bl AOSS_Ntohl
-	ldr r1, _0232F1B4 ; =ov02_0235853C
+	ldr r1, _0232F1B4 ; =SecurityType
 	str r0, [r1, #0x34]
 	b _0232F1A2
 _0232F18A:
@@ -2540,7 +2540,7 @@ _0232F18A:
 	add r1, r2, #0
 	bl aoss_get_bin
 	bl AOSS_Ntohl
-	ldr r1, _0232F1B4 ; =ov02_0235853C
+	ldr r1, _0232F1B4 ; =SecurityType
 	str r0, [r1, #0x38]
 	b _0232F1A2
 _0232F19C:
@@ -2558,7 +2558,7 @@ _0232F1B0:
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_0232F1B4: .word ov02_0235853C
+_0232F1B4: .word SecurityType
 	thumb_func_end GetProductInfo
 
 	thumb_func_start aoss_get_bin
@@ -3039,7 +3039,7 @@ _0232F4FE:
 	add r4, r4, r0
 	cmp r7, #0
 	bgt _0232F480
-	ldr r0, _0232F524 ; =ov02_0235853C
+	ldr r0, _0232F524 ; =SecurityType
 	ldr r1, [r0, #0x30]
 	orr r1, r5
 	str r1, [r0, #0x30]
@@ -3049,7 +3049,7 @@ _0232F51C:
 	pop {r4, r5, r6, r7, pc}
 	.align 2, 0
 _0232F520: .word ov02_02352F60
-_0232F524: .word ov02_0235853C
+_0232F524: .word SecurityType
 	thumb_func_end GetSecurityData
 
 	thumb_func_start GetSecurityType
@@ -3119,7 +3119,7 @@ AstsSetInitReq: ; 0x0232F58C
 	strb r1, [r0]
 	strh r1, [r0, #4]
 	strh r1, [r0, #2]
-	ldr r0, _0232F6C0 ; =ov02_0235853C
+	ldr r0, _0232F6C0 ; =SecurityType
 	str r2, [sp, #0xc]
 	ldr r5, [r0, #0x14]
 	ldr r2, _0232F6C4 ; =0x000005DC
@@ -3142,13 +3142,13 @@ _0232F5C4:
 	lsl r2, r2, #4
 	bl AOSS_Memset
 	add r6, r5, #0
-	ldr r0, _0232F6C8 ; =ov02_0235929C
+	ldr r0, _0232F6C8 ; =gSeqID
 	add r1, r7, #0
 	mov r2, #8
 	add r6, #0x18
 	bl AOSS_Memcpy
 	add r0, sp, #0x14
-	ldr r1, _0232F6C8 ; =ov02_0235929C
+	ldr r1, _0232F6C8 ; =gSeqID
 	add r0, #2
 	mov r2, #8
 	bl AOSS_Memcpy
@@ -3254,9 +3254,9 @@ _0232F6B8:
 	add sp, #0x20
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
-_0232F6C0: .word ov02_0235853C
+_0232F6C0: .word SecurityType
 _0232F6C4: .word 0x000005DC
-_0232F6C8: .word ov02_0235929C
+_0232F6C8: .word gSeqID
 _0232F6CC: .word ov02_02352FD0
 	thumb_func_end AstsSetInitReq
 
@@ -3270,7 +3270,7 @@ AstsSetSecureReq: ; 0x0232F6D0
 	strb r1, [r0]
 	strh r1, [r0, #4]
 	strh r1, [r0, #2]
-	ldr r0, _0232F7A0 ; =ov02_0235853C
+	ldr r0, _0232F7A0 ; =SecurityType
 	add r6, r2, #0
 	ldr r4, [r0, #0x14]
 	add r0, sp, #0x14
@@ -3289,7 +3289,7 @@ AstsSetSecureReq: ; 0x0232F6D0
 	bl AOSS_Htons
 	add r1, sp, #0xc
 	strh r0, [r1, #0xa]
-	ldr r0, _0232F7A0 ; =ov02_0235853C
+	ldr r0, _0232F7A0 ; =SecurityType
 	ldr r0, [r0, #0x2c]
 	str r0, [sp, #0x18]
 	bl AOSS_Htonl
@@ -3302,7 +3302,7 @@ AstsSetSecureReq: ; 0x0232F6D0
 	str r0, [sp]
 	add r0, sp, #0xc
 	str r0, [sp, #4]
-	ldr r0, _0232F7A0 ; =ov02_0235853C
+	ldr r0, _0232F7A0 ; =SecurityType
 	add r1, r4, #0
 	ldr r0, [r0]
 	add r1, #0x18
@@ -3358,7 +3358,7 @@ _0232F762:
 	add sp, #0x24
 	pop {r3, r4, r5, r6, pc}
 	.align 2, 0
-_0232F7A0: .word ov02_0235853C
+_0232F7A0: .word SecurityType
 _0232F7A4: .word 0x000005DC
 _0232F7A8: .word ov02_02352FD0
 	thumb_func_end AstsSetSecureReq
@@ -3367,7 +3367,7 @@ _0232F7A8: .word ov02_02352FD0
 AstsRestartReq: ; 0x0232F7AC
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x14
-	ldr r0, _0232F80C ; =ov02_0235853C
+	ldr r0, _0232F80C ; =SecurityType
 	add r6, r2, #0
 	ldr r4, [r0, #0x14]
 	ldr r2, _0232F810 ; =0x000005DC
@@ -3407,7 +3407,7 @@ AstsRestartReq: ; 0x0232F7AC
 	add sp, #0x14
 	pop {r3, r4, r5, r6, pc}
 	nop
-_0232F80C: .word ov02_0235853C
+_0232F80C: .word SecurityType
 _0232F810: .word 0x000005DC
 _0232F814: .word ov02_02352FD0
 	thumb_func_end AstsRestartReq
@@ -3415,11 +3415,11 @@ _0232F814: .word ov02_02352FD0
 	thumb_func_start SetStaData
 SetStaData: ; 0x0232F818
 	push {r3, r4, r5, r6, r7, lr}
-	ldr r1, _0232F89C ; =ov02_0235855C
+	ldr r1, _0232F89C ; =randContext + 0x8
 	add r5, r0, #0
 	mov r0, #0x1d
 	ldrsb r0, [r1, r0]
-	ldr r1, _0232F8A0 ; =ov02_0235853C
+	ldr r1, _0232F8A0 ; =SecurityType
 	mov r6, #0
 	strb r0, [r5]
 	mov r0, #1
@@ -3473,8 +3473,8 @@ SetStaData: ; 0x0232F818
 	asr r0, r0, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
-_0232F89C: .word ov02_0235855C
-_0232F8A0: .word ov02_0235853C
+_0232F89C: .word randContext + 0x8
+_0232F8A0: .word SecurityType
 	thumb_func_end SetStaData
 
 	thumb_func_start PacketDataSet
@@ -3490,7 +3490,7 @@ PacketDataSet: ; 0x0232F8A4
 	strh r1, [r0]
 	add r0, r5, #2
 	str r0, [sp]
-	ldr r0, _0232F8F4 ; =ov02_0235929C
+	ldr r0, _0232F8F4 ; =gSeqID
 	ldr r3, [sp, #0x1c]
 	str r0, [sp, #4]
 	mov r0, #8
@@ -3518,7 +3518,7 @@ _0232F8E4:
 	add sp, #0xc
 	pop {r4, r5, pc}
 	.align 2, 0
-_0232F8F4: .word ov02_0235929C
+_0232F8F4: .word gSeqID
 	thumb_func_end PacketDataSet
 
 	thumb_func_start SetPacketHeader
@@ -3583,13 +3583,13 @@ SendPacketUDP: ; 0x0232F950
 	bl AOSS_Htons
 	add r1, sp, #8
 	strh r0, [r1, #2]
-	ldr r0, _0232F9B0 ; =ov02_0235853C
+	ldr r0, _0232F9B0 ; =SecurityType
 	ldr r0, [r0, #0x34]
 	bl AOSS_Htonl
 	str r0, [sp, #0xc]
 	cmp r4, #0xff
 	beq _0232F98E
-	ldr r1, _0232F9B4 ; =ov02_0235855C
+	ldr r1, _0232F9B4 ; =randContext + 0x8
 	mov r0, #0x1c
 	ldrsb r0, [r1, r0]
 	cmp r0, #0
@@ -3612,8 +3612,8 @@ _0232F994:
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
 _0232F9AC: .word 0x00005790
-_0232F9B0: .word ov02_0235853C
-_0232F9B4: .word ov02_0235855C
+_0232F9B0: .word SecurityType
+_0232F9B4: .word randContext + 0x8
 	thumb_func_end SendPacketUDP
 
 	thumb_func_start EncodeRC4
@@ -3644,16 +3644,16 @@ _0232F9E0:
 	add r1, sp, #0
 	mov r2, #2
 	bl AOSS_Memcpy
-	ldr r0, _0232FA2C ; =ov02_023592A4
+	ldr r0, _0232FA2C ; =TANE
 	ldr r1, [sp, #0x28]
 	mov r2, #2
 	bl AOSS_Memcpy
-	ldr r0, _0232FA30 ; =ov02_023592A6
+	ldr r0, _0232FA30 ; =TANE + 0x2
 	ldr r1, [sp, #0x2c]
 	ldr r2, [sp, #0x30]
 	bl AOSS_Memcpy
 	ldr r2, [sp, #0x30]
-	ldr r1, _0232FA2C ; =ov02_023592A4
+	ldr r1, _0232FA2C ; =TANE
 	add r0, sp, #4
 	add r2, r2, #2
 	add r3, r5, #0
@@ -3669,8 +3669,8 @@ _0232F9E0:
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 	.align 2, 0
-_0232FA2C: .word ov02_023592A4
-_0232FA30: .word ov02_023592A6
+_0232FA2C: .word TANE
+_0232FA30: .word TANE + 0x2
 	thumb_func_end EncodeRC4
 
 	thumb_func_start DecodeRC4
@@ -3693,16 +3693,16 @@ DecodeRC4: ; 0x0232FA34
 	mvn r0, r0
 	pop {r3, r4, r5, r6, r7, pc}
 _0232FA5A:
-	ldr r0, _0232FAB4 ; =ov02_023592A4
+	ldr r0, _0232FAB4 ; =TANE
 	ldr r1, [sp, #0x28]
 	mov r2, #2
 	bl AOSS_Memcpy
-	ldr r0, _0232FAB8 ; =ov02_023592A6
+	ldr r0, _0232FAB8 ; =TANE + 0x2
 	ldr r1, [sp, #0x2c]
 	ldr r2, [sp, #0x30]
 	bl AOSS_Memcpy
 	ldr r2, [sp, #0x30]
-	ldr r1, _0232FAB4 ; =ov02_023592A4
+	ldr r1, _0232FAB4 ; =TANE
 	add r0, sp, #0
 	add r2, r2, #2
 	add r3, r4, #0
@@ -3732,8 +3732,8 @@ _0232FAA8:
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_0232FAB4: .word ov02_023592A4
-_0232FAB8: .word ov02_023592A6
+_0232FAB4: .word TANE
+_0232FAB8: .word TANE + 0x2
 	thumb_func_end DecodeRC4
 
 	thumb_func_start RC4init
@@ -3857,7 +3857,7 @@ arcfour_byte: ; 0x0232FB4C
 crc: ; 0x0232FB8C
 	push {r3, lr}
 	add r3, r0, #0
-	ldr r0, _0232FBB0 ; =ov02_023587FC
+	ldr r0, _0232FBB0 ; =crc_table
 	add r2, r1, #0
 	str r0, [sp]
 	mov r0, #0
@@ -3872,7 +3872,7 @@ crc: ; 0x0232FB8C
 	lsr r0, r0, #0x18
 	pop {r3, pc}
 	nop
-_0232FBB0: .word ov02_023587FC
+_0232FBB0: .word crc_table
 	thumb_func_end crc
 
 	thumb_func_start update_crc
@@ -4092,7 +4092,7 @@ Aoss_Alloc: ; 0x0232FD28
 	cmp r1, #0
 	ble _0232FD38
 	add r0, r1, #0
-	ldr r1, _0232FD3C ; =ov02_02359320
+	ldr r1, _0232FD3C ; =AOSSi_Alloc
 	ldr r1, [r1]
 	blx r1
 	pop {r3, pc}
@@ -4100,19 +4100,19 @@ _0232FD38:
 	mov r0, #0
 	pop {r3, pc}
 	.align 2, 0
-_0232FD3C: .word ov02_02359320
+_0232FD3C: .word AOSSi_Alloc
 	thumb_func_end Aoss_Alloc
 
 	thumb_func_start ov02_0232FD40
 ov02_0232FD40: ; 0x0232FD40
 	push {r3, lr}
 	add r0, r1, #0
-	ldr r1, _0232FD4C ; =ov02_0235932C
+	ldr r1, _0232FD4C ; =AOSSi_Free
 	ldr r1, [r1]
 	blx r1
 	pop {r3, pc}
 	.align 2, 0
-_0232FD4C: .word ov02_0235932C
+_0232FD4C: .word AOSSi_Free
 	thumb_func_end ov02_0232FD40
 
 	thumb_func_start AOSS_SetIPAddr
@@ -4423,7 +4423,7 @@ _0232FF30:
 AOSS_Rand: ; 0x0232FF34
 	push {r3, r4, lr}
 	sub sp, #0xc
-	ldr r0, _0232FF94 ; =ov02_0235853C
+	ldr r0, _0232FF94 ; =SecurityType
 	ldr r0, [r0, #8]
 	cmp r0, #0
 	bne _0232FF76
@@ -4445,7 +4445,7 @@ AOSS_Rand: ; 0x0232FF34
 	ldr r0, [sp, #8]
 	add r4, r1, r0
 _0232FF66:
-	ldr r0, _0232FF94 ; =ov02_0235853C
+	ldr r0, _0232FF94 ; =SecurityType
 	ldr r1, _0232FF98 ; =0x5D588B65
 	str r4, [r0, #0x18]
 	str r1, [r0, #0x1c]
@@ -4454,7 +4454,7 @@ _0232FF66:
 	mov r1, #1
 	str r1, [r0, #8]
 _0232FF76:
-	ldr r0, _0232FF94 ; =ov02_0235853C
+	ldr r0, _0232FF94 ; =SecurityType
 	ldr r2, [r0, #0x1c]
 	ldr r1, [r0, #0x18]
 	ldr r3, [r0, #0x20]
@@ -4470,7 +4470,7 @@ _0232FF76:
 	add sp, #0xc
 	pop {r3, r4, pc}
 	.align 2, 0
-_0232FF94: .word ov02_0235853C
+_0232FF94: .word SecurityType
 _0232FF98: .word 0x5D588B65
 _0232FF9C: .word 0x00269EC3
 _0232FFA0: .word 0x00007FFF
@@ -4606,24 +4606,24 @@ _02330074: .word Set_WLLA_BSS_INFO
 aoss_apc_callback: ; 0x02330078
 	ldr r3, _02330084 ; =OS_SendMessage
 	add r1, r0, #0
-	ldr r0, _02330088 ; =ov02_02359340
+	ldr r0, _02330088 ; =aoss_mq
 	mov r2, #0
 	bx r3
 	nop
 _02330084: .word OS_SendMessage
-_02330088: .word ov02_02359340
+_02330088: .word aoss_mq
 	thumb_func_end aoss_apc_callback
 
 	thumb_func_start AlarmCallback__023308B8
 AlarmCallback__023308B8: ; 0x0233008C
 	ldr r3, _02330098 ; =OS_SendMessage
 	add r1, r0, #0
-	ldr r0, _0233009C ; =ov02_02359340
+	ldr r0, _0233009C ; =aoss_mq
 	mov r2, #0
 	bx r3
 	nop
 _02330098: .word OS_SendMessage
-_0233009C: .word ov02_02359340
+_0233009C: .word aoss_mq
 	thumb_func_end AlarmCallback__023308B8
 
 	thumb_func_start AOSSi_InitLocal
@@ -4631,8 +4631,8 @@ AOSSi_InitLocal: ; 0x023300A0
 	push {r3, r4, r5, r6, r7, lr}
 	add r5, r0, #0
 	add r6, r1, #0
-	ldr r0, _02330150 ; =ov02_02359340
-	ldr r1, _02330154 ; =ov02_02359330
+	ldr r0, _02330150 ; =aoss_mq
+	ldr r1, _02330154 ; =aoss_msgArray
 	mov r2, #4
 	mov r4, #1
 	bl OS_InitMessageQueue
@@ -4646,16 +4646,16 @@ _023300BA:
 	pop {r3, r4, r5, r6, r7, pc}
 _023300C0:
 	bl OS_DisableInterrupts
-	ldr r1, _02330158 ; =ov02_02359320
+	ldr r1, _02330158 ; =AOSSi_Alloc
 	str r5, [r1]
 	str r6, [r1, #0xc]
 	bl OS_RestoreInterrupts
-	ldr r1, _02330158 ; =ov02_02359320
+	ldr r1, _02330158 ; =AOSSi_Alloc
 	ldr r0, _0233015C ; =0x00005890
 	ldr r1, [r1]
 	blx r1
 	add r1, r0, #0
-	ldr r0, _02330158 ; =ov02_02359320
+	ldr r0, _02330158 ; =AOSSi_Alloc
 	str r1, [r0, #8]
 	bne _023300E2
 	sub r0, r4, #2
@@ -4670,7 +4670,7 @@ _023300E2:
 _023300F0:
 	cmp r4, #0
 	beq _02330140
-	ldr r5, _02330150 ; =ov02_02359340
+	ldr r5, _02330150 ; =aoss_mq
 	add r6, sp, #0
 	mov r7, #1
 _023300FA:
@@ -4713,7 +4713,7 @@ _0233013C:
 	cmp r4, #0
 	bne _023300FA
 _02330140:
-	ldr r1, _02330158 ; =ov02_02359320
+	ldr r1, _02330158 ; =AOSSi_Alloc
 	ldr r0, [r1, #8]
 	ldr r1, [r1, #0xc]
 	blx r1
@@ -4721,9 +4721,9 @@ _02330140:
 	mvn r0, r0
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
-_02330150: .word ov02_02359340
-_02330154: .word ov02_02359330
-_02330158: .word ov02_02359320
+_02330150: .word aoss_mq
+_02330154: .word aoss_msgArray
+_02330158: .word AOSSi_Alloc
 _0233015C: .word 0x00005890
 _02330160: .word aoss_apc_callback
 	thumb_func_end AOSSi_InitLocal
@@ -4731,7 +4731,7 @@ _02330160: .word aoss_apc_callback
 	thumb_func_start AOSSi_EndLocal
 AOSSi_EndLocal: ; 0x02330164
 	push {r3, r4, r5, r6, r7, lr}
-	ldr r0, _023301F4 ; =ov02_02359320
+	ldr r0, _023301F4 ; =AOSSi_Alloc
 	mov r4, #1
 	ldr r0, [r0, #0xc]
 	sub r5, r4, #2
@@ -4746,8 +4746,8 @@ _02330176:
 	sub r0, r4, #2
 	pop {r3, r4, r5, r6, r7, pc}
 _02330182:
-	ldr r7, _023301F8 ; =ov02_02359340
-	ldr r6, _023301F4 ; =ov02_02359320
+	ldr r7, _023301F8 ; =aoss_mq
+	ldr r6, _023301F4 ; =AOSSi_Alloc
 _02330186:
 	add r0, r7, #0
 	add r1, sp, #0
@@ -4797,7 +4797,7 @@ _023301DA:
 	cmp r4, #0
 	bne _02330186
 	bl OS_DisableInterrupts
-	ldr r1, _023301F4 ; =ov02_02359320
+	ldr r1, _023301F4 ; =AOSSi_Alloc
 	mov r2, #0
 	str r2, [r1]
 	str r2, [r1, #0xc]
@@ -4805,8 +4805,8 @@ _023301DA:
 	add r0, r5, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
-_023301F4: .word ov02_02359320
-_023301F8: .word ov02_02359340
+_023301F4: .word AOSSi_Alloc
+_023301F8: .word aoss_mq
 	thumb_func_end AOSSi_EndLocal
 
 	thumb_func_start AOSSi_Disconnect
@@ -4817,7 +4817,7 @@ AOSSi_Disconnect: ; 0x023301FC
 	bl Apc_Disconnect
 	cmp r0, #0
 	beq _0233022C
-	ldr r4, _02330230 ; =ov02_02359340
+	ldr r4, _02330230 ; =aoss_mq
 	add r6, sp, #0
 	mov r7, #1
 _02330210:
@@ -4840,7 +4840,7 @@ _0233022C:
 	add r0, r5, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_02330230: .word ov02_02359340
+_02330230: .word aoss_mq
 	thumb_func_end AOSSi_Disconnect
 
 	thumb_func_start AOSSi_WLANGetBSSList
@@ -4854,7 +4854,7 @@ AOSSi_WLANGetBSSList: ; 0x02330234
 	mov r0, #1
 	str r0, [sp, #0xc]
 	mov r6, #0
-	ldr r0, _02330398 ; =ov02_02359320
+	ldr r0, _02330398 ; =AOSSi_Alloc
 	add r7, r6, #0
 	ldr r1, [r0]
 	add r5, r6, #0
@@ -4898,7 +4898,7 @@ _02330284:
 	add r2, r6, #0
 	bl OS_SetAlarm
 _0233029A:
-	ldr r0, _023303A8 ; =ov02_02359340
+	ldr r0, _023303A8 ; =aoss_mq
 	add r1, sp, #0x14
 	mov r2, #1
 	bl OS_ReceiveMessage
@@ -4977,7 +4977,7 @@ _02330324:
 	sub r1, r7, #1
 	mov r0, #0x54
 	mul r0, r1
-	ldr r1, _02330398 ; =ov02_02359320
+	ldr r1, _02330398 ; =AOSSi_Alloc
 	add r0, #0x58
 	ldr r1, [r1]
 	blx r1
@@ -4985,7 +4985,7 @@ _02330324:
 	bne _0233034E
 	b _0233036E
 _02330342:
-	ldr r1, _02330398 ; =ov02_02359320
+	ldr r1, _02330398 ; =AOSSi_Alloc
 	mov r0, #0x58
 	ldr r1, [r1]
 	blx r1
@@ -5011,7 +5011,7 @@ _0233035C:
 _0233036E:
 	add r0, sp, #0x18
 	bl OS_CancelAlarm
-	ldr r5, _023303A8 ; =ov02_02359340
+	ldr r5, _023303A8 ; =aoss_mq
 	add r4, sp, #0x14
 	mov r6, #0
 _0233037A:
@@ -5022,7 +5022,7 @@ _0233037A:
 	cmp r0, #1
 	beq _0233037A
 _02330388:
-	ldr r1, _02330398 ; =ov02_02359320
+	ldr r1, _02330398 ; =AOSSi_Alloc
 	ldr r0, [sp, #8]
 	ldr r1, [r1, #0xc]
 	blx r1
@@ -5030,11 +5030,11 @@ _02330388:
 	add sp, #0x44
 	pop {r4, r5, r6, r7, pc}
 	nop
-_02330398: .word ov02_02359320
+_02330398: .word AOSSi_Alloc
 _0233039C: .word 0x0030BFFE
 _023303A0: .word 0x003FEC42
 _023303A4: .word AlarmCallback__023308B8
-_023303A8: .word ov02_02359340
+_023303A8: .word aoss_mq
 	thumb_func_end AOSSi_WLANGetBSSList
 
 	thumb_func_start AOSSi_WLANConnect
@@ -5061,28 +5061,28 @@ _023303CE:
 	mov r0, #3
 	lsl r0, r0, #0x10
 	orr r5, r0
-	ldr r0, _02330560 ; =ov02_02359420
+	ldr r0, _02330560 ; =wep_buf
 	mov r1, #0
 	mov r2, #0x60
 	bl MI_CpuFill8
 	ldr r0, [r7, #0x28]
 	cmp r0, #5
 	bne _023303EC
-	ldr r0, _02330560 ; =ov02_02359420
+	ldr r0, _02330560 ; =wep_buf
 	mov r1, #1
 	strb r1, [r0]
 	b _0233040C
 _023303EC:
 	cmp r0, #0xd
 	bne _023303F8
-	ldr r0, _02330560 ; =ov02_02359420
+	ldr r0, _02330560 ; =wep_buf
 	mov r1, #2
 	strb r1, [r0]
 	b _0233040C
 _023303F8:
 	cmp r0, #0x10
 	bne _02330404
-	ldr r0, _02330560 ; =ov02_02359420
+	ldr r0, _02330560 ; =wep_buf
 	mov r1, #3
 	strb r1, [r0]
 	b _0233040C
@@ -5093,7 +5093,7 @@ _02330404:
 	pop {r3, r4, r5, r6, r7, pc}
 _0233040C:
 	mov r1, #0x14
-	ldr r2, _02330560 ; =ov02_02359420
+	ldr r2, _02330560 ; =wep_buf
 	mul r1, r6
 	add r1, r1, #2
 	add r0, r7, #0
@@ -5125,7 +5125,7 @@ _02330438:
 	bl OS_SetAlarm
 	b _02330528
 _02330454:
-	ldr r0, _02330570 ; =ov02_02359340
+	ldr r0, _02330570 ; =aoss_mq
 	add r1, sp, #0x10
 	mov r2, #1
 	bl OS_ReceiveMessage
@@ -5170,7 +5170,7 @@ _023304A0:
 	bne _02330528
 	add r0, sp, #0x14
 	bl OS_CancelAlarm
-	ldr r0, _02330574 ; =ov02_02359360
+	ldr r0, _02330574 ; =connect_bssdesc
 	mov r1, #1
 	bl Apc_GetApList__023310E4
 	cmp r0, #1
@@ -5178,10 +5178,10 @@ _023304A0:
 	mov r4, #0
 	b _02330528
 _023304BA:
-	ldr r1, _02330574 ; =ov02_02359360
+	ldr r1, _02330574 ; =connect_bssdesc
 	add r0, r7, #0
 	bl Get_WLLA_SSID_PARAM
-	ldr r1, _02330578 ; =ov02_02359360
+	ldr r1, _02330578 ; =connect_bssdesc
 	mov r0, #0
 	ldrh r1, [r1, #0xa]
 	b _023304CC
@@ -5190,8 +5190,8 @@ _023304CA:
 _023304CC:
 	cmp r0, r1
 	blt _023304CA
-	ldr r0, _02330574 ; =ov02_02359360
-	ldr r1, _02330560 ; =ov02_02359420
+	ldr r0, _02330574 ; =connect_bssdesc
+	ldr r1, _02330560 ; =wep_buf
 	add r2, r5, #0
 	bl Apc_Connect__023312E4
 	cmp r0, #0
@@ -5202,11 +5202,11 @@ _023304E2:
 	mov r6, #1
 	b _02330528
 _023304E6:
-	ldr r1, _02330574 ; =ov02_02359360
+	ldr r1, _02330574 ; =connect_bssdesc
 	add r0, r7, #0
 	bl Get_WLLA_SSID_PARAM
-	ldr r0, _02330574 ; =ov02_02359360
-	ldr r1, _02330560 ; =ov02_02359420
+	ldr r0, _02330574 ; =connect_bssdesc
+	ldr r1, _02330560 ; =wep_buf
 	add r2, r5, #0
 	bl Apc_Connect__023312E4
 	cmp r0, #0
@@ -5223,8 +5223,8 @@ _02330506:
 	str r0, [sp, #8]
 	cmp r0, #3
 	bge _02330522
-	ldr r0, _02330574 ; =ov02_02359360
-	ldr r1, _02330560 ; =ov02_02359420
+	ldr r0, _02330574 ; =connect_bssdesc
+	ldr r1, _02330560 ; =wep_buf
 	add r2, r5, #0
 	bl Apc_Connect__023312E4
 	cmp r0, #0
@@ -5241,7 +5241,7 @@ _02330528:
 	bne _02330454
 	add r0, sp, #0x14
 	bl OS_CancelAlarm
-	ldr r5, _02330570 ; =ov02_02359340
+	ldr r5, _02330570 ; =aoss_mq
 	add r4, sp, #0x10
 	mov r6, #0
 _02330538:
@@ -5261,19 +5261,19 @@ _02330550:
 	mov r2, #0
 _02330552:
 	ldr r0, [sp, #4]
-	ldr r1, _02330574 ; =ov02_02359360
+	ldr r1, _02330574 ; =connect_bssdesc
 	bl Set_WLLA_LINK_STAT
 	ldr r0, [sp, #0xc]
 	add sp, #0x40
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_02330560: .word ov02_02359420
+_02330560: .word wep_buf
 _02330564: .word 0x0030BFFE
 _02330568: .word 0x003FEC42
 _0233056C: .word AlarmCallback__023308B8
-_02330570: .word ov02_02359340
-_02330574: .word ov02_02359360
-_02330578: .word ov02_02359360
+_02330570: .word aoss_mq
+_02330574: .word connect_bssdesc
+_02330578: .word connect_bssdesc
 	thumb_func_end AOSSi_WLANConnect
 
 	thumb_func_start AOSSi_Sleep
@@ -5287,7 +5287,7 @@ _02330580: .word OS_Sleep
 	thumb_func_start AOSSi_Status
 AOSSi_Status: ; 0x02330584
 	push {r3, lr}
-	ldr r1, _02330594 ; =ov02_02359320
+	ldr r1, _02330594 ; =AOSSi_Alloc
 	ldr r1, [r1, #4]
 	cmp r1, #0
 	beq _02330590
@@ -5296,7 +5296,7 @@ _02330590:
 	mov r0, #0
 	pop {r3, pc}
 	.align 2, 0
-_02330594: .word ov02_02359320
+_02330594: .word AOSSi_Alloc
 	thumb_func_end AOSSi_Status
 
 	thumb_func_start Apci_Notify__02330DC4
@@ -5332,7 +5332,7 @@ _023305C6:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0
 	bne _02330632
-	ldr r2, _0233084C ; =ov02_02359480
+	ldr r2, _0233084C ; =apci_WCMBuffer
 	ldr r0, [r2, #0x18]
 	cmp r0, #4
 	bne _023305E6
@@ -5353,7 +5353,7 @@ _023305E6:
 	blx WCM_SearchAsync
 	cmp r0, #3
 	beq _0233063E
-	ldr r0, _0233084C ; =ov02_02359480
+	ldr r0, _0233084C ; =apci_WCMBuffer
 	mov r1, #3
 	str r1, [r0, #0x18]
 	ldr r2, [r0, #0x1c]
@@ -5372,7 +5372,7 @@ _0233060C:
 	blx WCM_ConnectAsync
 	cmp r0, #3
 	beq _0233063E
-	ldr r0, _0233084C ; =ov02_02359480
+	ldr r0, _0233084C ; =apci_WCMBuffer
 	mov r1, #3
 	str r1, [r0, #0x18]
 	ldr r2, [r0, #0x1c]
@@ -5383,7 +5383,7 @@ _0233060C:
 	blx r2
 	pop {r3, pc}
 _02330632:
-	ldr r0, _0233084C ; =ov02_02359480
+	ldr r0, _0233084C ; =apci_WCMBuffer
 	mov r3, #1
 	str r3, [r0, #0x18]
 	ldr r3, [r0, #0x1c]
@@ -5400,7 +5400,7 @@ _02330646:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0
 	bne _02330666
-	ldr r0, _0233084C ; =ov02_02359480
+	ldr r0, _0233084C ; =apci_WCMBuffer
 	ldr r2, [r0, #0x18]
 	cmp r2, #6
 	bne _02330742
@@ -5413,7 +5413,7 @@ _02330646:
 	blx r2
 	pop {r3, pc}
 _02330666:
-	ldr r0, _0233084C ; =ov02_02359480
+	ldr r0, _0233084C ; =apci_WCMBuffer
 	mov r2, #3
 	str r2, [r0, #0x18]
 	ldr r2, [r0, #0x1c]
@@ -5427,7 +5427,7 @@ _02330678:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0
 	bne _02330698
-	ldr r0, _0233084C ; =ov02_02359480
+	ldr r0, _0233084C ; =apci_WCMBuffer
 	ldr r2, [r0, #0x18]
 	cmp r2, #8
 	bne _02330742
@@ -5440,7 +5440,7 @@ _02330678:
 	blx r2
 	pop {r3, pc}
 _02330698:
-	ldr r0, _0233084C ; =ov02_02359480
+	ldr r0, _0233084C ; =apci_WCMBuffer
 	mov r2, #3
 	str r2, [r0, #0x18]
 	ldr r2, [r0, #0x1c]
@@ -5454,7 +5454,7 @@ _023306AA:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0
 	bne _02330736
-	ldr r2, _0233084C ; =ov02_02359480
+	ldr r2, _0233084C ; =apci_WCMBuffer
 	ldr r0, [r2, #0x18]
 	cmp r0, #4
 	bne _023306CA
@@ -5475,7 +5475,7 @@ _023306CA:
 	blx WCM_SearchAsync
 	cmp r0, #3
 	beq _02330742
-	ldr r0, _0233084C ; =ov02_02359480
+	ldr r0, _0233084C ; =apci_WCMBuffer
 	mov r1, #3
 	str r1, [r0, #0x18]
 	ldr r2, [r0, #0x1c]
@@ -5491,7 +5491,7 @@ _023306F0:
 	blx WCM_CleanupAsync
 	cmp r0, #3
 	beq _02330742
-	ldr r0, _0233084C ; =ov02_02359480
+	ldr r0, _0233084C ; =apci_WCMBuffer
 	mov r1, #3
 	str r1, [r0, #0x18]
 	ldr r2, [r0, #0x1c]
@@ -5510,7 +5510,7 @@ _02330710:
 	blx WCM_ConnectAsync
 	cmp r0, #3
 	beq _02330742
-	ldr r0, _0233084C ; =ov02_02359480
+	ldr r0, _0233084C ; =apci_WCMBuffer
 	mov r1, #3
 	str r1, [r0, #0x18]
 	ldr r2, [r0, #0x1c]
@@ -5521,7 +5521,7 @@ _02330710:
 	blx r2
 	pop {r3, pc}
 _02330736:
-	ldr r0, _0233084C ; =ov02_02359480
+	ldr r0, _0233084C ; =apci_WCMBuffer
 	mov r2, #3
 	str r2, [r0, #0x18]
 	ldr r2, [r0, #0x1c]
@@ -5538,7 +5538,7 @@ _0233074A:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0
 	bne _023307DC
-	ldr r2, _0233084C ; =ov02_02359480
+	ldr r2, _0233084C ; =apci_WCMBuffer
 	ldr r0, [r2, #0x18]
 	cmp r0, #4
 	bne _0233076A
@@ -5559,7 +5559,7 @@ _0233076A:
 	blx WCM_SearchAsync
 	cmp r0, #3
 	beq _02330848
-	ldr r0, _0233084C ; =ov02_02359480
+	ldr r0, _0233084C ; =apci_WCMBuffer
 	mov r1, #3
 	str r1, [r0, #0x18]
 	ldr r2, [r0, #0x1c]
@@ -5575,7 +5575,7 @@ _02330790:
 	blx WCM_CleanupAsync
 	cmp r0, #3
 	beq _02330848
-	ldr r0, _0233084C ; =ov02_02359480
+	ldr r0, _0233084C ; =apci_WCMBuffer
 	mov r1, #3
 	str r1, [r0, #0x18]
 	ldr r2, [r0, #0x1c]
@@ -5594,7 +5594,7 @@ _023307B0:
 	blx WCM_ConnectAsync
 	cmp r0, #3
 	beq _02330848
-	ldr r0, _0233084C ; =ov02_02359480
+	ldr r0, _0233084C ; =apci_WCMBuffer
 	mov r1, #3
 	str r1, [r0, #0x18]
 	ldr r2, [r0, #0x1c]
@@ -5609,7 +5609,7 @@ _023307D6:
 	str r0, [r2, #0x18]
 	pop {r3, pc}
 _023307DC:
-	ldr r0, _0233084C ; =ov02_02359480
+	ldr r0, _0233084C ; =apci_WCMBuffer
 	mov r2, #3
 	str r2, [r0, #0x18]
 	ldr r2, [r0, #0x1c]
@@ -5623,12 +5623,12 @@ _023307EE:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0
 	bne _02330814
-	ldr r0, _0233084C ; =ov02_02359480
+	ldr r0, _0233084C ; =apci_WCMBuffer
 	ldr r0, [r0, #0x18]
 	cmp r0, #2
 	bne _02330848
 	blx WCM_Finish
-	ldr r0, _0233084C ; =ov02_02359480
+	ldr r0, _0233084C ; =apci_WCMBuffer
 	mov r1, #0
 	str r1, [r0, #0x18]
 	ldr r2, [r0, #0x1c]
@@ -5638,7 +5638,7 @@ _023307EE:
 	blx r2
 	pop {r3, pc}
 _02330814:
-	ldr r0, _0233084C ; =ov02_02359480
+	ldr r0, _0233084C ; =apci_WCMBuffer
 	mov r3, #3
 	str r3, [r0, #0x18]
 	ldr r3, [r0, #0x1c]
@@ -5648,7 +5648,7 @@ _02330814:
 	blx r3
 	pop {r3, pc}
 _02330826:
-	ldr r0, _0233084C ; =ov02_02359480
+	ldr r0, _0233084C ; =apci_WCMBuffer
 	ldr r2, [r0, #0x18]
 	cmp r2, #5
 	bne _02330848
@@ -5659,7 +5659,7 @@ _02330826:
 	blx r2
 	pop {r3, pc}
 _0233083A:
-	ldr r0, _0233084C ; =ov02_02359480
+	ldr r0, _0233084C ; =apci_WCMBuffer
 	ldr r2, [r0, #0x1c]
 	cmp r2, #0
 	beq _02330848
@@ -5669,13 +5669,13 @@ _0233083A:
 _02330848:
 	pop {r3, pc}
 	nop
-_0233084C: .word ov02_02359480
+_0233084C: .word apci_WCMBuffer
 	thumb_func_end Apci_Notify__02330DC4
 
 	thumb_func_start Apci_MoveIdleState__0233107C
 Apci_MoveIdleState__0233107C: ; 0x02330850
 	push {r3, lr}
-	ldr r1, _023308B0 ; =ov02_02359480
+	ldr r1, _023308B0 ; =apci_WCMBuffer
 	ldr r0, [r1, #0x18]
 	cmp r0, #8
 	bhi _023308A6
@@ -5725,7 +5725,7 @@ _023308AA:
 	mov r0, #1
 	pop {r3, pc}
 	nop
-_023308B0: .word ov02_02359480
+_023308B0: .word apci_WCMBuffer
 _023308B4: .word Apci_Notify__02330DC4
 	thumb_func_end Apci_MoveIdleState__0233107C
 
@@ -5773,12 +5773,12 @@ Apc_SearchStart__02331128: ; 0x023308FC
 	add r6, r2, #0
 	bl OS_DisableInterrupts
 	add r7, r0, #0
-	ldr r1, _023309D8 ; =ov02_02359480
+	ldr r1, _023309D8 ; =apci_WCMBuffer
 	ldr r0, [sp]
 	cmp r5, #0
 	str r0, [r1, #4]
 	beq _02330930
-	ldr r2, _023309DC ; =ov02_023594A8
+	ldr r2, _023309DC ; =apci_bssid_buf__023594A8
 	mov r1, #0
 _0233091A:
 	ldrb r0, [r5]
@@ -5788,17 +5788,17 @@ _0233091A:
 	add r2, r2, #1
 	cmp r1, #6
 	blt _0233091A
-	ldr r1, _023309DC ; =ov02_023594A8
-	ldr r0, _023309D8 ; =ov02_02359480
+	ldr r1, _023309DC ; =apci_bssid_buf__023594A8
+	ldr r0, _023309D8 ; =apci_WCMBuffer
 	str r1, [r0, #0x10]
 	b _02330940
 _02330930:
-	ldr r0, _023309DC ; =ov02_023594A8
+	ldr r0, _023309DC ; =apci_bssid_buf__023594A8
 	mov r1, #0xff
 	mov r2, #6
 	bl MI_CpuFill8
 	ldr r1, _023309E0 ; =WCM_Bssid_Any
-	ldr r0, _023309D8 ; =ov02_02359480
+	ldr r0, _023309D8 ; =apci_WCMBuffer
 	str r1, [r0, #0x10]
 _02330940:
 	cmp r4, #0
@@ -5810,7 +5810,7 @@ _02330940:
 	mov r0, #0
 	cmp r6, #0
 	ble _02330962
-	ldr r2, _023309E4 ; =ov02_023594B0
+	ldr r2, _023309E4 ; =apci_essid_buf__023594B0
 _02330954:
 	ldrb r1, [r4]
 	add r0, r0, #1
@@ -5822,7 +5822,7 @@ _02330954:
 _02330962:
 	cmp r0, #0x20
 	bge _02330976
-	ldr r1, _023309E4 ; =ov02_023594B0
+	ldr r1, _023309E4 ; =apci_essid_buf__023594B0
 	add r2, r1, r0
 	mov r1, #0
 _0233096C:
@@ -5832,20 +5832,20 @@ _0233096C:
 	cmp r0, #0x20
 	blt _0233096C
 _02330976:
-	ldr r1, _023309E4 ; =ov02_023594B0
-	ldr r0, _023309D8 ; =ov02_02359480
+	ldr r1, _023309E4 ; =apci_essid_buf__023594B0
+	ldr r0, _023309D8 ; =apci_WCMBuffer
 	str r1, [r0, #0x14]
 	b _0233098E
 _0233097E:
-	ldr r0, _023309E4 ; =ov02_023594B0
+	ldr r0, _023309E4 ; =apci_essid_buf__023594B0
 	mov r1, #0xff
 	mov r2, #0x20
 	bl MI_CpuFill8
 	ldr r1, _023309E8 ; =WCM_Essid_Any
-	ldr r0, _023309D8 ; =ov02_02359480
+	ldr r0, _023309D8 ; =apci_WCMBuffer
 	str r1, [r0, #0x14]
 _0233098E:
-	ldr r2, _023309D8 ; =ov02_02359480
+	ldr r2, _023309D8 ; =apci_WCMBuffer
 	ldr r0, [r2, #0x18]
 	cmp r0, #3
 	bne _023309B4
@@ -5855,7 +5855,7 @@ _0233098E:
 	blx WCM_SearchAsync
 	cmp r0, #3
 	bne _023309CC
-	ldr r0, _023309D8 ; =ov02_02359480
+	ldr r0, _023309D8 ; =apci_WCMBuffer
 	mov r1, #6
 	str r1, [r0, #0x18]
 	add r0, r7, #0
@@ -5866,7 +5866,7 @@ _023309B4:
 	bl Apci_MoveIdleState__0233107C
 	cmp r0, #1
 	bne _023309CC
-	ldr r0, _023309D8 ; =ov02_02359480
+	ldr r0, _023309D8 ; =apci_WCMBuffer
 	mov r1, #6
 	str r1, [r0, #0x18]
 	add r0, r7, #0
@@ -5879,10 +5879,10 @@ _023309CC:
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
-_023309D8: .word ov02_02359480
-_023309DC: .word ov02_023594A8
+_023309D8: .word apci_WCMBuffer
+_023309DC: .word apci_bssid_buf__023594A8
 _023309E0: .word WCM_Bssid_Any
-_023309E4: .word ov02_023594B0
+_023309E4: .word apci_essid_buf__023594B0
 _023309E8: .word WCM_Essid_Any
 	thumb_func_end Apc_SearchStart__02331128
 
@@ -5891,7 +5891,7 @@ APC_SearchEnd: ; 0x023309EC
 	push {r4, lr}
 	bl OS_DisableInterrupts
 	add r4, r0, #0
-	ldr r0, _02330A24 ; =ov02_02359480
+	ldr r0, _02330A24 ; =apci_WCMBuffer
 	ldr r0, [r0, #0x18]
 	cmp r0, #5
 	bne _02330A1A
@@ -5901,7 +5901,7 @@ APC_SearchEnd: ; 0x023309EC
 	blx WCM_SearchAsync
 	cmp r0, #3
 	bne _02330A1A
-	ldr r0, _02330A24 ; =ov02_02359480
+	ldr r0, _02330A24 ; =apci_WCMBuffer
 	mov r1, #4
 	str r1, [r0, #0x18]
 	add r0, r4, #0
@@ -5914,7 +5914,7 @@ _02330A1A:
 	mov r0, #0
 	pop {r4, pc}
 	.align 2, 0
-_02330A24: .word ov02_02359480
+_02330A24: .word apci_WCMBuffer
 	thumb_func_end APC_SearchEnd
 
 	thumb_func_start Apc_Disconnect
@@ -5922,14 +5922,14 @@ Apc_Disconnect: ; 0x02330A28
 	push {r4, lr}
 	bl OS_DisableInterrupts
 	add r4, r0, #0
-	ldr r0, _02330A5C ; =ov02_02359480
+	ldr r0, _02330A5C ; =apci_WCMBuffer
 	ldr r0, [r0, #0x18]
 	cmp r0, #7
 	bne _02330A50
 	blx WCM_DisconnectAsync
 	cmp r0, #3
 	bne _02330A50
-	ldr r0, _02330A5C ; =ov02_02359480
+	ldr r0, _02330A5C ; =apci_WCMBuffer
 	mov r1, #4
 	str r1, [r0, #0x18]
 	add r0, r4, #0
@@ -5942,7 +5942,7 @@ _02330A50:
 	mov r0, #0
 	pop {r4, pc}
 	nop
-_02330A5C: .word ov02_02359480
+_02330A5C: .word apci_WCMBuffer
 	thumb_func_end Apc_Disconnect
 
 	thumb_func_start Apc_End__0233128C
@@ -5950,7 +5950,7 @@ Apc_End__0233128C: ; 0x02330A60
 	push {r4, lr}
 	bl OS_DisableInterrupts
 	add r4, r0, #0
-	ldr r0, _02330AB4 ; =ov02_02359480
+	ldr r0, _02330AB4 ; =apci_WCMBuffer
 	ldr r0, [r0, #0x18]
 	cmp r0, #3
 	bne _02330A92
@@ -5962,7 +5962,7 @@ Apc_End__0233128C: ; 0x02330A60
 	mov r0, #0
 	pop {r4, pc}
 _02330A82:
-	ldr r0, _02330AB4 ; =ov02_02359480
+	ldr r0, _02330AB4 ; =apci_WCMBuffer
 	mov r1, #2
 	str r1, [r0, #0x18]
 	add r0, r4, #0
@@ -5973,7 +5973,7 @@ _02330A92:
 	bl Apci_MoveIdleState__0233107C
 	cmp r0, #1
 	bne _02330AAA
-	ldr r0, _02330AB4 ; =ov02_02359480
+	ldr r0, _02330AB4 ; =apci_WCMBuffer
 	mov r1, #2
 	str r1, [r0, #0x18]
 	add r0, r4, #0
@@ -5986,7 +5986,7 @@ _02330AAA:
 	mov r0, #0
 	pop {r4, pc}
 	.align 2, 0
-_02330AB4: .word ov02_02359480
+_02330AB4: .word apci_WCMBuffer
 	thumb_func_end Apc_End__0233128C
 
 	thumb_func_start Apc_Connect__023312E4
@@ -5996,7 +5996,7 @@ Apc_Connect__023312E4: ; 0x02330AB8
 	add r5, r1, #0
 	add r6, r2, #0
 	bl OS_DisableInterrupts
-	ldr r1, _02330B38 ; =ov02_02359480
+	ldr r1, _02330B38 ; =apci_WCMBuffer
 	add r4, r0, #0
 	str r6, [r1, #0xc]
 	cmp r5, #0
@@ -6012,7 +6012,7 @@ _02330ADA:
 	mov r2, #0x50
 	bl MI_CpuFill8
 _02330AE4:
-	ldr r1, _02330B38 ; =ov02_02359480
+	ldr r1, _02330B38 ; =apci_WCMBuffer
 	add r0, r7, #0
 	ldr r1, [r1, #0x20]
 	mov r2, #0xc0
@@ -6020,7 +6020,7 @@ _02330AE4:
 	bl Apci_MoveIdleState__0233107C
 	cmp r0, #1
 	bne _02330B08
-	ldr r0, _02330B38 ; =ov02_02359480
+	ldr r0, _02330B38 ; =apci_WCMBuffer
 	mov r1, #8
 	str r1, [r0, #0x18]
 	add r0, r4, #0
@@ -6028,7 +6028,7 @@ _02330AE4:
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _02330B08:
-	ldr r2, _02330B38 ; =ov02_02359480
+	ldr r2, _02330B38 ; =apci_WCMBuffer
 	ldr r0, [r2, #0x18]
 	cmp r0, #3
 	bne _02330B2E
@@ -6038,7 +6038,7 @@ _02330B08:
 	blx WCM_ConnectAsync
 	cmp r0, #3
 	bne _02330B2E
-	ldr r0, _02330B38 ; =ov02_02359480
+	ldr r0, _02330B38 ; =apci_WCMBuffer
 	mov r1, #8
 	str r1, [r0, #0x18]
 	add r0, r4, #0
@@ -6051,7 +6051,7 @@ _02330B2E:
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_02330B38: .word ov02_02359480
+_02330B38: .word apci_WCMBuffer
 	thumb_func_end Apc_Connect__023312E4
 
 	thumb_func_start Apc_Init__02331368
@@ -6063,7 +6063,7 @@ Apc_Init__02331368: ; 0x02330B3C
 	bl OS_DisableInterrupts
 	add r4, r0, #0
 	add r0, r5, #0
-	ldr r2, _02330BE8 ; =ov02_02359480
+	ldr r2, _02330BE8 ; =apci_WCMBuffer
 	add r0, #0x53
 	mov r1, #3
 	bic r0, r1
@@ -6108,11 +6108,11 @@ Apc_Init__02331368: ; 0x02330B3C
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 _02330BA8:
-	ldr r0, _02330BE8 ; =ov02_02359480
+	ldr r0, _02330BE8 ; =apci_WCMBuffer
 	mov r1, #1
 	str r1, [r0, #0x18]
 _02330BAE:
-	ldr r0, _02330BE8 ; =ov02_02359480
+	ldr r0, _02330BE8 ; =apci_WCMBuffer
 	ldr r1, [r0, #0x18]
 	cmp r1, #1
 	bne _02330BDC
@@ -6126,7 +6126,7 @@ _02330BAE:
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 _02330BCC:
-	ldr r0, _02330BE8 ; =ov02_02359480
+	ldr r0, _02330BE8 ; =apci_WCMBuffer
 	mov r1, #4
 	str r1, [r0, #0x18]
 	add r0, r4, #0
@@ -6139,7 +6139,7 @@ _02330BDC:
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
-_02330BE8: .word ov02_02359480
+_02330BE8: .word apci_WCMBuffer
 _02330BEC: .word 0x0000231F
 _02330BF0: .word Apci_Notify__02330DC4
 	thumb_func_end Apc_Init__02331368
@@ -6179,13 +6179,13 @@ _02330C26:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0
 	bne _02330C98
-	ldr r2, _02330EF8 ; =ov02_023594D0
+	ldr r2, _02330EF8 ; =btAutoResult
 	ldr r0, [r2, #0x2c]
 	cmp r0, #4
 	bne _02330C48
 	mov r0, #3
 	str r0, [r2, #0x2c]
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _02330CDC
@@ -6201,10 +6201,10 @@ _02330C48:
 	blx WCM_SearchAsync
 	cmp r0, #3
 	beq _02330CDC
-	ldr r0, _02330EF8 ; =ov02_023594D0
+	ldr r0, _02330EF8 ; =btAutoResult
 	mov r1, #3
 	str r1, [r0, #0x2c]
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _02330CDC
@@ -6221,10 +6221,10 @@ _02330C70:
 	blx WCM_ConnectAsync
 	cmp r0, #3
 	beq _02330CDC
-	ldr r0, _02330EF8 ; =ov02_023594D0
+	ldr r0, _02330EF8 ; =btAutoResult
 	mov r1, #3
 	str r1, [r0, #0x2c]
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _02330CDC
@@ -6233,10 +6233,10 @@ _02330C70:
 	blx r2
 	pop {r3, pc}
 _02330C98:
-	ldr r0, _02330EF8 ; =ov02_023594D0
+	ldr r0, _02330EF8 ; =btAutoResult
 	mov r3, #1
 	str r3, [r0, #0x2c]
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r3, [r0]
 	cmp r3, #0
 	beq _02330CDC
@@ -6248,13 +6248,13 @@ _02330CAC:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0
 	bne _02330CCE
-	ldr r0, _02330EF8 ; =ov02_023594D0
+	ldr r0, _02330EF8 ; =btAutoResult
 	ldr r2, [r0, #0x2c]
 	cmp r2, #6
 	bne _02330CDC
 	mov r2, #5
 	str r2, [r0, #0x2c]
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _02330CDC
@@ -6262,10 +6262,10 @@ _02330CAC:
 	blx r2
 	pop {r3, pc}
 _02330CCE:
-	ldr r0, _02330EF8 ; =ov02_023594D0
+	ldr r0, _02330EF8 ; =btAutoResult
 	mov r2, #3
 	str r2, [r0, #0x2c]
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r2, [r0]
 	cmp r2, #0
 	bne _02330CDE
@@ -6280,13 +6280,13 @@ _02330CE4:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0
 	bne _02330D06
-	ldr r0, _02330EF8 ; =ov02_023594D0
+	ldr r0, _02330EF8 ; =btAutoResult
 	ldr r2, [r0, #0x2c]
 	cmp r2, #8
 	bne _02330DDE
 	mov r2, #7
 	str r2, [r0, #0x2c]
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _02330DDE
@@ -6294,10 +6294,10 @@ _02330CE4:
 	blx r2
 	pop {r3, pc}
 _02330D06:
-	ldr r0, _02330EF8 ; =ov02_023594D0
+	ldr r0, _02330EF8 ; =btAutoResult
 	mov r2, #3
 	str r2, [r0, #0x2c]
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _02330DDE
@@ -6309,13 +6309,13 @@ _02330D1A:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0
 	bne _02330DAE
-	ldr r2, _02330EF8 ; =ov02_023594D0
+	ldr r2, _02330EF8 ; =btAutoResult
 	ldr r0, [r2, #0x2c]
 	cmp r0, #4
 	bne _02330D3C
 	mov r0, #3
 	str r0, [r2, #0x2c]
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _02330DDE
@@ -6331,10 +6331,10 @@ _02330D3C:
 	blx WCM_SearchAsync
 	cmp r0, #3
 	beq _02330DDE
-	ldr r0, _02330EF8 ; =ov02_023594D0
+	ldr r0, _02330EF8 ; =btAutoResult
 	mov r1, #3
 	str r1, [r0, #0x2c]
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _02330DDE
@@ -6348,10 +6348,10 @@ _02330D64:
 	blx WCM_CleanupAsync
 	cmp r0, #3
 	beq _02330DDE
-	ldr r0, _02330EF8 ; =ov02_023594D0
+	ldr r0, _02330EF8 ; =btAutoResult
 	mov r1, #3
 	str r1, [r0, #0x2c]
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _02330DDE
@@ -6368,10 +6368,10 @@ _02330D86:
 	blx WCM_ConnectAsync
 	cmp r0, #3
 	beq _02330DDE
-	ldr r0, _02330EF8 ; =ov02_023594D0
+	ldr r0, _02330EF8 ; =btAutoResult
 	mov r1, #3
 	str r1, [r0, #0x2c]
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _02330DDE
@@ -6380,10 +6380,10 @@ _02330D86:
 	blx r2
 	pop {r3, pc}
 _02330DAE:
-	ldr r0, _02330EF8 ; =ov02_023594D0
+	ldr r0, _02330EF8 ; =btAutoResult
 	mov r2, #3
 	str r2, [r0, #0x2c]
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _02330DDE
@@ -6395,13 +6395,13 @@ _02330DC2:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0
 	bne _02330E62
-	ldr r2, _02330EF8 ; =ov02_023594D0
+	ldr r2, _02330EF8 ; =btAutoResult
 	ldr r0, [r2, #0x2c]
 	cmp r0, #4
 	bne _02330DE6
 	mov r0, #3
 	str r0, [r2, #0x2c]
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r2, [r0]
 	cmp r2, #0
 	bne _02330DE0
@@ -6420,10 +6420,10 @@ _02330DE6:
 	blx WCM_SearchAsync
 	cmp r0, #3
 	beq _02330EF6
-	ldr r0, _02330EF8 ; =ov02_023594D0
+	ldr r0, _02330EF8 ; =btAutoResult
 	mov r1, #3
 	str r1, [r0, #0x2c]
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _02330EF6
@@ -6437,10 +6437,10 @@ _02330E0E:
 	blx WCM_CleanupAsync
 	cmp r0, #3
 	beq _02330EF6
-	ldr r0, _02330EF8 ; =ov02_023594D0
+	ldr r0, _02330EF8 ; =btAutoResult
 	mov r1, #3
 	str r1, [r0, #0x2c]
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _02330EF6
@@ -6457,10 +6457,10 @@ _02330E30:
 	blx WCM_ConnectAsync
 	cmp r0, #3
 	beq _02330EF6
-	ldr r0, _02330EF8 ; =ov02_023594D0
+	ldr r0, _02330EF8 ; =btAutoResult
 	mov r1, #3
 	str r1, [r0, #0x2c]
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _02330EF6
@@ -6475,10 +6475,10 @@ _02330E58:
 	str r0, [r2, #0x2c]
 	pop {r3, pc}
 _02330E62:
-	ldr r0, _02330EF8 ; =ov02_023594D0
+	ldr r0, _02330EF8 ; =btAutoResult
 	mov r2, #3
 	str r2, [r0, #0x2c]
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _02330EF6
@@ -6490,15 +6490,15 @@ _02330E76:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0
 	bne _02330E9E
-	ldr r0, _02330EF8 ; =ov02_023594D0
+	ldr r0, _02330EF8 ; =btAutoResult
 	ldr r0, [r0, #0x2c]
 	cmp r0, #2
 	bne _02330EF6
 	blx WCM_Finish
-	ldr r0, _02330EF8 ; =ov02_023594D0
+	ldr r0, _02330EF8 ; =btAutoResult
 	mov r1, #0
 	str r1, [r0, #0x2c]
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _02330EF6
@@ -6506,10 +6506,10 @@ _02330E76:
 	blx r2
 	pop {r3, pc}
 _02330E9E:
-	ldr r0, _02330EF8 ; =ov02_023594D0
+	ldr r0, _02330EF8 ; =btAutoResult
 	mov r3, #3
 	str r3, [r0, #0x2c]
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r3, [r0]
 	cmp r3, #0
 	beq _02330EF6
@@ -6517,11 +6517,11 @@ _02330E9E:
 	blx r3
 	pop {r3, pc}
 _02330EB2:
-	ldr r0, _02330EF8 ; =ov02_023594D0
+	ldr r0, _02330EF8 ; =btAutoResult
 	ldr r0, [r0, #0x2c]
 	cmp r0, #5
 	bne _02330EF6
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _02330EF6
@@ -6529,7 +6529,7 @@ _02330EB2:
 	blx r2
 	pop {r3, pc}
 _02330EC8:
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _02330EF6
@@ -6537,9 +6537,9 @@ _02330EC8:
 	blx r2
 	pop {r3, pc}
 _02330ED6:
-	ldr r0, _02330EF8 ; =ov02_023594D0
+	ldr r0, _02330EF8 ; =btAutoResult
 	str r1, [r0, #0x2c]
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _02330EF6
@@ -6547,7 +6547,7 @@ _02330ED6:
 	blx r2
 	pop {r3, pc}
 _02330EE8:
-	ldr r0, _02330EFC ; =ov02_02359550
+	ldr r0, _02330EFC ; =apci_user_callback__02359550
 	ldr r2, [r0]
 	cmp r2, #0
 	beq _02330EF6
@@ -6557,14 +6557,14 @@ _02330EE8:
 _02330EF6:
 	pop {r3, pc}
 	.align 2, 0
-_02330EF8: .word ov02_023594D0
-_02330EFC: .word ov02_02359550
+_02330EF8: .word btAutoResult
+_02330EFC: .word apci_user_callback__02359550
 	thumb_func_end Apci_Notify__02331420
 
 	thumb_func_start Apci_MoveIdleState__0233172C
 Apci_MoveIdleState__0233172C: ; 0x02330F00
 	push {r3, lr}
-	ldr r1, _02330F60 ; =ov02_023594D0
+	ldr r1, _02330F60 ; =btAutoResult
 	ldr r0, [r1, #0x2c]
 	cmp r0, #8
 	bhi _02330F56
@@ -6614,7 +6614,7 @@ _02330F5A:
 	mov r0, #1
 	pop {r3, pc}
 	nop
-_02330F60: .word ov02_023594D0
+_02330F60: .word btAutoResult
 _02330F64: .word Apci_Notify__02331420
 	thumb_func_end Apci_MoveIdleState__0233172C
 
@@ -6662,11 +6662,11 @@ Apc_SearchStart__023317D8: ; 0x02330FAC
 	add r6, r2, #0
 	bl OS_DisableInterrupts
 	add r7, r0, #0
-	ldr r1, _02331080 ; =ov02_023594D0
+	ldr r1, _02331080 ; =btAutoResult
 	ldr r0, [sp]
 	cmp r5, #0
 	str r0, [r1, #0x60]
-	ldr r0, _02331084 ; =ov02_02359988
+	ldr r0, _02331084 ; =apci_bssid_buf__02359988
 	str r0, [r1, #0x44]
 	beq _02330FDC
 	mov r2, #0
@@ -6684,11 +6684,11 @@ _02330FDC:
 	mov r2, #6
 	bl MI_CpuFill8
 	ldr r1, _02331088 ; =WCM_Bssid_Any
-	ldr r0, _02331080 ; =ov02_023594D0
+	ldr r0, _02331080 ; =btAutoResult
 	str r1, [r0, #0x44]
 _02330FEA:
-	ldr r2, _0233108C ; =ov02_023599C0
-	ldr r0, _02331080 ; =ov02_023594D0
+	ldr r2, _0233108C ; =apci_essid_buf__023599C0
+	ldr r0, _02331080 ; =btAutoResult
 	cmp r4, #0
 	str r2, [r0, #0x48]
 	beq _02331026
@@ -6710,7 +6710,7 @@ _02331002:
 _02331010:
 	cmp r0, #0x20
 	bge _02331036
-	ldr r1, _0233108C ; =ov02_023599C0
+	ldr r1, _0233108C ; =apci_essid_buf__023599C0
 	add r2, r1, r0
 	mov r1, #0
 _0233101A:
@@ -6721,25 +6721,25 @@ _0233101A:
 	blt _0233101A
 	b _02331036
 _02331026:
-	ldr r0, _0233108C ; =ov02_023599C0
+	ldr r0, _0233108C ; =apci_essid_buf__023599C0
 	mov r1, #0xff
 	mov r2, #0x20
 	bl MI_CpuFill8
 	ldr r1, _02331090 ; =WCM_Essid_Any
-	ldr r0, _02331080 ; =ov02_023594D0
+	ldr r0, _02331080 ; =btAutoResult
 	str r1, [r0, #0x48]
 _02331036:
-	ldr r2, _02331080 ; =ov02_023594D0
+	ldr r2, _02331080 ; =btAutoResult
 	ldr r0, [r2, #0x2c]
 	cmp r0, #3
 	bne _0233105C
 	ldr r1, [r2, #0x48]
-	ldr r0, _02331084 ; =ov02_02359988
+	ldr r0, _02331084 ; =apci_bssid_buf__02359988
 	ldr r2, [r2, #0x60]
 	blx WCM_SearchAsync
 	cmp r0, #3
 	bne _02331074
-	ldr r0, _02331080 ; =ov02_023594D0
+	ldr r0, _02331080 ; =btAutoResult
 	mov r1, #6
 	str r1, [r0, #0x2c]
 	add r0, r7, #0
@@ -6750,7 +6750,7 @@ _0233105C:
 	bl Apci_MoveIdleState__0233172C
 	cmp r0, #1
 	bne _02331074
-	ldr r0, _02331080 ; =ov02_023594D0
+	ldr r0, _02331080 ; =btAutoResult
 	mov r1, #6
 	str r1, [r0, #0x2c]
 	add r0, r7, #0
@@ -6763,10 +6763,10 @@ _02331074:
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
-_02331080: .word ov02_023594D0
-_02331084: .word ov02_02359988
+_02331080: .word btAutoResult
+_02331084: .word apci_bssid_buf__02359988
 _02331088: .word WCM_Bssid_Any
-_0233108C: .word ov02_023599C0
+_0233108C: .word apci_essid_buf__023599C0
 _02331090: .word WCM_Essid_Any
 	thumb_func_end Apc_SearchStart__023317D8
 
@@ -6775,14 +6775,14 @@ Apc_Disconnect__023318C0: ; 0x02331094
 	push {r4, lr}
 	bl OS_DisableInterrupts
 	add r4, r0, #0
-	ldr r0, _023310C8 ; =ov02_023594D0
+	ldr r0, _023310C8 ; =btAutoResult
 	ldr r0, [r0, #0x2c]
 	cmp r0, #7
 	bne _023310BC
 	blx WCM_DisconnectAsync
 	cmp r0, #3
 	bne _023310BC
-	ldr r0, _023310C8 ; =ov02_023594D0
+	ldr r0, _023310C8 ; =btAutoResult
 	mov r1, #4
 	str r1, [r0, #0x2c]
 	add r0, r4, #0
@@ -6795,7 +6795,7 @@ _023310BC:
 	mov r0, #0
 	pop {r4, pc}
 	nop
-_023310C8: .word ov02_023594D0
+_023310C8: .word btAutoResult
 	thumb_func_end Apc_Disconnect__023318C0
 
 	thumb_func_start Apc_End__023318F8
@@ -6803,7 +6803,7 @@ Apc_End__023318F8: ; 0x023310CC
 	push {r4, lr}
 	bl OS_DisableInterrupts
 	add r4, r0, #0
-	ldr r0, _02331120 ; =ov02_023594D0
+	ldr r0, _02331120 ; =btAutoResult
 	ldr r0, [r0, #0x2c]
 	cmp r0, #3
 	bne _023310FE
@@ -6815,7 +6815,7 @@ Apc_End__023318F8: ; 0x023310CC
 	mov r0, #0
 	pop {r4, pc}
 _023310EE:
-	ldr r0, _02331120 ; =ov02_023594D0
+	ldr r0, _02331120 ; =btAutoResult
 	mov r1, #2
 	str r1, [r0, #0x2c]
 	add r0, r4, #0
@@ -6826,7 +6826,7 @@ _023310FE:
 	bl Apci_MoveIdleState__0233172C
 	cmp r0, #1
 	bne _02331116
-	ldr r0, _02331120 ; =ov02_023594D0
+	ldr r0, _02331120 ; =btAutoResult
 	mov r1, #2
 	str r1, [r0, #0x2c]
 	add r0, r4, #0
@@ -6839,7 +6839,7 @@ _02331116:
 	mov r0, #0
 	pop {r4, pc}
 	.align 2, 0
-_02331120: .word ov02_023594D0
+_02331120: .word btAutoResult
 	thumb_func_end Apc_End__023318F8
 
 	thumb_func_start Apc_Connect__02331950
@@ -6849,7 +6849,7 @@ Apc_Connect__02331950: ; 0x02331124
 	add r5, r1, #0
 	add r6, r2, #0
 	bl OS_DisableInterrupts
-	ldr r1, _023311A4 ; =ov02_023594D0
+	ldr r1, _023311A4 ; =btAutoResult
 	add r4, r0, #0
 	str r6, [r1, #0x58]
 	cmp r5, #0
@@ -6865,7 +6865,7 @@ _02331146:
 	mov r2, #0x60
 	bl MI_CpuFill8
 _02331150:
-	ldr r1, _023311A4 ; =ov02_023594D0
+	ldr r1, _023311A4 ; =btAutoResult
 	add r0, r7, #0
 	ldr r1, [r1, #0x4c]
 	mov r2, #0xc0
@@ -6873,7 +6873,7 @@ _02331150:
 	bl Apci_MoveIdleState__0233172C
 	cmp r0, #1
 	bne _02331174
-	ldr r0, _023311A4 ; =ov02_023594D0
+	ldr r0, _023311A4 ; =btAutoResult
 	mov r1, #8
 	str r1, [r0, #0x2c]
 	add r0, r4, #0
@@ -6881,7 +6881,7 @@ _02331150:
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _02331174:
-	ldr r2, _023311A4 ; =ov02_023594D0
+	ldr r2, _023311A4 ; =btAutoResult
 	ldr r0, [r2, #0x2c]
 	cmp r0, #3
 	bne _0233119A
@@ -6891,7 +6891,7 @@ _02331174:
 	blx WCM_ConnectAsync
 	cmp r0, #3
 	bne _0233119A
-	ldr r0, _023311A4 ; =ov02_023594D0
+	ldr r0, _023311A4 ; =btAutoResult
 	mov r1, #8
 	str r1, [r0, #0x2c]
 	add r0, r4, #0
@@ -6904,7 +6904,7 @@ _0233119A:
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_023311A4: .word ov02_023594D0
+_023311A4: .word btAutoResult
 	thumb_func_end Apc_Connect__02331950
 
 	thumb_func_start Apc_Init__023319D4
@@ -6916,7 +6916,7 @@ Apc_Init__023319D4: ; 0x023311A8
 	bl OS_DisableInterrupts
 	add r4, r0, #0
 	add r0, r5, #0
-	ldr r2, _02331254 ; =ov02_023594D0
+	ldr r2, _02331254 ; =btAutoResult
 	add r0, #0x63
 	mov r1, #3
 	bic r0, r1
@@ -6946,7 +6946,7 @@ Apc_Init__023319D4: ; 0x023311A8
 	ldr r0, [r2, #8]
 	mov r1, #3
 	str r1, [r0]
-	ldr r0, _0233125C ; =ov02_02359550
+	ldr r0, _0233125C ; =apci_user_callback__02359550
 	str r7, [r0]
 	ldr r0, [r2, #0x2c]
 	cmp r0, #0
@@ -6962,11 +6962,11 @@ Apc_Init__023319D4: ; 0x023311A8
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 _02331216:
-	ldr r0, _02331254 ; =ov02_023594D0
+	ldr r0, _02331254 ; =btAutoResult
 	mov r1, #1
 	str r1, [r0, #0x2c]
 _0233121C:
-	ldr r0, _02331254 ; =ov02_023594D0
+	ldr r0, _02331254 ; =btAutoResult
 	ldr r1, [r0, #0x2c]
 	cmp r1, #1
 	bne _0233124A
@@ -6980,7 +6980,7 @@ _0233121C:
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 _0233123A:
-	ldr r0, _02331254 ; =ov02_023594D0
+	ldr r0, _02331254 ; =btAutoResult
 	mov r1, #4
 	str r1, [r0, #0x2c]
 	add r0, r4, #0
@@ -6993,19 +6993,19 @@ _0233124A:
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_02331254: .word ov02_023594D0
+_02331254: .word btAutoResult
 _02331258: .word 0x0000231F
-_0233125C: .word ov02_02359550
+_0233125C: .word apci_user_callback__02359550
 _02331260: .word Apci_Notify__02331420
 	thumb_func_end Apc_Init__023319D4
 
 	thumb_func_start APC_GetState
 APC_GetState: ; 0x02331264
-	ldr r0, _0233126C ; =ov02_023594D0
+	ldr r0, _0233126C ; =btAutoResult
 	ldr r0, [r0, #0x2c]
 	bx lr
 	nop
-_0233126C: .word ov02_023594D0
+_0233126C: .word btAutoResult
 	thumb_func_end APC_GetState
 
 	thumb_func_start soAlloc
@@ -7014,14 +7014,14 @@ soAlloc: ; 0x02331270
 	add r4, r1, #0
 	cmp r4, #0
 	ble _02331292
-	ldr r0, _02331298 ; =ov02_02359564
+	ldr r0, _02331298 ; =AllocLock
 	bl OS_LockMutex
-	ldr r1, _0233129C ; =ov02_023594D0
+	ldr r1, _0233129C ; =btAutoResult
 	add r0, r4, #0
 	ldr r1, [r1, #4]
 	blx r1
 	add r4, r0, #0
-	ldr r0, _02331298 ; =ov02_02359564
+	ldr r0, _02331298 ; =AllocLock
 	bl OS_UnlockMutex
 	add r0, r4, #0
 	pop {r4, pc}
@@ -7029,8 +7029,8 @@ _02331292:
 	mov r0, #0
 	pop {r4, pc}
 	nop
-_02331298: .word ov02_02359564
-_0233129C: .word ov02_023594D0
+_02331298: .word AllocLock
+_0233129C: .word btAutoResult
 	thumb_func_end soAlloc
 
 	thumb_func_start soFree
@@ -7040,30 +7040,30 @@ soFree: ; 0x023312A0
 	beq _023312BE
 	cmp r2, #0
 	ble _023312BE
-	ldr r0, _023312C0 ; =ov02_02359564
+	ldr r0, _023312C0 ; =AllocLock
 	bl OS_LockMutex
-	ldr r1, _023312C4 ; =ov02_023594D0
+	ldr r1, _023312C4 ; =btAutoResult
 	add r0, r4, #0
 	ldr r1, [r1, #0xc]
 	blx r1
-	ldr r0, _023312C0 ; =ov02_02359564
+	ldr r0, _023312C0 ; =AllocLock
 	bl OS_UnlockMutex
 _023312BE:
 	pop {r4, pc}
 	.align 2, 0
-_023312C0: .word ov02_02359564
-_023312C4: .word ov02_023594D0
+_023312C0: .word AllocLock
+_023312C4: .word btAutoResult
 	thumb_func_end soFree
 
 	thumb_func_start AtermApc_InitEventBuf
 AtermApc_InitEventBuf: ; 0x023312C8
 	push {r3, lr}
 	bl OS_DisableInterrupts
-	ldr r1, _023312E8 ; =ov02_023594D0
+	ldr r1, _023312E8 ; =btAutoResult
 	mov r2, #0
 	str r2, [r1, #0x68]
 	str r2, [r1, #0x6c]
-	ldr r3, _023312EC ; =ov02_02359554
+	ldr r3, _023312EC ; =event_buf
 	add r1, r2, #0
 _023312DA:
 	add r2, r2, #1
@@ -7073,15 +7073,15 @@ _023312DA:
 	bl OS_RestoreInterrupts
 	pop {r3, pc}
 	.align 2, 0
-_023312E8: .word ov02_023594D0
-_023312EC: .word ov02_02359554
+_023312E8: .word btAutoResult
+_023312EC: .word event_buf
 	thumb_func_end AtermApc_InitEventBuf
 
 	thumb_func_start AtermApc_GetEvent
 AtermApc_GetEvent: ; 0x023312F0
 	push {r3, r4, r5, lr}
 	bl OS_DisableInterrupts
-	ldr r1, _02331320 ; =ov02_023594D0
+	ldr r1, _02331320 ; =btAutoResult
 	ldr r5, [r1, #0x6c]
 	ldr r2, [r1, #0x68]
 	cmp r2, r5
@@ -7089,7 +7089,7 @@ AtermApc_GetEvent: ; 0x023312F0
 	mov r4, #0
 	b _02331316
 _02331304:
-	ldr r2, _02331324 ; =ov02_02359554
+	ldr r2, _02331324 ; =event_buf
 	lsl r3, r5, #2
 	ldr r4, [r2, r3]
 	add r2, r5, #1
@@ -7103,14 +7103,14 @@ _02331316:
 	add r0, r4, #0
 	pop {r3, r4, r5, pc}
 	nop
-_02331320: .word ov02_023594D0
-_02331324: .word ov02_02359554
+_02331320: .word btAutoResult
+_02331324: .word event_buf
 	thumb_func_end AtermApc_GetEvent
 
 	thumb_func_start AtermApc_callback
 AtermApc_callback: ; 0x02331328
 	push {r3, r4}
-	ldr r1, _02331350 ; =ov02_023594D0
+	ldr r1, _02331350 ; =btAutoResult
 	ldr r3, [r1, #0x68]
 	ldr r2, [r1, #0x6c]
 	add r4, r3, #1
@@ -7119,7 +7119,7 @@ AtermApc_callback: ; 0x02331328
 	add r2, r2, #3
 	cmp r3, r2
 	beq _0233134C
-	ldr r2, _02331354 ; =ov02_02359554
+	ldr r2, _02331354 ; =event_buf
 	lsl r3, r3, #2
 	str r0, [r2, r3]
 	str r4, [r1, #0x68]
@@ -7131,8 +7131,8 @@ _0233134C:
 	pop {r3, r4}
 	bx lr
 	.align 2, 0
-_02331350: .word ov02_023594D0
-_02331354: .word ov02_02359554
+_02331350: .word btAutoResult
+_02331354: .word event_buf
 	thumb_func_end AtermApc_callback
 
 	thumb_func_start AlarmCallback__02331B84
@@ -7148,7 +7148,7 @@ _02331360: .word AtermApc_callback
 InitAtermApcNetwork: ; 0x02331364
 	push {r3, r4, r5, r6, r7, lr}
 	add r6, r0, #0
-	ldr r0, _023313F8 ; =ov02_023594D0
+	ldr r0, _023313F8 ; =btAutoResult
 	mov r4, #1
 	str r6, [r0, #0x70]
 	bl AtermApc_InitEventBuf
@@ -7160,10 +7160,10 @@ InitAtermApcNetwork: ; 0x02331364
 	mov r0, #0xc0
 	mul r0, r6
 	add r0, r1, r0
-	ldr r1, _023313F8 ; =ov02_023594D0
+	ldr r1, _023313F8 ; =btAutoResult
 	ldr r1, [r1, #4]
 	blx r1
-	ldr r6, _023313F8 ; =ov02_023594D0
+	ldr r6, _023313F8 ; =btAutoResult
 	cmp r0, #0
 	str r0, [r6, #0x54]
 	bne _02331394
@@ -7223,7 +7223,7 @@ _023313F0:
 	add r0, r5, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_023313F8: .word ov02_023594D0
+_023313F8: .word btAutoResult
 _023313FC: .word 0x000024D0
 _02331400: .word 0x00002490
 _02331404: .word AtermApc_callback
@@ -7264,27 +7264,27 @@ _02331442:
 	cmp r5, #0
 	bne _0233141A
 _02331446:
-	ldr r1, _0233145C ; =ov02_023594D0
+	ldr r1, _0233145C ; =btAutoResult
 	ldr r0, [r1, #0x54]
 	cmp r0, #0
 	beq _02331458
 	ldr r1, [r1, #0xc]
 	blx r1
-	ldr r0, _0233145C ; =ov02_023594D0
+	ldr r0, _0233145C ; =btAutoResult
 	mov r1, #0
 	str r1, [r0, #0x54]
 _02331458:
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_0233145C: .word ov02_023594D0
+_0233145C: .word btAutoResult
 	thumb_func_end FreeAtermApcNetwork
 
 	thumb_func_start ConnectAP
 ConnectAP: ; 0x02331460
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x30
-	ldr r0, _02331570 ; =ov02_023594D0
+	ldr r0, _02331570 ; =btAutoResult
 	mov r4, #1
 	ldr r3, [r0, #0x5c]
 	ldr r0, [r0, #0x18]
@@ -7328,7 +7328,7 @@ _023314AA:
 	mvn r5, r5
 	b _0233153C
 _023314BC:
-	ldr r0, _02331570 ; =ov02_023594D0
+	ldr r0, _02331570 ; =btAutoResult
 	ldr r0, [r0, #0x10]
 	cmp r0, #0
 	beq _023314CA
@@ -7369,7 +7369,7 @@ _02331502:
 	mov r5, #1
 	b _02331530
 _02331508:
-	ldr r0, _02331570 ; =ov02_023594D0
+	ldr r0, _02331570 ; =btAutoResult
 	ldr r0, [r0, #0x10]
 	cmp r0, #0
 	beq _02331518
@@ -7406,7 +7406,7 @@ _02331542:
 	bne _02331542
 	cmp r5, #0
 	ble _0233156A
-	ldr r0, _02331570 ; =ov02_023594D0
+	ldr r0, _02331570 ; =btAutoResult
 	mov r1, #1
 	str r1, [r0, #0x20]
 	ldr r0, _02331580 ; =ov02_0235301C
@@ -7417,7 +7417,7 @@ _02331542:
 	mvn r5, r5
 	b _0233156A
 _02331564:
-	ldr r0, _02331570 ; =ov02_023594D0
+	ldr r0, _02331570 ; =btAutoResult
 	mov r1, #1
 	str r1, [r0, #0x24]
 _0233156A:
@@ -7425,7 +7425,7 @@ _0233156A:
 	add sp, #0x30
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_02331570: .word ov02_023594D0
+_02331570: .word btAutoResult
 _02331574: .word 0x003FEC42
 _02331578: .word AlarmCallback__02331B84
 _0233157C: .word ov02_02353008
@@ -7435,7 +7435,7 @@ _02331580: .word ov02_0235301C
 	thumb_func_start DisconnectAP
 DisconnectAP: ; 0x02331584
 	push {r3, r4, r5, r6, r7, lr}
-	ldr r0, _023315E4 ; =ov02_023594D0
+	ldr r0, _023315E4 ; =btAutoResult
 	mov r5, #1
 	ldr r0, [r0, #0x20]
 	cmp r0, #0
@@ -7471,11 +7471,11 @@ _023315C6:
 	cmp r5, #0
 	bne _0233159E
 _023315CA:
-	ldr r0, _023315E4 ; =ov02_023594D0
+	ldr r0, _023315E4 ; =btAutoResult
 	mov r1, #0
 	str r1, [r0, #0x20]
 _023315D0:
-	ldr r0, _023315E4 ; =ov02_023594D0
+	ldr r0, _023315E4 ; =btAutoResult
 	ldr r1, [r0, #0x24]
 	cmp r1, #0
 	beq _023315E0
@@ -7485,7 +7485,7 @@ _023315D0:
 _023315E0:
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
-_023315E4: .word ov02_023594D0
+_023315E4: .word btAutoResult
 	thumb_func_end DisconnectAP
 
 	thumb_func_start CheckAccessPoint
@@ -7732,7 +7732,7 @@ ScanAP: ; 0x023317B4
 	mov r0, #0
 	str r0, [sp, #8]
 	str r0, [sp, #0x20]
-	ldr r0, _02331A2C ; =ov02_023594D0
+	ldr r0, _02331A2C ; =btAutoResult
 	mov r4, #0
 	ldr r1, [r0, #0x70]
 	mov r0, #0x30
@@ -7785,7 +7785,7 @@ _02331816:
 	add r0, sp, #0x24
 	mov r2, #0
 	bl OS_SetAlarm
-	ldr r7, _02331A2C ; =ov02_023594D0
+	ldr r7, _02331A2C ; =btAutoResult
 	mov r5, #1
 	mov r4, #0
 	add r6, sp, #0x24
@@ -7872,7 +7872,7 @@ _023318CE:
 	bl AtermApc_GetEvent
 	cmp r0, #0
 	bne _023318CE
-	ldr r1, _02331A2C ; =ov02_023594D0
+	ldr r1, _02331A2C ; =btAutoResult
 	ldr r0, [r1, #0x10]
 	cmp r0, #0
 	beq _023318E0
@@ -7952,7 +7952,7 @@ _02331930:
 _02331966:
 	ldr r0, [sp, #0xc]
 	str r4, [r0]
-	ldr r0, _02331A2C ; =ov02_023594D0
+	ldr r0, _02331A2C ; =btAutoResult
 	ldr r0, [r0, #0x38]
 	cmp r0, #1
 	beq _023319C0
@@ -7968,15 +7968,15 @@ _02331966:
 	mov r0, #0x30
 	mul r0, r2
 	add r4, r1, r0
-	ldr r0, _02331A2C ; =ov02_023594D0
+	ldr r0, _02331A2C ; =btAutoResult
 	add r1, r4, #4
 	str r2, [r0, #0x18]
-	ldr r0, _02331A40 ; =ov02_023599E0
+	ldr r0, _02331A40 ; =gAPSSID
 	bl strcpy
 	add r0, r4, #0
 	add r4, #0x28
 	ldrb r2, [r4]
-	ldr r1, _02331A44 ; =ov02_02359980
+	ldr r1, _02331A44 ; =gAPMac
 	add r0, #0x28
 	strb r2, [r1]
 	ldrb r2, [r0, #1]
@@ -7997,7 +7997,7 @@ _023319C0:
 	ldr r1, [sp, #0xc]
 	ldr r2, [sp, #0x10]
 	bl memcpy
-	ldr r0, _02331A2C ; =ov02_023594D0
+	ldr r0, _02331A2C ; =btAutoResult
 	mov r1, #2
 	str r1, [r0, #0x38]
 	bl SendNotify
@@ -8008,7 +8008,7 @@ _023319DA:
 	ldr r0, [sp, #0x1c]
 	cmp r0, #0x1e
 	bge _023319EA
-	ldr r0, _02331A2C ; =ov02_023594D0
+	ldr r0, _02331A2C ; =btAutoResult
 	ldr r0, [r0, #0x10]
 	cmp r0, #0
 	bne _023319EA
@@ -8027,7 +8027,7 @@ _023319FC:
 	mvn r4, r4
 	b _02331A12
 _02331A02:
-	ldr r0, _02331A2C ; =ov02_023594D0
+	ldr r0, _02331A2C ; =btAutoResult
 	ldr r0, [r0, #0x10]
 	cmp r0, #0
 	beq _02331A10
@@ -8051,13 +8051,13 @@ _02331A26:
 	add sp, #0x70
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
-_02331A2C: .word ov02_023594D0
+_02331A2C: .word btAutoResult
 _02331A30: .word ov02_02353008
 _02331A34: .word 0x0030BFFE
 _02331A38: .word 0x000FFB10
 _02331A3C: .word AlarmCallback__02331B84
-_02331A40: .word ov02_023599E0
-_02331A44: .word ov02_02359980
+_02331A40: .word gAPSSID
+_02331A44: .word gAPMac
 	thumb_func_end ScanAP
 
 	thumb_func_start SendFrameViaInterface
@@ -8625,7 +8625,7 @@ _02331E22:
 	add r2, sp, #4
 	add r3, r1, #0
 	bl SetElementData
-	ldr r1, _02331E9C ; =ov02_023594D0
+	ldr r1, _02331E9C ; =btAutoResult
 	ldr r1, [r1, #0x50]
 	cmp r1, #0
 	beq _02331E58
@@ -8639,12 +8639,12 @@ _02331E58:
 	add r2, #2
 	mov r3, #7
 	bl SetElementData
-	ldr r1, _02331E9C ; =ov02_023594D0
+	ldr r1, _02331E9C ; =btAutoResult
 	add r3, r0, #0
 	ldr r1, [r1, #0x50]
 	cmp r1, #0
 	beq _02331E7A
-	ldr r2, _02331EA0 ; =ov02_02359978
+	ldr r2, _02331EA0 ; =btAdapterMAC
 	mov r1, #4
 	mov r3, #6
 	bl SetElementData
@@ -8654,7 +8654,7 @@ _02331E7A:
 	str r0, [sp]
 	add r0, r4, #0
 	ldr r4, _02331E98 ; =ov02_02353008
-	ldr r2, _02331EA4 ; =ov02_02359A04
+	ldr r2, _02331EA4 ; =ElementData
 	ldr r4, [r4]
 	mov r1, #2
 	sub r3, r3, r4
@@ -8665,9 +8665,9 @@ _02331E7A:
 	.align 2, 0
 _02331E94: .word ov02_0234FC5C
 _02331E98: .word ov02_02353008
-_02331E9C: .word ov02_023594D0
-_02331EA0: .word ov02_02359978
-_02331EA4: .word ov02_02359A04
+_02331E9C: .word btAutoResult
+_02331EA0: .word btAdapterMAC
+_02331EA4: .word ElementData
 	thumb_func_end SetSearchRes
 
 	thumb_func_start GetAdapterMac
@@ -8697,7 +8697,7 @@ GetMacEncKey: ; 0x02331EB4
 	add r1, sp, #4
 	add r1, #2
 	strb r0, [r2, #3]
-	ldr r0, _02331FA4 ; =ov02_02359980
+	ldr r0, _02331FA4 ; =gAPMac
 	ldrb r2, [r0]
 	strb r2, [r1]
 	ldrb r2, [r0, #1]
@@ -8719,7 +8719,7 @@ GetMacEncKey: ; 0x02331EB4
 	bl GetAdapterMac
 	add r1, sp, #0
 	ldrb r2, [r1]
-	ldr r0, _02331FA8 ; =ov02_02359978
+	ldr r0, _02331FA8 ; =btAdapterMAC
 	strb r2, [r0]
 	ldrb r2, [r1, #1]
 	strb r2, [r0, #1]
@@ -8799,8 +8799,8 @@ _02331F98:
 	pop {r3, r4, pc}
 	nop
 _02331FA0: .word ov02_023530C8
-_02331FA4: .word ov02_02359980
-_02331FA8: .word ov02_02359978
+_02331FA4: .word gAPMac
+_02331FA8: .word btAdapterMAC
 _02331FAC: .word ov02_02353008
 	thumb_func_end GetMacEncKey
 
@@ -8861,7 +8861,7 @@ _02332006: ; jump table
 	.hword _023320C6 - _02332006 - 2 ; case 8
 	.hword _02332126 - _02332006 - 2 ; case 9
 _0233201A:
-	ldr r3, _0233216C ; =ov02_02359824
+	ldr r3, _0233216C ; =AutoProfile + 0x100
 	mov r0, #0
 	add r2, r3, #0
 	add r1, r0, #0
@@ -8888,12 +8888,12 @@ _0233203A:
 	orr r0, r2
 	lsl r0, r0, #0x10
 	lsr r1, r0, #0x10
-	ldr r0, _02332170 ; =ov02_02359850
+	ldr r0, _02332170 ; =AutoProfile + 0x12C
 	str r1, [r0]
 	b _0233214A
 _02332056:
 	ldrh r3, [r5]
-	ldr r1, _02332174 ; =ov02_02359724
+	ldr r1, _02332174 ; =AutoProfile
 	mov r0, #0
 	asr r2, r3, #8
 	lsl r2, r2, #0x18
@@ -8917,7 +8917,7 @@ _0233207E:
 	b _0233214A
 _02332080:
 	ldrh r3, [r5]
-	ldr r0, _02332174 ; =ov02_02359724
+	ldr r0, _02332174 ; =AutoProfile
 	mov r1, #0
 	asr r2, r3, #8
 	lsl r2, r2, #0x18
@@ -8950,7 +8950,7 @@ _023320AA:
 	orr r0, r2
 	lsl r0, r0, #0x10
 	lsr r1, r0, #0x10
-	ldr r0, _02332170 ; =ov02_02359850
+	ldr r0, _02332170 ; =AutoProfile + 0x12C
 	str r1, [r0, #4]
 	b _0233214A
 _023320C6:
@@ -8958,18 +8958,18 @@ _023320C6:
 	sub r2, r2, r0
 	mov r0, #0x28
 	mul r0, r2
-	ldr r1, _02332178 ; =ov02_02359888
+	ldr r1, _02332178 ; =AutoProfile + 0x164
 	mov r2, #0x20
 	add r0, r1, r0
 	mov r1, #0
 	bl memset
-	ldr r0, _02332170 ; =ov02_02359850
+	ldr r0, _02332170 ; =AutoProfile + 0x12C
 	ldr r1, _0233217C ; =0x00000206
 	ldr r0, [r0, #0x30]
 	cmp r0, #1
 	bne _02332110
 	ldr r2, [sp, #0x10]
-	ldr r0, _02332178 ; =ov02_02359888
+	ldr r0, _02332178 ; =AutoProfile + 0x164
 	sub r2, r2, r1
 	mov r1, #0x28
 	mul r1, r2
@@ -8992,7 +8992,7 @@ _023320FA:
 	b _0233214A
 _02332110:
 	ldr r2, [sp, #0x10]
-	ldr r0, _02332178 ; =ov02_02359888
+	ldr r0, _02332178 ; =AutoProfile + 0x164
 	sub r2, r2, r1
 	mov r1, #0x28
 	mul r1, r2
@@ -9002,7 +9002,7 @@ _02332110:
 	bl memcpy
 	b _0233214A
 _02332126:
-	ldr r3, _02332180 ; =ov02_02359920
+	ldr r3, _02332180 ; =AutoProfile + 0x1FC
 	mov r0, #0
 	add r2, r3, #0
 	add r1, r0, #0
@@ -9036,12 +9036,12 @@ _02332160:
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
 _02332168: .word 0x00000201
-_0233216C: .word ov02_02359824
-_02332170: .word ov02_02359850
-_02332174: .word ov02_02359724
-_02332178: .word ov02_02359888
+_0233216C: .word AutoProfile + 0x100
+_02332170: .word AutoProfile + 0x12C
+_02332174: .word AutoProfile
+_02332178: .word AutoProfile + 0x164
 _0233217C: .word 0x00000206
-_02332180: .word ov02_02359920
+_02332180: .word AutoProfile + 0x1FC
 	thumb_func_end GetWLanSetElement
 
 	thumb_func_start AsciiToHex
@@ -9157,10 +9157,10 @@ StoreNetParam: ; 0x02332238
 	sub sp, #0x28
 	mov r0, #1
 	str r0, [sp]
-	ldr r0, _023323A0 ; =ov02_0235963C
-	ldr r1, _023323A4 ; =ov02_02359824
+	ldr r0, _023323A0 ; =gAtermApConfigParam
+	ldr r1, _023323A4 ; =AutoProfile + 0x100
 	bl strcpy
-	ldr r1, _023323A8 ; =ov02_02359850
+	ldr r1, _023323A8 ; =AutoProfile + 0x12C
 	ldr r0, [r1]
 	cmp r0, #3
 	bls _02332252
@@ -9178,7 +9178,7 @@ _0233225E: ; jump table
 	.hword _02332366 - _0233225E - 2 ; case 2
 	.hword _0233237C - _0233225E - 2 ; case 3
 _02332266:
-	ldr r0, _023323AC ; =ov02_02359650
+	ldr r0, _023323AC ; =gAtermApConfigParam + 0x14
 	mov r1, #0
 	str r1, [r0, #0xc]
 	b _02332398
@@ -9191,9 +9191,9 @@ _0233226E:
 	str r0, [sp]
 	b _02332398
 _0233227C:
-	ldr r0, _023323AC ; =ov02_02359650
-	ldr r6, _023323B0 ; =ov02_02359888
-	ldr r5, _023323B4 ; =ov02_02359664
+	ldr r0, _023323AC ; =gAtermApConfigParam + 0x14
+	ldr r6, _023323B0 ; =AutoProfile + 0x164
+	ldr r5, _023323B4 ; =gAtermApConfigParam + 0x28
 	str r1, [r0, #0x10]
 	mov r7, #0
 	add r4, sp, #4
@@ -9236,7 +9236,7 @@ _023322C8:
 	beq _02332342
 	b _02332354
 _023322CE:
-	ldr r0, _023323AC ; =ov02_02359650
+	ldr r0, _023323AC ; =gAtermApConfigParam + 0x14
 	mov r1, #1
 	str r1, [r0, #0xc]
 	ldrb r0, [r4]
@@ -9251,7 +9251,7 @@ _023322CE:
 	strb r0, [r5, #4]
 	b _0233235A
 _023322EA:
-	ldr r0, _023323AC ; =ov02_02359650
+	ldr r0, _023323AC ; =gAtermApConfigParam + 0x14
 	mov r1, #1
 	str r1, [r0, #0xc]
 	add r0, r5, #0
@@ -9260,7 +9260,7 @@ _023322EA:
 	bl AsciiToHex
 	b _0233235A
 _023322FC:
-	ldr r0, _023323AC ; =ov02_02359650
+	ldr r0, _023323AC ; =gAtermApConfigParam + 0x14
 	mov r1, #2
 	str r1, [r0, #0xc]
 	add r3, r4, #0
@@ -9275,7 +9275,7 @@ _02332308:
 	bne _02332308
 	b _0233235A
 _02332316:
-	ldr r0, _023323AC ; =ov02_02359650
+	ldr r0, _023323AC ; =gAtermApConfigParam + 0x14
 	mov r1, #2
 	str r1, [r0, #0xc]
 	add r0, r5, #0
@@ -9284,7 +9284,7 @@ _02332316:
 	bl AsciiToHex
 	b _0233235A
 _02332328:
-	ldr r0, _023323AC ; =ov02_02359650
+	ldr r0, _023323AC ; =gAtermApConfigParam + 0x14
 	mov r1, #3
 	str r1, [r0, #0xc]
 	add r3, r4, #0
@@ -9299,7 +9299,7 @@ _02332334:
 	bne _02332334
 	b _0233235A
 _02332342:
-	ldr r0, _023323AC ; =ov02_02359650
+	ldr r0, _023323AC ; =gAtermApConfigParam + 0x14
 	mov r1, #3
 	str r1, [r0, #0xc]
 	add r0, r5, #0
@@ -9319,10 +9319,10 @@ _0233235A:
 	blt _02332288
 	b _02332398
 _02332366:
-	ldr r0, _023323AC ; =ov02_02359650
+	ldr r0, _023323AC ; =gAtermApConfigParam + 0x14
 	mov r1, #4
-	ldr r4, _023323B8 ; =ov02_023596E4
-	ldr r3, _023323BC ; =ov02_02359920
+	ldr r4, _023323B8 ; =gAtermApConfigParam + 0xA8
+	ldr r3, _023323BC ; =AutoProfile + 0x1FC
 	str r1, [r0, #0xc]
 	mov r2, #8
 _02332372:
@@ -9332,10 +9332,10 @@ _02332372:
 	bne _02332372
 	b _02332398
 _0233237C:
-	ldr r0, _023323AC ; =ov02_02359650
+	ldr r0, _023323AC ; =gAtermApConfigParam + 0x14
 	mov r1, #5
-	ldr r4, _023323B8 ; =ov02_023596E4
-	ldr r3, _023323BC ; =ov02_02359920
+	ldr r4, _023323B8 ; =gAtermApConfigParam + 0xA8
+	ldr r3, _023323BC ; =AutoProfile + 0x1FC
 	str r1, [r0, #0xc]
 	mov r2, #8
 _02332388:
@@ -9353,14 +9353,14 @@ _02332398:
 	add sp, #0x28
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
-_023323A0: .word ov02_0235963C
-_023323A4: .word ov02_02359824
-_023323A8: .word ov02_02359850
-_023323AC: .word ov02_02359650
-_023323B0: .word ov02_02359888
-_023323B4: .word ov02_02359664
-_023323B8: .word ov02_023596E4
-_023323BC: .word ov02_02359920
+_023323A0: .word gAtermApConfigParam
+_023323A4: .word AutoProfile + 0x100
+_023323A8: .word AutoProfile + 0x12C
+_023323AC: .word gAtermApConfigParam + 0x14
+_023323B0: .word AutoProfile + 0x164
+_023323B4: .word gAtermApConfigParam + 0x28
+_023323B8: .word gAtermApConfigParam + 0xA8
+_023323BC: .word AutoProfile + 0x1FC
 	thumb_func_end StoreNetParam
 
 	thumb_func_start AutoConfigThreadEx
@@ -9370,7 +9370,7 @@ AutoConfigThreadEx: ; 0x023323C0
 	mov r4, #0
 	sub r0, r4, #5
 	str r0, [sp, #8]
-	ldr r0, _02332708 ; =ov02_023594D0
+	ldr r0, _02332708 ; =btAutoResult
 	mov r1, #1
 	str r4, [sp, #0xc]
 	str r4, [sp, #4]
@@ -9381,7 +9381,7 @@ _023323D8:
 	mov r0, #0x7d
 	lsl r0, r0, #2
 	bl OS_Sleep
-	ldr r0, _02332708 ; =ov02_023594D0
+	ldr r0, _02332708 ; =btAutoResult
 	ldr r0, [r0, #0x1c]
 	cmp r0, #0xa
 	bls _023323EA
@@ -9413,11 +9413,11 @@ _0233240C:
 	mov r6, #1
 	b _02332772
 _0233241A:
-	ldr r0, _02332708 ; =ov02_023594D0
+	ldr r0, _02332708 ; =btAutoResult
 	mov r1, #3
 	str r1, [r0, #0x38]
 	bl SendNotify
-	ldr r0, _02332708 ; =ov02_023594D0
+	ldr r0, _02332708 ; =btAutoResult
 	mov r1, #2
 	str r1, [r0, #0x1c]
 	b _02332772
@@ -9429,7 +9429,7 @@ _0233242C:
 	mov r6, #1
 	b _02332772
 _0233243A:
-	ldr r0, _02332708 ; =ov02_023594D0
+	ldr r0, _02332708 ; =btAutoResult
 	mov r1, #3
 	str r1, [r0, #0x1c]
 	b _02332772
@@ -9469,7 +9469,7 @@ _0233245A:
 	mov r6, #1
 	b _02332772
 _02332488:
-	ldr r0, _02332708 ; =ov02_023594D0
+	ldr r0, _02332708 ; =btAutoResult
 	mov r1, #4
 	str r1, [r0, #0x1c]
 	b _02332772
@@ -9490,21 +9490,21 @@ _023324AC:
 	mov r1, #8
 	add r0, sp, #0x10
 	strb r1, [r0, #0xc]
-	ldr r0, _02332714 ; =ov02_02359990
+	ldr r0, _02332714 ; =aMacEncKey
 	add r1, sp, #0x1c
 	bl GetMacEncKey
 	add r0, sp, #0x1c
 	mov r2, #2
 	str r0, [sp]
-	ldr r1, _02332718 ; =ov02_0235A204
+	ldr r1, _02332718 ; =FrameData
 	add r0, r4, #0
 	lsl r2, r2, #0xa
 	mov r3, #4
 	blx SOC_RecvFrom
 	cmp r0, #0
 	ble _023325AA
-	ldr r0, _02332718 ; =ov02_0235A204
-	ldr r1, _0233271C ; =ov02_02359520
+	ldr r0, _02332718 ; =FrameData
+	ldr r1, _0233271C ; =bDualCfg
 	bl IsSearchCommand
 	cmp r0, #0
 	beq _023325AA
@@ -9513,7 +9513,7 @@ _023324AC:
 	add r1, r0, r1
 	ldr r0, _02332710 ; =ov02_02353008
 	str r1, [r0, #0xc]
-	ldr r0, _02332708 ; =ov02_023594D0
+	ldr r0, _02332708 ; =btAutoResult
 	mov r1, #5
 	str r1, [r0, #0x1c]
 	mov r1, #4
@@ -9521,18 +9521,18 @@ _023324AC:
 	bl SendNotify
 	b _02332772
 _023324F8:
-	ldr r0, _02332718 ; =ov02_0235A204
+	ldr r0, _02332718 ; =FrameData
 	bl SetSearchRes
 	add r3, r0, #0
-	ldr r0, _02332708 ; =ov02_023594D0
-	ldr r2, _02332718 ; =ov02_0235A204
+	ldr r0, _02332708 ; =btAutoResult
+	ldr r2, _02332718 ; =FrameData
 	str r3, [r0, #0x14]
 	add r0, r4, #0
 	add r1, sp, #0x1c
 	bl SendFrame
 	bl GetTickCount
 	str r0, [sp, #0xc]
-	ldr r0, _02332708 ; =ov02_023594D0
+	ldr r0, _02332708 ; =btAutoResult
 	mov r1, #6
 	str r1, [r0, #0x1c]
 	b _02332772
@@ -9553,21 +9553,21 @@ _02332538:
 	add r0, sp, #0x1c
 	mov r2, #2
 	str r0, [sp]
-	ldr r1, _02332718 ; =ov02_0235A204
+	ldr r1, _02332718 ; =FrameData
 	add r0, r4, #0
 	lsl r2, r2, #0xa
 	mov r3, #4
 	blx SOC_RecvFrom
 	cmp r0, #0
 	ble _023325AC
-	ldr r0, _02332718 ; =ov02_0235A204
-	ldr r2, _02332724 ; =ov02_02359A04
-	ldr r3, _02332714 ; =ov02_02359990
+	ldr r0, _02332718 ; =FrameData
+	ldr r2, _02332724 ; =ElementData
+	ldr r3, _02332714 ; =aMacEncKey
 	mov r1, #3
 	bl GetCommandElement
 	cmp r0, #0
 	beq _023325AC
-	ldr r0, _02332724 ; =ov02_02359A04
+	ldr r0, _02332724 ; =ElementData
 	add r1, sp, #0x18
 	add r2, sp, #0x14
 	bl GetFirstElement
@@ -9577,7 +9577,7 @@ _02332538:
 	cmp r1, r0
 	bne _023325AA
 	bl GetTickCount
-	ldr r2, _0233272C ; =ov02_023599A0
+	ldr r2, _0233272C ; =aKeySource
 	str r0, [sp, #0x10]
 	mov r1, #8
 _0233257C:
@@ -9587,13 +9587,13 @@ _0233257C:
 	add r2, r2, #1
 	sub r1, r1, #1
 	bne _0233257C
-	ldr r0, _02332730 ; =ov02_023599A8
+	ldr r0, _02332730 ; =aKeySource + 0x8
 	add r1, sp, #0x10
 	mov r2, #4
 	bl MD5Encode
 	mov r0, #0
 	str r0, [sp, #4]
-	ldr r0, _02332708 ; =ov02_023594D0
+	ldr r0, _02332708 ; =btAutoResult
 	mov r1, #7
 	str r1, [r0, #0x1c]
 	mov r1, #5
@@ -9614,28 +9614,28 @@ _023325AC:
 	bhs _023325BE
 	b _02332772
 _023325BE:
-	ldr r0, _02332708 ; =ov02_023594D0
+	ldr r0, _02332708 ; =btAutoResult
 	mov r1, #5
 	str r1, [r0, #0x1c]
 	b _02332772
 _023325C6:
-	ldr r0, _02332724 ; =ov02_02359A04
+	ldr r0, _02332724 ; =ElementData
 	ldr r1, _02332734 ; =0x00000102
-	ldr r2, _02332730 ; =ov02_023599A8
+	ldr r2, _02332730 ; =aKeySource + 0x8
 	mov r3, #8
 	bl SetSingleElement
-	ldr r3, _02332708 ; =ov02_023594D0
-	ldr r2, _02332724 ; =ov02_02359A04
+	ldr r3, _02332708 ; =btAutoResult
+	ldr r2, _02332724 ; =ElementData
 	str r0, [r3, #0x34]
-	ldr r0, _02332714 ; =ov02_02359990
+	ldr r0, _02332714 ; =aMacEncKey
 	mov r1, #4
 	str r0, [sp]
-	ldr r0, _02332718 ; =ov02_0235A204
+	ldr r0, _02332718 ; =FrameData
 	ldr r3, [r3, #0x34]
 	bl SetFrameData
 	add r3, r0, #0
-	ldr r0, _02332708 ; =ov02_023594D0
-	ldr r2, _02332718 ; =ov02_0235A204
+	ldr r0, _02332708 ; =btAutoResult
+	ldr r2, _02332718 ; =FrameData
 	str r3, [r0, #0x14]
 	add r0, r4, #0
 	add r1, sp, #0x1c
@@ -9644,7 +9644,7 @@ _023325C6:
 	str r0, [sp, #0xc]
 	mov r0, #0
 	mov r5, #0x12
-	ldr r7, _02332738 ; =ov02_02359724
+	ldr r7, _02332738 ; =AutoProfile
 	add r1, r0, #0
 	add r2, r0, #0
 	add r3, r0, #0
@@ -9658,7 +9658,7 @@ _0233260A:
 	bne _0233260A
 	stmia r7!, {r0, r1, r2, r3}
 	str r0, [r7]
-	ldr r0, _02332708 ; =ov02_023594D0
+	ldr r0, _02332708 ; =btAutoResult
 	mov r1, #8
 	str r1, [r0, #0x1c]
 	b _02332772
@@ -9666,42 +9666,42 @@ _02332622:
 	add r0, sp, #0x1c
 	mov r2, #2
 	str r0, [sp]
-	ldr r1, _02332718 ; =ov02_0235A204
+	ldr r1, _02332718 ; =FrameData
 	add r0, r4, #0
 	lsl r2, r2, #0xa
 	mov r3, #4
 	blx SOC_RecvFrom
 	cmp r0, #0
 	ble _02332678
-	ldr r0, _02332718 ; =ov02_0235A204
-	ldr r2, _02332724 ; =ov02_02359A04
-	ldr r3, _0233272C ; =ov02_023599A0
+	ldr r0, _02332718 ; =FrameData
+	ldr r2, _02332724 ; =ElementData
+	ldr r3, _0233272C ; =aKeySource
 	mov r1, #5
 	bl GetCommandElement
-	ldr r1, _02332708 ; =ov02_023594D0
+	ldr r1, _02332708 ; =btAutoResult
 	cmp r0, #0
 	str r0, [r1, #0x34]
 	beq _02332678
-	ldr r0, _02332724 ; =ov02_02359A04
+	ldr r0, _02332724 ; =ElementData
 	bl GetWLanSetElement
 	cmp r0, #0
 	beq _02332678
-	ldr r1, _0233273C ; =ov02_02359810
+	ldr r1, _0233273C ; =AutoProfile + 0xEC
 	mov r0, #0x14
 	ldrsb r0, [r1, r0]
 	cmp r0, #0
 	beq _02332666
 	mov r1, #1
-	ldr r0, _02332708 ; =ov02_023594D0
+	ldr r0, _02332708 ; =btAutoResult
 	b _0233266A
 _02332666:
-	ldr r0, _02332708 ; =ov02_023594D0
+	ldr r0, _02332708 ; =btAutoResult
 	mov r1, #0
 _0233266A:
 	strb r1, [r0]
 	mov r0, #0
 	str r0, [sp, #4]
-	ldr r0, _02332708 ; =ov02_023594D0
+	ldr r0, _02332708 ; =btAutoResult
 	mov r1, #9
 	str r1, [r0, #0x1c]
 	b _02332772
@@ -9726,26 +9726,26 @@ _02332678:
 	mov r6, #1
 	b _02332772
 _023326A2:
-	ldr r0, _02332708 ; =ov02_023594D0
+	ldr r0, _02332708 ; =btAutoResult
 	mov r1, #7
 	str r1, [r0, #0x1c]
 	b _02332772
 _023326AA:
-	ldr r0, _02332724 ; =ov02_02359A04
+	ldr r0, _02332724 ; =ElementData
 	ldr r1, _02332740 ; =0x00000301
-	ldr r2, _02332744 ; =ov02_023594D0
+	ldr r2, _02332744 ; =btAutoResult
 	mov r3, #1
 	bl SetSingleElement
-	ldr r3, _02332708 ; =ov02_023594D0
-	ldr r2, _02332724 ; =ov02_02359A04
+	ldr r3, _02332708 ; =btAutoResult
+	ldr r2, _02332724 ; =ElementData
 	str r0, [r3, #0x34]
-	ldr r0, _0233272C ; =ov02_023599A0
+	ldr r0, _0233272C ; =aKeySource
 	mov r1, #6
 	str r0, [sp]
-	ldr r0, _02332718 ; =ov02_0235A204
+	ldr r0, _02332718 ; =FrameData
 	ldr r3, [r3, #0x34]
 	bl SetFrameData
-	ldr r1, _02332708 ; =ov02_023594D0
+	ldr r1, _02332708 ; =btAutoResult
 	str r0, [r1, #0x14]
 	bl APC_GetState
 	cmp r0, #7
@@ -9756,40 +9756,40 @@ _023326AA:
 	add r0, r0, r1
 	str r0, [sp, #0xc]
 	mov r0, #0xa
-	ldr r1, _02332708 ; =ov02_023594D0
+	ldr r1, _02332708 ; =btAutoResult
 	str r0, [sp, #4]
 	str r0, [r1, #0x1c]
 	b _02332772
 _023326EC:
-	ldr r3, _02332708 ; =ov02_023594D0
-	ldr r2, _02332718 ; =ov02_0235A204
+	ldr r3, _02332708 ; =btAutoResult
+	ldr r2, _02332718 ; =FrameData
 	ldr r3, [r3, #0x14]
 	add r0, r4, #0
 	add r1, sp, #0x1c
 	bl SendFrame
 	bl GetTickCount
 	str r0, [sp, #0xc]
-	ldr r0, _02332708 ; =ov02_023594D0
+	ldr r0, _02332708 ; =btAutoResult
 	mov r1, #0xa
 	str r1, [r0, #0x1c]
 	b _02332772
 	.align 2, 0
-_02332708: .word ov02_023594D0
+_02332708: .word btAutoResult
 _0233270C: .word 0x000001E6
 _02332710: .word ov02_02353008
-_02332714: .word ov02_02359990
-_02332718: .word ov02_0235A204
-_0233271C: .word ov02_02359520
+_02332714: .word aMacEncKey
+_02332718: .word FrameData
+_0233271C: .word bDualCfg
 _02332720: .word 0x00007530
-_02332724: .word ov02_02359A04
+_02332724: .word ElementData
 _02332728: .word 0x00000101
-_0233272C: .word ov02_023599A0
-_02332730: .word ov02_023599A8
+_0233272C: .word aKeySource
+_02332730: .word aKeySource + 0x8
 _02332734: .word 0x00000102
-_02332738: .word ov02_02359724
-_0233273C: .word ov02_02359810
+_02332738: .word AutoProfile
+_0233273C: .word AutoProfile + 0xEC
 _02332740: .word 0x00000301
-_02332744: .word ov02_023594D0
+_02332744: .word btAutoResult
 _02332748:
 	bl GetTickCount
 	mov r2, #0xfa
@@ -9808,13 +9808,13 @@ _02332748:
 	str r0, [sp, #8]
 	b _02332772
 _0233276C:
-	ldr r0, _023327A0 ; =ov02_023594D0
+	ldr r0, _023327A0 ; =btAutoResult
 	mov r1, #9
 	str r1, [r0, #0x1c]
 _02332772:
 	cmp r6, #0
 	bne _02332780
-	ldr r0, _023327A0 ; =ov02_023594D0
+	ldr r0, _023327A0 ; =btAutoResult
 	ldr r0, [r0, #0x10]
 	cmp r0, #0
 	bne _02332780
@@ -9825,7 +9825,7 @@ _02332780:
 	add r0, r4, #0
 	blx SOC_Close
 _0233278A:
-	ldr r0, _023327A0 ; =ov02_023594D0
+	ldr r0, _023327A0 ; =btAutoResult
 	ldr r0, [r0, #0x10]
 	cmp r0, #0
 	beq _02332798
@@ -9837,7 +9837,7 @@ _02332798:
 	add sp, #0x2c
 	pop {r4, r5, r6, r7, pc}
 	nop
-_023327A0: .word ov02_023594D0
+_023327A0: .word btAutoResult
 	thumb_func_end AutoConfigThreadEx
 
 	thumb_func_start AutoConfigThread
@@ -9845,16 +9845,16 @@ AutoConfigThread: ; 0x023327A4
 	push {r4, lr}
 	bl AutoConfigThreadEx
 	add r4, r0, #0
-	ldr r0, _023327D4 ; =ov02_023594D0
+	ldr r0, _023327D4 ; =btAutoResult
 	str r4, [r0, #0x78]
 	bl DisconnectAP
 	cmp r4, #1
 	bne _023327BE
 	mov r1, #6
-	ldr r0, _023327D4 ; =ov02_023594D0
+	ldr r0, _023327D4 ; =btAutoResult
 	b _023327C2
 _023327BE:
-	ldr r0, _023327D4 ; =ov02_023594D0
+	ldr r0, _023327D4 ; =btAutoResult
 	mov r1, #7
 _023327C2:
 	str r1, [r0, #0x38]
@@ -9865,7 +9865,7 @@ _023327C2:
 	bl SendNotify
 	pop {r4, pc}
 	nop
-_023327D4: .word ov02_023594D0
+_023327D4: .word btAutoResult
 _023327D8: .word ov02_02353008
 	thumb_func_end AutoConfigThread
 
@@ -13153,7 +13153,7 @@ Calloc: ; 0x0233415C
 	push {r3, r4, r5, lr}
 	add r4, r0, #0
 	mul r4, r1
-	ldr r1, _0233417C ; =ov02_023594D0
+	ldr r1, _0233417C ; =btAutoResult
 	add r0, r4, #0
 	ldr r1, [r1, #4]
 	blx r1
@@ -13166,18 +13166,18 @@ _02334176:
 	add r0, r5, #0
 	pop {r3, r4, r5, pc}
 	nop
-_0233417C: .word ov02_023594D0
+_0233417C: .word btAutoResult
 	thumb_func_end Calloc
 
 	thumb_func_start Free
 Free: ; 0x02334180
 	push {r3, lr}
-	ldr r1, _0233418C ; =ov02_023594D0
+	ldr r1, _0233418C ; =btAutoResult
 	ldr r1, [r1, #0xc]
 	blx r1
 	pop {r3, pc}
 	nop
-_0233418C: .word ov02_023594D0
+_0233418C: .word btAutoResult
 	thumb_func_end Free
 
 	thumb_func_start PutHex
@@ -13249,7 +13249,7 @@ ATERMi_ApConfigStart: ; 0x023341F8
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	add r4, r0, #0
-	ldr r0, _023342C8 ; =ov02_023594D0
+	ldr r0, _023342C8 ; =btAutoResult
 	ldr r0, [r0, #0x38]
 	cmp r0, #1
 	blt _02334212
@@ -13261,7 +13261,7 @@ ATERMi_ApConfigStart: ; 0x023341F8
 	pop {r4, r5, r6, pc}
 _02334212:
 	ldr r5, _023342CC ; =ov02_02353008
-	ldr r0, _023342C8 ; =ov02_023594D0
+	ldr r0, _023342C8 ; =btAutoResult
 	mov r6, #7
 	str r1, [r5, #0x10]
 	str r6, [r0, #0x38]
@@ -13274,7 +13274,7 @@ _02334212:
 	add r0, r1, #0
 	bl InitAtermApcNetwork
 	mov r2, #1
-	ldr r1, _023342C8 ; =ov02_023594D0
+	ldr r1, _023342C8 ; =btAutoResult
 	cmp r0, #0
 	str r2, [r1, #0x74]
 	bge _0233423E
@@ -13286,7 +13286,7 @@ _0233423E:
 	ldr r0, [r0, #8]
 	ldr r1, [r1, #4]
 	blx r1
-	ldr r1, _023342C8 ; =ov02_023594D0
+	ldr r1, _023342C8 ; =btAutoResult
 	cmp r0, #0
 	str r0, [r1, #0x30]
 	bne _02334258
@@ -13300,7 +13300,7 @@ _02334258:
 	cmp r0, #1
 	beq _0233426C
 	add r0, r6, #0
-	ldr r1, _023342C8 ; =ov02_023594D0
+	ldr r1, _023342C8 ; =btAutoResult
 	sub r0, #0x10
 	str r0, [r1, #0x78]
 	add sp, #8
@@ -13308,10 +13308,10 @@ _02334258:
 _0233426C:
 	add r0, r5, #0
 	ldr r3, [r0, #8]
-	ldr r0, _023342D0 ; =ov02_0235957C
+	ldr r0, _023342D0 ; =gAtermThread
 	str r3, [sp]
 	str r4, [sp, #4]
-	ldr r4, _023342C8 ; =ov02_023594D0
+	ldr r4, _023342C8 ; =btAutoResult
 	ldr r1, _023342D4 ; =ov02_023327A5
 	ldr r5, [r4, #0x30]
 	mov r4, #7
@@ -13319,18 +13319,18 @@ _0233426C:
 	mov r2, #0
 	add r3, r5, r3
 	bl OS_CreateThread
-	ldr r0, _023342C8 ; =ov02_023594D0
+	ldr r0, _023342C8 ; =btAutoResult
 	mov r1, #1
 	str r1, [r0, #0x38]
 	bl GetTickCount
 	ldr r1, _023342D8 ; =0x0000EA60
-	ldr r5, _023342DC ; =ov02_0235963C
+	ldr r5, _023342DC ; =gAtermApConfigParam
 	add r1, r0, r1
 	ldr r0, _023342CC ; =ov02_02353008
 	add r4, r6, #0
 	str r1, [r0, #0xc]
 	mov r0, #0
-	ldr r1, _023342C8 ; =ov02_023594D0
+	ldr r1, _023342C8 ; =btAutoResult
 	add r2, r0, #0
 	str r0, [r1, #0x10]
 	add r1, r0, #0
@@ -13342,26 +13342,26 @@ _023342AA:
 	bne _023342AA
 	stmia r5!, {r0, r1}
 	bl SendNotify
-	ldr r0, _023342D0 ; =ov02_0235957C
+	ldr r0, _023342D0 ; =gAtermThread
 	bl OS_WakeupThreadDirect
-	ldr r1, _023342C8 ; =ov02_023594D0
+	ldr r1, _023342C8 ; =btAutoResult
 	mov r0, #1
 	str r0, [r1, #0x64]
 	add sp, #8
 	pop {r4, r5, r6, pc}
 	.align 2, 0
-_023342C8: .word ov02_023594D0
+_023342C8: .word btAutoResult
 _023342CC: .word ov02_02353008
-_023342D0: .word ov02_0235957C
+_023342D0: .word gAtermThread
 _023342D4: .word AutoConfigThread
 _023342D8: .word 0x0000EA60
-_023342DC: .word ov02_0235963C
+_023342DC: .word gAtermApConfigParam
 	thumb_func_end ATERMi_ApConfigStart
 
 	thumb_func_start ATERMi_ApConfigEnd
 ATERMi_ApConfigEnd: ; 0x023342E0
 	push {r4, r5, r6, lr}
-	ldr r4, _0233436C ; =ov02_023594D0
+	ldr r4, _0233436C ; =btAutoResult
 	ldr r0, [r4, #0x64]
 	cmp r0, #0
 	beq _02334350
@@ -13383,11 +13383,11 @@ _02334304:
 	mov r0, #0x7d
 	lsl r0, r0, #2
 	bl OS_Sleep
-	ldr r0, _02334370 ; =ov02_0235957C
+	ldr r0, _02334370 ; =gAtermThread
 	bl OS_IsThreadTerminated
 	cmp r0, #0
 	bne _0233432E
-	ldr r4, _02334370 ; =ov02_0235957C
+	ldr r4, _02334370 ; =gAtermThread
 _02334318:
 	add r0, r4, #0
 	bl OS_WakeupThreadDirect
@@ -13398,17 +13398,17 @@ _02334318:
 	cmp r0, #0
 	beq _02334318
 _0233432E:
-	ldr r1, _0233436C ; =ov02_023594D0
+	ldr r1, _0233436C ; =btAutoResult
 	ldr r0, [r1, #0x30]
 	cmp r0, #0
 	beq _02334340
 	ldr r1, [r1, #0xc]
 	blx r1
-	ldr r0, _0233436C ; =ov02_023594D0
+	ldr r0, _0233436C ; =btAutoResult
 	mov r1, #0
 	str r1, [r0, #0x30]
 _02334340:
-	ldr r0, _0233436C ; =ov02_023594D0
+	ldr r0, _0233436C ; =btAutoResult
 	mov r1, #0
 	str r1, [r0, #0x64]
 	ldr r0, [r0, #0x38]
@@ -13416,12 +13416,12 @@ _02334340:
 	beq _02334350
 	bl SendNotify
 _02334350:
-	ldr r0, _0233436C ; =ov02_023594D0
+	ldr r0, _0233436C ; =btAutoResult
 	ldr r0, [r0, #0x74]
 	cmp r0, #0
 	ble _02334364
 	bl FreeAtermApcNetwork
-	ldr r1, _0233436C ; =ov02_023594D0
+	ldr r1, _0233436C ; =btAutoResult
 	mov r2, #0
 	str r2, [r1, #0x74]
 	pop {r4, r5, r6, pc}
@@ -13430,15 +13430,15 @@ _02334364:
 	mvn r0, r0
 	pop {r4, r5, r6, pc}
 	nop
-_0233436C: .word ov02_023594D0
-_02334370: .word ov02_0235957C
+_0233436C: .word btAutoResult
+_02334370: .word gAtermThread
 	thumb_func_end ATERMi_ApConfigEnd
 
 	thumb_func_start ATERMi_ApConfigGetState
 ATERMi_ApConfigGetState: ; 0x02334374
 	push {r4, lr}
 	add r4, r0, #0
-	ldr r0, _023343A4 ; =ov02_023594D0
+	ldr r0, _023343A4 ; =btAutoResult
 	ldr r0, [r0, #0x38]
 	str r0, [r4]
 	ldr r0, _023343A8 ; =ov02_02353008
@@ -13455,26 +13455,26 @@ _0233438C:
 	sub r0, r1, r0
 _02334396:
 	str r0, [r4, #4]
-	ldr r0, _023343A4 ; =ov02_023594D0
+	ldr r0, _023343A4 ; =btAutoResult
 	ldr r0, [r0, #0x78]
 	str r0, [r4, #8]
 	mov r0, #1
 	pop {r4, pc}
 	nop
-_023343A4: .word ov02_023594D0
+_023343A4: .word btAutoResult
 _023343A8: .word ov02_02353008
 	thumb_func_end ATERMi_ApConfigGetState
 
 	thumb_func_start ATERMi_ApConfigGetResult
 ATERMi_ApConfigGetResult: ; 0x023343AC
 	push {r3, lr}
-	ldr r1, _023343BC ; =ov02_0235963C
+	ldr r1, _023343BC ; =gAtermApConfigParam
 	mov r2, #0xe8
 	bl memcpy
 	mov r0, #1
 	pop {r3, pc}
 	nop
-_023343BC: .word ov02_0235963C
+_023343BC: .word gAtermApConfigParam
 	thumb_func_end ATERMi_ApConfigGetResult
 
 	thumb_func_start SendNotify
@@ -13483,12 +13483,12 @@ SendNotify: ; 0x023343C0
 	sub sp, #0xc
 	add r0, sp, #0
 	bl ATERMi_ApConfigGetState
-	ldr r1, _023343D8 ; =ov02_023594D0
+	ldr r1, _023343D8 ; =btAutoResult
 	add r0, sp, #0
 	ldr r1, [r1, #0x7c]
 	blx r1
 	add sp, #0xc
 	pop {pc}
 	nop
-_023343D8: .word ov02_023594D0
+_023343D8: .word btAutoResult
 	thumb_func_end SendNotify

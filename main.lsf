@@ -1149,7 +1149,10 @@ Overlay OVY_2
 	Object lib/NitroSystem/snd/src/sndarc.o (.bss)
 	Object lib/NitroSystem/snd/src/sndarc_loader.o (.bss)
 	Object lib/NitroSystem/snd/src/sndarc_stream.o (.bss)
-	Object asm/overlay_02_bss_0235853C.o
+	Object asm/overlay_02_aoss_aoss_bss.o
+	Object asm/overlay_02_aoss_aosslink_bss.o
+	Object asm/overlay_02_aoss_apc_bss.o
+	Object asm/overlay_02_aoss_atermset_bss.o
 	Object lib/NitroDWC/util/src/anime.o (.bss)
 	Object lib/NitroDWC/util/src/button.o (.bss)
 	Object lib/NitroDWC/util/src/comment.o (.bss)

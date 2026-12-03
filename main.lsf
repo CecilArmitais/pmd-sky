@@ -984,7 +984,6 @@ Overlay OVY_2
 	Object lib/NitroSystem/snd/src/seqdata.o (.text)
 	Object lib/NitroSystem/snd/src/fader.o (.text)
 	Object asm/overlay_02_aoss.o
-	Object asm/overlay_02_rodata_eu.o
 	Object lib/NitroSystem/g2d/src/g2d_CharCanvas.o (.rodata)
 	Object lib/NitroSystem/fnd/src/heapcommon.o (.bss)
 	Object lib/NitroDWC/util/src/anime.o (.text)

@@ -1,5 +1,5 @@
 	.include "asm/macros.inc"
-	.include "include/sb_serverlist.inc"
+	.include "overlay_00_rodata_02317F44.inc"
 
 	.rodata
 #ifdef EUROPE

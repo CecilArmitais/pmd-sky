@@ -1,5 +1,5 @@
 	.include "asm/macros.inc"
-	.include "include/sb_serverlist.inc"
+	.include "overlay_00_data_02318780.inc"
 
 	.data
 

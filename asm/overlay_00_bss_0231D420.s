@@ -1,5 +1,5 @@
 	.include "asm/macros.inc"
-	.include "include/sb_serverlist.inc"
+	.include "overlay_00_bss_0231D420.inc"
 
 	.bss
 	.global ov00_0231D420

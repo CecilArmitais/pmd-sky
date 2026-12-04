@@ -178,7 +178,7 @@ Render3dRectangle: ; 0x01FF8224
 	beq _01FF8460
 	ldrh r0, [r4, #0x18]
 	mov r2, #0
-	ldr r3, _01FF8468 ; =TRIG_TABLE
+	ldr r3, _01FF8468 ; =FX_SinCosTable_
 	mov r0, r0, asr #4
 	mov r0, r0, lsl #1
 	add r5, r0, #1
@@ -317,7 +317,7 @@ _01FF8460:
 	add sp, sp, #0x40
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
-_01FF8468: .word TRIG_TABLE
+_01FF8468: .word FX_SinCosTable_
 _01FF846C: .word RENDER_3D
 _01FF8470: .word 0x04000444
 _01FF8474: .word 0x0400046C
@@ -704,7 +704,7 @@ Render3dTextureInternal: ; 0x01FF8A10
 	sub sp, sp, #0x30
 	mov r8, r0
 	ldrh r0, [r8, #0x24]
-	ldr r5, _01FF8C1C ; =TRIG_TABLE
+	ldr r5, _01FF8C1C ; =FX_SinCosTable_
 	ldrsh r4, [r8, #0xc]
 	mov r0, r0, asr #4
 	mov r0, r0, lsl #1
@@ -832,7 +832,7 @@ Render3dTextureInternal: ; 0x01FF8A10
 	add sp, sp, #0x30
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_01FF8C1C: .word TRIG_TABLE
+_01FF8C1C: .word FX_SinCosTable_
 _01FF8C20: .word 0x04000444
 _01FF8C24: .word 0x0400046C
 	arm_func_end Render3dTextureInternal

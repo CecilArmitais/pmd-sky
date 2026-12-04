@@ -13,6 +13,7 @@
 .public DC_InvalidateAll
 .public DC_StoreAll
 .public DC_WaitWriteBufferEmpty
+.public FX_SinCosTable_
 .public G3_MultMtx43
 .public GeomSetTexImageParam
 .public GeomSetVertexCoord16
@@ -35,6 +36,5 @@
 .public sub_0201BD80
 .public sub_0202760C
 .public sub_0202796C_JP
-.public TRIG_TABLE
 .public UpdateWindow
 .public WINDOW_LIST

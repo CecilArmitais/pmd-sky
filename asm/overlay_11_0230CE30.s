@@ -8927,7 +8927,7 @@ _0231421C:
 	b _023145CC
 _02314228:
 	ldr r8, _02314614 ; =ov11_02324700
-	ldr r7, _02314618 ; =TRIG_TABLE
+	ldr r7, _02314618 ; =FX_SinCosTable_
 	mov sl, #0
 	mov fp, #3
 	mov r5, #0x28
@@ -9057,7 +9057,7 @@ _02314374:
 	ldr r5, _023145D8 ; =ov11_02324E34
 	mov r3, r1, lsl #1
 	ldr r0, [r5]
-	ldr r1, _02314618 ; =TRIG_TABLE
+	ldr r1, _02314618 ; =FX_SinCosTable_
 	mov r2, #0xf000
 	add r0, r0, r4
 	strh r2, [r0, #0x3e]
@@ -9194,7 +9194,7 @@ _02314608: .word ov11_023242D8
 _0231460C: .word ov11_02323D98
 _02314610: .word ov11_02323D60
 _02314614: .word ov11_02324700
-_02314618: .word TRIG_TABLE
+_02314618: .word FX_SinCosTable_
 _0231461C: .word ov11_0232471C
 _02314620: .word ov11_02324738
 _02314624: .word ov11_02324754
@@ -9910,7 +9910,7 @@ _02314FF4: .word ov11_02324E34
 ov11_02314FF8: ; 0x02314FF8
 	stmdb sp!, {r3, r4, r5, lr}
 	ldrh r1, [r0, #0x10]
-	ldr r2, _0231513C ; =TRIG_TABLE
+	ldr r2, _0231513C ; =FX_SinCosTable_
 	cmp r1, #0x8000
 	sublo r1, r1, #0x90
 	addhs r1, r1, #0x90
@@ -9994,14 +9994,14 @@ _023150D4:
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_0231513C: .word TRIG_TABLE
+_0231513C: .word FX_SinCosTable_
 	arm_func_end ov11_02314FF8
 
 	arm_func_start ov11_02315140
 ov11_02315140: ; 0x02315140
 	stmdb sp!, {r3, r4, r5, lr}
 	ldrh r1, [r0, #0x12]
-	ldr r2, _02315274 ; =TRIG_TABLE
+	ldr r2, _02315274 ; =FX_SinCosTable_
 	sub r1, r1, #0x18
 	strh r1, [r0, #0x12]
 	ldrh r1, [r0, #0x12]
@@ -10081,7 +10081,7 @@ _0231520C:
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_02315274: .word TRIG_TABLE
+_02315274: .word FX_SinCosTable_
 	arm_func_end ov11_02315140
 
 	arm_func_start ov11_02315278
@@ -10136,7 +10136,7 @@ _0231531C:
 	add r2, r2, #1
 	strh r2, [r8, #0x14]
 	ldrh r2, [r8, #0x16]
-	ldr r6, _02315500 ; =TRIG_TABLE
+	ldr r6, _02315500 ; =FX_SinCosTable_
 	add r2, r2, #1
 	strh r2, [r8, #0x16]
 	ldrh r0, [r0, r1]
@@ -10208,7 +10208,7 @@ _0231541C:
 	strlt r0, [r8, #8]
 _02315440:
 	ldrh r0, [r8, #0x10]
-	ldr ip, _02315500 ; =TRIG_TABLE
+	ldr ip, _02315500 ; =FX_SinCosTable_
 	ldrh r2, [r8, #0x12]
 	mov r0, r0, asr #4
 	mov r1, r0, lsl #1
@@ -10256,7 +10256,7 @@ _02315440:
 	.align 2, 0
 _023154F8: .word ov11_023241D8
 _023154FC: .word ov11_02324258
-_02315500: .word TRIG_TABLE
+_02315500: .word FX_SinCosTable_
 	arm_func_end ov11_02315278
 
 	arm_func_start ov11_02315504
@@ -10306,7 +10306,7 @@ _02315540:
 	str r0, [r5, #8]
 _023155AC:
 	ldrh r0, [r5, #0x10]
-	ldr ip, _023156B0 ; =TRIG_TABLE
+	ldr ip, _023156B0 ; =FX_SinCosTable_
 	ldrh r2, [r5, #0x12]
 	mov r0, r0, asr #4
 	mov r1, r0, lsl #1
@@ -10371,7 +10371,7 @@ _023155AC:
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
-_023156B0: .word TRIG_TABLE
+_023156B0: .word FX_SinCosTable_
 _023156B4: .word ov11_02324E34
 	arm_func_end ov11_02315504
 
@@ -10381,7 +10381,7 @@ ov11_023156B8: ; 0x023156B8
 	ldr r1, _02315750 ; =ov11_02324E34
 	ldrh r2, [r0, #0x12]
 	ldr r1, [r1]
-	ldr lr, _02315754 ; =TRIG_TABLE
+	ldr lr, _02315754 ; =FX_SinCosTable_
 	ldr r1, [r1, #0x24]
 	add r1, r2, r1, lsl #8
 	strh r1, [r0, #0x12]
@@ -10417,7 +10417,7 @@ ov11_023156B8: ; 0x023156B8
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _02315750: .word ov11_02324E34
-_02315754: .word TRIG_TABLE
+_02315754: .word FX_SinCosTable_
 	arm_func_end ov11_023156B8
 
 	arm_func_start ov11_02315758
@@ -10454,7 +10454,7 @@ _023157B4:
 	mov r3, r1, asr #4
 	mov r4, r3, lsl #1
 	add r3, r4, #1
-	ldr lr, _02315820 ; =TRIG_TABLE
+	ldr lr, _02315820 ; =FX_SinCosTable_
 	mov ip, r4, lsl #1
 	mov r3, r3, lsl #1
 	ldr r4, [r2]
@@ -10476,7 +10476,7 @@ _023157B4:
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0231581C: .word ov11_02324E34
-_02315820: .word TRIG_TABLE
+_02315820: .word FX_SinCosTable_
 	arm_func_end ov11_02315758
 
 	arm_func_start ov11_02315824
@@ -10493,7 +10493,7 @@ ov11_02315824: ; 0x02315824
 	sub r0, r0, #1
 	strh r0, [r5, #0x14]
 	ldrh r0, [r5, #0x10]
-	ldr r3, _02315984 ; =TRIG_TABLE
+	ldr r3, _02315984 ; =FX_SinCosTable_
 	ldr r4, [r5, #4]
 	mov r0, r0, asr #4
 	mov r1, r0, lsl #1
@@ -10572,7 +10572,7 @@ _023158D4:
 	add sp, sp, #0x10
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_02315984: .word TRIG_TABLE
+_02315984: .word FX_SinCosTable_
 _02315988: .word ov11_02324E34
 	arm_func_end ov11_02315824
 
@@ -10693,7 +10693,7 @@ _02315AEC:
 	strgt r1, [r4, #4]
 _02315AF8:
 	ldrh r1, [r4, #0x10]
-	ldr lr, _02315C00 ; =TRIG_TABLE
+	ldr lr, _02315C00 ; =FX_SinCosTable_
 	ldrh r3, [r4, #0x12]
 	mov r1, r1, asr #4
 	mov r2, r1, lsl #1
@@ -10759,7 +10759,7 @@ _02315AF8:
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_02315C00: .word TRIG_TABLE
+_02315C00: .word FX_SinCosTable_
 _02315C04: .word ov11_02324E34
 	arm_func_end ov11_02315A9C
 
@@ -10788,7 +10788,7 @@ _02315C4C:
 	strge r0, [r8, #4]
 _02315C58:
 	ldrh r0, [r8, #0x10]
-	ldr r4, _02315E18 ; =TRIG_TABLE
+	ldr r4, _02315E18 ; =FX_SinCosTable_
 	ldrh r2, [r8, #0x12]
 	mov r0, r0, asr #4
 	mov r1, r0, lsl #1
@@ -10901,7 +10901,7 @@ _02315CDC:
 	add sp, sp, #8
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	.align 2, 0
-_02315E18: .word TRIG_TABLE
+_02315E18: .word FX_SinCosTable_
 _02315E1C: .word ov11_02324E34
 	arm_func_end ov11_02315C08
 
@@ -10965,7 +10965,7 @@ ov11_02315ED8: ; 0x02315ED8
 	sub sp, sp, #8
 	mov r5, r0
 	ldrh r0, [r5, #0x10]
-	ldr r4, _02316010 ; =TRIG_TABLE
+	ldr r4, _02316010 ; =FX_SinCosTable_
 	ldrh r2, [r5, #0x12]
 	mov r0, r0, asr #4
 	mov r1, r0, lsl #1
@@ -11040,7 +11040,7 @@ ov11_02315ED8: ; 0x02315ED8
 	add sp, sp, #8
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_02316010: .word TRIG_TABLE
+_02316010: .word FX_SinCosTable_
 _02316014: .word ov11_02324E34
 	arm_func_end ov11_02315ED8
 
@@ -11102,7 +11102,7 @@ _023160BC:
 _023160E0:
 	ldrh r1, [r0, #0x10]
 	ldr r2, _02316160 ; =ov11_02324E34
-	ldr lr, _02316164 ; =TRIG_TABLE
+	ldr lr, _02316164 ; =FX_SinCosTable_
 	mov r1, r1, asr #4
 	mov r3, r1, lsl #1
 	mov r1, r3, lsl #1
@@ -11134,7 +11134,7 @@ _023160E0:
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _02316160: .word ov11_02324E34
-_02316164: .word TRIG_TABLE
+_02316164: .word FX_SinCosTable_
 	arm_func_end ov11_02316018
 
 	arm_func_start ov11_02316168

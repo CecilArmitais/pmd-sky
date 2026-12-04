@@ -553,7 +553,7 @@ Static main
 	Object asm/main_020897DC.o
 	Object asm/main_rodata_020A2808.o
 	Object lib/DSE/asm/main_rodata_020A9FA0.o
-	Object asm/main_rodata_020A9FB0.o
+	Object lib/NitroSDK/fx/src/fx_sincos.o (.rodata)
 	Object lib/NitroSDK/fx/src/fx_atanidx.o (.rodata)
 	Object lib/NitroSDK/gx/src/gx_load3d.o (.rodata)
 	Object lib/NitroSDK/snd/src/snd_util.o (.rodata)

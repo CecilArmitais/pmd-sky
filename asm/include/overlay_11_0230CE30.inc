@@ -18,6 +18,7 @@
 .public EuclideanNorm__020050B0
 .public EVENTS
 .public FX_Atan2Idx
+.public FX_SinCosTable_
 .public GetAcceptedMission
 .public GetDungeonMode
 .public GetExecuteSpecialEpisodeType
@@ -268,7 +269,6 @@
 .public sub_0206A96C
 .public sub_0206A9DC
 .public sub_0206AA40
-.public TRIG_TABLE
 .public UpdateWindow
 .public VEC_Distance
 .public WORLD_MAP_MODE

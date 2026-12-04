@@ -513,7 +513,7 @@ Static main
 	Object lib/MSL_C/asm/MSL_ARM_critical_regions_bss.o
 	Object lib/MSL_C/asm/MSL_Common_ansi_files_bss.o
 	Object lib/MSL_C/asm/MSL_Common_errno_bss.o
-	Object lib/MSL_C/asm/NITRO_Runtime_staticinitialize_bss.o
+	Object lib/Runtime/asm/staticinitialize.o (.bss)
 	Object lib/NitroSDK/dgt/src/hash1.o (.text)
 	Object lib/NitroSDK/dgt/src/hash2.o (.text)
 	Object lib/NitroSDK/dgt/src/hmac.o (.text)
@@ -552,6 +552,7 @@ Static main
 	Object asm/main_02089694.o
 	Object src/main_020897AC.o
 	Object asm/main_020897DC.o
+	Object lib/Runtime/asm/staticinitialize.o (.text)
 	Object asm/main_rodata_020A2808.o
 	Object lib/DSE/asm/main_rodata_020A9FA0.o
 	Object lib/NitroSDK/fx/src/fx_sincos.o (.rodata)

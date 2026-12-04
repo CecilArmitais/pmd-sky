@@ -7,7 +7,6 @@
 .public _020AEEC0
 .public _020AEED0
 .public _020AEEE0
-.public _020AEEF0
 .public __float_huge
 .public __float_nan
 .public _020B2FC0

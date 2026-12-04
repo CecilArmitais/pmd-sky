@@ -563,7 +563,9 @@ Static main
 	Object lib/NitroSDK/fs/src/fs_overlay.o (.rodata)
 	Object lib/NitroSDK/dgt/src/hash2.o (.rodata)
 	Object lib/MSL_C/asm/MSL_Common_ctype_rodata.o
-	Object asm/main_rodata_020AEEB0.o
+	Object lib/MSL_C/asm/MSL_Common_strtold_rodata.o
+	Object lib/MSL_C/asm/MSL_Common_Embedded_e_pow_rodata.o
+	Object asm/main_data_020AEF00.o
 	Object asm/main_rodata_020AFCE4.o
 	Object lib/DSE/asm/main_data_020B0B7C.o
 	Object lib/NitroSDK/gx/src/gx.o (.data)

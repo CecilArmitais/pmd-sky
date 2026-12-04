@@ -2520,7 +2520,7 @@ _0208B9E4: .word 0x3E54AE0B
 _0208B9E8: .word 0x652B82FE
 _0208B9EC: .word 0x0003988E
 _0208B9F0: .word 0x000BB67A
-_0208B9F4: .word _020AEED0
+_0208B9F4: .word bp
 _0208B9F8: .word 0x4A454EEF
 _0208B9FC: .word 0x3FCA7E28
 _0208BA00: .word 0x93C9DB65
@@ -2538,8 +2538,8 @@ _0208BA2C: .word 0x3FEEC709
 _0208BA30: .word 0x145B01F5
 _0208BA34: .word 0xBE3E2FE0
 _0208BA38: .word 0xDC3A03FD
-_0208BA3C: .word _020AEEE0
-_0208BA40: .word _020AEEC0
+_0208BA3C: .word dp_l
+_0208BA40: .word dp_h
 _0208BA44: .word 0x40900000
 _0208BA48: .word 0x8800759C
 _0208BA4C: .word 0x7E37E43C
@@ -2593,7 +2593,7 @@ _0208BACC:
 	subge sb, sb, #0x100000
 	movge r8, #0
 _0208BB0C:
-	ldr r2, _0208B9F4 ; =_020AEED0
+	ldr r2, _0208B9F4 ; =bp
 	ldr r0, [sp, #0x70]
 	add r1, r2, r8, lsl #3
 	ldr r3, [r1, #4]
@@ -2601,7 +2601,7 @@ _0208BB0C:
 	mov r1, sb
 	str sb, [sp, #0x74]
 	bl _dsub
-	ldr r2, _0208B9F4 ; =_020AEED0
+	ldr r2, _0208B9F4 ; =bp
 	mov sl, r0
 	add r3, r2, r8, lsl #3
 	mov r4, r1
@@ -2627,7 +2627,7 @@ _0208BB0C:
 	mov sb, r1
 	add r2, r2, #0x80000
 	add r1, r2, r8, lsl #18
-	ldr r2, _0208B9F4 ; =_020AEED0
+	ldr r2, _0208B9F4 ; =bp
 	str r0, [sp, #0x28]
 	add r3, r2, r8, lsl #3
 	mov r0, #0
@@ -2861,7 +2861,7 @@ _0208BB0C:
 	bl _dadd
 	mov r2, r0
 	mov r3, r1
-	ldr r0, _0208BA3C ; =_020AEEE0
+	ldr r0, _0208BA3C ; =dp_l
 	add r1, r0, r8, lsl #3
 	ldr r0, [r0, r8, lsl #3]
 	ldr r1, [r1, #4]
@@ -2877,7 +2877,7 @@ _0208BB0C:
 	mov r2, fp
 	mov r3, sl
 	bl _dadd
-	ldr r2, _0208BA40 ; =_020AEEC0
+	ldr r2, _0208BA40 ; =dp_h
 	add r3, r2, r8, lsl #3
 	ldr r2, [r2, r8, lsl #3]
 	ldr r3, [r3, #4]
@@ -2893,7 +2893,7 @@ _0208BB0C:
 	ldr r2, [sp, #0x50]
 	ldr r3, [sp, #0x54]
 	bl _dsub
-	ldr r2, _0208BA40 ; =_020AEEC0
+	ldr r2, _0208BA40 ; =dp_h
 	add r3, r2, r8, lsl #3
 	ldr r2, [r2, r8, lsl #3]
 	ldr r3, [r3, #4]

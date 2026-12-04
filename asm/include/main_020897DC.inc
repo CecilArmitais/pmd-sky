@@ -4,9 +4,9 @@
 .public __ctype_mapC
 .public _020AEEB0
 .public _020AEEB5
-.public _020AEEC0
-.public _020AEED0
-.public _020AEEE0
+.public dp_h
+.public bp
+.public dp_l
 .public __float_huge
 .public __float_nan
 .public _020B2FC0

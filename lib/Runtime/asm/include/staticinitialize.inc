@@ -1,2 +1,2 @@
 #pragma once
-.public _020AEEF0
+.public __sinit__

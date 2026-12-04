@@ -14,7 +14,5 @@ void sub_0206C120(s16 *out);
 void sub_0206C134(s16 v);
 void sub_0206C144(u8 *dst);
 void sub_0206C164(u8 *src);
-void sub_0206C184(s32 unused, s32 a);
-s32 sub_0206C19C(s32 unused, s32 a);
 
 #endif

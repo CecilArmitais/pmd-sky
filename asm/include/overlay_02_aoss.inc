@@ -70,10 +70,10 @@
 .public WCM_PointApList
 .public WCM_SearchAsync
 .public WCM_StartupAsync
-.public _ll_mul
 .public _ll_udiv
 .public _s32_div_f
 .public _u32_div_f
+.public _ull_mul
 .public aKeySource
 .public aMacEncKey
 .public aoss_mq

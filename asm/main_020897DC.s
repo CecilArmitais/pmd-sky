@@ -7507,6 +7507,9 @@ _0208FE60:
 
 	; Other names: _ull_mul
 	arm_func_start _ll_mul
+	.global _ull_mul
+	.type _ull_mul, @function
+_ull_mul:
 _ll_mul: ; 0x0208FE84
 	stmdb sp!, {r4, r5, lr}
 	umull r5, r4, r0, r2
@@ -7517,6 +7520,7 @@ _ll_mul: ; 0x0208FE84
 	ldmia sp!, {r4, r5, lr}
 	bx lr
 	arm_func_end _ll_mul
+	.size _ull_mul, .-_ull_mul
 
 	arm_func_start _s32_div_f
 _s32_div_f: ; 0x0208FEA4

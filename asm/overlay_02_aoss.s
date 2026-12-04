@@ -4253,7 +4253,7 @@ AOSS_Select: ; 0x0232FE1C
 	ldr r2, _0232FE6C ; =0x01FF6210
 	asr r1, r0, #0x1f
 	add r3, r4, #0
-	bl _ll_mul
+	bl _ull_mul
 	lsr r3, r0, #6
 	lsl r2, r1, #0x1a
 	orr r3, r2
@@ -4264,7 +4264,7 @@ AOSS_Select: ; 0x0232FE1C
 	ldr r2, _0232FE6C ; =0x01FF6210
 	asr r1, r0, #0x1f
 	mov r3, #0
-	bl _ll_mul
+	bl _ull_mul
 	lsr r3, r0, #6
 	lsl r2, r1, #0x1a
 	orr r3, r2
@@ -9934,7 +9934,7 @@ _0233284C:
 	ldr r2, [sp, #0x20]
 	ldr r1, [sp, #0x18]
 	asr r3, r2, #0x1f
-	bl _ll_mul
+	bl _ull_mul
 	str r0, [sp, #0xc]
 	mov r0, #0
 	str r1, [sp, #8]
@@ -10167,7 +10167,7 @@ _02332A0A:
 	ldr r2, [sp, #0x24]
 	ldr r1, [sp, #0x18]
 	asr r3, r2, #0x1f
-	bl _ll_mul
+	bl _ull_mul
 	str r0, [sp, #0xc]
 	mov r0, #0
 	str r1, [sp, #8]

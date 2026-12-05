@@ -1,9 +1,10 @@
 	.include "asm/macros.inc"
-	.include "main_02089694.inc"
+	.include "include/MSL_Common_string.inc"
 
 	.text
 
 ; https://decomp.me/scratch/4hRt5
+
 	arm_func_start strcpy
 strcpy: ; 0x02089694
 	stmdb sp!, {r3, r4, r5, lr}

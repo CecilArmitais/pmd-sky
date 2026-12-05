@@ -556,10 +556,7 @@ Static main
 	Object lib/MSL_C/asm/MSL_Common_printf.o
 	Object lib/MSL_C/asm/MSL_Common_rand.o
 	Object lib/MSL_C/asm/MSL_Common_scanf.o
-	Object src/main_02089678.o
-	Object lib/MSL_C/asm/MSL_Common_string.o
-	Object src/main_020897AC.o
-	Object lib/MSL_C/asm/MSL_Common_string_1.o
+	Object lib/MSL_C/src/string.o
 	Object lib/MSL_C/asm/MSL_Common_strtold.o
 	Object lib/MSL_C/asm/MSL_Common_strtoul.o
 	Object lib/MSL_C/asm/MSL_Common_wchar_io.o

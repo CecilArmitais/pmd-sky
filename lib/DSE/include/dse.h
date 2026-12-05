@@ -1,8 +1,6 @@
 #ifndef PMDSKY_DSE_H
 #define PMDSKY_DSE_H
 
-#include "file.h"
-#include "thread.h"
 
 struct dse_fade {
     s32 current;
@@ -382,7 +380,7 @@ struct dse_mainbank {
     u32 field_0xC;
     u32 field_0x10;
 
-    struct file_stream file;
+    FSFile file;
 
     struct dse_mainbank* next;
 };
@@ -446,7 +444,7 @@ struct dse_driver_work {
     u32 field_1D10;
     u32 field_1D14;
 
-    struct thread driver_thread;
+    OSThread driver_thread;
     void* driver_stack;
 
     u32 field_0x1DDC;
@@ -459,7 +457,7 @@ struct dse_driver_work {
     u8 field_0x1DF1;
     s8 quit_sample_loader;
     s8 is_sample_loader_sleeping;
-    struct thread sample_loader_thread;
+    OSThread sample_loader_thread;
     void* sample_loader_thread_stack;
     struct dse_wavebank* loading_bank;
     void* loading_bank_pcm_data;

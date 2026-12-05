@@ -168,6 +168,8 @@ PRECOMPILE_OBJ_NITRODWC := $(BUILD_DIR)/precompile_nitrodwc/global.mch
 PRECOMPILE_OBJ_NITRODWC_DIR := $(dir $(PRECOMPILE_OBJ_NITRODWC))
 PRECOMPILE_OBJ_LIBOTHER := $(BUILD_DIR)/precompile_libother/global.mch
 PRECOMPILE_OBJ_LIBOTHER_DIR := $(dir $(PRECOMPILE_OBJ_LIBOTHER))
+PRECOMPILE_OBJ_DSE := $(BUILD_DIR)/precompile_dse/global.mch
+PRECOMPILE_OBJ_DSE_DIR := $(dir $(PRECOMPILE_OBJ_DSE))
 
 # Directories
 NITROSDK_SRC_SUBDIRS      := os mi snd fs gx fx rtc math std cp pxi dgt spi ctrdg card cht wm wbt mb init syscall
@@ -232,6 +234,7 @@ EXCCFLAGS         := -Cpp_exceptions off
 MWCFLAGS           = $(DEFINES) -enum min -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -i ./include -i ./include/library -i $(WORK_DIR)/files -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -W all -W pedantic -W noimpl_signedunsigned -W noimplicitconv -W nounusedarg -W nomissingreturn -W error
 MWCFLAGS_C_EXTRA  ?=
 MWCFLAGS_LIB       = $(DEFINES) -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -i ./include -i ./include/library -i $(WORK_DIR)/files -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -W all -W pedantic -W noimpl_signedunsigned -W noimplicitconv -W nounusedarg -W nomissingreturn -W error -stdinc $(MWCFLAGS_C_EXTRA)
+MWCFLAGS_DSE       = $(DEFINES) -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -W all -W pedantic -W noimpl_signedunsigned -W noimplicitconv -W nounusedarg -W nomissingreturn -W error -stdinc $(MWCFLAGS_C_EXTRA)
 MWCFLAGS_NITROSDK  = $(DEFINES) -DSDK_PATCH3 -DSDK_PATCH4 -DSP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -nosyspath -stdinc $(MWCFLAGS_C_EXTRA)
 
 MWCFLAGS_NITROSYSTEM = $(DEFINES) -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -nosyspath -stdinc
@@ -253,6 +256,9 @@ OPTFLAGS_LIB_OTHER ?= $(OPTFLAGS_SDK)
 PRECOMPILE_OBJ_LIB_OTHER_DIR = $(if $(filter $(MWCCVER_LIB_OTHER),$(MWCCVER_NITROSDK)),$(PRECOMPILE_OBJ_LIBOTHER_DIR),$(PRECOMPILE_OBJ_DIR))
 MW_COMPILE_LIB_BASE = $(MWCC_LIB_OTHER) $(OPTFLAGS_LIB_OTHER) $(MWCFLAGS_LIB) $(SRC_INCLUDE_FLAGS)
 MW_COMPILE_LIB = $(MW_COMPILE_LIB_BASE) -i $(PRECOMPILE_OBJ_LIB_OTHER_DIR) -prefix $(PRECOMPILE_OBJ_BASENAME)
+MW_COMPILE_LIB_DSE_BASE = $(MWCC_LIB_OTHER) $(OPTFLAGS_LIB_OTHER) $(MWCFLAGS_DSE) $(LIBRARY_INCLUDE_FLAGS)
+MW_COMPILE_LIB_DSE = $(MW_COMPILE_LIB_DSE_BASE) -i $(PRECOMPILE_OBJ_DSE_DIR) -prefix $(PRECOMPILE_OBJ_BASENAME)
+MW_COMPILE_DSE_PRECOMPILE = $(MW_COMPILE_LIB_DSE_BASE)
 MW_COMPILE_LIB_NITROSDK_BASE = $(MWCC_NITROSDK) $(OPTFLAGS_SDK) $(MWCFLAGS_NITROSDK) $(LIBRARY_INCLUDE_FLAGS) -ipa file
 MW_COMPILE_LIB_NITROSDK = $(MW_COMPILE_LIB_NITROSDK_BASE) -i $(PRECOMPILE_OBJ_NITROSDK_DIR) -prefix $(PRECOMPILE_OBJ_BASENAME)
 MW_COMPILE_NITROSDK_PRECOMPILE = $(MW_COMPILE_LIB_NITROSDK_BASE)
@@ -277,7 +283,7 @@ OVERLAYS          :=
 endif
 
 # Make sure build directories exist before compiling anything
-DUMMY := $(shell mkdir -p $(ALL_BUILDDIRS) $(PRECOMPILE_OBJ_DIR) $(PRECOMPILE_OBJ_NITROSDK_DIR) $(PRECOMPILE_OBJ_NITRODWC_DIR) $(PRECOMPILE_OBJ_NITROSYSTEM_DIR) $(PRECOMPILE_OBJ_LIBOTHER_DIR))
+DUMMY := $(shell mkdir -p $(ALL_BUILDDIRS) $(PRECOMPILE_OBJ_DIR) $(PRECOMPILE_OBJ_NITROSDK_DIR) $(PRECOMPILE_OBJ_NITRODWC_DIR) $(PRECOMPILE_OBJ_NITROSYSTEM_DIR) $(PRECOMPILE_OBJ_LIBOTHER_DIR) $(PRECOMPILE_OBJ_DSE_DIR))
 
 .SECONDARY:
 .SECONDEXPANSION:
@@ -319,6 +325,7 @@ ifeq ($(NODEP),)
 MW_COMPILE_LIB_NITROSDK += $(DEPFLAGS)
 MW_COMPILE_LIB_NITROSYSTEM += $(DEPFLAGS)
 MW_COMPILE_LIB_NITRODWC += $(DEPFLAGS)
+MW_COMPILE_LIB_DSE += $(DEPFLAGS)
   $(GLOBAL_ASM_OBJS): BUILD_C_SRC := $(ASM_PROCESSOR) "$(MW_COMPILE_SRC)" "$(MW_ASSEMBLE)"
   BUILD_C_SRC ?= $(MW_COMPILE_SRC) -c -o
   BUILD_C_LIB := $(MW_COMPILE_LIB) -c -o
@@ -329,6 +336,8 @@ $(NITROSDK_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITROSDK) -c -o
 $(NITROWIFI_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITROSDK) -c -o
 $(NITROSYSTEM_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITROSYSTEM) -c -o
 $(NITRODWC_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITRODWC) -I$(WORK_DIR)/lib/NitroDWC/include/base -I$(WORK_DIR)/lib/NitroDWC/include/gs -I$(WORK_DIR)/lib/NitroDWC/include/util -c -o
+DSE_C_OBJS := $(filter $(BUILD_DIR)/lib/DSE/%,$(LIB_C_OBJS))
+$(DSE_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_DSE) -c -o
 
 ifeq ($(LIB_C_SRCS_LIST),)
 $(BUILD_DIR)/lib/NitroSDK/snd/src/snd_util.o: BUILD_C_LIB := $(subst -ipa file,,$(MW_COMPILE_LIB_NITROSDK)) -c -o
@@ -363,11 +372,14 @@ $(PRECOMPILE_OBJ_NITROSYSTEM): $(PRECOMPILE_SRC_NITROSDK) $(FX_CONST_H)
 $(PRECOMPILE_OBJ_NITRODWC): $(PRECOMPILE_SRC_NITROSDK) $(FX_CONST_H)
 	$(MW_COMPILE_NITRODWC_PRECOMPILE) $(PRECOMPILE_SRC_NITROSDK) -precompile $(PRECOMPILE_OBJ_NITRODWC)
 
+$(PRECOMPILE_OBJ_DSE): $(PRECOMPILE_SRC_NITROSDK) $(FX_CONST_H)
+	$(MW_COMPILE_DSE_PRECOMPILE) $(PRECOMPILE_SRC_NITROSDK) -precompile $(PRECOMPILE_OBJ_DSE)
+
 $(PRECOMPILE_OBJ_LIBOTHER): $(PRECOMPILE_SRC) $(FX_CONST_H)
 	$(MW_COMPILE_LIBOTHER_PRECOMPILE) $(PRECOMPILE_SRC) -precompile $(PRECOMPILE_OBJ_LIBOTHER)
 
-$(BUILD_DIR)/lib/%.o: $(LIB_SRC_PREFIX)lib/%.c $(PRECOMPILE_OBJ) $(PRECOMPILE_OBJ_NITROSDK) $(PRECOMPILE_OBJ_NITRODWC) $(PRECOMPILE_OBJ_NITROSYSTEM)
-$(BUILD_DIR)/lib/%.o: $(LIB_SRC_PREFIX)lib/%.c $(BUILD_DIR)/lib/%.d $(PRECOMPILE_OBJ) $(PRECOMPILE_OBJ_NITROSDK) $(PRECOMPILE_OBJ_NITRODWC) $(PRECOMPILE_OBJ_NITROSYSTEM) $(PRECOMPILE_OBJ_LIBOTHER)
+$(BUILD_DIR)/lib/%.o: $(LIB_SRC_PREFIX)lib/%.c $(PRECOMPILE_OBJ) $(PRECOMPILE_OBJ_NITROSDK) $(PRECOMPILE_OBJ_NITRODWC) $(PRECOMPILE_OBJ_NITROSYSTEM) $(PRECOMPILE_OBJ_DSE)
+$(BUILD_DIR)/lib/%.o: $(LIB_SRC_PREFIX)lib/%.c $(BUILD_DIR)/lib/%.d $(PRECOMPILE_OBJ) $(PRECOMPILE_OBJ_NITROSDK) $(PRECOMPILE_OBJ_NITRODWC) $(PRECOMPILE_OBJ_NITROSYSTEM) $(PRECOMPILE_OBJ_LIBOTHER) $(PRECOMPILE_OBJ_DSE)
 	$(BUILD_C_LIB) $@ $< -I$(dir $<) -I$(dir $<)../include -I$(dir $<)../../include -I$(WORK_DIR)/lib/include/nitro_wl/ARM7
 	@$(call fixdep,$(BUILD_DIR)/lib/$*.d)
 

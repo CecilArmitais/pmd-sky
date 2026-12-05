@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start sub_0208DD04
-sub_0208DD04: ; 0x0208DD04
+	arm_func_start __msl_generic_count_bits64
+__msl_generic_count_bits64: ; 0x0208DD04
 	mov r3, r0, lsr #1
 	ldr r2, _0208DD8C ; =0x55555555
 	orr r3, r3, r1, lsl #31
@@ -43,19 +43,19 @@ sub_0208DD04: ; 0x0208DD04
 _0208DD8C: .word 0x55555555
 _0208DD90: .word 0x33333333
 _0208DD94: .word 0x0F0F0F0F
-	arm_func_end sub_0208DD04
+	arm_func_end __msl_generic_count_bits64
 
-	arm_func_start sub_0208DD98
-sub_0208DD98: ; 0x0208DD98
+	arm_func_start __signbitd
+__signbitd: ; 0x0208DD98
 	stmdb sp!, {r0, r1, r2, r3}
 	ldr r0, [sp, #4]
 	and r0, r0, #0x80000000
 	add sp, sp, #0x10
 	bx lr
-	arm_func_end sub_0208DD98
+	arm_func_end __signbitd
 
-	arm_func_start sub_0208DDAC
-sub_0208DDAC: ; 0x0208DDAC
+	arm_func_start __fpclassifyd
+__fpclassifyd: ; 0x0208DDAC
 	stmdb sp!, {r0, r1, r2, r3}
 	ldr r2, [sp, #4]
 	ldr r0, _0208DE14 ; =0x7FF00000
@@ -87,4 +87,4 @@ _0208DE08:
 	.align 2, 0
 _0208DE14: .word 0x7FF00000
 _0208DE18: .word 0x000FFFFF
-	arm_func_end sub_0208DDAC
+	arm_func_end __fpclassifyd

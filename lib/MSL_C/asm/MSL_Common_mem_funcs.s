@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start memset_internal
-memset_internal: ; 0x02087388
+	arm_func_start __fill_mem
+__fill_mem: ; 0x02087388
 	cmp r2, #0x20
 	and r3, r1, #0xff
 	blo _0208741C
@@ -58,4 +58,4 @@ _02087428:
 	subs r2, r2, #1
 	bne _02087428
 	bx lr
-	arm_func_end memset_internal
+	arm_func_end __fill_mem

@@ -3,12 +3,12 @@
 
 	.text
 
-	arm_func_start sub_0208E8EC
-sub_0208E8EC: ; 0x0208E8EC
+	arm_func_start _drsb
+_drsb: ; 0x0208E8EC
 	.byte 0x03, 0x10, 0x21, 0xE0
 	.byte 0x03, 0x30, 0x21, 0xE0, 0x03, 0x10, 0x21, 0xE0, 0x02, 0x00, 0x20, 0xE0, 0x02, 0x20, 0x20, 0xE0
 	.byte 0x02, 0x00, 0x20, 0xE0
-	arm_func_end sub_0208E8EC
+	arm_func_end _drsb
 
 	; Other names: _d_sub
 	arm_func_start _dsub
@@ -17,8 +17,8 @@ _dsub: ; 0x0208E904
 	eors ip, r1, r3
 	eormi r3, r3, #0x80000000
 	bmi __dadd_start
-	.global _0208E914
-_0208E914:
+	.global __dsub_start
+__dsub_start:
 	subs ip, r0, r2
 	sbcs lr, r1, r3
 	bhs _0208E934

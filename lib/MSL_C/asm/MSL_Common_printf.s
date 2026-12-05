@@ -825,7 +825,7 @@ double2hex: ; 0x02087F10
 	add r3, sp, #0xc
 	strb sl, [sp, #8]
 	strh sb, [sp, #0xa]
-	bl _num2dec
+	bl __num2dec
 	ldr r0, [sp, #0x68]
 	ldr r1, [sp, #0x6c]
 	bl fabs
@@ -1247,7 +1247,7 @@ float2str: ; 0x02088510
 	mov r2, r8
 	strb ip, [sp]
 	strh fp, [sp, #2]
-	bl _num2dec
+	bl __num2dec
 	ldrb r0, [sp, #8]
 	add r1, sp, #9
 	add r0, r1, r0
@@ -1751,8 +1751,8 @@ _02088C6C: .word _020B3218
 _02088C70: .word 0x66666667
 	arm_func_end float2str
 
-	arm_func_start __vsprintf_internal_slice
-__vsprintf_internal_slice: ; 0x02088C74
+	arm_func_start __pformatter
+__pformatter: ; 0x02088C74
 	stmdb sp!, {r0, r1, r2, r3}
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x22c
@@ -2335,10 +2335,10 @@ _0208947C:
 	.align 2, 0
 _02089490: .word _020B321C
 _02089494: .word _020B3220
-	arm_func_end __vsprintf_internal_slice
+	arm_func_end __pformatter
 
-	arm_func_start TryAppendToSlice
-TryAppendToSlice: ; 0x02089498
+	arm_func_start __StringWrite
+__StringWrite: ; 0x02089498
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r4, r0
 	ldr r3, [r4, #8]
@@ -2356,21 +2356,21 @@ TryAppendToSlice: ; 0x02089498
 	add r1, r1, r5
 	str r1, [r4, #8]
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end TryAppendToSlice
+	arm_func_end __StringWrite
 
-	arm_func_start __vsprintf_internal
-__vsprintf_internal: ; 0x020894DC
+	arm_func_start vsnprintf
+vsnprintf: ; 0x020894DC
 	stmdb sp!, {r4, r5, lr}
 	sub sp, sp, #0xc
 	mov r5, r0
 	mov r4, r1
 	mov ip, #0
-	ldr r0, _02089540 ; =TryAppendToSlice
+	ldr r0, _02089540 ; =__StringWrite
 	add r1, sp, #0
 	str r5, [sp]
 	str r4, [sp, #4]
 	str ip, [sp, #8]
-	bl __vsprintf_internal_slice
+	bl __pformatter
 	cmp r5, #0
 	addeq sp, sp, #0xc
 	ldmeqia sp!, {r4, r5, pc}
@@ -2386,18 +2386,18 @@ __vsprintf_internal: ; 0x020894DC
 	add sp, sp, #0xc
 	ldmia sp!, {r4, r5, pc}
 	.align 2, 0
-_02089540: .word TryAppendToSlice
-	arm_func_end __vsprintf_internal
+_02089540: .word __StringWrite
+	arm_func_end vsnprintf
 
 	arm_func_start vsprintf
 vsprintf: ; 0x02089544
-	ldr ip, _02089558 ; =__vsprintf_internal
+	ldr ip, _02089558 ; =vsnprintf
 	mov r3, r2
 	mov r2, r1
 	mvn r1, #0
 	bx ip
 	.align 2, 0
-_02089558: .word __vsprintf_internal
+_02089558: .word vsnprintf
 	arm_func_end vsprintf
 
 	arm_func_start snprintf
@@ -2408,7 +2408,7 @@ snprintf: ; 0x0208955C
 	bic r3, r3, #3
 	ldr r2, [sp, #0x10]
 	add r3, r3, #4
-	bl __vsprintf_internal
+	bl vsnprintf
 	ldmia sp!, {r3, lr}
 	add sp, sp, #0x10
 	bx lr
@@ -2423,7 +2423,7 @@ sprintf: ; 0x02089584
 	add r3, r1, #4
 	ldr r2, [sp, #0xc]
 	mvn r1, #0
-	bl __vsprintf_internal
+	bl vsnprintf
 	ldmia sp!, {r3, lr}
 	add sp, sp, #0x10
 	bx lr

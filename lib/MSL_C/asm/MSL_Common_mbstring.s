@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start mbtowc
-mbtowc: ; 0x020871BC
+	arm_func_start __mbtowc_noconv
+__mbtowc_noconv: ; 0x020871BC
 	cmp r1, #0
 	moveq r0, #0
 	bxeq lr
@@ -19,19 +19,19 @@ mbtowc: ; 0x020871BC
 	moveq r0, #0
 	movne r0, #1
 	bx lr
-	arm_func_end mbtowc
+	arm_func_end __mbtowc_noconv
 
-	arm_func_start TryAssignByte
-TryAssignByte: ; 0x020871F4
+	arm_func_start __wctomb_noconv
+__wctomb_noconv: ; 0x020871F4
 	cmp r0, #0
 	moveq r0, #0
 	strneb r1, [r0]
 	movne r0, #1
 	bx lr
-	arm_func_end TryAssignByte
+	arm_func_end __wctomb_noconv
 
-	arm_func_start TryAssignByteWrapper
-TryAssignByteWrapper: ; 0x02087208
+	arm_func_start wctomb
+wctomb: ; 0x02087208
 	stmdb sp!, {r3, lr}
 	ldr r2, _02087220 ; =_020B301C
 	ldr r2, [r2, #8]
@@ -40,7 +40,7 @@ TryAssignByteWrapper: ; 0x02087208
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02087220: .word _020B301C
-	arm_func_end TryAssignByteWrapper
+	arm_func_end wctomb
 
 	arm_func_start wcstombs
 wcstombs: ; 0x02087224
@@ -61,7 +61,7 @@ _02087248:
 	beq _02087294
 	mov r0, r6
 	add sb, sb, #2
-	bl TryAssignByteWrapper
+	bl wctomb
 	mov r5, r0
 	add r0, r7, r5
 	cmp r0, r8

@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start sub_0208C5D4
-sub_0208C5D4: ; 0x0208C5D4
+	arm_func_start frexp
+frexp: ; 0x0208C5D4
 	stmdb sp!, {r0, r1, r2, r3}
 	stmdb sp!, {r4, lr}
 	ldr r1, [sp, #0xc]
@@ -56,4 +56,4 @@ _0208C680: .word 0x7FF00000
 _0208C684: .word 0x43500000
 _0208C688: .word 0x800FFFFF
 _0208C68C: .word 0xFFFFFC02
-	arm_func_end sub_0208C5D4
+	arm_func_end frexp

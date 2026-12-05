@@ -103,8 +103,8 @@ _02086C4C:
 	ldmia sp!, {r4, pc}
 	arm_func_end fflush
 
-	arm_func_start _msl_strnicmp__02086FFC
-_msl_strnicmp__02086FFC: ; 0x02086C64
+	arm_func_start __msl_strnicmp
+__msl_strnicmp: ; 0x02086C64
 	stmdb sp!, {r3, r4, r5, lr}
 	cmp r2, #0
 	mov lr, #0
@@ -144,4 +144,4 @@ _02086CE0:
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _02086CE8: .word __lower_mapC
-	arm_func_end _msl_strnicmp__02086FFC
+	arm_func_end __msl_strnicmp

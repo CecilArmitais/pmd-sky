@@ -3,10 +3,10 @@
 
 	.text
 
-	arm_func_start sub_0208C8DC
-sub_0208C8DC: ; 0x0208C8DC
-	ldr ip, _0208C8E4 ; =sub_0208B404
+	arm_func_start pow
+pow: ; 0x0208C8DC
+	ldr ip, _0208C8E4 ; =__ieee754_pow
 	bx ip
 	.align 2, 0
-_0208C8E4: .word sub_0208B404
-	arm_func_end sub_0208C8DC
+_0208C8E4: .word __ieee754_pow
+	arm_func_end pow

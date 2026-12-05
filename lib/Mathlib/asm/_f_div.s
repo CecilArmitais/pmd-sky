@@ -3,11 +3,11 @@
 
 	.text
 
-	arm_func_start sub_0208F228
-sub_0208F228: ; 0x0208F228
+	arm_func_start _frdiv
+_frdiv: ; 0x0208F228
 	.byte 0x01, 0x00, 0x20, 0xE0, 0x01, 0x10, 0x20, 0xE0
 	.byte 0x01, 0x00, 0x20, 0xE0
-	arm_func_end sub_0208F228
+	arm_func_end _frdiv
 
 	; Other names: _f_div
 	arm_func_start _fdiv

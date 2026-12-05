@@ -14,8 +14,8 @@ _020B2FD0:
 	.byte 0x4D, 0x00, 0x00, 0x00
 	.global _020B2FD8
 _020B2FD8:
-	.word mbtowc
-	.word TryAssignByte
+	.word __mbtowc_noconv
+	.word __wctomb_noconv
 	.global _020B2FE0
 _020B2FE0:
 	.byte 0x20, 0x00, 0x00, 0x00

@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start sub_0208C58C
-sub_0208C58C: ; 0x0208C58C
+	arm_func_start copysign
+copysign: ; 0x0208C58C
 	stmdb sp!, {r0, r1, r2, r3}
 	ldr r1, [sp, #4]
 	ldr r0, [sp, #0xc]
@@ -15,4 +15,4 @@ sub_0208C58C: ; 0x0208C58C
 	str r1, [sp, #4]
 	add sp, sp, #0x10
 	bx lr
-	arm_func_end sub_0208C58C
+	arm_func_end copysign

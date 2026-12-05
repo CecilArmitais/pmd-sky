@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start sub_020895F4
-sub_020895F4: ; 0x020895F4
+	arm_func_start __StringRead
+__StringRead: ; 0x020895F4
 	cmp r2, #0
 	beq _02089610
 	cmp r2, #1
@@ -44,4 +44,4 @@ _02089668:
 _02089670:
 	mov r0, #0
 	bx lr
-	arm_func_end sub_020895F4
+	arm_func_end __StringRead

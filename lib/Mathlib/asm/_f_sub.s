@@ -3,11 +3,11 @@
 
 	.text
 
-	arm_func_start sub_0208F9F8
-sub_0208F9F8: ; 0x0208F9F8
+	arm_func_start _frsb
+_frsb: ; 0x0208F9F8
 	.byte 0x01, 0x00, 0x20, 0xE0, 0x01, 0x10, 0x20, 0xE0
 	.byte 0x01, 0x00, 0x20, 0xE0
-	arm_func_end sub_0208F9F8
+	arm_func_end _frsb
 
 	; Other names: _f_sub
 	arm_func_start _fsub

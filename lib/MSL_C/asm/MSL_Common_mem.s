@@ -46,7 +46,7 @@ _020872F4:
 memset: ; 0x02087308
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	bl memset_internal
+	bl __fill_mem
 	mov r0, r4
 	ldmia sp!, {r4, pc}
 	arm_func_end memset

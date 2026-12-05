@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start _strtoul
-_strtoul: ; 0x0208AE18
+	arm_func_start __strtoul
+__strtoul: ; 0x0208AE18
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	ldr r4, [sp, #0x38]
@@ -78,7 +78,7 @@ _0208AF14:
 	cmp r4, #0x10
 	beq _0208B048
 	b _0208B194
-	arm_func_end _strtoul
+	arm_func_end __strtoul
 
 	arm_func_start sub_0208AF20
 sub_0208AF20: ; 0x0208AF20
@@ -320,11 +320,11 @@ strtoul: ; 0x0208B200
 	add r1, sp, #0x18
 	str r1, [sp, #4]
 	add ip, sp, #0x14
-	ldr r2, _0208B290 ; =sub_020895F4
+	ldr r2, _0208B290 ; =__StringRead
 	add r3, sp, #0xc
 	sub r1, lr, #0x80000001
 	str ip, [sp, #8]
-	bl _strtoul
+	bl __strtoul
 	cmp r4, #0
 	ldrne r1, [sp, #0x1c]
 	addne r1, r5, r1
@@ -345,7 +345,7 @@ _0208B27C:
 	add sp, sp, #0x20
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_0208B290: .word sub_020895F4
+_0208B290: .word __StringRead
 _0208B294: .word errno
 	arm_func_end strtoul
 
@@ -364,11 +364,11 @@ strtol: ; 0x0208B298
 	add r1, sp, #0x18
 	str r1, [sp, #4]
 	add ip, sp, #0x14
-	ldr r2, _0208B358 ; =sub_020895F4
+	ldr r2, _0208B358 ; =__StringRead
 	add r3, sp, #0xc
 	sub r1, lr, #0x80000001
 	str ip, [sp, #8]
-	bl _strtoul
+	bl __strtoul
 	cmp r4, #0
 	ldrne r1, [sp, #0x1c]
 	addne r1, r5, r1
@@ -403,7 +403,7 @@ _0208B348:
 	add sp, sp, #0x20
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
-_0208B358: .word sub_020895F4
+_0208B358: .word __StringRead
 _0208B35C: .word errno
 	arm_func_end strtol
 

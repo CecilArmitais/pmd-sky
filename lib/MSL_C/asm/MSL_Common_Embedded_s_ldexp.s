@@ -3,14 +3,14 @@
 
 	.text
 
-	arm_func_start sub_0208C690
-sub_0208C690: ; 0x0208C690
+	arm_func_start ldexp
+ldexp: ; 0x0208C690
 	stmdb sp!, {r0, r1, r2, r3}
 	stmdb sp!, {r4, lr}
 	ldr r0, [sp, #8]
 	ldr r1, [sp, #0xc]
 	mov r4, r2
-	bl sub_0208DDAC
+	bl __fpclassifyd
 	cmp r0, #2
 	ble _0208C6C8
 	mov r0, #0
@@ -82,7 +82,7 @@ _0208C794:
 	ldr r3, [sp, #0xc]
 	ldr r0, _0208C8C8 ; =0x8800759C
 	ldr r1, _0208C8CC ; =0x7E37E43C
-	bl sub_0208C58C
+	bl copysign
 	mov r2, r0
 	mov r3, r1
 	ldr r0, _0208C8C8 ; =0x8800759C
@@ -113,7 +113,7 @@ _0208C800:
 	ldr r3, [sp, #0xc]
 	ldr r0, _0208C8C8 ; =0x8800759C
 	ldr r1, _0208C8CC ; =0x7E37E43C
-	bl sub_0208C58C
+	bl copysign
 	mov r2, r0
 	mov r3, r1
 	ldr r0, _0208C8C8 ; =0x8800759C
@@ -127,7 +127,7 @@ _0208C84C:
 	ldr r3, [sp, #0xc]
 	ldr r0, _0208C8BC ; =0xC2F8F359
 	ldr r1, _0208C8C0 ; =0x01A56E1F
-	bl sub_0208C58C
+	bl copysign
 	mov r2, r0
 	mov r3, r1
 	ldr r0, _0208C8BC ; =0xC2F8F359
@@ -161,4 +161,4 @@ _0208C8CC: .word 0x7E37E43C
 _0208C8D0: .word 0x800FFFFF
 _0208C8D4: .word 0x0000C350
 _0208C8D8: .word 0x3C900000
-	arm_func_end sub_0208C690
+	arm_func_end ldexp

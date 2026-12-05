@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start sub_0208DE48
-sub_0208DE48: ; 0x0208DE48
+	arm_func_start stricmp
+stricmp: ; 0x0208DE48
 	stmdb sp!, {r3, lr}
 	ldr r3, _0208DEAC ; =__lower_mapC
 _0208DE50:
@@ -35,22 +35,22 @@ _0208DE84:
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0208DEAC: .word __lower_mapC
-	arm_func_end sub_0208DE48
+	arm_func_end stricmp
 
 	arm_func_start strncasecmp
 strncasecmp: ; 0x0208DEB0
-	ldr ip, _0208DEB8 ; =_msl_strnicmp__02086FFC
+	ldr ip, _0208DEB8 ; =__msl_strnicmp
 	bx ip
 	.align 2, 0
-_0208DEB8: .word _msl_strnicmp__02086FFC
+_0208DEB8: .word __msl_strnicmp
 	arm_func_end strncasecmp
 
 	arm_func_start strcasecmp
 strcasecmp: ; 0x0208DEBC
-	ldr ip, _0208DEC4 ; =sub_0208DE48
+	ldr ip, _0208DEC4 ; =stricmp
 	bx ip
 	.align 2, 0
-_0208DEC4: .word sub_0208DE48
+_0208DEC4: .word stricmp
 	arm_func_end strcasecmp
 
 	; FP_fastI_v5t_LE.a

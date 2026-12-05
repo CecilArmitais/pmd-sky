@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start sub_0208B404
-sub_0208B404: ; 0x0208B404
+	arm_func_start __ieee754_pow
+__ieee754_pow: ; 0x0208B404
 	stmdb sp!, {r0, r1, r2, r3}
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x80
@@ -1145,7 +1145,7 @@ _0208C2B4:
 	strgt r3, [r0, #4]
 	bgt _0208C568
 	mov r2, r4
-	bl sub_0208DE1C
+	bl scalbn
 	str r0, [sp, #0x78]
 	str r1, [sp, #0x7c]
 _0208C568:
@@ -1158,4 +1158,4 @@ _0208C568:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	add sp, sp, #0x10
 	bx lr
-	arm_func_end sub_0208B404
+	arm_func_end __ieee754_pow

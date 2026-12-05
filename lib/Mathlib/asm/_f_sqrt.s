@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start sqrtf
-sqrtf: ; 0x0208F914
+	arm_func_start _fsqrt
+_fsqrt: ; 0x0208F914
 	stmdb sp!, {lr}
 	mov r2, #0xff
 	cmp r0, r2, lsl #23
@@ -69,4 +69,4 @@ _0208F9D4:
 	.align 2, 0
 _0208F9F0: .word 0x7FC00000
 _0208F9F4: .word errno
-	arm_func_end sqrtf
+	arm_func_end _fsqrt

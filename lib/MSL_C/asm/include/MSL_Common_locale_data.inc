@@ -1,3 +1,3 @@
 #pragma once
-.public mbtowc
-.public TryAssignByte
+.public __mbtowc_noconv
+.public __wctomb_noconv

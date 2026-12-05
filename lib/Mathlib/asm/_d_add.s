@@ -8,7 +8,7 @@ _dadd: ; 0x0208DEC8
 	stmdb sp!, {r4, lr}
 	eors ip, r1, r3
 	eormi r3, r3, #0x80000000
-	bmi _0208E914
+	bmi __dsub_start
 	.global __dadd_start
 __dadd_start:
 	subs ip, r0, r2

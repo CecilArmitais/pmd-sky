@@ -59,7 +59,7 @@ _02086770:
 	mov r1, sb
 	mov r2, r8
 	mov r3, r7
-	bl _fread
+	bl __fread
 	ldr r1, _020867BC ; =__cs_ref
 	mov r7, r0
 	ldr r0, [r1, r6, lsl #2]
@@ -79,8 +79,8 @@ _020867B8: .word __cs_id
 _020867BC: .word __cs_ref
 	arm_func_end fread
 
-	arm_func_start _fread
-_fread: ; 0x020867C0
+	arm_func_start __fread
+__fread: ; 0x020867C0
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #4
 	mov r7, r3
@@ -309,4 +309,4 @@ _02086AF4:
 	bl _u32_div_f
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, pc}
-	arm_func_end _fread
+	arm_func_end __fread

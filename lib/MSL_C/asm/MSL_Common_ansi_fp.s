@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start sub_0208C8E8
-sub_0208C8E8: ; 0x0208C8E8
+	arm_func_start __must_round
+__must_round: ; 0x0208C8E8
 	add r3, r0, #5
 	ldrb r2, [r3, r1]
 	add ip, r3, r1
@@ -34,10 +34,10 @@ _0208C938:
 	movne r0, #1
 	mvneq r0, #0
 	bx lr
-	arm_func_end sub_0208C8E8
+	arm_func_end __must_round
 
-	arm_func_start sub_0208C954
-sub_0208C954: ; 0x0208C954
+	arm_func_start __dorounddecup
+__dorounddecup: ; 0x0208C954
 	add r3, r0, #5
 	add r1, r3, r1
 	sub ip, r1, #1
@@ -59,15 +59,15 @@ _0208C964:
 _0208C998:
 	strb r1, [ip], #-1
 	b _0208C964
-	arm_func_end sub_0208C954
+	arm_func_end __dorounddecup
 
 	arm_func_start sub_0208C9A0
 sub_0208C9A0: ; 0x0208C9A0
 	bx lr
 	arm_func_end sub_0208C9A0
 
-	arm_func_start sub_0208C9A4
-sub_0208C9A4: ; 0x0208C9A4
+	arm_func_start __rounddec
+__rounddec: ; 0x0208C9A4
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r4, r1
 	mov r5, r0
@@ -76,18 +76,18 @@ sub_0208C9A4: ; 0x0208C9A4
 	ldrb r2, [r5, #4]
 	cmp r4, r2
 	ldmgeia sp!, {r3, r4, r5, pc}
-	bl sub_0208C8E8
+	bl __must_round
 	strb r4, [r5, #4]
 	cmp r0, #0
 	ldmltia sp!, {r3, r4, r5, pc}
 	mov r0, r5
 	mov r1, r4
-	bl sub_0208C954
+	bl __dorounddecup
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end sub_0208C9A4
+	arm_func_end __rounddec
 
-	arm_func_start sub_0208C9E4
-sub_0208C9E4: ; 0x0208C9E4
+	arm_func_start __ull2dec
+__ull2dec: ; 0x0208C9E4
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	mov r0, #0
@@ -143,10 +143,10 @@ _0208CAA0:
 	sub r0, r0, #1
 	strh r0, [sl, #2]
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	arm_func_end sub_0208C9E4
+	arm_func_end __ull2dec
 
-	arm_func_start sub_0208CAB0
-sub_0208CAB0: ; 0x0208CAB0
+	arm_func_start __timesdec
+__timesdec: ; 0x0208CAB0
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x40
 	ldrb r6, [r1, #4]
@@ -251,15 +251,15 @@ _0208CC10:
 	ldmeqia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _0208CC20:
 	ldrb r1, [r0, #4]
-	bl sub_0208C954
+	bl __dorounddecup
 	add sp, sp, #0x40
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
 _0208CC30: .word 0xCCCCCCCD
-	arm_func_end sub_0208CAB0
+	arm_func_end __timesdec
 
-	arm_func_start sub_0208CC34
-sub_0208CC34: ; 0x0208CC34
+	arm_func_start __str2dec
+__str2dec: ; 0x0208CC34
 	stmdb sp!, {r3, lr}
 	strh r2, [r0, #2]
 	mov ip, #0
@@ -303,12 +303,12 @@ _0208CCB0:
 	ldmeqia sp!, {r3, pc}
 _0208CCC4:
 	ldrb r1, [r0, #4]
-	bl sub_0208C954
+	bl __dorounddecup
 	ldmia sp!, {r3, pc}
-	arm_func_end sub_0208CC34
+	arm_func_end __str2dec
 
-	arm_func_start sub_0208CCD0
-sub_0208CCD0: ; 0x0208CCD0
+	arm_func_start __two_exp
+__two_exp: ; 0x0208CCD0
 	stmdb sp!, {r4, r5, lr}
 	sub sp, sp, #0x4c
 	mov r4, r1
@@ -372,127 +372,127 @@ _0208CDB4:
 	ldr r1, _0208D000 ; =_020B3268
 	mov r0, r5
 	mvn r2, #0x13
-	bl sub_0208CC34
+	bl __str2dec
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, pc}
 _0208CDCC:
 	ldr r1, _0208D004 ; =_020B3298
 	add r2, r2, #0x25
-	bl sub_0208CC34
+	bl __str2dec
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, pc}
 _0208CDE0:
 	ldr r1, _0208D008 ; =_020B32C0
 	add r2, r2, #0x2b
-	bl sub_0208CC34
+	bl __str2dec
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, pc}
 _0208CDF4:
 	ldr r1, _0208D00C ; =_020B32D8
 	add r2, r2, #0x30
-	bl sub_0208CC34
+	bl __str2dec
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, pc}
 _0208CE08:
 	ldr r1, _0208D010 ; =_020B32E8
 	add r2, r2, #0x32
-	bl sub_0208CC34
+	bl __str2dec
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, pc}
 _0208CE1C:
 	ldr r1, _0208D014 ; =_020B32F0
 	add r2, r2, #0x32
-	bl sub_0208CC34
+	bl __str2dec
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, pc}
 _0208CE30:
 	ldr r1, _0208D018 ; =_020B32F8
 	add r2, r2, #0x33
-	bl sub_0208CC34
+	bl __str2dec
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, pc}
 _0208CE44:
 	ldr r1, _0208D01C ; =_020B3300
 	add r2, r2, #0x33
-	bl sub_0208CC34
+	bl __str2dec
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, pc}
 _0208CE58:
 	ldr r1, _0208D020 ; =_020B3308
 	add r2, r2, #0x33
-	bl sub_0208CC34
+	bl __str2dec
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, pc}
 _0208CE6C:
 	ldr r1, _0208D024 ; =_020B330C
 	add r2, r2, #0x34
-	bl sub_0208CC34
+	bl __str2dec
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, pc}
 _0208CE80:
 	ldr r1, _0208D028 ; =_020B3310
 	add r2, r2, #0x34
-	bl sub_0208CC34
+	bl __str2dec
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, pc}
 _0208CE94:
 	ldr r1, _0208D02C ; =_020B3314
 	add r2, r2, #0x34
-	bl sub_0208CC34
+	bl __str2dec
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, pc}
 _0208CEA8:
 	ldr r1, _0208D030 ; =_020B3318
 	mov r2, #0
-	bl sub_0208CC34
+	bl __str2dec
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, pc}
 _0208CEBC:
 	ldr r1, _0208D034 ; =_020B331C
 	mov r2, #0
-	bl sub_0208CC34
+	bl __str2dec
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, pc}
 _0208CED0:
 	ldr r1, _0208D038 ; =_020B3320
 	mov r2, #0
-	bl sub_0208CC34
+	bl __str2dec
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, pc}
 _0208CEE4:
 	ldr r1, _0208D03C ; =_020B3324
 	mov r2, #0
-	bl sub_0208CC34
+	bl __str2dec
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, pc}
 _0208CEF8:
 	ldr r1, _0208D040 ; =_020B3328
 	mov r2, #1
-	bl sub_0208CC34
+	bl __str2dec
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, pc}
 _0208CF0C:
 	ldr r1, _0208D044 ; =_020B332C
 	mov r2, #1
-	bl sub_0208CC34
+	bl __str2dec
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, pc}
 _0208CF20:
 	ldr r1, _0208D048 ; =_020B3330
 	mov r2, #1
-	bl sub_0208CC34
+	bl __str2dec
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, pc}
 _0208CF34:
 	ldr r1, _0208D04C ; =_020B3334
 	mov r2, #2
-	bl sub_0208CC34
+	bl __str2dec
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, pc}
 _0208CF48:
 	ldr r1, _0208D050 ; =_020B3338
 	mov r2, #2
-	bl sub_0208CC34
+	bl __str2dec
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, pc}
 _0208CF5C:
@@ -500,11 +500,11 @@ _0208CF5C:
 	add r1, r4, r0, lsr #31
 	add r0, sp, #0x26
 	mov r1, r1, asr #1
-	bl sub_0208CCD0
+	bl __two_exp
 	add r1, sp, #0x26
 	mov r0, r5
 	mov r2, r1
-	bl sub_0208CAB0
+	bl __timesdec
 	tst r4, #1
 	addeq sp, sp, #0x4c
 	ldmeqia sp!, {r4, r5, pc}
@@ -527,17 +527,17 @@ _0208CF98:
 	ble _0208CFDC
 	ldr r1, _0208D034 ; =_020B331C
 	mov r2, #0
-	bl sub_0208CC34
+	bl __str2dec
 	b _0208CFE8
 _0208CFDC:
 	ldr r1, _0208D02C ; =_020B3314
 	mvn r2, #0
-	bl sub_0208CC34
+	bl __str2dec
 _0208CFE8:
 	add r1, sp, #0
 	add r2, sp, #0x26
 	mov r0, r5
-	bl sub_0208CAB0
+	bl __timesdec
 	add sp, sp, #0x4c
 	ldmia sp!, {r4, r5, pc}
 	.align 2, 0
@@ -562,10 +562,10 @@ _0208D044: .word _020B332C
 _0208D048: .word _020B3330
 _0208D04C: .word _020B3334
 _0208D050: .word _020B3338
-	arm_func_end sub_0208CCD0
+	arm_func_end __two_exp
 
-	arm_func_start sub_0208D054
-sub_0208D054: ; 0x0208D054
+	arm_func_start __equals_dec
+__equals_dec: ; 0x0208D054
 	stmdb sp!, {r4, lr}
 	ldrb r3, [r0, #5]
 	cmp r3, #0
@@ -629,10 +629,10 @@ _0208D124:
 _0208D12C:
 	mov r0, #0
 	ldmia sp!, {r4, pc}
-	arm_func_end sub_0208D054
+	arm_func_end __equals_dec
 
-	arm_func_start sub_0208D134
-sub_0208D134: ; 0x0208D134
+	arm_func_start __less_dec
+__less_dec: ; 0x0208D134
 	stmdb sp!, {r3, r4, r5, lr}
 	ldrb r2, [r0, #5]
 	cmp r2, #0
@@ -695,10 +695,10 @@ _0208D208:
 	movlt r0, #1
 	movge r0, #0
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end sub_0208D134
+	arm_func_end __less_dec
 
-	arm_func_start sub_0208D214
-sub_0208D214: ; 0x0208D214
+	arm_func_start __minus_dec
+__minus_dec: ; 0x0208D214
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r6, r0
 	mov r5, #9
@@ -892,10 +892,10 @@ _0208D4A8:
 	add r1, r1, #1
 	strb r1, [r0, #4]
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
-	arm_func_end sub_0208D214
+	arm_func_end __minus_dec
 
-	arm_func_start sub_0208D4B8
-sub_0208D4B8: ; 0x0208D4B8
+	arm_func_start __num2dec_internal
+__num2dec_internal: ; 0x0208D4B8
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x58
 	mov r8, r1
@@ -903,7 +903,7 @@ sub_0208D4B8: ; 0x0208D4B8
 	mov r7, r0
 	mov r0, r8
 	mov r1, r6
-	bl sub_0208DD98
+	bl __signbitd
 	cmp r0, #0
 	movne r1, #1
 	moveq r1, #0
@@ -926,7 +926,7 @@ sub_0208D4B8: ; 0x0208D4B8
 _0208D524:
 	mov r0, r8
 	mov r1, r6
-	bl sub_0208DDAC
+	bl __fpclassifyd
 	cmp r0, #2
 	bgt _0208D570
 	strb r5, [r7]
@@ -936,7 +936,7 @@ _0208D524:
 	mov r0, r8
 	mov r1, r6
 	strb r2, [r7, #4]
-	bl sub_0208DDAC
+	bl __fpclassifyd
 	cmp r0, #1
 	moveq r0, #0x4e
 	movne r0, #0x49
@@ -957,7 +957,7 @@ _0208D594:
 	add r2, sp, #8
 	mov r0, r8
 	mov r1, r6
-	bl sub_0208C5D4
+	bl frexp
 	mov r4, r0
 	mov r6, r1
 	orr ip, r4, #0
@@ -973,37 +973,37 @@ _0208D594:
 	adc r1, r3, r2
 	str r4, [sp]
 	str r6, [sp, #4]
-	bl sub_0208DD04
+	bl __msl_generic_count_bits64
 	rsb r8, r0, #0x35
 	ldr r1, [sp, #8]
 	add r0, sp, #0xc
 	sub r1, r1, r8
-	bl sub_0208CCD0
+	bl __two_exp
 	mov r0, r4
 	mov r1, r6
 	mov r2, r8
-	bl sub_0208C690
+	bl ldexp
 	bl _ll_ufrom_d
 	mov r2, r1
 	mov r1, r0
 	add r0, sp, #0x32
-	bl sub_0208C9E4
+	bl __ull2dec
 	mov r0, r7
 	add r1, sp, #0x32
 	add r2, sp, #0xc
-	bl sub_0208CAB0
+	bl __timesdec
 	strb r5, [r7]
 	add sp, sp, #0x58
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end sub_0208D4B8
+	arm_func_end __num2dec_internal
 
-	arm_func_start _num2dec
-_num2dec: ; 0x0208D638
+	arm_func_start __num2dec
+__num2dec: ; 0x0208D638
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r4, r3
 	ldrsh r5, [r0, #2]
 	mov r0, r4
-	bl sub_0208D4B8
+	bl __num2dec_internal
 	ldrb r0, [r4, #5]
 	cmp r0, #9
 	ldmhiia sp!, {r3, r4, r5, pc}
@@ -1011,7 +1011,7 @@ _num2dec: ; 0x0208D638
 	movgt r5, #0x20
 	mov r0, r4
 	mov r1, r5
-	bl sub_0208C9A4
+	bl __rounddec
 	ldrb r0, [r4, #4]
 	cmp r0, r5
 	bge _0208D69C
@@ -1044,10 +1044,10 @@ _0208D6BC:
 	cmp r2, r0
 	blt _0208D6BC
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end _num2dec
+	arm_func_end __num2dec
 
-	arm_func_start _dec2num
-_dec2num: ; 0x0208D6E0
+	arm_func_start __dec2num
+__dec2num: ; 0x0208D6E0
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xfc
 	mov r4, r0
@@ -1061,7 +1061,7 @@ _dec2num: ; 0x0208D6E0
 	mov r0, #0
 	ldrne r3, _0208DCE8 ; =0xBFF00000
 	mov r1, r0
-	bl sub_0208C58C
+	bl copysign
 	add sp, sp, #0xfc
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _0208D720:
@@ -1081,7 +1081,7 @@ _0208D740:
 	mov r0, #0
 	ldrne r3, _0208DCE8 ; =0xBFF00000
 	mov r1, r0
-	bl sub_0208C58C
+	bl copysign
 	add sp, sp, #0xfc
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _0208D768:
@@ -1095,7 +1095,7 @@ _0208D768:
 	bl _f2d
 	mov r2, r5
 	mov r3, r4
-	bl sub_0208C58C
+	bl copysign
 	add sp, sp, #0xfc
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _0208D79C:
@@ -1154,10 +1154,10 @@ _0208D840:
 	ldr r1, _0208DCF4 ; =_020B333C
 	mov r2, #0x134
 	ldrsh fp, [sp, #0xd8]
-	bl sub_0208CC34
+	bl __str2dec
 	add r0, sp, #0xb0
 	add r1, sp, #0xd6
-	bl sub_0208D134
+	bl __less_dec
 	cmp r0, #0
 	beq _0208D8B0
 	ldrsb r0, [r4]
@@ -1170,7 +1170,7 @@ _0208D840:
 	bl _f2d
 	mov r2, r5
 	mov r3, r4
-	bl sub_0208C58C
+	bl copysign
 	add sp, sp, #0xfc
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _0208D8B0:
@@ -1241,7 +1241,7 @@ _0208D988:
 	mov r2, r0
 	ldr r1, _0208DCFC ; =0x40140000
 	mov r0, #0
-	bl sub_0208C8DC
+	bl pow
 	mov r2, r0
 	mov r3, r1
 	ldr r0, [sp, #8]
@@ -1257,7 +1257,7 @@ _0208D9CC:
 	mov r2, r0
 	ldr r1, _0208DCFC ; =0x40140000
 	mov r0, #0
-	bl sub_0208C8DC
+	bl pow
 	mov r2, r0
 	mov r3, r1
 	ldr r0, [sp, #8]
@@ -1269,10 +1269,10 @@ _0208DA04:
 	ldr r0, [sp, #8]
 	ldr r1, [sp, #0xc]
 	mov r2, fp
-	bl sub_0208C690
+	bl ldexp
 	str r0, [sp, #8]
 	str r1, [sp, #0xc]
-	bl sub_0208DDAC
+	bl __fpclassifyd
 	cmp r0, #2
 	bne _0208DA38
 	ldr r0, _0208DD00 ; =0x7FEFFFFF
@@ -1285,15 +1285,15 @@ _0208DA38:
 	add r0, sp, #0x8a
 	add r4, sp, #0
 	mov r5, #0
-	bl sub_0208D4B8
+	bl __num2dec_internal
 	add r0, sp, #0x8a
 	add r1, sp, #0xd6
-	bl sub_0208D054
+	bl __equals_dec
 	cmp r0, #0
 	bne _0208DCAC
 	add r0, sp, #0x8a
 	add r1, sp, #0xd6
-	bl sub_0208D134
+	bl __less_dec
 	cmp r0, #0
 	movne r5, #1
 	ldr r1, [sp, #8]
@@ -1310,7 +1310,7 @@ _0208DA94:
 	adds r0, r0, #1
 	adc r1, r1, #0
 	stmia r4, {r0, r1}
-	bl sub_0208DDAC
+	bl __fpclassifyd
 	cmp r0, #2
 	beq _0208DCAC
 	b _0208DAD4
@@ -1325,12 +1325,12 @@ _0208DAD4:
 	ldr r1, [sp]
 	ldr r2, [sp, #4]
 	add r0, sp, #0x64
-	bl sub_0208D4B8
+	bl __num2dec_internal
 	cmp r5, #0
 	beq _0208DB00
 	add r0, sp, #0x64
 	add r1, sp, #0xd6
-	bl sub_0208D134
+	bl __less_dec
 	cmp r0, #0
 	beq _0208DC24
 _0208DB00:
@@ -1338,7 +1338,7 @@ _0208DB00:
 	bne _0208DBDC
 	add r0, sp, #0xd6
 	add r1, sp, #0x64
-	bl sub_0208D134
+	bl __less_dec
 	cmp r0, #0
 	bne _0208DBDC
 	add r3, sp, #0x8a
@@ -1416,14 +1416,14 @@ _0208DC24:
 	add r0, sp, #0x3e
 	add r1, sp, #0xd6
 	add r2, sp, #0x8a
-	bl sub_0208D214
+	bl __minus_dec
 	add r0, sp, #0x18
 	add r1, sp, #0x64
 	add r2, sp, #0xd6
-	bl sub_0208D214
+	bl __minus_dec
 	add r0, sp, #0x3e
 	add r1, sp, #0x18
-	bl sub_0208D054
+	bl __equals_dec
 	cmp r0, #0
 	beq _0208DC88
 	ldr r1, [sp, #8]
@@ -1441,7 +1441,7 @@ _0208DC24:
 _0208DC88:
 	add r0, sp, #0x3e
 	add r1, sp, #0x18
-	bl sub_0208D134
+	bl __less_dec
 	cmp r0, #0
 	bne _0208DCAC
 	ldr r1, [sp]
@@ -1473,4 +1473,4 @@ _0208DCF4: .word _020B333C
 _0208DCF8: .word pow_10
 _0208DCFC: .word 0x40140000
 _0208DD00: .word 0x7FEFFFFF
-	arm_func_end _dec2num
+	arm_func_end __dec2num

@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start _strtold
-_strtold: ; 0x02089ADC
+	arm_func_start __strtold
+__strtold: ; 0x02089ADC
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xa8
 	ldr r4, [sp, #0xd0]
@@ -1148,7 +1148,7 @@ _0208AA64:
 	ldr r1, [sp, #0x20]
 	add r0, sp, #0x80
 	strh r1, [sp, #0x82]
-	bl _dec2num
+	bl __dec2num
 	mov r4, r0
 	mov r6, r1
 	mov r0, #0
@@ -1335,7 +1335,7 @@ _0208ACFC:
 	ldmia r4, {r0, r1}
 	add sp, sp, #0xa8
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	arm_func_end _strtold
+	arm_func_end __strtold
 
 	arm_func_start strtold
 strtold: ; 0x0208AD28
@@ -1347,12 +1347,12 @@ strtold: ; 0x0208AD28
 	str r0, [sp, #8]
 	add r4, sp, #0xc
 	str r7, [sp, #4]
-	ldr r1, _0208ADFC ; =sub_020895F4
+	ldr r1, _0208ADFC ; =__StringRead
 	add r2, sp, #4
 	add r3, sp, #0x10
 	sub r0, r0, #0x80000001
 	str r4, [sp]
-	bl _strtold
+	bl __strtold
 	mov r5, r1
 	mov r4, r0
 	cmp r6, #0
@@ -1395,7 +1395,7 @@ _0208ADEC:
 	add sp, sp, #0x14
 	ldmia sp!, {r4, r5, r6, r7, pc}
 	.align 2, 0
-_0208ADFC: .word sub_020895F4
+_0208ADFC: .word __StringRead
 _0208AE00: .word 0x7FEFFFFF
 _0208AE04: .word errno
 	arm_func_end strtold

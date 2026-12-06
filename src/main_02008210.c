@@ -2,9 +2,9 @@
 
 void CardPullOutWithStatus(u32 status);
 
-void FileRom_HandleOpen(struct file_stream* file, const char* filepath) {
+void FileRom_HandleOpen(FSFile* file, const char* filepath) {
     while (TRUE) {
-        if (FS_OpenFile(&file->file,(const char*)filepath) != 0) {
+        if (FS_OpenFile(file,(const char*)filepath) != 0) {
             return;
         }
         CardPullOutWithStatus(1);

@@ -10,9 +10,9 @@ extern u8 _022A5A08[];
 extern s8 GetLanguage(); 
 extern s8 _020AFCEC;
 extern const char * _020AFCF0[10];
-extern struct file_stream _022A59C0;
+extern FSFile _022A59C0;
 
-void FileClose(struct file_stream* file);
+void FileClose(FSFile* file);
 
 void sub_020257FC(void)
 {
@@ -72,7 +72,7 @@ void CopyNStringFromId(char* buf, int string_id, int buf_len)
     strncpy(buf,buffer,buf_len);
 }
 
-extern struct file_stream _022A7A0C;
+extern FSFile _022A7A0C;
 extern const char _0209AAD8;
 extern const char _022A7A08;
 

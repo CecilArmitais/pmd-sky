@@ -6,7 +6,7 @@
 
 #define VRAM      0x6000000
 
-extern void FileClose(struct file_stream* file);
+extern void FileClose(FSFile* file);
 extern void LoadFileFromRom(struct iovec* iov, const char* filepath, u32 flags);
 
 #define FREE_AND_SET_NULL(ptr)          \
@@ -37,7 +37,7 @@ const RGB_Array ov11_02320BE4 = {0, 0, 0, 0};
 void LoadBackgroundAttributes(struct bg_list_entry* entry, int bgId)
 {
     s32 i;
-    struct file_stream file;
+    FSFile file;
 
     FileRom_InitDataTransfer();
     FileRom_Veneer_FileInit(&file);

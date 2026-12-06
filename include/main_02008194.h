@@ -12,6 +12,6 @@ void FileRom_StopDataTransfer(void);
 void sub_020081C8(void);
 void sub_020081DC(void);
 void sub_020081F0(void);
-void FileRom_Veneer_FileInit(struct file_stream* file);
+void FileRom_Veneer_FileInit(FSFile* file);
 
 #endif

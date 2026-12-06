@@ -53,7 +53,7 @@ void sub_020081F0(void)
     sub_02002E10(_020AF368);
 }
 
-void FileRom_Veneer_FileInit(struct file_stream* file)
+void FileRom_Veneer_FileInit(FSFile* file)
 {
-    FS_InitFile(&file->file);
+    FS_InitFile(file);
 }

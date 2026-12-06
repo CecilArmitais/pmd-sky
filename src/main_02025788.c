@@ -2,7 +2,7 @@
 #include <file_rom.h>
 #include <file.h>
 
-extern struct file_stream _022A59C0;
+extern FSFile _022A59C0;
 
 void GetStringFromFile(u8* buf,s32 string_id)
 {

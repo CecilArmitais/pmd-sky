@@ -24,7 +24,7 @@ struct directory {
     struct directory_entry* table_of_content;
     u32 zero; // Loaded from file, but is always zero here. Seemingly unused.
     u32 nb_entry_table_of_content; // loaded from file
-    struct file_stream opened_file;
+    FSFile opened_file;
 };
 
 // Open a Pack file, to be read later. Initialise the output structure.

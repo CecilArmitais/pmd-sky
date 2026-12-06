@@ -608,7 +608,7 @@ Static main
 	Object lib/MSL_C/asm/MSL_Common_strtold_rodata.o
 	Object lib/MSL_C/asm/MSL_Common_Embedded_e_pow_rodata.o
 	Object asm/main_data_020AEF00.o
-	Object asm/main_rodata_020AFCE4.o
+	Object asm/main_data_020AFC80.o
 	Object lib/DSE/asm/main_data_020B0B7C.o
 	Object lib/NitroSDK/gx/src/gx.o (.data)
 	Object lib/NitroSDK/os/src/os_irqTable.o (.data)
@@ -1352,7 +1352,8 @@ Overlay OVY_11
 	Object src/overlay_11_022E9E74.o
 	Object asm/overlay_11_022EA024.o
 	Object src/ground_bg.o
-	Object asm/overlay_11_022ECD24_data.o
+	Object asm/overlay_11_rodata_02320C08.o
+	Object asm/overlay_11_data_02324C60.o
 	Object src/overlay_11_022ED69C.o
 	Object asm/overlay_11_022EDD14.o
 	Object src/ground_bg_1.o
@@ -1454,7 +1455,8 @@ Overlay OVY_24
 	Object src/overlay_24_init.o
 	Object asm/overlay_24.o
 	Object src/overlay_24_end.o
-	Object asm/overlay_24_rodata.o
+	Object asm/overlay_24_rodata_0238C508.o
+	Object asm/overlay_24_data_0238C600.o
 }
 Overlay OVY_25
 {

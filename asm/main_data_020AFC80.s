@@ -1,7 +1,7 @@
 	.include "asm/macros.inc"
-	.include "main_rodata_020AFCE4.inc"
+	.include "main_data_020AFC80.inc"
 
-	.data
+	.section .data, 32
 	.global RENDER_3D
 RENDER_3D:
 	.byte 0x00, 0x00, 0x80, 0x00

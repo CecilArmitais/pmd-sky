@@ -1,7 +1,7 @@
 #ifndef PMDSKY_FILE_ROM_H
 #define PMDSKY_FILE_ROM_H
 
-#include <file.h>
+#include <nitro/fs/file.h>
 
 extern void FileRom_InitDataTransfer(void);
 extern void FileRom_StopDataTransfer(void);

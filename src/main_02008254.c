@@ -1,7 +1,6 @@
 #include "main_02008254.h"
 #include <file_rom.h>
 #include "main_02003D2C.h"
-#include "main_0207F818.h"
 
 u32 FileGetSize(FSFile* file)
 {

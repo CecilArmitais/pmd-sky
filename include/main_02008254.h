@@ -1,7 +1,7 @@
 #ifndef PMDSKY_MAIN_02008254_H
 #define PMDSKY_MAIN_02008254_H
 
-#include <file.h>
+#include <nitro/fs/file.h>
 
 // Gets the size of an open file.
 // file: FSFile pointer

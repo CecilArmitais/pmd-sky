@@ -1,7 +1,7 @@
 #ifndef PMDSKY_MAIN_02008194_H
 #define PMDSKY_MAIN_02008194_H
 
-#include "file.h"
+#include <nitro/fs/file.h>
 
 struct unk_020AF360 {
     u8 field_0x0[4];

@@ -3,7 +3,7 @@
 
 #include "util.h"
 
-#include <file.h>
+#include <nitro/fs/file.h>
 
 struct unk_02094C18 {
     u32 field_0x0[0x3A];

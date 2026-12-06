@@ -1,6 +1,6 @@
 #include "main_02025788.h"
 #include <file_rom.h>
-#include <file.h>
+#include <nitro/fs/file.h>
 
 extern FSFile _022A59C0;
 

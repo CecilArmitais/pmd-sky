@@ -114,8 +114,6 @@
 .public strncmp
 .public strstr
 .public strtold
-.public sub_0208C9A0
-.public sub_0208EED4
 .public sys_readc
 .public sys_writec
 .public wcslen

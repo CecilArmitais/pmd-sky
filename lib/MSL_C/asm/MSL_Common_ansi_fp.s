@@ -59,12 +59,9 @@ _0208C964:
 _0208C998:
 	strb r1, [ip], #-1
 	b _0208C964
-	arm_func_end __dorounddecup
-
-	arm_func_start sub_0208C9A0
-sub_0208C9A0: ; 0x0208C9A0
+_0208C9A0:
 	bx lr
-	arm_func_end sub_0208C9A0
+	arm_func_end __dorounddecup
 
 	arm_func_start __rounddec
 __rounddec: ; 0x0208C9A4

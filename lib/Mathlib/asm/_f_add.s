@@ -158,12 +158,9 @@ _0208EEC0:
 _0208EECC:
 	mvn r0, #0x80000000
 	bx lr
-	arm_func_end _fadd
-
-	arm_func_start sub_0208EED4
-sub_0208EED4: ; 0x0208EED4
+_0208EED4:
 	mvn r0, #0x80000000
 	bx lr
-	arm_func_end sub_0208EED4
+	arm_func_end _fadd
 
 	; Other names: _d_fgt

@@ -118,11 +118,6 @@
 .public strtol
 .public strtold
 .public strtoul
-.public sub_0208AF20
-.public sub_0208AFCC
-.public sub_0208B008
-.public sub_0208C9A0
-.public sub_0208EED4
 .public sys_readc
 .public sys_writec
 .public wcslen

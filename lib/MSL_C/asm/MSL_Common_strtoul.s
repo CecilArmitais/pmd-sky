@@ -66,10 +66,10 @@ _0208AEDC:
 	b _0208B194
 _0208AEF0: ; jump table
 	b _0208B194 ; case 0
-	b sub_0208AF20 ; case 1
-	b sub_0208AFCC ; case 2
+	b _0208AF20 ; case 1
+	b _0208AFCC ; case 2
 	b _0208B194 ; case 3
-	b sub_0208B008 ; case 4
+	b _0208B008 ; case 4
 	b _0208B194 ; case 5
 	b _0208B194 ; case 6
 	b _0208B194 ; case 7
@@ -78,10 +78,7 @@ _0208AF14:
 	cmp r4, #0x10
 	beq _0208B048
 	b _0208B194
-	arm_func_end __strtoul
-
-	arm_func_start sub_0208AF20
-sub_0208AF20: ; 0x0208AF20
+_0208AF20:
 	cmp r6, #0
 	blt _0208AF30
 	cmp r6, #0x80
@@ -131,10 +128,7 @@ _0208AF98:
 _0208AFC4:
 	mov r4, #2
 	b _0208B194
-	arm_func_end sub_0208AF20
-
-	arm_func_start sub_0208AFCC
-sub_0208AFCC: ; 0x0208AFCC
+_0208AFCC:
 	cmp sb, #0
 	cmpne sb, #0x10
 	bne _0208B000
@@ -151,10 +145,7 @@ sub_0208AFCC: ; 0x0208AFCC
 _0208B000:
 	mov r4, #8
 	b _0208B194
-	arm_func_end sub_0208AFCC
-
-	arm_func_start sub_0208B008
-sub_0208B008: ; 0x0208B008
+_0208B008:
 	cmp r6, #0x58
 	cmpne r6, #0x78
 	bne _0208B038
@@ -303,7 +294,7 @@ _0208B1DC:
 	.align 2, 0
 _0208B1F8: .word __ctype_mapC
 _0208B1FC: .word __upper_mapC
-	arm_func_end sub_0208B008
+	arm_func_end __strtoul
 
 	arm_func_start strtoul
 strtoul: ; 0x0208B200

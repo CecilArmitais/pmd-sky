@@ -1,5 +1,5 @@
 	.include "asm/macros.inc"
-	.include "main_0206C1BC.inc"
+	.include "include/main_0206C1BC.inc"
 
 	.text
 

@@ -383,11 +383,11 @@ Static main
 	Object asm/main_0206A878.o
 	Object src/main_0206C0D8.o
 	Object lib/DSE/src/main_0206C184.o
-	Object asm/main_0206C1BC.o
-	Object src/main_0206C98C.o
-	Object asm/main_0206C9BC.o
-	Object src/main_0207191C.o
-	Object src/main_02071A14.o
+	Object lib/DSE/asm/main_0206C1BC.o
+	Object lib/DSE/src/main_0206C98C.o
+	Object lib/DSE/asm/main_0206C9BC.o
+	Object lib/DSE/src/main_0207191C.o
+	Object lib/DSE/src/main_02071A14.o
 	Object lib/DSE/src/main_02071A98.o
 	Object lib/DSE/src/main_02071AC0.o
 	Object lib/DSE/src/main_02071AE0.o
@@ -427,7 +427,7 @@ Static main
 	Object lib/DSE/src/dc_lfo.o
 	Object lib/DSE/asm/dc_lfo_1.o
 	Object lib/DSE/src/dc_lfo_2.o
-	Object asm/main_02075600.o
+	Object lib/DSE/asm/main_02075600.o
 	Object asm/crypto_rc4.o
 	Object asm/crypto_rc4s_arm4cw.o
 

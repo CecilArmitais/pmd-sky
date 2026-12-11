@@ -11,13 +11,13 @@ PROC_S       := arm4t
 PROC_LD      := v4t
 LCF_TEMPLATE := ARM7-TS.lcf.template
 OPTFLAGS     := -O4,s
-GLB_DEFINES  := -DSDK_ARM7
+GLB_DEFINES  := -DSDK_ARM7 -DSDK_TS -DSDK_CODE_ARM -DSDK_FINALROM -DSDK_NOINIT
 
 MWCCVER_NITROSDK := 2.0/sp1p2
 OPTFLAGS_SDK     := -O4,s
 LIB_SRC_PREFIX   := ../
 PRECOMPILE_SRC_NITROSDK := ../lib/include/pch/nitro_pch.pch
-EXTRA_LIB_OBJS := $(BUILD_DIR)/lib/NitroSDK/ctrdg/src/ARM7/ctrdg_ARM7.o
+EXTRA_LIB_OBJS := $(BUILD_DIR)/lib/NitroSDK/ctrdg/src/ARM7/ctrdg_1.o $(BUILD_DIR)/lib/NitroSDK/rtc/src/ARM7/gpio_1.o
 
 LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/math/src/math.c \
@@ -98,7 +98,7 @@ LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/wm/src/ARM7/req_EndScan.c \
 	../lib/NitroSDK/wm/src/ARM7/req_StartConnect.c \
 	../lib/NitroSDK/wm/src/ARM7/req_StartParent.c \
-	../lib/NitroSDK/rtc/src/ARM7/gpio_1.c \
+	../lib/NitroSDK/rtc/src/ARM7/gpio.c \
 	../lib/NitroSDK/card/src/ARM7/card_request.c \
 	../lib/NitroSDK/wm/src/ARM7/req_MeasureChannel.c \
 	../lib/NitroSDK/wm/src/ARM7/req_Reset.c \
@@ -147,11 +147,23 @@ LIB_C_SRCS_LIST := \
 	../lib/NitroSDK/os/src/ARM7/os_terminate.c \
 	../lib/NitroSDK/components/ichneumon/src/main.c \
 	../lib/NitroSDK/init/src/ARM7/crt0.c
-MWCFLAGS_C_EXTRA := -DSDK_TS -DSDK_CODE_ARM -DSDK_FINALROM -DSDK_CW -DSDK_CW_FORCE_EXPORT_SUPPORT -DNNS_FINALROM -DSDK_NOINIT -fp soft -sym on
+MWCFLAGS_C_EXTRA := -fp soft -sym on
 
 include ../common.mk
 
-$(BUILD_DIR)/lib/NitroSDK/ctrdg/src/ARM7/ctrdg_ARM7.o: $(BUILD_DIR)/lib/NitroSDK/ctrdg/src/ARM7/ctrdg.o
+WL_ARM7_C_OBJS := $(filter $(BUILD_DIR)/lib/NitroSDK/wl_arm7/%,$(LIB_C_OBJS))
+$(WL_ARM7_C_OBJS): LIB_C_EXTRA_INCLUDES := -I$(WORK_DIR)/lib/include/nitro_wl/ARM7
+
+WM_ARM7_C_OBJS := $(filter $(BUILD_DIR)/lib/NitroSDK/wm/src/ARM7/%,$(LIB_C_OBJS))
+$(WM_ARM7_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITROSDK) -I$(WORK_DIR)/lib/NitroSDK/wm/include/ARM7 -c -o
+
+WVR_ARM7_C_OBJS := $(filter $(BUILD_DIR)/lib/NitroSDK/wvr/src/ARM7/%,$(LIB_C_OBJS))
+$(WVR_ARM7_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITROSDK) -I$(WORK_DIR)/lib/NitroSDK/wm/include -I$(WORK_DIR)/lib/NitroSDK/wm/include/ARM7 -c -o
+
+$(BUILD_DIR)/lib/NitroSDK/ctrdg/src/ARM7/ctrdg_1.o: $(BUILD_DIR)/lib/NitroSDK/ctrdg/src/ARM7/ctrdg.o
+	cp $< $@
+
+$(BUILD_DIR)/lib/NitroSDK/rtc/src/ARM7/gpio_1.o: $(BUILD_DIR)/lib/NitroSDK/rtc/src/ARM7/gpio.o
 	cp $< $@
 
 tidy:

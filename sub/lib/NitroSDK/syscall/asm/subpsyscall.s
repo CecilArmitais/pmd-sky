@@ -1,4 +1,4 @@
-	.include "asm/macros.inc"
+#include <asm/macros/function.inc>
 
     .section .text
     non_word_aligned_thumb_func_start SVC_SoftReset

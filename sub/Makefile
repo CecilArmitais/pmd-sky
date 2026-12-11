@@ -154,8 +154,6 @@ include ../common.mk
 $(BUILD_DIR)/lib/NitroSDK/ctrdg/src/ARM7/ctrdg_ARM7.o: $(BUILD_DIR)/lib/NitroSDK/ctrdg/src/ARM7/ctrdg.o
 	cp $< $@
 
-$(PRECOMPILE_OBJ) $(PRECOMPILE_OBJ_NITROSDK) $(PRECOMPILE_OBJ_NITROSYSTEM) $(PRECOMPILE_OBJ_NITRODWC): DEFINES = $(GLB_DEFINES) -DSDK_4M
-
 tidy:
 	$(RM) -r $(BUILD_DIR)
 

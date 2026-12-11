@@ -117,13 +117,16 @@ _0208F87C:
 _0208F8C4:
 	mov r0, r0, lsl #1
 	b _0208F8F4
+	.global __f_result_INF
 __f_result_INF:
 	mov r0, #0xff000000
 	orr r0, r2, r0, lsr #1
 	bx lr
+	.global __f_result_x_NaN
 __f_result_x_NaN:
 	mvn r0, #0x80000000
 	bx lr
+	.global __f_result_invalid
 __f_result_invalid:
 	mvn r0, #0x80000000
 	bx lr

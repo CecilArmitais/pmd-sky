@@ -3,7 +3,7 @@
 
 	.text
 
-	arm_func_start count_digits
+	arm_local_func_start count_digits
 count_digits: ; 0x022D3C00
 	b _022D3C08
 _022D3C04:
@@ -81,7 +81,7 @@ _022D3CD0:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	arm_func_end CPSi_big_add
 
-	arm_func_start CPSi_big_add_small
+	arm_local_func_start CPSi_big_add_small
 CPSi_big_add_small: ; 0x022D3CF4
 	stmdb sp!, {r4, lr}
 	cmp r3, #0
@@ -184,7 +184,7 @@ _022D3E1C:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	arm_func_end CPSi_big_sub
 
-	arm_func_start CPSi_big_sub_small
+	arm_local_func_start CPSi_big_sub_small
 CPSi_big_sub_small: ; 0x022D3E40
 	stmdb sp!, {r4, lr}
 	cmp r3, #0
@@ -217,7 +217,7 @@ _022D3E8C:
 	ldmia sp!, {r4, pc}
 	arm_func_end CPSi_big_sub_small
 
-	arm_func_start CPSi_big_compare
+	arm_local_func_start CPSi_big_compare
 CPSi_big_compare: ; 0x022D3EA8
 	subs ip, r2, #1
 	bmi _022D3ED8
@@ -237,7 +237,7 @@ _022D3ED8:
 	bx lr
 	arm_func_end CPSi_big_compare
 
-	arm_func_start CPSi_big_add_part
+	arm_local_func_start CPSi_big_add_part
 CPSi_big_add_part: ; 0x022D3EE0
 	stmdb sp!, {r3, lr}
 	b _022D3F00
@@ -306,7 +306,7 @@ _022D3F9C:
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	arm_func_end CPSi_big_mult
 
-	arm_func_start CPSi_big_mult_small
+	arm_local_func_start CPSi_big_mult_small
 CPSi_big_mult_small: ; 0x022D3FC0
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r6, r1
@@ -342,7 +342,7 @@ _022D4010:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end CPSi_big_mult_small
 
-	arm_func_start CPSi_big_sqr
+	arm_local_func_start CPSi_big_sqr
 CPSi_big_sqr: ; 0x022D4038
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sb, r1
@@ -432,14 +432,14 @@ _022D4148:
 _022D4168: .word 0x7FFF8000
 	arm_func_end CPSi_big_sqr
 
-	arm_func_start get48bits_1
+	arm_local_func_start get48bits_1
 get48bits_1: ; 0x022D416C
 	ldrh r1, [r0]
 	mov r0, #0
 	bx lr
 	arm_func_end get48bits_1
 
-	arm_func_start get48bits_2
+	arm_local_func_start get48bits_2
 get48bits_2: ; 0x022D4178
 	ldrh r1, [r0]
 	ldrh r0, [r0, #-2]
@@ -447,7 +447,7 @@ get48bits_2: ; 0x022D4178
 	bx lr
 	arm_func_end get48bits_2
 
-	arm_func_start get48bits_3
+	arm_local_func_start get48bits_3
 get48bits_3: ; 0x022D4188
 	ldrh r1, [r0]
 	ldrh r2, [r0, #-2]
@@ -456,7 +456,7 @@ get48bits_3: ; 0x022D4188
 	bx lr
 	arm_func_end get48bits_3
 
-	arm_func_start get64bits
+	arm_local_func_start get64bits
 get64bits: ; 0x022D419C
 	ldrh r2, [r0]
 	ldrh r3, [r0, #-2]
@@ -713,7 +713,7 @@ _022D4524: .word CPSiAlloc
 _022D4528: .word CPSiFree
 	arm_func_end CPSi_big_power
 
-	arm_func_start CPSi_big_modinv
+	arm_local_func_start CPSi_big_modinv
 CPSi_big_modinv: ; 0x022D452C
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x14
@@ -802,7 +802,7 @@ _022D463C:
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	arm_func_end CPSi_big_modinv
 
-	arm_func_start CPSi_big_montmult
+	arm_local_func_start CPSi_big_montmult
 CPSi_big_montmult: ; 0x022D4678
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r6, r3
@@ -1074,4 +1074,3 @@ _022D4A3C:
 	strgtb r1, [r0]
 	bx lr
 	arm_func_end CPSi_char_from_big
-

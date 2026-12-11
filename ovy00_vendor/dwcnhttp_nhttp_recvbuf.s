@@ -3,7 +3,7 @@
 
 	.text
 
-	arm_func_start setupGetcharFromHdrRecvBuf
+	arm_local_func_start setupGetcharFromHdrRecvBuf
 setupGetcharFromHdrRecvBuf: ; 0x022F1A14
 	stmdb sp!, {r3, lr}
 	cmp r1, #0x400
@@ -34,7 +34,7 @@ _022F1A54:
 _022F1A6C: .word 0x000001FF
 	arm_func_end setupGetcharFromHdrRecvBuf
 
-	arm_func_start getcharFromHdrRecvBuf
+	arm_local_func_start getcharFromHdrRecvBuf
 getcharFromHdrRecvBuf: ; 0x022F1A70
 	ldr r3, [r1]
 	cmp r3, #0
@@ -354,4 +354,3 @@ NHTTPi_RecvBufN: ; 0x022F1E24
 	.align 2, 0
 _022F1E90: .word 0xFFFFFC15
 	arm_func_end NHTTPi_RecvBufN
-

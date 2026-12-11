@@ -113,3 +113,13 @@ _022F1A0C: .word OS_SendMessage
 _022F1A10: .word g_CommThreadMessageQueue
 	arm_func_end NHTTPi_kickCommThread
 
+	.bss
+
+g_CommThreadMessageArray:
+	.space 0x4
+g_MutexIdList:
+	.space 0x18
+g_CommThreadMessageQueue:
+	.space 0x20
+g_CommThread:
+	.space 0xC0

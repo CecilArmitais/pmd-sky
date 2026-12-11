@@ -40,6 +40,7 @@ _0208E250:
 _0208E258:
 	orrs r3, r0, r1, lsl #12
 	bne __f_underflow
+	.global __f_result_zero
 __f_result_zero:
 	mov r0, r2
 	bx lr
@@ -67,11 +68,13 @@ _0208E268:
 	bx lr
 _0208E2BC:
 	orr r0, r0, r1, lsl #12
+	.global __f_very_tiny_result
 __f_very_tiny_result:
 	movs r1, r0
 	mov r0, r2
 	addne r0, r0, #1
 	bx lr
+	.global __f_underflow
 __f_underflow:
 	mov r0, r2
 	bx lr

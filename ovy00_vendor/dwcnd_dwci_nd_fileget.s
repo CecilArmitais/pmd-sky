@@ -17,4 +17,3 @@ DWCi_Ndi_response_contents: ; 0x022F0D44
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
 	arm_func_end DWCi_Ndi_response_contents
-

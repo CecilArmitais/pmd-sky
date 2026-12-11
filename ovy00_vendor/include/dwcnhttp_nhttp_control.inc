@@ -3,5 +3,5 @@
 .public NHTTPi_compareToken
 .public NHTTPi_error
 .public NHTTPi_memfind
-.public NHTTPi_strMultipartBound
 .public NHTTPi_strlen
+.public NHTTPi_strMultipartBound

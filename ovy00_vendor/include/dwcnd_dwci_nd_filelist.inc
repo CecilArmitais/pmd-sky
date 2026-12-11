@@ -6,4 +6,3 @@
 .public DWCi_Ndi_strToInt
 .public NHTTP_GetBodyAll
 .public NHTTP_GetHeaderField
-.public ov00_0231A5FC

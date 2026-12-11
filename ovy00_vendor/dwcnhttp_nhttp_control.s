@@ -3,7 +3,7 @@
 
 	.text
 
-	arm_func_start addHdrList
+	arm_local_func_start addHdrList
 addHdrList: ; 0x022F1424
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov sb, r0
@@ -105,7 +105,7 @@ _022F1578:
 	bx lr
 	arm_func_end NHTTPi_getHdrFromList
 
-	arm_func_start incAscii
+	arm_local_func_start incAscii
 incAscii: ; 0x022F1580
 	add r0, r0, #1
 	and r0, r0, #0xff
@@ -123,7 +123,7 @@ _022F15A8:
 	bx lr
 	arm_func_end incAscii
 
-	arm_func_start checkTagPost
+	arm_local_func_start checkTagPost
 checkTagPost: ; 0x022F15B4
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
@@ -228,4 +228,3 @@ NHTTP_SetCAChain: ; 0x022F16EC
 	moveq r0, #1
 	bx lr
 	arm_func_end NHTTP_SetCAChain
-

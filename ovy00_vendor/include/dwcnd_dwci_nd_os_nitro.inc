@@ -6,6 +6,3 @@
 .public OS_LockMutex
 .public OS_SendMessage
 .public OS_UnlockMutex
-.public g_MutexAttr
-.public g_MutexHttp
-.public g_rightHTTPComm

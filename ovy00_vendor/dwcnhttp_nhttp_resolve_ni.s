@@ -45,4 +45,3 @@ _022F26D0:
 	strb r4, [r2, r1]
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end NHTTPi_resolveHostname
-

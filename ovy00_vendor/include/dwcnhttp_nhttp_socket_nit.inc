@@ -2,11 +2,10 @@
 .public CPS_SslAddRandomSeed
 .public OS_GetLowEntropyData
 .public OS_Sleep
-.public SOCL_EnableSsl
 .public SOC_Close
 .public SOC_Connect
 .public SOC_Recv
 .public SOC_Send
 .public SOC_Shutdown
 .public SOC_Socket
-.public ssl_seed
+.public SOCL_EnableSsl

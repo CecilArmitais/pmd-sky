@@ -23,4 +23,3 @@ _022EFEC8:
 	.align 2, 0
 _022EFED4: .word DWCi_Ndi_nhttpid
 	arm_func_end DWCi_NdCancelAsync
-

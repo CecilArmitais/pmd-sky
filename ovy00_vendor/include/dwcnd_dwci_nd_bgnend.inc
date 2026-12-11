@@ -1,5 +1,4 @@
 #pragma once
-.public DWCi_Ndi_dwcgamecd
 .public DWCi_Ndi_encodeBASE64
 .public DWCi_Ndi_exitHttpCallback
 .public DWCi_Ndi_exitLockGlobal
@@ -9,12 +8,7 @@
 .public DWCi_Ndi_getUserAgent
 .public DWCi_Ndi_initHttpCallback
 .public DWCi_Ndi_initLockGlobal
-.public DWCi_Ndi_macaddr
 .public DWCi_Ndi_memcpy
-.public DWCi_Ndi_password
-.public DWCi_Ndi_strApinfo
 .public DWCi_Ndi_strlen
-.public DWCi_Ndi_userAgent
 .public NHTTP_CleanupAsync
 .public NHTTP_Startup
-.public cleanupCallback

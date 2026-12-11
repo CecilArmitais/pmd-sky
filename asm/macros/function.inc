@@ -7,6 +7,12 @@
 	.arm
 	.endm
 
+	.macro arm_local_func_start name
+	.balign 4, 0
+	.type \name, @function
+	.arm
+	.endm
+
 	.macro arm_func_end name
 	.size \name, .-\name
 	.endm

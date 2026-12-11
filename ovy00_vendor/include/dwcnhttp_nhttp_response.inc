@@ -6,4 +6,3 @@
 .public NHTTPi_loadFromHdrRecvBuf
 .public NHTTPi_skipSpaceHdrRecvBuf
 .public NHTTPi_strcmp
-.public ov00_0231A620

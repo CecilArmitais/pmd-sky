@@ -27,7 +27,7 @@ _022EF80C: .word DWCi_Ndi_dlattr
 _022EF810: .word DWCi_Ndi_free
 	arm_func_end DWCi_Ndi_freeAttr
 
-	arm_func_start setAttr
+	arm_local_func_start setAttr
 setAttr: ; 0x022EF814
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r1
@@ -120,4 +120,3 @@ _022EF944:
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, pc}
 	arm_func_end DWCi_NdSetAttr
-

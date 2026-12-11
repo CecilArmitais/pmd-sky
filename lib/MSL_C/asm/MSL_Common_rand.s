@@ -29,3 +29,7 @@ srand: ; 0x020895E4
 	.align 2, 0
 _020895F0: .word random_next
 	arm_func_end srand
+
+	.data
+random_next:
+	.byte 0x01, 0x00, 0x00, 0x00

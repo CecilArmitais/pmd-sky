@@ -3,7 +3,7 @@
 
 	.text
 
-	arm_func_start strAlloc
+	arm_local_func_start strAlloc
 strAlloc: ; 0x022EFC3C
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r0
@@ -144,7 +144,7 @@ _022EFE28: .word DWCi_Ndi_password
 _022EFE2C: .word DWCi_Ndi_strApinfo
 	arm_func_end DWCi_NdStartup
 
-	arm_func_start nhttpCleanupCallback
+	arm_local_func_start nhttpCleanupCallback
 nhttpCleanupCallback: ; 0x022EFE30
 	stmdb sp!, {r3, lr}
 	bl DWCi_Ndi_freeAttr
@@ -181,3 +181,52 @@ _022EFE94: .word NHTTP_CleanupAsync
 _022EFE98: .word nhttpCleanupCallback
 	arm_func_end DWCi_NdCleanupAsync
 
+	.bss
+
+cleanupCallback:
+	.space 0x4
+	.global DWCi_Ndi_isExistApinfo
+DWCi_Ndi_isExistApinfo:
+	.space 0x4
+	.global DWCi_Ndi_authtoken
+DWCi_Ndi_authtoken:
+	.space 0x4
+	.global DWCi_Ndi_alloc
+DWCi_Ndi_alloc:
+	.space 0x4
+	.global DWCi_Ndi_serverURL
+DWCi_Ndi_serverURL:
+	.space 0x4
+	.global DWCi_Ndi_isOpened
+DWCi_Ndi_isOpened:
+	.space 0x4
+	.global DWCi_Ndi_dlcallback
+DWCi_Ndi_dlcallback:
+	.space 0x4
+	.global DWCi_Ndi_error
+DWCi_Ndi_error:
+	.space 0x4
+	.global DWCi_Ndi_free
+DWCi_Ndi_free:
+	.space 0x4
+	.global DWCi_Ndi_nhttpid
+DWCi_Ndi_nhttpid:
+	.space 0x4
+	.global DWCi_Ndi_dlattr
+DWCi_Ndi_dlattr:
+	.space 0xC
+	.global DWCi_Ndi_dwcgamecd
+DWCi_Ndi_dwcgamecd:
+	.space 0xC
+	.global DWCi_Ndi_macaddr
+DWCi_Ndi_macaddr:
+	.space 0x14
+	.global DWCi_Ndi_strApinfo
+DWCi_Ndi_strApinfo:
+	.space 0x18
+	.global DWCi_Ndi_password
+DWCi_Ndi_password:
+	.space 0x1C
+	.global DWCi_Ndi_userAgent
+DWCi_Ndi_userAgent:
+	.space 0x24

@@ -74,4 +74,3 @@ NHTTPi_memcpy: ; 0x022F2C48
 	.align 2, 0
 _022F2C5C: .word MI_CpuCopy8
 	arm_func_end NHTTPi_memcpy
-

@@ -68,7 +68,7 @@ NHTTP_CleanupAsync: ; 0x022F13A0
 	mov ip, #0x800
 	ldr r0, _022F13DC ; =g_CleanupThread
 	ldr r1, _022F13E0 ; =NHTTPi_CleanupThreadProc
-	ldr r3, _022F13E4 ; =g_CommThreadMessageArray
+	ldr r3, _022F13E4 ; =g_CleanupThreadStack + 0x800
 	str ip, [sp]
 	mov ip, #0x10
 	str ip, [sp, #4]
@@ -80,10 +80,10 @@ NHTTP_CleanupAsync: ; 0x022F13A0
 	.align 2, 0
 _022F13DC: .word g_CleanupThread
 _022F13E0: .word NHTTPi_CleanupThreadProc
-_022F13E4: .word g_CommThreadMessageArray
+_022F13E4: .word g_CleanupThreadStack + 0x800
 	arm_func_end NHTTP_CleanupAsync
 
-	arm_func_start NHTTPi_CleanupThreadProc
+	arm_local_func_start NHTTPi_CleanupThreadProc
 NHTTPi_CleanupThreadProc: ; 0x022F13E8
 	stmdb sp!, {r4, lr}
 	mov r4, r0
@@ -103,3 +103,35 @@ NHTTPi_CleanupThreadProc: ; 0x022F13E8
 _022F1420: .word NHTTPi_isOpened
 	arm_func_end NHTTPi_CleanupThreadProc
 
+	.bss
+
+	.global NHTTPi_isOpened
+NHTTPi_isOpened:
+	.space 0x4
+	.global NHTTPi_error
+NHTTPi_error:
+	.space 0x4
+	.global NHTTPi_alloc
+NHTTPi_alloc:
+	.space 0x4
+	.global NHTTPi_free
+NHTTPi_free:
+	.space 0x4
+	.global NHTTPi_reqCurrent
+NHTTPi_reqCurrent:
+	.space 0x4
+	.global NHTTPi_isThreadEnd
+NHTTPi_isThreadEnd:
+	.space 0x4
+g_CommThreadStack:
+	.space 0x4
+	.global NHTTPi_idRequest
+NHTTPi_idRequest:
+	.space 0x4
+	.global NHTTPi_reqQueue
+NHTTPi_reqQueue:
+	.space 0x4
+g_CleanupThread:
+	.space 0xC0
+g_CleanupThreadStack:
+	.space 0x800

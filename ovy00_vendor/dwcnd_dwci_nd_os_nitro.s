@@ -137,3 +137,11 @@ _022F1114:
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, pc}
 	arm_func_end DWCi_Ndi_getMacAddress
 
+	.bss
+
+g_rightHTTPComm:
+	.space 0x4
+g_MutexHttp:
+	.space 0x18
+g_MutexAttr:
+	.space 0x18

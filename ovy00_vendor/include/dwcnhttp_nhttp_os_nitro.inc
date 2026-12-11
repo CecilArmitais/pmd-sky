@@ -11,7 +11,3 @@
 .public OS_SendMessage
 .public OS_UnlockMutex
 .public OS_WakeupThreadDirect
-.public g_CommThread
-.public g_CommThreadMessageArray
-.public g_CommThreadMessageQueue
-.public g_MutexIdList

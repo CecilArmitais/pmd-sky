@@ -3,7 +3,7 @@
 
 	.text
 
-	arm_func_start sys_writec
+	arm_local_func_start sys_writec
 sys_writec: ; 0x020907F4
 	str lr, [sp, #-4]!
 	mov r1, r0
@@ -12,7 +12,7 @@ sys_writec: ; 0x020907F4
 	ldr pc, [sp], #4
 	arm_func_end sys_writec
 
-	arm_func_start sys_readc
+	arm_local_func_start sys_readc
 sys_readc: ; 0x02090808
 	str lr, [sp, #-4]!
 	mov r1, #0

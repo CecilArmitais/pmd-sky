@@ -3,7 +3,7 @@
 
 	.text
 
-	arm_func_start SslAuthCallback
+	arm_local_func_start SslAuthCallback
 SslAuthCallback: ; 0x022F298C
 	tst r0, #0x8000
 	bicne r0, r0, #0x8000
@@ -186,3 +186,7 @@ NHTTPi_SocCancel: ; 0x022F2B98
 	ldmia sp!, {r3, pc}
 	arm_func_end NHTTPi_SocCancel
 
+	.bss
+
+ssl_seed:
+	.space 0x20

@@ -39,4 +39,3 @@ DWCi_Ndi_memcpy: ; 0x022F1178
 	.align 2, 0
 _022F118C: .word MI_CpuCopy8
 	arm_func_end DWCi_Ndi_memcpy
-

@@ -1,4 +1,5 @@
 	.include "asm/macros.inc"
+	.include "include/MSL_Common_buffer_io.inc"
 
 	.text
 
@@ -107,4 +108,3 @@ _020866A4:
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end __flush_buffer
-

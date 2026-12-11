@@ -159,4 +159,3 @@ NHTTPi_getReqFromReqQueue: ; 0x022F18E4
 _022F18F0: .word NHTTPi_getHdrFromList
 _022F18F4: .word NHTTPi_reqQueue
 	arm_func_end NHTTPi_getReqFromReqQueue
-

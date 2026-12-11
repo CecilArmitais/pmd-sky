@@ -3,7 +3,7 @@
 
 	.text
 
-	arm_func_start find_session_from_id
+	arm_local_func_start find_session_from_id
 find_session_from_id: ; 0x022CFAEC
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	mov r7, r0
@@ -48,7 +48,7 @@ _022CFB70:
 _022CFB7C: .word session
 	arm_func_end find_session_from_id
 
-	arm_func_start find_session_from_IP
+	arm_local_func_start find_session_from_IP
 find_session_from_IP: ; 0x022CFB80
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
@@ -96,7 +96,7 @@ _022CFC10:
 _022CFC1C: .word session
 	arm_func_end find_session_from_IP
 
-	arm_func_start cache_session
+	arm_local_func_start cache_session
 cache_session: ; 0x022CFC20
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r8, r0
@@ -164,7 +164,7 @@ _022CFCC8:
 _022CFD08: .word session
 	arm_func_end cache_session
 
-	arm_func_start purge_session
+	arm_local_func_start purge_session
 purge_session: ; 0x022CFD0C
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
@@ -198,7 +198,7 @@ _022CFD64:
 _022CFD70: .word session
 	arm_func_end purge_session
 
-	arm_func_start date2sec
+	arm_local_func_start date2sec
 date2sec: ; 0x022CFD74
 	stmdb sp!, {lr}
 	sub sp, sp, #0x1c
@@ -235,7 +235,7 @@ CPS_SetSslHandshakePriority: ; 0x022CFDBC
 _022CFDC8: .word pairlist
 	arm_func_end CPS_SetSslHandshakePriority
 
-	arm_func_start enter_computebound
+	arm_local_func_start enter_computebound
 enter_computebound: ; 0x022CFDCC
 	stmdb sp!, {r3, r4, r5, lr}
 	ldr r0, _022CFE10 ; =pairlist
@@ -259,7 +259,7 @@ _022CFE10: .word pairlist
 _022CFE14: .word OSi_ThreadInfo
 	arm_func_end enter_computebound
 
-	arm_func_start exit_computebound
+	arm_local_func_start exit_computebound
 exit_computebound: ; 0x022CFE18
 	stmdb sp!, {r3, lr}
 	mov r1, r0
@@ -288,7 +288,7 @@ CPS_SetRootCa: ; 0x022CFE3C
 _022CFE60: .word OSi_ThreadInfo
 	arm_func_end CPS_SetRootCa
 
-	arm_func_start get_rootCA
+	arm_local_func_start get_rootCA
 get_rootCA: ; 0x022CFE64
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r6, [r0, #0x818]
@@ -313,7 +313,7 @@ _022CFEA8:
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	arm_func_end get_rootCA
 
-	arm_func_start cert_item_len
+	arm_local_func_start cert_item_len
 cert_item_len: ; 0x022CFEB0
 	ldr r1, [r0]
 	ldrb r2, [r1]
@@ -339,7 +339,7 @@ _022CFEF4:
 	bx lr
 	arm_func_end cert_item_len
 
-	arm_func_start make_dn
+	arm_local_func_start make_dn
 make_dn: ; 0x022CFF00
 	ldrsb r3, [r0]
 	mov ip, r0
@@ -374,7 +374,7 @@ _022CFF60:
 	bx lr
 	arm_func_end make_dn
 
-	arm_func_start parse_time
+	arm_local_func_start parse_time
 parse_time: ; 0x022CFF6C
 	stmdb sp!, {r4, lr}
 	ldrb ip, [r0, #1]
@@ -412,7 +412,7 @@ _022CFFB8:
 	ldmia sp!, {r4, pc}
 	arm_func_end parse_time
 
-	arm_func_start cert_item
+	arm_local_func_start cert_item
 cert_item: ; 0x022CFFEC
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
@@ -773,7 +773,7 @@ _022D04C4:
 _022D04D8: .word object
 	arm_func_end cert_item
 
-	arm_func_start validate_signature
+	arm_local_func_start validate_signature
 validate_signature: ; 0x022D04DC
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #4
@@ -888,7 +888,7 @@ _022D067C: .word CPSiAlloc
 _022D0680: .word CPSiFree
 	arm_func_end validate_signature
 
-	arm_func_start auth_cert
+	arm_local_func_start auth_cert
 auth_cert: ; 0x022D0684
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
@@ -953,7 +953,7 @@ _022D0740:
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end auth_cert
 
-	arm_func_start chars_till_end
+	arm_local_func_start chars_till_end
 chars_till_end: ; 0x022D0768
 	mov r2, r0
 	b _022D0774
@@ -968,7 +968,7 @@ _022D0774:
 	bx lr
 	arm_func_end chars_till_end
 
-	arm_func_start compare_fqdn
+	arm_local_func_start compare_fqdn
 compare_fqdn: ; 0x022D078C
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r0
@@ -1002,7 +1002,7 @@ _022D07A8:
 	ldmia sp!, {r4, r5, r6, pc}
 	arm_func_end compare_fqdn
 
-	arm_func_start rcv_certificate
+	arm_local_func_start rcv_certificate
 rcv_certificate: ; 0x022D07F8
 	stmdb sp!, {r0, r1, r2, r3}
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
@@ -1150,7 +1150,7 @@ _022D09F8:
 	bx lr
 	arm_func_end rcv_certificate
 
-	arm_func_start rcv_server_hello
+	arm_local_func_start rcv_server_hello
 rcv_server_hello: ; 0x022D0A1C
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r6, r0
@@ -1203,7 +1203,7 @@ _022D0AB0:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end rcv_server_hello
 
-	arm_func_start has_method
+	arm_local_func_start has_method
 has_method: ; 0x022D0AD0
 	stmdb sp!, {r4, lr}
 	cmp r1, #0
@@ -1228,7 +1228,7 @@ _022D0B14:
 	ldmia sp!, {r4, pc}
 	arm_func_end has_method
 
-	arm_func_start select_method
+	arm_local_func_start select_method
 select_method: ; 0x022D0B1C
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r4, _022D0B78 ; =pairlist
@@ -1259,7 +1259,7 @@ _022D0B64:
 _022D0B78: .word pairlist
 	arm_func_end select_method
 
-	arm_func_start version_ok
+	arm_local_func_start version_ok
 version_ok: ; 0x022D0B7C
 	cmp r0, #3
 	moveq r0, #1
@@ -1267,7 +1267,7 @@ version_ok: ; 0x022D0B7C
 	bx lr
 	arm_func_end version_ok
 
-	arm_func_start client_hello_v2
+	arm_local_func_start client_hello_v2
 client_hello_v2: ; 0x022D0B8C
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r6, r1
@@ -1324,7 +1324,7 @@ _022D0C44:
 _022D0C50: .word 0x55555556
 	arm_func_end client_hello_v2
 
-	arm_func_start client_hello
+	arm_local_func_start client_hello
 client_hello: ; 0x022D0C54
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r1
@@ -1368,7 +1368,7 @@ _022D0CB4:
 	ldmia sp!, {r4, r5, r6, pc}
 	arm_func_end client_hello
 
-	arm_func_start decrypt_premaster_secret
+	arm_local_func_start decrypt_premaster_secret
 decrypt_premaster_secret: ; 0x022D0CF0
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x18
@@ -1519,7 +1519,7 @@ _022D0F28: .word CPSiAlloc
 _022D0F2C: .word CPSiFree
 	arm_func_end decrypt_premaster_secret
 
-	arm_func_start create_ms_sub
+	arm_local_func_start create_ms_sub
 create_ms_sub: ; 0x022D0F30
 	stmdb sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x14
@@ -1562,7 +1562,7 @@ create_ms_sub: ; 0x022D0F30
 	ldmia sp!, {r3, r4, r5, r6, pc}
 	arm_func_end create_ms_sub
 
-	arm_func_start create_master_secret
+	arm_local_func_start create_master_secret
 create_master_secret: ; 0x022D0FCC
 	stmdb sp!, {r4, lr}
 	sub sp, sp, #0x30
@@ -1591,7 +1591,7 @@ _022D1024: .word ov00_0231891C
 _022D1028: .word ov00_02318920
 	arm_func_end create_master_secret
 
-	arm_func_start create_key_block
+	arm_local_func_start create_key_block
 create_key_block: ; 0x022D102C
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x24
@@ -1719,7 +1719,7 @@ _022D11D0:
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	arm_func_end create_key_block
 
-	arm_func_start rcv_client_key_exchange
+	arm_local_func_start rcv_client_key_exchange
 rcv_client_key_exchange: ; 0x022D11F8
 	stmdb sp!, {r4, lr}
 	mov r4, r0
@@ -1738,7 +1738,7 @@ rcv_client_key_exchange: ; 0x022D11F8
 	ldmia sp!, {r4, pc}
 	arm_func_end rcv_client_key_exchange
 
-	arm_func_start finished_md5
+	arm_local_func_start finished_md5
 finished_md5: ; 0x022D1234
 	stmdb sp!, {r3, r4, r5, lr}
 	sub sp, sp, #0x30
@@ -1800,7 +1800,7 @@ _022D1308: .word ov00_02318924
 _022D130C: .word ov00_0231892C
 	arm_func_end finished_md5
 
-	arm_func_start finished_sha1
+	arm_local_func_start finished_sha1
 finished_sha1: ; 0x022D1310
 	stmdb sp!, {r3, r4, r5, lr}
 	sub sp, sp, #0x28
@@ -1862,7 +1862,7 @@ _022D13E4: .word ov00_02318924
 _022D13E8: .word ov00_0231892C
 	arm_func_end finished_sha1
 
-	arm_func_start rcv_finished
+	arm_local_func_start rcv_finished
 rcv_finished: ; 0x022D13EC
 	stmdb sp!, {r4, r5, lr}
 	sub sp, sp, #0x14
@@ -1914,7 +1914,7 @@ rcv_finished: ; 0x022D13EC
 	ldmia sp!, {r4, r5, pc}
 	arm_func_end rcv_finished
 
-	arm_func_start add1_be8
+	arm_local_func_start add1_be8
 add1_be8: ; 0x022D14AC
 	mov r2, #8
 _022D14B0:
@@ -1928,7 +1928,7 @@ _022D14B0:
 	bx lr
 	arm_func_end add1_be8
 
-	arm_func_start decrypt
+	arm_local_func_start decrypt
 decrypt: ; 0x022D14D0
 	stmdb sp!, {r4, lr}
 	add r0, r0, #0x1e0
@@ -1938,7 +1938,7 @@ decrypt: ; 0x022D14D0
 	ldmia sp!, {r4, pc}
 	arm_func_end decrypt
 
-	arm_func_start make_plaintext
+	arm_local_func_start make_plaintext
 make_plaintext: ; 0x022D14E8
 	stmdb sp!, {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x44
@@ -2085,7 +2085,7 @@ _022D16E4:
 	ldmia sp!, {r4, r5, r6, r7, pc}
 	arm_func_end make_plaintext
 
-	arm_func_start make_ciphertext
+	arm_local_func_start make_ciphertext
 make_ciphertext: ; 0x022D1718
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x30
@@ -2221,7 +2221,7 @@ _022D18EC:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end make_ciphertext
 
-	arm_func_start tcp_read_raw_nbytes
+	arm_local_func_start tcp_read_raw_nbytes
 tcp_read_raw_nbytes: ; 0x022D191C
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
@@ -2253,7 +2253,7 @@ _022D1930:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end tcp_read_raw_nbytes
 
-	arm_func_start update_digest
+	arm_local_func_start update_digest
 update_digest: ; 0x022D1988
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r6, r0
@@ -2268,7 +2268,7 @@ update_digest: ; 0x022D1988
 	ldmia sp!, {r4, r5, r6, pc}
 	arm_func_end update_digest
 
-	arm_func_start parse_record_in_buf
+	arm_local_func_start parse_record_in_buf
 parse_record_in_buf: ; 0x022D19B4
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sb, r0
@@ -2456,7 +2456,7 @@ _022D1C1C:
 _022D1C30: .word CPSiFree
 	arm_func_end parse_record_in_buf
 
-	arm_func_start parse_record
+	arm_local_func_start parse_record
 parse_record: ; 0x022D1C34
 	stmdb sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
@@ -2571,7 +2571,7 @@ _022D1DCC: .word CPSiFree
 _022D1DD0: .word 0x00004805
 	arm_func_end parse_record
 
-	arm_func_start set_random
+	arm_local_func_start set_random
 set_random: ; 0x022D1DD4
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x74
@@ -2689,7 +2689,7 @@ _022D1F6C: .word pool
 _022D1F70: .word pool_initialized
 	arm_func_end CPS_SslAddRandomSeed
 
-	arm_func_start send_change_cipher_spec_and_finished
+	arm_local_func_start send_change_cipher_spec_and_finished
 send_change_cipher_spec_and_finished: ; 0x022D1F74
 	stmdb sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
@@ -2780,7 +2780,7 @@ _022D20C4: .word CPSiAlloc
 _022D20C8: .word CPSiFree
 	arm_func_end send_change_cipher_spec_and_finished
 
-	arm_func_start send_client_hello
+	arm_local_func_start send_client_hello
 send_client_hello: ; 0x022D20CC
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r1, _022D2254 ; =CPSiAlloc
@@ -2888,7 +2888,7 @@ _022D2258: .word pairlist
 _022D225C: .word CPSiFree
 	arm_func_end send_client_hello
 
-	arm_func_start send_client_key_exchange
+	arm_local_func_start send_client_key_exchange
 send_client_key_exchange: ; 0x022D2260
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
@@ -3075,7 +3075,7 @@ _022D2518: .word CPSiAlloc
 _022D251C: .word CPSiFree
 	arm_func_end send_client_key_exchange
 
-	arm_func_start mustget_change_cipher_spec_and_finished
+	arm_local_func_start mustget_change_cipher_spec_and_finished
 mustget_change_cipher_spec_and_finished: ; 0x022D2520
 	stmdb sp!, {r4, lr}
 	mov r4, r0
@@ -3091,7 +3091,7 @@ mustget_change_cipher_spec_and_finished: ; 0x022D2520
 	ldmia sp!, {r4, pc}
 	arm_func_end mustget_change_cipher_spec_and_finished
 
-	arm_func_start ssl_connect_try
+	arm_local_func_start ssl_connect_try
 ssl_connect_try: ; 0x022D2550
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
@@ -3267,7 +3267,7 @@ _022D2788:
 _022D2794: .word CPSiFree
 	arm_func_end CPSi_SslConsume
 
-	arm_func_start try_fill_record
+	arm_local_func_start try_fill_record
 try_fill_record: ; 0x022D2798
 	stmdb sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
@@ -3630,3 +3630,62 @@ _022D2C68: .word MI_CpuFill8
 _022D2C6C: .word session
 	arm_func_end CPSi_SslCleanup
 
+	.section .version,4,1,4
+
+id_string:
+	.byte 0x5B, 0x53, 0x44, 0x4B
+	.byte 0x2B, 0x55, 0x42, 0x49, 0x51, 0x55, 0x49, 0x54, 0x4F, 0x55, 0x53, 0x3A, 0x53, 0x53, 0x4C, 0x5D
+	.byte 0x00, 0x00, 0x00, 0x00
+
+	.rodata
+
+alert_nocert:
+	.byte 0x15, 0x03, 0x00, 0x00
+	.byte 0x02, 0x01, 0x29, 0x00
+
+	.data
+
+ov00_023188C4:
+	.byte 0x55, 0x04, 0x03, 0x00
+ov00_023188C8:
+	.byte 0xff, 0xff, 0xff, 0x00
+pairlist:
+	.byte 0x04, 0x00, 0x05, 0x00
+ssl_handshake_priority:
+	.byte 0xff, 0xff, 0xff, 0xff
+object:
+	.word ov00_023188C8
+	.word ov00_023188F4
+	.word ov00_023188EC
+	.word ov00_02318900
+	.word ov00_0231890C
+	.word ov00_023188C4
+ov00_023188EC:
+	.byte 0x55, 0x08, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00
+ov00_023188F4:
+	.byte 0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x01, 0x00, 0x00, 0x00
+ov00_02318900:
+	.byte 0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x04, 0x00, 0x00, 0x00
+ov00_0231890C:
+	.byte 0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x05, 0x00, 0x00, 0x00
+ov00_02318918:
+	.byte 0x41, 0x00, 0x00, 0x00
+ov00_0231891C:
+	.byte 0x42, 0x42, 0x00, 0x00
+ov00_02318920:
+	.byte 0x43, 0x43, 0x43, 0x00
+ov00_02318924:
+	.byte 0x53, 0x52, 0x56, 0x52, 0x00, 0x00, 0x00, 0x00
+ov00_0231892C:
+	.byte 0x43, 0x4c, 0x4e, 0x54, 0x00, 0x00, 0x00, 0x00
+
+	.bss
+
+pool_initialized:
+	.space 0x4
+cnt:
+	.space 0x4
+session:
+	.space 0x170
+pool:
+	.space 0x14

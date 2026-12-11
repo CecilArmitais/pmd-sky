@@ -8,6 +8,7 @@ _fflt: ; 0x0208F6A4
 	ands r2, r0, #0x80000000
 	rsbmi r0, r0, #0
 	cmp r0, #0
+	.global __f_itof_common
 __f_itof_common:
 	bxeq lr
 	clz r3, r0
@@ -30,6 +31,7 @@ __f_itof_common:
 	arm_func_start _ffltu
 _ffltu: ; 0x0208F6EC
 	cmp r0, #0
+	.global __f_utof_common
 __f_utof_common:
 	bxeq lr
 	mov r3, #0x9e

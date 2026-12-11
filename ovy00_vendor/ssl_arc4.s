@@ -70,4 +70,3 @@ _022D3BF4:
 	strb lr, [r0, #1]
 	ldmia sp!, {r4, r5, r6, pc}
 	arm_func_end CPSi_rc4_crypt
-

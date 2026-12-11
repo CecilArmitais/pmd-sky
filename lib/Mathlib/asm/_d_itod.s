@@ -8,6 +8,7 @@ _dflt: ; 0x0208E370
 	ands r2, r0, #0x80000000
 	rsbmi r0, r0, #0
 	cmp r0, #0
+	.global __d_itod_common
 __d_itod_common:
 	mov r1, #0
 	bxeq lr

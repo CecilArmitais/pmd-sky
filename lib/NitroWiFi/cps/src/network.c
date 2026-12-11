@@ -359,7 +359,7 @@ static void reset_network_vars(int reason)
     CPSi_SslCleanup();
 }
 
-static void yield_thread(void)
+static void OS_YieldThread__(void)
 {
     if (yield_wait == 0) {
         OS_YieldThread();
@@ -1200,7 +1200,7 @@ static void tcp_send_rst(u8 *iphdr, u8 *tcphdr, u32 len, u16 urg)
     }
 }
 
-static void dt_syn_listen(u8 *iphdr, u8 *tcphdr, CPSSoc *soc)
+static void dt_syn_LISTEN(u8 *iphdr, u8 *tcphdr, CPSSoc *soc)
 {
     soc->state = CPS_STT_SYN_RCVD;
     soc->when = CPSi_GetTick();
@@ -1217,10 +1217,10 @@ static BOOL find_specific_socket(u8 *iphdr, u8 *tcphdr, u32 len)
     CPSSoc *soc = find_socket(iphdr, tcphdr);
     if (soc != NULL) {
         if (soc->state == CPS_STT_LISTEN) {
-            dt_syn_listen(iphdr, tcphdr, soc);
+            dt_syn_LISTEN(iphdr, tcphdr, soc);
         } else if (soc->state == CPS_STT_SYN_RCVD || soc->state == CPS_STT_ESTABLISHED) {
             soc->seqno--;
-            dt_syn_listen(iphdr, tcphdr, soc);
+            dt_syn_LISTEN(iphdr, tcphdr, soc);
         } else {
             tcp_send_rst(iphdr, tcphdr, len, 0);
         }
@@ -1241,14 +1241,14 @@ static void dt_syn(u8 *iphdr, u8 *tcphdr, u32 len)
 
     CPSSoc *soc = check_listener(iphdr, tcphdr);
     if (soc != NULL) {
-        dt_syn_listen(iphdr, tcphdr, soc);
+        dt_syn_LISTEN(iphdr, tcphdr, soc);
         return;
     }
 
     OS_YieldThread();
     soc = check_listener(iphdr, tcphdr);
     if (soc != NULL) {
-        dt_syn_listen(iphdr, tcphdr, soc);
+        dt_syn_LISTEN(iphdr, tcphdr, soc);
     }
 }
 
@@ -1940,7 +1940,7 @@ void CPS_TcpClose(void)
 
     u32 start = CPSi_GetTick();
     while (link_is_on() && soc->state != CPS_STT_CLOSED && (int)(CPSi_GetTick() - start) < CPS_MilliSecondsToLTicks(5000)) {
-        yield_thread();
+        OS_YieldThread__();
     }
 
     soc->state = CPS_STT_CLOSED;
@@ -2119,7 +2119,7 @@ u32 CPSi_TcpWrite2Raw(u8 *buf, u32 len, u8 *buf2, u32 len2, CPSSoc *soc)
         tcp_write_do2(buf, len, buf2, len2, soc, need_probe);
         u32 retry_time = CPSi_GetTick();
         do {
-            yield_thread();
+            OS_YieldThread__();
         } while (link_is_on() && soc->state == CPS_STT_ESTABLISHED && soc->seqno != soc->remote_ackno
             && (int)(CPSi_GetTick() - retry_time) < CPS_MilliSecondsToLTicks(2000) && (!need_probe || soc->remote_win == 0));
 
@@ -2138,7 +2138,7 @@ u32 CPSi_TcpWrite2Raw(u8 *buf, u32 len, u8 *buf2, u32 len2, CPSSoc *soc)
             if (!need_probe) {
                 retry_time = CPSi_GetTick();
                 while (link_is_on() && (int)(CPSi_GetTick() - retry_time) < CPS_MilliSecondsToLTicks(2000)) {
-                    yield_thread();
+                    OS_YieldThread__();
                     if (soc->remote_win != 0) {
                         break;
                     }
@@ -2621,7 +2621,7 @@ static int dhcp_analyze_response(u32 id, int retry)
 
     while (link_is_on() && result == DHCP_RESULT_NONE && (int)(CPSi_GetTick() - start) < timeout) {
         if (CPS_SocGetLength() == 0) {
-            yield_thread();
+            OS_YieldThread__();
         } else {
             s = CPS_SocRead(&len);
             if (len > DHCP_OFFSET_OPTIONS_START && s[0] == DHCP_REPLY && id == CPS_GETULONG2(&s[DHCP_OFFSET_TRANSACTION_ID])
@@ -2819,7 +2819,7 @@ static CPSInAddr resolve_common(u8 *name, u32 type, u16 id, u8 *rname, u32 rname
     u32 start = CPSi_GetTick();
     while (link_is_on() && ip == 0 && (int)(CPSi_GetTick() - start) < CPS_MilliSecondsToLTicks(2000)) {
         if (CPS_SocGetLength() == 0) {
-            yield_thread();
+            OS_YieldThread__();
         } else {
             u8 *buf = CPS_SocRead(&len);
             if (len > DNS_HEADER_SIZE) {

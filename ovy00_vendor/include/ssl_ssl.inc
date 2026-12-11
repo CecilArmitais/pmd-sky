@@ -35,7 +35,7 @@
 .public RTC_ConvertDateTimeToSecond
 .public RTC_GetDate
 .public RTC_GetTime
-.public _02000C1C
+.public id_string
 .public memcmp
 .public alert_nocert
 .public pairlist

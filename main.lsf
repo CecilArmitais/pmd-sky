@@ -1033,7 +1033,10 @@ Overlay OVY_2
 	Object lib/NitroSystem/snd/src/sndarc_stream.o (.text)
 	Object lib/NitroSystem/snd/src/seqdata.o (.text)
 	Object lib/NitroSystem/snd/src/fader.o (.text)
-	Object asm/overlay_02_aoss.o
+	Object asm/overlay_02_aoss_aoss.o (.text)
+	Object asm/overlay_02_aoss_aosslink.o (.text)
+	Object asm/overlay_02_aoss_apc.o (.text)
+	Object asm/overlay_02_aoss_atermset.o (.text)
 	Object lib/NitroSystem/g2d/src/g2d_CharCanvas.o (.rodata)
 	Object lib/NitroSystem/fnd/src/heapcommon.o (.bss)
 	Object lib/NitroDWC/util/src/anime.o (.text)
@@ -1114,11 +1117,11 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/str.o (.text)
 	Object lib/NitroDWC/util/src/sub.o (.text)
 	Object lib/NitroDWC/util/src/task.o (.text)
-	Object asm/overlay_02_aoss_aoss_rodata.o
-	Object asm/overlay_02_aoss_atermset_rodata.o
-	Object asm/overlay_02_aoss_aoss_data.o
-	Object asm/overlay_02_aoss_aosslink_data.o
-	Object asm/overlay_02_aoss_atermset_data.o
+	Object asm/overlay_02_aoss_aoss.o (.rodata)
+	Object asm/overlay_02_aoss_atermset.o (.rodata)
+	Object asm/overlay_02_aoss_aoss.o (.data)
+	Object asm/overlay_02_aoss_aosslink.o (.data)
+	Object asm/overlay_02_aoss_atermset.o (.data)
 	Object lib/NitroDWC/util/src/comment.o (.data)
 	Object lib/NitroDWC/util/src/headline.o (.data)
 	Object lib/NitroDWC/util/src/keyboard.o (.data)
@@ -1202,10 +1205,10 @@ Overlay OVY_2
 	Object lib/NitroSystem/snd/src/sndarc.o (.bss)
 	Object lib/NitroSystem/snd/src/sndarc_loader.o (.bss)
 	Object lib/NitroSystem/snd/src/sndarc_stream.o (.bss)
-	Object asm/overlay_02_aoss_aoss_bss.o
-	Object asm/overlay_02_aoss_aosslink_bss.o
-	Object asm/overlay_02_aoss_apc_bss.o
-	Object asm/overlay_02_aoss_atermset_bss.o
+	Object asm/overlay_02_aoss_aoss.o (.bss)
+	Object asm/overlay_02_aoss_aosslink.o (.bss)
+	Object asm/overlay_02_aoss_apc.o (.bss)
+	Object asm/overlay_02_aoss_atermset.o (.bss)
 	Object lib/NitroDWC/util/src/anime.o (.bss)
 	Object lib/NitroDWC/util/src/button.o (.bss)
 	Object lib/NitroDWC/util/src/comment.o (.bss)

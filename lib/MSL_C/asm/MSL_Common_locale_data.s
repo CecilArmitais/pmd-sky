@@ -12,17 +12,17 @@ _020B2FCC:
 _020B2FD0:
 	.byte 0x41, 0x4D, 0x7C, 0x50
 	.byte 0x4D, 0x00, 0x00, 0x00
-	.global _020B2FD8
-_020B2FD8:
+	.global _loc_ctyp_C
+_loc_ctyp_C:
 	.word __mbtowc_noconv
 	.word __wctomb_noconv
-	.global _020B2FE0
-_020B2FE0:
+	.global _loc_coll_C
+_loc_coll_C:
 	.byte 0x20, 0x00, 0x00, 0x00
 	.byte 0x6E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.word char_coll_tableC
-	.global _020B2FF0
-_020B2FF0:
+	.global _loc_tim_C
+_loc_tim_C:
 	.word _020B2FD0
 	.word _020B3034
 	.word _020B3028
@@ -35,11 +35,11 @@ _020B2FF0:
 _020B3010:
 	.byte 0x25, 0x6D, 0x2F, 0x25
 	.byte 0x64, 0x2F, 0x25, 0x79, 0x00, 0x00, 0x00, 0x00
-	.global _020B301C
-_020B301C:
-	.word _020B2FF0
-	.word _020B2FE0
-	.word _020B2FD8
+	.global _current_locale
+_current_locale:
+	.word _loc_tim_C
+	.word _loc_coll_C
+	.word _loc_ctyp_C
 	.global _020B3028
 _020B3028:
 	.byte 0x25, 0x49, 0x3A, 0x25, 0x4D, 0x3A, 0x25, 0x53, 0x20, 0x25, 0x70, 0x00

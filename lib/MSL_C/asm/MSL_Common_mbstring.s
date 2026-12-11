@@ -33,13 +33,13 @@ __wctomb_noconv: ; 0x020871F4
 	arm_func_start wctomb
 wctomb: ; 0x02087208
 	stmdb sp!, {r3, lr}
-	ldr r2, _02087220 ; =_020B301C
+	ldr r2, _02087220 ; =_current_locale
 	ldr r2, [r2, #8]
 	ldr r2, [r2, #4]
 	blx r2
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_02087220: .word _020B301C
+_02087220: .word _current_locale
 	arm_func_end wctomb
 
 	arm_func_start wcstombs

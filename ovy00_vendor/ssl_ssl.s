@@ -3540,7 +3540,7 @@ _022D2B40: .word CPSiFree
 CPS_SetSsl: ; 0x022D2B44
 	stmdb sp!, {r4, lr}
 	mov r4, r0
-	ldr r0, _022D2B6C ; =_02000C1C
+	ldr r0, _022D2B6C ; =id_string
 	bl OSi_ReferSymbol
 	ldr r0, _022D2B70 ; =OSi_ThreadInfo
 	ldr r0, [r0, #4]
@@ -3549,7 +3549,7 @@ CPS_SetSsl: ; 0x022D2B44
 	strneb r4, [r0, #9]
 	ldmia sp!, {r4, pc}
 	.align 2, 0
-_022D2B6C: .word _02000C1C
+_022D2B6C: .word id_string
 _022D2B70: .word OSi_ThreadInfo
 	arm_func_end CPS_SetSsl
 

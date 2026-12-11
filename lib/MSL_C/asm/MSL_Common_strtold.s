@@ -1133,11 +1133,11 @@ _0208AA08:
 	ldmneia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	ldr r0, [sp, #0x28]
 	cmp r0, #0
-	ldreq r1, _0208AADC ; =_020B2FC0
+	ldreq r1, _0208AADC ; =__double_huge
 	addeq sp, sp, #0xa8
 	ldmeqia r1, {r0, r1}
 	ldmeqia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	ldr r1, _0208AADC ; =_020B2FC0
+	ldr r1, _0208AADC ; =__double_huge
 	mov r0, #0
 	ldmia r1, {r2, r3}
 	mov r1, r0
@@ -1176,7 +1176,7 @@ _0208AACC: .word __float_huge
 _0208AAD0: .word 0x00007FFF
 _0208AAD4: .word 0x00000E2C
 _0208AAD8: .word 0x0000018E
-_0208AADC: .word _020B2FC0
+_0208AADC: .word __double_huge
 _0208AAE0: .word 0x7FEFFFFF
 _0208AAE4:
 	ldr r3, _0208AAE0 ; =0x7FEFFFFF
@@ -1187,7 +1187,7 @@ _0208AAE4:
 	bls _0208AB10
 	ldr r0, [sp, #0xd0]
 	mov r2, #1
-	ldr r1, _0208AADC ; =_020B2FC0
+	ldr r1, _0208AADC ; =__double_huge
 	str r2, [r0]
 	ldmia r1, {r4, r6}
 _0208AB10:

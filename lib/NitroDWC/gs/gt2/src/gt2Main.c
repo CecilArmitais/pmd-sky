@@ -304,15 +304,15 @@ static void gti2CloseAllConnectionsHardMap(void * elem, void * clientData)
 	GSI_UNUSED(clientData);
 }
 
-static int ov00_02328E18 = 0;
+static int calling_closeall = 0;
 
 void gt2CloseAllConnectionsHard(GT2Socket socket)
 {
-	if (ov00_02328E18 == 1)
+	if (calling_closeall == 1)
 		return;
-	ov00_02328E18 = 1;
+	calling_closeall = 1;
 	TableMapSafe(socket->connections, gti2CloseAllConnectionsHardMap, NULL);
-	ov00_02328E18 = 0;
+	calling_closeall = 0;
 }
 
 /*************************

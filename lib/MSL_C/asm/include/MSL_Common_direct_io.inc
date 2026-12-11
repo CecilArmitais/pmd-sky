@@ -3,7 +3,7 @@
 .public OS_TryLockMutex
 .public OS_UnlockMutex
 .public OSi_ThreadInfo
-.public _020B301C
+.public _current_locale
 .public _020B31E4
 .public _020B31EC
 .public _020B31F4

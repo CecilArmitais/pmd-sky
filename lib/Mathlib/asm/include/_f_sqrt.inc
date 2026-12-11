@@ -1,7 +1,7 @@
 #pragma once
 .public _020AEEB0
 .public _020AEEB5
-.public _020B2FC0
+.public __double_huge
 .public _020B3268
 .public _020B3298
 .public _020B32C0

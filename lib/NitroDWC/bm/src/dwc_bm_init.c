@@ -15,6 +15,9 @@ int DWC_BM_Init(void *work)
 {
     MEMINIT *wk = work;
     BOOL c[4];
+    int i;
+    u16 hash;
+    BOOL clear;
 
     MI_CpuClear8(wk, DWC_BM_INIT_WORK_SIZE);
 
@@ -30,14 +33,14 @@ int DWC_BM_Init(void *work)
 
     MI_CpuClear8(c, sizeof(c));
 
-    for (int i = 0; i < 3; i++) {
+    for (i = 0; i < 3; i++) {
         u16 hash = MATH_CalcCRC16(&wk->table, &wk->mm.page[i], sizeof(DWCMemPage) - sizeof(wk->mm.page[i].crc));
         if (hash == wk->mm.page[i].crc && checkAp(&wk->mm.page[i].ap)) {
             c[i] = TRUE;
         }
     }
 
-    u16 hash = MATH_CalcCRC16(&wk->table, &wk->mm.page[3], sizeof(DWCMemPage) - sizeof(wk->mm.page[3].crc));
+    hash = MATH_CalcCRC16(&wk->table, &wk->mm.page[3], sizeof(DWCMemPage) - sizeof(wk->mm.page[3].crc));
     if (hash == wk->mm.page[3].crc) {
         c[3] = TRUE;
     }
@@ -94,8 +97,8 @@ int DWC_BM_Init(void *work)
         MI_CpuClear16(&wk->mm.page[3], sizeof(DWCMemPage));
     }
 
-    BOOL clear = FALSE;
-    for (int i = 0; i < 3; i++) {
+    clear = FALSE;
+    for (i = 0; i < 3; i++) {
         if (!c[i] && wk->mm.page[0].ap.state & (1 << i)) {
             wk->mm.page[0].ap.state &= ~(1 << i);
             clear = TRUE;
@@ -156,17 +159,19 @@ static BOOL checkAp(const DWCBMApInfo *info)
 static int init(DWCMemMap *mm)
 {
     DWCWiFiInfo info;
+    int i;
+    u8 *addr;
 
     MI_CpuClear16(mm, sizeof(DWCMemMap));
 
-    for (int i = 0; i < 3; i++) {
+    for (i = 0; i < 3; i++) {
         mm->page[i].ap.setType = DWC_SETTYPE_NONE;
     }
 
     DWCi_AUTH_GetNewWiFiInfo(&info);
-    u8 *addr = DWCi_BACKUPlConvWifiInfo(&info);
+    addr = DWCi_BACKUPlConvWifiInfo(&info);
 
-    for (int i = 0; i < 2; i++) {
+    for (i = 0; i < 2; i++) {
         MI_CpuCopy8(addr, &mm->page[i].wifi, sizeof(mm->page[i].wifi));
     }
 

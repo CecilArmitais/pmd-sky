@@ -80,6 +80,7 @@ int DWCi_AC_CheckNintendoSSID(WMBssDesc *bssdesc)
 
 static int CompareList(WMBssDesc *bssdesc, u8 num, ACSearchList *list)
 {
+    int i;
     if (bssdesc->ssidLength == WM_SIZE_SSID) {
         int type = DWCi_AC_CheckNintendoSSID(bssdesc);
         if (type > 0) {
@@ -87,7 +88,7 @@ static int CompareList(WMBssDesc *bssdesc, u8 num, ACSearchList *list)
         }
     }
 
-    for (int i = 0; i < num; i++) {
+    for (i = 0; i < num; i++) {
         u8 length = bssdesc->ssidLength;
         if (length == list->length) {
             if (strncmp(bssdesc->ssid, list->ssid, bssdesc->ssidLength) == 0) {
@@ -102,6 +103,7 @@ static int CompareList(WMBssDesc *bssdesc, u8 num, ACSearchList *list)
 
 static int CompareListDiff(WMBssDesc *bssdesc, ACWORK *wk)
 {
+    int i;
     if (bssdesc->ssidLength == WM_SIZE_SSID) {
         int type = DWCi_AC_CheckNintendoSSID(bssdesc);
         if (type > 0) {
@@ -109,7 +111,7 @@ static int CompareListDiff(WMBssDesc *bssdesc, ACWORK *wk)
         }
     }
 
-    for (int i = 0; i < wk->findListNum; i++) {
+    for (i = 0; i < wk->findListNum; i++) {
         if (bssdesc->ssidLength == wk->bssDesc[i].ssidLength) {
             if (strncmp(bssdesc->ssid, wk->bssDesc[i].ssid, bssdesc->ssidLength) == 0) {
                 return wk->findList[i].type;
@@ -123,8 +125,9 @@ static int CompareListDiff(WMBssDesc *bssdesc, ACWORK *wk)
 static int AddList(int type, WMBssDesc *bssdesc, u8 channel, ACWORK *wk)
 {
     int find = -1;
+    int i;
 
-    for (int i = 0; i < wk->findListNum; i++) {
+    for (i = 0; i < wk->findListNum; i++) {
         if (WM_IsBssidEqual(bssdesc->bssid, (u8 *)&wk->bssDesc[i].bssid)) {
             find = i;
             break;
@@ -191,11 +194,11 @@ static void SortList(int no, ACWORK *wk)
     for (i = no - 1; i >= 0; i--) {
         if (list[no].rssi >= list[i].rssi) {
             ACFindList list_buf;
+            WMBssDesc bssdesc_buf;
             MI_CpuCopy32(&list[i], &list_buf, sizeof(ACFindList));
             MI_CpuCopy32(&list[no], &list[i], sizeof(ACFindList));
             MI_CpuCopy32(&list_buf, &list[no], sizeof(ACFindList));
 
-            WMBssDesc bssdesc_buf;
             MI_CpuCopy32(&bssdesc[i], &bssdesc_buf, sizeof(WMBssDesc));
             MI_CpuCopy32(&bssdesc[no], &bssdesc[i], sizeof(WMBssDesc));
             MI_CpuCopy32(&bssdesc_buf, &bssdesc[no], sizeof(WMBssDesc));

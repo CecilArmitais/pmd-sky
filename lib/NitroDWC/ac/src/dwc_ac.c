@@ -25,10 +25,14 @@ static int CheckDuplicate(void);
 
 BOOL DWC_AC_Create(DWCACConfig *config)
 {
+    ACHOLD *hd;
+    ACWORK *wk;
+    DWCNetcheckParam *nc;
+    int result;
     acHold = config->alloc(AC_NAME_HOLD, sizeof(ACHOLD));
     MI_CpuClear32(acHold, sizeof(ACHOLD));
 
-    ACHOLD *hd = acHold;
+    hd = acHold;
     hd->alloc = config->alloc;
     hd->free = config->free;
     hd->phase = AC_PHASE_START;
@@ -45,11 +49,11 @@ BOOL DWC_AC_Create(DWCACConfig *config)
     MI_CpuClear32(socConfig, sizeof(SOCConfig));
     MI_CpuClear32(netCheck, sizeof(DWCNetcheckParam));
 
-    ACWORK *wk = acWork;
+    wk = acWork;
     wk->dmaNo = config->dmaNo;
     wk->powerMode = config->powerMode;
 
-    DWCNetcheckParam *nc = netCheck;
+    nc = netCheck;
     nc->alloc = config->alloc;
     nc->free = config->free;
     nc->bmworkarea = NULL;
@@ -59,7 +63,7 @@ BOOL DWC_AC_Create(DWCACConfig *config)
 
     DWCi_BM_GetApInfo(wk->userInfo);
 
-    int result = WCM_Init(wcmBuffer, WCM_WORK_SIZE);
+    result = WCM_Init(wcmBuffer, WCM_WORK_SIZE);
     if (result == WCM_RESULT_FAILURE || result > WCM_RESULT_REJECT) {
         DWCi_AC_FreeAll();
         return FALSE;
@@ -190,10 +194,12 @@ void DWC_AC_SetSpecifyAp(const void *ssid, const void *wep, int wepMode)
     u8 *p = ssid;
 
     ACWORK *wk = DWCi_AC_GetMemPtr(AC_NAME_WORK);
+    int i;
+    u32 len;
     wk->connectType = DWC_AC_AP_TYPE_USER1 + 1;
     MI_CpuClear8(&wk->userInfo[0].ap, sizeof(DWCBMApInfo));
 
-    for (int i = 0; i < WM_SIZE_SSID; i++) {
+    for (i = 0; i < WM_SIZE_SSID; i++) {
         if (p[i] == '\0') {
             break;
         }
@@ -206,7 +212,6 @@ void DWC_AC_SetSpecifyAp(const void *ssid, const void *wep, int wepMode)
         return;
     }
 
-    u32 len;
     if (wepMode == WM_WEPMODE_40BIT) {
         len = 5;
     } else if (wepMode == WM_WEPMODE_104BIT) {
@@ -355,15 +360,17 @@ int DWCi_AC_GetError(void)
 
 void DWCi_AC_SetApType(u8 type)
 {
+    u8 *essid;
+    int i;
     acHold->type = acHold->overrideType != 0 ? acHold->overrideType : DWCi_ConvConnectAPType(type);
 
-    u8 *essid = WCM_GetApEssid(NULL);
+    essid = WCM_GetApEssid(NULL);
     if (essid != NULL) {
         DC_InvalidateRange(essid, WM_SIZE_SSID);
         DWCi_AC_GetPostalCode(essid, acHold->apSpotInfo);
     }
 
-    for (int i = 0; i < AP_ID_LENGTH; i++) {
+    for (i = 0; i < AP_ID_LENGTH; i++) {
         if (acHold->apSpotInfo[i] < ' ' || acHold->apSpotInfo[i] > '~') {
             MI_CpuClear8(acHold->apSpotInfo, AP_ID_LENGTH);
             return;
@@ -390,12 +397,13 @@ static int CheckDuplicate(void)
 {
     ACWORK *wk = acWork;
     u8 *ssid1 = wk->bssDesc[wk->connectNo].bssid;
+    u8 i;
 
     if (wk->connectApType >= AP_TYPE_USB) {
         return 1;
     }
 
-    for (u8 i = 0; i < wk->findListNum; i++) {
+    for (i = 0; i < wk->findListNum; i++) {
         if (i != wk->connectNo && wk->findList[i].type < AP_TYPE_USB) {
             u16 length = wk->bssDesc[i].ssidLength;
             u8 *ssid2 = wk->bssDesc[i].bssid;

@@ -44,6 +44,7 @@ BOOL DWC_Auth_SetNasTimeDiff(char *datestr)
     s64 serversec;
     s64 localsec;
     char datestr2[30];
+    int i;
 
     if (strlen(datestr) != strlen("Fri, 03 Mar 2006 01:28:13 GMT")
         || (datestr[7] != ' ')
@@ -79,7 +80,7 @@ BOOL DWC_Auth_SetNasTimeDiff(char *datestr)
     rtcdate.year -= 2000;
 
     rtcdate.month = 13;
-    for (int i = 0; i < 12; i++) {
+    for (i = 0; i < 12; i++) {
         if (strcmp(monthname[i], &datestr2[8]) == 0) {
             rtcdate.month = i + 1;
             break;

@@ -92,17 +92,20 @@ DWCHttpError DWC_Http_Create(DWCHttp *http, DWCHttpParam *param)
 DWCHttpError DWC_Http_FinishHeader(DWCHttp *http)
 {
     char str_contentlen[8];
+    DWCHttpBuffer *temp_buffer;
+    char *endofheader;
+    int contentlen;
 
     if (DWC_Http_Add_HeaderItem(http, "Connection", "close") != DWCHTTP_E_NOERR) {
         return DWCHTTP_E_MEMERR;
     }
 
-    DWCHttpBuffer *temp_buffer = &http->req;
+    temp_buffer = &http->req;
 
-    char *endofheader = strstr(temp_buffer->buffer, "\r\n\r\n");
+    endofheader = strstr(temp_buffer->buffer, "\r\n\r\n");
     endofheader += 4;
 
-    int contentlen = strlen(endofheader);
+    contentlen = strlen(endofheader);
     if (contentlen != 0) {
         OS_SNPrintf(str_contentlen, 7, "%d", contentlen);
         if (DWC_Http_Add_HeaderItem(http, "Content-Length", str_contentlen) != DWCHTTP_E_NOERR) {
@@ -170,13 +173,14 @@ static BOOL DWCi_Http_Yield(DWCHttp *http)
 
 int DWC_Http_GetRecvProgress(DWCHttp *http)
 {
+    int recvsize;
     OS_LockMutex(&http->content_len_mutex);
     if (http->receivedbody_len < 0 || http->content_len < 0) {
         OS_UnlockMutex(&http->content_len_mutex);
         return -1;
     }
 
-    int recvsize = http->receivedbody_len / http->content_len;
+    recvsize = http->receivedbody_len / http->content_len;
 
     OS_UnlockMutex(&http->content_len_mutex);
 
@@ -204,24 +208,28 @@ static CPSInAddr DWCi_Http_Resolve(DWCHttp *http)
 static BOOL DWCi_Http_CheckHeaderReceived(DWCHttp *http)
 {
     DWCHttpBuffer *rep = &http->rep;
+    char *endof_header;
+    char *content_length;
+    char *content_end;
+    char content_temp;
 
     if (strstr(rep->buffer, "\r\n\r\n") == NULL) {
         return FALSE;
     }
-    char *endof_header = strstr(rep->buffer, "\r\n\r\n") + 4;
+    endof_header = strstr(rep->buffer, "\r\n\r\n") + 4;
 
     OS_LockMutex(&http->content_len_mutex);
     http->receivedbody_len = rep->write_index - endof_header;
     OS_UnlockMutex(&http->content_len_mutex);
 
-    char *content_length = strstr(rep->buffer, "Content-Length: ");
+    content_length = strstr(rep->buffer, "Content-Length: ");
     if (content_length == NULL) {
         return TRUE;
     }
 
     content_length += strlen("Content-Length: ");
-    char *content_end = strstr(content_length, "\r\n");
-    char content_temp = *content_end;
+    content_end = strstr(content_length, "\r\n");
+    content_temp = *content_end;
     *content_end = '\0';
 
     OS_LockMutex(&http->content_len_mutex);
@@ -242,6 +250,10 @@ static void DWCi_Http_Thread(void *arg)
     DWCHttpBuffer *rep = &http->rep;
 
     int timeout;
+    CPSInAddr ip;
+    u32 tcpconnect;
+    s32 len;
+    OSTick lastactivetime;
     if (http->param.timeout <= 0) {
         timeout = 60000;
     } else {
@@ -250,7 +262,7 @@ static void DWCi_Http_Thread(void *arg)
 
     DWCi_Http_InitCpsSocket(http);
 
-    CPSInAddr ip = DWCi_Http_Resolve(http);
+    ip = DWCi_Http_Resolve(http);
 
     if (ip == 0) {
         http->error = DWCHTTP_E_DNSERR;
@@ -272,7 +284,7 @@ static void DWCi_Http_Thread(void *arg)
 
     CPS_SocBind(0, http->port, ip);
 
-    u32 tcpconnect = CPS_TcpConnect();
+    tcpconnect = CPS_TcpConnect();
     if (tcpconnect) {
         http->error = DWCHTTP_E_CONERR;
 
@@ -282,7 +294,7 @@ static void DWCi_Http_Thread(void *arg)
         return;
     }
 
-    s32 len = CPS_SocWrite(http->req.buffer, strlen(http->req.buffer));
+    len = CPS_SocWrite(http->req.buffer, strlen(http->req.buffer));
 
     if (len <= 0) {
         http->error = DWCHTTP_E_SENDERR;
@@ -299,9 +311,10 @@ static void DWCi_Http_Thread(void *arg)
     rep->write_index = rep->buffer;
     rep->buffer_tail = rep->buffer + rep->length;
 
-    OSTick lastactivetime = OS_GetTick();
+    lastactivetime = OS_GetTick();
 
     while (TRUE) {
+        OSTick nowtime;
         if (CPSMyIp == 0) {
             http->error = DWCHTTP_E_SENDERR;
             goto err;
@@ -312,13 +325,15 @@ static void DWCi_Http_Thread(void *arg)
             break;
         }
         if (len > 0) {
+            u8 *s;
+            u32 copy_length;
             lastactivetime = OS_GetTick();
-            u8 *s = CPS_SocRead((u32 *)&len);
+            s = CPS_SocRead((u32 *)&len);
             if (s == NULL) {
                 break;
             }
 
-            u32 copy_length = len < rep->buffer_tail - 1 - rep->write_index ? len : rep->buffer_tail - 1 - rep->write_index;
+            copy_length = len < rep->buffer_tail - 1 - rep->write_index ? len : rep->buffer_tail - 1 - rep->write_index;
             MI_CpuCopy8(s, rep->write_index, copy_length);
             rep->write_index += copy_length;
             *rep->write_index = '\0';
@@ -343,7 +358,7 @@ static void DWCi_Http_Thread(void *arg)
             break;
         }
 
-        OSTick nowtime = OS_GetTick();
+        nowtime = OS_GetTick();
 
         if (OS_TicksToMilliSeconds(nowtime - lastactivetime) > timeout) {
             http->error = DWCHTTP_E_RECVTOUT;
@@ -403,6 +418,7 @@ static DWCHttpError DWCi_Http_WriteBasicHeader(DWCHttp *http)
 {
     DWCHttpBuffer *req = &http->req;
     char *format;
+    int result_len;
 
     if (http->param.action == DWCHTTP_POST) {
         format = "POST /%s HTTP/1.0\r\nContent-type: application/x-www-form-urlencoded\r\nHost: %s\r\n\r\n";
@@ -410,7 +426,7 @@ static DWCHttpError DWCi_Http_WriteBasicHeader(DWCHttp *http)
         format = "GET /%s HTTP/1.0\r\nHost: %s\r\n\r\n";
     }
 
-    int result_len = strlen(format) - 2 + strlen(http->filepath) - 2 + strlen(http->hostname);
+    result_len = strlen(format) - 2 + strlen(http->filepath) - 2 + strlen(http->hostname);
 
     if (DWCi_Http_AllocBuffer(http, &http->req, result_len + 1024) != TRUE) {
         return DWCHTTP_E_MEMERR;
@@ -495,6 +511,7 @@ DWCHttpError DWC_Http_Add_Body(DWCHttp *http, const char *data)
 {
     int result_len, buf_remain;
     DWCHttpBuffer *temp_buffer = &http->req;
+    int temp;
 
     result_len = strlen(data);
     buf_remain = temp_buffer->buffer_tail - temp_buffer->write_index;
@@ -507,7 +524,7 @@ DWCHttpError DWC_Http_Add_Body(DWCHttp *http, const char *data)
         buf_remain = temp_buffer->buffer_tail - temp_buffer->write_index;
     }
 
-    int temp = OS_SNPrintf(temp_buffer->write_index, buf_remain, "%s", data);
+    temp = OS_SNPrintf(temp_buffer->write_index, buf_remain, "%s", data);
     if (temp != result_len) {
         return DWCHTTP_E_MEMERR;
     }
@@ -558,12 +575,13 @@ static BOOL DWCi_Http_ReallocBuffer(DWCHttp *http, DWCHttpBuffer *buf, int size)
 {
     DWCAuthAlloc alloc = http->param.alloc;
     DWCAuthFree free = http->param.free;
+    void *newptr;
 
     if (size <= 0) {
         return FALSE;
     }
 
-    void *newptr = alloc((u32) "ALLOC newptr", buf->length + size);
+    newptr = alloc((u32) "ALLOC newptr", buf->length + size);
     if (newptr == NULL) {
         return FALSE;
     }
@@ -678,28 +696,34 @@ BOOL DWC_Http_ParseResult(DWCHttp *http, BOOL noparsebody)
     char p_char1_temp, p_char2_temp;
 
     DWCHttpParseResult parse_result;
+    char *buffer;
+    char *httpbody_top;
+    char *httpbody_end;
+    char *value;
+    char temp;
+    char *index;
 
     parse_result.entry = http->labelvalue;
     parse_result.len = DWCHTTP_MAX_LABELVALUE;
     parse_result.index = 0;
     MI_CpuClear8(http->labelvalue, sizeof(DWCHttpLabelValue) * DWCHTTP_MAX_LABELVALUE);
 
-    char *buffer = http->rep.buffer;
-    char *httpbody_top = strstr(buffer, "\r\n\r\n");
+    buffer = http->rep.buffer;
+    httpbody_top = strstr(buffer, "\r\n\r\n");
     if (httpbody_top == NULL) {
         return FALSE;
     }
 
     httpbody_top += 4;
-    char *httpbody_end = httpbody_top + strlen(httpbody_top);
+    httpbody_end = httpbody_top + strlen(httpbody_top);
 
     p_char1 = strstr(buffer, " ");
     if (p_char1 == NULL) {
         return FALSE;
     }
-    char *value = p_char1 + 1;
+    value = p_char1 + 1;
 
-    char temp = value[3];
+    temp = value[3];
     value[3] = '\0';
 
     if (DWCi_Http_AddResult(http, &parse_result, "httpresult", value) != TRUE) {
@@ -718,7 +742,7 @@ BOOL DWC_Http_ParseResult(DWCHttp *http, BOOL noparsebody)
         return FALSE;
     }
 
-    char *index = p_char1 + 2;
+    index = p_char1 + 2;
 
     while (index[0] != '\r' && index[1] != '\n') {
         char *label = index;
@@ -793,7 +817,8 @@ BOOL DWC_Http_ParseResult(DWCHttp *http, BOOL noparsebody)
 
 char *DWC_Http_GetResult(DWCHttp *http, const char *label)
 {
-    for (int i = 0; i < DWCHTTP_MAX_LABELVALUE; i++) {
+    int i;
+    for (i = 0; i < DWCHTTP_MAX_LABELVALUE; i++) {
         if (http->labelvalue[i].label == NULL) {
             break;
         }
@@ -809,11 +834,12 @@ char *DWC_Http_GetResult(DWCHttp *http, const char *label)
 int DWC_Http_GetBase64DecodedResult(DWCHttp *http, const char *label, char *buffer, u32 buffer_len)
 {
     char *value = DWC_Http_GetResult(http, label);
+    int result_len;
     if (value == NULL) {
         return 0;
     }
 
-    int result_len = DWC_Auth_Base64Decode(value, strlen(value), buffer, buffer_len);
+    result_len = DWC_Auth_Base64Decode(value, strlen(value), buffer, buffer_len);
     if (result_len == -1 || result_len >= buffer_len) {
         return result_len;
     }
@@ -826,11 +852,12 @@ int DWC_Http_GetBase64DecodedResult(DWCHttp *http, const char *label, char *buff
 BOOL DWC_Http_GetRawResult(DWCHttp *http, const char *label, char *buffer, int buffer_len)
 {
     char *value = DWC_Http_GetResult(http, label);
+    int value_len;
     if (value == NULL) {
         return FALSE;
     }
 
-    int value_len = strlen(value);
+    value_len = strlen(value);
     if (value_len >= buffer_len) {
         return FALSE;
     }
@@ -842,8 +869,9 @@ BOOL DWC_Http_GetRawResult(DWCHttp *http, const char *label, char *buffer, int b
 static void DWCi_Http_DestroyResult(DWCHttp *http, DWCHttpLabelValue *array_entry, int array_len)
 {
     DWCAuthFree free = http->param.free;
+    int i;
 
-    for (int i = 0; i < array_len; i++) {
+    for (i = 0; i < array_len; i++) {
         if (array_entry[i].label != NULL) {
             free((u32) "FREE array_entry[i].label", array_entry[i].label, 0);
             array_entry[i].label = NULL;

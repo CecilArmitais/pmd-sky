@@ -56,12 +56,13 @@ DWCWDSState DWC_AC_ProcessGetWDSInfo(void)
 {
     int i;
     u16 maxRssi;
+    int result;
 
     if (wdsSysBuf == NULL || gDwcWdsWork == NULL) {
         return DWC_WDS_STATE_FAILED;
     }
 
-    int result = DWC_WDS_STATE_PROCESS;
+    result = DWC_WDS_STATE_PROCESS;
 
     switch (gAppState) {
     case APP_STATE_WDSINIT:
@@ -162,7 +163,8 @@ void DWC_AC_CleanupGetWDSInfo(void)
 
 static BOOL IsValidApnum(u8 *apnum)
 {
-    for (int i = 0; i < AP_ID_LENGTH; i++) {
+    int i;
+    for (i = 0; i < AP_ID_LENGTH; i++) {
         if (apnum[i] < ' ' || '~' < apnum[i]) {
             return FALSE;
         }

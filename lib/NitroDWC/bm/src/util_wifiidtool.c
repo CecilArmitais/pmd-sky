@@ -62,6 +62,10 @@ BOOL DWCi_AUTH_GetNewWiFiInfo(DWCWiFiInfo *wifiinfo)
     RTCDate date;
     RTCTime time;
     MATHRandContext16 rand;
+    s64 seed;
+    u32 macUP3;
+    u8 vend;
+    u32 macDW3;
 
     DWCi_BM_GetWiFiInfo(wifiinfo);
 
@@ -73,7 +77,7 @@ BOOL DWCi_AUTH_GetNewWiFiInfo(DWCWiFiInfo *wifiinfo)
         return FALSE;
     }
 
-    s64 seed = RTC_ConvertDateTimeToSecond(&date, &time);
+    seed = RTC_ConvertDateTimeToSecond(&date, &time);
 
     if (seed < 0) {
         return FALSE;
@@ -86,9 +90,9 @@ BOOL DWCi_AUTH_GetNewWiFiInfo(DWCWiFiInfo *wifiinfo)
     MATH_InitRand16(&rand, seed);
     OS_GetMacAddress(macaddr);
 
-    u32 macUP3 = (macaddr[0] << 16) | (macaddr[1] << 8) | macaddr[2];
-    u8 vend = macUP3 != 0x9BF;
-    u32 macDW3 = (macaddr[3] << 16) | (macaddr[4] << 8) | macaddr[5];
+    macUP3 = (macaddr[0] << 16) | (macaddr[1] << 8) | macaddr[2];
+    vend = macUP3 != 0x9BF;
+    macDW3 = (macaddr[3] << 16) | (macaddr[4] << 8) | macaddr[5];
 
     wifiinfo->pass = MATH_Rand16(&rand, 1000);
     wifiinfo->attestedUserId = 0;
@@ -142,6 +146,10 @@ BOOL DWCi_AUTH_RemakeWiFiID(DWCWiFiInfo *wifiinfo)
     RTCDate date;
     RTCTime time;
     MATHRandContext16 rand;
+    s64 seed;
+    u32 macUP3;
+    u8 vend;
+    u32 macDW3;
 
     DWCi_BM_GetWiFiInfo(wifiinfo);
 
@@ -153,7 +161,7 @@ BOOL DWCi_AUTH_RemakeWiFiID(DWCWiFiInfo *wifiinfo)
         return FALSE;
     }
 
-    s64 seed = RTC_ConvertDateTimeToSecond(&date, &time);
+    seed = RTC_ConvertDateTimeToSecond(&date, &time);
 
     if (seed < 0) {
         return FALSE;
@@ -166,9 +174,9 @@ BOOL DWCi_AUTH_RemakeWiFiID(DWCWiFiInfo *wifiinfo)
     MATH_InitRand16(&rand, seed);
     OS_GetMacAddress(macaddr);
 
-    u32 macUP3 = (macaddr[0] << 16) | (macaddr[1] << 8) | macaddr[2];
-    u8 vend = macUP3 != 0x9BF;
-    u32 macDW3 = (macaddr[3] << 16) | (macaddr[4] << 8) | macaddr[5];
+    macUP3 = (macaddr[0] << 16) | (macaddr[1] << 8) | macaddr[2];
+    vend = macUP3 != 0x9BF;
+    macDW3 = (macaddr[3] << 16) | (macaddr[4] << 8) | macaddr[5];
 
     wifiinfo->pass = MATH_Rand16(&rand, 1000);
 

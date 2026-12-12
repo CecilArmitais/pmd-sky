@@ -79,6 +79,10 @@ static void WDSScanCallback(void *arg)
         for (i = 0; i < pParam->bssDescCount; i++) {
             if (WM_IsValidGameInfo(&pParam->bssDesc[i]->gameInfo, sizeof(WMGameInfo)) && pParam->bssDesc[i]->gameInfo.ggid == WDS_AP_INFO_GGID) {
                 BOOL duplicated = FALSE;
+                const u32 magic = 'WDS!';
+                u8 *pCrcData;
+                u32 crcLength;
+                u16 crc;
                 for (j = 0; j < gWdsWork->apnum; j++) {
                     if (gWdsWork->tgid[j] == pParam->bssDesc[i]->gameInfo.tgid) {
                         duplicated = TRUE;
@@ -92,16 +96,15 @@ static void WDSScanCallback(void *arg)
 
                 MI_CpuCopy8(pParam->bssDesc[i]->gameInfo.userGameInfo, &gWdsWork->apinfo[gWdsWork->apindex], sizeof(WDSApInfo));
 
-                const u32 magic = 'WDS!';
                 MI_CpuCopy8(&magic, &rc4key[0], 4);
                 MI_CpuCopy8(&pParam->bssDesc[i]->bssid[2], &rc4key[4], 4);
                 CRYPTO_RC4Init(&gWdsWork->rc4context, &rc4key, 8);
                 CRYPTO_RC4Encrypt(&gWdsWork->rc4context, &gWdsWork->apinfo[gWdsWork->apindex], sizeof(WDSApInfo), &gWdsWork->apinfo[gWdsWork->apindex]);
 
-                u8 *pCrcData = (u8 *)&gWdsWork->apinfo[gWdsWork->apindex];
-                u32 crcLength = sizeof(WDSApInfo) - sizeof(gWdsWork->apinfo[gWdsWork->apindex].crc);
+                pCrcData = (u8 *)&gWdsWork->apinfo[gWdsWork->apindex];
+                crcLength = sizeof(WDSApInfo) - sizeof(gWdsWork->apinfo[gWdsWork->apindex].crc);
                 MATH_CRC16Update(&gWdsWork->crcTable, &gWdsWork->crcContext, pCrcData, crcLength);
-                u16 crc = MATH_CalcCRC16(&gWdsWork->crcTable, pCrcData, crcLength);
+                crc = MATH_CalcCRC16(&gWdsWork->crcTable, pCrcData, crcLength);
                 if (crc != gWdsWork->apinfo[gWdsWork->apindex].crc && gWdsWork->apinfo[gWdsWork->apindex].crc != 0) {
                     MI_CpuClear8(&gWdsWork->apinfo[gWdsWork->apindex], sizeof(WDSApInfo));
                     continue;
@@ -132,6 +135,7 @@ u32 WDS_GetWorkAreaSize(void)
 
 int WDS_Initialize(void *wdsWork, WMCallbackFunc callback, u16 dmaNo, BOOL blink)
 {
+    WMErrCode errcode;
     if (callback == NULL) {
         return -1;
     }
@@ -143,7 +147,7 @@ int WDS_Initialize(void *wdsWork, WMCallbackFunc callback, u16 dmaNo, BOOL blink
     MATH_CRC16Init(&gWdsWork->crcContext);
     MATH_CRC16InitTable(&gWdsWork->crcTable);
 
-    WMErrCode errcode = WM_InitializeForListening(gWdsWork->wmwork, callback, dmaNo, blink);
+    errcode = WM_InitializeForListening(gWdsWork->wmwork, callback, dmaNo, blink);
     if (errcode != WM_ERRCODE_OPERATING) {
         return errcode;
     }
@@ -152,6 +156,8 @@ int WDS_Initialize(void *wdsWork, WMCallbackFunc callback, u16 dmaNo, BOOL blink
 
 int WDS_InitializeEx(void *wdsWork, WMCallbackFunc callback, u16 dmaNo, WDSBriefApInfo *apinfo)
 {
+    int i;
+    WMErrCode errcode;
     if (callback == NULL) {
         return -1;
     }
@@ -160,7 +166,7 @@ int WDS_InitializeEx(void *wdsWork, WMCallbackFunc callback, u16 dmaNo, WDSBrief
     MI_CpuClear8(gWdsWork, WDS_GetWorkAreaSize());
     gWdsWork->status = WDS_STATUS_INIT;
 
-    for (int i = 0; i < WDS_AP_INFO_COUNT; i++) {
+    for (i = 0; i < WDS_AP_INFO_COUNT; i++) {
         if (apinfo[i].isvalid == TRUE) {
             gWdsWork->apnum++;
             gWdsWork->apindex = (gWdsWork->apindex + 1) % WDS_AP_INFO_COUNT;
@@ -169,7 +175,7 @@ int WDS_InitializeEx(void *wdsWork, WMCallbackFunc callback, u16 dmaNo, WDSBrief
         }
     }
 
-    WMErrCode errcode = WM_Initialize(gWdsWork->wmwork, callback, dmaNo);
+    errcode = WM_Initialize(gWdsWork->wmwork, callback, dmaNo);
     if (errcode != WM_ERRCODE_OPERATING) {
         return errcode;
     }
@@ -180,6 +186,7 @@ int WDS_InitializeEx(void *wdsWork, WMCallbackFunc callback, u16 dmaNo, WDSBrief
 
 int WDS_End(WMCallbackFunc callback)
 {
+    WMErrCode errcode;
     if (callback == NULL) {
         return -1;
     }
@@ -187,7 +194,7 @@ int WDS_End(WMCallbackFunc callback)
     gWdsWork->status = WDS_STATUS_END;
     gWdsWork = NULL;
 
-    WMErrCode errcode = WM_End(callback);
+    errcode = WM_End(callback);
     if (errcode != WM_ERRCODE_OPERATING) {
         return errcode;
     }
@@ -197,6 +204,7 @@ int WDS_End(WMCallbackFunc callback)
 
 int WDS_StartScan(WMCallbackFunc callback)
 {
+    WMErrCode errcode;
     if (callback == NULL) {
         return -1;
     }
@@ -211,7 +219,7 @@ int WDS_StartScan(WMCallbackFunc callback)
     gWdsWork->scancb = callback;
     gWdsWork->status = WDS_STATUS_SCAN_START;
 
-    WMErrCode errcode = WM_StartScanEx(WDSScanCallback, &gWdsWork->scanparam);
+    errcode = WM_StartScanEx(WDSScanCallback, &gWdsWork->scanparam);
     if (errcode != WM_ERRCODE_OPERATING) {
         return errcode;
     }
@@ -221,13 +229,14 @@ int WDS_StartScan(WMCallbackFunc callback)
 
 int WDS_EndScan(WMCallbackFunc callback)
 {
+    WMErrCode errcode;
     if (callback == NULL) {
         return -1;
     }
 
     gWdsWork->status = WDS_STATUS_SCAN_END;
 
-    WMErrCode errcode = WM_EndScan(callback);
+    errcode = WM_EndScan(callback);
     if (errcode != WM_ERRCODE_OPERATING) {
         return errcode;
     }
@@ -262,16 +271,17 @@ int WDS_GetApInfoByIndex(int index, WDSBriefApInfo *briefapinfo)
 
 int WDS_GetApInfoAll(WDSBriefApInfo *briefapinfo)
 {
+    int index;
     if (gWdsWork->status != WDS_STATUS_SCAN_END) {
         return -1;
     }
 
     MI_CpuClear8(briefapinfo, sizeof(WDSBriefApInfo) * WDS_AP_INFO_COUNT);
-    for (int index = 0; index < WDS_AP_INFO_COUNT; index++) {
+    for (index = 0; index < WDS_AP_INFO_COUNT; index++) {
         briefapinfo[index].isvalid = FALSE;
     }
 
-    for (int index = 0; index < gWdsWork->apnum; index++) {
+    for (index = 0; index < gWdsWork->apnum; index++) {
         if (WDS_GetApInfoByIndex(index, &briefapinfo[index]) == -1) {
             break;
         }

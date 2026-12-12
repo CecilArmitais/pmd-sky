@@ -10,6 +10,9 @@ int DWC_Auth_Base64Encode(const char *src, u32 srclen, char *dst, u32 dstlen)
     u8 read_buffer[3];
 
     int required_dstsize = (srclen / 3 * 4) + (srclen % 3 != 0 ? 4 : 0);
+    const char *srcread_index;
+    const char *tail_src;
+    char *dstwrite_index;
 
     if (dst == NULL) {
         return required_dstsize;
@@ -19,9 +22,9 @@ int DWC_Auth_Base64Encode(const char *src, u32 srclen, char *dst, u32 dstlen)
         return -1;
     }
 
-    const char *srcread_index = src;
-    const char *tail_src = src + srclen;
-    char *dstwrite_index = dst;
+    srcread_index = src;
+    tail_src = src + srclen;
+    dstwrite_index = dst;
 
     while (srcread_index != tail_src) {
         num_dstout = tail_src - srcread_index;
@@ -67,6 +70,8 @@ int DWC_Auth_Base64Decode(const char *src, u32 srclen, char *dst, u32 dstlen)
 
     int required_dstsize;
     int i;
+    const char *srcread_index;
+    char *dstwrite_index;
 
     if (srclen % 4 != 0) {
         return -1;
@@ -92,8 +97,8 @@ int DWC_Auth_Base64Decode(const char *src, u32 srclen, char *dst, u32 dstlen)
         return 0;
     }
 
-    const char *srcread_index = src;
-    char *dstwrite_index = dst;
+    srcread_index = src;
+    dstwrite_index = dst;
 
     while (TRUE) {
         for (i = 0; i < 4; i++) {

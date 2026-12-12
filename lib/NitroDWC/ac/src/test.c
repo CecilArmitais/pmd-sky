@@ -108,6 +108,7 @@ static u8 ConnectTestStart(ACWORK *wk)
 
 static u8 GetIPAddress(ACWORK *wk)
 {
+    u64 seconds;
     if (SOC_GetHostID() != SOC_HtoNl(SOC_INADDR_ANY)) {
         CheckSetDNS(wk);
         if (wk->skipNetCheck == TRUE) {
@@ -117,7 +118,7 @@ static u8 GetIPAddress(ACWORK *wk)
         }
     }
 
-    u64 seconds = OS_TicksToSeconds(OS_GetTick() - wk->timeOut);
+    seconds = OS_TicksToSeconds(OS_GetTick() - wk->timeOut);
     if (seconds >= 10) {
         wk->findList[wk->connectNo].state = AP_CANT_CONNECT;
         return AC_PHASE_CONNECT_TEST_RETRY;
@@ -166,11 +167,12 @@ static u8 ConnectTestEnd(ACWORK *wk)
 
 static u8 ConnectTestRetry(void)
 {
+    int result;
     if (SOCL_CalmDown() != 0) {
         return AC_PHASE_CONNECT_TEST_RETRY;
     }
 
-    int result = SOC_Cleanup();
+    result = SOC_Cleanup();
     if (result == 0 || result == SOC_ENETRESET) {
         return AC_PHASE_CONNECT_RETRY;
     } else {
@@ -180,11 +182,11 @@ static u8 ConnectTestRetry(void)
 
 static void MakeSOCConfig(ACHOLD *hd, ACWORK *wk, SOCConfig *sc)
 {
+    DWCMemPage *info;
     MI_CpuCopy8(&DWC_AC_SOC_CONFIG, sc, sizeof(SOCConfig));
     sc->alloc = hd->alloc;
     sc->free = hd->free;
 
-    DWCMemPage *info;
     if (wk->connectApType < AP_TYPE_AOSS_USER3 + 1) {
         info = &wk->userInfo[DWCi_ConvConnectAPType(wk->connectApType)];
     } else {
@@ -235,13 +237,14 @@ static u32 ConvNetMask(u8 netmask)
 static void CheckSetDNS(ACWORK *wk)
 {
     DWCMemPage *info;
+    int dns;
     if (wk->connectApType < AP_TYPE_AOSS_USER3 + 1) {
         info = &wk->userInfo[DWCi_ConvConnectAPType(wk->connectApType)];
     } else {
         return;
     }
 
-    int dns = info->ap.dns[0][0] + info->ap.dns[0][1] + info->ap.dns[0][2] + info->ap.dns[0][3];
+    dns = info->ap.dns[0][0] + info->ap.dns[0][1] + info->ap.dns[0][2] + info->ap.dns[0][3];
     if (info->ap.ip[0] == 0 && dns != 0) {
         SOCInAddr dns1, dns2;
         dns1.addr = ConvAddress(info->ap.dns[0]);

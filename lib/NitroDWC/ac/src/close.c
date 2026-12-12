@@ -61,6 +61,7 @@ static int DisconnectAP(void)
 
 static BOOL CloseSocket(void)
 {
+    int result;
     if (SOCLiConfigPtr == NULL) {
         return TRUE;
     }
@@ -69,6 +70,6 @@ static BOOL CloseSocket(void)
         return FALSE;
     }
 
-    int result = SOC_Cleanup();
+    result = SOC_Cleanup();
     return result == 0 || result == SOC_ENETRESET;
 }

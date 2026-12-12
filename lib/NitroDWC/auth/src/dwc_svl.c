@@ -153,13 +153,15 @@ static BOOL DWCi_Svl_ParseHttp(void)
 {
     char retcode[4];
     DWCHttp *DWChttp = &intwork->http;
+    char *strp;
+    int httpretcode;
 
     if (!DWC_Http_ParseResult(DWChttp, FALSE)) {
         DWCi_SetError(DWC_ERROR_SVL_ANY, DWC_SVL_ERROR_HTTPBASENUM + DWC_SVL_ERROR_BADDATA);
         return FALSE;
     }
 
-    char *strp = DWC_Http_GetResult(DWChttp, "Date");
+    strp = DWC_Http_GetResult(DWChttp, "Date");
     if (strp != NULL) {
         DWC_Auth_SetNasTimeDiff(strp);
     }
@@ -169,7 +171,7 @@ static BOOL DWCi_Svl_ParseHttp(void)
         DWCi_SetError(DWC_ERROR_SVL_ANY, DWC_SVL_ERROR_HTTPBASENUM + DWC_SVL_ERROR_BADDATA);
         return FALSE;
     }
-    int httpretcode = atoi(strp);
+    httpretcode = atoi(strp);
     if (errno == ERANGE) {
         DWCi_SetError(DWC_ERROR_SVL_ANY, DWC_SVL_ERROR_HTTPBASENUM + DWC_SVL_ERROR_BADDATA);
         return FALSE;

@@ -163,8 +163,9 @@ void DWC_Netcheck_Abort(void)
 
 DWCNetcheckError DWC_Netcheck_GetError(void)
 {
+    DWCNetcheckError error;
     OS_LockMutex(&DWCnetcheck->mutex);
-    DWCNetcheckError error = DWCnetcheck->error;
+    error = DWCnetcheck->error;
     OS_UnlockMutex(&DWCnetcheck->mutex);
 
     return error;
@@ -214,6 +215,7 @@ static void DWCi_Netcheck_Thread(void *arg)
     DWCCalInfo calinfo;
 
     while (TRUE) {
+        int wait_sec;
         DWCnetcheckhttpparam.url = DWCnetcheckblurl;
         DWCnetcheckhttpparam.action = DWCHTTP_GET;
         DWCnetcheckhttpparam.len_recvbuf = 4096;
@@ -568,7 +570,7 @@ static void DWCi_Netcheck_Thread(void *arg)
         }
         data[data_len] = '\0';
 
-        int wait_sec = 0;
+        wait_sec = 0;
         if (wait_len > 0) {
             wait_len = DWC_Http_GetBase64DecodedResult(DWChttp, "wait", wait, wait_len + 1);
             if (wait_len < 0) {
@@ -680,6 +682,7 @@ static void DWCi_Netcheck_SetError(DWCNetcheckError error)
 
 BOOL DWC_SimpleNetcheckAsync(int timeout)
 {
+    int val;
     if (DWCsimplecheckwork != NULL || DWCconntestip == 0) {
         return FALSE;
     }
@@ -698,7 +701,7 @@ BOOL DWC_SimpleNetcheckAsync(int timeout)
         return FALSE;
     }
 
-    int val = SOC_Fcntl(DWCsimplecheckwork->sock, SOC_F_GETFL, 0);
+    val = SOC_Fcntl(DWCsimplecheckwork->sock, SOC_F_GETFL, 0);
     SOC_Fcntl(DWCsimplecheckwork->sock, SOC_F_SETFL, val | SOC_O_NONBLOCK);
 
     DWCsimplecheckwork->socaddr.len = sizeof(SOCSockAddrIn);
@@ -743,8 +746,9 @@ DWCSimpleNetcheckResult DWC_SimpleNetcheckProcess(void)
     }
 
     switch (DWCsimplecheckwork->stage) {
+    int val;
     case DWC_SIMPLENETCHECK_STAGE_CONNECTING:
-        int val = SOC_Connect(DWCsimplecheckwork->sock, &DWCsimplecheckwork->socaddr);
+        val = SOC_Connect(DWCsimplecheckwork->sock, &DWCsimplecheckwork->socaddr);
         if (val < 0 && val != SOC_EINPROGRESS) {
             DWCsimplecheckwork->result = DWC_SIMPLENETCHECK_SYSFAIL;
             DWCsimplecheckwork->stage = DWC_SIMPLENETCHECK_STAGE_DISCONNECTING;

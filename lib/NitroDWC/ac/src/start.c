@@ -14,13 +14,14 @@ u8 DWCi_AC_Start(void)
 
     if (phase == WCM_PHASE_WAIT) {
         WCMConfig config;
+        int result;
         config.dmano = wk->dmaNo;
         config.pbdbuffer = NULL;
         config.nbdbuffer = 0;
         config.nbdmode = WCM_APLIST_MODE_IGNORE;
 
         DWCi_AC_MakeSearchList(SEARCH_LIST_TYPE_AROUND);
-        int result = WCM_StartupAsync(&config, DWCi_AC_WCMCallback);
+        result = WCM_StartupAsync(&config, DWCi_AC_WCMCallback);
         if (result == WCM_RESULT_FAILURE || result >= WCM_RESULT_REJECT) {
             DWCi_AC_SetError(AC_ERROR_WCM_STARTUP);
             return AC_PHASE_ERROR;

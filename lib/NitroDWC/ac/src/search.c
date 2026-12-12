@@ -69,11 +69,12 @@ s8 DWCi_AC_GetStealthChannel(u16 no)
 {
     ACWORK *wk = DWCi_AC_GetMemPtr(AC_NAME_WORK);
     u16 channel = wk->stealthChannel;
+    u8 i, j;
     if (channel == 0) {
         return -1;
     }
 
-    for (u8 i = 0, j = 0; i < 13; i++) {
+    for (i = 0, j = 0; i < 13; i++) {
         if ((channel & (1 << i)) != 0) {
             if (j == no) {
                 return i;

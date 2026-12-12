@@ -148,11 +148,12 @@ void DWC_Auth_Abort(void)
 
 void DWC_Auth_Destroy(void)
 {
+    DWCAuthFree free;
     if (DWCauth == NULL) {
         return;
     }
 
-    DWCAuthFree free = DWCauth->param.free;
+    free = DWCauth->param.free;
 
     if (DWCauth->http != NULL) {
         DWC_Http_Destroy(DWCauth->http);
@@ -171,12 +172,13 @@ void DWC_Auth_Join(void)
 
 DWCAuthError DWC_Auth_GetError(void)
 {
+    DWCAuthError error;
     if (DWCauth == NULL) {
         return DWCAUTH_E_NOTINITIALIZED;
     }
 
     OS_LockMutex(&DWCauth->mutex);
-    DWCAuthError error = DWCauth->error;
+    error = DWCauth->error;
     OS_UnlockMutex(&DWCauth->mutex);
 
     return error;
@@ -235,6 +237,8 @@ static void DWCi_Auth_Thread(void *arg)
     BOOL getwifiinfofromflash;
 
     while (TRUE) {
+        DWCAuthError result_httpparse;
+        OSTick startwait;
         if (DWCauth->http->thread.id != 0) {
             OS_JoinThread(&DWCauth->http->thread);
         }
@@ -264,7 +268,7 @@ static void DWCi_Auth_Thread(void *arg)
             goto retry;
         }
 
-        DWCAuthError result_httpparse = DWCi_Auth_ParseHttp();
+        result_httpparse = DWCi_Auth_ParseHttp();
 
         switch (result_httpparse) {
         case DWCAUTH_E_FINISH:
@@ -294,7 +298,7 @@ static void DWCi_Auth_Thread(void *arg)
         }
 
 retry:
-        OSTick startwait = OS_GetTick();
+        startwait = OS_GetTick();
 
         while (OS_TicksToMilliSeconds(OS_GetTick() - startwait) < DWC_AUTH_RETRY_WAIT) {
             OS_LockMutex(&DWCauth->mutex);
@@ -383,6 +387,7 @@ static DWCAuthError DWCi_Auth_ParseHttp(void)
 static DWCAuthError DWCi_Auth_FillResult(void)
 {
     char *endptr = NULL;
+    int returncode;
 
     endptr = DWC_Http_GetResult(DWCauth->http, "Date");
     if (endptr != NULL) {
@@ -392,7 +397,7 @@ static DWCAuthError DWCi_Auth_FillResult(void)
     endptr = NULL;
     errno = ENOERR;
 
-    int returncode = atoi(DWC_Http_GetResult(DWCauth->http, "httpresult"));
+    returncode = atoi(DWC_Http_GetResult(DWCauth->http, "httpresult"));
     if (errno == ERANGE) {
         DWCauth->result.returncode = 20101;
         return DWCAUTH_E_HTTPPARSEERR;
@@ -443,6 +448,7 @@ extern BOOL DWCishotspot;
 
 DWCAuthError DWCi_Auth_Prepare_FirstPost(DWCHttp *http, const char *gsbrcd, const char *ingamesn)
 {
+    DWCCalInfo calinfo;
     if (DWC_auth_wifiinfo.attestedUserId == 0) {
         if (DWC_Http_Add_PostBase64Item(http, "action", "acctcreate", strlen("acctcreate")) != DWCAUTH_E_NOERR) {
             return DWCAUTH_E_CANTADDPOSTITEM;
@@ -456,7 +462,6 @@ DWCAuthError DWCi_Auth_Prepare_FirstPost(DWCHttp *http, const char *gsbrcd, cons
         }
     }
 
-    DWCCalInfo calinfo;
     if (!DWC_Auth_GetCalInfoFromWiFiInfo(&calinfo, &DWC_auth_wifiinfo)) {
         return DWCAUTH_E_CALERR;
     }

@@ -153,7 +153,8 @@ u8 DWCi_BACKUPlConvMaskCidr(const u8 *mask)
     int i;
 
     for (i = 0, snm = 0; i < 4; i++) {
-        for (int j = 0; j < 8; j++) {
+        int j;
+        for (j = 0; j < 8; j++) {
             if ((mask[i] >> j) & 1) {
                 snm++;
             }
@@ -166,15 +167,18 @@ u8 DWCi_BACKUPlConvMaskCidr(const u8 *mask)
 void DWCi_BACKUPlConvMaskAddr(int mask, u8 *buf)
 {
     u32 snm = (0xFFFFFFFF >> mask) ^ 0xFFFFFFFF;
+    int i;
 
-    for (int i = 0; i < 4; i++) {
+    for (i = 0; i < 4; i++) {
         buf[i] = snm >> (24 - i * 8);
     }
 }
 
 BOOL DWC_BACKUPlCheckSsid(const u8 *ssid)
 {
-    for (int i = 0; i < 32; i++) {
+    int i;
+
+    for (i = 0; i < 32; i++) {
         if (ssid[i] != 0) {
             return TRUE;
         }

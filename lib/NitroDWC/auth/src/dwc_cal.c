@@ -25,6 +25,11 @@ BOOL DWC_Auth_GetCalInfoFromWiFiInfo(DWCCalInfo *cal, DWCWiFiInfo *wifiinfo)
     OSOwnerInfo ownerinfo;
     RTCDate rtcdate;
     RTCTime rtctime;
+    OSIntrMode preirq;
+    u8 *wcmbssid;
+    u8 aptype;
+    u16 wcmessidlen;
+    u8 *wcmessid;
 
     MI_CpuClear8(cal, sizeof(DWCCalInfo));
 
@@ -69,8 +74,8 @@ BOOL DWC_Auth_GetCalInfoFromWiFiInfo(DWCCalInfo *cal, DWCWiFiInfo *wifiinfo)
     }
     OS_SNPrintf(cal->devtime, 13, "%02d%02d%02d%02d%02d%02d", rtcdate.year, rtcdate.month, rtcdate.day, rtctime.hour, rtctime.minute, rtctime.second);
 
-    OSIntrMode preirq = OS_DisableInterrupts();
-    u8 *wcmbssid = WCM_GetApMacAddress();
+    preirq = OS_DisableInterrupts();
+    wcmbssid = WCM_GetApMacAddress();
     DC_InvalidateRange(wcmbssid, WM_SIZE_BSSID);
     if (wcmbssid == NULL) {
         OS_RestoreInterrupts(preirq);
@@ -80,14 +85,13 @@ BOOL DWC_Auth_GetCalInfoFromWiFiInfo(DWCCalInfo *cal, DWCWiFiInfo *wifiinfo)
         OS_SPrintf(&cal->bssid[i * 2], "%02x", wcmbssid[i]);
     }
 
-    u8 aptype = DWC_AC_GetApType();
+    aptype = DWC_AC_GetApType();
     if (aptype == DWC_AC_AP_TYPE_FALSE || aptype > DWC_AC_AP_TYPE_UNKNOWN) {
         aptype = DWC_AC_AP_TYPE_UNKNOWN;
     }
     OS_SNPrintf(cal->apinfo, 14, "%02d:0000000-00", aptype);
 
-    u16 wcmessidlen;
-    u8 *wcmessid = WCM_GetApEssid(&wcmessidlen);
+    wcmessid = WCM_GetApEssid(&wcmessidlen);
     DC_InvalidateRange(wcmessid, WM_SIZE_SSID);
     if (wcmessid == NULL) {
         OS_RestoreInterrupts(preirq);

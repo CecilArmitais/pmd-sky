@@ -67,6 +67,7 @@ static u8 ConnectAP(ACWORK *wk)
 
     if (phase == WCM_PHASE_IDLE) {
         u32 power_mode = GetPowerMode(wk);
+        u32 auth_mode;
 
         wk->count++;
         if (wk->count > 3) {
@@ -91,7 +92,7 @@ static u8 ConnectAP(ACWORK *wk)
             }
         }
 
-        u32 auth_mode = GetAuthMode(wk);
+        auth_mode = GetAuthMode(wk);
         WCM_ConnectAsync(bssdesc, &wk->wepKey, power_mode | auth_mode);
     } else if (phase == WCM_PHASE_DCF) {
         wk->count = 0;

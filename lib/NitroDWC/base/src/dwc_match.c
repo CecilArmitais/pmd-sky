@@ -3296,7 +3296,7 @@ static SBError DWCi_SendSBMsgCommand(u8 command, u32 ip, u16 port, const u32 dat
         len = 0;
     }
 
-    memcpy(senddata.header.identifier, DWC_SB_COMMAND_STRING, sizeof(DWC_SB_COMMAND_STRING));
+    strcpy(senddata.header.identifier, DWC_SB_COMMAND_STRING);
     senddata.header.version   = DWC_MATCHING_VERSION;
     senddata.header.command   = command;
     senddata.header.size      = (u8)(sizeof(u32)*len);

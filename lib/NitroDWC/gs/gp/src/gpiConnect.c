@@ -382,7 +382,7 @@ gpiSendLogin(
 	else
 	{
 		// GS ID's do not stash the partner ID in the auth challenge to support legacy clients.
-		memcpy(partnerBuffer, "", 1);
+		strcpy(partnerBuffer, "");
 	}
 
 	if(data->authtoken[0])
@@ -706,7 +706,7 @@ gpiProcessConnect(
 		else
 		{
 			// GS ID's do not stash the partner ID in the auth challenge to support legacy clients.
-			memcpy(partnerBuffer, "", 1);
+			strcpy(partnerBuffer, "");
 		}
 
 		if(data->authtoken[0])

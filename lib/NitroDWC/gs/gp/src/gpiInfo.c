@@ -946,11 +946,11 @@ gpiSetInfos(
 	case GP_SEX:
 		sex = (char)toupper(value[0]);
 		if(sex == 'M')
-			memcpy(buffer, "0", 2);
+			strcpy(buffer, "0");
 		else if(sex == 'F')
-			memcpy(buffer, "1", 2);
+			strcpy(buffer, "1");
 		else
-			memcpy(buffer, "2", 2);
+			strcpy(buffer, "2");
 
 		CHECK_RESULT(gpiSendLocalInfo(connection, "\\sex\\", buffer));
 		break;

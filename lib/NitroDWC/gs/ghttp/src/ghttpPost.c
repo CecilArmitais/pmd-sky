@@ -1325,7 +1325,7 @@ static GHIPostingResult ghiPostStateDoPosting
 					writePos += sizeof(GHIDimeHeader);
 
 					// id
-					memcpy(&buffer[writePos], GHI_DIME_SOAPID, sizeof(GHI_DIME_SOAPID));
+					strcpy(&buffer[writePos], GHI_DIME_SOAPID);
 					writePos += strlen(GHI_DIME_SOAPID);
 					padBytes = (int)(4-strlen(GHI_DIME_SOAPID)%4);
 					if (padBytes != 4)
@@ -1335,22 +1335,7 @@ static GHIPostingResult ghiPostStateDoPosting
 					}
 
 					// type
-					{
-						unsigned int copyPairs;
-						const unsigned char * copySrc;
-						unsigned char * copyDst;
-						copySrc = (const unsigned char *)GHI_DIME_SOAPTYPE;
-						copyDst = (unsigned char *)&buffer[writePos];
-						copyPairs = sizeof(GHI_DIME_SOAPTYPE) / 2;
-						do
-						{
-							copyDst[0] = copySrc[0];
-							copyDst[1] = copySrc[1];
-							copySrc += 2;
-							copyDst += 2;
-						}
-						while (--copyPairs);
-					}
+					strcpy(&buffer[writePos], GHI_DIME_SOAPTYPE);
 					writePos += strlen(GHI_DIME_SOAPTYPE);
 					padBytes = (int)(4-strlen(GHI_DIME_SOAPTYPE)%4);
 					if (padBytes != 4)

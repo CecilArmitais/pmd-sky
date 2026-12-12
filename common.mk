@@ -31,46 +31,9 @@ include $(WORK_DIR)/platform.mk
 include $(WORK_DIR)/binutils.mk
 
 # NitroSDK tools
-#
-# Per-library compiler pinning, following pokeplatinum, which pins each NitroSDK
-# subproject separately rather than the tree as a whole.
-#
-# NitroSDK: retail's lib/ objects reproduce under mwcc 3.0-126, not the 3.0-137
-# $(MWCCVER) names. The measurement is STD_TVSNPrintf: 543 words at 126 against
-# 575 at 137, the extra words being a spilled `vlist`. version.h names CW_CC
-# build 127, which does not exist in this toolchain (126 -> 131), and
-# pokeplatinum pins NitroSDK at this same 2.0/sp1p2.
-#
-# An earlier version of this comment also cited gx_load3d's eight file-scope
-# statics as laid out in retail's order by 126 and not by 137. That was WRONG
-# and is retracted: 126 gives the wrong order too, and both builds give retail's
-# once `-ipa file` is passed, which this rule does not yet do. The cause there
-# was a missing flag, not the compiler build. See docs/MATCHING_TIPS.md.
-#
-# Everything else under lib/ -- DSE (Procyon/Chunsoft's audio engine), MSL_C,
-# lib/src -- follows NitroSDK, by instruction rather than by measurement. It is
-# INSENSITIVE to the build: all three regions match with those 36 objects at
-# either 3.0-126 or 3.0-137, so the bytes do not choose. What they do choose is
-# the optimisation level: at -O4,s, 32 checksums fail. Hence OPTFLAGS_LIB_OTHER
-# stays -O4,p. Separate a library out here when evidence, not preference, says to.
 MWCCVER_NITROSDK ?= 2.0/sp1p2
 MWCCVER_LIB_OTHER ?= $(MWCCVER_NITROSDK)
-# NitroDWC is pinned separately, and by measurement: compiling all 19 of its
-# base/account/bm sources at every ds/2.0 pin in the toolchain and counting
-# functions byte-identical to retail gives 97/77 at base and p2, 97/76 at p4
-# through sp1p2, 99/73 at sp1p5 through sp2, and 99/72 at sp2p2 and later.
-# Per file: dwc_common 1 differing -> 0, util_wifiidtool 2 -> 0, dwc_backup
-# 2 -> 1. docs/THIRD_PARTY_LIBRARIES.md section 9a assumed 3.0-126 and never tested
-# the alternative; pokeplatinum pins NitroDWC at 2.0/sp2p2 and the bytes agree
-# with pokeplatinum. Flags are unchanged -- vendor's declared c_args already
-# score best, see the same measurement.
 MWCCVER_NITRODWC ?= 2.0/sp2p3
-# NitroSystem is pinned separately too, following pokeplatinum, which passes
-# mwrap_sdk 2.0/sp2 to the NitroSystem subproject -- distinct from the
-# 2.0/sp1p2 it gives NitroSDK and NitroWiFi -- and does NOT pass
-# sp1p3_conditionals, so NitroSystem gets neither -DSDK_PATCH3 nor
-# -DSP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS. metroskrew maps 2.0/sp2 to
-# cc 3.0-136, against 3.0-126 for sp1p2; ld and as are the same at both.
 MWCCVER_NITROSYSTEM ?= 2.0/sp2
 MWAS_EXE      = $(TOOLSDIR)/mwccarm/$(MWCCVER)/mwasmarm.exe
 ifneq ($(USE_METROSKREW),0)
@@ -155,9 +118,6 @@ PRECOMPILE_OBJ_BASENAME := global.mch
 PRECOMPILE_OBJ_DIR := $(dir $(PRECOMPILE_OBJ))
 PRECOMPILE_DEPFILE := $(BUILD_DIR)/precompile/global.d
 
-# A precompiled header is readable only by the build that wrote it: a 3.0-137
-# global.mch aborts under 3.0-126 with "illegal precompiled header version", so
-# lib/ needs its own. Built with $(MWCFLAGS), matching how the src pch is built.
 PRECOMPILE_OBJ_NITROSDK := $(BUILD_DIR)/precompile_nitrosdk/global.mch
 PRECOMPILE_OBJ_NITROSDK_DIR := $(dir $(PRECOMPILE_OBJ_NITROSDK))
 PRECOMPILE_DEPFILE_NITROSDK := $(BUILD_DIR)/precompile_nitrosdk/global.d
@@ -348,8 +308,6 @@ MW_COMPILE_LIB_MSL += $(DEPFLAGS)
   $(GLOBAL_ASM_OBJS): BUILD_C_SRC := $(ASM_PROCESSOR) "$(MW_COMPILE_SRC)" "$(MW_ASSEMBLE)"
   BUILD_C_SRC ?= $(MW_COMPILE_SRC) -c -o
   BUILD_C_LIB = $(error $@: no compile section in common.mk for this library)
-# Same target-specific-variable idiom as $(GLOBAL_ASM_OBJS) above, and it has to
-# sit here because BUILD_C_LIB is assigned after DEPFLAGS are folded in.
 NITROSDK_C_OBJS := $(filter $(BUILD_DIR)/lib/NitroSDK/%,$(LIB_C_OBJS))
 $(NITROSDK_C_OBJS): DEFINES = $(GLB_DEFINES) -DSDK_4M -DSDK_CW -DSDK_CW_FORCE_EXPORT_SUPPORT
 $(NITROSDK_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITROSDK) -c -o
@@ -379,8 +337,6 @@ $(BUILD_DIR)/src/%.o: src/%.c $(BUILD_DIR)/src/%.d $(PRECOMPILE_OBJ)
 	$(BUILD_C_SRC) $@ $<
 	@$(call fixdep,$(BUILD_DIR)/src/$*.d)
 
-# The prerequisite this replaces was $(NITRO_PRECOMPILE_OBJ), which is assigned
-# nowhere in the tree -- so the lib rule has had no pch prerequisite at all.
 $(PRECOMPILE_OBJ_NITROSDK): $(PRECOMPILE_SRC_NITROSDK) $(FX_CONST_H)
 	$(MW_COMPILE_NITROSDK_PRECOMPILE) $(PRECOMPILE_SRC_NITROSDK) -precompile $(PRECOMPILE_OBJ_NITROSDK)
 	@$(call fixdep_precompile,$(PRECOMPILE_DEPFILE_NITROSDK))

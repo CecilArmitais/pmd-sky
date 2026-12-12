@@ -8,8 +8,6 @@
 .public _020A2CF8
 .public _022A88F0
 .public _022A88FC
-.public CP_SaveContext
-.public CPi_RestoreContext
 .public DC_InvalidateAll
 .public DC_StoreAll
 .public DC_WaitWriteBufferEmpty
@@ -23,11 +21,6 @@
 .public MI_CpuCopy8
 .public MI_CpuFill8
 .public MONSTER_DATA_TABLE_PTR
-.public OS_DisableInterrupts
-.public OS_IRQTable
-.public OS_RestoreInterrupts
-.public OSi_IrqThreadQueue
-.public OSi_ThreadInfo
 .public ov29_02353530
 .public RENDER_3D
 .public RENDER_3D_FUNCTIONS

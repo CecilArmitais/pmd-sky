@@ -101,7 +101,6 @@
 .public ov29_022E5F20
 .public ov29_022E6E40
 .public ov29_022E6F94
-.public ov29_022E7CFC
 .public ov29_022E7F7C
 .public ov29_022E8104
 .public ov29_022E8708

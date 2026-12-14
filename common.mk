@@ -204,12 +204,12 @@ MWCFLAGS_C_EXTRA  ?=
 MWCFLAGS_DSE       = $(DEFINES) -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -W all -W pedantic -W noimpl_signedunsigned -W noimplicitconv -W nounusedarg -W nomissingreturn -W error -stdinc $(MWCFLAGS_C_EXTRA)
 MWCFLAGS_MSL       = $(DEFINES) -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -W all -W pedantic -W noimpl_signedunsigned -W noimplicitconv -W nounusedarg -W nomissingreturn -W error -stdinc $(MWCFLAGS_C_EXTRA)
 MWCFLAGS_SDK_COMMON = -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -nosyspath -stdinc $(MWCFLAGS_C_EXTRA)
-MWCFLAGS_NITROSDK  = $(DEFINES) -DSDK_PATCH3 -DSDK_PATCH4 -DSP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS $(MWCFLAGS_SDK_COMMON)
+MWCFLAGS_NITROSDK  = $(DEFINES) -DSDK_PATCH3 -DSDK_PATCH4 -DSP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS $(subst -lang c99,-lang c,$(MWCFLAGS_SDK_COMMON))
 MWCFLAGS_NITRODWC  = $(DEFINES) $(subst -lang c99,-lang c,$(MWCFLAGS_SDK_COMMON))
 $(NITRODWC_UTIL_C_OBJS) $(PRECOMPILE_OBJ_NITRODWC_UTIL): MWCFLAGS_NITRODWC = $(DEFINES) $(MWCFLAGS_SDK_COMMON)
-MWCFLAGS_NITROWIFI = $(DEFINES) -DSP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS $(MWCFLAGS_SDK_COMMON)
+MWCFLAGS_NITROWIFI = $(DEFINES) -DSP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS $(subst -lang c99,-lang c,$(MWCFLAGS_SDK_COMMON))
 
-MWCFLAGS_NITROSYSTEM = $(DEFINES) $(MWCFLAGS_SDK_COMMON)
+MWCFLAGS_NITROSYSTEM = $(DEFINES) $(subst -lang c99,-lang c,$(MWCFLAGS_SDK_COMMON))
 MWASFLAGS          = $(DEFINES) -proc $(PROC_S) -gccinc -i . -i ./include -i $(WORK_DIR)/asm/include -i $(WORK_DIR)/files -i $(WORK_DIR)/lib/asm/include -i $(WORK_DIR)/lib/syscall/asm/include -I$(WORK_DIR)/lib/include -DSDK_ASM
 MWLDFLAGS         := -proc $(PROC) -nopic -nopid -interworking -map closure,unused -symtab sort -m _start -msgstyle gcc
 ARFLAGS           := rcS

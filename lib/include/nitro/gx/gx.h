@@ -532,7 +532,7 @@ static inline s32 GX_GetVCount ()
 	return reg_GX_VCOUNT;
 }
 
-#if 0
+#ifdef PM_GX_SETVCOUNT
 static inline void GX_SetVCount (s32 count)
 {
 	static vu32 vblank_count;

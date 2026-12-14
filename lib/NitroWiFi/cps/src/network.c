@@ -319,6 +319,8 @@ static void dhcp_release_server(void);
 static void reset_network_vars(int reason)
 {
     BOOL had_ip = CPSMyIp != 0;
+    OSThread *t;
+    int i;
 
     CPSNoIpReason = reason;
     CPSMyIp = 0;
@@ -334,7 +336,7 @@ static void reset_network_vars(int reason)
 
     MI_CpuClear8(arpcache, sizeof(arpcache));
 
-    OSThread *t = OS_GetThreadList();
+    t = OS_GetThreadList();
     while (t != NULL) {
         CPSSoc *soc = OSi_GetSpecificData(t, OSi_SPECIFIC_CPS);
         if (soc != NULL && soc->thread != NULL) {
@@ -349,7 +351,7 @@ static void reset_network_vars(int reason)
         t = OS_GetNextThread(t);
     }
 
-    for (int i = 0; i < fragtable_entries; i++) {
+    for (i = 0; i < fragtable_entries; i++) {
         if (fragtable[i].frags != 0) {
             CPSiFree(fragtable[i].buf);
             fragtable[i].frags = 0;
@@ -561,7 +563,8 @@ static BOOL ip_isme(CPSInAddr ip)
 
 static u32 maccmp(void *s1, void *s2)
 {
-    for (int i = 0; i < (int)(sizeof(CPSMacAddress) / sizeof(u16)); i++) {
+    int i;
+    for (i = 0; i < (int)(sizeof(CPSMacAddress) / sizeof(u16)); i++) {
         if (*((u16 *)s1)++ != *((u16 *)s2)++) {
             return 1;
         }
@@ -578,11 +581,14 @@ static void send_packet(u8 *hdr, u32 hdr_len, u8 *body, u32 body_len)
 
 static void put_in_buffer(const u8 *srcAddr, const u8 *dstAddr, const u8 *buf1, u32 size1, const u8 *buf2, u32 size2)
 {
+    u32 size;
+    u16 blocklen;
+    u32 new_putpnt;
     if (wlan_buf == NULL || wlan_buflen == 0) {
         return;
     }
 
-    u32 size = size1 + size2;
+    size = size1 + size2;
     if (size < 8 || CPS_MAX_MTU + 8 < size) {
         return;
     }
@@ -595,8 +601,8 @@ static void put_in_buffer(const u8 *srcAddr, const u8 *dstAddr, const u8 *buf1, 
         return;
     }
 
-    u16 blocklen = (size + 9) & ~1;
-    u32 new_putpnt = wlan_putpnt + blocklen;
+    blocklen = (size + 9) & ~1;
+    new_putpnt = wlan_putpnt + blocklen;
     if (wlan_putpnt < wlan_getpnt && wlan_getpnt <= new_putpnt) {
         return;
     }
@@ -722,16 +728,19 @@ static void send_arprequest(CPSInAddr ip)
 
 static CPSMacAddress *arprequest(CPSInAddr ip)
 {
-    for (u32 retry1 = 0; retry1 < 8; retry1++) {
+    u32 retry1;
+    for (retry1 = 0; retry1 < 8; retry1++) {
+        u32 retry2;
         send_arprequest(ip);
-        for (u32 retry2 = 0; retry2 < 20; retry2++) {
+        for (retry2 = 0; retry2 < 20; retry2++) {
+            CPSMacAddress *mac;
             if (CPSMyIp == 0) {
                 return NULL;
             }
 
             OS_Sleep(100);
 
-            CPSMacAddress *mac = inq_arpcache(ip);
+            mac = inq_arpcache(ip);
             if (mac != NULL) {
                 return mac;
             }
@@ -745,12 +754,14 @@ static void reg_arpcache(CPSMacAddress *mac, CPSInAddr ip, BOOL new_entry)
 {
     u32 i;
     u32 candidate;
+    u16 now;
+    u16 oldest_time;
 
     if (ip == CPS_MK_IPv4(127, 0, 0, 1) || ip == CPSMyIp || !ip_islocal(ip) || is_multicast(ip)) {
         return;
     }
 
-    u16 now = CPSi_GetTick();
+    now = CPSi_GetTick();
     for (i = 0; i < arpcache_entries; i++) {
         if (ip == arpcache[i].ip) {
             arpcache[i].when = now;
@@ -763,7 +774,7 @@ static void reg_arpcache(CPSMacAddress *mac, CPSInAddr ip, BOOL new_entry)
         return;
     }
 
-    u16 oldest_time = 0;
+    oldest_time = 0;
     candidate = 0;
     for (i = 0; i < arpcache_entries; i++) {
         if (arpcache[i].ip == 0) {
@@ -790,11 +801,12 @@ static void send_ether(u8 *hdr, u32 hdr_len, u8 *body, u32 body_len, CPSInAddr i
     CPS_SETUSHORT2(&hdr[ETHERNET_OFFSET_TYPE], type);
 
     if (!is_multicast(ip_to)) {
+        CPSMacAddress *mac_to;
         ip_to = get_targetip(ip_to);
         if (ip_to == 0) {
             return;
         }
-        CPSMacAddress *mac_to = inq_arpcache(ip_to);
+        mac_to = inq_arpcache(ip_to);
         if (mac_to == NULL) {
             mac_to = arprequest(ip_to);
         }
@@ -817,6 +829,7 @@ static void send_ether(u8 *hdr, u32 hdr_len, u8 *body, u32 body_len, CPSInAddr i
 
 static void send_ip_frag(u8 *hdr, u32 hdr_len, u8 *body, u32 body_len, CPSInAddr ip_to, u32 offset)
 {
+    OSIntrMode enabled;
     hdr -= IP_HEADER_SIZE;
     hdr_len += IP_HEADER_SIZE;
 
@@ -835,13 +848,14 @@ static void send_ip_frag(u8 *hdr, u32 hdr_len, u8 *body, u32 body_len, CPSInAddr
     hdr -= 8;
     MI_CpuCopy8(IPV4_LLC_SNAP_HEADER, hdr, 8);
 
-    OSIntrMode enabled = OS_DisableInterrupts();
+    enabled = OS_DisableInterrupts();
     put_in_buffer(CPSMyMac, CPSMyMac, hdr, hdr_len + 8, body, body_len);
     OS_RestoreInterrupts(enabled);
 }
 
 static void send_ip(u8 *hdr, u32 hdr_len, u8 *body, u32 body_len, CPSInAddr ip_to, u8 protocol)
 {
+    u16 offset;
     hdr -= IP_HEADER_SIZE;
     hdr[IP_OFFSET_VERSION_IHL] = (4 << IP_VERSION_SHIFT) | 5;
     hdr[IP_OFFSET_DSCP_ECN] = 0;
@@ -852,7 +866,7 @@ static void send_ip(u8 *hdr, u32 hdr_len, u8 *body, u32 body_len, CPSInAddr ip_t
     CPS_SETULONG2(&hdr[IP_OFFSET_DEST_ADDRESS], ip_to);
     hdr += IP_HEADER_SIZE;
 
-    u16 offset = 0;
+    offset = 0;
     if (hdr_len > MAX_IP_PAYLOAD_SIZE) {
         u8 *bodytmp = hdr;
         while (hdr_len > MAX_IP_PAYLOAD_SIZE) {
@@ -980,6 +994,10 @@ static void reply_arp(u8 *buf)
 
 void dispatch_arp(u8 *buf, u32 len)
 {
+    u16 op;
+    u32 ipfrom;
+    BOOL from_me;
+    BOOL to_me;
     if (len < ARP_PACKET_SIZE
         || maccmp(&buf[ARP_OFFSET_SENDER_HARDWARE_ADDRESS], CPSMyMac) == 0
         || CPSMyIp == 0
@@ -989,14 +1007,14 @@ void dispatch_arp(u8 *buf, u32 len)
         return;
     }
 
-    u16 op = CPS_GETUSHORT2(&buf[ARP_OFFSET_OPERATION]);
+    op = CPS_GETUSHORT2(&buf[ARP_OFFSET_OPERATION]);
     if (op != ARP_REQUEST && op != ARP_REPLY) {
         return;
     }
 
-    u32 ipfrom = CPS_GETULONG2(&buf[ARP_OFFSET_SENDER_PROTOCOL_ADDRESS]);
-    BOOL from_me = ipfrom == CPSMyIp;
-    BOOL to_me = CPSMyIp == CPS_GETULONG2(&buf[ARP_OFFSET_TARGET_PROTOCOL_ADDRESS]);
+    ipfrom = CPS_GETULONG2(&buf[ARP_OFFSET_SENDER_PROTOCOL_ADDRESS]);
+    from_me = ipfrom == CPSMyIp;
+    to_me = CPSMyIp == CPS_GETULONG2(&buf[ARP_OFFSET_TARGET_PROTOCOL_ADDRESS]);
 
     if (!from_me) {
         reg_arpcache((CPSMacAddress *)&buf[ARP_OFFSET_SENDER_HARDWARE_ADDRESS], ipfrom, to_me);
@@ -1127,9 +1145,11 @@ static CPSSoc *find_socket(u8 *iphdr, u8 *tcphdr)
 
 static void parse_mss(u8 *tcphdr, CPSSoc *soc)
 {
+    u32 len;
+    u8 *p;
     soc->remote_mss = MTUtoMSS(CPS_MIN_MTU);
-    u32 len = (tcphdr[TCP_OFFSET_DATA_OFFSET] & TCP_DATA_OFFSET_MASK) / 4 - TCP_HEADER_SIZE;
-    u8 *p = tcphdr + TCP_HEADER_SIZE;
+    len = (tcphdr[TCP_OFFSET_DATA_OFFSET] & TCP_DATA_OFFSET_MASK) / 4 - TCP_HEADER_SIZE;
+    p = tcphdr + TCP_HEADER_SIZE;
 
     while (len-- != 0) {
         switch (*p++) {
@@ -1232,6 +1252,7 @@ static BOOL find_specific_socket(u8 *iphdr, u8 *tcphdr, u32 len)
 
 static void dt_syn(u8 *iphdr, u8 *tcphdr, u32 len)
 {
+    CPSSoc *soc;
     if (!valid_IP(CPS_GETULONG2(&iphdr[IP_OFFSET_SOURCE_ADDRESS]), CPS_GETULONG2(&iphdr[IP_OFFSET_DEST_ADDRESS]))) {
         return;
     }
@@ -1239,7 +1260,7 @@ static void dt_syn(u8 *iphdr, u8 *tcphdr, u32 len)
         return;
     }
 
-    CPSSoc *soc = check_listener(iphdr, tcphdr);
+    soc = check_listener(iphdr, tcphdr);
     if (soc != NULL) {
         dt_syn_LISTEN(iphdr, tcphdr, soc);
         return;
@@ -1277,19 +1298,22 @@ static void dt_synack(u8 *iphdr, u8 *tcphdr, u32 len)
 static void dt_ack(u8 *iphdr, u8 *tcphdr, u32 len)
 {
     CPSSoc *soc = find_socket(iphdr, tcphdr);
+    u8 flag;
+    u32 remote_ackno;
+    u32 remote_seqno;
     if (soc == NULL) {
         tcp_send_rst(iphdr, tcphdr, len, 0);
         return;
     }
 
-    u8 flag = tcphdr[TCP_OFFSET_FLAG];
+    flag = tcphdr[TCP_OFFSET_FLAG];
 
-    u32 remote_ackno = CPS_GETULONG2(&tcphdr[TCP_OFFSET_ACK_NO]);
+    remote_ackno = CPS_GETULONG2(&tcphdr[TCP_OFFSET_ACK_NO]);
     if ((int)(remote_ackno - soc->remote_ackno) > 0) {
         soc->remote_ackno = remote_ackno;
     }
 
-    u32 remote_seqno = CPS_GETULONG2(&tcphdr[TCP_OFFSET_SEQ_NO]);
+    remote_seqno = CPS_GETULONG2(&tcphdr[TCP_OFFSET_SEQ_NO]);
     if (soc->state == CPS_STT_ESTABLISHED && soc->ackno != remote_seqno) {
         tcp_send_ack(soc, 0);
         return;
@@ -1298,6 +1322,7 @@ static void dt_ack(u8 *iphdr, u8 *tcphdr, u32 len)
     soc->remote_win = CPS_GETUSHORT2(&tcphdr[TCP_OFFSET_WINDOW]);
 
     switch (soc->state) {
+    BOOL bufok;
     case CPS_STT_CLOSED:
     case CPS_STT_SYN_SENT:
         tcp_send_rst(iphdr, tcphdr, len, 0);
@@ -1314,7 +1339,6 @@ static void dt_ack(u8 *iphdr, u8 *tcphdr, u32 len)
     case CPS_STT_ESTABLISHED:
         soc->ackrcvd++;
 
-        BOOL bufok;
         if (len > soc->rcvbuf.size - soc->rcvbufp) {
             bufok = FALSE;
             len = soc->rcvbuf.size - soc->rcvbufp;
@@ -1482,13 +1506,15 @@ static void dispatch_tcp(u8 *iphdr, u8 *tcphdr, u32 len)
 static void dispatch_udp(u8 *iphdr, u8 *udphdr, u32 len)
 {
     CPSSoc *soc;
+    OSIntrMode enabled;
+    OSThread *t;
 
     if (CPS_USHORT2_HOST(&udphdr[UDP_OFFSET_CHECKSUM]) != CPS_htons(0) && check_tcpudpsum(udphdr, len, iphdr, PROTOCOL_UDP)) {
         return;
     }
 
-    OSIntrMode enabled = OS_DisableInterrupts();
-    OSThread *t = OS_GetThreadList();
+    enabled = OS_DisableInterrupts();
+    t = OS_GetThreadList();
     while (t != NULL) {
         soc = OSi_GetSpecificData(t, OSi_SPECIFIC_CPS);
         if (soc != NULL && soc->thread != NULL
@@ -1542,6 +1568,7 @@ static u8 *check_frag(u8 *buf, BOOL *fragmented)
     CPSFragTable *unused;
     CPSFragTable *p;
     u32 size;
+    CPSInAddr ipfrom;
 
     *fragmented = FALSE;
     frag = CPS_GETUSHORT2(&buf[IP_OFFSET_FRAG_OFFSET]);
@@ -1551,7 +1578,7 @@ static u8 *check_frag(u8 *buf, BOOL *fragmented)
 
     header_len = (buf[IP_OFFSET_VERSION_IHL] & IHL_MASK) * 4;
     id = CPS_USHORT2_HOST(&buf[IP_OFFSET_ID]);
-    CPSInAddr ipfrom = CPS_GETULONG2(&buf[IP_OFFSET_SOURCE_ADDRESS]);
+    ipfrom = CPS_GETULONG2(&buf[IP_OFFSET_SOURCE_ADDRESS]);
     unused = NULL;
 
     for (i = 0, p = &fragtable[0]; i < fragtable_entries; i++, p++) {
@@ -1631,6 +1658,9 @@ static u8 *check_frag(u8 *buf, BOOL *fragmented)
 static void dispatch_ip(u8 *buf, u32 len)
 {
     BOOL fragmented;
+    u32 header_len;
+    u8 *data;
+    u8 type;
 
     if (CPS_GETULONG2(&buf[IP_OFFSET_DEST_ADDRESS]) != CPS_GETULONG2(&buf[IP_OFFSET_SOURCE_ADDRESS])) {
         if (!ip_isme(CPS_GETULONG2(&buf[IP_OFFSET_DEST_ADDRESS]))
@@ -1652,10 +1682,10 @@ static void dispatch_ip(u8 *buf, u32 len)
         return;
     }
 
-    u32 header_len = (buf[IP_OFFSET_VERSION_IHL] & IHL_MASK) * 4;
-    u8 *data = buf + header_len;
+    header_len = (buf[IP_OFFSET_VERSION_IHL] & IHL_MASK) * 4;
+    data = buf + header_len;
     len = CPS_GETUSHORT2(&buf[IP_OFFSET_TOTAL_LENGTH]) - header_len;
-    u8 type = buf[IP_OFFSET_PROTOCOL];
+    type = buf[IP_OFFSET_PROTOCOL];
 
     if (type == PROTOCOL_UDP) {
         dispatch_udp(buf, data, len);
@@ -1698,13 +1728,14 @@ u16 CPS_SocGetEport(void)
     BOOL conflict;
 
     do {
+        OSThread *t;
         conflict = FALSE;
         eport++;
         if (eport < CPS_MIN_EPORT || CPS_MAX_EPORT <= eport) {
             eport = CPS_MIN_EPORT;
         }
 
-        OSThread *t = OS_GetThreadList();
+        t = OS_GetThreadList();
         while (t != NULL) {
             CPSSoc *soc = OSi_GetSpecificData(t, OSi_SPECIFIC_CPS);
             if (soc != NULL && soc->thread != NULL && soc->local_port == eport) {
@@ -1808,11 +1839,12 @@ void CPS_SocDup(OSThread *thread)
 
 void CPSi_TcpListenRaw(CPSSoc *soc)
 {
+    OSIntrMode enable;
     soc->seqno = get_seqno();
     soc->remote_ackno = soc->seqno;
     soc->state = CPS_STT_LISTEN;
 
-    OSIntrMode enable = OS_DisableInterrupts();
+    enable = OS_DisableInterrupts();
     soc->block_type = CPS_BLOCK_TCPCON;
     OS_SleepThread(NULL);
     OS_RestoreInterrupts(enable);
@@ -1846,12 +1878,13 @@ u32 CPSi_TcpConnectRaw(CPSSoc *soc)
     u32 seqno = get_seqno();
 
     for (retry = 0; retry < 3; retry++) {
+        OSIntrMode enabled;
         soc->seqno = seqno;
         soc->state = CPS_STT_SYN_SENT;
         soc->when = CPSi_GetTick();
         tcp_send_handshake(soc, TCP_FLAG_SYN, 24);
 
-        OSIntrMode enabled = OS_DisableInterrupts();
+        enabled = OS_DisableInterrupts();
         if (soc->state == CPS_STT_SYN_SENT && CPSMyIp != 0) {
             soc->block_type = CPS_BLOCK_TCPCON;
             OS_SleepThread(NULL);
@@ -1930,6 +1963,7 @@ void CPS_TcpShutdown(void)
 void CPS_TcpClose(void)
 {
     CPSSoc *soc = CPS_CURSOC;
+    u32 start;
     if (soc == NULL) {
         return;
     }
@@ -1938,7 +1972,7 @@ void CPS_TcpClose(void)
         CPSi_SslClose(soc);
     }
 
-    u32 start = CPSi_GetTick();
+    start = CPSi_GetTick();
     while (link_is_on() && soc->state != CPS_STT_CLOSED && (int)(CPSi_GetTick() - start) < CPS_MilliSecondsToLTicks(5000)) {
         OS_YieldThread__();
     }
@@ -2050,6 +2084,8 @@ static u32 tcp_write_do(u8 *buf, u32 len, CPSSoc *soc, BOOL need_probe)
 {
     u32 this_len;
     u32 remote_win;
+    u32 ackrcvd_save;
+    u32 limit;
 
     if (need_probe) {
         remote_win = 1;
@@ -2057,8 +2093,8 @@ static u32 tcp_write_do(u8 *buf, u32 len, CPSSoc *soc, BOOL need_probe)
         remote_win = soc->remote_win;
     }
 
-    u32 ackrcvd_save = soc->ackrcvd;
-    u32 limit = ackrcvd_save * 2 + 4;
+    ackrcvd_save = soc->ackrcvd;
+    limit = ackrcvd_save * 2 + 4;
     while (len != 0 && soc->state == CPS_STT_ESTABLISHED) {
         if (soc->remote_mss < remote_win) {
             this_len = soc->remote_mss;
@@ -2110,14 +2146,16 @@ u32 CPSi_TcpWrite2Raw(u8 *buf, u32 len, u8 *buf2, u32 len2, CPSSoc *soc)
     u32 total_written = 0;
     u32 acked_len;
     BOOL need_probe = FALSE;
+    u32 start_time;
 
     soc->ackrcvd = 0;
-    u32 start_time = CPSi_GetTick();
+    start_time = CPSi_GetTick();
     while (link_is_on() && len != 0 && soc->state == CPS_STT_ESTABLISHED
         && (int)(CPSi_GetTick() - start_time) < CPS_MilliSecondsToLTicks(20000)) {
         u32 seqno = soc->seqno;
+        u32 retry_time;
         tcp_write_do2(buf, len, buf2, len2, soc, need_probe);
-        u32 retry_time = CPSi_GetTick();
+        retry_time = CPSi_GetTick();
         do {
             OS_YieldThread__();
         } while (link_is_on() && soc->state == CPS_STT_ESTABLISHED && soc->seqno != soc->remote_ackno
@@ -2231,11 +2269,12 @@ s32 CPS_SocGetLength(void)
 {
     CPSSoc *soc = CPS_CURSOC;
     if (soc != NULL) {
+        s32 count;
         if (soc->ssl) {
             return CPSi_SslGetLength(soc);
         }
 
-        s32 count = soc->rcvbufp;
+        count = soc->rcvbufp;
         if (count != 0 || soc->state == CPS_STT_ESTABLISHED || soc->state == CPS_STT_DATAGRAM || soc->state == CPS_STT_PING) {
             return count;
         } else {
@@ -2250,11 +2289,12 @@ int CPS_SocGetChar(void)
 {
     u32 len;
     u8 *s = CPS_SocRead(&len);
+    u8 c;
     if (s == NULL) {
         return -1;
     }
 
-    u8 c = *s;
+    c = *s;
     CPS_SocConsume(1);
     return c;
 }
@@ -2297,11 +2337,14 @@ u8 *CPS_SocGets(void)
     u32 valid_len;
 
     if (soc != NULL && soc->linbuf.data != NULL) {
+        int seen_cr;
+        BOOL truncated;
         CPS_SocFlush();
         d = soc->linbuf.data;
-        int seen_cr = 0;
-        BOOL truncated = FALSE;
+        seen_cr = 0;
+        truncated = FALSE;
         while (s = CPS_SocRead(&len)) {
+            u32 room;
             for (valid_len = 0, s0 = s; valid_len < len; valid_len++) {
                 if (*s0++ == '\r') {
                     seen_cr = 1;
@@ -2309,7 +2352,7 @@ u8 *CPS_SocGets(void)
                 }
             }
 
-            u32 room = soc->linbuf.size - (d - soc->linbuf.data);
+            room = soc->linbuf.size - (d - soc->linbuf.data);
             if (valid_len >= room) {
                 valid_len = room - 1;
                 seen_cr = 0;
@@ -2366,6 +2409,7 @@ s32 CPS_GetProperSize(void)
 
 static void set_fixed_ip(void)
 {
+    u32 start;
     dhcp_callback();
     if (CPSMyIp == 0) {
         return;
@@ -2375,7 +2419,7 @@ static void set_fixed_ip(void)
     OS_Sleep(100);
     send_arprequest(CPSMyIp);
 
-    u32 start = CPSi_GetTick();
+    start = CPSi_GetTick();
 
     while (link_is_on() && (int)(CPSi_GetTick() - start) < CPS_MilliSecondsToLTicks(3000)) {
         if (ip_conflict) {
@@ -2389,6 +2433,10 @@ static void set_fixed_ip(void)
 static void scavenger(void *unused)
 {
     int i;
+    int dhcp_state;
+    u32 dhcp_sleep;
+    u32 gwcache_sleep;
+    BOOL first;
 
     scavenger_force_exit = FALSE;
     MI_CpuClear8(&scavenger_soc, sizeof(CPSSoc));
@@ -2399,19 +2447,21 @@ static void scavenger(void *unused)
     scavenger_soc.sndbuf.data = scavenger_sndbuf;
 
     CPS_SocRegister(&scavenger_soc);
-    int dhcp_state = DHCP_STATE_INIT;
-    u32 dhcp_sleep = 1;
-    u32 gwcache_sleep = 1;
-    BOOL first = TRUE;
+    dhcp_state = DHCP_STATE_INIT;
+    dhcp_sleep = 1;
+    gwcache_sleep = 1;
+    first = TRUE;
     CPSNoIpReason = CPS_NOIP_REASON_LINKOFF;
 
     while (TRUE) {
+        u32 now;
+        OSThread *t;
         OS_Sleep(1000);
         if (scavenger_force_exit) {
             break;
         }
 
-        u32 now = CPSi_GetTick();
+        now = CPSi_GetTick();
         if (link_is_on()) {
             if (--dhcp_sleep == 0) {
                 if (mode & CPS_DONOTUSE_DHCP) {
@@ -2477,7 +2527,7 @@ static void scavenger(void *unused)
             }
         }
 
-        OSThread *t = OS_GetThreadList();
+        t = OS_GetThreadList();
         while (t != NULL) {
             CPSSoc *soc = OSi_GetSpecificData(t, OSi_SPECIFIC_CPS);
             if (soc != NULL && soc->thread != NULL) {
@@ -2523,10 +2573,11 @@ static void scavenger(void *unused)
 
 static u8 *dhcp_setcommon(u8 *d, int type, u32 *pid)
 {
+    u32 id;
     MI_CpuClear8(d, DHCP_FIXED_SEGMENT_SIZE);
     CPS_SETUSHORT2(&d[DHCP_OFFSET_OPERATION], DHCP_REQUEST << 8 | HARDWARE_TYPE_ETHERNET);
     d[DHCP_OFFSET_HARDWARE_LENGTH] = sizeof(CPSMacAddress);
-    u32 id = MATH_Rand32(&CPSiRand32ctx, 0);
+    id = MATH_Rand32(&CPSiRand32ctx, 0);
     if (pid != NULL) {
         *pid = id;
     }
@@ -2626,8 +2677,9 @@ static int dhcp_analyze_response(u32 id, int retry)
             s = CPS_SocRead(&len);
             if (len > DHCP_OFFSET_OPTIONS_START && s[0] == DHCP_REPLY && id == CPS_GETULONG2(&s[DHCP_OFFSET_TRANSACTION_ID])
                 && maccmp(&s[DHCP_OFFSET_CLIENT_HARDWARE_ADDRESS], CPSMyMac) == 0) {
+                u32 myip_tmp;
                 result = DHCP_RESULT_REPLY;
-                u32 myip_tmp = CPS_GETULONG1(&s[DHCP_OFFSET_YOUR_IP_ADDRESS]);
+                myip_tmp = CPS_GETULONG1(&s[DHCP_OFFSET_YOUR_IP_ADDRESS]);
                 end = s + len;
                 s += DHCP_OFFSET_MAGIC_COOKIE;
                 if (*s++ == ((DHCP_MAGIC_COOKIE >> 24) & 0xFF) && *s++ == ((DHCP_MAGIC_COOKIE >> 16) & 0xFF)
@@ -2683,12 +2735,13 @@ static int dhcp_analyze_response(u32 id, int retry)
 static BOOL dhcp_discover_server(void)
 {
     int result;
+    int retry;
 
     CPS_SocUse();
     CPS_SocDatagramMode();
     CPS_SocBind(PORT_DHCP_CLIENT, PORT_DHCP_SERVER, CPS_MK_IPv4(255, 255, 255, 255));
 
-    for (int retry = 0; retry < 4; retry++) {
+    for (retry = 0; retry < 4; retry++) {
         result = dhcp_analyze_response(dhcp_send_discover(), retry);
         if (result == DHCP_RESULT_OFFER) {
             break;
@@ -2703,6 +2756,7 @@ static BOOL dhcp_request_server(u32 *sleep, int mode)
 {
     int result;
     static u32 sleep_save = 0;
+    int retry;
 
     CPS_SocUse();
     CPS_SocDatagramMode();
@@ -2713,7 +2767,7 @@ static BOOL dhcp_request_server(u32 *sleep, int mode)
         CPS_SocBind(PORT_DHCP_CLIENT, PORT_DHCP_SERVER, CPS_MK_IPv4(255, 255, 255, 255));
     }
 
-    for (int retry = 0; retry < 4; retry++) {
+    for (retry = 0; retry < 4; retry++) {
         result = dhcp_analyze_response(dhcp_send_request(mode), retry);
         if (result != DHCP_RESULT_NONE) {
             break;
@@ -2750,12 +2804,14 @@ static BOOL dhcp_request_server(u32 *sleep, int mode)
 
 static void dhcp_release_server(void)
 {
+    u8 *buf;
+    u8 *d;
     CPS_SocUse();
     CPS_SocDatagramMode();
     CPS_SocBind(PORT_DHCP_CLIENT, PORT_DHCP_SERVER, CPSDhcpServerIp);
 
-    u8 *buf = scavenger_sndbuf + ETHERNET_HEADER_SIZE + IP_HEADER_SIZE + UDP_HEADER_SIZE;
-    u8 *d = dhcp_setcommon(buf, DHCPRELEASE, NULL);
+    buf = scavenger_sndbuf + ETHERNET_HEADER_SIZE + IP_HEADER_SIZE + UDP_HEADER_SIZE;
+    d = dhcp_setcommon(buf, DHCPRELEASE, NULL);
     *d++ = DHCP_OPTION_END;
 
     CPS_SocWrite(buf, pad_mem(0, 300, d, d - buf) - buf);
@@ -2778,6 +2834,11 @@ static CPSInAddr resolve_common(u8 *name, u32 type, u16 id, u8 *rname, u32 rname
 {
     u8 outbuf[60];
     u8 c;
+    u8 *d0;
+    u8 *d;
+    u32 len;
+    CPSInAddr ip;
+    u32 start;
 
     CPS_SETUSHORT2(&outbuf[DNS_OFFSET_TRANSACTION_ID], id);
     if (type != DNS_TYPE_NB) {
@@ -2790,9 +2851,9 @@ static CPSInAddr resolve_common(u8 *name, u32 type, u16 id, u8 *rname, u32 rname
     CPS_SETUSHORT2(&outbuf[DNS_OFFSET_AUTHORITY_RR_COUNT], 0);
     CPS_SETUSHORT2(&outbuf[DNS_OFFSET_ADDITIONAL_RR_COUNT], 0);
 
-    u8 *d0 = outbuf + DNS_HEADER_SIZE;
-    u8 *d = d0 + 1;
-    u32 len = 0;
+    d0 = outbuf + DNS_HEADER_SIZE;
+    d = d0 + 1;
+    len = 0;
 
     while ((c = *name++) != '\0') {
         if (c != '.') {
@@ -2814,9 +2875,9 @@ static CPSInAddr resolve_common(u8 *name, u32 type, u16 id, u8 *rname, u32 rname
     CPS_SETUSHORT1(&d[DNS_QUESTION_OFFSET_CLASS], DNS_CLASS_INTERNET);
 
     CPS_SocWrite(outbuf, d + DNS_QUESTION_FIXED_SIZE - outbuf);
-    CPSInAddr ip = 0;
+    ip = 0;
 
-    u32 start = CPSi_GetTick();
+    start = CPSi_GetTick();
     while (link_is_on() && ip == 0 && (int)(CPSi_GetTick() - start) < CPS_MilliSecondsToLTicks(2000)) {
         if (CPS_SocGetLength() == 0) {
             OS_YieldThread__();
@@ -2827,8 +2888,9 @@ static CPSInAddr resolve_common(u8 *name, u32 type, u16 id, u8 *rname, u32 rname
                     if ((buf[DNS_OFFSET_FLAGS + 1] & DNS_RCODE_MASK) == DNS_RCODE_NXDOMAIN) {
                         ip = RESOLVE_RESULT_FATAL_ERROR;
                     } else if ((buf[DNS_OFFSET_FLAGS + 1] & DNS_RCODE_MASK) == DNS_RCODE_NOERROR) {
+                        u32 cnt;
                         d = buf + len;
-                        u32 cnt = CPS_GETUSHORT1(&buf[DNS_OFFSET_QUESTION_COUNT]);
+                        cnt = CPS_GETUSHORT1(&buf[DNS_OFFSET_QUESTION_COUNT]);
                         buf += DNS_HEADER_SIZE;
 
                         while (cnt-- != 0) {
@@ -2865,8 +2927,9 @@ static CPSInAddr resolve_common(u8 *name, u32 type, u16 id, u8 *rname, u32 rname
 
 static u32 strtol10(u8 *s, u8 **endptr)
 {
+    u32 acc;
     *endptr = s;
-    u32 acc = 0;
+    acc = 0;
 
     while (TRUE) {
         u8 c = *s - '0';
@@ -2885,10 +2948,12 @@ static BOOL rawip(u8 *name, CPSInAddr *pip)
 {
     u8 *next;
     CPSInAddr ip = 0;
+    int i;
 
-    for (int i = 0; i < 4; i++) {
+    for (i = 0; i < 4; i++) {
+        u32 field;
         ip <<= 8;
-        u32 field = strtol10(name, &next);
+        field = strtol10(name, &next);
 
         if (name == next) {
             return FALSE;
@@ -2909,6 +2974,7 @@ static BOOL rawip(u8 *name, CPSInAddr *pip)
 
 static CPSInAddr resolve_sub(u8 *name, u32 dnsip, u16 id)
 {
+    CPSInAddr ip;
     if (dnsip == 0) {
         return RESOLVE_RESULT_FATAL_ERROR;
     }
@@ -2916,7 +2982,7 @@ static CPSInAddr resolve_sub(u8 *name, u32 dnsip, u16 id)
     CPS_SocUse();
     CPS_SocDatagramMode();
     CPS_SocBind(0, PORT_DNS, dnsip);
-    CPSInAddr ip = resolve_common(name, DNS_TYPE_A, id, NULL, 0);
+    ip = resolve_common(name, DNS_TYPE_A, id, NULL, 0);
     CPS_SocRelease();
     return ip;
 }
@@ -2926,6 +2992,7 @@ CPSInAddr CPS_Resolve(const char *name)
     CPSInAddr ip;
     u16 id[2];
     u8 ask_this[2];
+    int retries;
 
     id[0] = MATH_Rand32(&CPSiRand32ctx, 65536);
     id[1] = MATH_Rand32(&CPSiRand32ctx, 65536);
@@ -2937,8 +3004,9 @@ CPSInAddr CPS_Resolve(const char *name)
     ask_this[0] = TRUE;
     ask_this[1] = TRUE;
 
-    for (int retries = 0; retries < 3; retries++) {
-        for (int server = 0; server < 2; server++) {
+    for (retries = 0; retries < 3; retries++) {
+        int server;
+        for (server = 0; server < 2; server++) {
             if (ask_this[server]) {
                 ip = resolve_sub(name, CPSDnsIp[server], id[server]);
                 if (ip != 0 && ip != RESOLVE_RESULT_FATAL_ERROR) {
@@ -2959,6 +3027,7 @@ exit:
 
 static CPSInAddr rev_resolve_sub(u8 *name, u32 dnsip, u16 id, u8 *rname, u32 rname_max)
 {
+    CPSInAddr ip;
     if (dnsip == 0) {
         return RESOLVE_RESULT_FATAL_ERROR;
     }
@@ -2966,7 +3035,7 @@ static CPSInAddr rev_resolve_sub(u8 *name, u32 dnsip, u16 id, u8 *rname, u32 rna
     CPS_SocUse();
     CPS_SocDatagramMode();
     CPS_SocBind(0, PORT_DNS, dnsip);
-    CPSInAddr ip = resolve_common(name, DNS_TYPE_PTR, id, rname, rname_max);
+    ip = resolve_common(name, DNS_TYPE_PTR, id, rname, rname_max);
     CPS_SocRelease();
     return ip;
 }
@@ -2996,6 +3065,8 @@ int CPS_RevResolve(CPSInAddr ip, char *name, u32 name_max)
     u8 ask_this[2];
     u8 tmp[29];
     int i, j;
+    u8 *d;
+    int retries;
 
     id[0] = MATH_Rand32(&CPSiRand32ctx, 65536);
     id[1] = MATH_Rand32(&CPSiRand32ctx, 65536);
@@ -3003,7 +3074,7 @@ int CPS_RevResolve(CPSInAddr ip, char *name, u32 name_max)
     ask_this[0] = TRUE;
     ask_this[1] = TRUE;
 
-    u8 *d = tmp;
+    d = tmp;
 
     d = byte2a(d, (u8)ip);
     d = byte2a(d, (u8)(ip >> 8));
@@ -3012,8 +3083,9 @@ int CPS_RevResolve(CPSInAddr ip, char *name, u32 name_max)
 
     strcpy(d, "in-addr.arpa");
 
-    for (int retries = 0; retries < 3; retries++) {
-        for (int server = 0; server < 2; server++) {
+    for (retries = 0; retries < 3; retries++) {
+        int server;
+        for (server = 0; server < 2; server++) {
             if (ask_this[server]) {
                 ip = rev_resolve_sub(tmp, CPSDnsIp[server], id[server], name, name_max);
                 if (ip != 0 && ip != RESOLVE_RESULT_FATAL_ERROR) {
@@ -3064,7 +3136,8 @@ exit:
 
 void CPS_EncodeNbName(u8 *d, u8 *s)
 {
-    for (int i = 0; i < 15; i++) {
+    int i;
+    for (i = 0; i < 15; i++) {
         u8 c;
         if (*s == '\0') {
             c = ' ';

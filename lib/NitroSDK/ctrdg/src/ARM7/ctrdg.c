@@ -52,6 +52,7 @@ static inline u32 get_stop_tick(CTRDGPulseVib *ctrdg_ex_data);
 void CTRDG_Init(void)
 {
     static BOOL isInitialized;
+    s32 ret;
 #ifdef SDK_COMPONENT_VIB
     OS_InitTick();
     OS_InitAlarm();
@@ -66,7 +67,7 @@ void CTRDG_Init(void)
     CTRDGi_InitCommon();
 
 #ifdef SDK_COMPONENT_VIB
-    s32 ret = OS_GetLockID();
+    ret = OS_GetLockID();
 
     if (ret == OS_LOCK_ID_ERROR) {
         return;
@@ -94,6 +95,7 @@ void CTRDGi_InitModuleInfo(void)
     static BOOL isInitialized;
 
     CTRDGModuleInfo *cip = CTRDGi_GetModuleInfoAddr();
+    CTRDGHeader *hdr;
 
     if (isInitialized) {
         return;
@@ -111,7 +113,7 @@ void CTRDGi_InitModuleInfo(void)
         SVC_WaitByLoop(0x100);
     }
 
-    CTRDGHeader *hdr = (CTRDGHeader *)(HW_MAIN_MEM + ((ctw_sp.cmd32[0] & CTRDG_PXI_COMMAND_PARAM_MASK) >> CTRDG_PXI_COMMAND_PARAM_SHIFT) * 32);
+    hdr = (CTRDGHeader *)(HW_MAIN_MEM + ((ctw_sp.cmd32[0] & CTRDG_PXI_COMMAND_PARAM_MASK) >> CTRDG_PXI_COMMAND_PARAM_SHIFT) * 32);
     cip->isAgbCartridge = CTRDGi_IsNinLogoOfAgb((u16 *)(hdr->nintendoLogo));
 
     CTRDGi_SendtoPxi(CTRDG_PXI_COMMAND_INIT_MODULE_INFO);
@@ -238,12 +240,13 @@ static BOOL CTRDGi_IsNinLogoOfAgb(u16 *logop)
     u16 *logo_orgp = (u16 *)chp->nintendoLogo;
     u16 lockID;
     BOOL retval = TRUE;
+    int i;
 
     lockID = OS_GetLockID();
 
     OS_LockCartridge(lockID);
 
-    for (int i = 0; i < (AGB_TITLE_NAME_OFFSET - 4) / 2; i++) {
+    for (i = 0; i < (AGB_TITLE_NAME_OFFSET - 4) / 2; i++) {
         u16 cmpMask = 0xFFFF;
         if (i == (AGB_MASK1_OFFSET - 4) / 2) {
             cmpMask ^= 0x84;
@@ -316,10 +319,11 @@ static void CTRDGi_CallbackForSetPhi(PXIFifoTag tag, u32 data, BOOL err)
 {
     if ((data & CTRDG_PXI_COMMAND_MASK) == CTRDG_PXI_COMMAND_SET_PHI) {
         CTRDGPhiClock param = (data & CTRDG_PXI_COMMAND_PARAM_MASK) >> CTRDG_PXI_COMMAND_PARAM_SHIFT;
+        u32 data;
 
         MIi_SetPhiClock(param);
 
-        u32 data = CTRDG_PXI_COMMAND_SET_PHI_RESULT;
+        data = CTRDG_PXI_COMMAND_SET_PHI_RESULT;
         while (PXI_SendWordByFifo(PXI_FIFO_TAG_CTRDG_PHI, data, FALSE) != PXI_FIFO_SUCCESS) {
             SVC_WaitByLoop(1);
         }

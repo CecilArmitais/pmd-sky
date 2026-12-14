@@ -589,11 +589,12 @@ void WMSP_ResetSizeVars(void)
 
 void WMSP_SetParentMaxSize(u16 parentMaxSize)
 {
+    WMStatus *status;
     if (parentMaxSize > 0x200) {
         parentMaxSize = 0x200;
     }
 
-    WMStatus *status = WMSP_GetStatusStructure();
+    status = WMSP_GetStatusStructure();
 
     status->mp_parentSize = parentMaxSize;
     status->mp_parentMaxSize = parentMaxSize;
@@ -611,11 +612,12 @@ void WMSP_SetParentMaxSize(u16 parentMaxSize)
 
 void WMSP_SetChildMaxSize(u16 childMaxSize)
 {
+    WMStatus *status;
     if (childMaxSize > 0x200) {
         childMaxSize = 0x200;
     }
 
-    WMStatus *status = WMSP_GetStatusStructure();
+    status = WMSP_GetStatusStructure();
 
     status->mp_childMaxSize = childMaxSize;
     status->mp_childSize = childMaxSize;

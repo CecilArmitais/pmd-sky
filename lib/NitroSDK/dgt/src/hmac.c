@@ -6,13 +6,17 @@
 
 void HmacCalc(void *digest, void *bin_ptr, int bin_len, void *key_ptr, int key_len, DGTiHMACFuncs *funcs)
 {
+    u8 *kp;
+    u8 hashed_key[DGT_HASH_BLOCK_SIZE];
+    int i;
+    u8 key_ipad[DGT_HASH_BLOCK_SIZE];
+    u8 key_opad[DGT_HASH_BLOCK_SIZE];
     if (digest == NULL || bin_ptr == NULL || bin_len == 0 || key_ptr == NULL || key_len == 0 || funcs == NULL) {
         return;
     }
 
     // If the key is too long, it is hashed down
-    u8 *kp = (u8 *)key_ptr;
-    u8 hashed_key[DGT_HASH_BLOCK_SIZE];
+    kp = (u8 *)key_ptr;
     if (key_len > (int)funcs->blength) {
         funcs->HashReset(funcs->context);
         funcs->HashSetSource(funcs->context, key_ptr, key_len);
@@ -22,8 +26,6 @@ void HmacCalc(void *digest, void *bin_ptr, int bin_len, void *key_ptr, int key_l
     }
 
     // Create ipad key, xor-ed with 0x36
-    int i;
-    u8 key_ipad[DGT_HASH_BLOCK_SIZE];
     for (i = 0; i < key_len; i++) {
         key_ipad[i] = kp[i] ^ 0x36;
     }
@@ -42,7 +44,6 @@ void HmacCalc(void *digest, void *bin_ptr, int bin_len, void *key_ptr, int key_l
     funcs->HashGetDigest(funcs->context, funcs->hash_buf);
 
     // Create opad key, xor-ed with 0x5C
-    u8 key_opad[DGT_HASH_BLOCK_SIZE];
     for (i = 0; i < key_len; i++) {
         key_opad[i] = kp[i] ^ 0x5C;
     }
@@ -72,6 +73,7 @@ int Hmac_MakeForRMS(void *digest,
     int key_len,
     DGTiHMACFuncs *funcs)
 {
+    u8 *digest_buf;
     if (romh_ptr == NULL || romh_len == 0) {
         return 0;
     }
@@ -89,7 +91,7 @@ int Hmac_MakeForRMS(void *digest,
     }
 
     // Allocate space for three digests
-    u8 *digest_buf = (u8 *)OS_Alloc(funcs->dlength * 3);
+    digest_buf = (u8 *)OS_Alloc(funcs->dlength * 3);
     if (digest_buf == NULL) {
         return 0;
     }
@@ -119,20 +121,23 @@ int Hmac_TestForRMS(void *digest,
 {
     // Allocate a buffer to hold the comparison digest
     u8 *buf = (u8 *)OS_Alloc(funcs->dlength);
+    int result;
+    int different;
+    int i;
     if (buf == NULL) {
         return 0;
     }
 
     // Calculate digest
-    int result = Hmac_MakeForRMS(buf, romh_ptr, romh_len, mbin_ptr, mbin_len, sbin_ptr, sbin_len, key_ptr, key_len, funcs);
+    result = Hmac_MakeForRMS(buf, romh_ptr, romh_len, mbin_ptr, mbin_len, sbin_ptr, sbin_len, key_ptr, key_len, funcs);
     if (result == 0) {
         OS_Free(buf);
         return 0;
     }
 
     // Constant-time comparison (for some reason) against the input digest
-    int different = 0;
-    for (int i = 0; i < (int)funcs->dlength; i++) {
+    different = 0;
+    for (i = 0; i < (int)funcs->dlength; i++) {
         if (buf[i] != ((u8 *)digest)[i]) {
             different = 1;
         }

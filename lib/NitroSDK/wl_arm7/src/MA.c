@@ -105,6 +105,7 @@ u16 MA_KeyDataReqCmd(WlCmdReq *pReqt, WlCmdCfm *pCfmt)
     u32 wlOperation = wlMan->WlOperation;
     LPTXFRM_MAC pFrm;
     u32 pos;
+    OSIrqMask e;
 
     pCfmt->header.length = 1;
 
@@ -153,7 +154,7 @@ u16 MA_KeyDataReqCmd(WlCmdReq *pReqt, WlCmdCfm *pCfmt)
         *pId = DESTROY_TXBUF_ID1;
     }
 
-    OSIrqMask e = OS_DisableIrqMask(OS_IE_WIRELESS);
+    e = OS_DisableIrqMask(OS_IE_WIRELESS);
 
     pTxCtrl->Key[pos].Busy = 2;
     pTxCtrl->Key[pos].InCount++;

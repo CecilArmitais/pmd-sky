@@ -30,6 +30,7 @@ extern PMLEDStatus PMi_LEDStatus;
 void PM_SelfBlinkProc(void)
 {
     PMLEDStatus nextStatus = PMi_LEDStatus;
+    PMiBlinkPatternData *p;
 
     if (PMi_BlinkPatternNo == PM_LED_PATTERN_NONE) {
         if (SPIi_SetEntry(SPI_DEVICE_TYPE_PM, SPI_PXI_COMMAND_PM_SELF_BLINK, 1, PM_LED_PATTERN_ON)) {
@@ -43,7 +44,7 @@ void PM_SelfBlinkProc(void)
         return;
     }
 
-    PMiBlinkPatternData *p = &PMi_BlinkPatternData[PMi_BlinkPatternNo - PMi_SKIP_PATTERN];
+    p = &PMi_BlinkPatternData[PMi_BlinkPatternNo - PMi_SKIP_PATTERN];
     if (p->pattern & (0x8000000000000000 >> (PMi_BlinkCounter / p->patternResolution))) {
         nextStatus = PM_LED_ON;
     } else {

@@ -16,10 +16,11 @@ PMWork PMi_Work;
 
 void PM_Init(void)
 {
+    int i;
     PMi_Initialized = TRUE;
     PMi_Work.status = PM_STATUS_READY;
 
-    for (int i = 0; i < SPI_PXI_CONTINUOUS_PACKET_MAX; i++) {
+    for (i = 0; i < SPI_PXI_CONTINUOUS_PACKET_MAX; i++) {
         PMi_Work.command[i] = 0;
     }
 }
@@ -27,7 +28,8 @@ void PM_Init(void)
 void PM_AnalyzeCommand(u32 data)
 {
     if (data & SPI_PXI_START_BIT) {
-        for (int i = 0; i < SPI_PXI_CONTINUOUS_PACKET_MAX; i++) {
+        int i;
+        for (i = 0; i < SPI_PXI_CONTINUOUS_PACKET_MAX; i++) {
             PMi_Work.command[i] = 0;
         }
     }
@@ -95,6 +97,7 @@ void PM_ExecuteProcess(SPIEntry *entry)
     OS_RestoreInterrupts(e);
 
     switch (entry->process) {
+    u16 addr;
     case SPI_PXI_COMMAND_PM_SLEEP_START:
         PMi_Work.status = PM_STATUS_START_SLEEP;
         PMi_TriggerBL = entry->arg[0];
@@ -114,7 +117,7 @@ void PM_ExecuteProcess(SPIEntry *entry)
         PMi_Work.status = PM_STATUS_READ_REGISTER;
         PMi_Work.regNumber = entry->arg[0];
 
-        u16 addr = PMi_Work.regNumber;
+        addr = PMi_Work.regNumber;
         SPIi_ReturnResult(SPI_PXI_COMMAND_PM_REG0VALUE + addr, PMi_GetRegister(addr));
         break;
 

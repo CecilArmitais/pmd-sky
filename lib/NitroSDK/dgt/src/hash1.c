@@ -19,24 +19,27 @@ void DGT_Hash1Reset(DGTHash1Context *ctx)
 void DGT_Hash1SetSource(DGTHash1Context *ctx, const void *input, u32 length)
 {
     int buffer_len = ctx->length % 64;
+    int free_bytes;
     ctx->length += length;
 
     // If the new data fits in the buffer, copy it in
-    int free_bytes = 64 - buffer_len;
+    free_bytes = 64 - buffer_len;
     if (free_bytes > length) {
         if (length > 0) {
             MI_CpuCopy8(input, ctx->buffer8 + buffer_len, length);
         }
     } else {
+        u8 *inputp;
+        int blocks;
         // Else, copy what fits in the buffer and process the block
         MI_CpuCopy8(input, ctx->buffer8 + buffer_len, free_bytes);
         ProcessBlock(ctx);
 
-        u8 *inputp = (u8 *)input + free_bytes;
+        inputp = (u8 *)input + free_bytes;
         length -= free_bytes;
 
         // Copy remaining whole blocks of data into the buffer and process it
-        for (int blocks = length / 64; blocks > 0; blocks--) {
+        for (blocks = length / 64; blocks > 0; blocks--) {
             MI_CpuCopy8(inputp, ctx->buffer8, 64);
             inputp += 64;
             ProcessBlock(ctx);
@@ -56,10 +59,12 @@ void DGT_Hash1GetDigest_R(void *digest, DGTHash1Context *ctx)
 
     // Add end one bit (0x80)
     static u8 padding = 0x80;
+    u32 buffer_len;
+    u32 free_bytes;
     DGT_Hash1SetSource(ctx, &padding, 1);
 
-    u32 buffer_len = ctx->length & 63;
-    u32 free_bytes = 64 - buffer_len;
+    buffer_len = ctx->length & 63;
+    free_bytes = 64 - buffer_len;
 
     // If there is not enough buffer space to add the length, zero fill it and process the block
     if (free_bytes < 8) {

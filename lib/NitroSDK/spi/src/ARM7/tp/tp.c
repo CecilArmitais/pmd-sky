@@ -43,7 +43,8 @@ void TP_Init(void)
 void TP_AnalyzeCommand(u32 data)
 {
     if (data & SPI_PXI_START_BIT) {
-        for (int i = 0; i < SPI_PXI_CONTINUOUS_PACKET_MAX; i++) {
+        int i;
+        for (i = 0; i < SPI_PXI_CONTINUOUS_PACKET_MAX; i++) {
             tpw.command[i] = 0;
         }
     }
@@ -157,6 +158,8 @@ static void TP_AutoAdjustRange(SPITpData *tpdata, u16 density)
 void TP_ExecuteProcess(SPIEntry *entry)
 {
     switch (entry->process) {
+    SPITpData temp;
+    u16 density;
     case SPI_PXI_COMMAND_TP_AUTO_SAMPLING:
         if (tpw.status != TP_STATUS_AUTO_SAMPLING) {
             return;
@@ -173,9 +176,7 @@ void TP_ExecuteProcess(SPIEntry *entry)
         OS_RestoreInterrupts(e);
     }
 
-        SPITpData temp;
 #ifdef SDK_TP_AUTO_ADJUST_RANGE
-        u16 density;
         TP_ExecSampling(&temp, tpw.range, &density);
         TP_AutoAdjustRange(&temp, density);
 #else
@@ -194,7 +195,8 @@ void TP_ExecuteProcess(SPIEntry *entry)
 
     case SPI_PXI_COMMAND_TP_AUTO_ON:
         if (tpw.status == TP_STATUS_AUTO_START) {
-            for (int i = 0; i < entry->arg[0]; i++) {
+            int i;
+            for (i = 0; i < entry->arg[0]; i++) {
                 u16 vCount = (entry->arg[1] + ((i * HW_LCD_LINES) / entry->arg[0])) % HW_LCD_LINES;
                 if (vCount >= 200 && vCount < 215) {
                     vCount = 215;

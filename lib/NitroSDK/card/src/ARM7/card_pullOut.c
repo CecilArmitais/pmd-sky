@@ -98,6 +98,7 @@ void CARD_CheckPullOut_Polling(void)
 {
     static u32 nextCount = CARDi_COUNT_NOT_SET;
     static BOOL skipCheck = FALSE;
+    static BOOL isFirstCheck = TRUE;
 
     if (isCardPullOut || *(u16 *)HW_WM_BOOT_BUF == MB_TYPE_MULTIBOOT) {
         return;
@@ -113,7 +114,6 @@ void CARD_CheckPullOut_Polling(void)
     }
     nextCount = OS_GetVBlankCount() + CARD_POLLING_INTERVAL;
 
-    static BOOL isFirstCheck = TRUE;
 
     if (CARD_IsPulledOut()) {
         isCardPullOut = TRUE;
@@ -130,6 +130,7 @@ void CARD_CheckPullOut_Polling(void)
 
 static void CARDi_TerminateARM7(void)
 {
+    OSIntrMode bak_psr;
     MI_StopDma(0);
     MI_StopDma(1);
     MI_StopDma(2);
@@ -137,7 +138,7 @@ static void CARDi_TerminateARM7(void)
 
     CTRDG_VibPulseEdgeUpdate(NULL);
 
-    OSIntrMode bak_psr = OS_DisableInterrupts();
+    bak_psr = OS_DisableInterrupts();
 
     SND_BeginSleep();
 

@@ -92,12 +92,14 @@ void NitroSpMain(void)
 static OSHeapHandle InitializeAllocateSystem(void)
 {
     void *tempLo = OS_InitAlloc(OS_ARENA_WRAM_SUBPRIV, OS_GetWramSubPrivArenaLo(), OS_GetWramSubPrivArenaHi(), 1);
+    OSHeapHandle hh;
+    u32 heapSize;
 
     MI_CpuClear8(tempLo, (u32)OS_GetWramSubPrivArenaHi() - (u32)tempLo);
 
     OS_SetArenaLo(OS_ARENA_WRAM_SUBPRIV, tempLo);
 
-    OSHeapHandle hh = OS_CreateHeap(OS_ARENA_WRAM_SUBPRIV, OS_GetWramSubPrivArenaLo(), OS_GetWramSubPrivArenaHi());
+    hh = OS_CreateHeap(OS_ARENA_WRAM_SUBPRIV, OS_GetWramSubPrivArenaLo(), OS_GetWramSubPrivArenaHi());
 
     if (hh < 0) {
         OS_Panic("ARM7: Fail to create heap.\n");
@@ -105,7 +107,7 @@ static OSHeapHandle InitializeAllocateSystem(void)
 
     OS_SetCurrentHeap(OS_ARENA_WRAM_SUBPRIV, hh);
 
-    u32 heapSize = OS_CheckHeap(OS_ARENA_WRAM_SUBPRIV, hh);
+    heapSize = OS_CheckHeap(OS_ARENA_WRAM_SUBPRIV, hh);
     if (WM_WL_HEAP_SIZE > heapSize) {
         OS_Panic("Insufficient heap size. ( %xh < %xh )\n", heapSize, WM_WL_HEAP_SIZE);
     }
@@ -120,6 +122,9 @@ extern u16 WMSP_GetAllowedChannel(u16 bitField);
 static void ReadUserInfo(void)
 {
     s32 offset;
+    u8 wMac[6];
+    u16 enableChannel;
+    u16 allowedChannel;
 #ifdef NVRAM_CONFIG_DATA_EX_VERSION
     NVRAMConfigEx temp[2];
 #else
@@ -173,8 +178,6 @@ static void ReadUserInfo(void)
         MI_CpuClear32(p, sizeof(NVRAMConfig));
     }
 
-    u8 wMac[6];
-
     NVRAM_ReadDataBytes(NVRAM_CONFIG_MACADDRESS_ADDRESS, 6, wMac);
 
     p = (u8 *)((u32)p + ((sizeof(NVRAMConfig) + 3) & ~3));
@@ -182,10 +185,9 @@ static void ReadUserInfo(void)
     MI_CpuCopy8(wMac, p, 6);
 
 #ifdef WM_PRECALC_ALLOWEDCHANNEL
-    u16 enableChannel;
     NVRAM_ReadDataBytes(NVRAM_CONFIG_ENABLECHANNEL_ADDRESS, 2, &enableChannel);
 
-    u16 allowedChannel = WMSP_GetAllowedChannel(enableChannel >> 1);
+    allowedChannel = WMSP_GetAllowedChannel(enableChannel >> 1);
 
     p = (u8 *)((u32)p + 6);
 

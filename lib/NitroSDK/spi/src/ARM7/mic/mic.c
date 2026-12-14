@@ -18,9 +18,10 @@ static void MicTimerHandler(void);
 
 void MIC_Init(void)
 {
+    int i;
     micw.status = MIC_STATUS_READY;
 
-    for (int i = 0; i < SPI_PXI_CONTINUOUS_PACKET_MAX; i++) {
+    for (i = 0; i < SPI_PXI_CONTINUOUS_PACKET_MAX; i++) {
         micw.command[i] = 0;
     }
 
@@ -30,7 +31,8 @@ void MIC_Init(void)
 void MIC_AnalyzeCommand(u32 data)
 {
     if (data & SPI_PXI_START_BIT) {
-        for (int i = 0; i < SPI_PXI_CONTINUOUS_PACKET_MAX; i++) {
+        int i;
+        for (i = 0; i < SPI_PXI_CONTINUOUS_PACKET_MAX; i++) {
             micw.command[i] = 0;
         }
     }
@@ -42,6 +44,7 @@ void MIC_AnalyzeCommand(u32 data)
         u32 wu32;
 
         switch (command) {
+        OSIntrMode e;
         case SPI_PXI_COMMAND_MIC_SAMPLING:
             if (!SPIi_SetEntry(SPI_DEVICE_TYPE_MIC, command, 1, micw.command[0] & 0xFF)) {
                 SPIi_ReturnResult(command, SPI_PXI_RESULT_EXCLUSIVE);
@@ -108,7 +111,7 @@ void MIC_AnalyzeCommand(u32 data)
                 return;
             }
 
-            OSIntrMode e = OS_DisableInterrupts();
+            e = OS_DisableInterrupts();
             reg_MIC_TMCNT_H &= ~MIC_TMCNT_H_E_MASK;
             reg_MIC_TMCNT_L = micw.timerValue;
             reg_MIC_TMCNT_H = (u16)(MIC_TMCNT_H_E_MASK | MIC_TMCNT_H_I_MASK | micw.timerPrescaler);
@@ -204,6 +207,7 @@ void MIC_ExecuteProcess(SPIEntry *entry)
 
     case SPI_PXI_COMMAND_MIC_AUTO_ON:
         if (micw.status == MIC_STATUS_AUTO_START) {
+    OSIntrMode e;
 #ifdef SDK_TEG
             MIC_OneTimeSampling12();
 #else
@@ -215,7 +219,7 @@ void MIC_ExecuteProcess(SPIEntry *entry)
             micw.temporary = 0;
             micw.temp16 = 0;
 
-            OSIntrMode e = OS_DisableInterrupts();
+            e = OS_DisableInterrupts();
 
             OS_EnableIrqMask(MIC_IE_TIMER);
             MIC_SetIrqFunction(MIC_IE_TIMER, MIC_TimerHandler);
@@ -237,9 +241,10 @@ void MIC_ExecuteProcess(SPIEntry *entry)
 
     case SPI_PXI_COMMAND_MIC_AUTO_OFF:
         if (micw.status == MIC_STATUS_AUTO_END || micw.status == MIC_STATUS_END_WAIT) {
+            OSIntrMode e;
             reg_MIC_TMCNT_H &= ~MIC_TMCNT_H_E_MASK;
 
-            OSIntrMode e = OS_DisableInterrupts();
+            e = OS_DisableInterrupts();
 
             MIC_SetIrqFunction(MIC_IE_TIMER, NULL);
 

@@ -31,6 +31,7 @@ static u32 RtcBCD2HEX(u32 bcd);
 
 void RTC_Init(u32 priority)
 {
+    OSIntrMode enabled;
     if (rtcInitialized) {
         return;
     }
@@ -51,7 +52,7 @@ void RTC_Init(u32 priority)
     EXIi_SetBitRcnt0L(REG_EXI_RCNT0_L_DIR_SI_MASK, 0);
     EXIi_SetBitRcnt0L(REG_EXI_RCNT0_L_I_MASK, REG_EXI_RCNT0_L_I_MASK);
 
-    OSIntrMode enabled = OS_DisableInterrupts();
+    enabled = OS_DisableInterrupts();
     OS_SetIrqFunction(OS_IE_SIO, RtcAlarmIntr);
     OS_EnableIrqMask(OS_IE_SIO);
     OS_RestoreInterrupts(enabled);
@@ -71,11 +72,12 @@ void RTC_Init(u32 priority)
 
 static void RtcPxiCallback(PXIFifoTag tag, u32 data, BOOL err)
 {
+    u16 command;
     if (err) {
         return;
     }
 
-    u16 command = (data & RTC_PXI_COMMAND_MASK) >> RTC_PXI_COMMAND_SHIFT;
+    command = (data & RTC_PXI_COMMAND_MASK) >> RTC_PXI_COMMAND_SHIFT;
     switch (command) {
     case RTC_PXI_COMMAND_RESET:
     case RTC_PXI_COMMAND_SET_HOUR_FORMAT:
@@ -310,8 +312,9 @@ static void RtcAlarmIntr(void)
 
     RTC_ReadStatus1(&stat1);
     if (stat1.intr1 || stat1.intr2) {
+        u32 intr_num;
         RTC_ReadStatus2(&stat2);
-        u32 intr_num = 0;
+        intr_num = 0;
 
         if (stat1.intr1) {
             intr_num |= 1;
@@ -374,6 +377,8 @@ static void RtcInitialize(void)
 {
     RTCRawStatus1 stat1;
     RTCRawStatus2 stat2;
+    RTCRawData *pData;
+    u32 week;
 
     RTC_ReadStatus1(&stat1);
     RTC_ReadStatus2(&stat2);
@@ -388,10 +393,10 @@ static void RtcInitialize(void)
         RTC_WriteStatus2(&stat2);
     }
 
-    RTCRawData *pData = (RTCRawData *)(OS_GetSystemWork()->real_time_clock);
+    pData = (RTCRawData *)(OS_GetSystemWork()->real_time_clock);
 
     RTC_ReadDateTime(pData);
-    u32 week = RtcGetDayOfWeek(2000 + RtcBCD2HEX(pData->t.date.year), RtcBCD2HEX(pData->t.date.month), RtcBCD2HEX(pData->t.date.day));
+    week = RtcGetDayOfWeek(2000 + RtcBCD2HEX(pData->t.date.year), RtcBCD2HEX(pData->t.date.month), RtcBCD2HEX(pData->t.date.day));
     if (pData->t.date.week != week) {
         pData->t.date.week = week;
         RTC_WriteDateTime(pData);

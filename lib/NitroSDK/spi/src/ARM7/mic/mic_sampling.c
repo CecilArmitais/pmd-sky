@@ -12,10 +12,12 @@ static u32 counter8;
 
 u16 MIC_ExecSampling8(void)
 {
+    u16 temp;
+    s32 adjusted;
     SPI_Wait();
     MIC_SPIChangeMode(SPI_TRANSMODE_CONTINUOUS);
     SPI_SendWait(MIC_COMMAND_SAMPLING_8);
-    u16 temp = SPI_DummyWaitReceive() << 8;
+    temp = SPI_DummyWaitReceive() << 8;
     MIC_SPIChangeMode(SPI_TRANSMODE_1BYTE);
     temp |= SPI_DummyWaitReceive();
 
@@ -34,7 +36,7 @@ u16 MIC_ExecSampling8(void)
         counter8 = 0;
         sam8 = 0;
     }
-    s32 adjusted = temp - offset8;
+    adjusted = temp - offset8;
     if (adjusted > 0xFF) {
         adjusted = 0xFF;
     } else if (adjusted < 0) {
@@ -48,10 +50,12 @@ u16 MIC_ExecSampling8(void)
 
 u16 MIC_ExecSampling12(void)
 {
+    u16 temp;
+    s32 adjusted;
     SPI_Wait();
     MIC_SPIChangeMode(SPI_TRANSMODE_CONTINUOUS);
     SPI_SendWait(MIC_COMMAND_SAMPLING_12);
-    u16 temp = SPI_DummyWaitReceive() << 8;
+    temp = SPI_DummyWaitReceive() << 8;
     MIC_SPIChangeMode(SPI_TRANSMODE_1BYTE);
     temp |= SPI_DummyWaitReceive();
 
@@ -70,7 +74,7 @@ u16 MIC_ExecSampling12(void)
         counter12 = 0;
         sam12 = 0;
     }
-    s32 adjusted = temp - offset12;
+    adjusted = temp - offset12;
     if (adjusted > 0xFFF0) {
         adjusted = 0xFFF0;
     } else if (adjusted < 0) {

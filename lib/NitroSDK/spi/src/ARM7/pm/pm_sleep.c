@@ -15,6 +15,8 @@ void PMi_DoSleep(void)
     u8 pmic_reg_backup;
     u16 rcnt_reg_backup;
     BOOL rcnt_reg_restore = FALSE;
+    u32 b1;
+    u32 b2;
 
     prepIrq = OS_DisableIrq();
     prepIntrMode = OS_DisableInterrupts();
@@ -64,8 +66,8 @@ void PMi_DoSleep(void)
 
     PMi_SetRegister(REG_PMIC_CTL_ADDR, pmic_reg_backup);
 
-    u32 b1 = PMi_TriggerBL & (1 << PM_BACKLIGHT_RECOVER_TOP_SHIFT) ? PM_UTIL_LCD2_BACKLIGHT_ON : PM_UTIL_LCD2_BACKLIGHT_OFF;
-    u32 b2 = PMi_TriggerBL & (1 << PM_BACKLIGHT_RECOVER_BOTTOM_SHIFT) ? PM_UTIL_LCD1_BACKLIGHT_ON : PM_UTIL_LCD1_BACKLIGHT_OFF;
+    b1 = PMi_TriggerBL & (1 << PM_BACKLIGHT_RECOVER_TOP_SHIFT) ? PM_UTIL_LCD2_BACKLIGHT_ON : PM_UTIL_LCD2_BACKLIGHT_OFF;
+    b2 = PMi_TriggerBL & (1 << PM_BACKLIGHT_RECOVER_BOTTOM_SHIFT) ? PM_UTIL_LCD1_BACKLIGHT_ON : PM_UTIL_LCD1_BACKLIGHT_OFF;
     PMi_SwitchUtilityProc(b1);
     PMi_SwitchUtilityProc(b2);
 

@@ -69,6 +69,7 @@ static SPITpValidity TPi_DetectPos(u16 *data, s32 range, TPDetectAxis axis)
     s32 temp[TRY_COUNT];
     u16 command;
     SPITpValidity validity;
+    s32 maxRange;
 
     SDK_NULL_ASSERT(data);
     SDK_ASSERT(range >= 0);
@@ -97,7 +98,7 @@ static SPITpValidity TPi_DetectPos(u16 *data, s32 range, TPDetectAxis axis)
     TP_SPIChangeMode(SPI_TRANSMODE_1BYTE);
     SPI_DummyWait();
 #ifdef SDK_TP_AUTO_ADJUST_RANGE
-    s32 maxRange = 0;
+    maxRange = 0;
     for (i = 0; i < TRY_COUNT - 1; i++) {
         for (j = i + 1; j < TRY_COUNT; j++) {
             s32 range = MATH_ABS(temp[i] - temp[j]);
@@ -136,6 +137,7 @@ void TP_ExecSampling(SPITpData *data, s32 range)
 {
     u16 temp_pos;
     u32 temp_touch;
+    int i;
 #ifdef SDK_TP_AUTO_ADJUST_RANGE
     u16 density_x, density_y;
     *density = 0;
@@ -174,7 +176,7 @@ void TP_ExecSampling(SPITpData *data, s32 range)
     data->e.y = temp_pos;
 
     TP_SPIChangeMode(SPI_TRANSMODE_CONTINUOUS);
-    for (int i = 0; i < 12; i++) {
+    for (i = 0; i < 12; i++) {
         SPI_DummyWait();
     }
     TP_SPIChangeMode(SPI_TRANSMODE_1BYTE);

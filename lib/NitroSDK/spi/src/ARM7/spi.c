@@ -14,6 +14,7 @@ static void SpiPxiCallback(PXIFifoTag tag, u32 data, BOOL err);
 
 void SPI_Init(u32 prio)
 {
+    int i;
     if (spiInitialized) {
         return;
     }
@@ -43,7 +44,7 @@ void SPI_Init(u32 prio)
 
     OS_InitMessageQueue(&spiWork.message, spiWork.msg_buf, SPI_MESSAGE_ARRAY_MAX);
 
-    for (int i = 0; i < SPI_MESSAGE_ARRAY_MAX; i++) {
+    for (i = 0; i < SPI_MESSAGE_ARRAY_MAX; i++) {
         MI_CpuFill8(&spiWork.entry[i], 0, sizeof(SPIEntry));
     }
 
@@ -155,22 +156,25 @@ void SPIi_ReleaseException(SPIDeviceType type)
 BOOL SPIi_SetEntry(SPIDeviceType type, u32 process, u16 args, ...)
 {
     va_list vlist;
+    OSIntrMode e;
+    int i;
+    void *w;
 
     if (args > SPI_ENTRY_ARGS_MAX) {
         return FALSE;
     }
 
-    OSIntrMode e = OS_DisableInterrupts();
+    e = OS_DisableInterrupts();
     spiWork.entry[spiWork.entryIndex].type = type;
     spiWork.entry[spiWork.entryIndex].process = process;
 
     va_start(vlist, args);
-    for (int i = 0; i < args; i++) {
+    for (i = 0; i < args; i++) {
         spiWork.entry[spiWork.entryIndex].arg[i] = va_arg(vlist, u32);
     }
     va_end(vlist);
 
-    void *w = &spiWork.entry[spiWork.entryIndex];
+    w = &spiWork.entry[spiWork.entryIndex];
     spiWork.entryIndex = (spiWork.entryIndex + 1) % SPI_MESSAGE_ARRAY_MAX;
     OS_RestoreInterrupts(e);
     return OS_SendMessage(&spiWork.message, w, OS_MESSAGE_NOBLOCK);
@@ -188,9 +192,10 @@ static void SpiCommonThread(void *arg)
     OSMessage msg;
 
     while (TRUE) {
+        SPIEntry *entry;
         OS_ReceiveMessage(&spiWork.message, &msg, OS_MESSAGE_BLOCK);
 
-        SPIEntry *entry = (SPIEntry *)msg;
+        entry = (SPIEntry *)msg;
 
         switch (entry->type) {
         case SPI_DEVICE_TYPE_TP:

@@ -259,6 +259,7 @@ static void WvrTerminateThread(void *arg)
     OSIntrMode e;
     WMSPWork *p = WMSP_GetSystemWork();
     OSMessage msg;
+    BOOL result[3];
 
     if (p->wm7buf != NULL) {
         if (p->wm7buf->status->state != WM_STATE_READY) {
@@ -285,8 +286,6 @@ static void WvrTerminateThread(void *arg)
         OS_SendMessage(&p->requestQ, NULL, OS_MESSAGE_BLOCK);
         OS_JoinThread(WMSP_GetRequestThread());
     }
-
-    BOOL result[3];
 
     result[0] = OS_ReceiveMessage(&p->requestQ, &msg, OS_MESSAGE_NOBLOCK);
     result[1] = OS_ReceiveMessage(&p->confirmQ, &msg, OS_MESSAGE_NOBLOCK);
@@ -343,6 +342,9 @@ void WVR_ShelterExtWram(void)
         u32 dataSize = *(p++);
 
         if (dest == (void *)HW_EXT_WRAM) {
+            s32 i;
+            u32 *p;
+            u32 *q;
             wvrVramImageBuf = (void *)SDK_AUTOLOAD_MAIN_BSS_END;
             wvrVramImageBufSize = destSize + dataSize;
 
@@ -350,9 +352,8 @@ void WVR_ShelterExtWram(void)
                 OS_TPanic("Could not allocate buffer , where is shelter for extra WRAM image , in main memory.\n");
             }
 
-            s32 i;
-            u32 *p = (u32 *)wvrVramImageBuf;
-            u32 *q = (u32 *)src;
+            p = (u32 *)wvrVramImageBuf;
+            q = (u32 *)src;
 
             for (i = 0; i < (destSize / 4); i++) {
                 *p++ = *q++;

@@ -45,7 +45,8 @@ static MICIntrInfo micIntrInfo;
 
 void MIC_SetIrqFunction(OSIrqMask intrBit, OSIrqFunction function)
 {
-    for (int i = 0; i < OS_IRQ_TABLE_MAX; i++) {
+    int i;
+    for (i = 0; i < OS_IRQ_TABLE_MAX; i++) {
         if (intrBit & 1) {
             OS_IRQTable[i] = function;
         }
@@ -57,11 +58,12 @@ void MIC_EnableMultipleInterrupt(void)
 {
     u32 handler = *(vu32 *)HW_INTR_VECTOR_BUF;
     if (handler != (u32)MIC_IrqHandler) {
+        OSIntrMode enabled;
         micIntrInfo.count = 0;
         micIntrInfo.sp = HW_PRV_WRAM_IRQ_STACK_END - MIC_MULTI_INTR_STACK_SIZE;
         micIntrInfo.ie = MIC_IE_TIMER;
         micIntrInfo.handler = handler;
-        OSIntrMode enabled = OS_DisableInterrupts();
+        enabled = OS_DisableInterrupts();
         *(vu32 *)HW_INTR_VECTOR_BUF = (u32)MIC_IrqHandler;
         OS_RestoreInterrupts(enabled);
     }

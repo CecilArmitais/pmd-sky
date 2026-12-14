@@ -10,11 +10,13 @@ static void WMSP_SetMPTmpParameter(WMMPTmpParam *tmpParam)
         OSIntrMode e = OS_DisableInterrupts();
 
         u16 maxFreq = (mask & WM_MP_TMP_PARAM_MAX_FREQUENCY) ? tmpParam->maxFrequency : status->mp_maxFreq;
+        u16 minFreq;
+        u16 freq;
         if (!maxFreq) {
             maxFreq = WM_MP_FREQ_CONT;
         }
 
-        u16 minFreq = (mask & WM_MP_TMP_PARAM_MIN_FREQUENCY) ? tmpParam->minFrequency : status->mp_minFreq;
+        minFreq = (mask & WM_MP_TMP_PARAM_MIN_FREQUENCY) ? tmpParam->minFrequency : status->mp_minFreq;
         if (!minFreq) {
             minFreq = WM_MP_FREQ_CONT;
         }
@@ -22,7 +24,7 @@ static void WMSP_SetMPTmpParameter(WMMPTmpParam *tmpParam)
             minFreq = maxFreq;
         }
 
-        u16 freq = (mask & WM_MP_TMP_PARAM_FREQUENCY) ? tmpParam->frequency : status->mp_freq;
+        freq = (mask & WM_MP_TMP_PARAM_FREQUENCY) ? tmpParam->frequency : status->mp_freq;
         if (!freq) {
             freq = WM_MP_FREQ_CONT;
         }

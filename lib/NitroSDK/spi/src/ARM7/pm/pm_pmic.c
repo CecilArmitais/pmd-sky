@@ -36,6 +36,7 @@ void PMi_SetRegister(u16 reg, u8 data)
 
 u8 PMi_GetRegister(u16 reg)
 {
+    u8 data;
     SPI_Wait();
 
     PMi_ChangeSpiModeTP();
@@ -44,7 +45,7 @@ u8 PMi_GetRegister(u16 reg)
     SPI_SendWait((u8)(reg | (PMIC_REG_READ & PMIC_REG_OP_MASK) << PMIC_REG_OP_SHIFT));
 
     PMi_ChangeSpiMode(SPI_TRANSMODE_1BYTE);
-    u8 data = SPI_DummyWaitReceive();
+    data = SPI_DummyWaitReceive();
     return data;
 }
 

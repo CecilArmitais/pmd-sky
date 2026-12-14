@@ -43,13 +43,14 @@ void DGT_Hash2Reset(DGTHash2Context *ctx)
 void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length)
 {
     u8 *buffer8 = (u8 *)ctx->data;
+    u32 new_low;
 
     if (length == 0) {
         return;
     }
 
     // Add to Nl and Nh with overflow
-    u32 new_low = ctx->Nl + (length << 3);
+    new_low = ctx->Nl + (length << 3);
     if (new_low < ctx->Nl) {
         ctx->Nh++;
     }
@@ -122,6 +123,7 @@ void DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest)
 
     u32 *buffer32 = ctx->data;
     s32 idx32, len;
+    u8 *buffer8;
 
     len = ctx->num;
     idx32 = len >> 2;
@@ -130,7 +132,7 @@ void DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest)
     }
 
     // Add end one bit (0x80)
-    u8 *buffer8 = (u8 *)ctx->data;
+    buffer8 = (u8 *)ctx->data;
     buffer8[len] = 0x80;
     len++;
 

@@ -40,9 +40,10 @@ BOOL PAD_InitXYButton(void)
 static void PADi_XYButton_Callback(void *arg)
 {
     u16 fold = 0;
+    u16 r;
 
     EXIi_SelectRcnt(EXI_GPIOIF_GPIO);
-    u16 r = EXIi_GetRcnt0H();
+    r = EXIi_GetRcnt0H();
 
     if (r & EXI_GPIO_PADFOLD) {
         fold = PAD_DETECT_FOLD_MASK;

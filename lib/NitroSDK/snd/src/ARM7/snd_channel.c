@@ -104,10 +104,12 @@ void SND_SetupChannelNoise(int chNo, int volume, SNDChannelDataShift shift, int 
 
 void SND_StopChannel(int chNo, s32 flags)
 {
+    REGType32v *reg;
+    u32 ctrl;
     SDK_MINMAX_ASSERT(chNo, SND_CHANNEL_MIN, SND_CHANNEL_MAX);
 
-    REGType32v *reg = (REGType32v *)(REG_SOUND0CNT_ADDR + SND_CHANNEL_REG_OFFSET(chNo));
-    u32 ctrl = *reg;
+    reg = (REGType32v *)(REG_SOUND0CNT_ADDR + SND_CHANNEL_REG_OFFSET(chNo));
+    ctrl = *reg;
     ctrl &= ~REG_SND_SOUND0CNT_E_MASK;
     if (flags & SND_CHANNEL_STOP_HOLD) {
         ctrl |= REG_SND_SOUND0CNT_HOLD_MASK;
@@ -167,9 +169,10 @@ void SND_SetChannelPan(int chNo, int pan)
 
 BOOL SND_IsChannelActive(int chNo)
 {
+    u8 reg;
     SDK_MINMAX_ASSERT(chNo, SND_CHANNEL_MIN, SND_CHANNEL_MAX);
 
-    u8 reg = *((REGType8v *)(REG_SOUND0CNT_8_ADDR + SND_CHANNEL_REG_OFFSET(chNo)));
+    reg = *((REGType8v *)(REG_SOUND0CNT_8_ADDR + SND_CHANNEL_REG_OFFSET(chNo)));
 
     return (reg & REG_SND_SOUND0CNT_8_E_MASK) ? TRUE : FALSE;
 }

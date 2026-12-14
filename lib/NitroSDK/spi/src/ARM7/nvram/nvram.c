@@ -12,7 +12,8 @@ static BOOL NvramCheckReadyToWrite(void);
 
 void NVRAM_Init(void)
 {
-    for (int i = 0; i < SPI_PXI_CONTINUOUS_PACKET_MAX; i++) {
+    int i;
+    for (i = 0; i < SPI_PXI_CONTINUOUS_PACKET_MAX; i++) {
         nvramw.command[i] = 0;
     }
 }
@@ -20,7 +21,8 @@ void NVRAM_Init(void)
 void NVRAM_AnalyzeCommand(u32 data)
 {
     if (data & SPI_PXI_START_BIT) {
-        for (int i = 0; i < SPI_PXI_CONTINUOUS_PACKET_MAX; i++) {
+        int i;
+        for (i = 0; i < SPI_PXI_CONTINUOUS_PACKET_MAX; i++) {
             nvramw.command[i] = 0;
         }
     }

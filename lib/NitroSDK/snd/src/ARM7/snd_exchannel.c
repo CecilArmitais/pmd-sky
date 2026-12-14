@@ -39,7 +39,8 @@ static void InitAllocExChannel(SNDExChannel *ch_p, SNDExChannelCallback callback
 
 void SND_ExChannelInit(void)
 {
-    for (int ch = 0; ch < SND_CHANNEL_NUM; ch++) {
+    int ch;
+    for (ch = 0; ch < SND_CHANNEL_NUM; ch++) {
         SNDExChannel *ch_p = &SNDi_Work.channel[ch];
 
         ch_p->myNo = ch;
@@ -54,8 +55,9 @@ void SND_ExChannelInit(void)
 void SND_UpdateExChannel(void)
 {
     SNDExChannel *ch_p;
+    int ch;
 
-    for (int ch = 0; ch < SND_CHANNEL_NUM; ch++) {
+    for (ch = 0; ch < SND_CHANNEL_NUM; ch++) {
         ch_p = &SNDi_Work.channel[ch];
 
         if (!ch_p->sync_flag) {
@@ -103,7 +105,7 @@ void SND_UpdateExChannel(void)
         }
     }
 
-    for (int ch = 0; ch < SND_CHANNEL_NUM; ch++) {
+    for (ch = 0; ch < SND_CHANNEL_NUM; ch++) {
         ch_p = &SNDi_Work.channel[ch];
 
         if (!ch_p->sync_flag) {
@@ -121,11 +123,15 @@ void SND_UpdateExChannel(void)
 void SND_ExChannelMain(BOOL doPeriodicProc)
 {
     SNDExChannel *ch_p;
+    int ch;
 
-    for (int ch = 0; ch < SND_CHANNEL_NUM; ch++) {
+    for (ch = 0; ch < SND_CHANNEL_NUM; ch++) {
         s32 decay = 0;
         s32 pitch = 0;
         s32 pan = 0;
+        s32 lfo_value;
+        u16 volume;
+        u16 timer;
 
         ch_p = &SNDi_Work.channel[ch];
 
@@ -162,7 +168,7 @@ void SND_ExChannelMain(BOOL doPeriodicProc)
         decay += ch_p->user_decay2;
         pitch += ch_p->user_pitch;
 
-        s32 lfo_value = LfoMain(ch_p, doPeriodicProc);
+        lfo_value = LfoMain(ch_p, doPeriodicProc);
 
         switch (ch_p->lfo.param.target) {
         case SND_LFO_VOLUME:
@@ -201,8 +207,8 @@ void SND_ExChannelMain(BOOL doPeriodicProc)
             }
         }
 
-        u16 volume = SND_CalcChannelVolume(decay);
-        u16 timer = SND_CalcTimer(ch_p->wave.timer, pitch);
+        volume = SND_CalcChannelVolume(decay);
+        timer = SND_CalcTimer(ch_p->wave.timer, pitch);
 
         if (ch_p->type == SND_EX_CHANNEL_PSG) {
             timer &= 0xFFFC;
@@ -369,6 +375,8 @@ BOOL SND_IsExChannelActive(SNDExChannel *ch_p)
 
 SNDExChannel *SND_AllocExChannel(u32 chBitMask, int prio, BOOL strongRequest, SNDExChannelCallback callback, void *callbackData)
 {
+    SNDExChannel *ch_p;
+    int i;
     static const u8 channel_order[SND_CHANNEL_NUM] = {
         4, 5, 6, 7,
         2, 0,
@@ -381,15 +389,16 @@ SNDExChannel *SND_AllocExChannel(u32 chBitMask, int prio, BOOL strongRequest, SN
         chBitMask &= ~sWeakLockChannel;
     }
 
-    SNDExChannel *ch_p = NULL;
-    for (int i = 0; i < SND_CHANNEL_NUM; i++) {
+    ch_p = NULL;
+    for (i = 0; i < SND_CHANNEL_NUM; i++) {
         int chNo = channel_order[i];
+        SNDExChannel *ch2_p;
 
         if ((chBitMask & (1 << chNo)) == 0) {
             continue;
         }
 
-        SNDExChannel *ch2_p = &SNDi_Work.channel[chNo];
+        ch2_p = &SNDi_Work.channel[chNo];
 
         if (ch_p == NULL) {
             ch_p = ch2_p;
@@ -440,8 +449,9 @@ void SND_StopUnlockedChannel(u32 chBitMask, u32 flags)
 {
     SNDExChannel *ch_p;
     u32 mask = chBitMask;
+    int chNo;
 
-    for (int chNo = 0; chNo < SND_CHANNEL_NUM && mask != 0; chNo++, mask >>= 1) {
+    for (chNo = 0; chNo < SND_CHANNEL_NUM && mask != 0; chNo++, mask >>= 1) {
         if ((mask & 1) == 0) {
             continue;
         }
@@ -467,8 +477,9 @@ void SND_LockChannel(u32 chBitMask, u32 flags)
 {
     SNDExChannel *ch_p;
     u32 mask = chBitMask;
+    int chNo;
 
-    for (int chNo = 0; chNo < SND_CHANNEL_NUM && mask != 0; chNo++, mask >>= 1) {
+    for (chNo = 0; chNo < SND_CHANNEL_NUM && mask != 0; chNo++, mask >>= 1) {
         if ((mask & 1) == 0) {
             continue;
         }
@@ -516,7 +527,8 @@ u32 SND_GetLockedChannel(u32 flags)
 
 void SND_InvalidateWave(const void *start, const void *end)
 {
-    for (u8 ch = 0; ch < SND_CHANNEL_NUM; ch++) {
+    u8 ch;
+    for (ch = 0; ch < SND_CHANNEL_NUM; ch++) {
         SNDExChannel *ch_p = &SNDi_Work.channel[ch];
 
         if (!ch_p->active_flag) {
@@ -551,12 +563,13 @@ void SND_StartLfo(SNDLfo *lfo)
 
 void SND_UpdateLfo(SNDLfo *lfo)
 {
+    u32 offset;
     if (lfo->delay_counter < lfo->param.delay) {
         lfo->delay_counter++;
         return;
     }
 
-    u32 offset = lfo->counter;
+    offset = lfo->counter;
     offset += lfo->param.speed << 6;
     offset >>= 8;
     while (offset >= SND_SIN_PERIOD) {
@@ -572,6 +585,7 @@ void SND_UpdateLfo(SNDLfo *lfo)
 
 s32 SND_GetLfoValue(SNDLfo *lfo)
 {
+    u32 offset;
     if (lfo->param.depth == 0) {
         return 0;
     }
@@ -579,7 +593,7 @@ s32 SND_GetLfoValue(SNDLfo *lfo)
         return 0;
     }
 
-    u32 offset = lfo->counter;
+    offset = lfo->counter;
     offset >>= 8;
 
     return SND_SinIdx((int)offset) * lfo->param.depth * lfo->param.range;
@@ -678,6 +692,7 @@ static BOOL CompareExChannelVolume(const SNDExChannel *cp1, const SNDExChannel *
 
 static s32 SweepMain(SNDExChannel *ch_p, BOOL doPeriodicProc)
 {
+    s64 sweep_s64;
     if (ch_p->sweep_pitch == 0) {
         return 0;
     }
@@ -685,7 +700,7 @@ static s32 SweepMain(SNDExChannel *ch_p, BOOL doPeriodicProc)
         return 0;
     }
 
-    s64 sweep_s64 = ch_p->sweep_pitch;
+    sweep_s64 = ch_p->sweep_pitch;
     sweep_s64 *= ch_p->sweep_length - ch_p->sweep_counter;
     sweep_s64 /= ch_p->sweep_length;
 

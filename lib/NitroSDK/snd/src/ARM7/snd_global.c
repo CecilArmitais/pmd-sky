@@ -22,9 +22,10 @@ void SND_Disable(void)
 
 void SND_Shutdown(void)
 {
+    int i;
     SND_Disable();
 
-    for (int i = 0; i < SND_CHANNEL_NUM; ++i) {
+    for (i = 0; i < SND_CHANNEL_NUM; ++i) {
         SND_StopChannel(i, SND_CHANNEL_STOP_HOLD);
     }
 

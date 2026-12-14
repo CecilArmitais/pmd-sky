@@ -132,14 +132,16 @@ SNDTrack *GetTrackPtr(int trackID)
 
 void SND_SeqInit(void)
 {
-    for (int playerNo = 0; playerNo < SND_PLAYER_NUM; playerNo++) {
+    int playerNo;
+    int trackNo;
+    for (playerNo = 0; playerNo < SND_PLAYER_NUM; playerNo++) {
         SNDPlayer *player_p = &SNDi_Work.player[playerNo];
 
         player_p->active_flag = FALSE;
         player_p->myNo = (u8)playerNo;
     }
 
-    for (int trackNo = 0; trackNo < SND_TRACK_NUM; trackNo++) {
+    for (trackNo = 0; trackNo < SND_TRACK_NUM; trackNo++) {
         SNDTrack *track_p = &SNDi_Work.track[trackNo];
 
         track_p->active_flag = FALSE;
@@ -179,10 +181,14 @@ void SND_SeqMain(BOOL doPeriodicProc)
 void SND_PrepareSeq(int playerNo, const void *seqBase, u32 seqOffset, SNDBankData *bank_p)
 {
     int trackNo;
+    SNDPlayer *player_p;
+    int trackID;
+    SNDTrack *track_p;
+    u8 command;
 
     SDK_MINMAX_ASSERT(playerNo, SND_PLAYER_MIN, SND_PLAYER_MAX);
 
-    SNDPlayer *player_p = &SNDi_Work.player[playerNo];
+    player_p = &SNDi_Work.player[playerNo];
 
     if (player_p->active_flag) {
         FinishPlayer(player_p);
@@ -190,11 +196,11 @@ void SND_PrepareSeq(int playerNo, const void *seqBase, u32 seqOffset, SNDBankDat
 
     InitPlayer(player_p, bank_p);
 
-    int trackID = AllocTrack();
+    trackID = AllocTrack();
     if (trackID < 0) {
         return;
     }
-    SNDTrack *track_p = GetTrackPtr(trackID);
+    track_p = GetTrackPtr(trackID);
 
     InitTrack(track_p);
     StartTrack(track_p, seqBase, seqOffset);
@@ -204,7 +210,7 @@ void SND_PrepareSeq(int playerNo, const void *seqBase, u32 seqOffset, SNDBankDat
     InitCache(track_p->cur);
 #endif
 
-    u8 command = ReadByte(track_p);
+    command = ReadByte(track_p);
     if (command != SND_MML_ALLOC_TRACK) {
         track_p->cur--;
     } else {
@@ -237,9 +243,10 @@ void SND_PrepareSeq(int playerNo, const void *seqBase, u32 seqOffset, SNDBankDat
 
 void SND_StartPreparedSeq(int playerNo)
 {
+    SNDPlayer *player_p;
     SDK_MINMAX_ASSERT(playerNo, SND_PLAYER_MIN, SND_PLAYER_MAX);
 
-    SNDPlayer *player_p = &SNDi_Work.player[playerNo];
+    player_p = &SNDi_Work.player[playerNo];
 
     player_p->prepared_flag = TRUE;
 }
@@ -252,9 +259,10 @@ void SND_StartSeq(int playerNo, const void *seqBase, u32 seqOffset, SNDBankData 
 
 void SND_StopSeq(int playerNo)
 {
+    SNDPlayer *player_p;
     SDK_MINMAX_ASSERT(playerNo, SND_PLAYER_MIN, SND_PLAYER_MAX);
 
-    SNDPlayer *player_p = &SNDi_Work.player[playerNo];
+    player_p = &SNDi_Work.player[playerNo];
 
     if (player_p->active_flag) {
         FinishPlayer(player_p);
@@ -267,14 +275,16 @@ void SND_StopSeq(int playerNo)
 
 void SND_PauseSeq(int playerNo, BOOL flag)
 {
+    SNDPlayer *player_p;
     SDK_MINMAX_ASSERT(playerNo, SND_PLAYER_MIN, SND_PLAYER_MAX);
 
-    SNDPlayer *player_p = &SNDi_Work.player[playerNo];
+    player_p = &SNDi_Work.player[playerNo];
 
     player_p->pause_flag = flag;
 
     if (flag) {
-        for (int trackNo = 0; trackNo < SND_TRACK_NUM_PER_PLAYER; trackNo++) {
+        int trackNo;
+        for (trackNo = 0; trackNo < SND_TRACK_NUM_PER_PLAYER; trackNo++) {
             SNDTrack *track_p = GetPlayerTrack(player_p, trackNo);
             if (track_p == NULL) {
                 continue;
@@ -288,11 +298,14 @@ void SND_PauseSeq(int playerNo, BOOL flag)
 
 void SND_SkipSeq(int playerNo, u32 tick)
 {
+    SNDPlayer *player_p;
+    int trackNo;
+    u32 skipCount;
     SDK_MINMAX_ASSERT(playerNo, SND_PLAYER_MIN, SND_PLAYER_MAX);
 
-    SNDPlayer *player_p = &SNDi_Work.player[playerNo];
+    player_p = &SNDi_Work.player[playerNo];
 
-    for (int trackNo = 0; trackNo < SND_TRACK_NUM_PER_PLAYER; trackNo++) {
+    for (trackNo = 0; trackNo < SND_TRACK_NUM_PER_PLAYER; trackNo++) {
         SNDTrack *track_p = GetPlayerTrack(player_p, trackNo);
         if (track_p == NULL) {
             continue;
@@ -304,7 +317,7 @@ void SND_SkipSeq(int playerNo, u32 tick)
 
     SND_StopIntervalTimer();
 
-    u32 skipCount = 0;
+    skipCount = 0;
     while (skipCount < tick) {
         if (PlayerSeqMain(player_p, FALSE) != 0) {
             FinishPlayer(player_p);
@@ -322,16 +335,19 @@ void SND_SkipSeq(int playerNo, u32 tick)
 
 void SND_SetTrackMute(int playerNo, u32 trackBitMask, SNDSeqMute mute)
 {
+    SNDPlayer *player_p;
+    int trackNo;
     SDK_MINMAX_ASSERT(playerNo, SND_PLAYER_MIN, SND_PLAYER_MAX);
 
-    SNDPlayer *player_p = &SNDi_Work.player[playerNo];
+    player_p = &SNDi_Work.player[playerNo];
 
-    for (int trackNo = 0; trackNo < SND_TRACK_NUM_PER_PLAYER && trackBitMask != 0; trackNo++, trackBitMask >>= 1) {
+    for (trackNo = 0; trackNo < SND_TRACK_NUM_PER_PLAYER && trackBitMask != 0; trackNo++, trackBitMask >>= 1) {
+        SNDTrack *track_p;
         if ((trackBitMask & 1) == 0) {
             continue;
         }
 
-        SNDTrack *track_p = GetPlayerTrack(player_p, trackNo);
+        track_p = GetPlayerTrack(player_p, trackNo);
         if (track_p == NULL) {
             continue;
         }
@@ -342,16 +358,19 @@ void SND_SetTrackMute(int playerNo, u32 trackBitMask, SNDSeqMute mute)
 
 void SND_SetTrackAllocatableChannel(int playerNo, u32 trackBitMask, u32 chBitMask)
 {
+    SNDPlayer *player_p;
+    int trackNo;
     SDK_MINMAX_ASSERT(playerNo, SND_PLAYER_MIN, SND_PLAYER_MAX);
 
-    SNDPlayer *player_p = &SNDi_Work.player[playerNo];
+    player_p = &SNDi_Work.player[playerNo];
 
-    for (int trackNo = 0; trackNo < SND_TRACK_NUM_PER_PLAYER && trackBitMask != 0; trackNo++, trackBitMask >>= 1) {
+    for (trackNo = 0; trackNo < SND_TRACK_NUM_PER_PLAYER && trackBitMask != 0; trackNo++, trackBitMask >>= 1) {
+        SNDTrack *track_p;
         if ((trackBitMask & 1) == 0) {
             continue;
         }
 
-        SNDTrack *track_p = GetPlayerTrack(player_p, trackNo);
+        track_p = GetPlayerTrack(player_p, trackNo);
         if (track_p == NULL) {
             continue;
         }
@@ -363,14 +382,16 @@ void SND_SetTrackAllocatableChannel(int playerNo, u32 trackBitMask, u32 chBitMas
 
 void SND_InvalidateSeq(const void *start, const void *end)
 {
-    for (int playerNo = 0; playerNo < SND_PLAYER_NUM; playerNo++) {
+    int playerNo;
+    for (playerNo = 0; playerNo < SND_PLAYER_NUM; playerNo++) {
         SNDPlayer *player_p = &SNDi_Work.player[playerNo];
+        int trackNo;
 
         if (!player_p->active_flag) {
             continue;
         }
 
-        for (int trackNo = 0; trackNo < SND_TRACK_NUM_PER_PLAYER; trackNo++) {
+        for (trackNo = 0; trackNo < SND_TRACK_NUM_PER_PLAYER; trackNo++) {
             SNDTrack *track_p = GetPlayerTrack(player_p, trackNo);
             if (track_p == NULL) {
                 continue;
@@ -386,7 +407,8 @@ void SND_InvalidateSeq(const void *start, const void *end)
 
 void SND_InvalidateBank(const void *start, const void *end)
 {
-    for (int playerNo = 0; playerNo < SND_PLAYER_NUM; playerNo++) {
+    int playerNo;
+    for (playerNo = 0; playerNo < SND_PLAYER_NUM; playerNo++) {
         SNDPlayer *player_p = &SNDi_Work.player[playerNo];
 
         if (!player_p->active_flag) {
@@ -406,9 +428,10 @@ void SND_MmlPrintEnable(BOOL enable)
 
 void SNDi_SetPlayerParam(int playerNo, u32 offset, u32 data, int size)
 {
+    SNDPlayer *player_p;
     SDK_MINMAX_ASSERT(playerNo, SND_PLAYER_MIN, SND_PLAYER_MAX);
 
-    SNDPlayer *player_p = &SNDi_Work.player[playerNo];
+    player_p = &SNDi_Work.player[playerNo];
 
     switch (size) {
     case 1:
@@ -425,16 +448,19 @@ void SNDi_SetPlayerParam(int playerNo, u32 offset, u32 data, int size)
 
 void SNDi_SetTrackParam(int playerNo, u32 trackBitMask, u32 offset, u32 data, int size)
 {
+    SNDPlayer *player_p;
+    int trackNo;
     SDK_MINMAX_ASSERT(playerNo, SND_PLAYER_MIN, SND_PLAYER_MAX);
 
-    SNDPlayer *player_p = &SNDi_Work.player[playerNo];
+    player_p = &SNDi_Work.player[playerNo];
 
-    for (int trackNo = 0; trackNo < SND_TRACK_NUM_PER_PLAYER && trackBitMask != 0; trackNo++, trackBitMask >>= 1) {
+    for (trackNo = 0; trackNo < SND_TRACK_NUM_PER_PLAYER && trackBitMask != 0; trackNo++, trackBitMask >>= 1) {
+        SNDTrack *track_p;
         if ((trackBitMask & 1) == 0) {
             continue;
         }
 
-        SNDTrack *track_p = GetPlayerTrack(player_p, trackNo);
+        track_p = GetPlayerTrack(player_p, trackNo);
         if (track_p == NULL) {
             continue;
         }
@@ -510,8 +536,9 @@ static u32 Read24(SNDTrack *track_p)
 static s32 ReadVar(SNDTrack *track_p)
 {
     s32 ret = 0;
+    int i;
 
-    for (int i = 0;; i++) {
+    for (i = 0;; i++) {
         u8 b = ReadByte(track_p);
         ret <<= 7;
         ret |= b & 0x7F;
@@ -616,6 +643,7 @@ static void StartTrack(SNDTrack *track_p, const void *seqBase, u32 seqOffset)
 
 static void InitPlayer(SNDPlayer *player_p, SNDBankData *bank_p)
 {
+    int trackNo;
     player_p->pause_flag = FALSE;
 
     player_p->bank = bank_p;
@@ -629,14 +657,15 @@ static void InitPlayer(SNDPlayer *player_p, SNDBankData *bank_p)
 
     player_p->prio = 64;
 
-    for (int trackNo = 0; trackNo < SND_TRACK_NUM_PER_PLAYER; trackNo++) {
+    for (trackNo = 0; trackNo < SND_TRACK_NUM_PER_PLAYER; trackNo++) {
         player_p->tracks[trackNo] = SND_INVALID_TRACK_INDEX;
     }
 
     if (SNDi_SharedWork != NULL) {
+        int varNo;
         SNDi_SharedWork->player[player_p->myNo].tickCounter = 0;
 
-        for (int varNo = 0; varNo < SND_PLAYER_VARIABLE_NUM; varNo++) {
+        for (varNo = 0; varNo < SND_PLAYER_VARIABLE_NUM; varNo++) {
             SNDi_SharedWork->player[player_p->myNo].variable[varNo] = SND_DEFAULT_VARIABLE;
         }
     }
@@ -644,9 +673,10 @@ static void InitPlayer(SNDPlayer *player_p, SNDBankData *bank_p)
 
 static void ReleaseTrackChannelAll(SNDTrack *track_p, SNDPlayer *player_p, int release)
 {
+    SNDExChannel *ch_p;
     UpdateTrackChannel(track_p, player_p, FALSE);
 
-    SNDExChannel *ch_p = track_p->channel_list;
+    ch_p = track_p->channel_list;
 
     while (ch_p != NULL) {
         if (SND_IsExChannelActive(ch_p)) {
@@ -675,13 +705,15 @@ static void FreeTrackChannelAll(SNDTrack *track_p)
 static void PlayerTempoMain(SNDPlayer *player_p)
 {
     int tick = 0;
+    int tickCount;
+    int tempo;
 
     while (player_p->tempo_counter >= SND_BASE_TEMPO) {
         player_p->tempo_counter -= SND_BASE_TEMPO;
         tick++;
     }
 
-    int tickCount = 0;
+    tickCount = 0;
     while (tickCount < tick) {
         if (PlayerSeqMain(player_p, TRUE) != 0) {
             FinishPlayer(player_p);
@@ -694,7 +726,7 @@ static void PlayerTempoMain(SNDPlayer *player_p)
         SNDi_SharedWork->player[player_p->myNo].tickCounter += tickCount;
     }
 
-    int tempo = player_p->tempo;
+    tempo = player_p->tempo;
     tempo *= player_p->tempo_ratio;
     tempo >>= 8;
 
@@ -703,11 +735,12 @@ static void PlayerTempoMain(SNDPlayer *player_p)
 
 static SNDTrack *GetPlayerTrack(SNDPlayer *player_p, int trackNo)
 {
+    u8 trackID;
     if (trackNo > SND_TRACK_NUM_PER_PLAYER - 1) {
         return NULL;
     }
 
-    u8 trackID = player_p->tracks[trackNo];
+    trackID = player_p->tracks[trackNo];
     if (trackID == SND_INVALID_TRACK_INDEX) {
         return NULL;
     }
@@ -723,9 +756,10 @@ static void CloseTrack(SNDTrack *track_p, SNDPlayer *player_p)
 
 static void ClosePlayerTrack(SNDPlayer *player_p, int trackNo)
 {
+    SNDTrack *track_p;
     SDK_MINMAX_ASSERT(trackNo, 0, SND_TRACK_NUM_PER_PLAYER - 1);
 
-    SNDTrack *track_p = GetPlayerTrack(player_p, trackNo);
+    track_p = GetPlayerTrack(player_p, trackNo);
     if (track_p == NULL) {
         return;
     }
@@ -738,7 +772,8 @@ static void ClosePlayerTrack(SNDPlayer *player_p, int trackNo)
 
 static void FinishPlayer(SNDPlayer *player_p)
 {
-    for (int trackNo = 0; trackNo < SND_TRACK_NUM_PER_PLAYER; trackNo++) {
+    int trackNo;
+    for (trackNo = 0; trackNo < SND_TRACK_NUM_PER_PLAYER; trackNo++) {
         ClosePlayerTrack(player_p, trackNo);
     }
 
@@ -748,6 +783,7 @@ static void FinishPlayer(SNDPlayer *player_p)
 static void ChannelCallback(SNDExChannel *drop_p, SNDExChannelCallbackStatus status, void *userData)
 {
     SNDTrack *track_p = (SNDTrack *)userData;
+    SNDExChannel *ch_p;
 
     SDK_NULL_ASSERT(drop_p);
     SDK_NULL_ASSERT(track_p);
@@ -762,7 +798,7 @@ static void ChannelCallback(SNDExChannel *drop_p, SNDExChannelCallbackStatus sta
         return;
     }
 
-    SNDExChannel *ch_p = track_p->channel_list;
+    ch_p = track_p->channel_list;
 
     while (ch_p->nextLink != NULL) {
         if (ch_p->nextLink == drop_p) {
@@ -780,11 +816,12 @@ static void UpdateTrackChannel(SNDTrack *track_p, SNDPlayer *player_p, BOOL doRe
     s32 decay2 = track_p->extFader + player_p->extFader;
 
     s32 pitch = track_p->pitch_bend;
+    s32 pan;
     pitch *= track_p->bend_range << SND_PITCH_DIVISION_BIT;
     pitch >>= 7;
     pitch += track_p->ext_pitch;
 
-    s32 pan = track_p->pan;
+    pan = track_p->pan;
     if (track_p->pan_range != 127) {
         pan *= track_p->pan_range;
         pan += 64;
@@ -829,7 +866,8 @@ static void UpdateTrackChannel(SNDTrack *track_p, SNDPlayer *player_p, BOOL doRe
 
 static void UpdatePlayerChannel(SNDPlayer *player_p)
 {
-    for (int trackNo = 0; trackNo < SND_TRACK_NUM_PER_PLAYER; trackNo++) {
+    int trackNo;
+    for (trackNo = 0; trackNo < SND_TRACK_NUM_PER_PLAYER; trackNo++) {
         SNDTrack *track_p = GetPlayerTrack(player_p, trackNo);
         if (track_p == NULL) {
             continue;
@@ -841,12 +879,13 @@ static void UpdatePlayerChannel(SNDPlayer *player_p)
 
 static void NoteOnCommandProc(SNDTrack *track_p, SNDPlayer *player_p, int key, int velocity, s32 length)
 {
+    SNDExChannel *ch_p;
+    SNDInstData inst;
+    u32 allocChannelMask;
     SDK_MINMAX_ASSERT(key, 0, 127);
     SDK_MINMAX_ASSERT(velocity, 0, 127);
 
-    SNDExChannel *ch_p = NULL;
-    SNDInstData inst;
-    u32 allocChannelMask;
+    ch_p = NULL;
 
     if (track_p->tie_flag) {
         ch_p = track_p->channel_list;
@@ -929,10 +968,11 @@ static void NoteOnCommandProc(SNDTrack *track_p, SNDPlayer *player_p, int key, i
 
 static int TrackSeqMain(SNDTrack *track_p, SNDPlayer *player_p, int trackNo, BOOL doNoteOn)
 {
+    SNDExChannel *ch_p;
     SDK_NULL_ASSERT(track_p);
     SDK_NULL_ASSERT(player_p);
 
-    SNDExChannel *ch_p = track_p->channel_list;
+    ch_p = track_p->channel_list;
     while (ch_p != NULL) {
         if (ch_p->length > 0) {
             ch_p->length--;
@@ -1278,13 +1318,14 @@ static int TrackSeqMain(SNDTrack *track_p, SNDPlayer *player_p, int trackNo, BOO
 
                     case SND_MML_RANDVAR: {
                         BOOL minus_flag = FALSE;
+                        s32 rand;
 
                         if (arg < 0) {
                             minus_flag = TRUE;
                             arg = -arg;
                         }
 
-                        s32 rand = SND_CalcRandom();
+                        rand = SND_CalcRandom();
                         rand *= arg + 1;
                         rand >>= 16;
                         if (minus_flag) {
@@ -1329,6 +1370,7 @@ static int TrackSeqMain(SNDTrack *track_p, SNDPlayer *player_p, int trackNo, BOO
                 }
 
                 switch (cmd) {
+                u8 loop_count;
                 case SND_MML_RET:
                     if (track_p->call_stack_depth == 0) {
                         SDK_WARNING(FALSE, "SND: unmatched sequence command 'ret'");
@@ -1345,7 +1387,7 @@ static int TrackSeqMain(SNDTrack *track_p, SNDPlayer *player_p, int trackNo, BOO
                         break;
                     }
 
-                    u8 loop_count = track_p->loop_count[track_p->call_stack_depth - 1];
+                    loop_count = track_p->loop_count[track_p->call_stack_depth - 1];
                     if (loop_count > 0) {
                         loop_count--;
                         if (loop_count == 0) {
@@ -1375,8 +1417,9 @@ static int TrackSeqMain(SNDTrack *track_p, SNDPlayer *player_p, int trackNo, BOO
 static int PlayerSeqMain(SNDPlayer *player_p, BOOL doNoteOn)
 {
     BOOL active_flag = FALSE;
+    int trackNo;
 
-    for (int trackNo = 0; trackNo < SND_TRACK_NUM_PER_PLAYER; trackNo++) {
+    for (trackNo = 0; trackNo < SND_TRACK_NUM_PER_PLAYER; trackNo++) {
         SNDTrack *track_p = GetPlayerTrack(player_p, trackNo);
         if (track_p == NULL) {
             continue;
@@ -1419,7 +1462,8 @@ static vs16 *GetVariablePtr(SNDPlayer *player_p, int varNo)
 
 static int AllocTrack(void)
 {
-    for (int trackID = 0; trackID < SND_TRACK_NUM; trackID++) {
+    int trackID;
+    for (trackID = 0; trackID < SND_TRACK_NUM; trackID++) {
         SNDTrack *track_p = &SNDi_Work.track[trackID];
 
         if (!track_p->active_flag) {

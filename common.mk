@@ -138,13 +138,13 @@ PRECOMPILE_DEPFILES_LIB := $(PRECOMPILE_DEPFILE_NITROSDK) $(PRECOMPILE_DEPFILE_N
 
 # Directories
 NITROSDK_SRC_SUBDIRS      := os mi snd fs gx fx rtc math std cp pxi dgt spi ctrdg card cht wm wbt mb init syscall
-NITROWIFI_SRC_SUBDIRS     := cps soc wcm stubs/md5
-NITRODWC_SRC_SUBDIRS      := base account bm ac auth util gs/serverbrowsing gs gs/gt2 gs/gstats gs/common gs/gp gs/qr2 gs/natneg gs/ghttp
+NITROWIFI_SRC_SUBDIRS     := cps soc wcm stubs/md5 ssl
+NITRODWC_SRC_SUBDIRS      := base account bm ac auth util gs/serverbrowsing gs gs/gt2 gs/gstats gs/common gs/gp gs/qr2 gs/natneg gs/ghttp nd nhttp enc util/vendor/aoss util/vendor/atermset
 NITROSYSTEM_SRC_SUBDIRS   := fnd g2d snd
 
 LIB_SUBDIRS               := DSE NitroSDK MSL_C NitroDWC NitroWiFi NitroCrypto NitroSystem Runtime Mathlib MSL_Extras
 SRC_SUBDIR                := src
-ASM_SUBDIR                := asm ovy00_vendor
+ASM_SUBDIR                := asm
 LIB_SRC_SUBDIR            := $(wildcard lib/src $(LIB_SUBDIRS:%=lib/%/src) $(NITROSDK_SRC_SUBDIRS:%=lib/NitroSDK/%/src) $(NITROWIFI_SRC_SUBDIRS:%=lib/NitroWiFi/%/src) $(NITRODWC_SRC_SUBDIRS:%=lib/NitroDWC/%/src) $(NITROSYSTEM_SRC_SUBDIRS:%=lib/NitroSystem/%/src))
 LIB_ASM_SUBDIR            := $(wildcard lib/asm $(LIB_SUBDIRS:%=lib/%/asm) $(NITROSDK_SRC_SUBDIRS:%=lib/NitroSDK/%/asm) $(NITROWIFI_SRC_SUBDIRS:%=lib/NitroWiFi/%/asm) $(NITRODWC_SRC_SUBDIRS:%=lib/NitroDWC/%/asm) $(NITROSYSTEM_SRC_SUBDIRS:%=lib/NitroSystem/%/asm))
 ALL_SUBDIRS               := $(SRC_SUBDIR) $(ASM_SUBDIR) $(LIB_SRC_SUBDIR) $(LIB_ASM_SUBDIR)

@@ -428,8 +428,8 @@ Static main
 	Object lib/DSE/asm/dc_lfo_1.o
 	Object lib/DSE/src/dc_lfo_2.o
 	Object lib/DSE/asm/main_02075600.o
-	Object asm/crypto_rc4.o
-	Object asm/crypto_rc4s_arm4cw.o
+	Object lib/NitroCrypto/asm/rc4.o
+	Object lib/NitroCrypto/asm/rc4s-arm4cw.o
 
     ### NitroSDK ###
     Object lib/NitroSDK/fx/src/fx_mtx43.o
@@ -529,7 +529,7 @@ Static main
 	Object lib/NitroSDK/card/src/card_backup.o (.text)
 	Object lib/NitroWiFi/cps/src/network.o (.version)
 	Object lib/NitroWiFi/soc/src/socl_startup.o (.version)
-	Object ovy00_vendor/ssl_ssl.o (.version)
+	Object lib/NitroWiFi/ssl/asm/ssl.o (.version)
 	Object lib/NitroDWC/account/src/dwc_init.o (.version)
 	Object lib/NitroSDK/card/src/card_rom.o (.text)
 	Object lib/NitroSDK/card/src/card_request.o
@@ -685,11 +685,11 @@ Overlay OVY_0
 	Object lib/NitroWiFi/soc/src/socl_list.o (.text)
 	Object lib/NitroWiFi/soc/src/soc.o (.text)
 	Object lib/NitroWiFi/soc/src/socl_ssl.o
-	Object ovy00_vendor/ssl_ssl.o (.text)
-	Object ovy00_vendor/ssl_md5.o (.text)
-	Object ovy00_vendor/ssl_sha1.o (.text)
-	Object ovy00_vendor/ssl_arc4.o
-	Object ovy00_vendor/ssl_biginteger.o
+	Object lib/NitroWiFi/ssl/asm/ssl.o (.text)
+	Object lib/NitroWiFi/ssl/asm/md5.o (.text)
+	Object lib/NitroWiFi/ssl/asm/sha1.o (.text)
+	Object lib/NitroWiFi/ssl/asm/arc4.o
+	Object lib/NitroWiFi/ssl/asm/biginteger.o
 	Object lib/NitroWiFi/stubs/md5/src/dummy_md5.o (.text)
 	Object lib/NitroWiFi/wcm/src/system.o (.text)
 	Object lib/NitroWiFi/wcm/src/aplist.o (.text)
@@ -734,31 +734,31 @@ Overlay OVY_0
 	Object lib/NitroDWC/bm/src/dwc_backup.o (.text)
 	Object lib/NitroDWC/bm/src/dwc_bm_init.o (.text)
 	Object lib/NitroDWC/bm/src/util_wifiidtool.o (.text)
-	Object ovy00_vendor/dwcenc_dwc_encsession.o (.text)
-	Object ovy00_vendor/dwcnd_dwci_nd_attr.o
-	Object ovy00_vendor/dwcnd_dwci_nd_base64.o (.text)
-	Object ovy00_vendor/dwcnd_dwci_nd_bgnend.o (.text)
-	Object ovy00_vendor/dwcnd_dwci_nd_cancel.o
-	Object ovy00_vendor/dwcnd_dwci_nd_dwc_nitr.o (.text)
-	Object ovy00_vendor/dwcnd_dwci_nd_fileapi.o (.text)
-	Object ovy00_vendor/dwcnd_dwci_nd_filecoun.o
-	Object ovy00_vendor/dwcnd_dwci_nd_fileget.o
-	Object ovy00_vendor/dwcnd_dwci_nd_filelist.o (.text)
-	Object ovy00_vendor/dwcnd_dwci_nd_os_nitro.o (.text)
-	Object ovy00_vendor/dwcnd_dwci_nd_stdlib_n.o
-	Object ovy00_vendor/dwcnd_dwci_nd_string.o (.text)
-	Object ovy00_vendor/dwcnhttp_nhttp_bgnend.o (.text)
-	Object ovy00_vendor/dwcnhttp_nhttp_control.o
-	Object ovy00_vendor/dwcnhttp_nhttp_list.o
-	Object ovy00_vendor/dwcnhttp_nhttp_os_nitro.o (.text)
-	Object ovy00_vendor/dwcnhttp_nhttp_recvbuf.o
-	Object ovy00_vendor/dwcnhttp_nhttp_request.o (.text)
-	Object ovy00_vendor/dwcnhttp_nhttp_resolve_ni.o
-	Object ovy00_vendor/dwcnhttp_nhttp_response.o (.text)
-	Object ovy00_vendor/dwcnhttp_nhttp_socket_nit.o (.text)
-	Object ovy00_vendor/dwcnhttp_nhttp_stdlib_nit.o
-	Object ovy00_vendor/dwcnhttp_nhttp_thread.o (.text)
-	Object ovy00_vendor/dwcnhttp_nhttp_token.o (.text)
+	Object lib/NitroDWC/enc/asm/dwc_encsession.o (.text)
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_attr.o
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_base64.o (.text)
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_bgnend.o (.text)
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_cancel.o
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_DWC_NITRO.o (.text)
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_fileapi.o (.text)
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_filecount.o
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_fileget.o
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_filelist.o (.text)
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_os_NITRO.o (.text)
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_stdlib_NITRO.o
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_string.o (.text)
+	Object lib/NitroDWC/nhttp/asm/NHTTP_bgnend.o (.text)
+	Object lib/NitroDWC/nhttp/asm/NHTTP_control.o
+	Object lib/NitroDWC/nhttp/asm/NHTTP_list.o
+	Object lib/NitroDWC/nhttp/asm/NHTTP_os_NITRO.o (.text)
+	Object lib/NitroDWC/nhttp/asm/NHTTP_recvbuf.o
+	Object lib/NitroDWC/nhttp/asm/NHTTP_request.o (.text)
+	Object lib/NitroDWC/nhttp/asm/NHTTP_resolve_NITRO.o
+	Object lib/NitroDWC/nhttp/asm/NHTTP_response.o (.text)
+	Object lib/NitroDWC/nhttp/asm/NHTTP_socket_NITRO.o (.text)
+	Object lib/NitroDWC/nhttp/asm/NHTTP_stdlib_NITRO.o
+	Object lib/NitroDWC/nhttp/asm/NHTTP_thread.o (.text)
+	Object lib/NitroDWC/nhttp/asm/NHTTP_token.o (.text)
 	Object lib/NitroDWC/gs/src/darray.o
 	Object lib/NitroDWC/gs/src/hashtable.o
 	Object lib/NitroDWC/gs/src/md5c.o (.text)
@@ -815,7 +815,7 @@ Overlay OVY_0
 	Object asm/overlay_00_rodata_02317F44.o
 	Object lib/NitroSDK/wbt/src/wbt_context.o (.rodata)
 	Object lib/NitroSDK/mb/src/mb_fileinfo.o (.rodata)
-	Object ovy00_vendor/ssl_ssl.o (.rodata)
+	Object lib/NitroWiFi/ssl/asm/ssl.o (.rodata)
 	Object lib/NitroWiFi/wcm/src/system.o (.rodata)
 	Object lib/NitroDWC/ac/src/makelist.o (.rodata)
 	Object lib/NitroDWC/ac/src/search.o (.rodata)
@@ -824,14 +824,14 @@ Overlay OVY_0
 	Object lib/NitroDWC/ac/src/WDS.o (.rodata)
 	Object lib/NitroDWC/bm/src/dwc_bm_init.o (.rodata)
 	Object lib/NitroDWC/bm/src/util_wifiidtool.o (.rodata)
-	Object ovy00_vendor/dwcenc_dwc_encsession.o (.rodata)
-	Object ovy00_vendor/dwcnd_dwci_nd_base64.o (.rodata)
-	Object ovy00_vendor/dwcnd_dwci_nd_dwc_nitr.o (.rodata)
-	Object ovy00_vendor/dwcnd_dwci_nd_fileapi.o (.rodata)
-	Object ovy00_vendor/dwcnd_dwci_nd_string.o (.rodata)
-	Object ovy00_vendor/dwcnhttp_nhttp_request.o (.rodata)
-	Object ovy00_vendor/dwcnhttp_nhttp_thread.o (.rodata)
-	Object ovy00_vendor/dwcnhttp_nhttp_token.o (.rodata)
+	Object lib/NitroDWC/enc/asm/dwc_encsession.o (.rodata)
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_base64.o (.rodata)
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_DWC_NITRO.o (.rodata)
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_fileapi.o (.rodata)
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_string.o (.rodata)
+	Object lib/NitroDWC/nhttp/asm/NHTTP_request.o (.rodata)
+	Object lib/NitroDWC/nhttp/asm/NHTTP_thread.o (.rodata)
+	Object lib/NitroDWC/nhttp/asm/NHTTP_token.o (.rodata)
 	Object lib/NitroDWC/gs/src/md5c.o (.rodata)
 	Object lib/NitroDWC/gs/common/src/nonport.o (.rodata)
 	Object lib/NitroDWC/gs/common/src/gsSHA1.o (.rodata)
@@ -851,9 +851,9 @@ Overlay OVY_0
 	Object lib/NitroWiFi/soc/src/socl_bind.o (.data)
 	Object lib/NitroWiFi/soc/src/socl_const.o (.data)
 	Object lib/NitroWiFi/soc/src/soc.o (.data)
-	Object ovy00_vendor/ssl_ssl.o (.data)
-	Object ovy00_vendor/ssl_md5.o (.data)
-	Object ovy00_vendor/ssl_sha1.o (.data)
+	Object lib/NitroWiFi/ssl/asm/ssl.o (.data)
+	Object lib/NitroWiFi/ssl/asm/md5.o (.data)
+	Object lib/NitroWiFi/ssl/asm/sha1.o (.data)
 	Object lib/NitroDWC/ac/src/makelist.o (.data)
 	Object lib/NitroDWC/ac/src/test.o (.data)
 	Object lib/NitroDWC/ac/src/shop_usb.o (.data)
@@ -886,14 +886,14 @@ Overlay OVY_0
 	Object lib/NitroDWC/base/src/dwc_friend.o (.data)
 	Object lib/NitroDWC/base/src/dwc_match.o (.data)
 	Object lib/NitroDWC/base/src/dwc_transport.o (.data)
-	Object ovy00_vendor/dwcenc_dwc_encsession.o (.data)
-	Object ovy00_vendor/dwcnd_dwci_nd_ca_data.o
-	Object ovy00_vendor/dwcnd_dwci_nd_dwc_nitr.o (.data)
-	Object ovy00_vendor/dwcnd_dwci_nd_fileapi.o (.data)
-	Object ovy00_vendor/dwcnd_dwci_nd_filelist.o (.data)
-	Object ovy00_vendor/dwcnhttp_nhttp_request.o (.data)
-	Object ovy00_vendor/dwcnhttp_nhttp_response.o (.data)
-	Object ovy00_vendor/dwcnhttp_nhttp_thread.o (.data)
+	Object lib/NitroDWC/enc/asm/dwc_encsession.o (.data)
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_ca.o
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_DWC_NITRO.o (.data)
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_fileapi.o (.data)
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_filelist.o (.data)
+	Object lib/NitroDWC/nhttp/asm/NHTTP_request.o (.data)
+	Object lib/NitroDWC/nhttp/asm/NHTTP_response.o (.data)
+	Object lib/NitroDWC/nhttp/asm/NHTTP_thread.o (.data)
 	Object lib/NitroDWC/gs/common/src/nonport.o (.data)
 	Object lib/NitroDWC/gs/common/src/gsAvailable.o (.data)
 	Object lib/NitroDWC/gs/ghttp/src/ghttpBuffer.o (.data)
@@ -945,7 +945,7 @@ Overlay OVY_0
 	Object lib/NitroWiFi/soc/src/socl_read.o (.bss)
 	Object lib/NitroWiFi/soc/src/socl_list.o (.bss)
 	Object lib/NitroWiFi/soc/src/soc.o (.bss)
-	Object ovy00_vendor/ssl_ssl.o (.bss)
+	Object lib/NitroWiFi/ssl/asm/ssl.o (.bss)
 	Object lib/NitroWiFi/wcm/src/system.o (.bss)
 	Object lib/NitroWiFi/wcm/src/cpsif.o (.bss)
 	Object lib/NitroWiFi/wcm/src/util.o (.bss)
@@ -972,15 +972,15 @@ Overlay OVY_0
 	Object lib/NitroDWC/bm/src/dwc_backup.o (.bss)
 	Object lib/NitroDWC/bm/src/dwc_backup.o (.bss)
 	Object lib/NitroDWC/bm/src/dwc_backup.o (.bss)
-	Object ovy00_vendor/dwcenc_dwc_encsession.o (.bss)
-	Object ovy00_vendor/dwcnd_dwci_nd_bgnend.o (.bss)
-	Object ovy00_vendor/dwcnd_dwci_nd_dwc_nitr.o (.bss)
-	Object ovy00_vendor/dwcnd_dwci_nd_fileapi.o (.bss)
-	Object ovy00_vendor/dwcnd_dwci_nd_os_nitro.o (.bss)
-	Object ovy00_vendor/dwcnhttp_nhttp_bgnend.o (.bss)
-	Object ovy00_vendor/dwcnhttp_nhttp_os_nitro.o (.bss)
-	Object ovy00_vendor/dwcnhttp_nhttp_socket_nit.o (.bss)
-	Object ovy00_vendor/dwcnhttp_nhttp_thread.o (.bss)
+	Object lib/NitroDWC/enc/asm/dwc_encsession.o (.bss)
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_bgnend.o (.bss)
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_DWC_NITRO.o (.bss)
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_fileapi.o (.bss)
+	Object lib/NitroDWC/nd/asm/DWCi_Nd_os_NITRO.o (.bss)
+	Object lib/NitroDWC/nhttp/asm/NHTTP_bgnend.o (.bss)
+	Object lib/NitroDWC/nhttp/asm/NHTTP_os_NITRO.o (.bss)
+	Object lib/NitroDWC/nhttp/asm/NHTTP_socket_NITRO.o (.bss)
+	Object lib/NitroDWC/nhttp/asm/NHTTP_thread.o (.bss)
 	Object lib/NitroDWC/gs/common/src/nonport.o (.bss)
 	Object lib/NitroDWC/gs/common/src/gsAvailable.o (.bss)
 	Object lib/NitroDWC/gs/common/src/gsLargeInt.o (.bss)
@@ -1033,10 +1033,10 @@ Overlay OVY_2
 	Object lib/NitroSystem/snd/src/sndarc_stream.o (.text)
 	Object lib/NitroSystem/snd/src/seqdata.o (.text)
 	Object lib/NitroSystem/snd/src/fader.o (.text)
-	Object asm/overlay_02_aoss_aoss.o (.text)
-	Object asm/overlay_02_aoss_aosslink.o (.text)
-	Object asm/overlay_02_aoss_apc.o (.text)
-	Object asm/overlay_02_aoss_atermset.o (.text)
+	Object lib/NitroDWC/util/vendor/aoss/asm/aoss.o (.text)
+	Object lib/NitroDWC/util/vendor/aoss/asm/aosslink.o (.text)
+	Object lib/NitroDWC/util/vendor/aoss/asm/apc.o (.text)
+	Object lib/NitroDWC/util/vendor/atermset/asm/atermset.o (.text)
 	Object lib/NitroSystem/g2d/src/g2d_CharCanvas.o (.rodata)
 	Object lib/NitroSystem/fnd/src/heapcommon.o (.bss)
 	Object lib/NitroDWC/util/src/anime.o (.text)
@@ -1117,11 +1117,11 @@ Overlay OVY_2
 	Object lib/NitroDWC/util/src/str.o (.text)
 	Object lib/NitroDWC/util/src/sub.o (.text)
 	Object lib/NitroDWC/util/src/task.o (.text)
-	Object asm/overlay_02_aoss_aoss.o (.rodata)
-	Object asm/overlay_02_aoss_atermset.o (.rodata)
-	Object asm/overlay_02_aoss_aoss.o (.data)
-	Object asm/overlay_02_aoss_aosslink.o (.data)
-	Object asm/overlay_02_aoss_atermset.o (.data)
+	Object lib/NitroDWC/util/vendor/aoss/asm/aoss.o (.rodata)
+	Object lib/NitroDWC/util/vendor/atermset/asm/atermset.o (.rodata)
+	Object lib/NitroDWC/util/vendor/aoss/asm/aoss.o (.data)
+	Object lib/NitroDWC/util/vendor/aoss/asm/aosslink.o (.data)
+	Object lib/NitroDWC/util/vendor/atermset/asm/atermset.o (.data)
 	Object lib/NitroDWC/util/src/comment.o (.data)
 	Object lib/NitroDWC/util/src/headline.o (.data)
 	Object lib/NitroDWC/util/src/keyboard.o (.data)
@@ -1205,10 +1205,10 @@ Overlay OVY_2
 	Object lib/NitroSystem/snd/src/sndarc.o (.bss)
 	Object lib/NitroSystem/snd/src/sndarc_loader.o (.bss)
 	Object lib/NitroSystem/snd/src/sndarc_stream.o (.bss)
-	Object asm/overlay_02_aoss_aoss.o (.bss)
-	Object asm/overlay_02_aoss_aosslink.o (.bss)
-	Object asm/overlay_02_aoss_apc.o (.bss)
-	Object asm/overlay_02_aoss_atermset.o (.bss)
+	Object lib/NitroDWC/util/vendor/aoss/asm/aoss.o (.bss)
+	Object lib/NitroDWC/util/vendor/aoss/asm/aosslink.o (.bss)
+	Object lib/NitroDWC/util/vendor/aoss/asm/apc.o (.bss)
+	Object lib/NitroDWC/util/vendor/atermset/asm/atermset.o (.bss)
 	Object lib/NitroDWC/util/src/anime.o (.bss)
 	Object lib/NitroDWC/util/src/button.o (.bss)
 	Object lib/NitroDWC/util/src/comment.o (.bss)

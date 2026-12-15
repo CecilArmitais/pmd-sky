@@ -210,7 +210,7 @@ $(NITRODWC_UTIL_C_OBJS) $(PRECOMPILE_OBJ_NITRODWC_UTIL): MWCFLAGS_NITRODWC = $(D
 MWCFLAGS_NITROWIFI = $(DEFINES) -DSP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS $(subst -lang c99,-lang c,$(MWCFLAGS_SDK_COMMON))
 
 MWCFLAGS_NITROSYSTEM = $(DEFINES) $(subst -lang c99,-lang c,$(MWCFLAGS_SDK_COMMON))
-MWASFLAGS          = $(DEFINES) -proc $(PROC_S) -gccinc -i . -i ./include -i $(WORK_DIR)/asm/include -i $(WORK_DIR)/files -i $(WORK_DIR)/lib/asm/include -i $(WORK_DIR)/lib/syscall/asm/include -I$(WORK_DIR)/lib/include -DSDK_ASM
+MWASFLAGS          = $(DEFINES) -proc $(PROC_S) -gccinc $(MWAS_LIB_INCLUDES) -i . -i ./include -i $(WORK_DIR)/asm/include -i $(WORK_DIR)/files -i $(WORK_DIR)/lib/asm/include -i $(WORK_DIR)/lib/syscall/asm/include -I$(WORK_DIR)/lib/include -DSDK_ASM
 MWLDFLAGS         := -proc $(PROC) -nopic -nopid -interworking -map closure,unused -symtab sort -m _start -msgstyle gcc
 ARFLAGS           := rcS
 
@@ -310,6 +310,8 @@ MW_COMPILE_LIB_MSL += $(DEPFLAGS)
   BUILD_C_SRC ?= $(MW_COMPILE_SRC) -c -o
   BUILD_C_LIB = $(error $@: no compile section in common.mk for this library)
 NITROSDK_C_OBJS := $(filter $(BUILD_DIR)/lib/NitroSDK/%,$(LIB_C_OBJS))
+NITROSDK_ASM_OBJS := $(filter $(BUILD_DIR)/lib/NitroSDK/%,$(LIB_ASM_OBJS))
+$(NITROSDK_ASM_OBJS): MWAS_LIB_INCLUDES = -i $(WORK_DIR)/lib/include
 $(NITROSDK_C_OBJS): DEFINES = $(GLB_DEFINES) -DSDK_4M -DSDK_CW -DSDK_CW_FORCE_EXPORT_SUPPORT
 $(NITROSDK_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITROSDK) -c -o
 $(NITROWIFI_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITROWIFI) -c -o

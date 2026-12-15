@@ -41,6 +41,7 @@ wctomb: ; 0x02087208
 	.align 2, 0
 _02087220: .word _current_locale
 	arm_func_end wctomb
+	exception wctomb, 0x001D, 0x00100000
 
 	arm_func_start wcstombs
 wcstombs: ; 0x02087224
@@ -77,3 +78,4 @@ _02087294:
 	mov r0, r7
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	arm_func_end wcstombs
+	exception wcstombs, 0x0079, 0x00403F00

@@ -46,6 +46,7 @@ _02090864:
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end __read_console
+	exception __read_console, 0x0051, 0x00300F00
 
 	arm_func_start __write_console
 __write_console: ; 0x0209086C
@@ -65,6 +66,7 @@ _02090898:
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, pc}
 	arm_func_end __write_console
+	exception __write_console, 0x0035, 0x00200700
 
 	arm_func_start __close_console
 __close_console: ; 0x020908A0

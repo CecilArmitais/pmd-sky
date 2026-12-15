@@ -63,7 +63,7 @@ _0208C9A0:
 	bx lr
 	arm_func_end __dorounddecup
 
-	arm_func_start __rounddec
+	arm_local_func_start __rounddec
 __rounddec: ; 0x0208C9A4
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r4, r1
@@ -82,8 +82,9 @@ __rounddec: ; 0x0208C9A4
 	bl __dorounddecup
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end __rounddec
+	exception __rounddec, 0x0041, 0x00200300
 
-	arm_func_start __ull2dec
+	arm_local_func_start __ull2dec
 __ull2dec: ; 0x0208C9E4
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
@@ -141,8 +142,9 @@ _0208CAA0:
 	strh r0, [sl, #2]
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	arm_func_end __ull2dec
+	exception __ull2dec, 0x00CD, 0x0050FF00
 
-	arm_func_start __timesdec
+	arm_local_func_start __timesdec
 __timesdec: ; 0x0208CAB0
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x40
@@ -254,8 +256,9 @@ _0208CC20:
 	.align 2, 0
 _0208CC30: .word 0xCCCCCCCD
 	arm_func_end __timesdec
+	exception __timesdec, 0x0185, 0x00D0FF00
 
-	arm_func_start __str2dec
+	arm_local_func_start __str2dec
 __str2dec: ; 0x0208CC34
 	stmdb sp!, {r3, lr}
 	strh r2, [r0, #2]
@@ -303,8 +306,9 @@ _0208CCC4:
 	bl __dorounddecup
 	ldmia sp!, {r3, pc}
 	arm_func_end __str2dec
+	exception __str2dec, 0x009D, 0x00100000
 
-	arm_func_start __two_exp
+	arm_local_func_start __two_exp
 __two_exp: ; 0x0208CCD0
 	stmdb sp!, {r4, r5, lr}
 	sub sp, sp, #0x4c
@@ -560,6 +564,7 @@ _0208D048: .word _020B3330
 _0208D04C: .word _020B3334
 _0208D050: .word _020B3338
 	arm_func_end __two_exp
+	exception __two_exp, 0x0385, 0x00B00300
 
 	arm_local_func_start __equals_dec
 __equals_dec: ; 0x0208D054
@@ -891,7 +896,7 @@ _0208D4A8:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end __minus_dec
 
-	arm_func_start __num2dec_internal
+	arm_local_func_start __num2dec_internal
 __num2dec_internal: ; 0x0208D4B8
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x58
@@ -993,6 +998,7 @@ _0208D594:
 	add sp, sp, #0x58
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	arm_func_end __num2dec_internal
+	exception __num2dec_internal, 0x0181, 0x00E01F00
 
 	arm_func_start __num2dec
 __num2dec: ; 0x0208D638
@@ -1042,6 +1048,7 @@ _0208D6BC:
 	blt _0208D6BC
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end __num2dec
+	exception __num2dec, 0x00A9, 0x00200300
 
 	arm_func_start __dec2num
 __dec2num: ; 0x0208D6E0
@@ -1471,6 +1478,11 @@ _0208DCF8: .word pow_10
 _0208DCFC: .word 0x40140000
 _0208DD00: .word 0x7FEFFFFF
 	arm_func_end __dec2num
+	.section .exception,4,1,2
+_020908EC:
+	.byte 0x00, 0xFF, 0x05, 0x20, 0x00
+	.previous
+	exception __dec2num, 0x0624, _020908EC
 
 	.data
 pow_10:

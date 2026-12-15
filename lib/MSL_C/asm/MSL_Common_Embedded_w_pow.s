@@ -10,3 +10,4 @@ pow: ; 0x0208C8DC
 	.align 2, 0
 _0208C8E4: .word __ieee754_pow
 	arm_func_end pow
+	exception pow, 0x000D, 0x00000000

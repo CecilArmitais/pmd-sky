@@ -57,3 +57,4 @@ _0208C684: .word 0x43500000
 _0208C688: .word 0x800FFFFF
 _0208C68C: .word 0xFFFFFC02
 	arm_func_end frexp
+	exception frexp, 0x00BD, 0x00300120

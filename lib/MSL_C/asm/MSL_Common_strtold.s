@@ -1336,6 +1336,11 @@ _0208ACFC:
 	add sp, sp, #0xa8
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	arm_func_end __strtold
+	.section .exception,4,1,2
+_020908DC:
+	.byte 0x00, 0xFF, 0x01, 0xD0, 0x00
+	.previous
+	exception __strtold, 0x124C, _020908DC
 
 	arm_func_start strtold
 strtold: ; 0x0208AD28
@@ -1399,6 +1404,7 @@ _0208ADFC: .word __StringRead
 _0208AE00: .word 0x7FEFFFFF
 _0208AE04: .word errno
 	arm_func_end strtold
+	exception strtold, 0x00E1, 0x00500F00
 
 	arm_func_start atof
 atof: ; 0x0208AE08
@@ -1408,6 +1414,7 @@ atof: ; 0x0208AE08
 	.align 2, 0
 _0208AE14: .word strtold
 	arm_func_end atof
+	exception atof, 0x0011, 0x00000000
 
 	.rodata
 _020AEEB0:

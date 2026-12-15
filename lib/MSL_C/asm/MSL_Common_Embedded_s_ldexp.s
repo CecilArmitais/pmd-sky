@@ -162,3 +162,4 @@ _0208C8D0: .word 0x800FFFFF
 _0208C8D4: .word 0x0000C350
 _0208C8D8: .word 0x3C900000
 	arm_func_end ldexp
+	exception ldexp, 0x024D, 0x00300120

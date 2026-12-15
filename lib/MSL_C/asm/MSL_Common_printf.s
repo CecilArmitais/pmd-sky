@@ -417,7 +417,7 @@ _020879C0: .word __ctype_mapC
 _020879C4: .word 0x000001FD
 	arm_func_end parse_format
 
-	arm_func_start long2str
+	arm_local_func_start long2str
 long2str: ; 0x020879C8
 	stmdb sp!, {r0, r1, r2, r3}
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
@@ -584,8 +584,9 @@ _02087BFC:
 	.align 2, 0
 _02087C10: .word 0x000001FD
 	arm_func_end long2str
+	exception long2str, 0x024D, 0x0090FF20
 
-	arm_func_start longlong2str
+	arm_local_func_start longlong2str
 longlong2str: ; 0x02087C14
 	stmdb sp!, {r0, r1, r2, r3}
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
@@ -799,8 +800,9 @@ _02087EF8:
 	.align 2, 0
 _02087F0C: .word 0x000001FD
 	arm_func_end longlong2str
+	exception longlong2str, 0x02FD, 0x00A0FF20
 
-	arm_func_start double2hex
+	arm_local_func_start double2hex
 double2hex: ; 0x02087F10
 	stmdb sp!, {r0, r1, r2, r3}
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, lr}
@@ -1130,6 +1132,7 @@ _020883E0: .word _020B3214
 _020883E4: .word _020B3218
 _020883E8: .word 0x000007FF
 	arm_func_end double2hex
+	exception double2hex, 0x04DD, 0x00F07F20
 
 	arm_local_func_start round_decimal
 round_decimal: ; 0x020883EC
@@ -1220,7 +1223,7 @@ _02088500:
 	ldmia sp!, {r4, pc}
 	arm_func_end round_decimal
 
-	arm_func_start float2str
+	arm_local_func_start float2str
 float2str: ; 0x02088510
 	stmdb sp!, {r0, r1, r2, r3}
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
@@ -1750,8 +1753,9 @@ _02088C68: .word _020B3214
 _02088C6C: .word _020B3218
 _02088C70: .word 0x66666667
 	arm_func_end float2str
+	exception float2str, 0x0765, 0x00C0FF20
 
-	arm_func_start __pformatter
+	arm_local_func_start __pformatter
 __pformatter: ; 0x02088C74
 	stmdb sp!, {r0, r1, r2, r3}
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, lr}
@@ -2336,6 +2340,11 @@ _0208947C:
 _02089490: .word _020B321C
 _02089494: .word _020B3220
 	arm_func_end __pformatter
+	.section .exception,4,1,2
+_020908D4:
+	.byte 0x20, 0xFF, 0x09, 0x60, 0x00
+	.previous
+	exception __pformatter, 0x0824, _020908D4
 
 	arm_func_start __StringWrite
 __StringWrite: ; 0x02089498
@@ -2357,6 +2366,7 @@ __StringWrite: ; 0x02089498
 	str r1, [r4, #8]
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end __StringWrite
+	exception __StringWrite, 0x0045, 0x00200300
 
 	arm_func_start vsnprintf
 vsnprintf: ; 0x020894DC
@@ -2388,6 +2398,7 @@ vsnprintf: ; 0x020894DC
 	.align 2, 0
 _02089540: .word __StringWrite
 	arm_func_end vsnprintf
+	exception vsnprintf, 0x0069, 0x00300300
 
 	arm_func_start vsprintf
 vsprintf: ; 0x02089544
@@ -2399,6 +2410,7 @@ vsprintf: ; 0x02089544
 	.align 2, 0
 _02089558: .word vsnprintf
 	arm_func_end vsprintf
+	exception vsprintf, 0x0019, 0x00000000
 
 	arm_func_start snprintf
 snprintf: ; 0x0208955C
@@ -2413,6 +2425,7 @@ snprintf: ; 0x0208955C
 	add sp, sp, #0x10
 	bx lr
 	arm_func_end snprintf
+	exception snprintf, 0x0029, 0x00300020
 
 	arm_func_start sprintf
 sprintf: ; 0x02089584
@@ -2428,6 +2441,7 @@ sprintf: ; 0x02089584
 	add sp, sp, #0x10
 	bx lr
 	arm_func_end sprintf
+	exception sprintf, 0x002D, 0x00300020
 
 	.data
 _020B31E4:

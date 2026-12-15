@@ -45,6 +45,7 @@ _020864E0:
 	.align 2, 0
 _020864F0: .word __files
 	arm_func_end __flush_line_buffered_output_files
+	exception __flush_line_buffered_output_files, 0x008D, 0x00403F00
 
 	arm_func_start __flush_all
 __flush_all: ; 0x020864F4
@@ -79,6 +80,7 @@ _02086548:
 	.align 2, 0
 _02086558: .word __files
 	arm_func_end __flush_all
+	exception __flush_all, 0x0069, 0x00403F00
 
 	.data
 	.global __files

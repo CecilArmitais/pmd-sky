@@ -1159,6 +1159,11 @@ _0208C568:
 	add sp, sp, #0x10
 	bx lr
 	arm_func_end __ieee754_pow
+	.section .exception,4,1,2
+_020908E4:
+	.byte 0x20, 0xFF, 0x01, 0xB8, 0x00
+	.previous
+	exception __ieee754_pow, 0x1188, _020908E4
 
 	.rodata
 dp_h:

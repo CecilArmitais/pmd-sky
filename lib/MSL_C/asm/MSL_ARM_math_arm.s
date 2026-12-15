@@ -13,3 +13,4 @@ nan: ; 0x02086450
 _02086460: .word __float_nan
 _02086464: .word _f2d
 	arm_func_end nan
+	exception nan, 0x0019, 0x00000000

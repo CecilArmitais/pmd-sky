@@ -78,6 +78,7 @@ _020867B4: .word OSi_ThreadInfo
 _020867B8: .word __cs_id
 _020867BC: .word __cs_ref
 	arm_func_end fread
+	exception fread, 0x010D, 0x00407F00
 
 	arm_func_start __fread
 __fread: ; 0x020867C0
@@ -310,3 +311,4 @@ _02086AF4:
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, pc}
 	arm_func_end __fread
+	exception __fread, 0x0349, 0x00507F00

@@ -121,6 +121,7 @@ _02086E78: .word OSi_ThreadInfo
 _02086E7C: .word __cs_id
 _02086E80: .word __cs_ref
 	arm_func_end ftell
+	exception ftell, 0x011D, 0x00300F00
 
 	arm_func_start _fseek
 _fseek: ; 0x02086E84
@@ -257,6 +258,7 @@ _02087058:
 	.align 2, 0
 _02087068: .word errno
 	arm_func_end _fseek
+	exception _fseek, 0x01E9, 0x00400320
 
 	arm_func_start fseek
 fseek: ; 0x0208706C
@@ -342,6 +344,7 @@ _0208718C: .word OSi_ThreadInfo
 _02087190: .word __cs_id
 _02087194: .word __cs_ref
 	arm_func_end fseek
+	exception fseek, 0x012D, 0x00403F00
 
 	arm_func_start rewind
 rewind: ; 0x02087198
@@ -355,3 +358,4 @@ rewind: ; 0x02087198
 	strb r0, [r4, #0xd]
 	ldmia sp!, {r4, pc}
 	arm_func_end rewind
+	exception rewind, 0x0025, 0x00100100

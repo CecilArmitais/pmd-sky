@@ -295,6 +295,7 @@ _0208B1DC:
 _0208B1F8: .word __ctype_mapC
 _0208B1FC: .word __upper_mapC
 	arm_func_end __strtoul
+	exception __strtoul, 0x03E9, 0x0060FF00
 
 	arm_func_start strtoul
 strtoul: ; 0x0208B200
@@ -339,6 +340,7 @@ _0208B27C:
 _0208B290: .word __StringRead
 _0208B294: .word errno
 	arm_func_end strtoul
+	exception strtoul, 0x0099, 0x00600300
 
 	arm_func_start strtol
 strtol: ; 0x0208B298
@@ -397,6 +399,7 @@ _0208B348:
 _0208B358: .word __StringRead
 _0208B35C: .word errno
 	arm_func_end strtol
+	exception strtol, 0x00C9, 0x00600300
 
 	arm_func_start atoi
 atoi: ; 0x0208B360
@@ -407,3 +410,4 @@ atoi: ; 0x0208B360
 	.align 2, 0
 _0208B370: .word strtol
 	arm_func_end atoi
+	exception atoi, 0x0015, 0x00000000

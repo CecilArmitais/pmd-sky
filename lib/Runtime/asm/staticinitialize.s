@@ -20,6 +20,7 @@ _020908BC:
 	.align 2, 0
 _020908D0: .word __sinit__
 	arm_func_end __call_static_initializers
+	exception __call_static_initializers, 0x002D, 0x00100100
 	; 0x020908D4
 
 	.bss

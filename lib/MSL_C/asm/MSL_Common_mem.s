@@ -50,6 +50,7 @@ memset: ; 0x02087308
 	mov r0, r4
 	ldmia sp!, {r4, pc}
 	arm_func_end memset
+	exception memset, 0x0015, 0x00100100
 
 	arm_func_start memchr
 memchr: ; 0x0208731C

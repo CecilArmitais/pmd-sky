@@ -35,6 +35,7 @@ fclose: ; 0x02086B08
 	rsb r0, r2, #0
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end fclose
+	exception fclose, 0x0075, 0x00200300
 
 	arm_func_start fflush
 fflush: ; 0x02086B7C
@@ -102,6 +103,7 @@ _02086C4C:
 	str r0, [r4, #0x28]
 	ldmia sp!, {r4, pc}
 	arm_func_end fflush
+	exception fflush, 0x00E9, 0x00100100
 
 	arm_func_start __msl_strnicmp
 __msl_strnicmp: ; 0x02086C64

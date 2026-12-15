@@ -68,6 +68,7 @@ _02086624:
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, pc}
 	arm_func_end __load_buffer
+	exception __load_buffer, 0x008D, 0x00200700
 
 	arm_func_start __flush_buffer
 __flush_buffer: ; 0x0208662C
@@ -108,3 +109,4 @@ _020866A4:
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end __flush_buffer
+	exception __flush_buffer, 0x0089, 0x00200300

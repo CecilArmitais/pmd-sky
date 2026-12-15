@@ -17,3 +17,4 @@ scalbn: ; 0x0208DE1C
 	add sp, sp, #4
 	ldmia sp!, {r3, r4, pc}
 	arm_func_end scalbn
+	exception scalbn, 0x002D, 0x00200100

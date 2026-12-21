@@ -1,9 +1,0 @@
-#pragma once
-.public DWC_GetApInfo
-.public DWCi_BM_GetWiFiInfo
-.public DWCi_Ndi_encodeBASE64
-.public DWCi_Ndi_intToStr
-.public DWCi_Ndi_intToStrFigure
-.public DWCi_Ndi_memclr
-.public DWCi_Ndi_memcpy
-.public OS_SNPrintf

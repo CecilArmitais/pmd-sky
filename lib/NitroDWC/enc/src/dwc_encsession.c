@@ -6,7 +6,9 @@
 #include <nitro.h>
 #include <string.h>
 
-typedef struct EncSession {
+const char *DWCi_ENC_URL_BASE = NULL;
+
+static struct {
     DWCiEncSessionState state;
     BOOL isinitialized;
     int reqid;
@@ -26,11 +28,7 @@ typedef struct EncSession {
     u32 decodedbuflen;
     DWCiEncSessionValidateCallback callback;
     char lastHash[41];
-} EncSession;
-
-static const char *DWCi_ENC_URL_BASE = NULL;
-
-static EncSession g_session = {
+} g_session = {
     .state = DWCi_ENC_SESSION_STATE_INITIAL
 };
 
@@ -55,8 +53,7 @@ static u8 my_rand(void)
 
 static BOOL DWCi_EncValidateKey(const char *gamename, const char *secretkey, u32 key1, u32 key2, u32 key3, u32 key4)
 {
-    int i;
-    int bitcount;
+    int i, bitcount;
 
     g_session.validated = FALSE;
 
@@ -96,11 +93,11 @@ static BOOL DWCi_EncValidateKey(const char *gamename, const char *secretkey, u32
 
 static BOOL DWCi_EncSessionValidateResponse(char *buf, int len)
 {
+    int i;
+    u8 *tmpbuf;
     char hashhex[41];
     u8 hash[20];
     const char hextbl[] = "0123456789abcdef";
-    u8 *tmpbuf;
-    int i;
 
     if (len <= 40) {
         return FALSE;
@@ -142,8 +139,6 @@ static void DWCi_EncSessionProgressCallback(DWCGHTTPState state, const char *buf
 
 static void DWCi_EncSessionCompleteCallback(const char *buf, int len, DWCGHTTPResult result, void *param)
 {
-    char tmpbuf[52];
-
     g_session.reqid = -1;
 
     if (g_session.state == DWCi_ENC_SESSION_STATE_ERROR) {
@@ -154,9 +149,10 @@ static void DWCi_EncSessionCompleteCallback(const char *buf, int len, DWCGHTTPRe
         switch (g_session.state) {
         case DWCi_ENC_SESSION_STATE_GETTING_TOKEN:
             if (len == 32) {
-                u8 *hash = g_session.hash + 20;
-                const char hextbl[] = "0123456789abcdef";
                 int i;
+                u8 *hash = g_session.hash + 20;
+                char tmpbuf[52];
+                const char hextbl[] = "0123456789abcdef";
 
                 memcpy(tmpbuf, g_session.secretkey, 20);
                 memcpy(tmpbuf + 20, buf, 32);
@@ -253,13 +249,20 @@ static DWCiEncSessionResult DWCi_EncSessionEncrypt(u8 *outbuf, u8 *header, u32 h
 
 void DWCi_EncSessionInitialize(DWCiEncServer server, const char *initdata)
 {
+    u32 randkey_1, randkey_2, randkey_3, randkey_4;
+    const union {
+        char data[84];
+        struct {
+            char secretkey[20];
+            char randkey_1[8];
+            char randkey_2[8];
+            char randkey_3[8];
+            char randkey_4[8];
+            char gamename[32];
+        } info;
+    } *ptr;
     char secretkey[21];
     char buf[9];
-    const char *ptr;
-    u32 randkey_1;
-    u32 randkey_2;
-    u32 randkey_3;
-    u32 randkey_4;
 
     memset(buf, 0, 9);
     g_session.reqid = -1;
@@ -281,14 +284,14 @@ void DWCi_EncSessionInitialize(DWCiEncServer server, const char *initdata)
         break;
     }
 
-    ptr = initdata;
-    strncpy(secretkey, ptr, 20);
+    ptr = (const void *)initdata;
+    strncpy(secretkey, ptr->info.secretkey, 20);
     secretkey[20] = '\0';
-    randkey_1 = strtoul(strncpy(buf, ptr + 20, 8), NULL, 16);
-    randkey_2 = strtoul(strncpy(buf, ptr + 28, 8), NULL, 16);
-    randkey_3 = strtoul(strncpy(buf, ptr + 36, 8), NULL, 16);
-    randkey_4 = strtoul(strncpy(buf, ptr + 44, 8), NULL, 16);
-    DWCi_EncValidateKey(ptr + 52, secretkey, randkey_1, randkey_2, randkey_3, randkey_4);
+    randkey_1 = strtoul(strncpy(buf, ptr->info.randkey_1, 8), NULL, 16);
+    randkey_2 = strtoul(strncpy(buf, ptr->info.randkey_2, 8), NULL, 16);
+    randkey_3 = strtoul(strncpy(buf, ptr->info.randkey_3, 8), NULL, 16);
+    randkey_4 = strtoul(strncpy(buf, ptr->info.randkey_4, 8), NULL, 16);
+    DWCi_EncValidateKey(ptr->info.gamename, secretkey, randkey_1, randkey_2, randkey_3, randkey_4);
     DWC_InitGHTTP(NULL);
     g_session.state = DWCi_ENC_SESSION_STATE_INITIALIZED;
     g_session.isinitialized = TRUE;
@@ -380,12 +383,12 @@ void *DWCi_EncSessionGetResponse(u32 *size)
 
 static DWCiEncSessionResult DWCi_EncSessionGetPrivateAsync(const char *url, s32 pid, void *data, u32 size, DWCiEncSessionValidateCallback cb, BOOL reuseHash)
 {
-    DWCiEncSessionResult res;
     struct {
         s32 pid;
         u32 size;
-    } getheader;
+    } putheader;
     char buf[16];
+    DWCiEncSessionResult res;
 
     if (g_session.validated != TRUE) {
         return DWCi_ENC_SESSION_ERROR_INVALID_KEY;
@@ -414,9 +417,9 @@ static DWCiEncSessionResult DWCi_EncSessionGetPrivateAsync(const char *url, s32 
     g_session.data = g_session.request + strlen(g_session.request);
     g_session.hash = g_session.data - strlen("&data=") - 40;
 
-    getheader.pid = pid;
-    getheader.size = size;
-    res = DWCi_EncSessionEncrypt(g_session.data, (u8 *)&getheader, sizeof(getheader), data, size);
+    putheader.pid = pid;
+    putheader.size = size;
+    res = DWCi_EncSessionEncrypt(g_session.data, (u8 *)&putheader, sizeof(putheader), data, size);
     if (res == DWCi_ENC_SESSION_ERROR_NOMEMORY) {
         DWC_Free(DWC_ALLOCTYPE_ENC, g_session.request, 0);
         g_session.request = NULL;

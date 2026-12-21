@@ -529,7 +529,7 @@ Static main
 	Object lib/NitroSDK/card/src/card_backup.o (.text)
 	Object lib/NitroWiFi/cps/src/network.o (.version)
 	Object lib/NitroWiFi/soc/src/socl_startup.o (.version)
-	Object lib/NitroWiFi/ssl/asm/ssl.o (.version)
+	Object lib/NitroWiFi/ssl/src/ssl.o (.version)
 	Object lib/NitroDWC/account/src/dwc_init.o (.version)
 	Object lib/NitroSDK/card/src/card_rom.o (.text)
 	Object lib/NitroSDK/card/src/card_request.o
@@ -685,11 +685,11 @@ Overlay OVY_0
 	Object lib/NitroWiFi/soc/src/socl_list.o (.text)
 	Object lib/NitroWiFi/soc/src/soc.o (.text)
 	Object lib/NitroWiFi/soc/src/socl_ssl.o
-	Object lib/NitroWiFi/ssl/asm/ssl.o (.text)
-	Object lib/NitroWiFi/ssl/asm/md5.o (.text)
-	Object lib/NitroWiFi/ssl/asm/sha1.o (.text)
-	Object lib/NitroWiFi/ssl/asm/arc4.o
-	Object lib/NitroWiFi/ssl/asm/biginteger.o
+	Object lib/NitroWiFi/ssl/src/ssl.o (.text)
+	Object lib/NitroWiFi/ssl/src/md5.o (.text)
+	Object lib/NitroWiFi/ssl/src/sha1.o (.text)
+	Object lib/NitroWiFi/ssl/src/arc4.o
+	Object lib/NitroWiFi/ssl/src/biginteger.o
 	Object lib/NitroWiFi/stubs/md5/src/dummy_md5.o (.text)
 	Object lib/NitroWiFi/wcm/src/system.o (.text)
 	Object lib/NitroWiFi/wcm/src/aplist.o (.text)
@@ -815,7 +815,7 @@ Overlay OVY_0
 	Object asm/overlay_00_rodata_02317F44.o
 	Object lib/NitroSDK/wbt/src/wbt_context.o (.rodata)
 	Object lib/NitroSDK/mb/src/mb_fileinfo.o (.rodata)
-	Object lib/NitroWiFi/ssl/asm/ssl.o (.rodata)
+	Object lib/NitroWiFi/ssl/src/ssl.o (.rodata)
 	Object lib/NitroWiFi/wcm/src/system.o (.rodata)
 	Object lib/NitroDWC/ac/src/makelist.o (.rodata)
 	Object lib/NitroDWC/ac/src/search.o (.rodata)
@@ -851,9 +851,9 @@ Overlay OVY_0
 	Object lib/NitroWiFi/soc/src/socl_bind.o (.data)
 	Object lib/NitroWiFi/soc/src/socl_const.o (.data)
 	Object lib/NitroWiFi/soc/src/soc.o (.data)
-	Object lib/NitroWiFi/ssl/asm/ssl.o (.data)
-	Object lib/NitroWiFi/ssl/asm/md5.o (.data)
-	Object lib/NitroWiFi/ssl/asm/sha1.o (.data)
+	Object lib/NitroWiFi/ssl/src/ssl.o (.data)
+	Object lib/NitroWiFi/ssl/src/md5.o (.data)
+	Object lib/NitroWiFi/ssl/src/sha1.o (.data)
 	Object lib/NitroDWC/ac/src/makelist.o (.data)
 	Object lib/NitroDWC/ac/src/test.o (.data)
 	Object lib/NitroDWC/ac/src/shop_usb.o (.data)
@@ -945,7 +945,7 @@ Overlay OVY_0
 	Object lib/NitroWiFi/soc/src/socl_read.o (.bss)
 	Object lib/NitroWiFi/soc/src/socl_list.o (.bss)
 	Object lib/NitroWiFi/soc/src/soc.o (.bss)
-	Object lib/NitroWiFi/ssl/asm/ssl.o (.bss)
+	Object lib/NitroWiFi/ssl/src/ssl.o (.bss)
 	Object lib/NitroWiFi/wcm/src/system.o (.bss)
 	Object lib/NitroWiFi/wcm/src/cpsif.o (.bss)
 	Object lib/NitroWiFi/wcm/src/util.o (.bss)

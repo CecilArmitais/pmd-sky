@@ -1,4 +1,4 @@
-#include "DWCi_Nd_string.h"
+#include "DWCi_Nd_lib_int.h"
 
 #include <nhttp/NHTTP.h>
 #include <nitro.h>
@@ -17,6 +17,9 @@ int DWCi_Ndi_intToStr(char *p, u32 n)
 
 int DWCi_Ndi_intToStrFigure(char *p, u64 n, int figure)
 {
+    int i;
+    BOOL b;
+    unsigned int x;
     static const u64 rdx[16] = {
         10000000000000000,
         1000000000000000,
@@ -35,8 +38,6 @@ int DWCi_Ndi_intToStrFigure(char *p, u64 n, int figure)
         100,
         10
     };
-    int i;
-    BOOL b;
     int len = 0;
 
     if (n >= 100000000000000000) {
@@ -45,7 +46,7 @@ int DWCi_Ndi_intToStrFigure(char *p, u64 n, int figure)
 
     for (i = 0, b = FALSE; i < 16; i++) {
         if (n >= rdx[i]) {
-            u32 x = n / rdx[i];
+            x = n / rdx[i];
             n -= x * rdx[i];
             b = TRUE;
             p[len++] = x + '0';
@@ -60,15 +61,16 @@ int DWCi_Ndi_intToStrFigure(char *p, u64 n, int figure)
 
 int DWCi_Ndi_hexToStrFigure(char *p, u32 n, int figure)
 {
-    int len = 0;
     int i;
+    u32 x;
+    int len = 0;
 
     if (figure > 8) {
         return -1;
     }
 
     for (i = 1; i <= figure; i++) {
-        u32 x = (n >> ((figure - i) * 4)) & 0xF;
+        x = (n >> ((figure - i) * 4)) & 0xF;
         if (x < 10) {
             p[len++] = x + '0';
         } else {

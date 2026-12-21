@@ -1,4 +1,4 @@
-#include "DWCi_Nd_DWC.h"
+#include "DWCi_Nd_lib_int.h"
 
 #include <base/dwc_connectinet.h>
 #include <bm/dwc_backup.h>
@@ -6,15 +6,12 @@
 
 #include "nd/DWCi_Nd.h"
 
-#include "DWCi_Nd_base64.h"
-#include "DWCi_Nd_stdlib.h"
-#include "DWCi_Nd_string.h"
 #include "dwc_version.h"
 
 BOOL DWCi_Ndi_getApInfo(char *apinfo)
 {
-    static DWCApInfo ap;
     char strAp[13] = "00:0000000-00";
+    static DWCApInfo ap;
 
     if (DWC_GetApInfo(&ap)) {
         if (0 <= ap.aptype && ap.aptype < 10) {

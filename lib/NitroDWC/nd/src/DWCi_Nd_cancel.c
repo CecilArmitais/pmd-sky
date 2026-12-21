@@ -3,7 +3,7 @@
 
 #include "nd/DWCi_Nd.h"
 
-#include "DWCi_Nd_os.h"
+#include "DWCi_Nd_lib_int.h"
 
 extern int DWCi_Ndi_nhttpid;
 

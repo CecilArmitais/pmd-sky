@@ -1,14 +1,15 @@
-#include "DWCi_Nd_os.h"
+#include "DWCi_Nd_lib_int.h"
 
 #include <nitro.h>
 
 #include "nd/DWCi_Nd.h"
 
-#include "DWCi_Nd_base64.h"
-#include "DWCi_Nd_lib.h"
-#include "DWCi_Nd_string.h"
+typedef struct _THREADEVENTDESC {
+    OSMessageQueue que;
+    OSMessage msg[1];
+} THREADEVENTDESC;
 
-static BOOL g_HTTPComm;
+static BOOL g_rightHTTPComm;
 static OSMutex g_MutexAttr;
 static OSMutex g_MutexHttp;
 
@@ -39,7 +40,7 @@ void DWCi_Ndi_unlockGlobal(void)
 BOOL DWCi_Ndi_initHttpCallback(void)
 {
     OS_InitMutex(&g_MutexHttp);
-    g_HTTPComm = FALSE;
+    g_rightHTTPComm = FALSE;
     return TRUE;
 }
 
@@ -52,9 +53,9 @@ BOOL DWCi_Ndi_prepareHttpCallback(void)
 {
     BOOL rc;
     OS_LockMutex(&g_MutexHttp);
-    rc = !g_HTTPComm;
+    rc = !g_rightHTTPComm;
     if (rc) {
-        g_HTTPComm = TRUE;
+        g_rightHTTPComm = TRUE;
     }
     OS_UnlockMutex(&g_MutexHttp);
 
@@ -64,44 +65,44 @@ BOOL DWCi_Ndi_prepareHttpCallback(void)
 void DWCi_Ndi_unprepareHttpCallback(void)
 {
     OS_LockMutex(&g_MutexHttp);
-    g_HTTPComm = FALSE;
+    g_rightHTTPComm = FALSE;
     OS_UnlockMutex(&g_MutexHttp);
 }
 
-THREADEVENTDESC *DWCi_Ndi_createThreadEvent(void)
+void *DWCi_Ndi_createThreadEvent(void)
 {
-    THREADEVENTDESC *p = DWCi_Nd_Alloc(sizeof(THREADEVENTDESC), 8);
-    OS_InitMessageQueue(&p->queue, p->msg, 1);
+    THREADEVENTDESC *p = DWCi_Ndi_alloc(sizeof(THREADEVENTDESC), 8);
+    OS_InitMessageQueue(&p->que, p->msg, 1);
     return p;
 }
 
-void DWCi_Ndi_destroyThreadEvent(THREADEVENTDESC *threadEvent)
+void DWCi_Ndi_destroyThreadEvent(void *threadEvent)
 {
     DWCi_Ndi_free(threadEvent);
 }
 
-void DWCi_Ndi_kickThread(THREADEVENTDESC *threadEvent)
+void DWCi_Ndi_kickThread(void *threadEvent)
 {
-    OS_SendMessage(&threadEvent->queue, NULL, OS_MESSAGE_NOBLOCK);
+    OS_SendMessage(&((THREADEVENTDESC *)threadEvent)->que, NULL, OS_MESSAGE_NOBLOCK);
 }
 
-void DWCi_Ndi_idleThread(THREADEVENTDESC *threadEvent)
+void DWCi_Ndi_idleThread(void *threadEvent)
 {
     OSMessage msg;
-    OS_ReceiveMessage(&threadEvent->queue, &msg, OS_MESSAGE_BLOCK);
+    OS_ReceiveMessage(&((THREADEVENTDESC *)threadEvent)->que, &msg, OS_MESSAGE_BLOCK);
 }
 
 void DWCi_Ndi_getMacAddress(char *macaddr)
 {
-    u8 maddr[WM_SIZE_MACADDR];
-    char strmaddr[12];
+    u8 madr[WM_SIZE_MACADDR];
+    char strmadr[12];
     int i;
 
-    OS_GetMacAddress(maddr);
+    OS_GetMacAddress(madr);
 
     for (i = 0; i < WM_SIZE_MACADDR; i++) {
-        DWCi_Ndi_hexToStrFigure(&strmaddr[i * 2], maddr[i], 2);
+        DWCi_Ndi_hexToStrFigure(&strmadr[i * 2], madr[i], 2);
     }
 
-    DWCi_Ndi_encodeBASE64(macaddr, strmaddr, 12);
+    DWCi_Ndi_encodeBASE64(macaddr, strmadr, 12);
 }

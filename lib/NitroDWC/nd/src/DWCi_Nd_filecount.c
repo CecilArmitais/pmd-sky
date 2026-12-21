@@ -1,12 +1,9 @@
-#include "DWCi_Nd_filecount.h"
+#include "DWCi_Nd_lib_int.h"
 
 #include <nhttp/NHTTP.h>
 #include <nitro.h>
 
 #include "nd/DWCi_Nd.h"
-
-#include "DWCi_Nd_lib.h"
-#include "DWCi_Nd_string.h"
 
 BOOL DWCi_Ndi_response_count(NHTTPRes *res, DWCi_Ndi_HTTPREQ *hrq)
 {

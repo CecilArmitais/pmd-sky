@@ -1,39 +1,34 @@
-#include "DWCi_Nd_filelist.h"
+#include "DWCi_Nd_lib_int.h"
 
 #include <nhttp/NHTTP.h>
 #include <nitro.h>
 
 #include "nd/DWCi_Nd.h"
 
-#include "DWCi_Nd_base64.h"
-#include "DWCi_Nd_lib.h"
-#include "DWCi_Nd_stdlib.h"
-#include "DWCi_Nd_string.h"
-
 BOOL DWCi_Ndi_response_list(NHTTPRes *res, DWCi_Ndi_HTTPREQ *hrq)
 {
     char *body;
-    BOOL isComplete = FALSE;
-    char *contentlen;
     int bodyLen;
+    int n, p, state, bgn;
+    int size;
+    BOOL isComplete = FALSE;
+    BOOL detect0x0d;
+    DWCNdFileInfo *pfi;
 
     DWCi_Ndi_memclr(hrq->param.list.filelist, hrq->param.list.intnum * sizeof(DWCNdFileInfo));
 
-    if (NHTTP_GetHeaderField(res, "Content-Length", &contentlen) > 0) {
-        if (contentlen[0] == '0' && contentlen[1] == '\0') {
-            return TRUE;
+    {
+        char *contentlen;
+        if (NHTTP_GetHeaderField(res, "Content-Length", &contentlen) > 0) {
+            if (contentlen[0] == '0' && contentlen[1] == '\0') {
+                return TRUE;
+            }
         }
     }
 
     bodyLen = NHTTP_GetBodyAll(res, &body);
     if (bodyLen > 0) {
-        int p;
-        int n;
         for (p = 0, n = 0; n < hrq->param.list.intnum; n++) {
-            int state;
-            int bgn;
-            DWCNdFileInfo *pfi;
-            BOOL foundCR;
             if (p >= bodyLen) {
                 isComplete = TRUE;
                 break;
@@ -42,19 +37,18 @@ BOOL DWCi_Ndi_response_list(NHTTPRes *res, DWCi_Ndi_HTTPREQ *hrq)
             state = 0;
             bgn = p;
             pfi = &hrq->param.list.filelist[n];
-            foundCR = FALSE;
+            detect0x0d = FALSE;
             isComplete = FALSE;
 
             for (; p < bodyLen; p++) {
                 if (body[p] == '\r') {
-                    foundCR = TRUE;
+                    detect0x0d = TRUE;
                     continue;
                 }
 
-                if (foundCR) {
+                if (detect0x0d) {
                     if (body[p] == '\n') {
                         if (state == 5) {
-                            int size;
                             if (p - 1 - bgn > 8) {
                                 goto end;
                             }
@@ -71,7 +65,6 @@ BOOL DWCi_Ndi_response_list(NHTTPRes *res, DWCi_Ndi_HTTPREQ *hrq)
                     }
                 } else if (body[p] == '\t') {
                     switch (state) {
-                    int size;
                     case 0:
                         if ((u32)(p - bgn) > DWC_ND_FILENAME_LEN) {
                             goto end;
@@ -121,7 +114,7 @@ BOOL DWCi_Ndi_response_list(NHTTPRes *res, DWCi_Ndi_HTTPREQ *hrq)
                     bgn = p + 1;
                 }
 
-                foundCR = FALSE;
+                detect0x0d = FALSE;
             }
         }
     }

@@ -1,4 +1,4 @@
-#include "DWCi_Nd_stdlib.h"
+#include "DWCi_Nd_lib_int.h"
 
 #include <nitro.h>
 

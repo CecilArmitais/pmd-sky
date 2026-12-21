@@ -3,11 +3,7 @@
 
 #include "nd/DWCi_Nd.h"
 
-#include "DWCi_Nd_DWC.h"
-#include "DWCi_Nd_attr.h"
-#include "DWCi_Nd_base64.h"
-#include "DWCi_Nd_os.h"
-#include "DWCi_Nd_stdlib.h"
+#include "DWCi_Nd_lib_int.h"
 
 DWCNdAlloc DWCi_Ndi_alloc;
 char *DWCi_Ndi_authtoken;

@@ -4,15 +4,7 @@
 
 #include "nd/DWCi_Nd.h"
 
-#include "DWCi_Nd_DWC.h"
-#include "DWCi_Nd_base64.h"
-#include "DWCi_Nd_filecount.h"
-#include "DWCi_Nd_fileget.h"
-#include "DWCi_Nd_filelist.h"
-#include "DWCi_Nd_lib.h"
-#include "DWCi_Nd_os.h"
-#include "DWCi_Nd_stdlib.h"
-#include "DWCi_Nd_string.h"
+#include "DWCi_Nd_lib_int.h"
 
 extern BOOL DWCi_Ndi_isExistApinfo;
 extern char *DWCi_Ndi_authtoken;
@@ -34,7 +26,7 @@ extern SOCCaInfo dwci_nd_ca_nasself;
 static char rhgamecode[9];
 static char userid[21];
 
-static SOCCaInfo *ca_array[] = {
+SOCCaInfo *ca_array[] = {
     &dwci_nd_ca_nasself
 };
 
@@ -50,32 +42,32 @@ static void req_callback(NHTTPError error, NHTTPRes *res, void *param)
     DWCi_Ndi_HTTPREQ *hrq = param;
     DWCNdCallbackReason reason = hrq->reason;
     DWCNdCallback callback = hrq->callback;
-    THREADEVENTDESC *threadEvent = hrq->threadEvent;
+    void *threadEvent = hrq->threadEvent;
     int httpStatus = 0;
     int serverError = -1;
     DWCNdError result;
-    char *strHttpStatus;
 
     switch (error) {
-    case NHTTP_ERROR_NONE:
+    case NHTTP_ERROR_NONE: {
+        char *strHttpStatus;
         httpStatus = 500;
         if (NHTTP_GetHeaderField(res, "HTTPSTATUSCODE", &strHttpStatus) != 3) {
             result = DWC_ND_ERROR_HTTP;
         } else {
             httpStatus = DWCi_Ndi_strToInt(strHttpStatus, 3);
             if (httpStatus == 302) {
+                int n;
                 char *v;
+                int bgn, len, pos;
                 char outstr[4];
                 BOOL isCode = FALSE;
 
-                int n = NHTTP_GetBodyAll(res, &v);
+                n = NHTTP_GetBodyAll(res, &v);
                 if (n < 0) {
                     result = DWC_ND_ERROR_HTTP;
                 } else {
-                    int pos;
                     for (pos = 0; pos < n;) {
-                        int bgn = pos;
-                        int len;
+                        bgn = pos;
                         while (v[pos] != '=' && pos < n) {
                             pos++;
                         }
@@ -138,6 +130,7 @@ static void req_callback(NHTTPError error, NHTTPRes *res, void *param)
             }
         }
         break;
+    }
     case NHTTP_ERROR_CANCELED:
         result = DWC_ND_ERROR_CANCELED;
         break;
@@ -275,14 +268,14 @@ static BOOL setupHttp(DWCi_Ndi_HTTPREQ **phrq, NHTTPReq **preq, char *strAction,
         }
     }
     if (opt != NULL) {
-        int optLen = DWCi_Ndi_strlen(opt);
-        if (optLen > DWC_ND_OPT_LEN) {
+        int n = DWCi_Ndi_strlen(opt);
+        if (n > DWC_ND_OPT_LEN) {
             DWCi_Ndi_error = DWC_ND_ERROR_PARAM;
             freeHttp(hrq, req);
             return FALSE;
         }
         DWCi_Ndi_memclr(optionaldatabuf, sizeof(optionaldatabuf));
-        DWCi_Ndi_encodeBASE64(optionaldatabuf, opt, optLen);
+        DWCi_Ndi_encodeBASE64(optionaldatabuf, opt, n);
         if (!NHTTP_AddPostDataAscii(req, "optionallogdata", optionaldatabuf)) {
             goto err;
         }
@@ -335,14 +328,12 @@ BOOL DWCi_NdGetFileListAsync(DWCNdFileInfo *filelist, int offset, int num)
     DWCi_Ndi_HTTPREQ *hrq;
     NHTTPReq *req;
     char strBuf[12];
-
-    int lenBuf = num * DWC_ND_LISTBUFFER_PERNUM;
-    char *pBuf;
-    int lenOffset;
-    char *strOffset;
     int n;
-    int lenNum;
+    int lenBuf = num * DWC_ND_LISTBUFFER_PERNUM, lenOffset, lenNum;
+    char *pBuf;
+    char *strOffset;
     char *strNum;
+
     if (lenBuf < DWC_ND_RECVBUF_MIN) {
         lenBuf = DWC_ND_RECVBUF_MIN;
     }
@@ -421,8 +412,8 @@ BOOL DWCi_NdGetFileAsync(DWCNdFileInfo *filelist, char *buf, unsigned int bufsiz
     DWCi_Ndi_HTTPREQ *hrq;
     NHTTPReq *req;
     int fnameLen;
-    int n;
     char *encName;
+    int n;
 
     if (bufsize < filelist->size) {
         DWCi_Ndi_error = DWC_ND_ERROR_PARAM;

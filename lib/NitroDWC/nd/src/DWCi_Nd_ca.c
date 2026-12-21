@@ -1,6 +1,8 @@
 #include <nitro.h>
 #include <nitroWiFi.h>
 
+#include "DWCi_Nd_lib_int.h"
+
 static char ca_name[] = "US, Washington, Nintendo of America Inc, NOA, Nintendo CA, ca@noa.nintendo.com";
 
 static u8 ca_modulo[] = {

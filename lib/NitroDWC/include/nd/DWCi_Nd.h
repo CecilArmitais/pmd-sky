@@ -134,8 +134,6 @@ typedef enum {
 	DWC_ND_CBREASON_MAX
 } DWCNdCallbackReason;
 
-#define DWC_ND_FILENAME_LEN	32
-#define DWC_ND_FILEEXPLAIN_LEN	50
 #define DWC_ND_FILEATTR_LEN	10
 #define DWC_ND_OPT_LEN	64
 

@@ -1,12 +1,8 @@
-#include "DWCi_Nd_attr.h"
+#include "DWCi_Nd_lib_int.h"
 
 #include <nitro.h>
 
 #include "nd/DWCi_Nd.h"
-
-#include "DWCi_Nd_base64.h"
-#include "DWCi_Nd_os.h"
-#include "DWCi_Nd_stdlib.h"
 
 extern DWCNdAlloc DWCi_Ndi_alloc;
 extern DWCNdError DWCi_Ndi_error;
@@ -27,8 +23,8 @@ void DWCi_Ndi_freeAttr(void)
 static BOOL setAttr(int id, char *attr)
 {
     if (*attr != '\0') {
-        int n = DWCi_Ndi_strlen(attr);
         int encLen;
+        int n = DWCi_Ndi_strlen(attr);
         if (n > DWC_ND_FILEATTR_LEN) {
             DWCi_Ndi_error = DWC_ND_ERROR_PARAM;
             return FALSE;

@@ -1,4 +1,4 @@
-#include "DWCi_Nd_base64.h"
+#include "DWCi_Nd_lib_int.h"
 
 #include <nitro.h>
 
@@ -53,14 +53,12 @@ int DWCi_Ndi_getEncodeLenBASE64(int len)
 int DWCi_Ndi_encodeBASE64(char *encstr, char *srcbin, int length)
 {
     u8 c[3];
+    u8 base0, base1, base2, base3;
 
+    int n;
     int len = 0;
-    int n = getNchar(c, srcbin, length > 3 ? 3 : length);
+    n = getNchar(c, srcbin, length > 3 ? 3 : length);
     while (n > 0) {
-        u8 base0;
-        u8 base1;
-        u8 base2;
-        u8 base3;
         if (length < 3) {
             c[2] = 0;
         }
@@ -95,14 +93,13 @@ int DWCi_Ndi_decodeBASE64(char *decbin, char *str, int length)
     u8 c[4];
     char dec[3];
     int d;
-    int n;
-
+    int i, n;
     int len = 0;
+
     n = getNchar(c, str, 4);
     d = 0;
 
     while (n > 0 && d >= 0) {
-        int i;
         dec[0] = 0;
         dec[1] = 0;
         dec[2] = 0;

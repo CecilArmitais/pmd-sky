@@ -8,11 +8,10 @@
 
 u32 NHTTPi_resolveHostname(NHTTPReq *req)
 {
-    SOCInAddr socaddr;
-    u32 addr;
-
     char savchr = req->pURL[req->nLenHost];
     char *hostname;
+    SOCInAddr socaddr;
+    u32 addr;
     req->pURL[req->nLenHost] = '\0';
 
     hostname = &req->pURL[req->isSSL ? 8 : 7];

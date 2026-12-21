@@ -21,7 +21,7 @@ NHTTPReq *NHTTP_CreateRequest(char *url, NHTTPReqMethod method, char *buf, u32 l
     int suflen, urllen, prelen;
     int nhostenc, deccount;
     int declen, hostend;
-
+    int port;
     char *prefix;
     NHTTPReq *req = NULL;
 
@@ -174,7 +174,7 @@ NHTTPReq *NHTTP_CreateRequest(char *url, NHTTPReqMethod method, char *buf, u32 l
             if (i == prelen) {
                 req->nLenHostDesc = i + suflen;
             } else {
-                int port = NHTTPi_strtonum(&req->pURL[req->nLenHost + 1], req->nLenHostDesc - (req->nLenHost + 1));
+                port = NHTTPi_strtonum(&req->pURL[req->nLenHost + 1], req->nLenHostDesc - (req->nLenHost + 1));
 
                 if (port < 0) {
                     port = req->port;

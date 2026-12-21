@@ -14,9 +14,9 @@ typedef struct SocketInfo {
 
 #define COMMBUF_LEN 1024
 
-static int sdClosingQueue_Rp;
-static int sdClosingQueue_Wp;
-static SocketInfo sdClosingQueue[8];
+static int sdClosingQue_Rp;
+static int sdClosingQue_Wp;
+static SocketInfo sdClosingQue[8];
 static char g_commBuf[COMMBUF_LEN];
 
 static const char strPostDispos[] = "Content-Disposition: form-data; name=\"";
@@ -53,9 +53,10 @@ BOOL NHTTP_GetProgress(u32 *received, u32 *contentlen)
 
 static int saveBuf(NHTTPReq *req, int s, int *pbufwp, char *src, int srclen)
 {
+    int n;
     int len;
+    int sendbyte;
     for (len = srclen; len > 0;) {
-        int n;
         if (req->doCancel) {
             return -1;
         }
@@ -68,7 +69,7 @@ static int saveBuf(NHTTPReq *req, int s, int *pbufwp, char *src, int srclen)
         len -= n;
 
         if (*pbufwp == COMMBUF_LEN) {
-            int sendbyte = NHTTPi_SocSend(req, s, g_commBuf, COMMBUF_LEN, 0);
+            sendbyte = NHTTPi_SocSend(req, s, g_commBuf, COMMBUF_LEN, 0);
             if (sendbyte <= 0) {
                 return sendbyte;
             }
@@ -83,13 +84,14 @@ static int skipLineBuf(NHTTPReq *req, int s)
 {
     char buf[2];
     int p;
+    int recvbyte;
     int rc = 0;
 
     buf[0] = '\0';
     buf[1] = '\0';
 
     for (p = 0; !(buf[p & 1] == '\r' && buf[(p - 1) & 1] == '\n'); p++) {
-        int recvbyte = NHTTPi_SocRecv(req, s, &buf[p & 1], 1, 0);
+        recvbyte = NHTTPi_SocRecv(req, s, &buf[p & 1], 1, 0);
         if (recvbyte <= 0) {
             return recvbyte;
         }
@@ -111,27 +113,27 @@ static void freeSslConnection(SOCSslConnection *con)
 
 static void putSocketToCloseQue(int s, SOCSslConnection **conp)
 {
-    int nextWp = (sdClosingQueue_Wp + 1) & 7;
-    if (nextWp == sdClosingQueue_Rp) {
-        NHTTPi_SocCloseWait(NULL, sdClosingQueue[sdClosingQueue_Rp].s);
-        freeSslConnection(sdClosingQueue[sdClosingQueue_Rp].con);
-        sdClosingQueue_Rp = (sdClosingQueue_Rp + 1) & 7;
+    int nextWp = (sdClosingQue_Wp + 1) & 7;
+    if (nextWp == sdClosingQue_Rp) {
+        NHTTPi_SocCloseWait(NULL, sdClosingQue[sdClosingQue_Rp].s);
+        freeSslConnection(sdClosingQue[sdClosingQue_Rp].con);
+        sdClosingQue_Rp = (sdClosingQue_Rp + 1) & 7;
     }
 
     if (*conp != NULL) {
-        sdClosingQueue[sdClosingQueue_Wp].s = s;
-        sdClosingQueue[sdClosingQueue_Wp].con = *conp;
+        sdClosingQue[sdClosingQue_Wp].s = s;
+        sdClosingQue[sdClosingQue_Wp].con = *conp;
         *conp = NULL;
-        sdClosingQueue_Wp = nextWp;
+        sdClosingQue_Wp = nextWp;
     }
 }
 
 static void clearCloseQue(void)
 {
-    while (sdClosingQueue_Wp != sdClosingQueue_Rp) {
-        NHTTPi_SocCloseWait(NULL, sdClosingQueue[sdClosingQueue_Rp].s);
-        freeSslConnection(sdClosingQueue[sdClosingQueue_Rp].con);
-        sdClosingQueue_Rp = (sdClosingQueue_Rp + 1) & 7;
+    while (sdClosingQue_Wp != sdClosingQue_Rp) {
+        NHTTPi_SocCloseWait(NULL, sdClosingQue[sdClosingQue_Rp].s);
+        freeSslConnection(sdClosingQue[sdClosingQue_Rp].con);
+        sdClosingQue_Rp = (sdClosingQue_Rp + 1) & 7;
     }
 }
 
@@ -174,21 +176,20 @@ void NHTTPi_CommThreadProc(void *param)
     NHTTPi_DATALIST *datalst;
     char tmpBuf[12];
 
-    sdClosingQueue_Wp = 0;
-    sdClosingQueue_Rp = 0;
+    sdClosingQue_Wp = 0;
+    sdClosingQue_Rp = 0;
 
     while (!NHTTPi_isThreadEnd) {
-        NHTTPi_REQLIST *lst;
-        void *param;
-        NHTTPReqCallback callback;
         NHTTPi_lockReqList();
-        lst = NHTTPi_getReqFromReqQueue();
-        if (lst != NULL) {
-            id = lst->id;
-            req = lst->req;
-            NHTTPi_reqCurrent = lst;
-        } else {
-            id = -1;
+        {
+            NHTTPi_REQLIST *lst = NHTTPi_getReqFromReqQueue();
+            if (lst != NULL) {
+                id = lst->id;
+                req = lst->req;
+                NHTTPi_reqCurrent = lst;
+            } else {
+                id = -1;
+            }
         }
         NHTTPi_unlockReqList();
 
@@ -398,8 +399,8 @@ retry:
                 TRY_SAVE_BUF(req->tagPost, sizeof(req->tagPost));
                 TRY_SAVE_BUF("--\r\n", 4);
             } else {
+                int p;
                 for (datalst = req->pListPost; datalst != NULL; datalst = datalst->next) {
-                    int p;
                     for (p = 0; datalst->label[p] != '\0'; p++) {
                         n = NHTTPi_encodeUrlChar(tmpBuf, datalst->label[p]);
                         TRY_SAVE_BUF(tmpBuf, n);
@@ -691,10 +692,12 @@ done:
             NHTTPi_error = result;
         }
 
-        param = req->param;
-        callback = req->pCallback;
-        NHTTPi_destroyRequestObject(req);
-        callback(result, response, param);
+        {
+            void *param = req->param;
+            NHTTPReqCallback callback = req->pCallback;
+            NHTTPi_destroyRequestObject(req);
+            callback(result, response, param);
+        }
     }
 
     if (sd >= 0) {

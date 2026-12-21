@@ -48,6 +48,7 @@ int NHTTPi_strToHex(char *p, int len)
 {
     int i, n;
     BOOL e;
+    char c;
 
     if (len > 8) {
         return -1;
@@ -58,7 +59,7 @@ int NHTTPi_strToHex(char *p, int len)
     }
 
     for (i = 0, n = 0, e = FALSE; i < len; i++) {
-        char c = toLower(p[i]);
+        c = toLower(p[i]);
         if ('0' <= c && c <= '9') {
             n = (n << 4) + c - '0';
             e = TRUE;
@@ -81,14 +82,15 @@ int NHTTPi_strToInt(char *p, int len)
 {
     int i, n;
     BOOL e;
+    int prev;
+    char c;
 
     if (len > 10) {
         return -1;
     }
 
     for (i = 0, n = 0, e = FALSE; i < len; i++) {
-        char c = p[i];
-        int prev;
+        c = p[i];
         if (e && (c == ' ' || c == '\0')) {
             break;
         } else if (!e && c == ' ') {
@@ -112,8 +114,8 @@ int NHTTPi_intToStr(char *p, u32 n)
 {
     int i;
     BOOL b;
-    u32 x;
-    u32 rdx[9] = {
+    unsigned int x;
+    unsigned int rdx[9] = {
         1000000000,
         100000000,
         10000000,
@@ -184,7 +186,7 @@ int NHTTPi_strtonum(char *p, int size)
 
 int NHTTPi_memfind(char *p, int size, char *pattern, int patternsize)
 {
-    int i, j;
+    int i, k;
     char const *m;
 
     if (size < patternsize) {
@@ -195,13 +197,13 @@ int NHTTPi_memfind(char *p, int size, char *pattern, int patternsize)
         if (p[i] == pattern[0]) {
             m = &p[i];
 
-            for (j = 1; j < patternsize; j++) {
-                if (m[j] != pattern[j]) {
+            for (k = 1; k < patternsize; k++) {
+                if (m[k] != pattern[k]) {
                     break;
                 }
             }
 
-            if (j == patternsize) {
+            if (k == patternsize) {
                 return 0;
             }
         }

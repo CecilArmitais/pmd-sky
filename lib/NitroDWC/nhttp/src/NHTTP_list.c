@@ -12,8 +12,9 @@ extern volatile NHTTPi_REQLIST *NHTTPi_reqQueue;
 
 int NHTTPi_setReqQueue(NHTTPReq *req)
 {
+    NHTTPi_REQLIST *lst;
     int id = -1;
-    NHTTPi_REQLIST *lst = NHTTPi_alloc(sizeof(NHTTPi_REQLIST), 4);
+    lst = NHTTPi_alloc(sizeof(NHTTPi_REQLIST), 4);
     if (lst != NULL) {
         if (NHTTPi_reqQueue != NULL) {
             lst->prev = NHTTPi_reqQueue->prev;
@@ -61,13 +62,15 @@ NHTTPi_REQLIST *NHTTPi_findReqQueue(int id)
 
 BOOL NHTTPi_freeReqQueue(int id)
 {
+    NHTTPi_REQLIST *lst;
+    NHTTPReqCallback callback;
+    NHTTPRes *res;
+    void *param;
     BOOL rc = FALSE;
-    NHTTPi_REQLIST *lst = NHTTPi_findReqQueue(id);
+
+    lst = NHTTPi_findReqQueue(id);
 
     if (lst != NULL) {
-        NHTTPReqCallback callback;
-        NHTTPRes *res;
-        void *param;
         if (NHTTPi_reqQueue != NHTTPi_reqQueue->prev) {
             lst->prev->next = lst->next;
             lst->next->prev = lst->prev;

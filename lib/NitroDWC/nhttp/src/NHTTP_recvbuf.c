@@ -8,8 +8,8 @@
 
 static void setupGetcharFromHdrRecvBuf(NHTTPRes *res, int pos, NHTTPi_HDRBUFLIST **pphdrbuf, int *pblockpos)
 {
-    NHTTPi_HDRBUFLIST *hdrbuf;
     int blockidx;
+    NHTTPi_HDRBUFLIST *hdrbuf;
 
     if (pos < NHTTP_HDRRECVBUF_INILEN) {
         *pphdrbuf = NULL;
@@ -51,8 +51,8 @@ int NHTTPi_findNextLineHdrRecvBuf(NHTTPRes *res, int pos, int limit, int *pcolon
 {
     NHTTPi_HDRBUFLIST *hdrbuf;
     int blockpos;
-
-    BOOL foundCR = FALSE;
+    BOOL det0x0d = FALSE;
+    char c;
     if (pcolon != NULL) {
         *pcolon = -1;
     }
@@ -60,15 +60,15 @@ int NHTTPi_findNextLineHdrRecvBuf(NHTTPRes *res, int pos, int limit, int *pcolon
     if (pos < limit) {
         setupGetcharFromHdrRecvBuf(res, pos, &hdrbuf, &blockpos);
         for (; pos < limit; pos++) {
-            char c = getcharFromHdrRecvBuf(res, &hdrbuf, &blockpos);
+            c = getcharFromHdrRecvBuf(res, &hdrbuf, &blockpos);
 
             if (c == ':' && pcolon != NULL && *pcolon < 0) {
                 *pcolon = pos;
             }
 
-            if (!foundCR) {
+            if (!det0x0d) {
                 if (c == '\r') {
-                    foundCR = TRUE;
+                    det0x0d = TRUE;
                 }
             } else if (c == '\n') {
                 if (pos == limit - 1) {
@@ -77,7 +77,7 @@ int NHTTPi_findNextLineHdrRecvBuf(NHTTPRes *res, int pos, int limit, int *pcolon
                     return pos + 1;
                 }
             } else {
-                foundCR = FALSE;
+                det0x0d = FALSE;
             }
         }
     }
@@ -125,12 +125,14 @@ int NHTTPi_compareTokenN_HdrRecvBuf(NHTTPRes *res, int pos, int limit, char *str
 
 BOOL NHTTPi_loadFromHdrRecvBuf(NHTTPRes *res, char *dst, int pos, int len)
 {
+    int blockidx;
+    int blocklen;
     NHTTPi_HDRBUFLIST *hdrbuf;
 
     if (pos + len <= res->nLenHeader) {
         if (len != 0) {
             if (pos < NHTTP_HDRRECVBUF_INILEN) {
-                int blocklen = NHTTP_MIN(len, NHTTP_HDRRECVBUF_INILEN - pos);
+                blocklen = NHTTP_MIN(len, NHTTP_HDRRECVBUF_INILEN - pos);
                 NHTTPi_memcpy(dst, &res->pHdrBufFirst[pos], blocklen);
                 pos += blocklen;
                 len -= blocklen;
@@ -138,7 +140,6 @@ BOOL NHTTPi_loadFromHdrRecvBuf(NHTTPRes *res, char *dst, int pos, int len)
             }
 
             if (len != 0) {
-                int blockidx;
                 pos -= NHTTP_HDRRECVBUF_INILEN;
                 blockidx = pos >> NHTTP_HDRRECVBUF_BLOCKSHIFT;
                 pos &= NHTTP_HDRRECVBUF_BLOCKMASK;
@@ -148,7 +149,7 @@ BOOL NHTTPi_loadFromHdrRecvBuf(NHTTPRes *res, char *dst, int pos, int len)
                 }
 
                 while (len != 0) {
-                    int blocklen = NHTTP_MIN(len, NHTTP_HDRRECVBUF_BLOCKLEN - pos);
+                    blocklen = NHTTP_MIN(len, NHTTP_HDRRECVBUF_BLOCKLEN - pos);
                     NHTTPi_memcpy(dst, &hdrbuf->block[pos], blocklen);
                     hdrbuf = hdrbuf->next;
                     pos += blocklen;

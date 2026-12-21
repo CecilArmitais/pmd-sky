@@ -45,31 +45,31 @@ int NHTTPi_SocOpen(NHTTPReq *req)
 
 int NHTTPi_SocClose(NHTTPReq *req, int s)
 {
-    int err = SOC_Close(s);
-    return err;
+    int er = SOC_Close(s);
+    return er;
 }
 
 int NHTTPi_SocCloseWait(NHTTPReq *req, int s)
 {
-    int err = SOC_Close(s);
-    while (err == SOC_EINPROGRESS) {
+    int er = SOC_Close(s);
+    while (er == SOC_EINPROGRESS) {
         OS_Sleep(500);
-        err = SOC_Close(s);
+        er = SOC_Close(s);
     }
-    return err;
+    return er;
 }
 
 int NHTTPi_SocConnect(NHTTPReq *req, int s, u32 hostaddr, int port)
 {
     SOCSockAddrIn scadr;
-    int err;
+    int er;
     scadr.len = sizeof(SOCSockAddrIn);
     scadr.family = SOC_PF_INET;
     scadr.port = SOC_HtoNs(port);
     scadr.addr.addr = hostaddr;
 
-    err = SOC_Connect(s, &scadr);
-    if (err < 0) {
+    er = SOC_Connect(s, &scadr);
+    if (er < 0) {
         return req->doCancel ? NHTTP_SOCKET_ERROR_CANCELED : NHTTP_SOCKET_ERROR_NETWORK;
     }
     return 0;
@@ -77,38 +77,38 @@ int NHTTPi_SocConnect(NHTTPReq *req, int s, u32 hostaddr, int port)
 
 int NHTTPi_SocRecv(NHTTPReq *req, int s, char *buf, int len, int flags)
 {
-    int err = SOC_Recv(s, buf, len, flags);
-    if (err < 0) {
+    int er = SOC_Recv(s, buf, len, flags);
+    if (er < 0) {
         if (req->doCancel) {
             return NHTTP_SOCKET_ERROR_CANCELED;
         }
 
-        if (err == SOC_ENOTCONN) {
+        if (er == SOC_ENOTCONN) {
             return 0;
         }
 
         return NHTTP_SOCKET_ERROR_NETWORK;
     }
 
-    return err;
+    return er;
 }
 
 int NHTTPi_SocSend(NHTTPReq *req, int s, char *buf, int len, int flags)
 {
-    int err = SOC_Send(s, buf, len, flags);
-    if (err < 0) {
+    int er = SOC_Send(s, buf, len, flags);
+    if (er < 0) {
         if (req->doCancel) {
             return NHTTP_SOCKET_ERROR_CANCELED;
         }
 
-        if (err == SOC_ENOTCONN) {
+        if (er == SOC_ENOTCONN) {
             return 0;
         }
 
         return NHTTP_SOCKET_ERROR_NETWORK;
     }
 
-    return err;
+    return er;
 }
 
 void NHTTPi_SocCancel(NHTTPReq *req, int s)

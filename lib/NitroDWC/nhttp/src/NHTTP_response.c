@@ -30,20 +30,21 @@ void NHTTP_DestroyResponse(NHTTPRes *res)
 
 int NHTTPi_getHeaderValue(NHTTPRes *res, char *label, int *ppos)
 {
+    int linetop, nextlinetop;
     int labeltop, labelend;
+    int valuetop, valueend;
 
-    int linetop = NHTTPi_findNextLineHdrRecvBuf(res, 12, res->nLenHeader, &labelend);
+    linetop = NHTTPi_findNextLineHdrRecvBuf(res, 12, res->nLenHeader, &labelend);
 
     while (linetop > 0) {
-        int nextlinetop = NHTTPi_findNextLineHdrRecvBuf(res, linetop, res->nLenHeader, &labelend);
+        nextlinetop = NHTTPi_findNextLineHdrRecvBuf(res, linetop, res->nLenHeader, &labelend);
 
         if (labelend > 0) {
             labeltop = linetop;
 
             if (NHTTPi_compareTokenN_HdrRecvBuf(res, labeltop, labelend, label, 0) == 0) {
                 if (labelend + 1 < res->nLenHeader) {
-                    int valueend = NHTTPi_findNextLineHdrRecvBuf(res, labelend + 1, res->nLenHeader, NULL);
-                    int valuetop;
+                    valueend = NHTTPi_findNextLineHdrRecvBuf(res, labelend + 1, res->nLenHeader, NULL);
                     if (valueend <= 0) {
                         valueend = res->nLenHeader;
                     } else {
@@ -73,8 +74,7 @@ int NHTTPi_getHeaderValue(NHTTPRes *res, char *label, int *ppos)
 
 int NHTTP_GetHeaderField(NHTTPRes *res, char *label, char **value)
 {
-    int pos;
-    int size;
+    int pos, size;
 
     if (!res->isSuccess) {
         return -1;

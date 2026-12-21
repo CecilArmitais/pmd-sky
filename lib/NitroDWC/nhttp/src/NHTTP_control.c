@@ -92,12 +92,13 @@ static char incAscii(u8 c)
 static BOOL checkTagPost(NHTTPReq *req, char *value, u32 length)
 {
     int n;
+    char c;
     if (NHTTPi_memfind(value, length, &req->tagPost[2], MULTIPART_BOUNDARY_LEN) < 0) {
         return TRUE;
     }
 
     for (n = 2 + MULTIPART_BOUNDARY_LEN - 1; n >= 2; n--) {
-        char c = req->tagPost[n];
+        c = req->tagPost[n];
         while (TRUE) {
             c = incAscii(c);
             req->tagPost[n] = c;

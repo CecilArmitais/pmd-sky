@@ -1,8 +1,7 @@
+#include <nitro.h>
 #include <nitroWiFi.h>
 
 #define SHA1_HASH_SIZE 20
-
-#include <nitro.h>
 
 static u8 padding[64] = { 0x80 };
 
@@ -15,13 +14,13 @@ static u32 R(int t, u32 *w)
     return w[t];
 }
 
-static void char_from_long(u8 *d, u32 *s, u32 len)
+static void char_from_long(u8 *d, u32 *s, unsigned int len)
 {
-    int i;
+    unsigned int i, j;
     len /= 4;
 
     for (i = 0; i < len; i++) {
-        u32 j = *s++;
+        j = *s++;
         *d++ = j >> 24;
         *d++ = j >> 16;
         *d++ = j >> 8;
@@ -29,9 +28,9 @@ static void char_from_long(u8 *d, u32 *s, u32 len)
     }
 }
 
-static void long_from_char(u32 *d, u8 *s, u32 len)
+static void long_from_char(u32 *d, u8 *s, unsigned int len)
 {
-    int i;
+    unsigned int i;
     for (i = 0; i < len; i += 4) {
         *d++ = (s[i] << 24) | (s[i + 1] << 16) | (s[i + 2] << 8) | s[i + 3];
     }
@@ -49,11 +48,7 @@ static void long_from_char(u32 *d, u8 *s, u32 len)
 static void CPSi_sha1_block(CPSSha1Ctx *ctx, u8 *m)
 {
     u32 w[16];
-    u32 a;
-    u32 b;
-    u32 c;
-    u32 d;
-    u32 e;
+    u32 a, b, c, d, e;
     int i, j;
 
     a = ctx->state[0];
@@ -167,11 +162,8 @@ void CPSi_sha1_init(CPSSha1Ctx *ctx)
 
 void CPSi_sha1_calc(CPSSha1Ctx *ctx, void *data0, int datalen)
 {
-    u32 i;
-
     u8 *data = data0;
-    u32 index = (ctx->count[1] >> 3) & 63;
-    u32 room;
+    unsigned int i, index = (ctx->count[1] >> 3) & 63, room;
 
     ctx->count[1] += datalen << 3;
     if (ctx->count[1] < datalen << 3) {

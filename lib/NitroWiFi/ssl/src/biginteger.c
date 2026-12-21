@@ -1,7 +1,7 @@
-#include <nitroWiFi.h>
-
-#include <limits.h>
 #include <nitro.h>
+#include <nitroWiFi.h>
+#include <limits.h>
+#include <string.h>
 
 #define BIGINT_SIGN_MASK (1 << 15)
 
@@ -32,11 +32,11 @@ int CPSi_big_sign(u16 *a, int digits)
 
 void CPSi_big_add(u16 *c, u16 *a, u16 *b, int digits)
 {
+    u32 tmp;
     int i;
-
+    int carry;
     int digits_a = count_digits(a, digits);
     int digits_b = count_digits(b, digits);
-    int carry;
     if (digits_a < digits_b) {
         digits_a = digits_b;
     }
@@ -46,7 +46,7 @@ void CPSi_big_add(u16 *c, u16 *a, u16 *b, int digits)
 
     carry = 0;
     for (i = 0; i < digits_a; i++) {
-        u32 tmp = a[i] + b[i] + carry;
+        tmp = a[i] + b[i] + carry;
         c[i] = tmp;
         carry = tmp >> BIGINT_BITS;
     }
@@ -58,11 +58,12 @@ void CPSi_big_add(u16 *c, u16 *a, u16 *b, int digits)
 
 static void CPSi_big_add_small(u16 *c, u16 *a, u16 _b, int digits)
 {
+    u32 tmp;
     int i;
     u32 b = _b;
 
     for (i = 0; i < digits; i++) {
-        u32 tmp = a[i] + b;
+        tmp = a[i] + b;
         c[i] = tmp;
         b = tmp >> BIGINT_BITS;
         if (b == 0) {
@@ -91,11 +92,11 @@ void CPSi_big_negate(u16 *a, int digits)
 
 void CPSi_big_sub(u16 *c, u16 *a, u16 *b, int digits)
 {
+    unsigned long tmp;
     int i;
-
+    int borrow;
     int digits_a = count_digits(a, digits);
     int digits_b = count_digits(b, digits);
-    int borrow;
     if (digits_a < digits_b) {
         digits_a = digits_b;
     }
@@ -105,9 +106,9 @@ void CPSi_big_sub(u16 *c, u16 *a, u16 *b, int digits)
 
     borrow = 0;
     for (i = 0; i < digits_a || (i < digits && borrow != 0); i++) {
-        int tmp = a[i] - b[i] + borrow;
+        tmp = a[i] - b[i] + borrow;
         c[i] = tmp;
-        borrow = tmp >> BIGINT_BITS;
+        borrow = (long)tmp >> BIGINT_BITS;
     }
 
     if (c != a && c != b) {
@@ -117,11 +118,12 @@ void CPSi_big_sub(u16 *c, u16 *a, u16 *b, int digits)
 
 static void CPSi_big_sub_small(u16 *c, u16 *a, u16 _b, int digits)
 {
+    u32 tmp;
     int i;
     u32 b = _b;
 
     for (i = 0; i < digits; i++) {
-        u32 tmp = a[i] - b;
+        tmp = a[i] - b;
         c[i] = tmp;
         b = (tmp >> BIGINT_BITS) & 1;
         if (b == 0) {
@@ -155,8 +157,9 @@ static int CPSi_big_compare(u16 *a, u16 *b, int digits)
 
 static void CPSi_big_add_part(u16 *a, u32 b, int i, int digits)
 {
+    u32 tmp;
     for (; b != 0 && i < digits; i++) {
-        u32 tmp = a[i] + b;
+        tmp = a[i] + b;
         a[i] = tmp;
         b = tmp >> BIGINT_BITS;
     }
@@ -164,15 +167,13 @@ static void CPSi_big_add_part(u16 *a, u32 b, int i, int digits)
 
 void CPSi_big_mult(u16 *c, u16 *a, u16 *b, int digits)
 {
-    int digits_a;
-    int digits_b;
-    int i;
+    int i, j;
+    int digits_a, digits_b;
     MI_CpuClear8(c, digits * 2);
     digits_a = count_digits(a, digits);
     digits_b = count_digits(b, digits);
 
     for (i = 0; i < digits_b; i++) {
-        int j;
         for (j = 0; j < digits_a && j < digits - i; j++) {
             CPSi_big_add_part(c, a[j] * b[i], i + j, digits);
         }
@@ -182,12 +183,11 @@ void CPSi_big_mult(u16 *c, u16 *a, u16 *b, int digits)
 static void CPSi_big_mult_small(u16 *c, u16 *a, u16 b, int digits)
 {
     int i;
-
     int digits_a = count_digits(a, digits);
-
     u32 carry = 0;
+    u32 tmp;
     for (i = 0; i < digits_a; i++) {
-        u32 tmp = a[i] * b + carry;
+        tmp = a[i] * b + carry;
         c[i] = tmp;
         carry = tmp >> BIGINT_BITS;
     }
@@ -201,11 +201,9 @@ static void CPSi_big_mult_small(u16 *c, u16 *a, u16 b, int digits)
 
 static void CPSi_big_sqr(u16 *c, u16 *a, int digits)
 {
-    int i;
-    int j;
-    u32 tmp;
-
+    int i, j;
     int digits_a = count_digits(a, digits);
+    u32 tmp;
     if (digits_a * 2 < digits) {
         MI_CpuClear8(c + digits_a * 2, (digits - digits_a * 2) * sizeof(u16));
     }
@@ -273,14 +271,13 @@ static asm u64 get64bits(u16 *s)
 
 void CPSi_big_div(u16 *c, u16 *a, u16 *b, u16 *r, int digits, u16 *work)
 {
+    int digits_a;
+    int digits_b;
     int i;
     u64 msd;
     u32 guess;
-
     u16 *ca = work + digits;
     u16 *cca = ca + digits;
-    int digits_a;
-    int digits_b;
     MI_CpuClear8(ca, digits * 4);
 
     digits_a = count_digits(a, digits);
@@ -370,11 +367,7 @@ void CPSi_big_power(u16 *c, u16 *a, u16 *b, int digits, u16 *n)
 
 static void CPSi_big_modinv(u16 *c, u16 *a, u16 *n, int digits, u16 *tmp_var)
 {
-    u16 *q = tmp_var + digits;
-    u16 *t = q + digits;
-    u16 *u = t + digits;
-    u16 *v = u + digits;
-    u16 *w = v + digits;
+    u16 *q = tmp_var + digits, *t = q + digits, *u = t + digits, *v = u + digits, *w = v + digits;
     u16 *divwork = w + digits;
 
     MI_CpuCopy8(a, tmp_var, digits * 2);

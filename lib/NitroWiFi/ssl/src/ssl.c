@@ -1,4 +1,6 @@
+#include <nitro.h>
 #include <nitroWiFi.h>
+#include <string.h>
 
 #define SHA1_HASH_SIZE 20
 #define MD5_HASH_SIZE 16
@@ -8,12 +10,6 @@
 #define CPS_RANDOM_LEN 32
 #define CPS_MIN_RSA_LEN (408 / 8)
 
-#include <nitro.h>
-#include <string.h>
-
-#include "nitroWiFi/cps.h"
-
-
 #define SSL_RSA_WITH_RC4_128_MD5 4
 #define SSL_RSA_WITH_RC4_128_SHA 5
 
@@ -21,7 +17,7 @@
 
 #define MAX_BLOAT 25
 
-#define ssl_blklen (2 * SOCLi_MTUtoMSS(CPS_MAX_MTU) - MAX_BLOAT)
+#define ssl_blklen (2 * SOCLi_MTUtoMSS(SOCL_MTU_SIZE_MAX) - MAX_BLOAT)
 
 #define SSL_MAX_RECORD_SIZE 16384
 
@@ -166,11 +162,11 @@ static u8 pool_initialized = FALSE;
 static void find_session_from_id(CPSSslConnection *con)
 {
     int i;
-
+    CPSSslSession *p;
     OSIntrMode enabled = OS_DisableInterrupts();
     con->session_cached = FALSE;
     for (i = 0; i < MAX_SESSION; i++) {
-        CPSSslSession *p = &session[i];
+        p = &session[i];
         if (p->valid && p->ip == 0 && p->port == 0 && memcmp(p->sessionID, con->common1.sessionID, SESSION_ID_LEN) == 0) {
             MI_CpuCopy8(p->master_secret, con->master_secret, MASTER_SECRET_LEN);
             con->session_cached = TRUE;
@@ -182,11 +178,12 @@ static void find_session_from_id(CPSSslConnection *con)
 
 static void find_session_from_IP(CPSSslConnection *con, CPSInAddr ip, u16 port)
 {
-    OSIntrMode enabled = OS_DisableInterrupts();
     int i;
+    CPSSslSession *p;
+    OSIntrMode enabled = OS_DisableInterrupts();
     con->session_cached = FALSE;
     for (i = 0; i < MAX_SESSION; i++) {
-        CPSSslSession *p = &session[i];
+        p = &session[i];
         if (p->valid && p->ip == ip && p->port == port) {
             MI_CpuCopy8(p->sessionID, con->common1.sessionID, SESSION_ID_LEN);
             MI_CpuCopy8(p->master_secret, con->master_secret, MASTER_SECRET_LEN);
@@ -201,17 +198,17 @@ static void find_session_from_IP(CPSSslConnection *con, CPSInAddr ip, u16 port)
 static void cache_session(CPSSslConnection *con, CPSInAddr ip, u16 port)
 {
     int i;
-    CPSSslSession *candidate;
+    CPSSslSession *p, *candidate;
     u32 biggest;
-
+    u32 now;
     u32 enabled = OS_DisableInterrupts();
-    u32 now = CPSi_GetTick();
+    now = CPSi_GetTick();
 
     biggest = 0;
     candidate = &session[0];
 
     for (i = 0; i < MAX_SESSION; i++) {
-        CPSSslSession *p = &session[i];
+        p = &session[i];
         if (p->valid && ip != 0 && ip == p->ip && port != 0 && port == p->port) {
             candidate = p;
             break;
@@ -242,10 +239,10 @@ static void cache_session(CPSSslConnection *con, CPSInAddr ip, u16 port)
 static void purge_session(CPSSslConnection *con)
 {
     int i;
-
+    CPSSslSession *p;
     OSIntrMode enabled = OS_DisableInterrupts();
     for (i = 0; i < MAX_SESSION; i++) {
-        CPSSslSession *p = &session[i];
+        p = &session[i];
         if (p->valid && memcmp(p->sessionID, con->common1.sessionID, SESSION_ID_LEN) == 0) {
             p->valid = FALSE;
             break;
@@ -304,8 +301,9 @@ static void exit_computebound(u32 old_priority)
 void CPS_SetMyCert(CPSCertificate *c, CPSPrivateKey *k)
 {
     CPSSoc *soc = CPS_CURSOC;
+    CPSSslConnection *con;
     if (soc != NULL) {
-        CPSSslConnection *con = soc->con;
+        con = soc->con;
         if (con != NULL) {
             con->my_key = k;
             con->my_certificate = c;
@@ -316,8 +314,9 @@ void CPS_SetMyCert(CPSCertificate *c, CPSPrivateKey *k)
 void CPS_SetRootCa(CPSCaInfo **ca, int ca_num)
 {
     CPSSoc *soc = CPS_CURSOC;
+    CPSSslConnection *con;
     if (soc != NULL) {
-        CPSSslConnection *con = soc->con;
+        con = soc->con;
         if (con != NULL) {
             con->ca_info = ca;
             con->ca_builtins = ca_num;
@@ -340,8 +339,9 @@ static int cert_item_len(u8 **ps)
 {
     u8 *s = *ps;
     int len = *s++;
+    int lenlen;
     if ((len & 0x80) != 0) {
-        int lenlen = len & 0x7F;
+        lenlen = len & 0x7F;
         len = 0;
         while (lenlen-- != 0) {
             if (len & 0xFF000000) {
@@ -409,12 +409,13 @@ static BOOL cert_item(CPSSslConnection *con, u8 **ps, int level, int seq, int mo
     int len = cert_item_len(&s);
     u8 *end;
     int i;
+    int sub_seq;
+    u32 cert_date;
     if (len < 0 || 2000 < len) {
         return TRUE;
     }
 
     switch (type & DER_TYPE_MASK) {
-    int sub_seq;
     case DER_TYPE_INTEGER:
         if (con->seen_pub_algorithm != 0) {
             if (seq == 0) {
@@ -525,7 +526,7 @@ static BOOL cert_item(CPSSslConnection *con, u8 **ps, int level, int seq, int mo
     case DER_TYPE_UTC_TIME:
     case DER_TYPE_GENERALIZED_TIME:
         if (mode != CERT_PARSE_MODE_INTERMEDIATE) {
-            u32 cert_date = parse_time(s, type & DER_TYPE_MASK);
+            cert_date = parse_time(s, type & DER_TYPE_MASK);
             if (seq == 0) {
                 if (con->cur_date >= cert_date) {
                     con->date_ok = TRUE;
@@ -583,15 +584,12 @@ static BOOL cert_item(CPSSslConnection *con, u8 **ps, int level, int seq, int mo
 
 static int validate_signature(CPSSslConnection *con, CPSCaInfo *ca)
 {
-    u16 *a;
-    u16 *b;
-    u16 *c;
-    u16 *n;
-    int i;
+    u16 *a, *b, *c, *n;
     int digits;
-    u32 old_priority;
     u8 *s;
     int result;
+    int i;
+    u32 old_priority;
 
     if (con->signature == NULL || con->signature_len == 0
         || ca->exponent == NULL || ca->exponent_len == 0
@@ -643,8 +641,8 @@ static int validate_signature(CPSSslConnection *con, CPSCaInfo *ca)
 
 static int auth_cert(CPSSslConnection *con)
 {
-    int result;
     CPSCaInfo *ca;
+    int result;
 
     if (con->date_ok) {
         result = CPS_CERT_NOERROR;
@@ -693,10 +691,9 @@ static int chars_till_end(char *s)
 static BOOL compare_fqdn(char *name, char *pat)
 {
     char c1, c2;
+    int name_cnt, pat_cnt;
 
     while (TRUE) {
-        int name_cnt;
-        int pat_cnt;
         while ((c1 = *name++) == (c2 = *pat++)) {
             if (c1 == '\0') {
                 return FALSE;
@@ -723,8 +720,9 @@ static void rcv_certificate(CPSSslConnection *con, u8 *s)
     RTCDate date;
     int result0;
     int result;
-
     int remaining_certlen = (((s[0] << 8) + s[1]) << 8) + s[2];
+    int this_certlen;
+    u8 *s2;
     int parse_mode;
     int level;
     s += 3;
@@ -739,7 +737,7 @@ static void rcv_certificate(CPSSslConnection *con, u8 *s)
     level = 0;
 
     while (TRUE) {
-        int this_certlen = (((s[0] << 8) + s[1]) << 8) + s[2];
+        this_certlen = (((s[0] << 8) + s[1]) << 8) + s[2];
         s += 3;
         remaining_certlen -= this_certlen + 3;
 
@@ -765,7 +763,7 @@ static void rcv_certificate(CPSSslConnection *con, u8 *s)
 
         result0 = result & CPS_CERT_ERRMASK;
         if (result0 == CPS_CERT_NOROOTCA && remaining_certlen != 0) {
-            u8 *s2 = s + 3;
+            s2 = s + 3;
             con->seen_pub_algorithm = 0;
             if (cert_item(con, &s2, 0, 0, CERT_PARSE_MODE_INTERMEDIATE)) {
                 con->state = SSL_STATE_ERROR;
@@ -826,9 +824,10 @@ static void rcv_server_hello(CPSSslConnection *con, u8 *s)
 
 static BOOL has_method(u8 *s, int num, int size, u16 method)
 {
+    u32 n;
     int i;
     for (i = 0; i < num; i++) {
-        u32 n = SSL_GET_USHORT(&s[0]);
+        n = SSL_GET_USHORT(&s[0]);
         if (size == 3) {
             n = (n << 8) + s[2];
         }
@@ -863,9 +862,9 @@ static BOOL version_ok(u8 major, u8 minor)
 static void client_hello_v2(CPSSslConnection *con, u8 *s)
 {
     int pairlist_len;
-    u16 method;
     int sessionID_len;
     int random_len;
+    u16 method;
     if (!version_ok(s[SSL_V2_HELLO_OFFSET_VERSION_MAJOR], s[SSL_V2_HELLO_OFFSET_VERSION_MINOR])) {
         return;
     }
@@ -922,18 +921,14 @@ static void client_hello(CPSSslConnection *con, u8 *s)
 
 static void decrypt_premaster_secret(u8 *d, u8 *s, CPSPrivateKey *k)
 {
+    int digits;
+    u16 *tmp_var;
+    u16 *a, *b, *c, *k1, *k2, *n, *l;
+    u16 *divwork;
+    u32 old_priority;
     if (k != NULL && k->modulus_len != 0) {
-        int digits = k->modulus_len * 2 / 2 + 1;
-        u16 *tmp_var = CPSiAlloc(digits * 20);
-        u16 *a;
-        u16 *b;
-        u16 *c;
-        u16 *k1;
-        u16 *k2;
-        u16 *n;
-        u16 *l;
-        u16 *divwork;
-        u32 old_priority;
+        digits = k->modulus_len * 2 / 2 + 1;
+        tmp_var = CPSiAlloc(digits * 20);
         if (tmp_var == 0) {
             return;
         }
@@ -981,9 +976,8 @@ static void decrypt_premaster_secret(u8 *d, u8 *s, CPSPrivateKey *k)
 
 static void create_ms_sub(u8 *d, char *salt, CPSSslConnection *con)
 {
-    u8 tmp[SHA1_HASH_SIZE];
-
     void *p = &con->sha1_hash_tmp;
+    u8 tmp[SHA1_HASH_SIZE];
     CPSi_sha1_init(p);
     CPSi_sha1_calc(p, salt, strlen(salt));
     CPSi_sha1_calc(p, con->master_secret, MASTER_SECRET_LEN);
@@ -1009,12 +1003,14 @@ static void create_master_secret(CPSSslConnection *con)
 
 static void create_key_block(CPSSslConnection *con)
 {
+    int i, j;
+    u8 c;
     u8 tmp[MATH_MAX(MD5_HASH_SIZE, SHA1_HASH_SIZE)];
+    void *p;
     int size1;
     int size2;
     int size3;
     int len;
-    int i;
 
     switch (con->method) {
     case SSL_RSA_WITH_RC4_128_MD5:
@@ -1031,9 +1027,7 @@ static void create_key_block(CPSSslConnection *con)
 
     len = (size1 + size2 + size3) * 2;
     for (i = 0; i * MD5_HASH_SIZE < len; i++) {
-        void *p = &con->sha1_hash_tmp;
-        u8 c;
-        int j;
+        p = &con->sha1_hash_tmp;
         CPSi_sha1_init(p);
         c = i + 'A';
         for (j = 0; j < i + 1; j++) {
@@ -1148,8 +1142,8 @@ static void rcv_finished(CPSSslConnection *con, u8 *s)
 static void add1_be8(u8 *d)
 {
     int i;
+    u8 tmp;
     for (i = 8; i != 0; i--) {
-        u8 tmp;
         d--;
         tmp = *d + 1;
         *d = tmp;
@@ -1167,12 +1161,11 @@ static int decrypt(CPSSslConnection *con, u8 *s, int len)
 
 static int make_plaintext(CPSSslConnection *con, u8 *s)
 {
+    int len = decrypt(con, s + SSL_HEADER_SIZE, SSL_GET_USHORT(&s[SSL_OFFSET_RECORD_LENGTH]));
     u8 tmp[MATH_MAX(MD5_HASH_SIZE, SHA1_HASH_SIZE)];
     u8 pad[48];
-
-    int len = decrypt(con, s + SSL_HEADER_SIZE, SSL_GET_USHORT(&s[SSL_OFFSET_RECORD_LENGTH]));
-    int hash_len;
     void *p;
+    int hash_len;
 
     switch (con->method) {
     case SSL_RSA_WITH_RC4_128_MD5:
@@ -1227,11 +1220,12 @@ static int make_plaintext(CPSSslConnection *con, u8 *s)
 
 static int make_ciphertext(CPSSslConnection *con, u8 *s)
 {
+    u8 *mac;
     u8 tmp[48];
-
     int len = SSL_GET_USHORT(&s[SSL_OFFSET_RECORD_LENGTH]);
-    u8 *mac = s + SSL_HEADER_SIZE + len;
     void *p;
+
+    mac = s + SSL_HEADER_SIZE + len;
 
     switch (con->method) {
     case SSL_RSA_WITH_RC4_128_MD5:
@@ -1282,9 +1276,10 @@ static int make_ciphertext(CPSSslConnection *con, u8 *s)
 
 static int tcp_read_raw_nbytes(u8 *d, int len, CPSSoc *soc)
 {
+    u8 *s;
+    u32 thislen;
     do {
-        u32 thislen;
-        u8 *s = CPSi_TcpReadRaw(&thislen, soc);
+        s = CPSi_TcpReadRaw(&thislen, soc);
         if (thislen == 0) {
             return -1;
         }
@@ -1314,6 +1309,7 @@ static void parse_record_in_buf(CPSSslConnection *con, u8 *buf)
     u8 *s;
     u8 type;
     u32 len;
+    s32 msglen;
 
     if (con->state == SSL_STATE_ERROR) {
         CPSiFree(buf);
@@ -1350,7 +1346,6 @@ static void parse_record_in_buf(CPSSslConnection *con, u8 *buf)
         break;
     case SSL_HANDSHAKE:
         do {
-            s32 msglen;
             type = s[0];
             msglen = (s[1] << 16) + (s[2] << 8) + s[3];
             s += 4;
@@ -1406,10 +1401,10 @@ static void parse_record_in_buf(CPSSslConnection *con, u8 *buf)
 
 static int parse_record(CPSSoc *soc)
 {
+    CPSSslConnection *con = soc->con;
     u8 *s;
     u32 len;
-
-    CPSSslConnection *con = soc->con;
+    u8 *buf;
 
     do {
         s = CPSi_TcpReadRaw(&len, soc);
@@ -1421,7 +1416,6 @@ static int parse_record(CPSSoc *soc)
 
     if (s[SSL_OFFSET_CONTENT_TYPE] == SSL_V2_RECORD) {
         if (con->server && con->state == SSL_STATE_INIT) {
-            u8 *buf;
             len = s[SSL_V2_OFFSET_LENGTH];
             CPSi_SocConsumeRaw(2, soc);
 
@@ -1443,7 +1437,6 @@ static int parse_record(CPSSoc *soc)
             con->state = SSL_STATE_ERROR;
         }
     } else {
-        u8 *buf;
         len = SSL_GET_USHORT(&s[SSL_OFFSET_RECORD_LENGTH]) + SSL_HEADER_SIZE;
         if (len > SSL_MAX_RECORD_SIZE + SSL_MAX_PADDING + SSL_HEADER_SIZE) {
             con->state = SSL_STATE_ERROR;
@@ -1470,12 +1463,14 @@ static int parse_record(CPSSoc *soc)
 
 static void set_random(u8 *d, int len)
 {
+    OSIntrMode enabled;
     CPSSha1Ctx ctx;
     u8 x[SHA1_HASH_SIZE];
-    int j;
-    u32 tmp;
     int i;
+    int j;
     int r;
+    unsigned int carry;
+    u32 tmp;
 
     if (!pool_initialized) {
         tmp = MATH_Rand32(&CPSiRand32ctx, 0);
@@ -1484,8 +1479,6 @@ static void set_random(u8 *d, int len)
 
     for (i = 0, r = SHA1_HASH_SIZE; i < len; r++) {
         if (r == SHA1_HASH_SIZE) {
-            OSIntrMode enabled;
-            u32 carry;
             CPSi_sha1_init(&ctx);
             enabled = OS_DisableInterrupts();
             CPSi_sha1_calc(&ctx, pool, SHA1_HASH_SIZE);
@@ -1508,8 +1501,8 @@ static void set_random(u8 *d, int len)
 
 void CPS_SslAddRandomSeed(void *random_seed, u32 len)
 {
-    CPSSha1Ctx ctx;
     OSIntrMode enabled;
+    CPSSha1Ctx ctx;
     CPSi_sha1_init(&ctx);
 
     enabled = OS_DisableInterrupts();
@@ -1526,12 +1519,11 @@ static BOOL send_server_hello(CPSSoc *soc)
     CPSSslConnection *con = soc->con;
     u8 *buf;
     u8 *d;
-    int certificate_len;
-    static u32 cnt = 0;
-
-    CPSCertificate *c = con->my_certificate;
-    u32 sec;
     int len;
+    static u32 cnt = 0;
+    int certificate_len;
+    u32 sec;
+    CPSCertificate *c = con->my_certificate;
     if (c != NULL) {
         certificate_len = c->certificate_len;
     } else {
@@ -1656,12 +1648,10 @@ static void send_change_cipher_spec_and_finished(CPSSoc *soc)
 
 static void send_client_hello(CPSSoc *soc)
 {
-    int i;
-
     CPSSslConnection *con = soc->con;
-    u8 *buf = CPSiAlloc(152);
-    u8 *d;
     u32 sec;
+    u8 *buf = CPSiAlloc(152), *d;
+    int i;
     if (buf == NULL) {
         con->state = SSL_STATE_ERROR;
         return;
@@ -1721,17 +1711,13 @@ static void send_client_key_exchange(CPSSoc *soc)
 {
     CPSSslConnection *con = soc->con;
     u16 *tmp_var;
-    u16 *c;
-    u16 *a;
-    u16 *b;
-    u16 *n;
+    u16 *c, *a, *b, *n;
     int digits;
     u8 *tmp;
+    int i;
+    u8 *buf, *d;
     int modlen;
     u32 old_priority;
-    u8 *buf;
-    u8 *d;
-    int i;
 
     if (con->seen_validity) {
         CPSi_TcpWrite2Raw(alert_nocert, sizeof(alert_nocert), NULL, 0, soc);
@@ -1847,9 +1833,9 @@ static BOOL ssl_listen_try(CPSSoc *soc)
 void CPSi_SslListen(CPSSoc *soc)
 {
     CPSSslConnection *con = soc->con;
+    BOOL result;
 
     while (TRUE) {
-        BOOL result;
         CPSi_TcpListenRaw(soc);
         con->state = SSL_STATE_INIT;
         con->rcv_mac = NULL;
@@ -1869,7 +1855,7 @@ void CPSi_SslListen(CPSSoc *soc)
     }
 }
 
-static u32 ssl_connect_try(CPSSoc *soc)
+static int ssl_connect_try(CPSSoc *soc)
 {
     CPSSslConnection *con = soc->con;
     int state;
@@ -1972,11 +1958,10 @@ void CPSi_SslConsume(u32 len, CPSSoc *soc)
 
 static void try_fill_record(CPSSoc *soc)
 {
-    BOOL got_all;
-    u32 len;
-    u8 *s;
-
     CPSSslConnection *con = soc->con;
+    u8 *s;
+    u32 len;
+    BOOL got_all;
 
     if (con->inbuf == NULL) {
         if (soc->rcvbufp < SSL_HEADER_SIZE) {
@@ -2051,12 +2036,11 @@ u32 CPSi_SslWrite2(u8 *buf, u32 len, u8 *buf2, u32 len2, CPSSoc *soc)
     u8 *tmp;
     s32 total_len = len + len2;
     s32 this_len;
-    s32 part1_len;
-    s32 part2_len;
+    s32 part1_len, part2_len;
     s32 total_sent_len = 0;
+    s32 this_sent_len;
 
     do {
-        s32 this_sent_len;
         if (total_len > ssl_blklen) {
             this_len = ssl_blklen;
         } else {
@@ -2146,11 +2130,13 @@ void CPS_SetSsl(BOOL mode)
 
 void CPSi_SslPeriodical(u32 now)
 {
-    OSIntrMode enabled = OS_DisableInterrupts();
     int i;
+    CPSSslSession *p;
+    CPSSoc *soc;
     OSThread *t;
+    OSIntrMode enabled = OS_DisableInterrupts();
     for (i = 0; i < MAX_SESSION; i++) {
-        CPSSslSession *p = &session[i];
+        p = &session[i];
         if (p->valid && (int)(now - p->when) > CPS_MilliSecondsToLTicks(120000)) {
             p->valid = FALSE;
         }
@@ -2159,7 +2145,7 @@ void CPSi_SslPeriodical(u32 now)
 
     t = OS_GetThreadList();
     while (t != NULL) {
-        CPSSoc *soc = OSi_GetSpecificData(t, OSi_SPECIFIC_CPS);
+        soc = OSi_GetSpecificData(t, OSi_SPECIFIC_CPS);
         if (soc != NULL && soc->thread != NULL
             && soc->ssl && soc->state == CPS_STT_ESTABLISHED && ((CPSSslConnection *)soc->con)->state < SSL_STATE_ESTABLISHED
             && (int)(now - soc->when) > CPS_MilliSecondsToLTicks(30000) && soc->block_type == CPS_BLOCK_TCPREAD) {

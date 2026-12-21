@@ -1,8 +1,7 @@
+#include <nitro.h>
 #include <nitroWiFi.h>
 
 #define MD5_HASH_SIZE 16
-
-#include <nitro.h>
 
 static u8 padding[64] = { 0x80 };
 
@@ -36,12 +35,12 @@ static u32 ktab[64] = {
     0xF7537E82, 0xBD3AF235, 0x2AD7D2BB, 0xEB86D391
 };
 
-static void char_from_long(u8 *d, u32 *s, u32 len)
+static void char_from_long(u8 *d, u32 *s, unsigned int len)
 {
     MI_CpuCopy8(s, d, len);
 }
 
-static void long_from_char(u32 *d, u8 *s, u32 len)
+static void long_from_char(u32 *d, u8 *s, unsigned int len)
 {
     MI_CpuCopy8(s, d, len);
 }
@@ -60,12 +59,8 @@ static void long_from_char(u32 *d, u8 *s, u32 len)
 static void CPSi_md5_block(CPSMd5Ctx *ctx, u8 *m)
 {
     u32 x[16];
-    u32 a = ctx->state[0];
-    u32 b = ctx->state[1];
-    u32 c = ctx->state[2];
-    u32 d = ctx->state[3];
-    int i;
-    int j;
+    u32 a = ctx->state[0], b = ctx->state[1], c = ctx->state[2], d = ctx->state[3];
+    int i, j;
     long_from_char(x, m, 64);
     i = 0;
 
@@ -130,11 +125,8 @@ void CPSi_md5_init(CPSMd5Ctx *ctx)
 
 void CPSi_md5_calc(CPSMd5Ctx *ctx, void *data0, int datalen)
 {
-    u32 i;
-
+    unsigned int i, index = (ctx->count[0] >> 3) & 63, room;
     u8 *data = data0;
-    u32 index = (ctx->count[0] >> 3) & 63;
-    u32 room;
 
     ctx->count[0] += datalen << 3;
     if (ctx->count[0] < datalen << 3) {

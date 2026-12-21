@@ -1,13 +1,12 @@
-#include <nitroWiFi.h>
-
 #include <nitro.h>
+#include <nitroWiFi.h>
 
 void CPSi_rc4_init(CPSRc4Ctx *ctx, u8 *key, int len)
 {
-    u8 *m;
     int i;
-    u8 j;
-    u8 k;
+    u8 *m;
+    u8 j, k;
+    u8 m_i;
     ctx->x = 0;
     ctx->y = 0;
     m = ctx->m;
@@ -17,7 +16,7 @@ void CPSi_rc4_init(CPSRc4Ctx *ctx, u8 *key, int len)
 
     j = k = 0;
     for (i = 0; i < 256; i++) {
-        u8 m_i = m[i];
+        m_i = m[i];
         j += m_i + key[k];
         m[i] = m[j];
         m[j] = m_i;
@@ -30,13 +29,11 @@ void CPSi_rc4_init(CPSRc4Ctx *ctx, u8 *key, int len)
 void CPSi_rc4_crypt(CPSRc4Ctx *ctx, u8 *data, int len)
 {
     int i;
-
-    u8 x = ctx->x;
-    u8 y = ctx->y;
+    u8 x = ctx->x, y = ctx->y;
     u8 *m = ctx->m;
+    u8 m_x, m_y;
     for (i = 0; i < len; i++) {
-        u8 m_x = m[++x];
-        u8 m_y;
+        m_x = m[++x];
         y += m_x;
         m_y = m[y];
         m[x] = m_y;

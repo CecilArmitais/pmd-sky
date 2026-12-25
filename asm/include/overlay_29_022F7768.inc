@@ -4,6 +4,7 @@
 .public CeilFixedPoint
 .public CheckBossFightVictory
 .public CheckTeamMemberIdx
+.public ClearMonsterStatusIconInfo
 .public CreateMonsterSummaryFromEntityOuter
 .public CreateTemporaryEntity
 .public DeleteWanTableEntryVeneer
@@ -47,9 +48,7 @@
 .public LEADER_PTR
 .public MemFree
 .public OpenMessageLog
-.public ov29_022DDB68
 .public ov29_022E1C0C
-.public ov29_022E68BC
 .public ov29_022E8104
 .public ov29_022E81F8
 .public ov29_022EA370
@@ -58,11 +57,11 @@
 .public ov29_022FFB90
 .public ov29_02338F24
 .public ov29_02339F88
-.public ov29_02349688
 .public ov29_0234B010
 .public ov29_0234B1A4
 .public ov29_0234EF24
 .public ov29_0237C9B0
+.public PlayStandardEscapeEffect__022E726C
 .public PopulateActiveMonsterPtrs
 .public RemoveHolderForItemInBag
 .public RemoveMonsterFromTile
@@ -71,6 +70,7 @@
 .public SetMessageLogPreprocessorArgsFlagVal
 .public SetMessageLogPreprocessorArgsString
 .public SetMissionTargetEnemyDefeated
+.public SetTargetEnemyDefeatedMessage
 .public ShouldMonsterRunAway
 .public StoryRestrictionsEnabled
 .public sub_0205349C

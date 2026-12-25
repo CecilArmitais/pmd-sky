@@ -5,6 +5,7 @@
 .public AdvanceFrame
 .public ApplyItemEffect
 .public BAG_ITEMS_PTR_MIRROR
+.public CanMonsterLearnMove
 .public CleanStickyItemsInBag
 .public ClearItem
 .public DIRECTIONS_XY
@@ -46,7 +47,7 @@
 .public LogMessageByIdWithPopupCheckUserTarget
 .public MONEY_QUANTITY_TABLE
 .public MonsterHasEmbargoStatus
-.public ov10_022C4CD8
+.public NATURE_GIFTER_RESTRICTED_ITEMS
 .public ov29_022EBB8C
 .public ov29_022EBB98
 .public ov29_022FB920
@@ -65,7 +66,6 @@
 .public SpawnDroppedItem
 .public sub_0200CF6C
 .public sub_0200D894
-.public sub_02053D1C
 .public sub_02057CE8
 .public SubstitutePlaceholderStringTags
 .public TestItemAiFlag

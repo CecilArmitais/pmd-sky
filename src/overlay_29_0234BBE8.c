@@ -1,8 +1,11 @@
+#include "audio.h"
 #include "overlay_29_0234BBE8.h"
 #include "game_mode.h"
 #include "overlay_29_022DC61C.h"
 #include "overlay_29_0234CA68.h"
 #include "util.h"
+#include "dg.h"
+#include "overlay_29_022DEAB0.h"
 
 struct unk_ov29_023537DC {
     s32 v0;
@@ -31,8 +34,6 @@ void sub_02051DD0(s32, s32);
 void sub_02051E60(s32, s32);
 void ov29_0234BEE0(s32);
 void ov29_0234BF04(s32);
-s32 GetDungeonPtrMaster();
-void RunDungeon(void *, s32);
 s32 sub_0205BAB0(void *);
 void ov29_022DE418();
 void sub_020091B0(s32, s32);
@@ -40,13 +41,11 @@ void sub_02009194(s32, s32);
 void StartFadeDungeonWrapper(s32, s32, s32);
 void WaitUntilFadeIsFinished(s32);
 void SetAdventureLogDungeonFloor(void *);
-void StopBgmCommand();
 void ov30_023829CC(s32, s32, s32);
 void ov29_022DDE00(s32);
 void ov30_02382C30();
 void ov29_0234CACC();
 void ov29_022DC65C();
-void sub_02017B70();
 
 void ov29_0234BBE8(void)
 {
@@ -54,6 +53,7 @@ void ov29_0234BBE8(void)
     s32 uVar4;
     s32 uVar5;
     s32 iVar6;
+    struct dungeon *dungeon;
     bool8 bVar1 = FALSE;
     struct unk_ov29_023537DC *iVar7 = ov29_023537D8.v4;
     ov29_022DC61C(); // mem init?
@@ -106,8 +106,8 @@ void ov29_0234BBE8(void)
                 ov29_0234BEE0(1);
                 ov29_0234BF04(0);
                 ov29_0234BF04(1);
-                uVar3 = GetDungeonPtrMaster();
-                RunDungeon(&(ov29_023537D8.v4[1]), uVar3);
+                dungeon = GetDungeonPtrMaster();
+                RunDungeon((struct dungeon_init *)&ov29_023537D8.v4[1], dungeon);
                 bVar1 = TRUE;
                 break;
             case 2:
@@ -137,7 +137,7 @@ void ov29_0234BBE8(void)
     StartFadeDungeonWrapper(1,0x4000,0);
     WaitUntilFadeIsFinished(0);
     SetAdventureLogDungeonFloor(&(iVar7[12].v4));
-    sub_02017B70();
+    StopBgmCommandVeneer();
     if (iVar7[12].v0 != -2 && IsGameModeRescue())
     {
         uVar3 = 1;

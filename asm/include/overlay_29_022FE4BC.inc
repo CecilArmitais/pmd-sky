@@ -25,7 +25,6 @@
 .public MoveMonsterToPos
 .public ov10_022C4F3C
 .public ov10_022C4F3D
-.public ov29_022E3A58
 .public ov29_022E81F8
 .public ov29_022EB944
 .public ov29_022EC85C
@@ -50,7 +49,6 @@
 .public ov29_0230F14C
 .public ov29_0230F158
 .public ov29_0231A9F8
-.public ov29_02337CCC
 .public ov29_02346888
 .public ov29_0237C9C0
 .public ov29_0237CA68
@@ -58,6 +56,7 @@
 .public PlayerUseMove
 .public PlayStairsSfx
 .public PositionIsOnHiddenStairs
+.public PrepareAbsoluteMoverSmash
 .public SetHiddenFloorField
 .public SetMessageLogGroupStartFlag
 .public SubstitutePlaceholderStringTags
@@ -67,6 +66,7 @@
 .public TryPointCameraToFarOffTeammate
 .public TrySpawnTrapperTrap
 .public TryTriggerTrap
+.public UpdateStatusIconFlagsAllMonsters
 .public UseRegularAttackOrStruggle
 .public UseSingleUseItemWrapper
 .public UseThrowableItem

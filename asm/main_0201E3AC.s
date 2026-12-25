@@ -3333,7 +3333,7 @@ _02020E4C:
 	ldrh r0, [r4, #0x60]
 	tst r0, #0x1000
 	beq _02020E74
-	bl sub_02017CEC
+	bl PlayTextRevealSound
 _02020E74:
 	ldrh r0, [r4, #0x60]
 	tst r0, #0x20
@@ -4020,7 +4020,7 @@ _02021764:
 	bl AtoiTag
 	mov r0, r0, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 	b _02021AA0
 _0202179C:
 	ldr r0, _02021ED4 ; =_020997E4
@@ -4151,7 +4151,7 @@ _0202194C:
 	bl AtoiTag
 	mov r0, r0, lsl #0x10
 	mov r0, r0, lsr #0x10
-	bl PlaySeByIdVolumeWrapper
+	bl PlaySeById
 	b _02021AA0
 _02021984:
 	ldr r0, _02021ED4 ; =_020997E4
@@ -8585,7 +8585,7 @@ _02024F2C:
 	bl sub_02023DC0
 	mov r0, r5
 	mov r1, r8
-	bl sub_02053D1C
+	bl CanMonsterLearnMove
 	cmp r0, #0
 	ldrne r3, [sp]
 	ldr r1, _02024FB0 ; =_02099E20

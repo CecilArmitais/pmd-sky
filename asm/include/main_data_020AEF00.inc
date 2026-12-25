@@ -107,6 +107,6 @@
 .public sub_020080C0
 .public sub_02008138
 .public sub_02008490
-.public sub_02018600
-.public sub_0201862C
-.public sub_02018804
+.public AudioPlaybackMonitorLoop
+.public AudioCommandDispatcherLoop
+.public AudioCommandWorkerLoop

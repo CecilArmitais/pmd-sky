@@ -649,7 +649,7 @@ _022E889C:
 	mov r1, #1
 	strb r1, [r0, #4]
 _022E88B0:
-	bl sub_02017A68
+	bl InitAudioCooldowns
 	bl ov11_022EB848
 	cmp r4, #0x11
 	moveq r0, #2
@@ -756,7 +756,7 @@ _022E8A24:
 _022E8A3C:
 	bl sub_0204E70C
 	mov r5, r0
-	bl sub_0204E760
+	bl GetDungeonIdx
 	mov r4, r0
 	mov r2, r4
 	mov r0, #0
@@ -866,7 +866,7 @@ _022E8BC4:
 	str r1, [r0, #0xc]
 	b _022E8CD4
 _022E8BEC:
-	bl sub_0204E760
+	bl GetDungeonIdx
 	mov r4, r0
 	mov r2, r4
 	mov r0, #0
@@ -1083,7 +1083,7 @@ _022E8EBC:
 	mov r0, r8
 	bl ov11_022E9644
 	mov r0, sl
-	bl sub_02017ACC
+	bl FadeOutAllAudio
 	b _022E8F94
 _022E8F1C:
 	ldrb r0, [r5, #2]
@@ -1221,9 +1221,9 @@ _022E90E4:
 	mov r1, #0x2b
 	mov r2, #0xf
 	bl SaveScriptVariableValue
-	bl sub_0204E6FC
+	bl GetDungeonObjective
 	mov r5, r0
-	bl sub_0204E760
+	bl GetDungeonIdx
 	mov r4, r0
 	mov r0, #0
 	mov r1, #0x27
@@ -1240,9 +1240,9 @@ _022E90E4:
 	mov r0, #4
 	b _022E91E0
 _022E914C:
-	bl sub_0204E6FC
+	bl GetDungeonObjective
 	mov r4, r0
-	bl sub_0204E760
+	bl GetDungeonIdx
 	mov r2, r0
 	ldr r0, _022E9248 ; =ov11_02320A94
 	mov r1, r4
@@ -1318,7 +1318,7 @@ _022E9254: .word ov11_02320AC8
 	arm_func_start ov11_022E9258
 ov11_022E9258: ; 0x022E9258
 	stmdb sp!, {r4, lr}
-	bl sub_020038D8
+	bl Sys_IsMailboxPending
 	cmp r0, #0
 	beq _022E9294
 	bl sub_02006E14
@@ -1330,7 +1330,7 @@ ov11_022E9258: ; 0x022E9258
 	bl HandleUnlocks
 	bl ov11_022DC81C
 	bl ov11_022EA024
-	bl sub_02003990
+	bl Task_AbortSync
 	b _022E92A8
 _022E9294:
 	bl ov11_022F2178
@@ -1356,17 +1356,17 @@ _022E92A8:
 _022E92E0:
 	bl sub_02008F84
 	bl sub_0201BE28
-	bl sub_02017A80
-	bl sub_02003A40
+	bl UpdateAudioCooldowns
+	bl Sys_WaitForVBlank
 	ldr r1, _022E9358 ; =ov11_02324CB0
 	mov r4, r0
 	ldrb r0, [r1]
 	cmp r0, #0
 	beq _022E930C
 	mov r0, #0
-	bl sub_02008ED0
+	bl GraphicsEngine_SetState
 _022E930C:
-	bl sub_02008F88
+	bl GraphicsEngine_ApplyState
 	bl G3X_Reset
 	bl sub_0201DE10
 	bl ov11_022F2244

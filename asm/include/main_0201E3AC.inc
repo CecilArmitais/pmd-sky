@@ -142,6 +142,7 @@
 .public _022A5970
 .public _s32_div_f
 .public _u32_div_f
+.public CanMonsterLearnMove
 .public CopyStringFromId
 .public Debug_FatalError
 .public Debug_GetDebugFlag
@@ -189,7 +190,9 @@
 .public NewRender3dTiling
 .public OS_GetOwnerInfoVeneer
 .public PlanCopyTextureToTextureVram
-.public PlaySeByIdVolumeWrapper
+.public PlayMeByIdVeneer
+.public PlaySeById
+.public PlayTextRevealSound
 .public Render3dProcessQueue
 .public RENDER_3D
 .public RENDER_3D_FUNCTIONS_64
@@ -205,13 +208,10 @@
 .public sub_020063A0
 .public sub_020063D4
 .public sub_0200B768
-.public sub_02017C50
-.public sub_02017CEC
 .public sub_020257FC
 .public sub_0204E530
 .public sub_0204F6F8
 .public sub_0204F77C
-.public sub_02053D1C
 .public sub_020564B0
 .public sub_02058C30
 .public sub_0206549C

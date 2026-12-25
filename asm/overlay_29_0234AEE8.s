@@ -11,7 +11,7 @@ ov29_0234AEE8: ; 0x0234AEE8
 	ldrb r0, [r0, #0x790]
 	cmp r0, #0
 	bne _0234AF24
-	bl ov29_022EAEFC
+	bl IsDungeonMusicOverrideEventInactive
 	cmp r0, #0
 	beq _0234AF24
 	ldr r0, _0234AF30 ; =DUNGEON_PTR
@@ -26,7 +26,7 @@ ov29_0234AEE8: ; 0x0234AEE8
 	bl ChangeDungeonMusic
 _0234AF24:
 	mov r0, #0
-	bl SetUnkMusicFlag
+	bl SetDungeonMusicOverrideEvent
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234AF30: .word DUNGEON_PTR
@@ -41,11 +41,11 @@ ov29_0234AF34: ; 0x0234AF34
 	mov r5, r1
 	mov r4, r3
 	strb ip, [r2, #0x48]
-	bl ov29_022E68F0
+	bl PlayStandardEscapeEffect__022E72A0
 	cmp r5, #0
 	beq _0234AF64
 	mov r0, r5
-	bl ov29_022E68F0
+	bl PlayStandardEscapeEffect__022E72A0
 _0234AF64:
 	ldr r1, _0234AFA0 ; =0x0000025B
 	mov r0, r6

@@ -22,7 +22,7 @@
 #include "main_0204FDFC.h"
 #include "main_02058E68.h"
 #include "overlay_29_022E68BC.h"
-#include "overlay_29_022EAC7C.h"
+#include "dungeon_audio.h"
 #include "overlay_29_0234B024.h"
 #include "overlay_29_0234BA54.h"
 #include "position_util.h"
@@ -350,7 +350,7 @@ bool8 TryRecruit(struct entity *user, struct entity *recruit, void *recruit_info
         StrncpySimpleNoPad((unsigned char *)keyboard_buf,
                            (const unsigned char *)member.name, 10);
 #endif
-        ov29_022EACAC();
+        PlayPartySound();
         if (ov29_0234D7C0(0xC7B + TRY_RECRUIT_MESSAGE_OFFSET,
                           GetMessageLogPreprocessorArgs(), 0, 0, 1) == 1) {
             ov29_0234D838();
@@ -384,7 +384,7 @@ bool8 TryRecruit(struct entity *user, struct entity *recruit, void *recruit_info
                 } while (response == -1);
                 if (response != 2 && ent != NULL) {
                     ov29_0230E658(0xC81 + TRY_RECRUIT_MESSAGE_OFFSET);
-                    ov29_022E68BC(ent);
+                    PlayStandardEscapeEffect__022E726C(ent);
                     HandleFaint(ent, DAMAGE_SOURCE_TRANSFORM_FRIEND, user);
                     if (ent == recruit) {
                         ret = TRUE;

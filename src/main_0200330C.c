@@ -5,13 +5,6 @@
 #include <debug.h>
 #include <nitro.h>
 
-struct unk_020AEFDC {
-    OSMutex field_0x0;
-    struct unk_020027E8 *field_0x18;
-    s32 field_0x1c;
-    s32 field_0x20;
-};
-
 struct unk_020AF000 {
     OSMessage *field_0x0;
     OSMessage field_0x4;
@@ -32,14 +25,14 @@ struct unk_02006C1C {
 };
 
 extern OSVAlarm _0229B220;
-extern struct unk_020AEFB4 _020AEFB4;
-extern struct unk_020AEFB4 _020AEFC8;
-extern struct unk_020AEFDC _020AEFDC;
+extern struct thread_descriptor _020AEFB4;
+extern struct thread_descriptor _020AEFC8;
+extern struct priority_mutex _020AEFDC;
 extern struct unk_020AF000 _020AF000;
 extern struct unk_020AF000 _020AF028;
 extern struct unk_020AF000 _020AF050;
-extern struct unk_020027E8 _020AF078;
-extern struct unk_020027E8 _020AF154;
+extern struct game_thread _020AF078;
+extern struct game_thread _020AF154;
 extern u8 _0229B248[0x4000];
 extern u8 _0229F248[0x4000];
 extern u8 _020924D8[];
@@ -50,28 +43,28 @@ void KeyWaitInit(void);
 void HaltProcessDisp(s32 a);
 void MainLoop(void);
 
-struct unk_020027E8 *sub_02002580(void);
+struct game_thread *sub_02002580(void);
 void sub_02002628(void *a, u32 b);
 void sub_0200265C(void *a);
 void sub_02002670(void);
 void sub_020026B8(void);
-void sub_02002778(struct unk_020027E8 *task,
-                  const struct unk_020AEFB4 *desc, void *arg);
+void sub_02002778(struct game_thread *task,
+                  const struct thread_descriptor *desc, void *arg);
 void sub_02002950(struct unk_020AF000 *a);
 void sub_020029A0(struct unk_020AF000 *a);
 void sub_020029B8(struct unk_020AF000 *a);
 void sub_02002A44(struct unk_020AF000 *a);
-void sub_02002C40(struct unk_020AEFDC *a);
+void sub_02002C40(struct priority_mutex *a);
 void sub_020025F8(u32 a);
-void sub_02003A40(void);
+void Sys_WaitForVBlank(void);
 bool8 sub_02003B5C(void);
 void sub_02005EAC(void);
 void sub_02006098(void);
 void sub_02006D4C(void);
 void sub_02006DEC(void);
 void sub_020082E0(void);
-void sub_02017D20(void);
-void sub_0201849C(void);
+void InitMusicCommandState(void);
+void UnloadDynamicSeVeneer(void);
 
 void ZInit8(struct iovec* ptr)
 {
@@ -157,9 +150,9 @@ void TaskProcBoot(void)
     sub_02002950(&_020AF050);
     sub_02002C40(&_020AEFDC);
     sub_02006D4C();
-    sub_02017D20();
+    InitMusicCommandState();
 
-    _020AEF7C.field_0x38.field_0x4 = _0229B248;
+    _020AEF7C.field_0x38.stack_bottom = _0229B248;
     sub_02002778(&_020AF078, &_020AEFB4, NULL);
     sub_020027E8(&_020AF078);
 
@@ -172,7 +165,7 @@ void TaskProcBoot(void)
     GX_VBlankIntr(TRUE);
 
     _020AEF7C.field_0x24 = &_020AF154;
-    _020AEF7C.field_0x4c.field_0x4 = _0229F248;
+    _020AEF7C.field_0x4c.stack_bottom = _0229F248;
     sub_02002778(&_020AF154, &_020AEFC8, NULL);
     sub_020027E8(&_020AF154);
 
@@ -229,7 +222,7 @@ void TaskProcBoot(void)
             _020AEF7C.field_0x6 = fn();
         } else {
             sub_020026B8();
-            sub_02003A40();
+            Sys_WaitForVBlank();
             sub_02002670();
             _020AEF7C.field_0x18 = NULL;
             _020AEF7C.field_0x6 = 1;
@@ -296,7 +289,7 @@ void sub_02003620(void *arg)
         }
 
         sub_020029B8(&_020AF050);
-        sub_0201849C();
+        UnloadDynamicSeVeneer();
     }
 }
 
@@ -305,7 +298,7 @@ void sub_02003704(void)
     *(vu32 *)((u32)OS_IRQTable + 0x3ff8) |= 1;
     _020AEF7C.field_0x20 += 1;
     if (_020AEF7C.field_0x9 != 0) {
-        OS_WakeupThreadDirect(_020AEF7C.field_0x34->field_0x0);
+        OS_WakeupThreadDirect(_020AEF7C.field_0x34->thread);
     }
     sub_020082E0();
 }
@@ -313,7 +306,7 @@ void sub_02003704(void)
 void sub_02003754(void *arg)
 {
     _020AEF7C.field_0x1c += 1;
-    OS_WakeupThreadDirect(_020AF078.field_0x0);
+    OS_WakeupThreadDirect(_020AF078.thread);
 }
 
 void sub_02003780(void *arg)

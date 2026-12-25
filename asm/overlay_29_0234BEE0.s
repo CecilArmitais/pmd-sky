@@ -36,7 +36,7 @@ RunDungeonMode: ; 0x0234BF28
 	stmdb sp!, {r4, r5, r6, lr}
 	mov r5, r0
 	mov r4, r1
-	bl sub_02017BEC
+	bl StopBgm2CommandVeneer
 	bl sub_02028E2C
 	mov r0, #0
 	mov r1, r0
@@ -91,7 +91,7 @@ _0234BFE8:
 	bl ov29_0234C9FC
 	ldr r0, _0234C1CC ; =ov29_0234BBDC
 	bl sub_02006EC4
-	bl sub_02017A68
+	bl InitAudioCooldowns
 	bl ov29_022E0CFC
 	bl ov29_0234C4F8
 	cmp r5, #0
@@ -184,8 +184,8 @@ _0234C154:
 	bl sub_0201D804
 	bl sub_0202715C
 	bl ov29_022DDCA0
-	bl sub_02017B70
-	bl sub_02017BEC
+	bl StopBgmCommandVeneer
+	bl StopBgm2CommandVeneer
 	mov r0, #0
 	sub r1, r0, #0x100
 	bl sub_02008F3C
@@ -222,10 +222,10 @@ ov29_0234C1D8: ; 0x0234C1D8
 	stmdb sp!, {r4, lr}
 	bl sub_0201BF64
 	bl sub_02028E40
-	bl sub_020038D8
+	bl Sys_IsMailboxPending
 	cmp r0, #0
 	beq _0234C1F4
-	bl sub_02003990
+	bl Task_AbortSync
 _0234C1F4:
 	bl GetAndStoreButtonInput
 	bl ov29_022DDE24
@@ -245,7 +245,7 @@ _0234C1F4:
 	add r0, r0, #0x1a000
 #endif
 	bl ov10_022BF764
-	bl ov29_022E6DD0
+	bl FreeMonsterMoveEffects
 	b _0234C238
 _0234C230:
 	mov r0, #0
@@ -269,25 +269,25 @@ _0234C258:
 	bl sub_0201DDFC
 _0234C274:
 	bl sub_02008F84
-	bl ov29_022EAFB0
-	bl sub_02017A80
+	bl UpdateDungeonMusic
+	bl UpdateAudioCooldowns
 	mov r0, #1
 	bl sub_02028A64
 	bl sub_0201BE28
 	bl GroupOamAttributesBothScreens
 	bl sub_0201BE84
 	bl sub_0204F9CC
-	bl sub_02003A40
+	bl Sys_WaitForVBlank
 	ldr r1, _0234C2F0 ; =ov29_023537D8
 	mov r4, r0
 	ldrb r0, [r1]
 	cmp r0, #0
 	beq _0234C2B8
 	mov r0, #0
-	bl sub_02008ED0
+	bl GraphicsEngine_SetState
 _0234C2B8:
 	bl G3X_Reset
-	bl sub_02008F88
+	bl GraphicsEngine_ApplyState
 	bl sub_0201DE10
 	bl ov10_022BF7D4
 	bl ov29_0233992C

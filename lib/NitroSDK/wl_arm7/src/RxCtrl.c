@@ -149,6 +149,11 @@ void RxDataFrameTask(void)
         pInd->header.code = WL_CMDCODE_MA_DATA_IND;
         pInd->header.length = WL_CalcHeaderLength(pFrm->FirmHeader.Length + sizeof(WlRxFrame) - 4);
 
+        /*		{
+                                void DumpMemory(u8*,u32,u32);
+                                DbgPrint("[Rx]\r\n");
+                                DumpMemory((u8*)pInd,0x100,'W');
+                        }*/
 
         DbgSetDDO(DDO_WL_PS, DDO_WL_PS_MADATA_IND);
         SendMessageToWmDirect(&pHeapMan->RxData, pInd);
@@ -332,7 +337,24 @@ u32 RxMpAckFrame(LPRXFRM pFrm)
 
     pInd->ack.txKeySts |= (wlMan->RxCtrl.TxKeyReg | ((*(vu16 *)MREG_KEYOUT_ADRS & 0x8000) >> 4) | ((*(vu16 *)MREG_KEYIN_ADRS & 0x8000) >> 3));
 
+    /*
+    {
+            u32	delt;
 
+            delt = pInd->ack.timeStamp - ackTimeStamp;
+            if( (delt > 0) && (delt < 20) )
+            {
+                    DbgSetDDO(DDO_WL_TSF, DDO_WL_TSF_OVRTSF);
+                    DbgPrint("[MPACK=%04x:%04x/%04x]%u\r\n", mpTimeStamp,ackTimeStamp,pInd->ack.timeStamp,delt);
+                    DbgClrDDO(DDO_WL_INT, DDO_WL_INT_TSF_ACKERR);
+            }
+    }
+*/
+    /*	{
+                    void DumpMemory(u8*,u32,u32);
+                    DumpMemory((u8*)pInd,0x80,'W');
+            }
+    */
     SendMessageToWmDirect(&wlMan->HeapMan.TmpBuf, pInd);
 
     DbgClrDDO(DDO_WL_TSF, DDO_WL_TSF_RXMPACK);

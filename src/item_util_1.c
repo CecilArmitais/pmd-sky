@@ -3,6 +3,7 @@
 #include "main_0202593C.h"
 #include "item.h"
 #include "item_util_1.h"
+#include <string.h>
 
 #ifdef EUROPE
 #define ITEM_NAME_OFFSET 0x1A78
@@ -25,8 +26,6 @@ extern char* ITEM_LANG_FILE_ARRAY[];
 extern void LoadFileFromRom(struct iovec* iov, const char* filepath, u32 flags);
 extern void HandleSir0Translation(void*, void*);
 extern s32 GetLanguage();
-extern u8* strcpy(u8*, u8*);
-extern s32 vsprintf(u8* str, const u8* format, va_list ap);
 
 static s16 GetExclusiveItemOffsetEnsureValid(s16 item_id);
 static s16 EnsureValidItem(s16 item_id);

@@ -33,7 +33,7 @@ ExecuteCopyToFlatVramCommand: ; 0x0201AB0C
 	mov r0, r1
 	ldr r1, [ip, #8]
 	ldr r2, [ip]
-	bl MTi_CpuCopy32
+	bl MIi_CpuCopy32
 	ldmia sp!, {r3, pc}
 _0201AB40:
 	cmp r0, #1
@@ -56,7 +56,7 @@ _0201AB7C:
 	ldr r1, [ip, #8]
 	ldr r2, [ip]
 	mov r0, #0
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	ldmia sp!, {r3, pc}
 	arm_func_end ExecuteCopyToFlatVramCommand
 

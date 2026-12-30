@@ -1,4 +1,5 @@
 #pragma once
+.public _027E0068
 .public _s32_div_f
 .public AddSimpleObjToOam
 .public BOTTOM_SCREEN_STATUS_ICON_OAM_OBJ

@@ -57,8 +57,8 @@ typedef struct SNDCommand {
 void SND_CommandInit(void);
 
 #ifdef SDK_ARM9
-    struct SNDCommand * Snd_AllocCommand(u32 flags);
-    void Snd_PushCommand(struct SNDCommand * command);
+    struct SNDCommand * SND_AllocCommand(u32 flags);
+    void SND_PushCommand(struct SNDCommand * command);
 
     const SNDCommand * SND_RecvCommandReply(u32 flags);
 

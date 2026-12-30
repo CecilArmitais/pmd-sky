@@ -33,6 +33,7 @@
 #include "main_0200330C.h"
 #include "main_020307A4.h"
 #include "main_0202A66C.h"
+#include <string.h>
 
 struct unk_0202A690 { char *field_0x0; s32 field_0x4; };
 struct unk_0230A044 { s32 field_0x0; s16 field_0x4; };
@@ -134,7 +135,6 @@ extern void ov11_02310BDC(void);
 #endif
 
 extern bool8 sub_020564B0(int idx);
-extern s32 vsprintf(u8 *str, const u8 *format, va_list ap);
 extern s8 CreateDialogueBox(s8);
 extern void CloseDialogueBox(s8);
 extern void sub_0203FA64(s16 idx);
@@ -196,13 +196,11 @@ extern void CloseScrollBox(s8);                                          extern 
 extern void GetPressedButtons(u32, u16 *);
 extern void InitPreprocessorArgs(struct preprocessor_args *);
 extern s32 IsScrollBoxActive(s8);                                        extern void ov11_022DC504(void);
-extern u8 *strcpy(u8 *dest, const u8 *src);
 
 extern s8 CreateInventoryMenuOuter(s32, s32, s32, void *, void *, void *, u8);
 extern bool8 IsBagNotEmpty(void);
 extern u8 PopInventoryMenuField0x1A3(s32 window_id);
 extern void SortItemsInBag(void);
-extern void *memcpy(void *, const void *, u32);
 extern s32 ov11_02307300(s32, s32, s32);
 extern void sub_0203FD14(u16 move_id);
 extern struct move *sub_0203FD2C(void);

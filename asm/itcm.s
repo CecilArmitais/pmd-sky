@@ -178,7 +178,7 @@ Render3dRectangle: ; 0x01FF8224
 	beq _01FF8460
 	ldrh r0, [r4, #0x18]
 	mov r2, #0
-	ldr r3, _01FF8468 ; =TRIG_TABLE
+	ldr r3, _01FF8468 ; =FX_SinCosTable_
 	mov r0, r0, asr #4
 	mov r0, r0, lsl #1
 	add r5, r0, #1
@@ -317,7 +317,7 @@ _01FF8460:
 	add sp, sp, #0x40
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
-_01FF8468: .word TRIG_TABLE
+_01FF8468: .word FX_SinCosTable_
 _01FF846C: .word RENDER_3D
 _01FF8470: .word 0x04000444
 _01FF8474: .word 0x0400046C
@@ -704,7 +704,7 @@ Render3dTextureInternal: ; 0x01FF8A10
 	sub sp, sp, #0x30
 	mov r8, r0
 	ldrh r0, [r8, #0x24]
-	ldr r5, _01FF8C1C ; =TRIG_TABLE
+	ldr r5, _01FF8C1C ; =FX_SinCosTable_
 	ldrsh r4, [r8, #0xc]
 	mov r0, r0, asr #4
 	mov r0, r0, lsl #1
@@ -832,7 +832,7 @@ Render3dTextureInternal: ; 0x01FF8A10
 	add sp, sp, #0x30
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
-_01FF8C1C: .word TRIG_TABLE
+_01FF8C1C: .word FX_SinCosTable_
 _01FF8C20: .word 0x04000444
 _01FF8C24: .word 0x0400046C
 	arm_func_end Render3dTextureInternal
@@ -1785,153 +1785,3 @@ _01FF95D8:
 _01FF95E4: .word 0x00000483
 	arm_func_end GetKeyM2NBaseForm
 
-	arm_func_start HardwareInterrupt
-HardwareInterrupt: ; 0x01FF95E8
-	stmdb sp!, {lr}
-	mov ip, #0x4000000
-	add ip, ip, #0x210
-	ldr r1, [ip, #-8]
-	cmp r1, #0
-	beq _01FF9604
-	b _01FF9608
-_01FF9604:
-	ldmia sp!, {pc}
-_01FF9608:
-	ldmia ip, {r1, r2}
-	ands r1, r1, r2
-	beq _01FF9618
-	b _01FF961C
-_01FF9618:
-	ldmia sp!, {pc}
-_01FF961C:
-	mov r3, #0x80000000
-_01FF9620:
-	clz r0, r1
-	bics r1, r1, r3, lsr r0
-	bne _01FF9620
-	mov r1, r3, lsr r0
-	str r1, [ip, #4]
-	rsbs r0, r0, #0x1f
-	ldr r1, _01FF9648 ; =OS_IRQTable
-	ldr r0, [r1, r0, lsl #2]
-	ldr lr, _01FF964C ; =ReturnFromInterrupt
-	bx r0
-	.align 2, 0
-_01FF9648: .word OS_IRQTable
-_01FF964C: .word ReturnFromInterrupt
-	arm_func_end HardwareInterrupt
-
-	arm_func_start ReturnFromInterrupt
-ReturnFromInterrupt: ; 0x01FF9650
-	ldr ip, _01FF97BC ; =DTCM_BSS
-	mov r3, #0
-	ldr ip, [ip]
-	mov r2, #1
-	cmp ip, #0
-	beq _01FF96A0
-_01FF9668:
-	str r2, [ip, #0x64]
-	str r3, [ip, #0x78]
-	str r3, [ip, #0x7c]
-	ldr r0, [ip, #0x80]
-	str r3, [ip, #0x80]
-	mov ip, r0
-	cmp ip, #0
-	bne _01FF9668
-	ldr ip, _01FF97BC ; =DTCM_BSS
-	str r3, [ip]
-	str r3, [ip, #4]
-	ldr ip, _01FF97C0 ; =OSi_ThreadInfo
-	mov r1, #1
-	strh r1, [ip]
-_01FF96A0:
-	ldr ip, _01FF97C0 ; =OSi_ThreadInfo
-	ldrh r1, [ip]
-	cmp r1, #0
-	beq _01FF96B4
-	b _01FF96B8
-_01FF96B4:
-	ldr pc, [sp], #4
-_01FF96B8:
-	mov r1, #0
-	strh r1, [ip]
-	mov r3, #0xd2
-	msr cpsr_c, r3
-	add r2, ip, #8
-	ldr r1, [r2]
-_01FF96D0:
-	cmp r1, #0
-	bne _01FF96DC
-	b _01FF96E0
-_01FF96DC:
-	ldrh r0, [r1, #0x64]
-_01FF96E0:
-	bne _01FF96E8
-	b _01FF96EC
-_01FF96E8:
-	cmp r0, #1
-_01FF96EC:
-	bne _01FF96F4
-	b _01FF96F8
-_01FF96F4:
-	ldr r1, [r1, #0x68]
-_01FF96F8:
-	bne _01FF96D0
-	cmp r1, #0
-	bne _01FF9710
-_01FF9704:
-	mov r3, #0x92
-	msr cpsr_c, r3
-	ldr pc, [sp], #4
-_01FF9710:
-	ldr r0, [ip, #4]
-	cmp r1, r0
-	beq _01FF9704
-	ldr r3, [ip, #0xc]
-	cmp r3, #0
-	beq _01FF9738
-	stmdb sp!, {r0, r1, ip}
-	mov lr, pc
-	bx r3
-_01FF9734:
-	.byte 0x03, 0x10, 0xBD, 0xE8
-_01FF9738:
-	str r1, [ip, #4]
-	mrs r2, spsr
-	str r2, [r0, #0]!
-	stmdb sp!, {r0, r1}
-	add r0, r0, #0
-	add r0, r0, #0x48
-	ldr r1, _01FF97C4 ; =CP_SaveContext
-	blx r1
-	ldmia sp!, {r0, r1}
-	ldmib sp!, {r2, r3}
-	stmib r0!, {r2, r3}
-	ldmib sp!, {r2, r3, ip, lr}
-	stmib r0!, {r2, r3, r4, r5, r6, r7, r8, sb, sl, fp, ip, sp, lr} ^
-	stmib r0!, {lr}
-	mov r3, #0xd3
-	msr cpsr_c, r3
-	stmib r0!, {sp}
-	stmdb sp!, {r1}
-	add r0, r1, #0
-	add r0, r0, #0x48
-	ldr r1, _01FF97C8 ; =CPi_RestoreContext
-	blx r1
-	ldmia sp!, {r1}
-	ldr sp, [r1, #0x44]
-	mov r3, #0xd2
-	msr cpsr_c, r3
-	ldr r2, [r1, #0]!
-	msr spsr_fc, r2
-	ldr lr, [r1, #0x40]
-	ldmib r1, {r0, r1, r2, r3, r4, r5, r6, r7, r8, sb, sl, fp, ip, sp, lr} ^
-	mov r0, r0
-	stmda sp!, {r0, r1, r2, r3, ip, lr}
-	ldmia sp!, {pc}
-	.align 2, 0
-_01FF97BC: .word DTCM_BSS
-_01FF97C0: .word OSi_ThreadInfo
-_01FF97C4: .word CP_SaveContext
-_01FF97C8: .word CPi_RestoreContext
-	arm_func_end ReturnFromInterrupt

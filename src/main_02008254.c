@@ -1,14 +1,13 @@
 #include "main_02008254.h"
 #include <file_rom.h>
 #include "main_02003D2C.h"
-#include "main_0207F818.h"
 
-u32 FileGetSize(struct file_stream* file)
+u32 FileGetSize(FSFile* file)
 {
-    return file->end_address - file->start_address;
+    return file->prop.file.bottom - file->prop.file.top;
 }
 
-s32 FileRom_HandleRead(struct file_stream* file, void* buf, s32 size) {
+s32 FileRom_HandleRead(FSFile* file, void* buf, s32 size) {
     s32 total_bytes_read = 0;
     while (size>total_bytes_read) {
         s32 bytes_read = FS_ReadFile(file,buf,size-total_bytes_read);
@@ -22,7 +21,7 @@ s32 FileRom_HandleRead(struct file_stream* file, void* buf, s32 size) {
     return total_bytes_read;
 }
 
-u32 FileRom_HandleSeek(struct file_stream* file, s32 offset, s32 whence)
+u32 FileRom_HandleSeek(FSFile* file, s32 offset, FSSeekFileMode whence)
 {
     u32 res = FS_SeekFile(file,offset,whence);
     if (res != 0) {

@@ -32,38 +32,38 @@ extern "C" {
 #define SND_SIN_TABLE_SIZE               32
 #define SND_SIN_PERIOD                  (SND_SIN_TABLE_SIZE * 4)
 
-// extern const s16 SNDi_DecibelTable[SND_DECIBEL_TABLE_SIZE];
-// extern const s16 SNDi_DecibelSquareTable[SND_DECIBEL_SQUARE_TABLE_SIZE];
+extern const s16 SNDi_DecibelTable[SND_DECIBEL_TABLE_SIZE];
+extern const s16 SNDi_DecibelSquareTable[SND_DECIBEL_SQUARE_TABLE_SIZE];
 
-// #ifndef _MSC_VER
-//     static inline
-// #else
-//     __inline
-// #endif
-// s16 SND_CalcDecibel (int scale)
-// {
-// 	SDK_MINMAX_ASSERT(scale, 0, SND_CALC_DECIBEL_SCALE_MAX);
-// 	return SNDi_DecibelTable[scale];
-// }
-//
-// #ifndef _MSC_VER
-//     static inline
-// #else
-//     __inline
-// #endif
-// s16 SND_CalcDecibelSquare (int scale)
-// {
-// 	SDK_MINMAX_ASSERT(scale, 0, SND_CALC_DECIBEL_SCALE_MAX);
-// 	return SNDi_DecibelSquareTable[scale];
-// }
+#ifndef _MSC_VER
+    static inline
+#else
+    __inline
+#endif
+s16 SND_CalcDecibel (int scale)
+{
+	SDK_MINMAX_ASSERT(scale, 0, SND_CALC_DECIBEL_SCALE_MAX);
+	return SNDi_DecibelTable[scale];
+}
 
-//u16 SND_CalcTimer(int orgTimer, int pitch);
-u16 Snd_CalcChannelVolume(int dB);
+#ifndef _MSC_VER
+    static inline
+#else
+    __inline
+#endif
+s16 SND_CalcDecibelSquare (int scale)
+{
+	SDK_MINMAX_ASSERT(scale, 0, SND_CALC_DECIBEL_SCALE_MAX);
+	return SNDi_DecibelSquareTable[scale];
+}
 
-// #ifdef SDK_ARM7
-//     u16 SND_CalcRandom(void);
-//     s8 SND_SinIdx(int index);
-// #endif
+u16 SND_CalcTimer(int orgTimer, int pitch);
+u16 SND_CalcChannelVolume(int dB);
+
+#ifdef SDK_ARM7
+    u16 SND_CalcRandom(void);
+    s8 SND_SinIdx(int index);
+#endif
 
 #ifdef __cplusplus
 }

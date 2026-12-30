@@ -20,8 +20,8 @@
 .public MarkPaletteDataAsNeedingUpdate
 .public Memcpy32
 .public MemZero
-.public MTi_CpuClear32
-.public MTi_CpuCopy32
+.public MIi_CpuClear32
+.public MIi_CpuCopy32
 .public sub_0200A124
 .public sub_0200A180
 .public sub_0200A184

@@ -62,14 +62,14 @@ _022DB37C:
 	b _022DB3D0
 _022DB3A0:
 	add r0, sp, #0x18
-	bl MD5_Init
+	bl DGT_Hash1Reset
 	add r0, sp, #0x18
 	add r1, sp, #0
 	mov r2, #8
-	bl MD5_Update
+	bl DGT_Hash1SetSource
 	add r0, sp, #8
 	add r1, sp, #0x18
-	bl MD5_Digest
+	bl DGT_Hash1GetDigest_R
 	ldrb r0, [sp, #8]
 	mov r0, r0, asr #1
 	and r0, r0, #0x7f
@@ -148,7 +148,7 @@ Dwc_FriendKeyToString: ; 0x022DB498
 	mov r3, r1
 	ldr r2, _022DB4B4 ; =ov00_02318B8C
 	mov r1, #0xd
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022DB4B4: .word ov00_02318B8C
@@ -223,7 +223,7 @@ Dwci_Acc_LoginIdToUserName: ; 0x022DB528
 	mov r0, r5
 	mov r1, #0x15
 	add r3, sp, #0x29
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	add sp, sp, #0x40
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
@@ -1856,7 +1856,7 @@ Dwc_Auth_GetCalInfoFromWiFiInfo: ; 0x022DCAE0
 	ldr r2, _022DCD70 ; =ov00_02318CF8
 	mov r0, r4
 	str r5, [sp]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	b _022DCB3C
 _022DCB24:
 	ldr r3, [r6, #8]
@@ -1864,18 +1864,18 @@ _022DCB24:
 	ldr r2, _022DCD70 ; =ov00_02318CF8
 	mov r0, r4
 	str r5, [sp]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 _022DCB3C:
 	ldrh r3, [r6, #0x10]
 	ldr r2, _022DCD74 ; =ov00_02318D00
 	add r0, r4, #0xe
 	mov r1, #7
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldr r0, _022DCD78 ; =0x027FFE0C
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _022DCB64
-	bl WaitForever2
+	bl OS_Terminate
 _022DCB64:
 	ldr r0, _022DCD78 ; =0x027FFE0C
 	add r1, r4, #0x15
@@ -1885,7 +1885,7 @@ _022DCB64:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _022DCB88
-	bl WaitForever2
+	bl OS_Terminate
 _022DCB88:
 	ldr r0, _022DCD7C ; =0x027FFE10
 	add r1, r4, #0x1a
@@ -1909,7 +1909,7 @@ _022DCBB8:
 	add r8, r8, #2
 	blt _022DCBB8
 	add r0, sp, #0x38
-	bl GetDsFirmwareUserSettings
+	bl OS_GetOwnerInfo
 	ldrb r0, [sp, #0x38]
 	ldr r2, _022DCD80 ; =ov00_02318D08
 	mov r1, #3
@@ -1918,7 +1918,7 @@ _022DCBB8:
 	strhsb r0, [sp, #0x38]
 	ldrb r3, [sp, #0x38]
 	add r0, r4, #0x2c
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	add r0, sp, #0x3c
 	add r1, r4, #0x7e
 	mov r2, #0x14
@@ -1929,10 +1929,10 @@ _022DCBB8:
 	str r1, [sp]
 	ldrb r3, [sp, #0x3a]
 	mov r1, #5
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	add r0, sp, #0x28
 	add r1, sp, #0x1c
-	bl Rtc_GetDateTime
+	bl RTC_GetDateTime
 	cmp r0, #0
 	addne sp, sp, #0x8c
 	movne r0, #0
@@ -1951,8 +1951,8 @@ _022DCBB8:
 	ldr r3, [sp, #0x24]
 	str r3, [sp, #0x10]
 	ldr r3, [sp, #0x28]
-	bl OS_SnPrintf
-	bl EnableIrqFlag
+	bl OS_SNPrintf
+	bl OS_DisableInterrupts
 	mov r6, r0
 	bl Wcm_GetApMacAddress
 	mov r7, r0
@@ -1961,7 +1961,7 @@ _022DCBB8:
 	cmp r7, #0
 	bne _022DCCBC
 	mov r0, r6
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	add sp, sp, #0x8c
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, pc}
@@ -1990,7 +1990,7 @@ _022DCD04:
 	ldr r2, _022DCD8C ; =ov00_02318D38
 	add r0, r4, #0x6f
 	mov r1, #0xe
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	add r0, sp, #0x14
 	bl Wcm_GetApEssid
 	mov r5, r0
@@ -1999,7 +1999,7 @@ _022DCD04:
 	cmp r5, #0
 	bne _022DCD44
 	mov r0, r6
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	add sp, sp, #0x8c
 	mov r0, #0
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, pc}
@@ -2011,7 +2011,7 @@ _022DCD44:
 	add r0, r4, #0x72
 	bl Dwc_AC_GetApSpotInfo
 	mov r0, r6
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	add sp, sp, #0x8c
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, pc}
@@ -2039,7 +2039,7 @@ Dwc_Auth_SetCalInfoToHttp: ; 0x022DCD90
 	mov r1, #0x21
 	mov r3, #3
 	str ip, [sp]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	add r0, sp, #4
 	bl strlen
 	mov r3, r0
@@ -2204,7 +2204,7 @@ _022DD034:
 	mov r1, #0x21
 	mov r3, #3
 	str ip, [sp]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldr r1, _022DD0D4 ; =ov00_02318DDC
 	add r2, sp, #4
 	mov r0, r6
@@ -2344,7 +2344,7 @@ Dwc_Http_FinishHeader: ; 0x022DD1F8
 	ldr r2, _022DD288 ; =ov00_02318E74
 	add r0, sp, #0
 	mov r1, #7
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldr r1, _022DD28C ; =ov00_02318E78
 	add r2, sp, #0
 	mov r0, r4
@@ -2891,7 +2891,7 @@ Dwci_Http_WriteBasicHeader: ; 0x022DD944
 	ldr r0, [r5, #4]
 	ldr r1, [r5, #0xc]
 	ldr r3, [r3, #0x128]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldr r1, [r5, #4]
 	add r0, r1, r0
 	str r0, [r5, #4]
@@ -2952,7 +2952,7 @@ _022DDA7C:
 	mov r3, r7
 	mov r0, sb
 	add r1, r4, #1
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	strb r8, [sb, r0]
 	ldr r1, [r5, #4]
 	mov r0, #0
@@ -3013,7 +3013,7 @@ Dwc_Http_Add_PostBase64Item: ; 0x022DDAE0
 _022DDB90:
 	mov r2, r7
 	mov r3, sb
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldr r2, [r6, #4]
 	mov r1, fp
 	add r2, r2, r0
@@ -3064,7 +3064,7 @@ Dwc_Http_Add_Body: ; 0x022DDBEC
 _022DDC44:
 	ldr r2, _022DDC70 ; =ov00_02318F5C
 	mov r3, r6
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	cmp r0, r4
 	movne r0, #1
 	ldmneia sp!, {r3, r4, r5, r6, r7, pc}
@@ -4995,12 +4995,12 @@ Dwc_Auth_SetNasTimeDiff: ; 0x022DF6F4
 	bne _022DF8F4
 	add r0, sp, #0x2c
 	add r1, sp, #0x20
-	bl Rtc_GetDateTime
+	bl RTC_GetDateTime
 	cmp r0, #0
 	bne _022DF8F4
 	add r0, sp, #0x2c
 	add r1, sp, #0x20
-	bl Rtc_ConvertDateTimeToSecond
+	bl RTC_ConvertDateTimeToSecond
 	mov r4, r0
 	mov r5, r1
 	mvn r0, #0
@@ -5087,7 +5087,7 @@ _022DF810:
 	beq _022DF8F4
 	add r0, sp, #0x2c
 	add r1, sp, #0x20
-	bl Rtc_ConvertDateTimeToSecond
+	bl RTC_ConvertDateTimeToSecond
 	mvn r2, #0
 	cmp r1, r2
 	cmpeq r0, r2
@@ -5205,7 +5205,7 @@ Dwc_Svl_GetTokenAsync: ; 0x022DF9F4
 	bl OS_IsThreadTerminated
 	cmp r0, #0
 	bne _022DFA4C
-	bl WaitForever2
+	bl OS_Terminate
 _022DFA4C:
 	ldr r0, _022DFC3C ; =ov00_02318BC8
 	ldr r1, _022DFC38 ; =ov00_02326D68
@@ -6610,7 +6610,7 @@ _022E0C44:
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, r6, pc}
 _022E0C58:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r6, r0
 	bl Wcm_GetApMacAddress
 	mov r5, r0
@@ -6619,7 +6619,7 @@ _022E0C58:
 	cmp r5, #0
 	bne _022E0C8C
 	mov r0, r6
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	add sp, sp, #0xc
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, r6, pc}
@@ -6641,7 +6641,7 @@ _022E0C8C:
 	cmp r5, #0
 	bne _022E0CE0
 	mov r0, r6
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	add sp, sp, #0xc
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, r6, pc}
@@ -6652,7 +6652,7 @@ _022E0CE0:
 	bl MI_CpuCopy8
 _022E0CF0:
 	mov r0, r6
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	add r0, sp, #2
 	bl Dwc_AC_GetApSpotInfo
 	cmp r0, #0
@@ -6824,7 +6824,7 @@ _022E0EDC:
 	bl Dwci_SetError
 	b _022E0F44
 _022E0EEC:
-	bl WaitForever2
+	bl OS_Terminate
 	b _022E0F44
 _022E0EF4:
 	ldr r1, _022E0F6C ; =0xFFFF86D4
@@ -6843,7 +6843,7 @@ _022E0F14:
 	bl Dwci_SetError
 	b _022E0F44
 _022E0F28:
-	bl WaitForever2
+	bl OS_Terminate
 	b _022E0F44
 _022E0F30:
 	ldr r1, _022E0F78 ; =0xFFFF86DF
@@ -6851,7 +6851,7 @@ _022E0F30:
 	bl Dwci_SetError
 	b _022E0F44
 _022E0F40:
-	bl WaitForever2
+	bl OS_Terminate
 _022E0F44:
 	ldr r1, _022E0F64 ; =ov00_02326D84
 	mov r0, r6
@@ -6925,7 +6925,7 @@ _022E1024:
 	add r0, sp, #0x1a0
 	add r3, r5, #0x50
 	mov r1, #0x100
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldr r0, _022E1160 ; =ov00_02326D84
 	ldr r4, [r0]
 	add r0, r4, #0x91
@@ -7208,7 +7208,7 @@ Dwc_SetCommonKeyValueString: ; 0x022E13D0
 	ldr r2, _022E1404 ; =ov00_0231A184
 	mov r0, r4
 	mov r1, #0x1000
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	mov r0, r4
 	bl strlen
 	add sp, sp, #0xc
@@ -7882,7 +7882,7 @@ _022E1D44:
 	mov r0, #0
 	add r1, r1, #0x2e
 	mov r2, #0x34
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	mov r0, r4
 	bl Dwci_WStrLen
 	cmp r0, #0x19
@@ -7897,7 +7897,7 @@ _022E1D98:
 	ldr r1, [r1]
 	mov r2, r5, lsl #1
 	add r1, r1, #0x2e
-	bl MTi_CpuCopy16
+	bl MIi_CpuCopy16
 _022E1DB0:
 	ldr r0, _022E1E04 ; =ov00_02326DA0
 	mov r1, #0
@@ -8203,11 +8203,11 @@ Dwci_ClearGT2ConnectionList: ; 0x022E2154
 	ldr r1, _022E217C ; =ov00_02326DA8
 	mov r0, #0
 	mov r2, #0x80
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	ldr r1, _022E2180 ; =ov00_02326E28
 	mov r0, #0
 	mov r2, #0x100
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022E217C: .word ov00_02326DA8
@@ -11341,7 +11341,7 @@ _022E4AF4:
 	and r3, r1, #0xff
 	ldr r2, _022E4C04 ; =ov00_0231A1B0
 	mov r1, #5
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldr r8, [sb, #4]
 	bl Dwci_GetUserData
 	ldr r1, [r4, #0xc]
@@ -12739,7 +12739,7 @@ Dwci_GT2UnrecognizedMessageCallback: ; 0x022E5F0C
 	add r1, sp, #0
 	mov r0, #0
 	mov r2, #8
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	mov r1, r6, asr #8
 	mov r0, r6, lsl #8
 	mov r2, #2
@@ -13005,7 +13005,7 @@ _022E62F8:
 	ldr r2, _022E64C0 ; =ov00_0231A1C0
 	add r0, sp, #0x10
 	mov r1, #0xc
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	bl Dwci_GetMatchCnt
 	mov r4, r0
 	bl Dwci_GetMatchCnt
@@ -13751,7 +13751,7 @@ Dwci_GpSetServerStatus: ; 0x022E6D08
 	add r0, sp, #0x20
 	add r3, r1, #1
 	mov r1, #0xc
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldr r0, _022E6DCC ; =ov00_0231A200
 	add r1, sp, #0x20
 	add r2, sp, #0
@@ -13763,7 +13763,7 @@ Dwci_GpSetServerStatus: ; 0x022E6D08
 	mov r1, #0xc
 	add r3, r2, #1
 	ldr r2, _022E6DC8 ; =ov00_0231A1C0
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldr r0, _022E6DD0 ; =ov00_0231A204
 	add r1, sp, #0x20
 	add r2, sp, #0
@@ -13773,7 +13773,7 @@ Dwci_GpSetServerStatus: ; 0x022E6D08
 	add r0, sp, #0x20
 	mov r1, #0xc
 	mov r3, #3
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldr r0, _022E6DD4 ; =ov00_0231A1CC
 	add r1, sp, #0x20
 	add r2, sp, #0
@@ -13910,7 +13910,7 @@ Dwci_ResetMatchParam: ; 0x022E6E68
 	add r1, r0, #0x3cc
 	mov r0, #0
 	mov r2, #0x98
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	cmp r4, #2
 	bne _022E6FD4
 	bl Dwci_GetMatchCnt
@@ -13990,32 +13990,32 @@ _022E6FD4:
 	add r1, r0, #0x24
 	mov r0, #0
 	mov r2, #0x80
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	bl Dwci_GetMatchCnt
 	add r1, r0, #0xa4
 	mov r0, #0
 	mov r2, #0x40
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	bl Dwci_GetMatchCnt
 	add r1, r0, #0xf4
 	mov r0, #0
 	mov r2, #0x80
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	bl Dwci_GetMatchCnt
 	add r1, r0, #0x194
 	mov r0, #0
 	mov r2, #0xc
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	bl Dwci_GetMatchCnt
 	add r1, r0, #0x210
 	mov r0, #0
 	mov r2, #0x80
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	bl Dwci_GetMatchCnt
 	add r1, r0, #0x290
 	mov r0, #0
 	mov r2, #0x40
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	bl Dwci_GetMatchCnt
 	add r0, r0, #0x2d0
 	mov r1, #0
@@ -14025,7 +14025,7 @@ _022E6FD4:
 	add r1, r0, #0x348
 	mov r0, #0
 	mov r2, #0x84
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	cmp r4, #1
 	bne _022E7184
 	bl Dwci_GetMatchCnt
@@ -14202,7 +14202,7 @@ _022E7360:
 	add r0, r0, r1
 	ldr r2, _022E748C ; =ov00_0231A234
 	rsb r1, r1, #0x100
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	b _022E73EC
 _022E73C4:
 	bl Dwci_GetMatchCnt
@@ -14213,7 +14213,7 @@ _022E73CC:
 	add r0, sp, #0xad
 	mov r1, #0x100
 	str r4, [sp]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	bl Dwci_GetMatchCnt
 	str r4, [r0, #0x204]
 _022E73EC:
@@ -14287,7 +14287,7 @@ Dwci_GetDefaultMatchFilter: ; 0x022E749C
 	ldr r3, _022E7500 ; =ov00_0231A228
 	mov r1, #0x100
 	str ip, [sp, #0x20]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	add sp, sp, #0x24
 	ldmia sp!, {pc}
 	.align 2, 0
@@ -14598,7 +14598,7 @@ _022E7928:
 	ldr r2, _022E7A68 ; =ov00_0231A1C0
 	add r0, sp, #0x20
 	mov r1, #0x200
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	mov r6, r0
 	cmp r8, #1
 	mov r7, #1
@@ -14610,7 +14610,7 @@ _022E7960:
 	ldr r2, _022E7A6C ; =ov00_0231A2A0
 	mov r0, r5
 	mov r1, #0x10
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	mov r4, r0
 	add r0, r6, r4
 	add r0, r0, #1
@@ -14671,7 +14671,7 @@ _022E79EC:
 	mov r0, sb
 	add r1, r1, #0x3d4
 	mov r2, r8, lsl #2
-	bl MTi_CpuCopy32
+	bl MIi_CpuCopy32
 _022E7A5C:
 	mov r0, r4
 	add sp, sp, #0x220
@@ -14698,7 +14698,7 @@ Dwci_SendSbMsgCommand: ; 0x022E7A70
 	add r1, sp, #0x18
 	mov r0, r3
 	mov r2, r5, lsl #2
-	bl MTi_CpuCopy32
+	bl MIi_CpuCopy32
 _022E7AB0:
 	ldr r2, _022E7B84 ; =ov00_0231A2A4
 	mov r0, r5, lsl #2
@@ -14774,7 +14774,7 @@ Dwci_SendGpBuddyMsgCommand: ; 0x022E7B88
 	add r0, sp, #8
 	mov r1, #0x200
 	str r4, [sp, #4]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	mov r4, r0
 	add r2, sp, #8
 	add r1, sp, #9
@@ -16249,7 +16249,7 @@ Dwci_MakeBackupServerData: ; 0x022E90B8
 	add r0, r5, #4
 	add r1, r1, #0x350
 	mov r2, r2, lsl #2
-	bl MTi_CpuCopy32
+	bl MIi_CpuCopy32
 _022E90F0:
 	bl Dwci_GetMatchCnt
 	sub r1, r4, #1
@@ -18457,7 +18457,7 @@ _022EAF88:
 	ldr r1, _022EAFAC ; =ov00_02326F88
 	ldr r2, _022EAFB0 ; =0x00000738
 	mov r0, #0
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
 _022EAFAC: .word ov00_02326F88
@@ -19608,7 +19608,7 @@ _022EBE58:
 	ldr r2, _022EC138 ; =ov00_0231A1C0
 	add r0, sp, #0x10
 	mov r1, #0xc
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	bl Dwci_GetMatchCnt
 	mov r4, r0
 	bl Dwci_GetMatchCnt
@@ -21407,7 +21407,7 @@ _022ED578:
 	bl ReadNvram_Dwc
 	cmp r0, #0
 	bne _022ED59C
-	bl WaitForever2
+	bl OS_Terminate
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _022ED59C:
@@ -22377,7 +22377,7 @@ _022EE274:
 	add r1, r8, #0x300
 	mov r0, #0
 	mov r2, #0x100
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 _022EE290:
 	mov r4, #0
 	mov r5, r4
@@ -22499,7 +22499,7 @@ Init_Dwc: ; 0x022EE420
 	mov r1, r7
 	mov r0, #0
 	mov r2, #0x400
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	mov r2, #0
 	mov r1, #0xff
 _022EE444:
@@ -22537,7 +22537,7 @@ InitPage_Dwc: ; 0x022EE4A0
 	add r1, r5, r4, lsl #8
 	mov r0, #0
 	mov r2, #0x100
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	add r0, r5, r4, lsl #8
 	mov r1, #0xff
 	strb r1, [r0, #0xe7]
@@ -22656,22 +22656,22 @@ Dwci_Auth_GetNewWiFiInfo: ; 0x022EE650
 	sub sp, sp, #0x24
 	mov sl, r0
 	bl Dwci_BM_GetWiFiInfo
-	bl Rtc_Init
+	bl RTC_Init
 	add r0, sp, #0x14
-	bl Rtc_GetDate
+	bl RTC_GetDate
 	cmp r0, #0
 	addne sp, sp, #0x24
 	movne r0, #0
 	ldmneia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	add r0, sp, #8
-	bl Rtc_GetTime
+	bl RTC_GetTime
 	cmp r0, #0
 	addne sp, sp, #0x24
 	movne r0, #0
 	ldmneia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	add r0, sp, #0x14
 	add r1, sp, #8
-	bl Rtc_ConvertDateTimeToSecond
+	bl RTC_ConvertDateTimeToSecond
 	mov r4, r0
 	mov r0, #0
 	subs r2, r4, r0
@@ -22840,22 +22840,22 @@ Dwci_Auth_RemakeWiFiID: ; 0x022EE8C0
 	strb r1, [r2, #4]
 	strb r1, [r2, #5]
 	bl Dwci_BM_GetWiFiInfo
-	bl Rtc_Init
+	bl RTC_Init
 	add r0, sp, #0x14
-	bl Rtc_GetDate
+	bl RTC_GetDate
 	cmp r0, #0
 	addne sp, sp, #0x24
 	movne r0, #0
 	ldmneia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	add r0, sp, #8
-	bl Rtc_GetTime
+	bl RTC_GetTime
 	cmp r0, #0
 	addne sp, sp, #0x24
 	movne r0, #0
 	ldmneia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	add r0, sp, #0x14
 	add r1, sp, #8
-	bl Rtc_ConvertDateTimeToSecond
+	bl RTC_ConvertDateTimeToSecond
 	mov r4, r0
 	mov r0, #0
 	subs r2, r4, r0
@@ -23182,7 +23182,7 @@ _022EED60:
 	add r0, sp, #0x11
 	mov r1, r7
 	add r2, r2, #0x28
-	bl Math_CalcSha1
+	bl MATH_CalcSHA1
 	mov r1, r7
 	mov r0, #7
 	mov r2, #0
@@ -23291,7 +23291,7 @@ _022EEEDC:
 	add r1, sp, #0x11
 	mov r0, r4
 	mov r2, #0x34
-	bl Math_CalcSha1
+	bl MATH_CalcSHA1
 	mov r0, #0
 	ldr r2, _022EF0B0 ; =ov00_0231A2C4
 	mov r1, r0
@@ -24591,7 +24591,7 @@ Dwci_Ndi_GetUserAgent: ; 0x022F0064
 	mov r1, #0x21
 	mov r3, #3
 	str ip, [sp]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022F0084: .word ov00_0231A534
@@ -25836,18 +25836,18 @@ _022F1114:
 
 	arm_func_start Dwci_Ndi_Strlen
 Dwci_Ndi_Strlen: ; 0x022F114C
-	ldr ip, _022F1154 ; =Std_GetStringLength
+	ldr ip, _022F1154 ; =STD_GetStringLength
 	bx ip
 	.align 2, 0
-_022F1154: .word Std_GetStringLength
+_022F1154: .word STD_GetStringLength
 	arm_func_end Dwci_Ndi_Strlen
 
 	arm_func_start Dwci_Ndi_Strncmp
 Dwci_Ndi_Strncmp: ; 0x022F1158
-	ldr ip, _022F1160 ; =Std_CompareNString
+	ldr ip, _022F1160 ; =STD_CompareNString
 	bx ip
 	.align 2, 0
-_022F1160: .word Std_CompareNString
+_022F1160: .word STD_CompareNString
 	arm_func_end Dwci_Ndi_Strncmp
 
 	arm_func_start Dwci_Ndi_Memclr
@@ -27926,10 +27926,10 @@ Nhttpi_SocCancel: ; 0x022F2B98
 
 	arm_func_start Nhttpi_Strcmp
 Nhttpi_Strcmp: ; 0x022F2BB4
-	ldr ip, _022F2BBC ; =Std_CompareString__020852CC
+	ldr ip, _022F2BBC ; =STD_CompareString
 	bx ip
 	.align 2, 0
-_022F2BBC: .word Std_CompareString__020852CC
+_022F2BBC: .word STD_CompareString
 	arm_func_end Nhttpi_Strcmp
 
 	arm_func_start Nhttpi_Strnicmp
@@ -27969,10 +27969,10 @@ _022F2C20:
 
 	arm_func_start Nhttpi_Strlen
 Nhttpi_Strlen: ; 0x022F2C28
-	ldr ip, _022F2C30 ; =Std_GetStringLength
+	ldr ip, _022F2C30 ; =STD_GetStringLength
 	bx ip
 	.align 2, 0
-_022F2C30: .word Std_GetStringLength
+_022F2C30: .word STD_GetStringLength
 	arm_func_end Nhttpi_Strlen
 
 	arm_func_start Nhttpi_Memclr
@@ -41386,7 +41386,7 @@ GhiParseStatus: ; 0x022FE350
 	ldr r1, _022FE444 ; =ov00_0231ABA0
 	add r2, sp, #0x14
 	add r3, sp, #0x10
-	bl Std_TsScanf
+	bl STD_TSScanf
 	cmp r0, #3
 	bne _022FE3A4
 	ldr r6, [sp, #0x14]
@@ -41626,7 +41626,7 @@ GhiParseChunkSize: ; 0x022FE6B4
 	ldr r1, _022FE6D8 ; =ov00_0231ABB0
 	add r2, sp, #0
 	add r0, r0, #0x138
-	bl Std_TsScanf
+	bl STD_TSScanf
 	cmp r0, #1
 	mvnne r0, #0
 	ldreq r0, [sp]
@@ -56391,7 +56391,7 @@ GpiHandleTransferMessage: ; 0x0230B6A4
 	add r2, sp, #4
 	add r3, sp, #8
 	str ip, [sp]
-	bl Std_TsScanf
+	bl STD_TSScanf
 	cmp r0, #3
 	addne sp, sp, #0x50
 	ldmneia sp!, {r3, r4, r5, pc}

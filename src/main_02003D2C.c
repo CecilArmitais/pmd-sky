@@ -41,14 +41,12 @@ void CardBackupError(void)
 }
 
 
-void OS_WaitIrq(BOOL clear, s32 irq);
 struct game_thread *sub_02002580(void);
 void sub_020029B8(void *a);
 void sub_020081C8(void);
 bool8 sub_020081F0(void);
 void sub_0200B76C(s32 a);
 void ShutdownSoundDriverVeneer(void);
-void Card_TerminateForPulledOut(void);
 
 void HaltProcessDisp(s32 a)
 {
@@ -88,7 +86,7 @@ void HaltProcessDisp(s32 a)
     if (a != 1) {
         sub_0200B76C(0);
     }
-    Card_TerminateForPulledOut();
+    CARD_TerminateForPulledOut();
     sub_020025F8(0);
 }
 void sub_02003ECC(void)

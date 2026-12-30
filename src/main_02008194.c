@@ -1,5 +1,4 @@
 #include "main_02008194.h"
-#include "main_0207F3E4.h"
 
 extern struct unk_020AF360 _020AF360;
 
@@ -53,7 +52,7 @@ void sub_020081F0(void)
     sub_02002E10(_020AF368);
 }
 
-void FileRom_Veneer_FileInit(struct file_stream* file)
+void FileRom_Veneer_FileInit(FSFile* file)
 {
     FS_InitFile(file);
 }

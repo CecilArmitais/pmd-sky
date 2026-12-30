@@ -1,8 +1,6 @@
 #ifndef NITRO_STD_STRING_H_
 #define NITRO_STD_STRING_H_
 
-#include <stdarg.h>
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -10,30 +8,30 @@ extern "C" {
 #include <nitro/misc.h>
 #include <nitro/types.h>
 
-#define STD_StrCpy     Std_CopyString
-#define STD_StrLCpy    Std_CopyLString
-#define STD_StrStr     Std_SearchString
-#define STD_StrLen     Std_GetStringLength
-#define STD_StrCat     Std_ConcatenateString
-#define STD_StrCmp     Std_CompareString__020852CC
-#define STD_StrNCmp    Std_CompareNString
-#define STD_StrLCmp    Std_CompareLString
+#define STD_StrCpy     STD_CopyString
+#define STD_StrLCpy    STD_CopyLString
+#define STD_StrStr     STD_SearchString
+#define STD_StrLen     STD_GetStringLength
+#define STD_StrCat     STD_ConcatenateString
+#define STD_StrCmp     STD_CompareString
+#define STD_StrNCmp    STD_CompareNString
+#define STD_StrLCmp    STD_CompareLString
 
-extern char * Std_CopyString(char * destp, const char * srcp);
-extern int Std_CopyLStringZeroFill(char * destp, const char * srcp, int n);
-extern int Std_CopyLString(char * destp, const char * srcp, int siz);
-extern char * Std_SearchString(const char * srcp, const char * str);
-extern int Std_GetStringLength(const char * str);
-extern char * Std_ConcatenateString(char * str1, const char * str2);
-extern int Std_CompareString__020852CC(const char * str1, const char * str2);
-extern int Std_CompareNString(const char * str1, const char * str2, int len);
-extern int Std_CompareLString(const char * str1, const char * str2);
-extern int Std_TsScanf(const char * src, const char * fmt, ...);
-extern int Std_TvsScanf(const char * src, const char * fmt, va_list vlist);
-extern int Std_TSPrintf(char * dst, const char * fmt, ...);
-// extern int Std_TVSPrintf(char * dst, const char * fmt, va_list vlist);
-// extern int Std_TSNPrintf(char * dst, size_t len, const char * fmt, ...);
-// extern int Std_TVSNPrintf(char * dst, size_t len, const char * fmt, va_list vlist);
+extern char * STD_CopyString(char * destp, const char * srcp);
+extern int STD_CopyLStringZeroFill(char * destp, const char * srcp, int n);
+extern int STD_CopyLString(char * destp, const char * srcp, int siz);
+extern char * STD_SearchString(const char * srcp, const char * str);
+extern int STD_GetStringLength(const char * str);
+extern char * STD_ConcatenateString(char * str1, const char * str2);
+extern int STD_CompareString(const char * str1, const char * str2);
+extern int STD_CompareNString(const char * str1, const char * str2, int len);
+extern int STD_CompareLString(const char * str1, const char * str2);
+extern int STD_TSScanf(const char * src, const char * fmt, ...);
+extern int STD_TVSScanf(const char * src, const char * fmt, va_list vlist);
+extern int STD_TSPrintf(char * dst, const char * fmt, ...);
+extern int STD_TVSPrintf(char * dst, const char * fmt, va_list vlist);
+extern int STD_TSNPrintf(char * dst, size_t len, const char * fmt, ...);
+extern int STD_TVSNPrintf(char * dst, size_t len, const char * fmt, va_list vlist);
 
 #ifdef __cplusplus
 }

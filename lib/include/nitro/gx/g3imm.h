@@ -1,9 +1,9 @@
 #ifndef NITRO_G3IMM_H_
 #define NITRO_G3IMM_H_
 
-#include <nitro/hw/ARM9/io_reg.h>
+#include <nitro/hw/ARM9/mmap_global.h>
 #include <nitro/gx/g3.h>
-//#include <nitro/fx/fx_const.h>
+#include <nitro/fx/fx_const.h>
 
 #ifdef __cplusplus
 extern "C" {

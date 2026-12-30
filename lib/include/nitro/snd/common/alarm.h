@@ -16,9 +16,6 @@ extern "C" {
 
 typedef void (*SNDAlarmHandler) (void *);
 
-
-#ifdef SDK_ARM7
-
 typedef struct SNDAlarm {
 	u8 enable;
 	u8 id;
@@ -30,9 +27,7 @@ typedef struct SNDAlarm {
 	OSAlarm alarm;
 } SNDAlarm;
 
-#endif
-
-void Snd_AlarmInit(void);
+void SND_AlarmInit(void);
 
 #ifdef SDK_ARM7
     void SND_SetupAlarm(int alarmNo, OSTick tick, OSTick period, int id);
@@ -41,9 +36,9 @@ void Snd_AlarmInit(void);
 #endif
 
 #ifdef SDK_ARM9
-    void Sndi_IncAlarmId(int alarmNo);
-    u8 Sndi_SetAlarmHandler(int alarmNo, SNDAlarmHandler handler, void * arg);
-    void Sndi_CallAlarmHandler(int alarmNo);
+    void SNDi_IncAlarmId(int alarmNo);
+    u8 SNDi_SetAlarmHandler(int alarmNo, SNDAlarmHandler handler, void * arg);
+    void SNDi_CallAlarmHandler(int alarmNo);
 #endif
 
 #ifdef __cplusplus

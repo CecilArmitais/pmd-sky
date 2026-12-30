@@ -1061,10 +1061,10 @@ _02004F70: .word 0x00000021
 
 	arm_func_start GetDsFirmwareUserSettingsVeneer
 GetDsFirmwareUserSettingsVeneer: ; 0x02004F74
-	ldr ip, _02004F7C ; =GetDsFirmwareUserSettings
+	ldr ip, _02004F7C ; =OS_GetOwnerInfo
 	bx ip
 	.align 2, 0
-_02004F7C: .word GetDsFirmwareUserSettings
+_02004F7C: .word OS_GetOwnerInfo
 	arm_func_end GetDsFirmwareUserSettingsVeneer
 
 	arm_func_start sub_02004F80

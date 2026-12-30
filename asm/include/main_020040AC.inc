@@ -11,10 +11,10 @@
 .public FS_LoadOverlayInfo
 .public FS_StartOverlay
 .public FS_UnloadOverlay
-.public GetDsFirmwareUserSettings
 .public IC_InvalidateAll
 .public LOADED_OVERLAY_GROUP_0
 .public MATH_CalcCRC32
 .public MATHi_CRC32InitTableRev
 .public MemAlloc
 .public MemFree
+.public OS_GetOwnerInfo

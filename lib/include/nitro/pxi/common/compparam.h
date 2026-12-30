@@ -2,8 +2,7 @@
 #define NITRO_PXI_COMMON_COMPPARAM_H_
 
 #include <nitro/types.h>
-#include <nitro/hw/mmap.h>
-//#include <nitro/memorymap.h>
+#include <nitro/memorymap.h>
 #include <nitro/mi.h>
 
 #ifdef __cplusplus

@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 
-#include <nitro/hw/io_reg.h>
+#include <nitro/ioreg.h>
 
 #ifdef  SDK_TEG
     u8 MI_ReadByte(const void * address);

@@ -168,13 +168,10 @@ struct dse_driver_settings {
 };
 
 
-extern s32 sprintf(u8* str, const u8* format, ...);
 extern struct mem_arena* MemArenaAlloc(s32, s32, s32, s32);
-extern void FileClose(struct file_stream* file);
+extern void FileClose(FSFile* file);
 extern void *MemLocateSet(struct mem_arena *arena, u32 len, u32 flags);
 extern void MemLocateUnset(struct mem_arena *arena, void *data);
-extern void Snd_LockChannel(s32, s32);
-extern void Snd_UnlockChannel(s32, s32);
 extern void DseDriver_ConfigureHeap(void*, void*, s32);
 extern void DseDriver_Init(void*);
 extern void DseDriver_LoadDefaultSettings(void*);
@@ -1339,7 +1336,7 @@ void InitSoundSystem(void)
     sub_02002C40(&AUDIO_MUTEX);
     sub_02002CAC(&AUDIO_MUTEX, 4);
     SND_Init();
-    Snd_LockChannel(0xFFFF, 0);
+    SND_LockChannel(0xFFFF, 0);
     
     DseDriver_LoadDefaultSettings(&dse_driver_settings);
     AUDIO_MEMORY[0].driver_heap = MemAlloc(0x10000, 2);
@@ -1571,14 +1568,14 @@ void SuspendSoundDriver(void)
 {
     sub_02002CB4(&AUDIO_MUTEX);
     sub_0206C6BC(0);
-    Snd_UnlockChannel(0xFFFF, 0);
+    SND_UnlockChannel(0xFFFF, 0);
     sub_02002E98(&AUDIO_MUTEX);
 }
 
 void ResumeSoundDriver(void)
 {
     sub_02002CB4(&AUDIO_MUTEX);
-    Snd_LockChannel(0xFFFF, 0);
+    SND_LockChannel(0xFFFF, 0);
     sub_0206C754(0);
     sub_02002E98(&AUDIO_MUTEX);
 }
@@ -1590,7 +1587,7 @@ struct mem_arena* GetAudioMemArena(void)
 
 s32 LoadAudioFile(struct audio_resource* resource, const u8* filepath)
 {
-    struct file_stream dse_file;
+    FSFile dse_file;
     s32 dse_file_bytes_read;
 
     FileRom_InitDataTransfer();
@@ -1607,7 +1604,7 @@ s32 LoadAudioFile(struct audio_resource* resource, const u8* filepath)
 
 s32 LoadAudioFileAsObject(struct audio_resource* resource, const u8* filepath)
 {
-    struct file_stream dse_file;
+    FSFile dse_file;
     s32 dse_file_bytes_read;
 
     FileRom_InitDataTransfer();

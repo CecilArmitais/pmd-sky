@@ -39,6 +39,9 @@ ifneq ($(USE_METROSKREW),0)
   SKREW_SDK     = $(TOOLSDIR)/metroskrew/share/metroskrew/sdk/ds/$(MWCCVER)
   skrew_ver     = $(patsubst $(1)-%.exe,%,$(shell cat $(SKREW_SDK)/$(1).exe.txt))
   MWCC          = $(SKREWRAP) mwccarm -wrap:ver $(call skrew_ver,mwccarm)
+  SKREW_SDK_NITROSDK = $(TOOLSDIR)/metroskrew/share/metroskrew/sdk/ds/$(MWCCVER_NITROSDK)
+  skrew_ver_nitrosdk = $(patsubst $(1)-%.exe,%,$(shell cat $(SKREW_SDK_NITROSDK)/$(1).exe.txt))
+  MWCC_NITROSDK = $(SKREWRAP) mwccarm -wrap:ver $(call skrew_ver_nitrosdk,mwccarm)
   SKREW_SDK_LIB_OTHER = $(TOOLSDIR)/metroskrew/share/metroskrew/sdk/ds/$(MWCCVER_LIB_OTHER)
   skrew_ver_lib_other = $(patsubst $(1)-%.exe,%,$(shell cat $(SKREW_SDK_LIB_OTHER)/$(1).exe.txt))
   MWCC_LIB_OTHER = $(SKREWRAP) mwccarm -wrap:ver $(call skrew_ver_lib_other,mwccarm)
@@ -46,6 +49,7 @@ ifneq ($(USE_METROSKREW),0)
   MWLD          = $(SKREWRAP) mwldarm -wrap:ver $(call skrew_ver,mwldarm)
 else
   MWCC          = $(WINE) $(TOOLSDIR)/mwccarm/$(MWCCVER)/mwccarm.exe
+  MWCC_NITROSDK = $(WINE) $(TOOLSDIR)/mwccarm/$(MWCCVER_NITROSDK)/mwccarm.exe
   MWCC_LIB_OTHER = $(WINE) $(TOOLSDIR)/mwccarm/$(MWCCVER_LIB_OTHER)/mwccarm.exe
   MWAS          = $(WINE) $(TOOLSDIR)/mwccarm/$(MWCCVER)/mwasmarm.exe
   MWLD          = $(WINE) $(BACK_REL)/$(TOOLSDIR)/mwccarm/$(MWCCVER)/mwldarm.exe
@@ -98,19 +102,26 @@ $(FX_CONST_H): $(MKFXCONST) $(TOOLSDIR)/gen_fx_consts/fx_const.csv
 
 
 PRECOMPILE_SRC := include/global.pch
+PRECOMPILE_SRC_NITROSDK ?= lib/include/pch/nitro_pch.pch
 PRECOMPILE_OBJ := $(BUILD_DIR)/precompile/global.mch
 PRECOMPILE_OBJ_BASENAME := global.mch
 PRECOMPILE_OBJ_DIR := $(dir $(PRECOMPILE_OBJ))
 PRECOMPILE_DEPFILE := $(BUILD_DIR)/precompile/global.d
 
+PRECOMPILE_OBJ_NITROSDK := $(BUILD_DIR)/precompile_nitrosdk/global.mch
+PRECOMPILE_OBJ_NITROSDK_DIR := $(dir $(PRECOMPILE_OBJ_NITROSDK))
+PRECOMPILE_DEPFILE_NITROSDK := $(BUILD_DIR)/precompile_nitrosdk/global.d
+
+PRECOMPILE_DEPFILES_LIB := $(PRECOMPILE_DEPFILE_NITROSDK) $(PRECOMPILE_DEPFILE_NITROSYSTEM) $(PRECOMPILE_DEPFILE_NITRODWC) $(PRECOMPILE_DEPFILE_NITRODWC_UTIL) $(PRECOMPILE_DEPFILE_NITRODWC_ENC) $(PRECOMPILE_DEPFILE_DSE)
+
 # Directories
-NITROSDK_SRC_SUBDIRS      := os mi snd fs gx fx rtc math std
+NITROSDK_SRC_SUBDIRS      := os mi snd fs gx fx rtc math std cp pxi dgt spi ctrdg card cht wm wbt mb init syscall
 
 LIB_SUBDIRS               := DSE NitroSDK MSL_C NitroDWC NitroWiFi NitroCrypto NitroSystem Runtime Mathlib MSL_Extras
 SRC_SUBDIR                := src
 ASM_SUBDIR                := asm
-LIB_SRC_SUBDIR            := lib/src $(LIB_SUBDIRS:%=lib/%/src) $(NITROSDK_SRC_SUBDIRS:%=lib/NitroSDK/src/%)
-LIB_ASM_SUBDIR            := lib/asm $(LIB_SUBDIRS:%=lib/%/asm)
+LIB_SRC_SUBDIR            := $(wildcard lib/src $(LIB_SUBDIRS:%=lib/%/src) $(NITROSDK_SRC_SUBDIRS:%=lib/NitroSDK/%/src) $(NITROWIFI_SRC_SUBDIRS:%=lib/NitroWiFi/%/src) $(NITRODWC_SRC_SUBDIRS:%=lib/NitroDWC/%/src) $(NITROSYSTEM_SRC_SUBDIRS:%=lib/NitroSystem/%/src))
+LIB_ASM_SUBDIR            := $(wildcard lib/asm $(LIB_SUBDIRS:%=lib/%/asm) $(NITROSDK_SRC_SUBDIRS:%=lib/NitroSDK/%/asm) $(NITROWIFI_SRC_SUBDIRS:%=lib/NitroWiFi/%/asm) $(NITRODWC_SRC_SUBDIRS:%=lib/NitroDWC/%/asm) $(NITROSYSTEM_SRC_SUBDIRS:%=lib/NitroSystem/%/asm))
 ALL_SUBDIRS               := $(SRC_SUBDIR) $(ASM_SUBDIR) $(LIB_SRC_SUBDIR) $(LIB_ASM_SUBDIR)
 
 SRC_BUILDDIR              := $(addprefix $(BUILD_DIR)/,$(SRC_SUBDIR))
@@ -135,6 +146,7 @@ ALL_LIB_OBJS              = $(LIB_C_OBJS) $(LIB_ASM_OBJS) $(EXTRA_LIB_OBJS)
 ALL_OBJS                  = $(ALL_GAME_OBJS) $(ALL_LIB_OBJS)
 
 $(ALL_LIB_OBJS): DEFINES = $(GLB_DEFINES) -DSDK_4M
+$(PRECOMPILE_OBJ_NITROSDK) $(PRECOMPILE_OBJ_NITROSYSTEM) $(PRECOMPILE_OBJ_NITRODWC) $(PRECOMPILE_OBJ_NITRODWC_UTIL) $(PRECOMPILE_OBJ_NITRODWC_ENC): DEFINES = $(GLB_DEFINES) -DSDK_4M -DSDK_CW -DSDK_CW_FORCE_EXPORT_SUPPORT
 
 ALL_BUILDDIRS             := $(sort $(ALL_BUILDDIRS) $(foreach obj,$(ALL_OBJS),$(dir $(obj))))
 
@@ -151,8 +163,10 @@ MWCFLAGS           = $(DEFINES) -enum min -lang c99 $(EXCCFLAGS) -gccext,on -pro
 MWCFLAGS_LIB       = $(DEFINES) -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -i ./include -i ./include/library -i $(WORK_DIR)/files -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -W all -W pedantic -W noimpl_signedunsigned -W noimplicitconv -W nounusedarg -W nomissingreturn -W error -stdinc
 MWCFLAGS_C_EXTRA  ?=
 MWCFLAGS_MSL       = $(DEFINES) -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -W all -W pedantic -W noimpl_signedunsigned -W noimplicitconv -W nounusedarg -W nomissingreturn -W error -stdinc $(MWCFLAGS_C_EXTRA)
+MWCFLAGS_SDK_COMMON = -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -nosyspath -stdinc $(MWCFLAGS_C_EXTRA)
+MWCFLAGS_NITROSDK  = $(DEFINES) -DSDK_PATCH3 -DSDK_PATCH4 -DSP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS $(subst -lang c99,-lang c,$(MWCFLAGS_SDK_COMMON))
 
-MWASFLAGS          = $(DEFINES) -proc $(PROC_S) -gccinc -i . -i ./include -i $(WORK_DIR)/asm/include -i $(WORK_DIR)/files -i $(WORK_DIR)/lib/asm/include -i $(WORK_DIR)/lib/syscall/asm/include -I$(WORK_DIR)/lib/include -DSDK_ASM
+MWASFLAGS          = $(DEFINES) -proc $(PROC_S) -gccinc $(MWAS_LIB_INCLUDES) -i . -i ./include -i $(WORK_DIR)/asm/include -i $(WORK_DIR)/files -i $(WORK_DIR)/lib/asm/include -i $(WORK_DIR)/lib/syscall/asm/include -I$(WORK_DIR)/lib/include -DSDK_ASM
 MWLDFLAGS         := -proc $(PROC) -nopic -nopid -interworking -map closure,unused -symtab sort -m _start -msgstyle gcc
 ARFLAGS           := rcS
 
@@ -168,8 +182,12 @@ lib_inc = $(foreach dname,$(1),-I$(WORK_DIR)/lib/$(dname)/include)
 MW_COMPILE_SRC = $(MWCC) $(OPTFLAGS) $(MWCFLAGS) $(SRC_INCLUDE_FLAGS) -i $(PRECOMPILE_OBJ_DIR) -prefix $(PRECOMPILE_OBJ_BASENAME)
 MW_COMPILE_LIB = $(MWCC) $(OPTFLAGS_SDK) $(MWCFLAGS_LIB) $(SRC_INCLUDE_FLAGS) -i $(PRECOMPILE_OBJ_DIR) -prefix $(PRECOMPILE_OBJ_BASENAME)
 OPTFLAGS_LIB_OTHER ?= $(OPTFLAGS_SDK)
+pch_flags = $(filter-out $(filter-out -DSDK_%,$(filter -D%,$(1))),$(1))
 MW_COMPILE_LIB_MSL_BASE = $(MWCC_LIB_OTHER) $(OPTFLAGS_LIB_OTHER) $(MWCFLAGS_MSL) $(call lib_inc,MSL_C MSL_Extras)
 MW_COMPILE_LIB_MSL = $(MW_COMPILE_LIB_MSL_BASE)
+MW_COMPILE_LIB_NITROSDK_BASE = $(MWCC_NITROSDK) $(OPTFLAGS_SDK) $(MWCFLAGS_NITROSDK) $(call lib_inc,MSL_C MSL_Extras) -ipa file
+MW_COMPILE_LIB_NITROSDK = $(MW_COMPILE_LIB_NITROSDK_BASE) -i $(PRECOMPILE_OBJ_NITROSDK_DIR) -prefix $(PRECOMPILE_OBJ_BASENAME)
+MW_COMPILE_NITROSDK_PRECOMPILE = $(call pch_flags,$(MW_COMPILE_LIB_NITROSDK_BASE))
 MW_COMPILE_SRC_PRECOMPILE = $(MWCC) $(MWCFLAGS) $(SRC_INCLUDE_FLAGS)
 
 MW_ASSEMBLE = $(MWAS) $(MWASFLAGS)
@@ -184,7 +202,7 @@ OVERLAYS          :=
 endif
 
 # Make sure build directories exist before compiling anything
-DUMMY := $(shell mkdir -p $(ALL_BUILDDIRS) $(PRECOMPILE_OBJ_DIR))
+DUMMY := $(shell mkdir -p $(ALL_BUILDDIRS) $(PRECOMPILE_OBJ_DIR) $(PRECOMPILE_OBJ_NITROSDK_DIR) $(PRECOMPILE_OBJ_NITRODWC_DIR) $(PRECOMPILE_OBJ_NITRODWC_UTIL_DIR) $(PRECOMPILE_OBJ_NITRODWC_ENC_DIR) $(PRECOMPILE_OBJ_NITROSYSTEM_DIR) $(PRECOMPILE_OBJ_DSE_DIR))
 
 .SECONDARY:
 .SECONDEXPANSION:
@@ -223,14 +241,22 @@ ifeq ($(NODEP),)
   MW_COMPILE_SRC += $(DEPFLAGS)
   MW_COMPILE_SRC_PRECOMPILE += $(DEPFLAGS)
   MW_COMPILE_LIB += $(DEPFLAGS)
+  MW_COMPILE_NITROSDK_PRECOMPILE += $(DEPFLAGS)
+  MW_COMPILE_LIB_NITROSDK += $(DEPFLAGS)
   MW_COMPILE_LIB_MSL += $(DEPFLAGS)
   $(GLOBAL_ASM_OBJS): BUILD_C_SRC := $(ASM_PROCESSOR) "$(MW_COMPILE_SRC)" "$(MW_ASSEMBLE)"
   BUILD_C_SRC ?= $(MW_COMPILE_SRC) -c -o
   BUILD_C_LIB := $(MW_COMPILE_LIB) -c -o
+  NITROSDK_C_OBJS := $(filter $(BUILD_DIR)/lib/NitroSDK/%,$(LIB_C_OBJS))
+  NITROSDK_ASM_OBJS := $(filter $(BUILD_DIR)/lib/NitroSDK/%,$(LIB_ASM_OBJS))
+  $(NITROSDK_ASM_OBJS): MWAS_LIB_INCLUDES = -i $(WORK_DIR)/lib/include
+  $(NITROSDK_C_OBJS): DEFINES = $(GLB_DEFINES) -DSDK_4M -DSDK_CW -DSDK_CW_FORCE_EXPORT_SUPPORT
+  $(NITROSDK_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITROSDK) -c -o
   MSL_C_OBJS := $(filter $(BUILD_DIR)/lib/MSL_C/%,$(LIB_C_OBJS))
   $(MSL_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_MSL) -c -o
 
 $(PRECOMPILE_DEPFILE):
+$(PRECOMPILE_DEPFILES_LIB):
 $(DEPFILES):
 
 $(PRECOMPILE_OBJ): $(PRECOMPILE_SRC) $(FX_CONST_H)
@@ -242,9 +268,14 @@ $(BUILD_DIR)/src/%.o: src/%.c $(BUILD_DIR)/src/%.d $(PRECOMPILE_OBJ)
 	$(BUILD_C_SRC) $@ $<
 	@$(call fixdep,$(BUILD_DIR)/src/$*.d)
 
+$(PRECOMPILE_OBJ_NITROSDK): $(PRECOMPILE_SRC_NITROSDK) $(FX_CONST_H)
+	$(MW_COMPILE_NITROSDK_PRECOMPILE) $(PRECOMPILE_SRC_NITROSDK) -precompile $(PRECOMPILE_OBJ_NITROSDK)
+	@$(call fixdep_precompile,$(PRECOMPILE_DEPFILE_NITROSDK))
+
 $(BUILD_DIR)/lib/%.o: lib/%.c $(NITRO_PRECOMPILE_OBJ)
+$(NITROSDK_C_OBJS) $(NITROWIFI_C_OBJS): $(PRECOMPILE_OBJ_NITROSDK)
 $(BUILD_DIR)/lib/%.o: lib/%.c $(BUILD_DIR)/lib/%.d $(NITRO_PRECOMPILE_OBJ)
-	$(BUILD_C_LIB) $@ $< -I$(dir $<)
+	$(BUILD_C_LIB) $@ $< -I$(dir $<) -I$(dir $<)../include -I$(dir $<)../../include $(LIB_C_EXTRA_INCLUDES)
 	@$(call fixdep,$(BUILD_DIR)/lib/$*.d)
 
 $(BUILD_DIR)/%.o: %.s
@@ -254,6 +285,7 @@ $(BUILD_DIR)/%.o: %.s $(BUILD_DIR)/%.d
 
 include $(wildcard $(DEPFILES))
 -include $(PRECOMPILE_DEPFILE)
+-include $(PRECOMPILE_DEPFILES_LIB)
 else
 $(GLOBAL_ASM_OBJS): BUILD_C := $(ASM_PROCESSOR) "$(MW_COMPILE)" "$(MW_ASSEMBLE)"
 BUILD_C ?= $(MW_COMPILE) -c -o
@@ -290,7 +322,11 @@ $(RESPONSE): $(LSF) $(RESPONSE_TEMPLATE)
 	$(NITROWINE) $(MAKELCF) $(MAKELCF_FLAGS) $< $(RESPONSE_TEMPLATE_NT) $@
 
 # Locate crt0.o
+ifeq ($(PROC),arm946e)
+CRT0_OBJ := lib/NitroSDK/init/src/crt0.o
+else
 CRT0_OBJ := lib/asm/crt0.o
+endif
 
 $(NEF): $(LCF) $(RESPONSE) $(ALL_OBJS)
 	cd $(BUILD_DIR) && LM_LICENSE_FILE=$(BACK_REL)/$(LM_LICENSE_FILE) $(MWLD) $(MWLDFLAGS) $(LIBS) -o $(BACK_REL)/$(NEF) $(LCF:$(BUILD_DIR)/%=%) @$(RESPONSE:$(BUILD_DIR)/%=%) $(CRT0_OBJ)

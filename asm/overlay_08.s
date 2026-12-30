@@ -497,7 +497,7 @@ _0233CF8C:
 	cmp r6, #3
 	blt _0233CF8C
 	add r0, sp, #0
-	bl GetDsFirmwareUserSettings
+	bl OS_GetOwnerInfo
 	ldr r0, _0233D0E0 ; =ov08_0233EC28
 	ldrb r1, [sp, #1]
 	ldr r4, [r0, #4]
@@ -613,7 +613,7 @@ _0233D158:
 	strb r0, [r4]
 	b _0233D16C
 _0233D168:
-	bl WaitForever2
+	bl OS_Terminate
 _0233D16C:
 	mov r0, #0
 	ldmia sp!, {r4, pc}
@@ -913,7 +913,7 @@ _0233D568:
 	bl ov08_0233E16C
 	b _0233D574
 _0233D570:
-	bl WaitForever2
+	bl OS_Terminate
 _0233D574:
 	mov r0, #0
 _0233D578:
@@ -1703,7 +1703,7 @@ ov08_0233DEC8: ; 0x0233DEC8
 	ldr r0, [r0, #0xc]
 	cmp r0, #7
 	beq _0233DEE0
-	bl WaitForever2
+	bl OS_Terminate
 _0233DEE0:
 	mov r0, #1
 	bl ov08_0233DB60
@@ -1828,7 +1828,7 @@ ov08_0233DFF8: ; 0x0233DFF8
 	ldr r0, _0233E0F0 ; =ov08_0234BA20
 	ldr r1, _0233E0F4 ; =ov08_0233E118
 	mov r2, #2
-	bl WM_InitializeEx
+	bl WM_Initialize
 	cmp r0, #2
 	moveq r0, #1
 	beq _0233E0BC
@@ -1863,7 +1863,7 @@ ov08_0233E0F8: ; 0x0233E0F8
 	ldmneia sp!, {r3, pc}
 	mov r0, #9
 	bl ov08_0233DB60
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r3, pc}
 	arm_func_end ov08_0233E0F8
 
@@ -1903,7 +1903,7 @@ ov08_0233E16C: ; 0x0233E16C
 	cmp r0, #5
 	bne _0233E194
 	ldr r0, _0233E1D0 ; =ov08_0234B200
-	bl WM_EndDataSharing__022C1278
+	bl WM_EndDataSharing
 	cmp r0, #0
 	beq _0233E194
 	bl ov08_0233DBE0
@@ -1936,7 +1936,7 @@ ov08_0233E1D8: ; 0x0233E1D8
 	ldr r0, [r0, #0xc]
 	cmp r0, #1
 	beq _0233E1F0
-	bl WaitForever2
+	bl OS_Terminate
 _0233E1F0:
 	mov r0, #3
 	bl ov08_0233DB60

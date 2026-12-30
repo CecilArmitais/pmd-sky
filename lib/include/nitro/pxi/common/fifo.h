@@ -2,7 +2,7 @@
 #define NITRO_PXI_COMMON_FIFO_H_
 
 #include <nitro/types.h>
-//#include <nitro/memorymap.h>
+#include <nitro/memorymap.h>
 #include <nitro/pxi/common/regname.h>
 
 #ifdef __cplusplus

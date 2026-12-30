@@ -1,12 +1,12 @@
 #include "main_02000C6C.h"
 #include <nitro.h>
 #include "main_0200224C.h"
+#include "main_0200238C.h"
 #include "main_0200330C.h"
 
 extern u32 _02092448;
 extern u32 _02092460;
 
-extern void sub_020024D4();
 extern void sub_020024E4();
 extern void sub_020028AC();
 extern void sub_0200294C();
@@ -17,22 +17,10 @@ extern void sub_02002F0C();
 extern void sub_02003ECC();
 extern void sub_020082F4(u32*);
 extern void sub_0204A5D0();
-extern void FX_Init();
-extern u32 OS_GetArenaHi(u32);
-extern u32 OS_GetArenaLo(u32);
-extern u32 OS_SetArenaLo(u32, u32);
-extern void OS_SetCurrentHeap(u32, u32);
-extern u32 OS_InitAlloc(u32, u32, u32, u32);
-extern u32 OS_CreateHeap(u32, u32, u32);
-extern void OS_InitTick();
-extern void FS_Init(u32);
 extern void sub_02008DAC();
-extern void Card_SetThreadPriority(u32);
-extern void Card_SetPulledOutCallback(void (*));
 extern void Debug_Init();
 extern void Debug_Print0(u32*, u32, u32);
 extern void InitMemAllocTableVeneer();
-extern void WaitForInterrupt();
 
 void NitroMain(void)
 {
@@ -48,28 +36,28 @@ void NitroMain(void)
   u8 macAddr[6];
 
   OS_Init();
-  Card_SetThreadPriority(0x12);
-  Card_SetPulledOutCallback(sub_020024D4);
+  CARD_SetThreadPriority(0x12);
+  CARD_SetPulledOutCallback(sub_020024D4);
   OS_InitTick();
   FX_Init();
   FS_Init(0xffffffff);
   DC_Enable();
   IC_Enable();
-  uVar2 = OS_GetArenaHi(0);
-  uVar3 = OS_GetArenaLo(0);
+  uVar2 = (u32)OS_GetArenaHi(OS_ARENA_MAIN);
+  uVar3 = (u32)OS_GetArenaLo(OS_ARENA_MAIN);
   Debug_Print0(&_02092448,uVar3,uVar2);
-  uVar4 = OS_GetArenaHi(0);
-  if (OS_GetArenaLo(0) < uVar4) {
-    uVar5 = OS_GetArenaHi(0);
-    uVar7 = OS_InitAlloc(0,OS_GetArenaLo(0),uVar5,1);
-    OS_SetArenaLo(0,uVar7);
-    uVar6 = OS_GetArenaHi(0);
-    uVar7 = OS_CreateHeap(0,OS_GetArenaLo(0),uVar6);
-    OS_SetCurrentHeap(0,uVar7);
+  uVar4 = (u32)OS_GetArenaHi(OS_ARENA_MAIN);
+  if ((u32)OS_GetArenaLo(OS_ARENA_MAIN) < uVar4) {
+    uVar5 = (u32)OS_GetArenaHi(OS_ARENA_MAIN);
+    uVar7 = (u32)OS_InitAlloc(OS_ARENA_MAIN,OS_GetArenaLo(OS_ARENA_MAIN),(void *)uVar5,1);
+    OS_SetArenaLo(OS_ARENA_MAIN,(void *)uVar7);
+    uVar6 = (u32)OS_GetArenaHi(OS_ARENA_MAIN);
+    uVar7 = (u32)OS_CreateHeap(OS_ARENA_MAIN,OS_GetArenaLo(OS_ARENA_MAIN),(void *)uVar6);
+    OS_SetCurrentHeap(OS_ARENA_MAIN,(OSHeapHandle)uVar7);
   }
   old_ime = reg_OS_IME;
   reg_OS_IME = 1;
-  ClearIrqFlag(1,old_ime);
+  OS_EnableInterrupts();
   sub_02008DAC();
   OS_GetMacAddress(macAddr);
   sub_02002228(macAddr[0] * macAddr[1] +
@@ -90,6 +78,6 @@ void NitroMain(void)
   TaskProcBoot();
   OS_DisableScheduler();
   do {
-    WaitForInterrupt();
+    OS_Halt();
   } while( 1 );
 }

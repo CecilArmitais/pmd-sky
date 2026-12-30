@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 
-// #include <nitro/os/common/printf.h>
+#include <nitro/os/common/printf.h>
 
 #ifdef __cplusplus
     #define SDK_IFDEFCPP extern "C" {
@@ -185,14 +185,14 @@ void OSi_ReferSymbol(void * symbol);
 #define SDK_DEFINE_MIDDLEWARE(id, vender, module) static char id [] = SDK_MIDDLEWARE_STRING(vender, module)
 #define SDK_USING_MIDDLEWARE(id) SDK_REFER_SYMBOL(id)
 
-// SDK_INLINE void * OSi_AbortByUnsupportedRegister (const char * regname, const char * file, int line)
-// {
-// 	(void)regname;
-// 	(void)file;
-// 	(void)line;
-// 	OSi_TPanic(file, line, " I/O register \"%s\" is unsupported on this platform!", regname);
-// 	return 0;
-// }
+SDK_INLINE void * OSi_AbortByUnsupportedRegister (const char * regname, const char * file, int line)
+{
+	(void)regname;
+	(void)file;
+	(void)line;
+	OSi_TPanic(file, line, " I/O register \"%s\" is unsupported on this platform!", regname);
+	return 0;
+}
 
 #define OS_UNSUPPORTED_REGADDR(reg) OSi_AbortByUnsupportedRegister(#reg, __FILE__, __LINE__)
 #define OS_UNSUPPORTED_REG8(reg)    *(REGType8 *)OSi_AbortByUnsupportedRegister(#reg, __FILE__, __LINE__)

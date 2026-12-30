@@ -40,7 +40,7 @@
 .public _fsqrt
 .public _s32_div_f
 .public abs
-.public Card_IsPulledOut
+.public CARD_IsPulledOut
 .public CardPullOutWithStatus
 .public DC_FlushAll
 .public Debug_Print
@@ -65,8 +65,8 @@
 .public MI_DmaSend32Async
 .public MI_IsDmaBusy
 .public RandInt
-.public Rtc_GetDateTime
-.public Rtc_Init
+.public RTC_GetDateTime
+.public RTC_Init
 .public sprintf
 .public strcat
 .public strcmp

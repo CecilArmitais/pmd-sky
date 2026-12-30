@@ -58,13 +58,13 @@ SDK_INLINE fx32 FX_GetInvResult (void)
 	return FX_GetDivResult();
 }
 
-// SDK_INLINE void FX_DivAsyncImm (fx32 numer, fx32 denom)
-// {
-// 	SDK_ASSERT(!CP_IsDivBusy());
-// 	FX_DIVISION_BY_ZERO(numer, denom);
-//
-// 	CP_SetDivImm64_32((u64)numer << 32, (u32)denom);
-// }
+SDK_INLINE void FX_DivAsyncImm (fx32 numer, fx32 denom)
+{
+	SDK_ASSERT(!CP_IsDivBusy());
+	FX_DIVISION_BY_ZERO(numer, denom);
+
+	CP_SetDivImm64_32((u64)numer << 32, (u32)denom);
+}
 
 SDK_INLINE fx32 FX_Mod (fx32 numer, fx32 denom)
 {

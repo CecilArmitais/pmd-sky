@@ -1,6 +1,5 @@
 #pragma once
 .public BaseFormsEqual
-.public Dgt_Hash2Transform
 .public DseTrackEvent_Dummy1Byte
 .public DseTrackEvent_Dummy2Bytes
 .public DseTrackEvent_Dummy2Bytes2
@@ -525,7 +524,6 @@
 .public _020A9EA4
 .public _020A9EB8
 .public _020A9ECC
-.public _020AEC1C
 .public _020AFE44
 .public sub_020560A4
 .public sub_02072D9C

@@ -2,7 +2,10 @@
 #define NITRO_GX_BGCNT_H_
 
 #include <nitro/gx/gxcommon.h>
-#include <nitro/hw/ARM9/io_reg.h>
+#include <nitro/hw/ARM9/ioreg_GX.h>
+#include <nitro/hw/ARM9/ioreg_G2.h>
+#include <nitro/hw/ARM9/ioreg_GXS.h>
+#include <nitro/hw/ARM9/ioreg_G2S.h>
 
 #ifdef __cplusplus
 extern "C" {

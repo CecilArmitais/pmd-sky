@@ -2,7 +2,8 @@
 #define NITRO_GX_GX_H_
 
 #include <nitro/gx/gxcommon.h>
-#include <nitro/hw/ARM9/io_reg.h>
+#include <nitro/hw/ARM9/ioreg_GX.h>
+#include <nitro/hw/ARM9/ioreg_GXS.h>
 
 #if !(defined(SDK_WIN32) || defined(SDK_FROM_TOOL))
     #include <nitro/mi.h>
@@ -141,12 +142,15 @@ typedef enum {
 	           x == GX_OBJVRAMMODE_BMP_1D_128K)
 
 typedef enum {
-	GX_PLANEMASK_NONE = 0x00,
-	GX_PLANEMASK_BG0 = 0x01,
-	GX_PLANEMASK_BG1 = 0x02,
-	GX_PLANEMASK_BG2 = 0x04,
-	GX_PLANEMASK_BG3 = 0x08,
-	GX_PLANEMASK_OBJ = 0x10
+    GX_PLANEMASK_NONE = 0,
+
+    GX_PLANEMASK_BG0 = (1 << 0),
+    GX_PLANEMASK_BG1 = (1 << 1),
+    GX_PLANEMASK_BG2 = (1 << 2),
+    GX_PLANEMASK_BG3 = (1 << 3),
+    GX_PLANEMASK_OBJ = (1 << 4),
+
+    GX_PLANEMASK_ALL = GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ,
 } GXPlaneMask;
 
 #define GX_PLANEMASK_ASSERT(x) SDK_MINMAX_ASSERT(x, GX_PLANEMASK_NONE, 0x1f)
@@ -240,7 +244,7 @@ static s32 GX_GetVCountEqVal(void);
 #define GX_SetVCounterEqVal GX_SetVCountEqVal
 #define GX_GetVCounterEqVal GX_GetVCountEqVal
 
-//static s32 GX_GetVCount(void); // TODO: Check this later
+static s32 GX_GetVCount(void);
 static void GX_SetVCount(s32 count);
 
 void GX_Init(void);
@@ -287,388 +291,389 @@ static void GXS_SetMasterBrightness(int brightness);
 void GXx_SetMasterBrightness_(vu16 * reg, int brightness);
 int GXx_GetMasterBrightness_(vu16 * reg);
 
-// static inline GXDispCnt GX_GetDispCnt (void)
-// {
-// 	return *(volatile GXDispCnt *)REG_DISPCNT_ADDR;
-// }
-//
-// static inline GXSDispCnt GXS_GetDispCnt (void)
-// {
-// 	return *(volatile GXSDispCnt *)REG_DB_DISPCNT_ADDR;
-// }
-//
-// static inline GXBGScrOffset GX_GetBGScrOffset ()
-// {
-// 	return (GXBGScrOffset)((reg_GX_DISPCNT & REG_GX_DISPCNT_BGSCREENOFFSET_MASK) >>
-// 	                       REG_GX_DISPCNT_BGSCREENOFFSET_SHIFT);
-// }
-//
-// static inline void GX_SetBGScrOffset (GXBGScrOffset offset)
-// {
-// 	GX_BGSCROFFSET_ASSERT(offset);
-// 	reg_GX_DISPCNT = (u32)((reg_GX_DISPCNT & ~REG_GX_DISPCNT_BGSCREENOFFSET_MASK) |
-// 	                       (offset << REG_GX_DISPCNT_BGSCREENOFFSET_SHIFT));
-// }
-//
-// static inline GXBGCharOffset GX_GetBGCharOffset ()
-// {
-// 	return (GXBGCharOffset)((reg_GX_DISPCNT & REG_GX_DISPCNT_BGCHAROFFSET_MASK)
-// 	                        >> REG_GX_DISPCNT_BGCHAROFFSET_SHIFT);
-// }
-//
-// static inline void GX_SetBGCharOffset (GXBGCharOffset offset)
-// {
-// 	GX_BGCHAROFFSET_ASSERT(offset);
-// 	reg_GX_DISPCNT = (u32)((reg_GX_DISPCNT & ~REG_GX_DISPCNT_BGCHAROFFSET_MASK) |
-// 	                       (offset << REG_GX_DISPCNT_BGCHAROFFSET_SHIFT));
-// }
-//
-// static inline void GX_SetVisiblePlane (int plane)
-// {
-// 	GX_PLANEMASK_ASSERT(plane);
-//
-// 	reg_GX_DISPCNT = (u32)((reg_GX_DISPCNT & ~REG_GX_DISPCNT_DISPLAY_MASK) |
-// 	                       (plane << REG_GX_DISPCNT_DISPLAY_SHIFT));
-// }
-//
-// static inline int GX_GetVisiblePlane (void)
-// {
-// 	return (int)((reg_GX_DISPCNT & REG_GX_DISPCNT_DISPLAY_MASK) >> REG_GX_DISPCNT_DISPLAY_SHIFT);
-// }
-//
-// static inline void GXS_SetVisiblePlane (int plane)
-// {
-// 	GX_PLANEMASK_ASSERT(plane);
-//
-// 	reg_GXS_DB_DISPCNT = (u32)((reg_GXS_DB_DISPCNT & ~REG_GXS_DB_DISPCNT_DISPLAY_MASK) |
-// 	                           (plane << REG_GXS_DB_DISPCNT_DISPLAY_SHIFT));
-// }
-//
-// static inline int GXS_GetVisiblePlane (void)
-// {
-// 	return (int)((reg_GXS_DB_DISPCNT & REG_GXS_DB_DISPCNT_DISPLAY_MASK)
-// 	             >> REG_GXS_DB_DISPCNT_DISPLAY_SHIFT);
-// }
-//
-// static inline void GX_SetVisibleWnd (int window)
-// {
-// 	GX_WNDMASK_ASSERT(window);
-//
-// 	reg_GX_DISPCNT = (u32)((reg_GX_DISPCNT &
-// 	                        ~(REG_GX_DISPCNT_W0_MASK |
-// 	                          REG_GX_DISPCNT_W1_MASK |
-// 	                          REG_GX_DISPCNT_OW_MASK)) | (window << REG_GX_DISPCNT_W0_SHIFT));
-// }
-//
-// static inline int GX_GetVisibleWnd (void)
-// {
-// 	return (int)((reg_GX_DISPCNT & (REG_GX_DISPCNT_W0_MASK |
-// 	                                REG_GX_DISPCNT_W1_MASK |
-// 	                                REG_GX_DISPCNT_OW_MASK)) >> REG_GX_DISPCNT_W0_SHIFT);
-// }
-//
-// static inline void GXS_SetVisibleWnd (int window)
-// {
-// 	GX_WNDMASK_ASSERT(window);
-//
-// 	reg_GXS_DB_DISPCNT = (u32)((reg_GXS_DB_DISPCNT &
-// 	                            ~(REG_GXS_DB_DISPCNT_W0_MASK |
-// 	                              REG_GXS_DB_DISPCNT_W1_MASK |
-// 	                              REG_GXS_DB_DISPCNT_OW_MASK)) |
-// 	                           (window << REG_GXS_DB_DISPCNT_W0_SHIFT));
-// }
-//
-// static inline int GXS_GetVisibleWnd (void)
-// {
-// 	return (int)((reg_GXS_DB_DISPCNT & (REG_GXS_DB_DISPCNT_W0_MASK |
-// 	                                    REG_GXS_DB_DISPCNT_W1_MASK |
-// 	                                    REG_GXS_DB_DISPCNT_OW_MASK))
-// 	             >> REG_GXS_DB_DISPCNT_W0_SHIFT);
-// }
-//
-// static inline void GX_SetOBJVRamModeChar (GXOBJVRamModeChar mode)
-// {
-// 	GX_OBJVRAMMODE_CHAR_ASSERT(mode);
-//
-// 	reg_GX_DISPCNT = (u32)(reg_GX_DISPCNT &
-// 	                       ~(REG_GX_DISPCNT_EXOBJ_CH_MASK | REG_GX_DISPCNT_OBJMAP_CH_MASK) | mode);
-// }
-//
-// static inline GXOBJVRamModeChar GX_GetOBJVRamModeChar (void)
-// {
-// 	return (GXOBJVRamModeChar)(reg_GX_DISPCNT &
-// 	                           (REG_GX_DISPCNT_EXOBJ_CH_MASK | REG_GX_DISPCNT_OBJMAP_CH_MASK));
-// }
-//
-// static inline void GXS_SetOBJVRamModeChar (GXOBJVRamModeChar mode)
-// {
-// 	GXS_OBJVRAMMODE_CHAR_ASSERT(mode);
-//
-// 	reg_GXS_DB_DISPCNT = (u32)(reg_GXS_DB_DISPCNT &
-// 	                           ~(REG_GXS_DB_DISPCNT_EXOBJ_CH_MASK |
-// 	                             REG_GXS_DB_DISPCNT_OBJMAP_CH_MASK) | mode);
-// }
-//
-// static inline GXOBJVRamModeChar GXS_GetOBJVRamModeChar (void)
-// {
-// 	return (GXOBJVRamModeChar)(reg_GXS_DB_DISPCNT &
-// 	                           (REG_GXS_DB_DISPCNT_EXOBJ_CH_MASK |
-// 	                            REG_GXS_DB_DISPCNT_OBJMAP_CH_MASK));
-// }
-//
-// static inline void GX_SetOBJVRamModeBmp (GXOBJVRamModeBmp mode)
-// {
-// 	GX_OBJVRAMMODE_BMP_ASSERT(mode);
-//
-// 	reg_GX_DISPCNT = (u32)(reg_GX_DISPCNT &
-// 	                       ~(REG_GX_DISPCNT_EXOBJ_BM_MASK | REG_GX_DISPCNT_OBJMAP_BM_MASK) | mode);
-// }
-//
-// static inline GXOBJVRamModeBmp GX_GetOBJVRamModeBmp (void)
-// {
-// 	return (GXOBJVRamModeBmp)(reg_GX_DISPCNT &
-// 	                          (REG_GX_DISPCNT_EXOBJ_BM_MASK | REG_GX_DISPCNT_OBJMAP_BM_MASK));
-// }
-//
-// static inline void GXS_SetOBJVRamModeBmp (GXOBJVRamModeBmp mode)
-// {
-// 	GXS_OBJVRAMMODE_BMP_ASSERT(mode);
-// 	reg_GXS_DB_DISPCNT = (u32)(reg_GXS_DB_DISPCNT & ~(REG_GXS_DB_DISPCNT_OBJMAP_BM_MASK) | mode);
-// }
-//
-// static inline GXOBJVRamModeBmp GXS_GetOBJVRamModeBmp (void)
-// {
-// 	return (GXOBJVRamModeBmp)(reg_GXS_DB_DISPCNT & REG_GXS_DB_DISPCNT_OBJMAP_BM_MASK);
-// }
-//
-// static inline void GX_BlankScr (BOOL blank)
-// {
-// 	SDK_WARNING((1 == 0), "GX_BlankScr is obsolete, please use GX_DispOn/GX_DispOff instead.");
-// 	if (blank) {
-// 		reg_GX_DISPCNT |= REG_GX_DISPCNT_BLANK_MASK;
-// 	} else {
-// 		reg_GX_DISPCNT &= ~REG_GX_DISPCNT_BLANK_MASK;
-// 	}
-// }
-//
-// static inline void GXS_DispOff (void)
-// {
-// 	reg_GXS_DB_DISPCNT &= ~REG_GXS_DB_DISPCNT_MODE_MASK;
-// }
-//
-// static inline void GXS_DispOn (void)
-// {
-// 	reg_GXS_DB_DISPCNT |= REG_GXS_DB_DISPCNT_MODE_MASK;
-// }
-//
-// static inline void GX_HBlankOBJProc (BOOL proc)
-// {
-// 	if (proc) {
-// 		reg_GX_DISPCNT |= REG_GX_DISPCNT_OH_MASK;
-// 	} else {
-// 		reg_GX_DISPCNT &= ~REG_GX_DISPCNT_OH_MASK;
-// 	}
-// }
-//
-// static inline void GXS_HBlankOBJProc (BOOL proc)
-// {
-// 	if (proc) {
-// 		reg_GXS_DB_DISPCNT |= REG_GXS_DB_DISPCNT_OH_MASK;
-// 	} else {
-// 		reg_GXS_DB_DISPCNT &= ~REG_GXS_DB_DISPCNT_OH_MASK;
-// 	}
-// }
-//
-// static inline void GX_SetMasterBrightness (int brightness)
-// {
-// 	GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, brightness);
-// }
-//
-// static inline int GX_GetMasterBrightness (void)
-// {
-// 	return GXx_GetMasterBrightness_(&reg_GX_MASTER_BRIGHT);
-// }
-//
-// static inline void GXS_SetMasterBrightness (int brightness)
-// {
-// 	GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, brightness);
-// }
-//
-// static inline int GXS_GetMasterBrightness (void)
-// {
-// 	return GXx_GetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT);
-// }
-//
-// static inline s32 GX_IsHBlank (void)
-// {
-// 	return (reg_GX_DISPSTAT & REG_GX_DISPSTAT_HBLK_MASK);
-// }
-//
-// static inline s32 GX_IsVBlank (void)
-// {
-// 	return (reg_GX_DISPSTAT & REG_GX_DISPSTAT_VBLK_MASK);
-// }
-//
-// static inline s32 GX_IsVCountEq (void)
-// {
-// 	return (reg_GX_DISPSTAT & REG_GX_DISPSTAT_LYC_MASK);
-// }
-//
-// static inline void GX_VCountEqIntr (BOOL enable)
-// {
-// 	if (enable) {
-// 		reg_GX_DISPSTAT |= REG_GX_DISPSTAT_VQI_MASK;
-// 	} else {
-// 		reg_GX_DISPSTAT &= ~REG_GX_DISPSTAT_VQI_MASK;
-// 	}
-// }
+static inline GXDispCnt GX_GetDispCnt (void)
+{
+	return *(volatile GXDispCnt *)REG_DISPCNT_ADDR;
+}
 
-// TODO: check this later
-// static inline s32 GX_GetVCount ()
-// {
-// 	return reg_GX_VCOUNT;
-// }
+static inline GXSDispCnt GXS_GetDispCnt (void)
+{
+	return *(volatile GXSDispCnt *)REG_DB_DISPCNT_ADDR;
+}
 
-// static inline void GX_SetVCount (s32 count)
-// {
-// 	static vu32 vblank_count;
-//
-// 	if(count < 202 || count > 211) {
-// 		SDK_TFATAL_ERROR("V Counter out of range(%d). it must be 202 to 211.", count);
-// 	} else if(vblank_count == *(vu32 *)HW_VBLANK_COUNT_BUF)   {
-// 		SDK_TFATAL_ERROR("Set V Count once a frame.");
-// 	} else {
-// 		OSIntrMode intr_mode;
-// 		s32 current_count;
-//
-// 		intr_mode = EnableIrqFlag();
-// 		current_count = reg_GX_VCOUNT;
-//
-// 		if(current_count < 202 || current_count > 211) {
-// 			SDK_TFATAL_ERROR("Current V Counter out of range(%d). it must be 202 to 211.", current_count);
-// 		} else if(count > current_count)   {
-// 			SDK_TFATAL_ERROR("Cannot advance the V Counter");
-// 		} else {
-// 			reg_GX_VCOUNT = (u16)count;
-// 			vblank_count = *(vu32 *)HW_VBLANK_COUNT_BUF;
-// 		}
-//
-// 		(void)SetIrqFlag(intr_mode);
-// 	}
-// }
-//
-// static inline s32 GX_GetVCountEqVal (void)
-// {
-// 	u16 val = reg_GX_DISPSTAT;
-// 	return ((val >> 8) & 0x00ff) | ((val << 1) & 0x0100);
-// }
-//
-// static inline void GX_SetPower (int gxbit_power)
-// {
-// 	GX_POWER_ASSERT(gxbit_power);
-// 	reg_GX_POWCNT = (u16)((reg_GX_POWCNT & ~GX_POWER_ALL) | gxbit_power);
-// }
-//
-// static inline GXPower GX_GetPower ()
-// {
-// 	return (GXPower)(reg_GX_POWCNT & GX_POWER_ALL);
-// }
-//
-// static inline void GXi_PowerLCD (BOOL enable)
-// {
-// 	if (enable) {
-// 		reg_GX_POWCNT |= REG_GX_POWCNT_LCD_MASK;
-// 	} else {
-// 		reg_GX_POWCNT &= ~REG_GX_POWCNT_LCD_MASK;
-// 	}
-// }
-//
-// #define GX_PowerLCD(x)    SDK_ERR("GX_PowerLCD() is discontinued. please use PM_SetLCDPower()\n")
-// #define GX_PowerLCDTop(x) SDK_ERR("GX_PowerLCDTop() is discontinued. please use PM_SetLCDPower()\n")
-// #define GX_PowerLCDBot(x) SDK_ERR("GX_PowerLCDBot() is discontinued. please use PM_SetLCDPower()\n")
-// #define GX_POWER_LCD_TOP  SDK_ERR("GX_POWER_LCD_TOP is discontinued. please use PM_SetLCDPower()\n")
-// #define GX_POWER_LCD_BOT  SDK_ERR("GX_POWER_LCD_BOT is discontinued. please use PM_SetLCDPower()\n")
-// #define GX_POWER_LCD      SDK_ERR("GX_POWER_LCD is discontinued. please use PM_SetLCDPower()\n")
-//
-// static inline void GX_Power2D (BOOL enable)
-// {
-// 	if (enable) {
-// 		reg_GX_POWCNT |= (REG_GX_POWCNT_E2DG_MASK | REG_GX_POWCNT_E2DGB_MASK);
-// 	} else {
-// 		reg_GX_POWCNT &= ~(REG_GX_POWCNT_E2DG_MASK | REG_GX_POWCNT_E2DGB_MASK);
-// 	}
-// }
-//
-// static inline void GX_Power2DMain (BOOL enable)
-// {
-// 	if (enable) {
-// 		reg_GX_POWCNT |= REG_GX_POWCNT_E2DG_MASK;
-// 	} else {
-// 		reg_GX_POWCNT &= ~REG_GX_POWCNT_E2DG_MASK;
-// 	}
-// }
-//
-// static inline void GX_Power2DSub (BOOL enable)
-// {
-// 	if (enable) {
-// 		reg_GX_POWCNT |= REG_GX_POWCNT_E2DGB_MASK;
-// 	} else {
-// 		reg_GX_POWCNT &= ~REG_GX_POWCNT_E2DGB_MASK;
-// 	}
-// }
-//
-// static inline void GX_PowerRender (BOOL enable)
-// {
-// 	if (enable) {
-// 		reg_GX_POWCNT |= REG_GX_POWCNT_RE_MASK;
-// 	} else {
-// 		reg_GX_POWCNT &= ~REG_GX_POWCNT_RE_MASK;
-// 	}
-// }
-//
-// static inline void GX_PowerGeometry (BOOL enable)
-// {
-// 	if (enable) {
-// 		reg_GX_POWCNT |= REG_GX_POWCNT_GE_MASK;
-// 	} else {
-// 		reg_GX_POWCNT &= ~REG_GX_POWCNT_GE_MASK;
-// 	}
-// }
-//
-// static inline void GX_Power3D (BOOL enable)
-// {
-// 	if (enable) {
-// 		reg_GX_POWCNT |= (REG_GX_POWCNT_GE_MASK | REG_GX_POWCNT_RE_MASK);
-// 	} else {
-// 		reg_GX_POWCNT &= ~(REG_GX_POWCNT_GE_MASK | REG_GX_POWCNT_RE_MASK);
-// 	}
-// }
-//
-// static inline void GX_SetDispSelect (GXDispSelect sel)
-// {
-// 	GX_DISP_SELECT_ASSERT(sel);
-//
-// 	reg_GX_POWCNT = (u16)((reg_GX_POWCNT & ~REG_GX_POWCNT_DSEL_MASK) |
-// 	                      (sel << REG_GX_POWCNT_DSEL_SHIFT));
-// }
-//
-// static inline GXDispSelect GX_GetDispSelect (void)
-// {
-// 	return (GXDispSelect)((reg_GX_POWCNT & REG_GX_POWCNT_DSEL_MASK) >> REG_GX_POWCNT_DSEL_SHIFT);
-// }
-//
-// static inline void GX_InitEx (u32 dma_no)
-// {
-// 	SDK_ASSERT(dma_no <= MI_DMA_MAX_NUM || dma_no == GX_DMA_NOT_USE);
-//
-// 	GXi_DmaId = dma_no;
-// 	GX_Init();
-// }
-//
-// static inline u32 GX_GetDefaultDMA (void)
-// {
-// 	return GXi_DmaId;
-// }
+static inline GXBGScrOffset GX_GetBGScrOffset ()
+{
+	return (GXBGScrOffset)((reg_GX_DISPCNT & REG_GX_DISPCNT_BGSCREENOFFSET_MASK) >>
+	                       REG_GX_DISPCNT_BGSCREENOFFSET_SHIFT);
+}
+
+static inline void GX_SetBGScrOffset (GXBGScrOffset offset)
+{
+	GX_BGSCROFFSET_ASSERT(offset);
+	reg_GX_DISPCNT = (u32)((reg_GX_DISPCNT & ~REG_GX_DISPCNT_BGSCREENOFFSET_MASK) |
+	                       (offset << REG_GX_DISPCNT_BGSCREENOFFSET_SHIFT));
+}
+
+static inline GXBGCharOffset GX_GetBGCharOffset ()
+{
+	return (GXBGCharOffset)((reg_GX_DISPCNT & REG_GX_DISPCNT_BGCHAROFFSET_MASK)
+	                        >> REG_GX_DISPCNT_BGCHAROFFSET_SHIFT);
+}
+
+static inline void GX_SetBGCharOffset (GXBGCharOffset offset)
+{
+	GX_BGCHAROFFSET_ASSERT(offset);
+	reg_GX_DISPCNT = (u32)((reg_GX_DISPCNT & ~REG_GX_DISPCNT_BGCHAROFFSET_MASK) |
+	                       (offset << REG_GX_DISPCNT_BGCHAROFFSET_SHIFT));
+}
+
+static inline void GX_SetVisiblePlane (int plane)
+{
+	GX_PLANEMASK_ASSERT(plane);
+
+	reg_GX_DISPCNT = (u32)((reg_GX_DISPCNT & ~REG_GX_DISPCNT_DISPLAY_MASK) |
+	                       (plane << REG_GX_DISPCNT_DISPLAY_SHIFT));
+}
+
+static inline int GX_GetVisiblePlane (void)
+{
+	return (int)((reg_GX_DISPCNT & REG_GX_DISPCNT_DISPLAY_MASK) >> REG_GX_DISPCNT_DISPLAY_SHIFT);
+}
+
+static inline void GXS_SetVisiblePlane (int plane)
+{
+	GX_PLANEMASK_ASSERT(plane);
+
+	reg_GXS_DB_DISPCNT = (u32)((reg_GXS_DB_DISPCNT & ~REG_GXS_DB_DISPCNT_DISPLAY_MASK) |
+	                           (plane << REG_GXS_DB_DISPCNT_DISPLAY_SHIFT));
+}
+
+static inline int GXS_GetVisiblePlane (void)
+{
+	return (int)((reg_GXS_DB_DISPCNT & REG_GXS_DB_DISPCNT_DISPLAY_MASK)
+	             >> REG_GXS_DB_DISPCNT_DISPLAY_SHIFT);
+}
+
+static inline void GX_SetVisibleWnd (int window)
+{
+	GX_WNDMASK_ASSERT(window);
+
+	reg_GX_DISPCNT = (u32)((reg_GX_DISPCNT &
+	                        ~(REG_GX_DISPCNT_W0_MASK |
+	                          REG_GX_DISPCNT_W1_MASK |
+	                          REG_GX_DISPCNT_OW_MASK)) | (window << REG_GX_DISPCNT_W0_SHIFT));
+}
+
+static inline int GX_GetVisibleWnd (void)
+{
+	return (int)((reg_GX_DISPCNT & (REG_GX_DISPCNT_W0_MASK |
+	                                REG_GX_DISPCNT_W1_MASK |
+	                                REG_GX_DISPCNT_OW_MASK)) >> REG_GX_DISPCNT_W0_SHIFT);
+}
+
+static inline void GXS_SetVisibleWnd (int window)
+{
+	GX_WNDMASK_ASSERT(window);
+
+	reg_GXS_DB_DISPCNT = (u32)((reg_GXS_DB_DISPCNT &
+	                            ~(REG_GXS_DB_DISPCNT_W0_MASK |
+	                              REG_GXS_DB_DISPCNT_W1_MASK |
+	                              REG_GXS_DB_DISPCNT_OW_MASK)) |
+	                           (window << REG_GXS_DB_DISPCNT_W0_SHIFT));
+}
+
+static inline int GXS_GetVisibleWnd (void)
+{
+	return (int)((reg_GXS_DB_DISPCNT & (REG_GXS_DB_DISPCNT_W0_MASK |
+	                                    REG_GXS_DB_DISPCNT_W1_MASK |
+	                                    REG_GXS_DB_DISPCNT_OW_MASK))
+	             >> REG_GXS_DB_DISPCNT_W0_SHIFT);
+}
+
+static inline void GX_SetOBJVRamModeChar (GXOBJVRamModeChar mode)
+{
+	GX_OBJVRAMMODE_CHAR_ASSERT(mode);
+
+	reg_GX_DISPCNT = (u32)(reg_GX_DISPCNT &
+	                       ~(REG_GX_DISPCNT_EXOBJ_CH_MASK | REG_GX_DISPCNT_OBJMAP_CH_MASK) | mode);
+}
+
+static inline GXOBJVRamModeChar GX_GetOBJVRamModeChar (void)
+{
+	return (GXOBJVRamModeChar)(reg_GX_DISPCNT &
+	                           (REG_GX_DISPCNT_EXOBJ_CH_MASK | REG_GX_DISPCNT_OBJMAP_CH_MASK));
+}
+
+static inline void GXS_SetOBJVRamModeChar (GXOBJVRamModeChar mode)
+{
+	GXS_OBJVRAMMODE_CHAR_ASSERT(mode);
+
+	reg_GXS_DB_DISPCNT = (u32)(reg_GXS_DB_DISPCNT &
+	                           ~(REG_GXS_DB_DISPCNT_EXOBJ_CH_MASK |
+	                             REG_GXS_DB_DISPCNT_OBJMAP_CH_MASK) | mode);
+}
+
+static inline GXOBJVRamModeChar GXS_GetOBJVRamModeChar (void)
+{
+	return (GXOBJVRamModeChar)(reg_GXS_DB_DISPCNT &
+	                           (REG_GXS_DB_DISPCNT_EXOBJ_CH_MASK |
+	                            REG_GXS_DB_DISPCNT_OBJMAP_CH_MASK));
+}
+
+static inline void GX_SetOBJVRamModeBmp (GXOBJVRamModeBmp mode)
+{
+	GX_OBJVRAMMODE_BMP_ASSERT(mode);
+
+	reg_GX_DISPCNT = (u32)(reg_GX_DISPCNT &
+	                       ~(REG_GX_DISPCNT_EXOBJ_BM_MASK | REG_GX_DISPCNT_OBJMAP_BM_MASK) | mode);
+}
+
+static inline GXOBJVRamModeBmp GX_GetOBJVRamModeBmp (void)
+{
+	return (GXOBJVRamModeBmp)(reg_GX_DISPCNT &
+	                          (REG_GX_DISPCNT_EXOBJ_BM_MASK | REG_GX_DISPCNT_OBJMAP_BM_MASK));
+}
+
+static inline void GXS_SetOBJVRamModeBmp (GXOBJVRamModeBmp mode)
+{
+	GXS_OBJVRAMMODE_BMP_ASSERT(mode);
+	reg_GXS_DB_DISPCNT = (u32)(reg_GXS_DB_DISPCNT & ~(REG_GXS_DB_DISPCNT_OBJMAP_BM_MASK) | mode);
+}
+
+static inline GXOBJVRamModeBmp GXS_GetOBJVRamModeBmp (void)
+{
+	return (GXOBJVRamModeBmp)(reg_GXS_DB_DISPCNT & REG_GXS_DB_DISPCNT_OBJMAP_BM_MASK);
+}
+
+static inline void GX_BlankScr (BOOL blank)
+{
+	SDK_WARNING((1 == 0), "GX_BlankScr is obsolete, please use GX_DispOn/GX_DispOff instead.");
+	if (blank) {
+		reg_GX_DISPCNT |= REG_GX_DISPCNT_BLANK_MASK;
+	} else {
+		reg_GX_DISPCNT &= ~REG_GX_DISPCNT_BLANK_MASK;
+	}
+}
+
+static inline void GXS_DispOff (void)
+{
+	reg_GXS_DB_DISPCNT &= ~REG_GXS_DB_DISPCNT_MODE_MASK;
+}
+
+static inline void GXS_DispOn (void)
+{
+	reg_GXS_DB_DISPCNT |= REG_GXS_DB_DISPCNT_MODE_MASK;
+}
+
+static inline void GX_HBlankOBJProc (BOOL proc)
+{
+	if (proc) {
+		reg_GX_DISPCNT |= REG_GX_DISPCNT_OH_MASK;
+	} else {
+		reg_GX_DISPCNT &= ~REG_GX_DISPCNT_OH_MASK;
+	}
+}
+
+static inline void GXS_HBlankOBJProc (BOOL proc)
+{
+	if (proc) {
+		reg_GXS_DB_DISPCNT |= REG_GXS_DB_DISPCNT_OH_MASK;
+	} else {
+		reg_GXS_DB_DISPCNT &= ~REG_GXS_DB_DISPCNT_OH_MASK;
+	}
+}
+
+static inline void GX_SetMasterBrightness (int brightness)
+{
+	GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, brightness);
+}
+
+static inline int GX_GetMasterBrightness (void)
+{
+	return GXx_GetMasterBrightness_(&reg_GX_MASTER_BRIGHT);
+}
+
+static inline void GXS_SetMasterBrightness (int brightness)
+{
+	GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, brightness);
+}
+
+static inline int GXS_GetMasterBrightness (void)
+{
+	return GXx_GetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT);
+}
+
+static inline s32 GX_IsHBlank (void)
+{
+	return (reg_GX_DISPSTAT & REG_GX_DISPSTAT_HBLK_MASK);
+}
+
+static inline s32 GX_IsVBlank (void)
+{
+	return (reg_GX_DISPSTAT & REG_GX_DISPSTAT_VBLK_MASK);
+}
+
+static inline s32 GX_IsVCountEq (void)
+{
+	return (reg_GX_DISPSTAT & REG_GX_DISPSTAT_LYC_MASK);
+}
+
+static inline void GX_VCountEqIntr (BOOL enable)
+{
+	if (enable) {
+		reg_GX_DISPSTAT |= REG_GX_DISPSTAT_VQI_MASK;
+	} else {
+		reg_GX_DISPSTAT &= ~REG_GX_DISPSTAT_VQI_MASK;
+	}
+}
+
+static inline s32 GX_GetVCount ()
+{
+	return reg_GX_VCOUNT;
+}
+
+#ifdef PM_GX_SETVCOUNT
+static inline void GX_SetVCount (s32 count)
+{
+	static vu32 vblank_count;
+
+	if(count < 202 || count > 211) {
+		SDK_TFATAL_ERROR("V Counter out of range(%d). it must be 202 to 211.", count);
+	} else if(vblank_count == *(vu32 *)HW_VBLANK_COUNT_BUF)   {
+		SDK_TFATAL_ERROR("Set V Count once a frame.");
+	} else {
+		OSIntrMode intr_mode;
+		s32 current_count;
+
+		intr_mode = OS_DisableInterrupts();
+		current_count = reg_GX_VCOUNT;
+
+		if(current_count < 202 || current_count > 211) {
+			SDK_TFATAL_ERROR("Current V Counter out of range(%d). it must be 202 to 211.", current_count);
+		} else if(count > current_count)   {
+			SDK_TFATAL_ERROR("Cannot advance the V Counter");
+		} else {
+			reg_GX_VCOUNT = (u16)count;
+			vblank_count = *(vu32 *)HW_VBLANK_COUNT_BUF;
+		}
+
+		(void)OS_RestoreInterrupts(intr_mode);
+	}
+}
+#endif
+
+static inline s32 GX_GetVCountEqVal (void)
+{
+	u16 val = reg_GX_DISPSTAT;
+	return ((val >> 8) & 0x00ff) | ((val << 1) & 0x0100);
+}
+
+static inline void GX_SetPower (int gxbit_power)
+{
+	GX_POWER_ASSERT(gxbit_power);
+	reg_GX_POWCNT = (u16)((reg_GX_POWCNT & ~GX_POWER_ALL) | gxbit_power);
+}
+
+static inline GXPower GX_GetPower ()
+{
+	return (GXPower)(reg_GX_POWCNT & GX_POWER_ALL);
+}
+
+static inline void GXi_PowerLCD (BOOL enable)
+{
+	if (enable) {
+		reg_GX_POWCNT |= REG_GX_POWCNT_LCD_MASK;
+	} else {
+		reg_GX_POWCNT &= ~REG_GX_POWCNT_LCD_MASK;
+	}
+}
+
+#define GX_PowerLCD(x)    SDK_ERR("GX_PowerLCD() is discontinued. please use PM_SetLCDPower()\n")
+#define GX_PowerLCDTop(x) SDK_ERR("GX_PowerLCDTop() is discontinued. please use PM_SetLCDPower()\n")
+#define GX_PowerLCDBot(x) SDK_ERR("GX_PowerLCDBot() is discontinued. please use PM_SetLCDPower()\n")
+#define GX_POWER_LCD_TOP  SDK_ERR("GX_POWER_LCD_TOP is discontinued. please use PM_SetLCDPower()\n")
+#define GX_POWER_LCD_BOT  SDK_ERR("GX_POWER_LCD_BOT is discontinued. please use PM_SetLCDPower()\n")
+#define GX_POWER_LCD      SDK_ERR("GX_POWER_LCD is discontinued. please use PM_SetLCDPower()\n")
+
+static inline void GX_Power2D (BOOL enable)
+{
+	if (enable) {
+		reg_GX_POWCNT |= (REG_GX_POWCNT_E2DG_MASK | REG_GX_POWCNT_E2DGB_MASK);
+	} else {
+		reg_GX_POWCNT &= ~(REG_GX_POWCNT_E2DG_MASK | REG_GX_POWCNT_E2DGB_MASK);
+	}
+}
+
+static inline void GX_Power2DMain (BOOL enable)
+{
+	if (enable) {
+		reg_GX_POWCNT |= REG_GX_POWCNT_E2DG_MASK;
+	} else {
+		reg_GX_POWCNT &= ~REG_GX_POWCNT_E2DG_MASK;
+	}
+}
+
+static inline void GX_Power2DSub (BOOL enable)
+{
+	if (enable) {
+		reg_GX_POWCNT |= REG_GX_POWCNT_E2DGB_MASK;
+	} else {
+		reg_GX_POWCNT &= ~REG_GX_POWCNT_E2DGB_MASK;
+	}
+}
+
+static inline void GX_PowerRender (BOOL enable)
+{
+	if (enable) {
+		reg_GX_POWCNT |= REG_GX_POWCNT_RE_MASK;
+	} else {
+		reg_GX_POWCNT &= ~REG_GX_POWCNT_RE_MASK;
+	}
+}
+
+static inline void GX_PowerGeometry (BOOL enable)
+{
+	if (enable) {
+		reg_GX_POWCNT |= REG_GX_POWCNT_GE_MASK;
+	} else {
+		reg_GX_POWCNT &= ~REG_GX_POWCNT_GE_MASK;
+	}
+}
+
+static inline void GX_Power3D (BOOL enable)
+{
+	if (enable) {
+		reg_GX_POWCNT |= (REG_GX_POWCNT_GE_MASK | REG_GX_POWCNT_RE_MASK);
+	} else {
+		reg_GX_POWCNT &= ~(REG_GX_POWCNT_GE_MASK | REG_GX_POWCNT_RE_MASK);
+	}
+}
+
+static inline void GX_SetDispSelect (GXDispSelect sel)
+{
+	GX_DISP_SELECT_ASSERT(sel);
+
+	reg_GX_POWCNT = (u16)((reg_GX_POWCNT & ~REG_GX_POWCNT_DSEL_MASK) |
+	                      (sel << REG_GX_POWCNT_DSEL_SHIFT));
+}
+
+static inline GXDispSelect GX_GetDispSelect (void)
+{
+	return (GXDispSelect)((reg_GX_POWCNT & REG_GX_POWCNT_DSEL_MASK) >> REG_GX_POWCNT_DSEL_SHIFT);
+}
+
+static inline void GX_InitEx (u32 dma_no)
+{
+	SDK_ASSERT(dma_no <= MI_DMA_MAX_NUM || dma_no == GX_DMA_NOT_USE);
+
+	GXi_DmaId = dma_no;
+	GX_Init();
+}
+
+static inline u32 GX_GetDefaultDMA (void)
+{
+	return GXi_DmaId;
+}
 #endif
 
 #ifdef __cplusplus

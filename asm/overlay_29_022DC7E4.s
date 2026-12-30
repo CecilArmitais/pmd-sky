@@ -1410,10 +1410,10 @@ _022DDBFC: .word STATUS_ICON_CONTROL_PTR
 	arm_func_start ov29_022DDC00
 ov29_022DDC00: ; 0x022DDC00
 	stmdb sp!, {r3, lr}
-	ldr r0, _022DDC8C ; =0x027E0068
+	ldr r0, _022DDC8C ; =_027E0068
 	mov r1, #0x2000
 	bl MemZero
-	ldr r1, _022DDC8C ; =0x027E0068
+	ldr r1, _022DDC8C ; =_027E0068
 	ldr r0, _022DDC90 ; =ov29_023735EC
 	ldr r3, _022DDC94 ; =ov29_02373690
 	ldr r2, _022DDC98 ; =ov29_023735FC
@@ -1447,7 +1447,7 @@ _022DDC58:
 	str r1, [r0]
 	ldmia sp!, {r3, pc}
 	.align 2, 0
-_022DDC8C: .word 0x027E0068
+_022DDC8C: .word _027E0068
 _022DDC90: .word ov29_023735EC
 _022DDC94: .word ov29_02373690
 _022DDC98: .word ov29_023735FC

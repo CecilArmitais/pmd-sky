@@ -15,7 +15,7 @@ void DirectoryFile_ExtractDirectoryFile(struct directory *pack_file, char *file_
   FileRom_Veneer_FileInit(&pack_file->opened_file);
   FileRom_HandleOpen(&pack_file->opened_file,file_path);
   FileRom_HandleRead(&pack_file->opened_file,&pack_file->zero,8);
-  FileRom_HandleSeek(&pack_file->opened_file,8,0);
+  FileRom_HandleSeek(&pack_file->opened_file,8,FS_SEEK_SET);
   u32 toc_total_size = pack_file->nb_entry_table_of_content * sizeof(struct directory_entry);
   struct directory_entry *toc_alloc = (struct directory_entry *) MemAlloc(toc_total_size, 0);
   pack_file->table_of_content = toc_alloc;
@@ -34,7 +34,7 @@ u32 DirectoryFile_GetDirectoryFileSize(struct directory* pack_file, u32 file_ind
 u32 DirectoryFile_LoadDirectoryFile(struct directory *pack_file,void *output_buffer,u32 file_index) {
   FileRom_InitDataTransfer();
   struct directory_entry *toc_entry = &pack_file->table_of_content[file_index];
-  FileRom_HandleSeek(&pack_file->opened_file,toc_entry->offset,0);
+  FileRom_HandleSeek(&pack_file->opened_file,toc_entry->offset,FS_SEEK_SET);
   FileRom_HandleRead(&pack_file->opened_file,output_buffer,toc_entry->length);
   FileRom_StopDataTransfer();
   return toc_entry->length;

@@ -7,7 +7,7 @@ extern "C" {
 
 #include <nitro/misc.h>
 #include <nitro/types.h>
-//#include <nitro/memorymap.h>
+#include <nitro/memorymap.h>
 
 #define MI_DMA_MAX_NUM             3
 

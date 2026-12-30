@@ -3,10 +3,7 @@
 #include "main_0200224C.h"
 #include "main_0200238C.h"
 #include <debug.h>
-
-struct unk_0229B220 {
-    u8 field_0x0[0x28];
-};
+#include <nitro.h>
 
 struct unk_020AF000 {
     OSMessage *field_0x0;
@@ -27,7 +24,7 @@ struct unk_02006C1C {
     s32 field_0x20;
 };
 
-extern struct unk_0229B220 _0229B220;
+extern OSVAlarm _0229B220;
 extern struct thread_descriptor _020AEFB4;
 extern struct thread_descriptor _020AEFC8;
 extern struct priority_mutex _020AEFDC;
@@ -39,15 +36,6 @@ extern struct game_thread _020AF154;
 extern u8 _0229B248[0x4000];
 extern u8 _0229F248[0x4000];
 extern u8 _020924D8[];
-extern u32 OS_IRQTable[];
-
-void OS_InitVAlarm(void);
-void OS_CreateVAlarm(struct unk_0229B220 *alarm);
-void OS_SetPeriodicVAlarm(struct unk_0229B220 *alarm, s32 tick, s32 delay,
-                          void (*handler)(void *), void *arg);
-void OS_SetIrqFunction(u32 mask, void (*func)(void));
-u32 OS_EnableIrqMask(u32 mask);
-u32 PM_SetLcdPower(u32 sw);
 
 bool8 GetHeldButtons(s32 index, u16 *out);
 void GetReleasedStylus(struct unk_02006C1C *out);
@@ -251,12 +239,12 @@ void TaskProcBoot(void)
                     _020AEF7C.field_0xb = 0;
                     PM_GoSleepMode(0xC, 0, 0);
                 } else if (_020AEF7C.field_0x14 == 0) {
-                    if (PM_SetLcdPower(0)) {
+                    if (PM_SetLCDPower(PM_LCD_POWER_OFF)) {
                         _020AEF7C.field_0x14 = 1;
                     }
                 }
             } else if (_020AEF7C.field_0x14 != 0) {
-                if (PM_SetLcdPower(1)) {
+                if (PM_SetLCDPower(PM_LCD_POWER_ON)) {
                     _020AEF7C.field_0x14 = 0;
                 }
             }

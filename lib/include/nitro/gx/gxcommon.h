@@ -4,7 +4,7 @@
 #if !(defined(SDK_WIN32) || defined(SDK_FROM_TOOL))
 
 #include <nitro/misc.h>
-//#include <nitro/memorymap.h>
+#include <nitro/memorymap.h>
 
 #endif
 

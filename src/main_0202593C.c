@@ -2,9 +2,7 @@
 #include "main_02025788.h"
 #include "main_0200330C.h"
 #include "file_rom.h"
-
-u8* strcpy(u8* dest, u8* src);
-u8* strncpy(u8* dest, u8* src, u32 n);
+#include <string.h>
 
 extern u16 TEMP_ALLOCATED_BUFFER_CONTROLLER[];
 extern u8 TEMP_ALLOCATED_BUFFER_ZONE[];
@@ -12,9 +10,9 @@ extern u8 TEMP_ALLOCATED_BUFFER_ZONE[];
 extern s8 GetLanguage();
 extern s8 _020AFCEC;
 extern const char * _020AFCF0[10];
-extern struct file_stream _022A59C0;
+extern FSFile _022A59C0;
 
-void FileClose(struct file_stream* file);
+void FileClose(FSFile* file);
 
 void sub_020257FC(void)
 {
@@ -74,7 +72,7 @@ void CopyNStringFromId(char* buf, int string_id, int buf_len)
     strncpy(buf,buffer,buf_len);
 }
 
-extern struct file_stream _022A7A0C;
+extern FSFile _022A7A0C;
 extern const char _0209AAD8;
 extern const char _022A7A08;
 
@@ -83,7 +81,7 @@ void LoadTblTalk(void)
     FileRom_InitDataTransfer();
     FileRom_Veneer_FileInit(&_022A7A0C);
     FileRom_HandleOpen(&_022A7A0C,&_0209AAD8);
-    FileRom_HandleSeek(&_022A7A0C,0x33c,0);
+    FileRom_HandleSeek(&_022A7A0C,0x33c,FS_SEEK_SET);
     FileRom_HandleRead(&_022A7A0C,&_022A7A08,2);
     FileRom_StopDataTransfer();
 }

@@ -105,22 +105,22 @@ typedef struct SNDInstPos {
     #pragma warning(default : 4200)
 #endif
 
-void Snd_AssignWaveArc(struct SNDBankData * bank, int index, struct SNDWaveArc * waveArc);
-void Snd_DestroyBank(struct SNDBankData * bank);
-void Snd_DestroyWaveArc(struct SNDWaveArc * waveArc);
+void SND_AssignWaveArc(struct SNDBankData * bank, int index, struct SNDWaveArc * waveArc);
+void SND_DestroyBank(struct SNDBankData * bank);
+void SND_DestroyWaveArc(struct SNDWaveArc * waveArc);
 
-BOOL Snd_ReadInstData(const struct SNDBankData * bank, int prgNo, int key, struct SNDInstData * inst);
-BOOL Snd_WriteInstData(struct SNDBankData * bank, int prgNo, int key, const struct SNDInstData * inst);
+BOOL SND_ReadInstData(const struct SNDBankData * bank, int prgNo, int key, struct SNDInstData * inst);
+BOOL SND_WriteInstData(struct SNDBankData * bank, int prgNo, int key, const struct SNDInstData * inst);
 
-struct SNDInstPos Snd_GetFirstInstDataPos(const struct SNDBankData * bank);
-BOOL Snd_GetNextInstData(const struct SNDBankData * bank, struct SNDInstData * inst, struct SNDInstPos * pos);
+struct SNDInstPos SND_GetFirstInstDataPos(const struct SNDBankData * bank);
+BOOL SND_GetNextInstData(const struct SNDBankData * bank, struct SNDInstData * inst, struct SNDInstPos * pos);
 
-u32 Snd_GetWaveDataCount(const struct SNDWaveArc * waveArc);
-void Snd_SetWaveDataAddress(struct SNDWaveArc * waveArc, int index, const SNDWaveData * address);
-const SNDWaveData * Snd_GetWaveDataAddress(const struct SNDWaveArc * waveArc, int index);
+u32 SND_GetWaveDataCount(const struct SNDWaveArc * waveArc);
+void SND_SetWaveDataAddress(struct SNDWaveArc * waveArc, int index, const SNDWaveData * address);
+const SNDWaveData * SND_GetWaveDataAddress(const struct SNDWaveArc * waveArc, int index);
 
 #ifdef SDK_ARM7
-    BOOL Snd_NoteOn(struct SNDExChannel * ch_p, int key, int velocity, s32 length, const struct SNDBankData * bank, const struct SNDInstData * inst);
+    BOOL SND_NoteOn(struct SNDExChannel * ch_p, int key, int velocity, s32 length, const struct SNDBankData * bank, const struct SNDInstData * inst);
 #endif
 
 #ifdef __cplusplus

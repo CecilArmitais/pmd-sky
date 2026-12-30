@@ -5,6 +5,8 @@
 extern "C" {
 #endif
 
+#include <nitro/misc.h>
+
 void MI_Init(void);
 
 #ifdef __cplusplus

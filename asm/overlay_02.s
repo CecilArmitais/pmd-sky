@@ -438,7 +438,7 @@ _02329A34:
 	sub r2, r2, r1
 	beq _02329A58
 	mov r0, #0
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 _02329A58:
 	ldr r2, [sp, #8]
 	ldr r1, _02329AFC ; =0x00005544
@@ -765,7 +765,7 @@ FrmHeap_AllocFromHead: ; 0x02329E4C
 	beq _02329E9C
 	mov r1, r3
 	mov r0, #0
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 _02329E9C:
 	mov r0, r5
 	str r6, [r4]
@@ -792,7 +792,7 @@ FrmHeap_AllocFromTail: ; 0x02329EA8
 	beq _02329EF4
 	mov r1, r5
 	mov r0, #0
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 _02329EF4:
 	mov r0, r5
 	str r5, [r4, #4]
@@ -1264,7 +1264,7 @@ ClearChar: ; 0x0232A474
 	ldr r2, [sp, #0x18]
 	mov r1, ip
 	mov r2, r2, lsl #3
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	ldmia sp!, {r3, r4, r5, pc}
 _0232A4A4:
 	ldr r4, [sp, #0x18]
@@ -1766,7 +1766,7 @@ ClearContinuous: ; 0x0232AB94
 	mov r0, r1
 	mul r2, lr, r2
 	ldr r1, [r3]
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	ldmia sp!, {r3, pc}
 	arm_func_end ClearContinuous
 
@@ -1798,7 +1798,7 @@ _0232AC3C:
 	mov r0, r6
 	mov r1, sb
 	mov r2, r4
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	ldr r0, [r7, #8]
 	add r8, r8, #1
 	cmp r8, r0
@@ -2881,7 +2881,7 @@ _0232BB5C:
 _0232BB60:
 	cmp r0, #0
 	bne _0232BB6C
-	bl WaitForever2
+	bl OS_Terminate
 _0232BB6C:
 	mov r4, #1
 _0232BB70:
@@ -3060,14 +3060,14 @@ Nns_SndMain: ; 0x0232BDA0
 	mov r4, #0
 _0232BDA8:
 	mov r0, r4
-	bl Snd_RecvCommandReply
+	bl SND_RecvCommandReply
 	cmp r0, #0
 	bne _0232BDA8
 	bl Nnsi_SndPlayerMain
 	bl Nnsi_SndCaptureMain
 	bl Nnsi_SndArcStrmMain
 	mov r0, #0
-	bl Snd_FlushCommand
+	bl SND_FlushCommand
 	ldmia sp!, {r4, pc}
 	arm_func_end Nns_SndMain
 
@@ -3079,13 +3079,13 @@ BeginSleep: ; 0x0232BDD0
 	mov r1, r0
 	mov r2, r0
 	mov r3, r0
-	bl Snd_StopTimer
-	bl Snd_GetCurrentCommandTag
+	bl SND_StopTimer
+	bl SND_GetCurrentCommandTag
 	mov r4, r0
 	mov r0, #1
-	bl Snd_FlushCommand
+	bl SND_FlushCommand
 	mov r0, r4
-	bl Snd_WaitForCommandProc
+	bl SND_WaitForCommandProc
 	ldmia sp!, {r4, pc}
 	arm_func_end BeginSleep
 
@@ -3103,7 +3103,7 @@ Nns_SndUnlockChannel: ; 0x0232BE14
 	movs r4, r0
 	ldmeqia sp!, {r4, pc}
 	mov r1, #0
-	bl Snd_UnlockChannel
+	bl SND_UnlockChannel
 	ldr r0, _0232BE40 ; =ov02_023568E0
 	mvn r1, r4
 	ldr r2, [r0, #8]
@@ -3357,7 +3357,7 @@ _0232C0E8: .word ov02_02356D44
 	arm_func_start Nnsi_SndPlayerMain
 Nnsi_SndPlayerMain: ; 0x0232C0EC
 	stmdb sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
-	bl Snd_GetPlayerStatus
+	bl SND_GetPlayerStatus
 	mov fp, r0
 	ldr r0, _0232C244 ; =ov02_023568F8
 	mov r1, #0
@@ -3365,7 +3365,7 @@ Nnsi_SndPlayerMain: ; 0x0232C0EC
 	movs r6, r0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	mov r4, #0x8000
-	ldr r5, _0232C248 ; =_020AE224
+	ldr r5, _0232C248 ; =SNDi_DecibelTable
 	rsb r4, r4, #0
 _0232C118:
 	ldr r0, _0232C244 ; =ov02_023568F8
@@ -3376,7 +3376,7 @@ _0232C118:
 	cmp r1, #0
 	bne _0232C148
 	ldr r0, [r6, #0x30]
-	bl Snd_IsFinishedCommandTag
+	bl SND_IsFinishedCommandTag
 	cmp r0, #0
 	movne r0, #1
 	strneb r0, [r6, #0x2d]
@@ -3441,7 +3441,7 @@ _0232C218:
 	cmp r0, #0
 	beq _0232C234
 	ldrb r0, [r6, #0x3c]
-	bl Snd_StartPreparedSeq
+	bl SND_StartPreparedSeq
 	mov r0, #0
 	strb r0, [r6, #0x2f]
 _0232C234:
@@ -3452,7 +3452,7 @@ _0232C234:
 	.align 2, 0
 	arm_func_end Nnsi_SndPlayerMain
 _0232C244: .word ov02_023568F8
-_0232C248: .word _020AE224
+_0232C248: .word SNDi_DecibelTable
 _0232C24C: .word 0x00007FFF
 
 	arm_func_start Nnsi_SndPlayerAllocSeqPlayer
@@ -3514,17 +3514,17 @@ Nnsi_SndPlayerStartSeq: ; 0x0232C2F4
 	mov r5, r0
 	ldrb r0, [r5, #0x3c]
 	ldr r4, [r5, #4]
-	bl Snd_PrepareSeq
+	bl SND_PrepareSeq
 	ldr r2, [r4, #0x1c]
 	cmp r2, #0
 	beq _0232C320
 	ldrb r0, [r5, #0x3c]
 	ldr r1, _0232C340 ; =0x0000FFFF
-	bl Snd_SetTrackAllocatableChannel
+	bl SND_SetTrackAllocatableChannel
 _0232C320:
 	mov r0, r5
 	bl InitPlayer
-	bl Snd_GetCurrentCommandTag
+	bl SND_GetCurrentCommandTag
 	str r0, [r5, #0x30]
 	mov r0, #1
 	strb r0, [r5, #0x2f]
@@ -3672,7 +3672,7 @@ ForceStopSeq: ; 0x0232C4D0
 	bl SND_SetPlayerVolume
 _0232C4F0:
 	ldrb r0, [r4, #0x3c]
-	bl Snd_StopSeq
+	bl SND_StopSeq
 	mov r0, r4
 	bl ShutdownPlayer__0232CD9C
 	ldmia sp!, {r4, pc}
@@ -3831,7 +3831,7 @@ Nns_SndStrmStart: ; 0x0232C6CC
 	mov r2, r2, lsl r0
 	ldr r0, [r4, #0x44]
 	mov r3, r1
-	bl Snd_StartTimer
+	bl SND_StartTimer
 	ldr r0, [r4, #0x24]
 	mov r0, r0, lsl #0x1e
 	movs r0, r0, asr #0x1f
@@ -3875,12 +3875,12 @@ _0232C760:
 	add r0, r4, r5, lsl #3
 	ldr r0, [r0, #4]
 	add r0, r1, r0
-	bl Snd_CalcChannelVolume
+	bl SND_CalcChannelVolume
 	mov r2, r0
 	mov r0, r8, lsl r5
 	and r1, r2, #0xff
 	mov r2, r2, asr #8
-	bl Snd_SetChannelVolume
+	bl SND_SetChannelVolume
 	ldr r0, [r7, #0x48]
 	add r6, r6, #1
 	cmp r6, r0
@@ -3904,7 +3904,7 @@ ForceStopStrm: ; 0x0232C7A8
 	mov r2, r2, lsl r0
 	ldr r0, [r4, #0x44]
 	mov r3, r1
-	bl Snd_StopTimer
+	bl SND_StopTimer
 	add r0, r4, #8
 	bl PM_DeletePreSleepCallback
 	add r0, r4, #0x14
@@ -3912,12 +3912,12 @@ ForceStopStrm: ; 0x0232C7A8
 	ldr r0, [r4, #0x24]
 	bic r0, r0, #2
 	str r0, [r4, #0x24]
-	bl Snd_GetCurrentCommandTag
+	bl SND_GetCurrentCommandTag
 	mov r5, r0
 	mov r0, #1
-	bl Snd_FlushCommand
+	bl SND_FlushCommand
 	mov r0, r5
-	bl Snd_WaitForCommandProc
+	bl SND_WaitForCommandProc
 _0232C810:
 	mov r0, r4
 	bl ShutdownStrm
@@ -3984,7 +3984,7 @@ _0232C8B4:
 	ldr r0, [r4, #0x24]
 	mov r1, r5
 	mov r2, #0
-	bl Snd_SetChannelVolume
+	bl SND_SetChannelVolume
 	str r5, [r4, #0x50]
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
@@ -4011,15 +4011,15 @@ Nnsi_SndCaptureStop: ; 0x0232C8EC
 	ldr r0, [r4, #0x24]
 	ldr r1, [r4, #0x28]
 	moveq r2, #0
-	bl Snd_StopTimer
+	bl SND_StopTimer
 	cmp r7, #0
 	beq _0232C974
-	bl Snd_GetCurrentCommandTag
+	bl SND_GetCurrentCommandTag
 	mov r5, r0
 	mov r0, #1
-	bl Snd_FlushCommand
+	bl SND_FlushCommand
 	mov r0, r5
-	bl Snd_WaitForCommandProc
+	bl SND_WaitForCommandProc
 	ldr r6, _0232C9D8 ; =ov02_0235729C
 	mov r5, #0
 _0232C95C:
@@ -4052,7 +4052,7 @@ _0232C9A4:
 	mov r1, r0
 	mov r2, r0
 	mov r3, r0
-	bl Snd_SetOutputSelector
+	bl SND_SetOutputSelector
 _0232C9C4:
 	mov r0, #0
 	str r0, [r4]
@@ -4079,13 +4079,13 @@ Nnsi_SndCaptureBeginSleep: ; 0x0232C9DC
 	ldr r1, [r3, #0x28]
 	movlt r2, #0
 	mov r3, #0
-	bl Snd_StopTimer
-	bl Snd_GetCurrentCommandTag
+	bl SND_StopTimer
+	bl SND_GetCurrentCommandTag
 	mov r4, r0
 	mov r0, #1
-	bl Snd_FlushCommand
+	bl SND_FlushCommand
 	mov r0, r4
-	bl Snd_WaitForCommandProc
+	bl SND_WaitForCommandProc
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0232CA34: .word ov02_02357294
@@ -4104,11 +4104,11 @@ Nnsi_SndCaptureEndSleep: ; 0x0232CA3C
 	mov r0, #0
 	ldr r2, [r4, #0x14]
 	str r0, [r4, #0x1c]
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	ldr r1, [r4, #0x10]
 	ldr r2, [r4, #0x14]
 	mov r0, #0
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	ldr r0, [r4, #0xc]
 	ldr r1, [r4, #0x14]
 	bl DC_FlushRange
@@ -4123,7 +4123,7 @@ Nnsi_SndCaptureEndSleep: ; 0x0232CA3C
 	ldr r0, [r4, #0x24]
 	ldr r1, [r4, #0x28]
 	movlt r2, #0
-	bl Snd_StartTimer
+	bl SND_StartTimer
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0232CAB8: .word ov02_02357294
@@ -4138,7 +4138,7 @@ Nns_SndArcInitOnMemory: ; 0x0232CAC0
 	mov r0, r4
 	mov r1, r5
 	mov r2, #0x30
-	bl MTi_CpuCopy32
+	bl MIi_CpuCopy32
 	ldr r0, [r5, #0x18]
 	mov r3, #0
 	cmp r0, #0
@@ -4602,12 +4602,12 @@ NewSection: ; 0x0232D060
 	arm_func_start EraseSync
 EraseSync: ; 0x0232D09C
 	stmdb sp!, {r4, lr}
-	bl Snd_GetCurrentCommandTag
+	bl SND_GetCurrentCommandTag
 	mov r4, r0
 	mov r0, #1
-	bl Snd_FlushCommand
+	bl SND_FlushCommand
 	mov r0, r4
-	bl Snd_WaitForCommandProc
+	bl SND_WaitForCommandProc
 	ldmia sp!, {r4, pc}
 	arm_func_end EraseSync
 
@@ -4686,7 +4686,7 @@ _0232D1B8:
 	beq _0232D1D4
 	mov r0, r6
 	mov r1, r7
-	bl Snd_AssignWaveArc
+	bl SND_AssignWaveArc
 _0232D1D4:
 	add r7, r7, #1
 	cmp r7, #4
@@ -4936,7 +4936,7 @@ DisposeCallback: ; 0x0232D508
 	mov r7, r0
 	mov r6, r2
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r5, r0
 	mov r0, r4
 	bl Nns_SndArcSetCurrent
@@ -4952,7 +4952,7 @@ _0232D54C:
 	mov r0, r4
 	bl Nns_SndArcSetCurrent
 	mov r0, r5
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end DisposeCallback
 
@@ -4968,7 +4968,7 @@ BankDisposeCallback: ; 0x0232D560
 	add r1, r5, r4
 	bl SND_InvalidateBankData
 	mov r0, r5
-	bl Snd_DestroyBank
+	bl SND_DestroyBank
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end BankDisposeCallback
 
@@ -4984,7 +4984,7 @@ WaveArcDisposeCallback: ; 0x0232D590
 	add r1, r5, r4
 	bl SND_InvalidateWaveData
 	mov r0, r5
-	bl Snd_DestroyWaveArc
+	bl SND_DestroyWaveArc
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end WaveArcDisposeCallback
 
@@ -4996,7 +4996,7 @@ WaveArcTableDisposeCallback: ; 0x0232D5C0
 	mov r2, r3
 	bl DisposeCallback
 	mov r0, r4
-	bl Snd_DestroyWaveArc
+	bl SND_DestroyWaveArc
 	ldmia sp!, {r4, pc}
 	arm_func_end WaveArcTableDisposeCallback
 
@@ -5009,13 +5009,13 @@ SingleWaveDisposeCallback: ; 0x0232D5E0
 	mov r6, r1
 	mov r0, r5
 	mov r1, r4
-	bl Snd_GetWaveDataAddress
+	bl SND_GetWaveDataAddress
 	cmp r7, r0
 	bne _0232D618
 	mov r0, r5
 	mov r1, r4
 	mov r2, #0
-	bl Snd_SetWaveDataAddress
+	bl SND_SetWaveDataAddress
 _0232D618:
 	mov r0, r7
 	add r1, r7, r6
@@ -5030,12 +5030,12 @@ LoadSingleWave: ; 0x0232D628
 	mov r7, r1
 	mov r6, r2
 	mov r5, r3
-	bl Snd_GetWaveDataAddress
+	bl SND_GetWaveDataAddress
 	cmp r0, #0
 	movne r0, #1
 	ldmneia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	mov r0, r8
-	bl Snd_GetWaveDataCount
+	bl SND_GetWaveDataCount
 	ldr r1, [r8, #0x38]
 	sub r0, r0, #1
 	add r1, r1, r7
@@ -5071,7 +5071,7 @@ LoadSingleWave: ; 0x0232D628
 	mov r0, r8
 	mov r1, r7
 	mov r2, r5
-	bl Snd_SetWaveDataAddress
+	bl SND_SetWaveDataAddress
 	mov r0, #1
 	ldmia sp!, {r3, r4, r5, r6, r7, r8, sb, pc}
 	.align 2, 0
@@ -5088,7 +5088,7 @@ LoadSingleWaves: ; 0x0232D6F0
 	mov r6, r2
 	mov r5, r3
 	ldr r4, [sp, #0x40]
-	bl Snd_GetFirstInstDataPos
+	bl SND_GetFirstInstDataPos
 	ldr r1, [sp]
 	ldr r0, [sp, #4]
 	str r1, [sp, #8]
@@ -5100,7 +5100,7 @@ LoadSingleWaves: ; 0x0232D6F0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, r8, sb, sl, pc}
 	add r1, sp, #0x10
 	mov r0, r7
-	bl Snd_GetNextInstData
+	bl SND_GetNextInstData
 	cmp r0, #0
 	beq _0232D7A4
 	add sl, sp, #0x10
@@ -5124,7 +5124,7 @@ _0232D78C:
 	mov r0, r7
 	mov r1, sl
 	mov r2, sb
-	bl Snd_GetNextInstData
+	bl SND_GetNextInstData
 	cmp r0, #0
 	bne _0232D754
 _0232D7A4:
@@ -5273,7 +5273,7 @@ _0232D940:
 Nnsi_SndArcStrmMain: ; 0x0232D990
 	stmdb sp!, {r3, r4, r5, r6, r7, lr}
 	ldr r7, _0232DA98 ; =ov02_02357F6C
-	ldr r4, _0232DA9C ; =_020AE224
+	ldr r4, _0232DA9C ; =SNDi_DecibelTable
 	mov r5, #0
 _0232D9A0:
 	ldr r1, [r7, #0x110]
@@ -5344,7 +5344,7 @@ _0232DA84:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
 _0232DA98: .word ov02_02357F6C
-_0232DA9C: .word _020AE224
+_0232DA9C: .word SNDi_DecibelTable
 	arm_func_end Nnsi_SndArcStrmMain
 
 	arm_func_start FreePlayer
@@ -5457,7 +5457,7 @@ RemoveCommandByPlayer: ; 0x0232DBEC
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	mov r7, r1
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	mov r0, r8
 	mov r1, #0
@@ -5483,7 +5483,7 @@ _0232DC44:
 	bne _0232DC14
 _0232DC50:
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, r5, r6, r7, r8, pc}
 	arm_func_end RemoveCommandByPlayer
 
@@ -5491,13 +5491,13 @@ _0232DC50:
 FreeCommandBuffer: ; 0x0232DC5C
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	ldr r0, _0232DC84 ; =ov02_023578DC
 	mov r1, r5
 	bl Nns_FndAppendListObject
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0232DC84: .word ov02_023578DC
@@ -10014,7 +10014,7 @@ Aoss_Rand: ; 0x0232FF34
 	mov r2, #0xc
 	bl Aoss_Memset
 	add r0, sp, #0
-	bl Rtc_GetTime
+	bl RTC_GetTime
 	cmp r0, #0
 	bne _0232FF66
 	ldr r0, [sp]
@@ -10086,14 +10086,14 @@ Set_Wlla_Bss_Info: ; 0x0232FFB8
 	add r0, r5, #0
 	add r0, #0xc
 	mov r2, #0x20
-	bl MTi_CpuCopy16
+	bl MIi_CpuCopy16
 	ldrh r0, [r5, #0x36]
 	add r1, r4, #0
 	add r1, #0x30
 	str r0, [r4, #0x24]
 	add r0, r5, #4
 	mov r2, #6
-	bl MTi_CpuCopy16
+	bl MIi_CpuCopy16
 	mov r1, #0
 	ldr r2, _02330040 ; =ov02_02352FD8
 	add r0, r1, #0
@@ -10159,7 +10159,7 @@ Get_Wlla_Ssid_Param: ; 0x02330044
 	mov r0, #0
 	add r1, #0xc
 	mov r2, #0x20
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	ldr r0, [r5]
 	add r1, r4, #0
 	strh r0, [r4, #0xa]
@@ -10226,11 +10226,11 @@ _023300BA:
 	mvn r0, r0
 	pop {r3, r4, r5, r6, r7, pc}
 _023300C0:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _02330158 ; =ov02_02359320
 	str r5, [r1]
 	str r6, [r1, #0xc]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r1, _02330158 ; =ov02_02359320
 	ldr r0, _0233015C ; =0x00005890
 	ldr r1, [r1]
@@ -10377,12 +10377,12 @@ _023301D8:
 _023301DA:
 	cmp r4, #0
 	bne _02330186
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _023301F4 ; =ov02_02359320
 	mov r2, #0
 	str r2, [r1]
 	str r2, [r1, #0xc]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	add r0, r5, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
@@ -11332,7 +11332,7 @@ _023308D4:
 	blx Wcm_PointApList
 	add r1, r5, #0
 	mov r2, #0xc0
-	bl MTi_CpuCopy32
+	bl MIi_CpuCopy32
 	add r4, r4, #1
 	add r5, #0xc0
 	cmp r4, r6
@@ -11352,7 +11352,7 @@ Apc_SearchStart__02331128: ; 0x023308FC
 	add r5, r0, #0
 	add r4, r1, #0
 	add r6, r2, #0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	add r7, r0, #0
 	ldr r1, _023309D8 ; =ov02_02359480
 	ldr r0, [sp]
@@ -11440,7 +11440,7 @@ _0233098E:
 	mov r1, #6
 	str r1, [r0, #0x18]
 	add r0, r7, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _023309B4:
@@ -11451,12 +11451,12 @@ _023309B4:
 	mov r1, #6
 	str r1, [r0, #0x18]
 	add r0, r7, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _023309CC:
 	add r0, r7, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
@@ -11470,7 +11470,7 @@ _023309E8: .word ov00_02318160
 	thumb_func_start Apc_SearchEnd__02331218
 Apc_SearchEnd__02331218: ; 0x023309EC
 	push {r4, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	add r4, r0, #0
 	ldr r0, _02330A24 ; =ov02_02359480
 	ldr r0, [r0, #0x18]
@@ -11486,12 +11486,12 @@ Apc_SearchEnd__02331218: ; 0x023309EC
 	mov r1, #4
 	str r1, [r0, #0x18]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r4, pc}
 _02330A1A:
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r4, pc}
 	.align 2, 0
@@ -11501,7 +11501,7 @@ _02330A24: .word ov02_02359480
 	thumb_func_start Apc_Disconnect
 Apc_Disconnect: ; 0x02330A28
 	push {r4, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	add r4, r0, #0
 	ldr r0, _02330A5C ; =ov02_02359480
 	ldr r0, [r0, #0x18]
@@ -11514,12 +11514,12 @@ Apc_Disconnect: ; 0x02330A28
 	mov r1, #4
 	str r1, [r0, #0x18]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r4, pc}
 _02330A50:
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r4, pc}
 	nop
@@ -11529,7 +11529,7 @@ _02330A5C: .word ov02_02359480
 	thumb_func_start Apc_End__0233128C
 Apc_End__0233128C: ; 0x02330A60
 	push {r4, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	add r4, r0, #0
 	ldr r0, _02330AB4 ; =ov02_02359480
 	ldr r0, [r0, #0x18]
@@ -11539,7 +11539,7 @@ Apc_End__0233128C: ; 0x02330A60
 	cmp r0, #3
 	beq _02330A82
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r4, pc}
 _02330A82:
@@ -11547,7 +11547,7 @@ _02330A82:
 	mov r1, #2
 	str r1, [r0, #0x18]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r4, pc}
 _02330A92:
@@ -11558,12 +11558,12 @@ _02330A92:
 	mov r1, #2
 	str r1, [r0, #0x18]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r4, pc}
 _02330AAA:
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r4, pc}
 	.align 2, 0
@@ -11576,7 +11576,7 @@ Apc_Connect__023312E4: ; 0x02330AB8
 	add r7, r0, #0
 	add r5, r1, #0
 	add r6, r2, #0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _02330B38 ; =ov02_02359480
 	add r4, r0, #0
 	str r6, [r1, #0xc]
@@ -11597,7 +11597,7 @@ _02330AE4:
 	add r0, r7, #0
 	ldr r1, [r1, #0x20]
 	mov r2, #0xc0
-	bl MTi_CpuCopy32
+	bl MIi_CpuCopy32
 	bl Apci_MoveIdleState__0233107C
 	cmp r0, #1
 	bne _02330B08
@@ -11605,7 +11605,7 @@ _02330AE4:
 	mov r1, #8
 	str r1, [r0, #0x18]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _02330B08:
@@ -11623,12 +11623,12 @@ _02330B08:
 	mov r1, #8
 	str r1, [r0, #0x18]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _02330B2E:
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
@@ -11641,7 +11641,7 @@ Apc_Init__02331368: ; 0x02330B3C
 	add r5, r1, #0
 	add r7, r0, #0
 	str r2, [sp]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	add r4, r0, #0
 	add r0, r5, #0
 	ldr r2, _02330BE8 ; =ov02_02359480
@@ -11685,7 +11685,7 @@ Apc_Init__02331368: ; 0x02330B3C
 	cmp r0, #0
 	beq _02330BA8
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 _02330BA8:
@@ -11703,7 +11703,7 @@ _02330BAE:
 	cmp r0, #3
 	beq _02330BCC
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 _02330BCC:
@@ -11711,12 +11711,12 @@ _02330BCC:
 	mov r1, #4
 	str r1, [r0, #0x18]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _02330BDC:
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
@@ -12221,7 +12221,7 @@ _02330F84:
 	blx Wcm_PointApList
 	add r1, r5, #0
 	mov r2, #0xc0
-	bl MTi_CpuCopy32
+	bl MIi_CpuCopy32
 	add r4, r4, #1
 	add r5, #0xc0
 	cmp r4, r6
@@ -12241,7 +12241,7 @@ Apc_SearchStart__023317D8: ; 0x02330FAC
 	add r5, r0, #0
 	add r4, r1, #0
 	add r6, r2, #0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	add r7, r0, #0
 	ldr r1, _02331080 ; =ov02_023594D0
 	ldr r0, [sp]
@@ -12324,7 +12324,7 @@ _02331036:
 	mov r1, #6
 	str r1, [r0, #0x2c]
 	add r0, r7, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _0233105C:
@@ -12335,12 +12335,12 @@ _0233105C:
 	mov r1, #6
 	str r1, [r0, #0x2c]
 	add r0, r7, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _02331074:
 	add r0, r7, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
@@ -12354,7 +12354,7 @@ _02331090: .word ov00_02318160
 	thumb_func_start Apc_SearchEnd__023318C0
 Apc_SearchEnd__023318C0: ; 0x02331094
 	push {r4, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	add r4, r0, #0
 	ldr r0, _023310C8 ; =ov02_023594D0
 	ldr r0, [r0, #0x2c]
@@ -12367,12 +12367,12 @@ Apc_SearchEnd__023318C0: ; 0x02331094
 	mov r1, #4
 	str r1, [r0, #0x2c]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r4, pc}
 _023310BC:
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r4, pc}
 	nop
@@ -12382,7 +12382,7 @@ _023310C8: .word ov02_023594D0
 	thumb_func_start Apc_End__023318F8
 Apc_End__023318F8: ; 0x023310CC
 	push {r4, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	add r4, r0, #0
 	ldr r0, _02331120 ; =ov02_023594D0
 	ldr r0, [r0, #0x2c]
@@ -12392,7 +12392,7 @@ Apc_End__023318F8: ; 0x023310CC
 	cmp r0, #3
 	beq _023310EE
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r4, pc}
 _023310EE:
@@ -12400,7 +12400,7 @@ _023310EE:
 	mov r1, #2
 	str r1, [r0, #0x2c]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r4, pc}
 _023310FE:
@@ -12411,12 +12411,12 @@ _023310FE:
 	mov r1, #2
 	str r1, [r0, #0x2c]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r4, pc}
 _02331116:
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r4, pc}
 	.align 2, 0
@@ -12429,7 +12429,7 @@ Apc_Connect__02331950: ; 0x02331124
 	add r7, r0, #0
 	add r5, r1, #0
 	add r6, r2, #0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _023311A4 ; =ov02_023594D0
 	add r4, r0, #0
 	str r6, [r1, #0x58]
@@ -12450,7 +12450,7 @@ _02331150:
 	add r0, r7, #0
 	ldr r1, [r1, #0x4c]
 	mov r2, #0xc0
-	bl MTi_CpuCopy32
+	bl MIi_CpuCopy32
 	bl Apci_MoveIdleState__0233172C
 	cmp r0, #1
 	bne _02331174
@@ -12458,7 +12458,7 @@ _02331150:
 	mov r1, #8
 	str r1, [r0, #0x2c]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _02331174:
@@ -12476,12 +12476,12 @@ _02331174:
 	mov r1, #8
 	str r1, [r0, #0x2c]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _0233119A:
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
@@ -12494,7 +12494,7 @@ Apc_Init__023319D4: ; 0x023311A8
 	add r5, r1, #0
 	add r7, r0, #0
 	str r2, [sp]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	add r4, r0, #0
 	add r0, r5, #0
 	ldr r2, _02331254 ; =ov02_023594D0
@@ -12539,7 +12539,7 @@ Apc_Init__023319D4: ; 0x023311A8
 	cmp r0, #0
 	beq _02331216
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 _02331216:
@@ -12557,7 +12557,7 @@ _0233121C:
 	cmp r0, #3
 	beq _0233123A
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 _0233123A:
@@ -12565,12 +12565,12 @@ _0233123A:
 	mov r1, #4
 	str r1, [r0, #0x2c]
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _0233124A:
 	add r0, r4, #0
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.align 2, 0
@@ -12639,7 +12639,7 @@ _023312C4: .word ov02_023594D0
 	thumb_func_start AtermApc_InitEventBuf
 AtermApc_InitEventBuf: ; 0x023312C8
 	push {r3, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _023312E8 ; =ov02_023594D0
 	mov r2, #0
 	str r2, [r1, #0x68]
@@ -12651,7 +12651,7 @@ _023312DA:
 	stmia r3!, {r1}
 	cmp r2, #4
 	blt _023312DA
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	pop {r3, pc}
 	.align 2, 0
 _023312E8: .word ov02_023594D0
@@ -12661,7 +12661,7 @@ _023312EC: .word ov02_02359554
 	thumb_func_start AtermApc_GetEvent
 AtermApc_GetEvent: ; 0x023312F0
 	push {r3, r4, r5, lr}
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _02331320 ; =ov02_023594D0
 	ldr r5, [r1, #0x6c]
 	ldr r2, [r1, #0x68]
@@ -12680,7 +12680,7 @@ _02331304:
 	mov r2, #0
 	str r2, [r1, #0x6c]
 _02331316:
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	add r0, r4, #0
 	pop {r3, r4, r5, pc}
 	nop
@@ -19730,7 +19730,7 @@ Dwci_CommentlDispEx: ; 0x02334C3C
 	movne r0, #0
 	ldmneia sp!, {r3, r4, r5, r6, r7, pc}
 	ldr r0, _02334CFC ; =ov02_023530D0
-	ldr r1, _02334D00 ; =GX_LoadBG0Scr
+	ldr r1, _02334D00 ; =GXS_LoadBG0Scr
 	bl Dwci_CmnlLoadResource
 	ldr r3, _02334D04 ; =0x01920000
 	ldr r2, _02334D08 ; =0x04001010
@@ -19768,7 +19768,7 @@ Dwci_CommentlDispEx: ; 0x02334C3C
 	.align 2, 0
 _02334CF8: .word ov02_0235AA0C
 _02334CFC: .word ov02_023530D0
-_02334D00: .word GX_LoadBG0Scr
+_02334D00: .word GXS_LoadBG0Scr
 _02334D04: .word 0x01920000
 _02334D08: .word 0x04001010
 _02334D0C: .word ov02_0235AA98
@@ -20209,7 +20209,7 @@ Dwci_HLlLoad: ; 0x02335268
 	mov r4, r0
 	ldr r1, [r1]
 	mov r2, #0xc0
-	bl MTi_CpuCopy32Fast
+	bl MIi_CpuCopyFast
 	mov r0, r4
 	bl Dwci_ArclRelease
 	mov r0, #1
@@ -24080,7 +24080,7 @@ Dwci_AosslInit: ; 0x023386D8
 	mov r0, #0
 	mov r2, #0x104
 	strb r0, [r3]
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	mov r3, #0x50
 	mov r2, #0xc
 	ldr r0, _023387DC ; =ov02_023528FC
@@ -24131,7 +24131,7 @@ _02338744:
 	cmp r0, #0
 	addeq sp, sp, #0x104
 	ldmeqia sp!, {pc}
-	bl WaitForever2
+	bl OS_Terminate
 	add sp, sp, #0x104
 	ldmia sp!, {pc}
 	.align 2, 0
@@ -24319,12 +24319,12 @@ Main_InitGame: ; 0x023389D8
 	bl OS_IsTickAvailable
 	cmp r0, #0
 	bne _02338A10
-	bl WaitForever2
+	bl OS_Terminate
 _02338A10:
 	bl OS_IsAlarmAvailable
 	cmp r0, #0
 	bne _02338A20
-	bl WaitForever2
+	bl OS_Terminate
 _02338A20:
 	mov r0, #0
 	bl GX_VBlankIntr
@@ -24332,7 +24332,7 @@ _02338A20:
 	mvn r0, #0
 	bl FS_Init
 	bl TP_Init
-	bl Rtc_Init
+	bl RTC_Init
 	bl GX_DispOff
 	ldr r1, _02338A98 ; =0x04001000
 	ldr r0, [r1]
@@ -24814,7 +24814,7 @@ Dwci_MovlInit: ; 0x02338FA0
 	bl Dwci_MovStartAdmitChild
 	cmp r0, #0
 	bne _0233904C
-	bl WaitForever2
+	bl OS_Terminate
 _0233904C:
 	mov r0, #0
 	ldr r1, _02339088 ; =Move_TaskFramework
@@ -24995,7 +24995,7 @@ _0233924C:
 	bl Dwci_GetChildInfo
 	add r1, r4, #0x1c000
 	mov r2, #0x16
-	bl MTi_CpuCopy16
+	bl MIi_CpuCopy16
 	ldr r0, _023393D8 ; =ov02_0235AA90
 	ldr r0, [r0]
 	add r0, r0, #0x1e000
@@ -25115,7 +25115,7 @@ Dwci_RakulInit: ; 0x023393E0
 	blx Atermi_ApConfigStart
 	cmp r0, #1
 	beq _0233942C
-	bl WaitForever2
+	bl OS_Terminate
 _0233942C:
 	mov r0, #0xa
 	bl OS_Sleep
@@ -25134,7 +25134,7 @@ Dwci_RakulEnd: ; 0x0233944C
 	blx Atermi_ApConfigEnd
 	cmp r0, #1
 	beq _02339460
-	bl WaitForever2
+	bl OS_Terminate
 _02339460:
 	ldr r0, _0233946C ; =ov02_0235AA94
 	bl Dwci_HeaplFree
@@ -25179,7 +25179,7 @@ _023394D4:
 	blx Atermi_ApConfigGetResult
 	cmp r0, #1
 	beq _023394E8
-	bl WaitForever2
+	bl OS_Terminate
 _023394E8:
 	ldr r0, [sp, #0x20]
 	cmp r0, #0
@@ -25212,7 +25212,7 @@ Dwci_RakulSetResult: ; 0x0233952C
 	blx Atermi_ApConfigGetResult
 	cmp r0, #1
 	beq _02339548
-	bl WaitForever2
+	bl OS_Terminate
 _02339548:
 	add r0, sp, #0
 	bl Dwci_SettinglSetRaku
@@ -26517,7 +26517,7 @@ SceneOptInfo_DrawInfo: ; 0x0233A508
 	ldrb r3, [sp, #0x19]
 	str r3, [sp, #0x10]
 	ldrb r3, [sp, #0x14]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	add r0, sp, #0x2e
 	add r1, sp, #0x1a
 	mov r2, #0x14
@@ -26590,7 +26590,7 @@ _0233A614:
 	add r0, sp, #0x1a
 	mov r1, #0x14
 	str r4, [sp, #8]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	add r0, sp, #0x2e
 	add r1, sp, #0x1a
 	mov r2, #0x14
@@ -26600,7 +26600,7 @@ _0233A698:
 	ldr r2, _0233A708 ; =ov02_023537D4
 	add r0, sp, #0x1a
 	mov r1, #0x14
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	add r0, sp, #0x2e
 	add r1, sp, #0x1a
 	mov r2, #0x14
@@ -28680,12 +28680,12 @@ Dwci_SceneOptMovUser: ; 0x0233BF6C
 	mov r0, #0
 	add r1, sp, #0x10
 	mov r2, #0x16
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	ldrb r2, [r5, #1]
 	add r0, r5, #2
 	add r1, sp, #0x10
 	mov r2, r2, lsl #1
-	bl MTi_CpuCopy16
+	bl MIi_CpuCopy16
 	mov r0, #0x1c
 	str r0, [sp]
 	mov r0, #2
@@ -33576,7 +33576,7 @@ _0233FF88:
 	add r0, sp, #0x10
 	mov r1, #8
 	rsb r3, r3, #0
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	add r0, sp, #0x1c
 	add r1, sp, #0x10
 	mov r2, #8
@@ -35475,7 +35475,7 @@ SceneSetList_DrawAddress: ; 0x02341930
 	ldrb r3, [ip, #3]
 	str r3, [sp, #8]
 	ldrb r3, [ip]
-	bl OS_SnPrintf
+	bl OS_SNPrintf
 	add r0, sp, #0x1c
 	add r1, sp, #0xc
 	mov r2, #0x10
@@ -40024,7 +40024,7 @@ SceneSetTest_InitAc: ; 0x023453DC
 	ldr r0, _02345470 ; =ov02_02352D54
 	add r1, sp, #4
 	mov r2, #0xc
-	bl MTi_CpuCopy32
+	bl MIi_CpuCopy32
 	add r1, sp, #0
 	mov r0, #0
 	bl Dwci_GetParam2
@@ -41171,16 +41171,16 @@ Dwci_SceneSetUsbReady1: ; 0x02346174
 	mov r0, #2
 	bl Dwci_CmnlStep
 	add r0, sp, #0x16
-	bl GetDsFirmwareUserSettings
+	bl OS_GetOwnerInfo
 	add r1, sp, #0
 	mov r0, #0
 	mov r2, #0x16
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	ldrh r2, [sp, #0x30]
 	add r0, sp, #0x1a
 	add r1, sp, #0
 	mov r2, r2, lsl #1
-	bl MTi_CpuCopy16
+	bl MIi_CpuCopy16
 	add r0, sp, #0
 	mov r1, #0x28
 	bl Dwci_CmnlMsgNameDraw
@@ -41642,7 +41642,7 @@ Dwci_ScreenlInit: ; 0x02346750
 	add r1, ip, #4
 	mov r2, #0x600
 	str ip, [r3]
-	bl MTi_CpuCopy32Fast
+	bl MIi_CpuCopyFast
 	ldr r1, _023467AC ; =Screen_TaskLoad
 	mov r0, #1
 	mov r2, #0
@@ -41702,7 +41702,7 @@ _02346820:
 	mov r0, r8
 	mov r1, r4
 	mov r2, r6
-	bl MTi_CpuCopy16
+	bl MIi_CpuCopy16
 	add r5, r5, #1
 	cmp r5, r7
 	add r8, r8, #0x40
@@ -41766,7 +41766,7 @@ Screen_TaskCopyPltt: ; 0x023468DC
 	mov r4, r0
 	mov r2, #0x20
 	ldmib r1, {r0, r1}
-	bl MTi_CpuCopy16
+	bl MIi_CpuCopy16
 	mov r1, r4
 	mov r0, #1
 	bl Dwci_TsklDelete
@@ -41799,7 +41799,7 @@ Screen_TaskSetPltt: ; 0x02346934
 	ldr r0, [r1, #4]
 	mov r1, #0x5000000
 	mov r2, #0x200
-	bl MTi_CpuCopy16
+	bl MIi_CpuCopy16
 	mov r1, r4
 	mov r0, #1
 	bl Dwci_TsklDelete
@@ -42388,12 +42388,12 @@ Dwci_SearchlBegin: ; 0x02347090
 	ldr r1, [r1]
 	mov r2, #0x348
 	add r1, r1, #0x1300
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	ldr r0, _02347150 ; =ov02_0235AB44
 	ldr r1, _02347154 ; =Search_Callback
 	ldr r0, [r0]
 	mov r2, #3
-	bl WM_InitializeEx
+	bl WM_Initialize
 	cmp r0, #2
 	movne r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
@@ -42557,7 +42557,7 @@ _023472D8:
 	bl Search_StartScan
 	ldmia sp!, {r3, pc}
 _023472E0:
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _023472E8: .word ov02_0235AB44
@@ -43408,7 +43408,7 @@ Dwci_SettinglEraseAll: ; 0x02347D68
 	mov r0, #0
 	ldr r1, [r1]
 	mov r2, #0x400
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	ldr r0, _02347E14 ; =ov02_0235AB48
 	mov r3, #0
 	mov r2, #0xff
@@ -44584,7 +44584,7 @@ Dwci_UsbaplBegin: ; 0x02348CB0
 	str r1, [r3, #0xb8c]
 	ldr r0, [r4]
 	ldr r1, _02348E20 ; =UsbAc_CbWm
-	bl WM_InitializeEx
+	bl WM_Initialize
 	cmp r0, #2
 	bne _02348E04
 _02348D08:
@@ -44617,7 +44617,7 @@ _02348D3C:
 	add r1, r1, #0x1300
 	strh r0, [r1, #0x7c]
 	add r0, sp, #0
-	bl GetDsFirmwareUserSettings
+	bl OS_GetOwnerInfo
 	ldr r1, _02348E1C ; =ov02_0235AB58
 	ldr r0, _02348E28 ; =ov02_02352E04
 	ldr r1, [r1]
@@ -44803,7 +44803,7 @@ _02348FE0:
 	bl UsbAc_StartScan
 	ldmia sp!, {r3, pc}
 _02348FE8:
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _02348FF0: .word ov02_0235AB58
@@ -45928,7 +45928,7 @@ Dwci_Mov_Mbp_Init: ; 0x02349F3C
 	mov r5, r0
 	add r0, sp, #0x28
 	mov r4, r1
-	bl GetDsFirmwareUserSettings
+	bl OS_GetOwnerInfo
 	ldrb r2, [sp, #0x12]
 	ldrb r1, [sp, #0x29]
 	ldrh r3, [sp, #0x42]
@@ -45984,7 +45984,7 @@ _02349FC4:
 	bl MB_Init
 	cmp r0, #0
 	beq _0234A030
-	bl WaitForever2
+	bl OS_Terminate
 _0234A030:
 	mov r0, #0x100
 	mov r1, #1
@@ -46019,7 +46019,7 @@ _0234A08C:
 	bl Dwci_Mov_Mbp_RegistFile
 	cmp r0, #0
 	ldmneia sp!, {r3, r4, r5, pc}
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r3, r4, r5, pc}
 	arm_func_end Dwci_Mov_Mbp_Start
 
@@ -46095,7 +46095,7 @@ Dwci_Mov_Mbp_AcceptChild: ; 0x0234A178
 	mov r0, #1
 	mvn r0, r0, lsl r4
 	mov r5, r0, lsl #0x10
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0234A214 ; =ov02_0235AB60
 	ldr r3, [r1]
 	ldrh r2, [r3, #2]
@@ -46121,7 +46121,7 @@ Dwci_Mov_Mbp_AcceptChild: ; 0x0234A178
 	ldrh r1, [r2, #0xc]
 	and r1, r1, r5, lsr #16
 	strh r1, [r2, #0xc]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	bl MB_DisconnectChild
 	ldmia sp!, {r3, r4, r5, pc}
@@ -46140,7 +46140,7 @@ Dwci_Mov_Mbp_KickChild: ; 0x0234A218
 	mov r0, #1
 	mvn r0, r0, lsl r4
 	mov r5, r0, lsl #0x10
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0234A2EC ; =ov02_0235AB60
 	ldr r3, [r1]
 	ldrh r2, [r3, #2]
@@ -46166,12 +46166,12 @@ Dwci_Mov_Mbp_KickChild: ; 0x0234A218
 	ldrh r1, [r2, #0xc]
 	and r1, r1, r5, lsr #16
 	strh r1, [r2, #0xc]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	bl MB_DisconnectChild
 	ldmia sp!, {r3, r4, r5, pc}
 _0234A2B4:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0234A2EC ; =ov02_0235AB60
 	mov r2, #1
 	ldr r3, [r1]
@@ -46183,7 +46183,7 @@ _0234A2B4:
 	ldrh r1, [r2, #2]
 	and r1, r1, r4
 	strh r1, [r2, #2]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0234A2EC: .word ov02_0235AB60
@@ -46200,7 +46200,7 @@ Dwci_Mov_Mbp_StartDownload: ; 0x0234A2F0
 	mov r0, #1
 	mvn r0, r0, lsl r4
 	mov r5, r0, lsl #0x10
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0234A3C4 ; =ov02_0235AB60
 	ldr r3, [r1]
 	ldrh r2, [r3, #2]
@@ -46226,12 +46226,12 @@ Dwci_Mov_Mbp_StartDownload: ; 0x0234A2F0
 	ldrh r1, [r2, #0xc]
 	and r1, r1, r5, lsr #16
 	strh r1, [r2, #0xc]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	bl MB_DisconnectChild
 	ldmia sp!, {r3, r4, r5, pc}
 _0234A38C:
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0234A3C4 ; =ov02_0235AB60
 	mov ip, #1
 	ldr r5, [r1]
@@ -46243,7 +46243,7 @@ _0234A38C:
 	ldrh r1, [r2, #8]
 	orr r1, r1, ip, lsl r4
 	strh r1, [r2, #8]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _0234A3C4: .word ov02_0235AB60
@@ -46270,7 +46270,7 @@ _0234A3E0:
 	bne _0234A484
 	mvn r0, r4, lsl r5
 	mov r6, r0, lsl #0x10
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r2, [r7]
 	ldrh r1, [r2, #2]
 	and r1, r1, r6, lsr #16
@@ -46295,7 +46295,7 @@ _0234A3E0:
 	ldrh r1, [r2, #0xc]
 	and r1, r1, r6, lsr #16
 	strh r1, [r2, #0xc]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r5
 	bl MB_DisconnectChild
 	b _0234A48C
@@ -46369,7 +46369,7 @@ _0234A528:
 	bne _0234A5D0
 	mvn r0, r6, lsl r7
 	mov sb, r0, lsl #0x10
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r2, [r4]
 	ldrh r1, [r2, #2]
 	and r1, r1, sb, lsr #16
@@ -46394,7 +46394,7 @@ _0234A528:
 	ldrh r1, [r2, #0xc]
 	and r1, r1, sb, lsr #16
 	strh r1, [r2, #0xc]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	mov r0, r7
 	bl MB_DisconnectChild
 _0234A5D0:
@@ -46472,12 +46472,12 @@ _0234A6A0:
 	ldmneia sp!, {r4, r5, r6, pc}
 	ldr r0, _0234A96C ; =ov02_0235AB60
 	ldr r6, [r0]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldrh r2, [r6, #2]
 	mov r1, #1
 	orr r1, r2, r1, lsl r5
 	strh r1, [r6, #2]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldr r1, _0234A96C ; =ov02_0235AB60
 	sub r3, r5, #1
 	mov r0, #0x1e
@@ -46508,7 +46508,7 @@ _0234A728:
 	mov r0, #1
 	mvn r0, r0, lsl r5
 	mov r4, r0, lsl #0x10
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0234A96C ; =ov02_0235AB60
 	ldr r3, [r1]
 	ldrh r2, [r3, #2]
@@ -46534,7 +46534,7 @@ _0234A728:
 	ldrh r1, [r2, #0xc]
 	and r1, r1, r4, lsr #16
 	strh r1, [r2, #0xc]
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	bl ParentStateCallback_Helper
 	ldmia sp!, {r4, r5, r6, pc}
 _0234A7B4:
@@ -46657,7 +46657,7 @@ _0234A958:
 	bl Dwci_Mov_Mbp_ChangeState
 	ldmia sp!, {r4, r5, r6, pc}
 _0234A964:
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
 _0234A96C: .word ov02_0235AB60
@@ -46715,7 +46715,7 @@ Dwci_Mov_Mbp_GetChildState: ; 0x0234A9F0
 	stmdb sp!, {r3, r4, r5, lr}
 	sub sp, sp, #0x10
 	mov r4, r0
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	ldr r1, _0234AAB4 ; =ov02_0235AB60
 	mov r3, #1
 	ldr r2, [r1]
@@ -46725,7 +46725,7 @@ Dwci_Mov_Mbp_GetChildState: ; 0x0234A9F0
 	mov r5, r0
 	tst r1, r4, lsr #16
 	bne _0234AA34
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	add sp, sp, #0x10
 	mov r0, #0
 	ldmia sp!, {r3, r4, r5, pc}
@@ -46735,7 +46735,7 @@ _0234AA34:
 	mov r2, #0xe
 	bl MI_CpuCopy8
 	mov r0, r5
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldrh r0, [sp, #4]
 	tst r0, r4, lsr #16
 	addne sp, sp, #0x10
@@ -46975,7 +46975,7 @@ DWCi_MOV_WH_StateInSetParentWEPKey: ; 0x0234AD1C
 	ldr r2, [r2, #4]
 	ldr r0, _0234AD7C ; =Dwci_Mov_WH_StateOutSetParentWepKey
 	add r2, r2, #0x13c0
-	bl WM_SetWepKey
+	bl WM_SetWEPKey
 	cmp r0, #2
 	moveq r0, #1
 	ldmeqia sp!, {r3, pc}
@@ -47303,7 +47303,7 @@ Dwci_Mov_WH_StateInEndParentKeyShare: ; 0x0234B18C
 	ldr r0, _0234B1B8 ; =ov02_0235AB64
 	ldr r0, [r0, #4]
 	add r0, r0, #0x1e00
-	bl WM_EndDataSharing__022C1BC0
+	bl WM_EndKeySharing
 	cmp r0, #2
 	moveq r0, #1
 	ldmeqia sp!, {r3, pc}
@@ -47402,7 +47402,7 @@ Dwci_Mov_WH_StateInEndChildKeyShare: ; 0x0234B28C
 	ldr r0, _0234B2D8 ; =ov02_0235AB64
 	ldr r0, [r0, #4]
 	add r0, r0, #0x1e00
-	bl WM_EndDataSharing__022C1BC0
+	bl WM_EndKeySharing
 	cmp r0, #2
 	moveq r0, #1
 	ldmeqia sp!, {r3, pc}
@@ -47753,7 +47753,7 @@ Dwci_Mov_WH_GetMeasureChannel: ; 0x0234B6D0
 	ldr r0, [r0, #0x40]
 	cmp r0, #7
 	beq _0234B6EC
-	bl WaitForever2
+	bl OS_Terminate
 _0234B6EC:
 	mov r0, #1
 	bl Dwci_Mov_WH_ChangeSysState
@@ -47893,7 +47893,7 @@ Dwci_Mov_WH_IndicateHandler: ; 0x0234B8A8
 	ldmneia sp!, {r3, pc}
 	mov r0, #9
 	bl Dwci_Mov_WH_ChangeSysState
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r3, pc}
 	arm_func_end Dwci_Mov_WH_IndicateHandler
 
@@ -47907,7 +47907,7 @@ Dwci_Mov_WH_StateInInitialize: ; 0x0234B8C8
 	ldr r0, [r0, #4]
 	mov r2, #2
 	add r0, r0, #0x80
-	bl WM_InitializeEx
+	bl WM_Initialize
 	cmp r0, #2
 	moveq r0, #1
 	ldmeqia sp!, {r3, pc}
@@ -47959,7 +47959,7 @@ Dwci_Mov_WH_ParentConnect: ; 0x0234B964
 	mov r4, r2
 	cmp r0, #1
 	beq _0234B990
-	bl WaitForever2
+	bl OS_Terminate
 	movs r0, #0
 _0234B990:
 	ldr r1, _0234BACC ; =ov02_0235AB64
@@ -48226,7 +48226,7 @@ Dwci_Mov_WH_End: ; 0x0234BCE4
 	ldr r0, [r0, #0x40]
 	cmp r0, #1
 	beq _0234BD00
-	bl WaitForever2
+	bl OS_Terminate
 _0234BD00:
 	mov r0, #3
 	bl Dwci_Mov_WH_ChangeSysState
@@ -48783,7 +48783,7 @@ _0234C468:
 	bl Dwci_Mov_WH_Reset
 	ldmia sp!, {r3, pc}
 _0234C470:
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234C478: .word ov02_0235AB6C
@@ -49348,7 +49348,7 @@ Dwci_ArclInit: ; 0x0234CB8C
 	bl FS_OpenFile
 	cmp r0, #0
 	bne _0234CBC8
-	bl WaitForever2
+	bl OS_Terminate
 _0234CBC8:
 	bl OS_GetLockID
 	ldr r2, _0234CD1C ; =ov02_0235AB70
@@ -49377,7 +49377,7 @@ _0234CBC8:
 	bl FS_RegisterArchiveName
 	cmp r0, #0
 	bne _0234CC38
-	bl WaitForever2
+	bl OS_Terminate
 _0234CC38:
 	ldr r0, _0234CD1C ; =ov02_0235AB70
 	ldr r1, _0234CD28 ; =UserProc
@@ -49402,7 +49402,7 @@ _0234CC38:
 	bl FS_LoadArchive
 	cmp r0, #0
 	bne _0234CC98
-	bl WaitForever2
+	bl OS_Terminate
 _0234CC98:
 	ldr r0, _0234CD1C ; =ov02_0235AB70
 	mov r1, #0
@@ -49468,7 +49468,7 @@ Dwci_ArclEnd: ; 0x0234CD3C
 	ldr r0, _0234CDC0 ; =ov02_0235AB70
 	ldr r0, [r0]
 	ldrh r0, [r0, #0xe4]
-	bl OS_ReleaseLockId
+	bl OS_ReleaseLockID
 	ldr r0, _0234CDC0 ; =ov02_0235AB70
 	mov r2, #0
 	ldr r1, [r0]
@@ -49502,14 +49502,14 @@ _0234CDE8:
 	ldr r0, _0234CE28 ; =ov02_0235AB70
 	ldr r0, [r0]
 	ldrh r0, [r0, #0xe4]
-	bl Card_LockRom
+	bl CARD_LockRom
 	mov r0, #0
 	ldmia sp!, {r3, pc}
 _0234CE00:
 	ldr r0, _0234CE28 ; =ov02_0235AB70
 	ldr r0, [r0]
 	ldrh r0, [r0, #0xe4]
-	bl Card_UnlockRom
+	bl CARD_UnlockRom
 	mov r0, #0
 	ldmia sp!, {r3, pc}
 _0234CE18:
@@ -49535,7 +49535,7 @@ CbRead: ; 0x0234CE2C
 	add r1, r2, r0
 	mov r2, lr
 	sub r0, ip, #2
-	bl Cardi_ReadRom
+	bl CARDi_ReadRom
 	mov r0, #6
 	add sp, sp, #0xc
 	ldmia sp!, {pc}
@@ -49576,7 +49576,7 @@ Dwci_ArclReadEx: ; 0x0234CE84
 	bl FS_OpenFile
 	cmp r0, #0
 	bne _0234CEC8
-	bl WaitForever2
+	bl OS_Terminate
 _0234CEC8:
 	ldr r1, [sp, #0x2c]
 	ldr r0, [sp, #0x28]
@@ -49807,7 +49807,7 @@ _0234D1D0:
 	add r0, r0, #0x210
 	cmp r5, r0
 	bne _0234D270
-	bl WaitForever2
+	bl OS_Terminate
 	b _0234D270
 _0234D1F0:
 	ldr r1, _0234D284 ; =ov02_0235AB74
@@ -49844,7 +49844,7 @@ _0234D254:
 	add r0, r0, #0x200
 	cmp r5, r0
 	bne _0234D270
-	bl WaitForever2
+	bl OS_Terminate
 _0234D270:
 	mov r0, r6
 	bl OS_EnableIrqMask
@@ -50157,7 +50157,7 @@ Dwci_CeinlSet: ; 0x0234D618
 	mov r0, #0
 	mov r2, #8
 	add sb, r6, r3
-	bl MTi_CpuClear32
+	bl MIi_CpuClear32
 	cmp r4, #0
 	mov sl, #0
 	addle sp, sp, #8
@@ -50169,11 +50169,11 @@ _0234D66C:
 	mov r0, sb
 	mov r1, r8
 	mov r2, r7
-	bl MTi_CpuCopy16
+	bl MIi_CpuCopy16
 	mov r0, r8
 	mov r1, r5
 	mov r2, r6
-	bl MTi_CpuCopy32
+	bl MIi_CpuCopy32
 	add sl, sl, #1
 	cmp sl, r4
 	add sb, sb, #6
@@ -50289,7 +50289,7 @@ Dwci_QuelPushBack: ; 0x0234D7B0
 	mov r7, r0
 	cmp r7, r1
 	bne _0234D7EC
-	bl WaitForever2
+	bl OS_Terminate
 _0234D7EC:
 	ldrb r1, [r5, #3]
 	mov r0, r6
@@ -50897,14 +50897,14 @@ Dwci_FntlDeleteBg: ; 0x0234DFC8
 	mov r1, r0
 	mov r0, #0
 	mov r2, #0x6000
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 	b _0234E01C
 _0234E008:
 	bl G2_GetBG0CharPtr
 	mov r1, r0
 	mov r0, #0
 	mov r2, #0x3000
-	bl MTi_CpuClear16
+	bl MIi_CpuClear16
 _0234E01C:
 	add r0, r4, #0x28
 	bl Dwci_HeaplFree
@@ -51461,7 +51461,7 @@ Dwci_HeaplInit: ; 0x0234E704
 	cmp r0, #0
 	str r0, [r1]
 	ldmneia sp!, {r4, pc}
-	bl WaitForever2
+	bl OS_Terminate
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0234E740: .word ov02_0235AB88
@@ -51496,7 +51496,7 @@ Dwci_HeaplAlloc: ; 0x0234E768
 	bl Nns_FndAllocFromExpHeapEx
 	movs r4, r0
 	bne _0234E7A0
-	bl WaitForever2
+	bl OS_Terminate
 _0234E7A0:
 	mov r0, r5
 	bl OS_EnableIrqMask
@@ -51574,7 +51574,7 @@ Dwci_IptlInit: ; 0x0234E858
 	bl TP_GetUserInfo
 	cmp r0, #0
 	bne _0234E888
-	bl WaitForever2
+	bl OS_Terminate
 _0234E888:
 	add r0, sp, #0
 	bl TP_SetCalibrateParam
@@ -51590,7 +51590,7 @@ _0234E888:
 	bl TP_CheckError
 	cmp r0, #0
 	beq _0234E8C4
-	bl WaitForever2
+	bl OS_Terminate
 _0234E8C4:
 	bl Dwci_IptlRead
 	add sp, sp, #8
@@ -52107,7 +52107,7 @@ Dwci_IptlCheckFold: ; 0x0234EF6C
 	movs r0, r0, asr #0xf
 	ldmneia sp!, {r3, pc}
 	mov r0, #1
-	bl PM_SetLcdPower
+	bl PM_SetLCDPower
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
 	ldr r0, _0234EFE0 ; =ov02_0235AB8C
@@ -52120,7 +52120,7 @@ _0234EFB4:
 	movs r0, r0, asr #0xf
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0
-	bl PM_SetLcdPower
+	bl PM_SetLCDPower
 	cmp r0, #0
 	ldrne r0, _0234EFE0 ; =ov02_0235AB8C
 	movne r1, #1
@@ -52155,7 +52155,7 @@ Dwci_ItrlIntr: ; 0x0234EFE8
 	mov r0, #1
 	ldrh r1, [r2]
 	strh r0, [r2]
-	bl ClearIrqFlag
+	bl OS_EnableInterrupts
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234F048: .word 0x04000210
@@ -52289,7 +52289,7 @@ Dwci_ObjlInit: ; 0x0234F190
 	mov r0, #0x200
 	mov r2, #0x800
 	str r1, [r3]
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	mov r5, #0
 	ldr r7, _0234F224 ; =ov02_0235ABAC
 	mov r6, r5
@@ -52522,7 +52522,7 @@ _0234F4A0:
 	add r0, r0, #0x18c
 	cmp r5, r0
 	bne _0234F540
-	bl WaitForever2
+	bl OS_Terminate
 	b _0234F540
 _0234F4C0:
 	ldr r1, _0234F558 ; =ov02_0235ABB0
@@ -52559,7 +52559,7 @@ _0234F524:
 	add r0, r0, #0x180
 	cmp r5, r0
 	bne _0234F540
-	bl WaitForever2
+	bl OS_Terminate
 _0234F540:
 	ldrh r1, [r6, #8]
 	mov r0, r7
@@ -52741,12 +52741,12 @@ Dwci_RepairVram: ; 0x0234F6C4
 	str r3, [r0]
 	str r3, [r0, #4]
 	str r3, [r0, #8]
-	bl EnableIrqFlag
+	bl OS_DisableInterrupts
 	mov r4, r0
 	mov r0, #1
-	bl PM_SetLcdPower
+	bl PM_SetLCDPower
 	mov r0, r4
-	bl SetIrqFlag
+	bl OS_RestoreInterrupts
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _0234F7C0: .word ov02_0235ABB4
@@ -52762,28 +52762,28 @@ Sub_ClearVram: ; 0x0234F7CC
 	mov r0, #0
 	mov r1, #0x6800000
 	mov r2, #0x40000
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	ldr r1, _0234F844 ; =0x06880000
 	mov r0, #0
 	mov r2, #0x24000
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	bl GX_DisableBankForLCDC
 	mov r0, #0x200
 	mov r1, #0x7000000
 	mov r2, #0x400
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	mov r0, #0
 	mov r1, #0x5000000
 	mov r2, #0x400
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	mov r0, #0x200
 	ldr r1, _0234F848 ; =0x07000400
 	mov r2, #0x400
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	mov r0, #0
 	ldr r1, _0234F84C ; =0x05000400
 	mov r2, #0x400
-	bl MTi_CpuClearFast
+	bl MIi_CpuClearFast
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _0234F840: .word 0x000001F3
@@ -52796,24 +52796,24 @@ _0234F84C: .word 0x05000400
 Dwci_SetLedWireless: ; 0x0234F850
 	stmdb sp!, {r3, lr}
 	add r0, sp, #0
-	bl PM_GetLedPattern
+	bl PM_GetLEDPattern
 	cmp r0, #0
 	ldmneia sp!, {r3, pc}
 	ldr r0, [sp]
 	cmp r0, #0xf
 	ldmeqia sp!, {r3, pc}
 	mov r0, #0xf
-	bl PMi_SendLedPatternCommand
+	bl PMi_SendLEDPatternCommand
 	ldmia sp!, {r3, pc}
 	arm_func_end Dwci_SetLedWireless
 
 	arm_func_start Dwci_SetLedNormal
 Dwci_SetLedNormal: ; 0x0234F87C
-	ldr ip, _0234F888 ; =PMi_SendLedPatternCommand
+	ldr ip, _0234F888 ; =PMi_SendLEDPatternCommand
 	mov r0, #1
 	bx ip
 	.align 2, 0
-_0234F888: .word PMi_SendLedPatternCommand
+_0234F888: .word PMi_SendLEDPatternCommand
 	arm_func_end Dwci_SetLedNormal
 
 	arm_func_start Dwci_TsklInit

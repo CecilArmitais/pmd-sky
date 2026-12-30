@@ -129,17 +129,19 @@ ASM_BUILDDIR              := $(addprefix $(BUILD_DIR)/,$(ASM_SUBDIR))
 LIB_SRC_BUILDDIR          := $(addprefix $(BUILD_DIR)/,$(LIB_SRC_SUBDIR))
 LIB_ASM_BUILDDIR          := $(addprefix $(BUILD_DIR)/,$(LIB_ASM_SUBDIR))
 
+LIB_SRC_PREFIX            ?=
+LIB_C_SRCS_LIST           ?=
 C_SRCS                    := $(call rwildcard,src,*.c)
 ASM_SRCS                  := $(foreach dname,$(ASM_SUBDIR),$(wildcard $(dname)/*.s))
 GLOBAL_ASM_SRCS           != grep -rl 'GLOBAL_ASM(' $(C_SRCS)
-LIB_C_SRCS                := $(foreach dname,$(LIB_SRC_SUBDIR),$(wildcard $(dname)/*.c))
+LIB_C_SRCS                := $(if $(LIB_C_SRCS_LIST),$(LIB_C_SRCS_LIST),$(foreach dname,$(LIB_SRC_SUBDIR),$(wildcard $(dname)/*.c)))
 LIB_ASM_SRCS              := $(foreach dname,$(LIB_ASM_SUBDIR),$(wildcard $(dname)/*.s))
 ALL_SRCS                  := $(C_SRCS) $(ASM_SRCS) $(GLOBAL_ASM_SRCS) $(LIB_C_SRCS) $(LIB_ASM_SRCS)
 
 C_OBJS                    = $(C_SRCS:%.c=$(BUILD_DIR)/%.o)
 ASM_OBJS                  = $(ASM_SRCS:%.s=$(BUILD_DIR)/%.o)
 GLOBAL_ASM_OBJS           = $(GLOBAL_ASM_SRCS:%.c=$(BUILD_DIR)/%.o)
-LIB_C_OBJS                = $(LIB_C_SRCS:%.c=$(BUILD_DIR)/%.o)
+LIB_C_OBJS                = $(LIB_C_SRCS:$(LIB_SRC_PREFIX)%.c=$(BUILD_DIR)/%.o)
 LIB_ASM_OBJS              = $(LIB_ASM_SRCS:%.s=$(BUILD_DIR)/%.o)
 ALL_GAME_OBJS             = $(C_OBJS) $(ASM_OBJS) $(GLOBAL_ASM_OBJS)
 ALL_LIB_OBJS              = $(LIB_C_OBJS) $(LIB_ASM_OBJS) $(EXTRA_LIB_OBJS)
@@ -272,9 +274,9 @@ $(PRECOMPILE_OBJ_NITROSDK): $(PRECOMPILE_SRC_NITROSDK) $(FX_CONST_H)
 	$(MW_COMPILE_NITROSDK_PRECOMPILE) $(PRECOMPILE_SRC_NITROSDK) -precompile $(PRECOMPILE_OBJ_NITROSDK)
 	@$(call fixdep_precompile,$(PRECOMPILE_DEPFILE_NITROSDK))
 
-$(BUILD_DIR)/lib/%.o: lib/%.c $(NITRO_PRECOMPILE_OBJ)
+$(BUILD_DIR)/lib/%.o: $(LIB_SRC_PREFIX)lib/%.c
 $(NITROSDK_C_OBJS) $(NITROWIFI_C_OBJS): $(PRECOMPILE_OBJ_NITROSDK)
-$(BUILD_DIR)/lib/%.o: lib/%.c $(BUILD_DIR)/lib/%.d $(NITRO_PRECOMPILE_OBJ)
+$(BUILD_DIR)/lib/%.o: $(LIB_SRC_PREFIX)lib/%.c $(BUILD_DIR)/lib/%.d
 	$(BUILD_C_LIB) $@ $< -I$(dir $<) -I$(dir $<)../include -I$(dir $<)../../include $(LIB_C_EXTRA_INCLUDES)
 	@$(call fixdep,$(BUILD_DIR)/lib/$*.d)
 
@@ -325,7 +327,7 @@ $(RESPONSE): $(LSF) $(RESPONSE_TEMPLATE)
 ifeq ($(PROC),arm946e)
 CRT0_OBJ := lib/NitroSDK/init/src/crt0.o
 else
-CRT0_OBJ := lib/asm/crt0.o
+CRT0_OBJ := lib/NitroSDK/init/src/ARM7/crt0.o
 endif
 
 $(NEF): $(LCF) $(RESPONSE) $(ALL_OBJS)

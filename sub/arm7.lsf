@@ -2,17 +2,230 @@ Static arm7
 {
 	Address 0x02380000
 	StackSize 1024 1024
+	Object lib/NitroSDK/init/src/ARM7/crt0.o (.rodata)
 }
 
 Autoload WRAM
 {
 	Address 0x037F8000
-	Object asm/wram.o
-	Object asm/wram.o (.wram)
+	Object lib/NitroSDK/components/ichneumon/src/main.o
+	Object OBJECT(MainTaskRoutine,TaskMan.o) (.text)
+	Object OBJECT(AddTask,TaskMan.o) (.text)
+	Object OBJECT(DeleteTask,TaskMan.o) (.text)
+	Object OBJECT(LowestIdleTask,TaskMan.o) (.text)
+	Object OBJECT(ExecuteMessage,TaskMan.o) (.text)
+	Object OBJECT(NewHeapBuf,BufMan.o) (.text)
+	Object OBJECT(DeleteHeapBuf,BufMan.o) (.text)
+	Object OBJECT(AllocateHeapBuf,BufMan.o) (.text)
+	Object OBJECT(ReleaseHeapBuf,BufMan.o) (.text)
+	Object OBJECT(MoveHeapBuf,BufMan.o) (.text)
+	Object OBJECT(AddHeapBuf,BufMan.o) (.text)
+	Object OBJECT(GetHeapBufNextAdrs,BufMan.o) (.text)
+	Object OBJECT(RequestCmdTask,WlCmdIf.o) (.text)
+	Object OBJECT(SendMessageToWmDirect,WlCmdIf.o) (.text)
+	Object OBJECT(WStart,WlNic.o) (.text)
+	Object OBJECT(WStop,WlNic.o) (.text)
+	Object OBJECT(WSetStaState,WlNic.o) (.text)
+	Object OBJECT(WlIntr,WlIntr.o) (.text)
+	Object OBJECT(WlIntrPreTbtt,WlIntr.o) (.text)
+	Object OBJECT(WlIntrTbtt,WlIntr.o) (.text)
+	Object OBJECT(WlIntrActEnd,WlIntr.o) (.text)
+	Object OBJECT(WlIntrCntOvf,WlIntr.o) (.text)
+	Object OBJECT(WlIntrTxErr,WlIntr.o) (.text)
+	Object OBJECT(WlIntrRxCntup,WlIntr.o) (.text)
+	Object OBJECT(WlIntrTxEnd,WlIntr.o) (.text)
+	Object OBJECT(WlIntrRxEnd,WlIntr.o) (.text)
+	Object OBJECT(WlIntrMpEnd,WlIntr.o) (.text)
+	Object OBJECT(WlIntrStartTx,WlIntr.o) (.text)
+	Object OBJECT(WlIntrStartRx,WlIntr.o) (.text)
+	Object OBJECT(SetParentTbttTxq,WlIntr.o) (.text)
+	Object OBJECT(MacBugTxMp,WlIntr.o) (.text)
+	Object OBJECT(AdjustRingPointer,WlIntr.o) (.text)
+	Object OBJECT(CheckKeyTxEnd,WlIntr.o) (.text)
+	Object lib/NitroSDK/wl_arm7/src/WlIntrTask.o
+	Object OBJECT(InitTxCtrl,TxCtrl.o) (.text)
+	Object OBJECT(InitRxCtrl,RxCtrl.o) (.text)
+	Object lib/NitroSDK/wl_arm7/src/WaitLoop.o
+	Object lib/NitroSDK/os/src/os_irqHandler.o
+	Object lib/NitroSDK/os/src/os_irqTable.o
+	Object lib/NitroSDK/os/src/os_interrupt.o
+	Object lib/NitroSDK/os/src/os_spinLock.o
+	Object lib/NitroSDK/os/src/os_thread.o (.bss)
+	Object lib/NitroSDK/os/src/os_arena.o (.bss)
+	Object lib/NitroSDK/os/src/os_alloc.o (.bss)
+	Object lib/NitroSDK/os/src/os_thread.o (.text)
+	Object lib/NitroSDK/os/src/os_context.o
+	Object lib/NitroSDK/os/src/os_message.o
+	Object lib/NitroSDK/os/src/os_mutex.o
+	Object lib/NitroSDK/os/src/os_init.o
+	Object lib/NitroSDK/os/src/os_arena.o (.text)
+	Object lib/NitroSDK/os/src/os_alloc.o (.text)
+	Object lib/NitroSDK/os/src/os_timer.o
+	Object lib/NitroSDK/os/src/os_tick.o
+	Object lib/NitroSDK/os/src/os_alarm.o (.bss)
+	Object lib/NitroSDK/os/src/os_valarm.o (.bss)
+	Object lib/NitroSDK/os/src/os_reset.o (.bss)
+	Object lib/NitroSDK/os/src/os_alarm.o (.text)
+	Object lib/NitroSDK/os/src/os_valarm.o (.text)
+	Object lib/NitroSDK/os/src/os_system.o
+	Object lib/NitroSDK/os/src/os_reset.o (.text)
+	Object lib/NitroSDK/os/src/ARM7/os_terminate.o
+	Object lib/NitroSDK/mi/src/mi_dma.o
+	Object lib/NitroSDK/mi/src/mi_memory.o
+	Object lib/NitroSDK/mi/src/mi_swap.o
+	Object lib/NitroSDK/pxi/src/pxi_init.o
+	Object lib/NitroSDK/pxi/src/pxi_fifo.o
+	Object lib/NitroSDK/pad/src/ARM7/pad_xyButton.o (.bss)
+	Object lib/NitroSDK/snd/src/ARM7/snd_channel.o (.bss)
+	Object lib/NitroSDK/snd/src/snd_main.o (.bss)
+	Object lib/NitroSDK/snd/src/ARM7/snd_exchannel.o (.bss)
+	Object lib/NitroSDK/snd/src/ARM7/snd_seq.o (.bss)
+	Object lib/NitroSDK/exi/src/ARM7/gpio.o
+	Object lib/NitroSDK/pad/src/ARM7/pad_xyButton.o (.text)
+	Object lib/NitroSDK/snd/src/ARM7/snd_global.o
+	Object lib/NitroSDK/snd/src/ARM7/snd_channel.o (.text)
+	Object lib/NitroSDK/snd/src/snd_util.o (.text)
+	Object lib/NitroSDK/snd/src/snd_main.o (.text)
+	Object lib/NitroSDK/snd/src/ARM7/snd_capture.o
+	Object lib/NitroSDK/snd/src/ARM7/snd_exchannel.o (.text)
+	Object lib/NitroSDK/snd/src/ARM7/snd_seq.o (.text)
+	Object lib/NitroSDK/snd/src/snd_bank.o
+	Object lib/NitroSDK/snd/src/snd_work.o
+	Object lib/NitroSDK/snd/src/snd_command.o (.bss)
+	Object lib/NitroSDK/card/src/card_common.o (.bss)
+	Object lib/NitroSDK/card/src/card_spi.o (.bss)
+	Object lib/NitroSDK/card/src/card_rom.o (.bss)
+	Object lib/NitroSDK/card/src/ARM7/card_pullOut.o (.bss)
+	Object lib/NitroSDK/spi/src/ARM7/spi.o (.bss)
+	Object lib/NitroSDK/spi/src/ARM7/tp/tp.o (.bss)
+	Object lib/NitroSDK/spi/src/ARM7/tp/tp_sampling.o (.bss)
+	Object lib/NitroSDK/spi/src/ARM7/pm/pm.o (.bss)
+	Object lib/NitroSDK/spi/src/ARM7/pm/pm_selfBlink.o (.bss)
+	Object lib/NitroSDK/wvr/src/ARM7/wvr.o (.bss)
+	Object lib/NitroSDK/spi/src/ARM7/mic/mic.o (.bss)
+	Object lib/NitroSDK/spi/src/ARM7/mic/mic_sampling.o (.bss)
+	Object lib/NitroSDK/spi/src/ARM7/mic/mic_irq.o (.bss)
+	Object lib/NitroSDK/ctrdg/src/ctrdg.o (.bss)
+	Object lib/NitroSDK/ctrdg/src/ARM7/ctrdg_1.o (.bss)
+	Object lib/NitroSDK/snd/src/snd_alarm.o
+	Object lib/NitroSDK/snd/src/snd_command.o (.text)
+	Object lib/NitroSDK/fs/src/fs_file.o (.text)
+	Object lib/NitroSDK/card/src/card_common.o (.text)
+	Object lib/NitroSDK/card/src/card_spi.o (.text)
+	Object lib/NitroSDK/card/src/card_rom.o (.text)
+	Object lib/NitroSDK/card/src/ARM7/card_request.o
+	Object lib/NitroSDK/card/src/ARM7/card_pullOut.o (.text)
+	Object lib/NitroSDK/syscall/asm/subpsyscall.o
+	Object lib/NitroSDK/math/src/math.o
+	Object lib/NitroSDK/spi/src/ARM7/spi.o (.text)
+	Object lib/NitroSDK/spi/src/ARM7/tp/tp.o (.text)
+	Object lib/NitroSDK/spi/src/ARM7/tp/tp_sampling.o (.text)
+	Object lib/NitroSDK/spi/src/ARM7/pm/pm.o (.text)
+	Object lib/NitroSDK/spi/src/ARM7/pm/pm_send.o
+	Object lib/NitroSDK/spi/src/ARM7/pm/pm_pmic.o
+	Object lib/NitroSDK/spi/src/ARM7/pm/pm_utility.o (.text)
+	Object lib/NitroSDK/spi/src/ARM7/pm/pm_sleep.o
+	Object lib/NitroSDK/spi/src/ARM7/pm/pm_selfBlink.o (.text)
+	Object lib/NitroSDK/wvr/src/ARM7/wvr.o (.text)
+	Object lib/NitroSDK/spi/src/ARM7/mic/mic.o (.text)
+	Object lib/NitroSDK/spi/src/ARM7/mic/mic_sampling.o (.text)
+	Object lib/NitroSDK/spi/src/ARM7/mic/mic_irq.o (.text)
+	Object lib/NitroSDK/ctrdg/src/ctrdg.o (.text)
+	Object lib/NitroSDK/ctrdg/src/ARM7/ctrdg_1.o (.text)
+	Library FP_fullI_v4t_LE.a
+	Object lib/NitroSDK/snd/src/snd_util.o (.rodata)
+	Object lib/NitroSDK/snd/src/ARM7/snd_exchannel.o (.rodata)
+	Object lib/NitroSDK/card/src/card_spi.o (.rodata)
+	Object lib/NitroSDK/spi/src/ARM7/mic/mic_irq.o (.rodata)
+	Object lib/NitroSDK/os/src/os_reset.o (.wram)
+	Object lib/NitroSDK/wm/src/ARM7/wmsp_system.o (.wram)
+	Object lib/NitroSDK/snd/src/ARM7/snd_channel.o (.data)
+	Object lib/NitroSDK/snd/src/snd_util.o (.data)
+	Object lib/NitroSDK/card/src/card_rom.o (.data)
+	Object lib/NitroSDK/card/src/ARM7/card_pullOut.o (.data)
+	Object lib/NitroSDK/spi/src/ARM7/pm/pm_utility.o (.data)
+	Object lib/NitroSDK/spi/src/ARM7/pm/pm_selfBlink.o (.data)
+	Object lib/NitroSDK/ctrdg/src/ARM7/ctrdg_1.o (.data)
+	Object lib/NitroSDK/wm/src/ARM7/wmsp_indicate.o (.wram)
+	Object lib/NitroSDK/wm/src/ARM7/wmsp_valarm.o (.wram)
 }
 
 Autoload MAIN
 {
 	Address 0x027E0000
-	Object asm/main.o
+	Object lib/NitroSDK/wm/src/ARM7/wmsp_system.o (.text)
+	Object lib/NitroSDK/wm/src/ARM7/wmsp_indicate.o (.text)
+	Object lib/NitroSDK/wm/src/ARM7/wmsp_request.o (.text)
+	Object lib/NitroSDK/wm/src/ARM7/wmsp_wl_control.o
+	Object lib/NitroSDK/wm/src/ARM7/req_Initialize.o
+	Object lib/NitroSDK/wm/src/ARM7/req_Reset.o
+	Object lib/NitroSDK/wm/src/ARM7/req_End.o
+	Object lib/NitroSDK/wm/src/ARM7/req_SetParentParam.o
+	Object lib/NitroSDK/wm/src/ARM7/req_StartParent.o
+	Object lib/NitroSDK/wm/src/ARM7/req_EndParent.o
+	Object lib/NitroSDK/wm/src/ARM7/req_StartScan.o
+	Object lib/NitroSDK/wm/src/ARM7/req_EndScan.o
+	Object lib/NitroSDK/wm/src/ARM7/req_StartConnect.o
+	Object lib/NitroSDK/wm/src/ARM7/req_Disconnect.o
+	Object lib/NitroSDK/wm/src/ARM7/req_StartMP.o
+	Object lib/NitroSDK/wm/src/ARM7/req_SetMPData.o
+	Object lib/NitroSDK/wm/src/ARM7/req_EndMP.o
+	Object lib/NitroSDK/wm/src/ARM7/req_StartDCF.o
+	Object lib/NitroSDK/wm/src/ARM7/req_SetDCFData.o
+	Object lib/NitroSDK/wm/src/ARM7/req_EndDCF.o
+	Object lib/NitroSDK/wm/src/ARM7/req_SetWEPKey.o
+	Object lib/NitroSDK/wm/src/ARM7/req_SetGameInfo.o
+	Object lib/NitroSDK/wm/src/ARM7/req_SetBeaconTxRxInd.o
+	Object lib/NitroSDK/wm/src/ARM7/req_StartTestMode.o
+	Object lib/NitroSDK/wm/src/ARM7/req_StopTestMode.o
+	Object lib/NitroSDK/wm/src/ARM7/req_SetLifeTime.o
+	Object lib/NitroSDK/wm/src/ARM7/req_MeasureChannel.o
+	Object lib/NitroSDK/wm/src/ARM7/req_InitWirelessCounter.o
+	Object lib/NitroSDK/wm/src/ARM7/req_GetWirelessCounter.o
+	Object lib/NitroSDK/wm/src/ARM7/wmsp_valarm.o (.text)
+	Object lib/NitroSDK/wm/src/ARM7/valarm_SetMPData.o
+	Object lib/NitroSDK/wm/src/ARM7/wmsp_port.o
+	Object lib/NitroSDK/wm/src/ARM7/req_SetEntry.o
+	Object lib/NitroSDK/wm/src/ARM7/req_AutoDeAuth.o
+	Object lib/NitroSDK/wm/src/ARM7/req_Enable.o
+	Object lib/NitroSDK/wm/src/ARM7/req_Disable.o
+	Object lib/NitroSDK/wm/src/ARM7/req_PowerOn.o
+	Object lib/NitroSDK/wm/src/ARM7/req_PowerOff.o
+	Object lib/NitroSDK/wm/src/ARM7/req_SetMPParameter.o
+	Object lib/NitroSDK/wm/src/ARM7/req_SetBeaconPeriod.o
+	Object lib/NitroSDK/wm/src/ARM7/req_AutoDisconnect.o
+	Object lib/NitroSDK/wm/src/ARM7/req_SetPowerSaveMode.o
+	Object lib/NitroSDK/wm/src/ARM7/req_StartTestRxMode.o
+	Object lib/NitroSDK/wm/src/ARM7/req_StopTestRxMode.o
+	Object lib/NitroSDK/wl_arm7/src/WlSys.o
+	Object lib/NitroSDK/wl_arm7/src/TaskMan.o (.text)
+	Object lib/NitroSDK/wl_arm7/src/BufMan.o (.text)
+	Object lib/NitroSDK/wl_arm7/src/WlNic.o (.text)
+	Object lib/NitroSDK/wl_arm7/src/Diag.o (.text)
+	Object lib/NitroSDK/wl_arm7/src/WlIntr.o (.text)
+	Object lib/NitroSDK/wl_arm7/src/CAM.o
+	Object lib/NitroSDK/wl_arm7/src/WlCmdIf.o (.text)
+	Object lib/NitroSDK/wl_arm7/src/MLME.o
+	Object lib/NitroSDK/wl_arm7/src/ParamCmd.o
+	Object lib/NitroSDK/wl_arm7/src/DevCmd.o (.text)
+	Object lib/NitroSDK/wl_arm7/src/MA.o
+	Object lib/NitroSDK/wl_arm7/src/TxCtrl.o (.text)
+	Object lib/NitroSDK/wl_arm7/src/RxCtrl.o (.text)
+	Object lib/NitroSDK/wl_arm7/src/ApList.o
+	Object lib/NitroSDK/wl_arm7/src/Flash.o
+	Object lib/NitroSDK/spi/src/ARM7/nvram/nvram.o (.text)
+	Object lib/NitroSDK/spi/src/ARM7/nvram/nvram_instruction.o (.text)
+	Object lib/NitroSDK/rtc/src/ARM7/control.o (.text)
+	Object lib/NitroSDK/rtc/src/ARM7/instruction.o
+	Object lib/NitroSDK/rtc/src/ARM7/gpio_1.o
+	Object lib/NitroSDK/wm/src/ARM7/wmsp_request.o (.rodata)
+	Object lib/NitroSDK/wl_arm7/src/TaskMan.o (.rodata)
+	Object lib/NitroSDK/wl_arm7/src/WlNic.o (.rodata)
+	Object lib/NitroSDK/wl_arm7/src/Diag.o (.rodata)
+	Object lib/NitroSDK/wl_arm7/src/WlCmdIf.o (.rodata)
+	Object lib/NitroSDK/wl_arm7/src/DevCmd.o (.rodata)
+	Object lib/NitroSDK/wl_arm7/src/TxCtrl.o (.rodata)
+	Object lib/NitroSDK/wm/src/ARM7/wmsp_system.o (.bss)
+	Object lib/NitroSDK/spi/src/ARM7/nvram/nvram.o (.bss)
+	Object lib/NitroSDK/rtc/src/ARM7/control.o (.bss)
 }

@@ -16,7 +16,6 @@
 .public FemaleToMaleForm
 .public GetAdvancedMenuCurrentOption
 .public GetAdvancedMenuResult
-.public GetDsFirmwareUserSettingsVeneer
 .public GetKeyboardStatus
 .public GetKeyboardStringResult
 .public GetMonsterGenderVeneer
@@ -35,6 +34,7 @@
 .public IsAdvancedMenuActive
 .public IsDialogueBoxActive
 .public IsSimpleMenuActive
+.public OS_GetOwnerInfoVeneer
 .public ov11_022EB3C8
 .public ov11_023039D4
 .public ov11_02303D80

@@ -37,8 +37,6 @@
 .public ov11_0230BCF8
 .public ov11_0230BD28
 .public ov11_0230C910
-.public PlaySeById
-.public PlaySeByIdVolumeVeneer
 .public PreprocessString
 .public RemoveItemByIdAndStackNoHole
 .public ReturnScriptMenuResult

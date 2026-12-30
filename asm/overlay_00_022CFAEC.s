@@ -217,23 +217,23 @@ date2sec: ; 0x022CFD74
 _022CFDA8: .word 0x386D4380
 	arm_func_end date2sec
 
-	arm_func_start Cps_GetSslLowThreadPriority
-Cps_GetSslLowThreadPriority: ; 0x022CFDAC
+	arm_func_start CPS_GetSslHandshakePriority
+CPS_GetSslHandshakePriority: ; 0x022CFDAC
 	ldr r0, _022CFDB8 ; =ov00_023188CC
 	ldr r0, [r0, #4]
 	bx lr
 	.align 2, 0
 _022CFDB8: .word ov00_023188CC
-	arm_func_end Cps_GetSslLowThreadPriority
+	arm_func_end CPS_GetSslHandshakePriority
 
-	arm_func_start Cps_SetSslLowThreadPriority
-Cps_SetSslLowThreadPriority: ; 0x022CFDBC
+	arm_func_start CPS_SetSslHandshakePriority
+CPS_SetSslHandshakePriority: ; 0x022CFDBC
 	ldr r1, _022CFDC8 ; =ov00_023188CC
 	str r0, [r1, #4]
 	bx lr
 	.align 2, 0
 _022CFDC8: .word ov00_023188CC
-	arm_func_end Cps_SetSslLowThreadPriority
+	arm_func_end CPS_SetSslHandshakePriority
 
 	arm_func_start enter_computebound
 enter_computebound: ; 0x022CFDCC

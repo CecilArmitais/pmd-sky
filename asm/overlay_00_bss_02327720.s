@@ -1,0 +1,136 @@
+	.include "asm/macros.inc"
+	.include "overlay_00_bss_02327720.inc"
+
+	.bss
+	.global ov00_02327720
+ov00_02327720:
+	.space 0x4
+	.global ov00_02327724
+ov00_02327724:
+	.space 0x4
+	.global ov00_02327728
+ov00_02327728:
+	.space 0x4
+	.global ov00_0232772C
+ov00_0232772C:
+	.space 0x4
+	.global ov00_02327730
+ov00_02327730:
+	.space 0x4
+	.global ov00_02327734
+ov00_02327734:
+	.space 0x8
+	.global ov00_0232773C
+ov00_0232773C:
+	.space 0x4
+	.global ov00_02327740
+ov00_02327740:
+	.space 0x4
+	.global ov00_02327744
+ov00_02327744:
+	.space 0x4
+	.global ov00_02327748
+ov00_02327748:
+	.space 0x4
+	.global ov00_0232774C
+ov00_0232774C:
+	.space 0xC
+	.global ov00_02327758
+ov00_02327758:
+	.space 0xC
+	.global ov00_02327764
+ov00_02327764:
+	.space 0x14
+	.global ov00_02327778
+ov00_02327778:
+	.space 0x18
+	.global ov00_02327790
+ov00_02327790:
+	.space 0x1C
+	.global ov00_023277AC
+ov00_023277AC:
+	.space 0x24
+	.global ov00_023277D0
+ov00_023277D0:
+	.space 0x8
+	.global ov00_023277D8
+ov00_023277D8:
+	.space 0x34
+	.global ov00_0232780C
+ov00_0232780C:
+	.space 0xC
+	.global ov00_02327818
+ov00_02327818:
+	.space 0x18
+	.global ov00_02327830
+ov00_02327830:
+	.space 0x5C
+	.global ov00_0232788C
+ov00_0232788C:
+	.space 0x80
+	.global ov00_0232790C
+ov00_0232790C:
+	.space 0x4
+	.global ov00_02327910
+ov00_02327910:
+	.space 0x18
+	.global ov00_02327928
+ov00_02327928:
+	.space 0x18
+	.global ov00_02327940
+ov00_02327940:
+	.space 0x4
+	.global ov00_02327944
+ov00_02327944:
+	.space 0x4
+	.global ov00_02327948
+ov00_02327948:
+	.space 0x4
+	.global ov00_0232794C
+ov00_0232794C:
+	.space 0x4
+	.global ov00_02327950
+ov00_02327950:
+	.space 0x4
+	.global ov00_02327954
+ov00_02327954:
+	.space 0x8
+	.global ov00_0232795C
+ov00_0232795C:
+	.space 0x4
+	.global ov00_02327960
+ov00_02327960:
+	.space 0x4
+	.global ov00_02327964
+ov00_02327964:
+	.space 0x8C0
+	.global ov00_02328224
+ov00_02328224:
+	.space 0x4
+	.global ov00_02328228
+ov00_02328228:
+	.space 0x18
+	.global ov00_02328240
+ov00_02328240:
+	.space 0x20
+	.global ov00_02328260
+ov00_02328260:
+	.space 0xC0
+	.global ov00_02328320
+ov00_02328320:
+	.space 0x20
+	.global ov00_02328340
+ov00_02328340:
+	.space 0x8
+	.global ov00_02328348
+ov00_02328348:
+	.space 0x4
+	.global ov00_0232834C
+ov00_0232834C:
+	.space 0x3C
+	.global ov00_02328388
+ov00_02328388:
+	.space 0x9
+	.global ov00_02328391
+ov00_02328391:
+	.space 0x3F7

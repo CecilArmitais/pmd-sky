@@ -22,7 +22,7 @@ ov00_022BCA80: ; 0x022BCA80
 	mov r6, r0
 	add r0, r6, #0x1f
 	bic r0, r0, #0x1f
-	bl Dwc_Init
+	bl DWC_Init
 	mov r4, r0
 	mov r0, r6
 	bl MemFree
@@ -54,7 +54,7 @@ ov00_022BCA80: ; 0x022BCA80
 	add ip, ip, #0x20
 	str ip, [r3, #0x18]
 	str r2, [r3, #0x14]
-	bl Dwc_SetMemFunc
+	bl DWC_SetMemFunc
 	ldr r0, _022BCB9C ; =ov00_023187A0
 	cmp r4, #3
 	str r5, [r0, #0xc]
@@ -137,12 +137,12 @@ ov00_022BCC30: ; 0x022BCC30
 	bne _022BCC64
 	ldr r0, _022BCC88 ; =ov00_023187A0
 	ldr r0, [r0, #0xc]
-	bl Dwc_CheckUserData
+	bl DWC_CheckUserData
 	cmp r0, #0
 	beq _022BCC64
 	ldr r0, _022BCC88 ; =ov00_023187A0
 	ldr r0, [r0, #0xc]
-	bl Dwc_ReportUserData
+	bl DWC_ReportUserData
 	mov r0, #1
 	ldmia sp!, {r3, pc}
 _022BCC64:
@@ -158,10 +158,10 @@ _022BCC64:
 	ldr r1, _022BCC8C ; =0x59465945
 	ldr r0, [r0, #0xc]
 #endif
-	bl Dwc_CreateUserData
+	bl DWC_CreateUserData
 	ldr r0, _022BCC88 ; =ov00_023187A0
 	ldr r0, [r0, #0xc]
-	bl Dwc_ReportUserData
+	bl DWC_ReportUserData
 	mov r0, #0
 	ldmia sp!, {r3, pc}
 	.align 2, 0
@@ -180,7 +180,7 @@ ov00_022BCC90: ; 0x022BCC90
 	stmdb sp!, {r3, lr}
 	ldr r0, _022BCCA8 ; =ov00_023187A0
 	ldr r0, [r0, #0xc]
-	bl Dwc_CheckDirtyFlag
+	bl DWC_CheckDirtyFlag
 	and r0, r0, #0xff
 	ldmia sp!, {r3, pc}
 	.align 2, 0
@@ -192,7 +192,7 @@ ov00_022BCCAC: ; 0x022BCCAC
 	stmdb sp!, {r3, lr}
 	ldr r0, _022BCCC4 ; =ov00_023187A0
 	ldr r0, [r0, #0xc]
-	bl Dwc_CheckHasProfile
+	bl DWC_CheckHasProfile
 	and r0, r0, #0xff
 	ldmia sp!, {r3, pc}
 	.align 2, 0
@@ -208,7 +208,7 @@ ov00_022BCCC8: ; 0x022BCCC8
 	ldr r0, _022BCCF0 ; =ov00_023187A0
 	add r1, sp, #0
 	ldr r0, [r0, #0xc]
-	bl Dwc_GetGsProfileId
+	bl DWC_GetGsProfileId
 	add sp, sp, #0xc
 	ldmia sp!, {pc}
 	.align 2, 0
@@ -220,7 +220,7 @@ ov00_022BCCF4: ; 0x022BCCF4
 	stmdb sp!, {r3, lr}
 	ldr r0, _022BCD0C ; =ov00_023187A0
 	ldr r0, [r0, #0xc]
-	bl Dwc_CheckValidConsole
+	bl DWC_CheckValidConsole
 	and r0, r0, #0xff
 	ldmia sp!, {r3, pc}
 	.align 2, 0
@@ -258,23 +258,23 @@ ov00_022BCD4C: ; 0x022BCD4C
 	ldr r1, _022BCDA0 ; =ov00_023187A0
 	mov r4, r0
 	ldr r0, [r1, #0xc]
-	bl Dwc_CheckHasProfile
+	bl DWC_CheckHasProfile
 	tst r0, #0xff
 	bne _022BCD7C
 	ldr r0, _022BCDA0 ; =ov00_023187A0
 	mov r1, r4
 	ldr r0, [r0, #0xc]
-	bl Dwc_CreateExchangeToken
+	bl DWC_CreateExchangeToken
 	ldmia sp!, {r4, pc}
 _022BCD7C:
 	ldr r0, _022BCDA0 ; =ov00_023187A0
 	ldr r0, [r0, #0xc]
-	bl Dwc_CreateFriendKey
+	bl DWC_CreateFriendKeyLegacy
 	mov r3, r0
 	mov r2, r1
 	mov r0, r4
 	mov r1, r3
-	bl Dwc_CreateFriendKeyToken
+	bl DWC_CreateFriendKeyToken
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _022BCDA0: .word ov00_023187A0
@@ -283,12 +283,12 @@ _022BCDA0: .word ov00_023187A0
 	arm_func_start ov00_022BCDA4
 ov00_022BCDA4: ; 0x022BCDA4
 	ldr r0, _022BCDB4 ; =ov00_023187A0
-	ldr ip, _022BCDB8 ; =Dwc_CreateFriendKey
+	ldr ip, _022BCDB8 ; =DWC_CreateFriendKeyLegacy
 	ldr r0, [r0, #0xc]
 	bx ip
 	.align 2, 0
 _022BCDB4: .word ov00_023187A0
-_022BCDB8: .word Dwc_CreateFriendKey
+_022BCDB8: .word DWC_CreateFriendKeyLegacy
 	arm_func_end ov00_022BCDA4
 
 	arm_func_start ov00_022BCDBC
@@ -305,7 +305,7 @@ ov00_022BCDBC: ; 0x022BCDBC
 	str r2, [sp]
 	moveq r0, #4
 	beq _022BCF08
-	bl Dwc_IsValidFriendData
+	bl DWC_IsValidFriendData
 	cmp r0, #0
 	moveq r0, #4
 	beq _022BCF08
@@ -313,14 +313,14 @@ ov00_022BCDBC: ; 0x022BCDBC
 	bl ov00_022BCD4C
 	add r1, sp, #4
 	mov r0, sl
-	bl Dwc_IsEqualFriendData
+	bl DWC_IsEqualFriendData
 	cmp r0, #0
 	movne r0, #1
 	bne _022BCF08
 	ldr r0, _022BCF10 ; =ov00_023187A0
 	mov r1, sl
 	ldr r0, [r0, #0xc]
-	bl Dwc_GetGsProfileId
+	bl DWC_GetGsProfileId
 	mov r5, #0
 	mov r7, r0
 	sub r6, r5, #1
@@ -333,21 +333,21 @@ _022BCE2C:
 	ldr r0, [r0, #0xc]
 	add r0, r0, #0xe0 + OV00_022BCDBC_OFFSET
 	add r0, r0, r8
-	bl Dwc_IsValidFriendData
+	bl DWC_IsValidFriendData
 	cmp r0, #0
 	beq _022BCEA4
 	ldr r0, _022BCF10 ; =ov00_023187A0
 	ldr r0, [r0, #0xc]
 	add r1, r0, #0xe0 + OV00_022BCDBC_OFFSET
 	add r1, r1, r8
-	bl Dwc_GetGsProfileId
+	bl DWC_GetGsProfileId
 	ldr r1, _022BCF10 ; =ov00_023187A0
 	mov r4, r0
 	ldr r1, [r1, #0xc]
 	add r0, r1, #0xe0 + OV00_022BCDBC_OFFSET
 	add r1, r0, r8
 	mov r0, sl
-	bl Dwc_IsEqualFriendData
+	bl DWC_IsEqualFriendData
 	cmp r0, #0
 	bne _022BCE9C
 	cmp r4, #0
@@ -551,7 +551,7 @@ _022BD044:
 	add r0, r0, #0xe0
 #endif
 	add r0, r0, r5
-	bl Dwc_IsValidFriendData
+	bl DWC_IsValidFriendData
 	cmp r0, #0
 	beq _022BD080
 	ldr r1, [r8, #0xc]
@@ -562,7 +562,7 @@ _022BD044:
 	add r1, r1, #0xe0
 #endif
 	add r1, r1, r5
-	bl Dwc_IsEqualFriendData
+	bl DWC_IsEqualFriendData
 	cmp r0, #0
 	movne r0, r4
 	ldmneia sp!, {r4, r5, r6, r7, r8, pc}
@@ -594,7 +594,7 @@ ov00_022BD0A0: ; 0x022BD0A0
 	add r2, r2, #0xe0
 #endif
 	mla r0, r1, r0, r2
-	bl Dwc_IsValidFriendData
+	bl DWC_IsValidFriendData
 	and r0, r0, #0xff
 	ldmia sp!, {r3, pc}
 	.align 2, 0
@@ -643,7 +643,7 @@ ov00_022BD108: ; 0x022BD108
 	add r2, r2, #0xe0
 #endif
 	mla r0, r1, r0, r2
-	bl Dwc_GetFriendKey
+	bl DWC_GetFriendKey
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022BD138: .word ov00_023187A0
@@ -665,7 +665,7 @@ ov00_022BD13C: ; 0x022BD13C
 	add r2, r0, #0xe0
 #endif
 	mla r1, r3, r1, r2
-	bl Dwc_GetGsProfileId
+	bl DWC_GetGsProfileId
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022BD16C: .word ov00_023187A0
@@ -686,7 +686,7 @@ ov00_022BD170: ; 0x022BD170
 	add r2, r2, #0xe0
 #endif
 	mla r0, r1, r0, r2
-	bl Dwc_GetFriendDataType
+	bl DWC_GetFriendDataType
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022BD19C: .word ov00_023187A0
@@ -827,7 +827,7 @@ ov00_022BD2C0: ; 0x022BD2C0
 	add r2, r2, #0xe0
 #endif
 	mla r0, r1, r0, r2
-	bl Dwc_IsBuddyFriendData
+	bl DWC_IsBuddyFriendData
 	and r0, r0, #0xff
 	ldmia sp!, {r3, pc}
 	.align 2, 0
@@ -849,7 +849,7 @@ _022BD308:
 	add r0, r0, #0xe0
 #endif
 	mla r0, r6, r4, r0
-	bl Dwc_IsValidFriendData
+	bl DWC_IsValidFriendData
 	cmp r0, #0
 	add r6, r6, #1
 	addne r7, r7, #1
@@ -877,7 +877,7 @@ _022BD34C:
 	add r0, r0, #0xe0
 #endif
 	add r0, r0, r6
-	bl Dwc_IsValidFriendData
+	bl DWC_IsValidFriendData
 	cmp r0, #0
 	beq _022BD380
 	ldr r0, [r8, #0xc]
@@ -887,7 +887,7 @@ _022BD34C:
 	add r0, r0, #0xe0
 #endif
 	add r0, r0, r6
-	bl Dwc_IsBuddyFriendData
+	bl DWC_IsBuddyFriendData
 	cmp r0, #0
 	addne r5, r5, #1
 _022BD380:
@@ -938,7 +938,7 @@ ov00_022BD3B4: ; 0x022BD3B4
 	add r1, r1, #0xe0
 #endif
 	mla r0, r4, r0, r1
-	bl Dwc_DeleteBuddyFriendData
+	bl DWC_DeleteBuddyFriendData
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _022BD3F0: .word ov00_023187A0
@@ -958,7 +958,7 @@ _022BD404:
 	add r0, r0, #0xe0
 #endif
 	mla r0, r6, r4, r0
-	bl Dwc_IsValidFriendData
+	bl DWC_IsValidFriendData
 	cmp r0, #0
 	beq _022BD428
 	mov r0, r6, lsl #0x10
@@ -981,14 +981,14 @@ ov00_022BD43C: ; 0x022BD43C
 	ldr r0, [r3, #0xc]
 	mov r5, r1
 	mov r4, r2
-	bl Dwc_CheckFriendKey
+	bl DWC_CheckFriendKeyLegacy
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqia sp!, {r4, r5, r6, pc}
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl Dwc_CreateFriendKeyToken
+	bl DWC_CreateFriendKeyToken
 	mov r0, #1
 	ldmia sp!, {r4, r5, r6, pc}
 	.align 2, 0
@@ -1004,7 +1004,7 @@ ov00_022BD480: ; 0x022BD480
 	strb r1, [r2, #2]
 	ldr r0, _022BD4D0 ; =ov00_022BE058
 	strb r1, [r2]
-	bl Dwc_SetBuddyFriendCallback
+	bl DWC_SetBuddyFriendCallback
 	mov r0, #0
 	ldr r1, _022BD4D4 ; =ov00_022BE044
 	mov r2, r0
@@ -1012,7 +1012,7 @@ ov00_022BD480: ; 0x022BD480
 	ldr r1, _022BD4D8 ; =ov00_022BE020
 	mov r3, r0
 	str r0, [sp, #8]
-	bl Dwc_UpdateServersAsync
+	bl DWC_UpdateServersAsync
 	and r0, r0, #0xff
 	add sp, sp, #0xc
 	ldmia sp!, {pc}
@@ -1392,22 +1392,22 @@ _022BD77C: .word ov00_023187A0
 	arm_func_start ov00_022BD780
 ov00_022BD780: ; 0x022BD780
 	ldr r0, _022BD790 ; =ov00_023187A0
-	ldr ip, _022BD794 ; =Dwc_ClearDirtyFlag
+	ldr ip, _022BD794 ; =DWC_ClearDirtyFlag
 	ldr r0, [r0, #0xc]
 	bx ip
 	.align 2, 0
 _022BD790: .word ov00_023187A0
-_022BD794: .word Dwc_ClearDirtyFlag
+_022BD794: .word DWC_ClearDirtyFlag
 	arm_func_end ov00_022BD780
 
 	arm_func_start ov00_022BD798
 ov00_022BD798: ; 0x022BD798
 	stmdb sp!, {r3, lr}
 	ldr r0, _022BD7B4 ; =ov00_0231D42C
-	bl Dwc_InitInet
+	bl DWC_InitInet
 	mov r0, #2
-	bl Dwc_SetAuthServer
-	bl Dwc_ConnectInetAsync
+	bl DWC_SetAuthServer
+	bl DWC_ConnectInetAsync
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022BD7B4: .word ov00_0231D42C
@@ -1416,8 +1416,8 @@ _022BD7B4: .word ov00_0231D42C
 	arm_func_start ov00_022BD7B8
 ov00_022BD7B8: ; 0x022BD7B8
 	stmdb sp!, {r3, lr}
-	bl Dwc_ProcessInet
-	bl Dwc_CheckInet
+	bl DWC_ProcessInet
+	bl DWC_CheckInet
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -1428,7 +1428,7 @@ ov00_022BD7B8: ; 0x022BD7B8
 	arm_func_start ov00_022BD7D8
 ov00_022BD7D8: ; 0x022BD7D8
 	stmdb sp!, {r3, lr}
-	bl Dwc_CleanupInetAsync
+	bl DWC_CleanupInetAsync
 	and r0, r0, #0xff
 	ldmia sp!, {r3, pc}
 	arm_func_end ov00_022BD7D8
@@ -1436,7 +1436,7 @@ ov00_022BD7D8: ; 0x022BD7D8
 	arm_func_start ov00_022BD7E8
 ov00_022BD7E8: ; 0x022BD7E8
 	stmdb sp!, {r3, lr}
-	bl Dwc_GetInetStatus
+	bl DWC_GetInetStatus
 	cmp r0, #8
 	addls pc, pc, r0, lsl #2
 	b _022BD868
@@ -1505,14 +1505,14 @@ ov00_022BD870: ; 0x022BD870
 	str ip, [sp, #0xc]
 	mov ip, #0x10
 	str ip, [sp, #0x10]
-	bl Dwc_InitFriendsMatch
+	bl DWC_InitFriendsMatch
 	mov r1, #0
 	ldr ip, _022BD8F4 ; =ov00_0231D420
 	ldr r2, _022BD8F8 ; =ov00_022BE008
 	mov r0, r4
 	mov r3, r1
 	strb r1, [ip, #1]
-	bl Dwc_LoginAsync
+	bl DWC_LoginAsync
 	and r0, r0, #0xff
 	add sp, sp, #0x14
 	ldmia sp!, {r3, r4, pc}
@@ -1528,10 +1528,10 @@ _022BD8F8: .word ov00_022BE008
 
 	arm_func_start ov00_022BD8FC
 ov00_022BD8FC: ; 0x022BD8FC
-	ldr ip, _022BD904 ; =Dwc_ProcessFriendsMatch
+	ldr ip, _022BD904 ; =DWC_ProcessFriendsMatch
 	bx ip
 	.align 2, 0
-_022BD904: .word Dwc_ProcessFriendsMatch
+_022BD904: .word DWC_ProcessFriendsMatch
 	arm_func_end ov00_022BD8FC
 
 	arm_func_start ov00_022BD908
@@ -1546,7 +1546,7 @@ _022BD914: .word ov00_0231D420
 	arm_func_start ov00_022BD918
 ov00_022BD918: ; 0x022BD918
 	stmdb sp!, {r3, lr}
-	bl Dwc_GetIngamesnCheckResult
+	bl DWC_GetIngamesnCheckResult
 	cmp r0, #0
 	beq _022BD93C
 	cmp r0, #1
@@ -1570,10 +1570,10 @@ _022BD954:
 
 	arm_func_start ov00_022BD95C
 ov00_022BD95C: ; 0x022BD95C
-	ldr ip, _022BD964 ; =Dwc_ShutdownFriendsMatch
+	ldr ip, _022BD964 ; =DWC_ShutdownFriendsMatch
 	bx ip
 	.align 2, 0
-_022BD964: .word Dwc_ShutdownFriendsMatch
+_022BD964: .word DWC_ShutdownFriendsMatch
 	arm_func_end ov00_022BD95C
 
 	arm_func_start ov00_022BD968
@@ -1700,7 +1700,7 @@ ov00_022BDA94: ; 0x022BDA94
 	ldr r0, _022BDABC ; =ov00_022BE06C
 	ldr r1, _022BDAC0 ; =ov00_023187D0
 	ldr r2, _022BDAC4 ; =ov00_023187D8
-	bl Dwc_NdInitAsync
+	bl DWC_NdInitAsync
 	ldr r0, _022BDAC8 ; =ov00_0231D420
 	mov r1, #0
 	str r1, [r0, #4]
@@ -1728,7 +1728,7 @@ ov00_022BDADC: ; 0x022BDADC
 	movs r2, r0
 	ldreq r2, _022BDB00 ; =ov00_023187C4
 	ldmia r2, {r0, r1, r2}
-	bl Dwc_NdSetAttr
+	bl DWC_NdSetAttr
 	cmp r0, #0
 	moveq r0, #0
 	movne r0, #1
@@ -1743,7 +1743,7 @@ ov00_022BDB04: ; 0x022BDB04
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqia sp!, {r3, pc}
-	bl Dwc_NdGetFileListNumAsync
+	bl DWC_NdGetFileListNumAsync
 	cmp r0, #0
 	ldrne r0, _022BDB34 ; =ov00_0231D420
 	movne r1, #0
@@ -1761,7 +1761,7 @@ ov00_022BDB38: ; 0x022BDB38
 	cmp r2, #0
 	moveq r0, #0
 	ldmeqia sp!, {r3, pc}
-	bl Dwc_NdGetFileListAsync
+	bl DWC_NdGetFileListAsync
 	cmp r0, #0
 	ldrne r0, _022BDB68 ; =ov00_0231D420
 	movne r1, #0
@@ -1781,7 +1781,7 @@ ov00_022BDB6C: ; 0x022BDB6C
 	cmpne r2, #0
 	moveq r0, #0
 	ldmeqia sp!, {r3, pc}
-	bl Dwc_NdGetFileAsync
+	bl DWC_NdGetFileAsync
 	cmp r0, #0
 	ldrne r0, _022BDBA4 ; =ov00_0231D420
 	movne r1, #0
@@ -1800,7 +1800,7 @@ ov00_022BDBA8: ; 0x022BDBA8
 	ldr r0, [r0, #8]
 	cmp r0, #1
 	beq _022BDBD8
-	bl Dwc_NdCancelAsync
+	bl DWC_NdCancelAsync
 	cmp r0, #0
 	ldrne r1, _022BDBE0 ; =ov00_0231D420
 	movne r0, #1
@@ -1832,7 +1832,7 @@ ov00_022BDBE4: ; 0x022BDBE4
 	b _022BDC4C
 _022BDC1C:
 	ldr r0, _022BDC58 ; =ov00_022BE080
-	bl Dwc_NdCleanupAsync
+	bl DWC_NdCleanupAsync
 	cmp r0, #0
 	beq _022BDC4C
 	ldr r0, _022BDC54 ; =ov00_0231D420
@@ -1854,17 +1854,17 @@ _022BDC58: .word ov00_022BE080
 
 	arm_func_start ov00_022BDC5C
 ov00_022BDC5C: ; 0x022BDC5C
-	ldr ip, _022BDC68 ; =Dwc_SetAuthServer
+	ldr ip, _022BDC68 ; =DWC_SetAuthServer
 	mov r0, #2
 	bx ip
 	.align 2, 0
-_022BDC68: .word Dwc_SetAuthServer
+_022BDC68: .word DWC_SetAuthServer
 	arm_func_end ov00_022BDC5C
 
 	arm_func_start ov00_022BDC6C
 ov00_022BDC6C: ; 0x022BDC6C
 	stmdb sp!, {r3, lr}
-	bl Dwc_GetLinkLevel
+	bl DWC_GetLinkLevel
 	cmp r0, #3
 	addls pc, pc, r0, lsl #2
 	b _022BDCB0
@@ -1896,7 +1896,7 @@ ov00_022BDCB8: ; 0x022BDCB8
 	sub sp, sp, #4
 	mov r4, r1
 	add r1, sp, #0
-	bl Dwc_GetLastErrorEx
+	bl DWC_GetLastErrorEx
 	ldr r1, [sp]
 	cmp r1, #7
 	addls pc, pc, r1, lsl #2
@@ -2017,10 +2017,10 @@ _022BDE1C:
 
 	arm_func_start ov00_022BDE24
 ov00_022BDE24: ; 0x022BDE24
-	ldr ip, _022BDE2C ; =Dwc_ClearError
+	ldr ip, _022BDE2C ; =DWC_ClearError
 	bx ip
 	.align 2, 0
-_022BDE2C: .word Dwc_ClearError
+_022BDE2C: .word DWC_ClearError
 	arm_func_end ov00_022BDE24
 
 	arm_func_start ov00_022BDE30

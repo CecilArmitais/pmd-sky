@@ -3,8 +3,8 @@
 
 	.text
 
-	arm_func_start Dwc_AC_Create
-Dwc_AC_Create: ; 0x022D75EC
+	arm_func_start DWC_AC_Create
+DWC_AC_Create: ; 0x022D75EC
 	stmdb sp!, {r4, lr}
 	mov r4, r0
 	ldr r2, [r4]
@@ -95,7 +95,7 @@ Dwc_AC_Create: ; 0x022D75EC
 	mov r1, r1, lsl #0x1e
 	orr r1, r2, r1, lsr #26
 	strb r1, [r0, #0xd0c]
-	bl Dwci_BM_GetApInfo
+	bl DWCi_BM_GetApInfo
 	ldr r0, _022D778C ; =ov00_02326C90
 	mov r1, #0x2300
 	ldr r0, [r0]
@@ -114,10 +114,10 @@ _022D7784:
 	.align 2, 0
 _022D778C: .word ov00_02326C90
 _022D7790: .word 0x00000D18
-	arm_func_end Dwc_AC_Create
+	arm_func_end DWC_AC_Create
 
-	arm_func_start InitWfc
-InitWfc: ; 0x022D7794
+	arm_func_start DWC_AC_Process
+DWC_AC_Process: ; 0x022D7794
 	stmdb sp!, {r3, r4, r5, lr}
 	bl Dwci_AC_GetPhase
 	mov r5, r0
@@ -177,10 +177,10 @@ _022D784C:
 	bl Free_Disused_Dwc
 	mvn r0, #0
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end InitWfc
+	arm_func_end DWC_AC_Process
 
-	arm_func_start Dwc_AC_GetStatus
-Dwc_AC_GetStatus: ; 0x022D7864
+	arm_func_start DWC_AC_GetStatus
+DWC_AC_GetStatus: ; 0x022D7864
 	stmdb sp!, {r3, lr}
 	bl Dwci_AC_GetPhase
 	cmp r0, #1
@@ -208,10 +208,10 @@ Dwc_AC_GetStatus: ; 0x022D7864
 	ldmeqia sp!, {r3, pc}
 	bl Dwci_AC_GetResult
 	ldmia sp!, {r3, pc}
-	arm_func_end Dwc_AC_GetStatus
+	arm_func_end DWC_AC_GetStatus
 
-	arm_func_start Dwc_AC_GetApType
-Dwc_AC_GetApType: ; 0x022D78D0
+	arm_func_start DWC_AC_GetApType
+DWC_AC_GetApType: ; 0x022D78D0
 	stmdb sp!, {r4, lr}
 	mov r4, #0xff
 	bl Dwci_AC_GetPhase
@@ -226,10 +226,10 @@ _022D78F4:
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _022D78FC: .word ov00_02326C90
-	arm_func_end Dwc_AC_GetApType
+	arm_func_end DWC_AC_GetApType
 
-	arm_func_start Dwc_AC_GetApSpotInfo
-Dwc_AC_GetApSpotInfo: ; 0x022D7900
+	arm_func_start DWC_AC_GetApSpotInfo
+DWC_AC_GetApSpotInfo: ; 0x022D7900
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, #0
@@ -254,10 +254,10 @@ _022D794C:
 	ldmia sp!, {r3, r4, r5, pc}
 	.align 2, 0
 _022D7954: .word ov00_02326C90
-	arm_func_end Dwc_AC_GetApSpotInfo
+	arm_func_end DWC_AC_GetApSpotInfo
 
-	arm_func_start Dwc_AC_Destroy
-Dwc_AC_Destroy: ; 0x022D7958
+	arm_func_start DWC_AC_Destroy
+DWC_AC_Destroy: ; 0x022D7958
 	stmdb sp!, {r3, lr}
 	bl Dwci_AC_GetPhase
 	strb r0, [sp]
@@ -274,7 +274,7 @@ _022D797C:
 	bl Dwci_AC_SetPhase
 	mov r0, #0
 	ldmia sp!, {r3, pc}
-	arm_func_end Dwc_AC_Destroy
+	arm_func_end DWC_AC_Destroy
 
 	arm_func_start DWC_AC_SetSpecifyApEx
 DWC_AC_SetSpecifyApEx: ; 0x022D7994
@@ -361,8 +361,8 @@ _022D7A88:
 	ldmia sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end DWC_AC_SetSpecifyAp
 
-	arm_func_start Dwci_AC_InsertApInfo
-Dwci_AC_InsertApInfo: ; 0x022D7AB0
+	arm_func_start DWCi_AC_InsertApInfo
+DWCi_AC_InsertApInfo: ; 0x022D7AB0
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r0, #0x10
@@ -374,7 +374,7 @@ Dwci_AC_InsertApInfo: ; 0x022D7AB0
 	mov r2, #0xf0
 	bl MIi_CpuCopy32
 	ldmia sp!, {r3, r4, r5, pc}
-	arm_func_end Dwci_AC_InsertApInfo
+	arm_func_end DWCi_AC_InsertApInfo
 
 	arm_func_start Dwci_AC_Alloc
 Dwci_AC_Alloc: ; 0x022D7ADC
@@ -4109,20 +4109,20 @@ _022DAB90:
 _022DAB98: .word ov00_02326CA4
 	arm_func_end Wds_GetApInfoAll
 
-	arm_func_start Dwc_AC_StartupGetWdsInfo
-Dwc_AC_StartupGetWdsInfo: ; 0x022DAB9C
+	arm_func_start DWC_AC_StartupGetWDSInfo
+DWC_AC_StartupGetWDSInfo: ; 0x022DAB9C
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
 	bl Wds_GetWorkAreaSize
 	mov r1, r0
 	mov r0, #1
-	bl Dwc_Alloc
+	bl DWC_Alloc
 	ldr r2, _022DAC04 ; =ov00_02326CA8
 	ldr r1, _022DAC08 ; =0x00000794
 	str r0, [r2, #4]
 	mov r0, #1
-	bl Dwc_Alloc
+	bl DWC_Alloc
 	ldr r2, _022DAC04 ; =ov00_02326CA8
 	mov r1, #0
 	str r0, [r2]
@@ -4140,10 +4140,10 @@ Dwc_AC_StartupGetWdsInfo: ; 0x022DAB9C
 	.align 2, 0
 _022DAC04: .word ov00_02326CA8
 _022DAC08: .word 0x00000794
-	arm_func_end Dwc_AC_StartupGetWdsInfo
+	arm_func_end DWC_AC_StartupGetWDSInfo
 
-	arm_func_start Dwc_AC_ProcessGetWdsInfo
-Dwc_AC_ProcessGetWdsInfo: ; 0x022DAC0C
+	arm_func_start DWC_AC_ProcessGetWDSInfo
+DWC_AC_ProcessGetWDSInfo: ; 0x022DAC0C
 	stmdb sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r1, _022DAF24 ; =ov00_02326CA8
 	ldr r0, [r1, #4]
@@ -4365,10 +4365,10 @@ _022DAF34: .word 0x00000BB8
 _022DAF38: .word Wds_EndScan_CB
 _022DAF3C: .word Wds_End_CB
 _022DAF40: .word Wds_Error_End_CB
-	arm_func_end Dwc_AC_ProcessGetWdsInfo
+	arm_func_end DWC_AC_ProcessGetWDSInfo
 
-	arm_func_start Dwc_AC_CancelGetWdsInfo
-Dwc_AC_CancelGetWdsInfo: ; 0x022DAF44
+	arm_func_start DWC_AC_CancelGetWDSInfo
+DWC_AC_CancelGetWDSInfo: ; 0x022DAF44
 	ldr r0, _022DAF5C ; =ov00_02326CA8
 	ldr r1, [r0, #8]
 	cmp r1, #4
@@ -4377,10 +4377,10 @@ Dwc_AC_CancelGetWdsInfo: ; 0x022DAF44
 	bx lr
 	.align 2, 0
 _022DAF5C: .word ov00_02326CA8
-	arm_func_end Dwc_AC_CancelGetWdsInfo
+	arm_func_end DWC_AC_CancelGetWDSInfo
 
-	arm_func_start Dwc_AC_CleanupGetWdsInfo
-Dwc_AC_CleanupGetWdsInfo: ; 0x022DAF60
+	arm_func_start DWC_AC_CleanupGetWDSInfo
+DWC_AC_CleanupGetWDSInfo: ; 0x022DAF60
 	stmdb sp!, {r3, lr}
 	ldr r0, _022DAFB8 ; =ov00_02326CA8
 	ldr r1, [r0, #4]
@@ -4388,7 +4388,7 @@ Dwc_AC_CleanupGetWdsInfo: ; 0x022DAF60
 	beq _022DAF8C
 	mov r0, #1
 	mov r2, #0
-	bl Dwc_Free
+	bl DWC_Free
 	ldr r0, _022DAFB8 ; =ov00_02326CA8
 	mov r1, #0
 	str r1, [r0, #4]
@@ -4399,14 +4399,14 @@ _022DAF8C:
 	ldmeqia sp!, {r3, pc}
 	mov r0, #1
 	mov r2, #0
-	bl Dwc_Free
+	bl DWC_Free
 	ldr r0, _022DAFB8 ; =ov00_02326CA8
 	mov r1, #0
 	str r1, [r0]
 	ldmia sp!, {r3, pc}
 	.align 2, 0
 _022DAFB8: .word ov00_02326CA8
-	arm_func_end Dwc_AC_CleanupGetWdsInfo
+	arm_func_end DWC_AC_CleanupGetWDSInfo
 
 	arm_func_start IsValidApnum
 IsValidApnum: ; 0x022DAFBC
@@ -4477,46 +4477,3 @@ Wds_Error_End_CB: ; 0x022DB040
 	.align 2, 0
 _022DB050: .word ov00_02326CA8
 	arm_func_end Wds_Error_End_CB
-
-	arm_func_start Dwc_Init
-Dwc_Init: ; 0x022DB054
-	stmdb sp!, {r4, r5, r6, lr}
-	mov r6, r0
-	ldr r0, _022DB0CC ; =_02000C34
-	mov r5, #0
-	bl OSi_ReferSymbol
-	mov r0, r6
-	bl Dwc_BM_Init
-	mov r4, r0
-	bl Dwc_Auth_CheckWiFiIdNeedCreate
-	cmp r0, #0
-	beq _022DB08C
-	mov r0, r6
-	bl Dwci_Auth_MakeWiFiID
-	mov r5, #1
-_022DB08C:
-	cmp r4, #0
-	bge _022DB0A4
-	cmp r5, #0
-	movne r4, #2
-	moveq r4, #3
-	b _022DB0B0
-_022DB0A4:
-	cmp r5, #0
-	movne r4, #1
-	moveq r4, #0
-_022DB0B0:
-	ldr r0, _022DB0D0 ; =Dwci_GsMalloc
-	ldr r1, _022DB0D4 ; =Dwci_GsFree
-	ldr r2, _022DB0D8 ; =Dwci_GsRealloc
-	ldr r3, _022DB0DC ; =Dwci_GsMemalign
-	bl GsiMemoryCallbacksSet
-	mov r0, r4
-	ldmia sp!, {r4, r5, r6, pc}
-	.align 2, 0
-_022DB0CC: .word _02000C34
-_022DB0D0: .word Dwci_GsMalloc
-_022DB0D4: .word Dwci_GsFree
-_022DB0D8: .word Dwci_GsRealloc
-_022DB0DC: .word Dwci_GsMemalign
-	arm_func_end Dwc_Init

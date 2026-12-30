@@ -112,6 +112,9 @@ PRECOMPILE_OBJ_NITROSDK := $(BUILD_DIR)/precompile_nitrosdk/global.mch
 PRECOMPILE_OBJ_NITROSDK_DIR := $(dir $(PRECOMPILE_OBJ_NITROSDK))
 PRECOMPILE_DEPFILE_NITROSDK := $(BUILD_DIR)/precompile_nitrosdk/global.d
 
+PRECOMPILE_OBJ_DSE := $(BUILD_DIR)/precompile_dse/global.mch
+PRECOMPILE_OBJ_DSE_DIR := $(dir $(PRECOMPILE_OBJ_DSE))
+PRECOMPILE_DEPFILE_DSE := $(BUILD_DIR)/precompile_dse/global.d
 PRECOMPILE_DEPFILES_LIB := $(PRECOMPILE_DEPFILE_NITROSDK) $(PRECOMPILE_DEPFILE_NITROSYSTEM) $(PRECOMPILE_DEPFILE_NITRODWC) $(PRECOMPILE_DEPFILE_NITRODWC_UTIL) $(PRECOMPILE_DEPFILE_NITRODWC_ENC) $(PRECOMPILE_DEPFILE_DSE)
 
 # Directories
@@ -149,6 +152,7 @@ ALL_OBJS                  = $(ALL_GAME_OBJS) $(ALL_LIB_OBJS)
 
 $(ALL_LIB_OBJS): DEFINES = $(GLB_DEFINES) -DSDK_4M
 $(PRECOMPILE_OBJ_NITROSDK) $(PRECOMPILE_OBJ_NITROSYSTEM) $(PRECOMPILE_OBJ_NITRODWC) $(PRECOMPILE_OBJ_NITRODWC_UTIL) $(PRECOMPILE_OBJ_NITRODWC_ENC): DEFINES = $(GLB_DEFINES) -DSDK_4M -DSDK_CW -DSDK_CW_FORCE_EXPORT_SUPPORT
+$(PRECOMPILE_OBJ_DSE): DEFINES = $(GLB_DEFINES) -DSDK_4M
 
 ALL_BUILDDIRS             := $(sort $(ALL_BUILDDIRS) $(foreach obj,$(ALL_OBJS),$(dir $(obj))))
 
@@ -164,6 +168,7 @@ EXCCFLAGS         := -Cpp_exceptions off
 MWCFLAGS           = $(DEFINES) -enum min -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -i ./include -i ./include/library -i $(WORK_DIR)/files -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -W all -W pedantic -W noimpl_signedunsigned -W noimplicitconv -W nounusedarg -W nomissingreturn -W error
 MWCFLAGS_LIB       = $(DEFINES) -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -i ./include -i ./include/library -i $(WORK_DIR)/files -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -W all -W pedantic -W noimpl_signedunsigned -W noimplicitconv -W nounusedarg -W nomissingreturn -W error -stdinc
 MWCFLAGS_C_EXTRA  ?=
+MWCFLAGS_DSE       = $(DEFINES) -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -W all -W pedantic -W noimpl_signedunsigned -W noimplicitconv -W nounusedarg -W nomissingreturn -W error -stdinc $(MWCFLAGS_C_EXTRA)
 MWCFLAGS_MSL       = $(DEFINES) -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -W all -W pedantic -W noimpl_signedunsigned -W noimplicitconv -W nounusedarg -W nomissingreturn -W error -stdinc $(MWCFLAGS_C_EXTRA)
 MWCFLAGS_SDK_COMMON = -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -I$(WORK_DIR)/lib/include -interworking -inline on,noauto -char signed -nosyspath -stdinc $(MWCFLAGS_C_EXTRA)
 MWCFLAGS_NITROSDK  = $(DEFINES) -DSDK_PATCH3 -DSDK_PATCH4 -DSP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS $(subst -lang c99,-lang c,$(MWCFLAGS_SDK_COMMON))
@@ -185,6 +190,9 @@ MW_COMPILE_SRC = $(MWCC) $(OPTFLAGS) $(MWCFLAGS) $(SRC_INCLUDE_FLAGS) -i $(PRECO
 MW_COMPILE_LIB = $(MWCC) $(OPTFLAGS_SDK) $(MWCFLAGS_LIB) $(SRC_INCLUDE_FLAGS) -i $(PRECOMPILE_OBJ_DIR) -prefix $(PRECOMPILE_OBJ_BASENAME)
 OPTFLAGS_LIB_OTHER ?= $(OPTFLAGS_SDK)
 pch_flags = $(filter-out $(filter-out -DSDK_%,$(filter -D%,$(1))),$(1))
+MW_COMPILE_LIB_DSE_BASE = $(MWCC_LIB_OTHER) $(OPTFLAGS_LIB_OTHER) $(MWCFLAGS_DSE) $(call lib_inc,DSE MSL_C MSL_Extras) -ipa file
+MW_COMPILE_LIB_DSE = $(MW_COMPILE_LIB_DSE_BASE) -i $(PRECOMPILE_OBJ_DSE_DIR) -prefix $(PRECOMPILE_OBJ_BASENAME)
+MW_COMPILE_DSE_PRECOMPILE = $(call pch_flags,$(MW_COMPILE_LIB_DSE_BASE))
 MW_COMPILE_LIB_MSL_BASE = $(MWCC_LIB_OTHER) $(OPTFLAGS_LIB_OTHER) $(MWCFLAGS_MSL) $(call lib_inc,MSL_C MSL_Extras)
 MW_COMPILE_LIB_MSL = $(MW_COMPILE_LIB_MSL_BASE)
 MW_COMPILE_LIB_NITROSDK_BASE = $(MWCC_NITROSDK) $(OPTFLAGS_SDK) $(MWCFLAGS_NITROSDK) $(call lib_inc,MSL_C MSL_Extras) -ipa file
@@ -244,7 +252,9 @@ ifeq ($(NODEP),)
   MW_COMPILE_SRC_PRECOMPILE += $(DEPFLAGS)
   MW_COMPILE_LIB += $(DEPFLAGS)
   MW_COMPILE_NITROSDK_PRECOMPILE += $(DEPFLAGS)
+  MW_COMPILE_DSE_PRECOMPILE += $(DEPFLAGS)
   MW_COMPILE_LIB_NITROSDK += $(DEPFLAGS)
+  MW_COMPILE_LIB_DSE += $(DEPFLAGS)
   MW_COMPILE_LIB_MSL += $(DEPFLAGS)
   $(GLOBAL_ASM_OBJS): BUILD_C_SRC := $(ASM_PROCESSOR) "$(MW_COMPILE_SRC)" "$(MW_ASSEMBLE)"
   BUILD_C_SRC ?= $(MW_COMPILE_SRC) -c -o
@@ -254,6 +264,8 @@ ifeq ($(NODEP),)
   $(NITROSDK_ASM_OBJS): MWAS_LIB_INCLUDES = -i $(WORK_DIR)/lib/include
   $(NITROSDK_C_OBJS): DEFINES = $(GLB_DEFINES) -DSDK_4M -DSDK_CW -DSDK_CW_FORCE_EXPORT_SUPPORT
   $(NITROSDK_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_NITROSDK) -c -o
+  DSE_C_OBJS := $(filter $(BUILD_DIR)/lib/DSE/%,$(LIB_C_OBJS))
+  $(DSE_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_DSE) -c -o
   MSL_C_OBJS := $(filter $(BUILD_DIR)/lib/MSL_C/%,$(LIB_C_OBJS))
   $(MSL_C_OBJS): BUILD_C_LIB := $(MW_COMPILE_LIB_MSL) -c -o
 
@@ -274,8 +286,13 @@ $(PRECOMPILE_OBJ_NITROSDK): $(PRECOMPILE_SRC_NITROSDK) $(FX_CONST_H)
 	$(MW_COMPILE_NITROSDK_PRECOMPILE) $(PRECOMPILE_SRC_NITROSDK) -precompile $(PRECOMPILE_OBJ_NITROSDK)
 	@$(call fixdep_precompile,$(PRECOMPILE_DEPFILE_NITROSDK))
 
+$(PRECOMPILE_OBJ_DSE): $(PRECOMPILE_SRC_NITROSDK) $(FX_CONST_H)
+	$(MW_COMPILE_DSE_PRECOMPILE) $(PRECOMPILE_SRC_NITROSDK) -precompile $(PRECOMPILE_OBJ_DSE)
+	@$(call fixdep_precompile,$(PRECOMPILE_DEPFILE_DSE))
+
 $(BUILD_DIR)/lib/%.o: $(LIB_SRC_PREFIX)lib/%.c
 $(NITROSDK_C_OBJS) $(NITROWIFI_C_OBJS): $(PRECOMPILE_OBJ_NITROSDK)
+$(DSE_C_OBJS): $(PRECOMPILE_OBJ_DSE)
 $(BUILD_DIR)/lib/%.o: $(LIB_SRC_PREFIX)lib/%.c $(BUILD_DIR)/lib/%.d
 	$(BUILD_C_LIB) $@ $< -I$(dir $<) -I$(dir $<)../include -I$(dir $<)../../include $(LIB_C_EXTRA_INCLUDES)
 	@$(call fixdep,$(BUILD_DIR)/lib/$*.d)

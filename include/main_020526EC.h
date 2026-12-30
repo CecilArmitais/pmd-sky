@@ -2,7 +2,6 @@
 #define PMDSKY_MAIN_020526EC_H
 
 #include "enums.h"
-#include <file.h>
 
 struct unk_02052060 {
     u32 field_0x0;

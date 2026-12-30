@@ -221,6 +221,7 @@ Static main
 	Object asm/main_bss_020B3380.o
 	Object src/options.o
 	Object asm/main_bss_022AB0AC.o
+	Object lib/DSE/asm/main_bss_022B7330.o
 	Object lib/NitroSDK/gx/src/gx.o (.bss)
 	Object lib/NitroSDK/gx/src/gxstate.o (.bss)
 	Object lib/NitroSDK/gx/src/gx_load2d.o (.bss)
@@ -379,11 +380,12 @@ Static main
 	Object src/main_0206A84C.o
 	Object asm/main_0206A878.o
 	Object src/main_0206C0D8.o
-	Object asm/main_0206C1BC.o
-	Object src/main_0206C98C.o
-	Object asm/main_0206C9BC.o
-	Object src/main_0207191C.o
-	Object src/main_02071A14.o
+	Object lib/DSE/src/main_0206C184.o
+	Object lib/DSE/asm/main_0206C1BC.o
+	Object lib/DSE/src/main_0206C98C.o
+	Object lib/DSE/asm/main_0206C9BC.o
+	Object lib/DSE/src/main_0207191C.o
+	Object lib/DSE/src/main_02071A14.o
 	Object lib/DSE/src/main_02071A98.o
 	Object lib/DSE/src/main_02071AC0.o
 	Object lib/DSE/src/main_02071AE0.o
@@ -423,7 +425,8 @@ Static main
 	Object lib/DSE/src/dc_lfo.o
 	Object lib/DSE/asm/dc_lfo_1.o
 	Object lib/DSE/src/dc_lfo_2.o
-	Object asm/main_02075600.o
+	Object lib/DSE/asm/main_02075600.o
+	Object asm/main_02075720.o
 
     ### NitroSDK ###
     Object lib/NitroSDK/fx/src/fx_mtx43.o
@@ -587,6 +590,7 @@ Static main
 	Object lib/Runtime/asm/semihosted_conso.o
 	Object lib/Runtime/asm/staticinitialize.o (.text)
 	Object asm/main_rodata_020A2808.o
+	Object lib/DSE/asm/main_rodata_020A9FA0.o
 	Object lib/NitroSDK/fx/src/fx_sincos.o (.rodata)
 	Object lib/NitroSDK/fx/src/fx_atanidx.o (.rodata)
 	Object lib/NitroSDK/gx/src/gx_load3d.o (.rodata)
@@ -599,6 +603,7 @@ Static main
 	Object lib/MSL_C/asm/MSL_Common_Embedded_e_pow.o (.rodata)
 	Object asm/main_data_020AEF00.o
 	Object asm/main_data_020AFC80.o
+	Object lib/DSE/asm/main_data_020B0B7C.o
 	Object lib/NitroSDK/gx/src/gx.o (.data)
 	Object lib/NitroSDK/os/src/os_irqTable.o (.data)
 	Object lib/NitroSDK/os/src/os_emulator.o (.data)

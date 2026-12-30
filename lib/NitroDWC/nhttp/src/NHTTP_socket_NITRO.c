@@ -1,0 +1,119 @@
+#include "NHTTPlib_int.h"
+#include "NHTTPlib_int_socket.h"
+
+#include <nitro.h>
+#include <nitroWiFi.h>
+
+#include "nhttp/NHTTP.h"
+
+
+static int SslAuthCallback(int result, SOCSslConnection *con, int level)
+{
+    if (result & SOC_CERT_OUTOFDATE) {
+        result &= ~SOC_CERT_OUTOFDATE;
+    }
+
+    return result;
+}
+
+void NHTTPi_SetSSLseed(void)
+{
+    static u32 ssl_seed[OS_LOW_ENTROPY_DATA_SIZE / sizeof(u32)];
+    OS_GetLowEntropyData(ssl_seed);
+    SOC_AddRandomSeed(ssl_seed, sizeof(ssl_seed));
+}
+
+int NHTTPi_SocOpen(NHTTPReq *req)
+{
+    int s = SOC_Socket(SOC_PF_INET, SOC_SOCK_STREAM, 0);
+
+    if (s >= 0 && req->isSSL) {
+        NHTTPi_SetSSLseed();
+
+        req->sslConn->ca_info = req->cainfo;
+        req->sslConn->ca_builtins = req->n_ca;
+        req->sslConn->auth_callback = SslAuthCallback;
+
+        if (SOC_EnableSsl(s, req->sslConn) < 0) {
+            SOC_Close(s);
+            s = -1;
+        }
+    }
+
+    return s;
+}
+
+int NHTTPi_SocClose(NHTTPReq *req, int s)
+{
+    int er = SOC_Close(s);
+    return er;
+}
+
+int NHTTPi_SocCloseWait(NHTTPReq *req, int s)
+{
+    int er = SOC_Close(s);
+    while (er == SOC_EINPROGRESS) {
+        OS_Sleep(500);
+        er = SOC_Close(s);
+    }
+    return er;
+}
+
+int NHTTPi_SocConnect(NHTTPReq *req, int s, u32 hostaddr, int port)
+{
+    SOCSockAddrIn scadr;
+    int er;
+    scadr.len = sizeof(SOCSockAddrIn);
+    scadr.family = SOC_PF_INET;
+    scadr.port = SOC_HtoNs(port);
+    scadr.addr.addr = hostaddr;
+
+    er = SOC_Connect(s, &scadr);
+    if (er < 0) {
+        return req->doCancel ? NHTTP_SOCKET_ERROR_CANCELED : NHTTP_SOCKET_ERROR_NETWORK;
+    }
+    return 0;
+}
+
+int NHTTPi_SocRecv(NHTTPReq *req, int s, char *buf, int len, int flags)
+{
+    int er = SOC_Recv(s, buf, len, flags);
+    if (er < 0) {
+        if (req->doCancel) {
+            return NHTTP_SOCKET_ERROR_CANCELED;
+        }
+
+        if (er == SOC_ENOTCONN) {
+            return 0;
+        }
+
+        return NHTTP_SOCKET_ERROR_NETWORK;
+    }
+
+    return er;
+}
+
+int NHTTPi_SocSend(NHTTPReq *req, int s, char *buf, int len, int flags)
+{
+    int er = SOC_Send(s, buf, len, flags);
+    if (er < 0) {
+        if (req->doCancel) {
+            return NHTTP_SOCKET_ERROR_CANCELED;
+        }
+
+        if (er == SOC_ENOTCONN) {
+            return 0;
+        }
+
+        return NHTTP_SOCKET_ERROR_NETWORK;
+    }
+
+    return er;
+}
+
+void NHTTPi_SocCancel(NHTTPReq *req, int s)
+{
+    if (s >= 0) {
+        SOC_Shutdown(s, SOC_SHUT_RDWR);
+    }
+}

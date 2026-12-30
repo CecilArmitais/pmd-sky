@@ -6414,7 +6414,7 @@ _022E09B8:
 	ldr r1, _022E0A68 ; =ov00_02326D7C
 	mov r6, r0
 	str r4, [r1]
-	bl Dwc_CleanupInet
+	bl DWC_CleanupInet
 	mov r2, r6, lsl #0x10
 	mov r3, r2, lsr #0x10
 	mov r0, r5
@@ -6455,8 +6455,8 @@ _022E0A68: .word ov00_02326D7C
 _022E0A6C: .word 0xFFFF3BE9
 	arm_func_end Dwc_GetInetStatus
 
-	arm_func_start Dwc_CleanupInet
-Dwc_CleanupInet: ; 0x022E0A70
+	arm_func_start DWC_CleanupInet
+DWC_CleanupInet: ; 0x022E0A70
 	stmdb sp!, {r4, lr}
 	ldr r0, _022E0AF8 ; =ov00_02326D7C
 	ldr r1, [r0, #4]
@@ -6498,7 +6498,7 @@ _022E0AE8:
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _022E0AF8: .word ov00_02326D7C
-	arm_func_end Dwc_CleanupInet
+	arm_func_end DWC_CleanupInet
 
 	arm_func_start Dwc_CleanupInetAsync
 Dwc_CleanupInetAsync: ; 0x022E0AFC

@@ -704,7 +704,45 @@ Overlay OVY_1
 Overlay OVY_2
 {
 	After OVY_0
-	Object asm/overlay_02.o
+	Object asm/overlay_02_frag_InitWfcSettingsOverlay.o
+	Object lib/NitroSystem/fnd/src/list.o (.text)
+	Object lib/NitroSystem/fnd/src/heapcommon.o (.text)
+	Object lib/NitroSystem/fnd/src/expheap.o (.text)
+	Object lib/NitroSystem/fnd/src/frameheap.o (.text)
+	Object lib/NitroSystem/g2d/src/g2d_Load.o (.text)
+	Object lib/NitroSystem/g2d/src/g2d_Font.o (.text)
+	Object lib/NitroSystem/g2d/src/g2d_CharCanvas.o (.text)
+	Object lib/NitroSystem/g2d/src/g2d_TextCanvas.o (.text)
+	Object lib/NitroSystem/g2d/src/g2d_NFT_load.o (.text)
+	Object lib/NitroSystem/g2d/src/g2di_BitReader.o (.text)
+	Object lib/NitroSystem/g2d/src/g2di_SplitChar.o (.text)
+	Object lib/NitroSystem/snd/src/main.o (.text)
+	Object lib/NitroSystem/snd/src/resource_mgr.o (.text)
+	Object lib/NitroSystem/snd/src/player.o (.text)
+	Object lib/NitroSystem/snd/src/stream.o (.text)
+	Object lib/NitroSystem/snd/src/capture.o (.text)
+	Object lib/NitroSystem/snd/src/sndarc.o (.text)
+	Object lib/NitroSystem/snd/src/heap.o (.text)
+	Object lib/NitroSystem/snd/src/sndarc_loader.o (.text)
+	Object lib/NitroSystem/snd/src/sndarc_player.o (.text)
+	Object lib/NitroSystem/snd/src/sndarc_stream.o (.text)
+	Object lib/NitroSystem/snd/src/seqdata.o (.text)
+	Object lib/NitroSystem/snd/src/fader.o (.text)
+	Object asm/overlay_02_0232DD6C.o
+	Object lib/NitroSystem/g2d/src/g2d_CharCanvas.o (.rodata)
+	Object lib/NitroSystem/fnd/src/heapcommon.o (.bss)
+	Object asm/overlay_02_023343DC.o
+	Object asm/overlay_02_rodata_0234FC58.o
+	Object asm/overlay_02_data_02352F60.o
+	Object lib/NitroSystem/snd/src/main.o (.bss)
+	Object lib/NitroSystem/snd/src/resource_mgr.o (.bss)
+	Object lib/NitroSystem/snd/src/player.o (.bss)
+	Object lib/NitroSystem/snd/src/stream.o (.bss)
+	Object lib/NitroSystem/snd/src/capture.o (.bss)
+	Object lib/NitroSystem/snd/src/sndarc.o (.bss)
+	Object lib/NitroSystem/snd/src/sndarc_loader.o (.bss)
+	Object lib/NitroSystem/snd/src/sndarc_stream.o (.bss)
+	Object asm/overlay_02_bss_0235853C.o
 }
 Overlay OVY_3
 {

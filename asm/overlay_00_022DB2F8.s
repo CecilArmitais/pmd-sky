@@ -1954,7 +1954,7 @@ _022DCBB8:
 	bl OS_SNPrintf
 	bl OS_DisableInterrupts
 	mov r6, r0
-	bl Wcm_GetApMacAddress
+	bl WCM_GetApMacAddress
 	mov r7, r0
 	mov r1, #6
 	bl DC_InvalidateRange
@@ -1992,7 +1992,7 @@ _022DCD04:
 	mov r1, #0xe
 	bl OS_SNPrintf
 	add r0, sp, #0x14
-	bl Wcm_GetApEssid
+	bl WCM_GetApEssid
 	mov r5, r0
 	mov r1, #0x20
 	bl DC_InvalidateRange
@@ -2501,7 +2501,7 @@ Dwci_Http_InitCpsSocket: ; 0x022DD420
 	ldr r2, [r1, #0x9d0]
 	add r0, r0, #0x1000
 	str r2, [r1, #0x184]
-	bl Cps_SocRegister
+	bl CPS_SocRegister
 	ldmia sp!, {r4, pc}
 	.align 2, 0
 _022DD470: .word 0x00000B68
@@ -2510,12 +2510,12 @@ _022DD474: .word 0x000005EA
 
 	arm_func_start Dwci_Http_Resolve
 Dwci_Http_Resolve: ; 0x022DD478
-	ldr ip, _022DD488 ; =Cps_Resolve
+	ldr ip, _022DD488 ; =CPS_Resolve
 	add r0, r0, #0x1000
 	ldr r0, [r0, #0x124]
 	bx ip
 	.align 2, 0
-_022DD488: .word Cps_Resolve
+_022DD488: .word CPS_Resolve
 	arm_func_end Dwci_Http_Resolve
 
 	arm_func_start Dwci_Http_CheckHeaderReceived
@@ -2608,7 +2608,7 @@ Dwci_Http_Thread: ; 0x022DD574
 	addeq sp, sp, #0x14
 	ldmeqia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	str r6, [r0, #0x12c]
-	bl Cps_SocUse
+	bl CPS_SocUse
 	add r0, sl, #0x1000
 	ldr r0, [r0, #0x130]
 	cmp r0, #1
@@ -2627,21 +2627,21 @@ Dwci_Http_Thread: ; 0x022DD574
 	str r5, [r4, #0xc]
 	bl Cps_SetRootCa
 	mov r0, #1
-	bl Cps_SetSsl
+	bl CPS_SetSsl
 _022DD628:
 	add r0, sl, #0x1100
 	ldrh r1, [r0, #0x34]
 	mov r2, r6
 	mov r0, #0
-	bl Cps_SocBind
-	bl Cps_TcpConnect
+	bl CPS_SocBind
+	bl CPS_TcpConnect
 	cmp r0, #0
 	add r0, sl, #0x1000
 	beq _022DD664
 	mov r1, #3
 	str r1, [r0, #0x20]
-	bl Cps_SocRelease
-	bl Cps_SocUnRegister
+	bl CPS_SocRelease
+	bl CPS_SocUnRegister
 	add sp, sp, #0x14
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _022DD664:
@@ -2650,7 +2650,7 @@ _022DD664:
 	bl strlen
 	mov r1, r0
 	mov r0, r4
-	bl Cps_SocWrite
+	bl CPS_SocWrite
 	str r0, [sp, #0x10]
 	cmp r0, #0
 	bgt _022DD698
@@ -2659,7 +2659,7 @@ _022DD664:
 	str r1, [r0, #0x20]
 	b _022DD864
 _022DD698:
-	bl Cps_SocFlush
+	bl CPS_SocFlush
 	mov r0, sl
 	bl Dwci_Http_Yield
 	cmp r0, #0
@@ -2683,7 +2683,7 @@ _022DD6BC:
 	add r6, r0, #0x1800
 	add r4, sl, #0x1000
 _022DD6F0:
-	ldr r0, _022DD888 ; =ov00_023250C8
+	ldr r0, _022DD888 ; =CPSMyIp
 	ldr r0, [r0]
 	cmp r0, #0
 	bne _022DD710
@@ -2692,7 +2692,7 @@ _022DD6F0:
 	str r1, [r0, #0x20]
 	b _022DD864
 _022DD710:
-	bl Cps_SocGetLength
+	bl CPS_SocGetLength
 	str r0, [sp, #0x10]
 	cmp r0, #0
 	blt _022DD840
@@ -2701,7 +2701,7 @@ _022DD710:
 	str r0, [sp, #8]
 	add r0, sp, #0x10
 	str r1, [sp, #4]
-	bl Cps_SocRead
+	bl CPS_SocRead
 	cmp r0, #0
 	beq _022DD840
 	ldmib r7, {r1, r2}
@@ -2735,11 +2735,11 @@ _022DD7A8:
 	ldr r0, [sp, #0x10]
 	cmp r0, sb
 	bls _022DD7BC
-	bl Cps_SocConsume
+	bl CPS_SocConsume
 	b _022DD840
 _022DD7BC:
 	mov r0, sb
-	bl Cps_SocConsume
+	bl CPS_SocConsume
 _022DD7C4:
 	ldr r1, [r4, #0xa30]
 	cmp r1, #0
@@ -2774,27 +2774,27 @@ _022DD820:
 	str r1, [r0, #0x20]
 	b _022DD864
 _022DD840:
-	bl Cps_TcpShutdown
-	bl Cps_TcpClose
-	bl Cps_SocRelease
-	bl Cps_SocUnRegister
+	bl CPS_TcpShutdown
+	bl CPS_TcpClose
+	bl CPS_SocRelease
+	bl CPS_SocUnRegister
 	add r0, sl, #0x1000
 	mov r1, #8
 	str r1, [r0, #0x20]
 	add sp, sp, #0x14
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 _022DD864:
-	bl Cps_TcpShutdown
-	bl Cps_TcpClose
-	bl Cps_SocRelease
-	bl Cps_SocUnRegister
+	bl CPS_TcpShutdown
+	bl CPS_TcpClose
+	bl CPS_SocRelease
+	bl CPS_SocUnRegister
 	add sp, sp, #0x14
 	ldmia sp!, {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.align 2, 0
 _022DD87C: .word 0x0000EA60
 _022DD880: .word Dwci_Http_CpsCallback
 _022DD884: .word ov00_02318DF8
-_022DD888: .word ov00_023250C8
+_022DD888: .word CPSMyIp
 _022DD88C: .word 0x000082EA
 	arm_func_end Dwci_Http_Thread
 
@@ -6307,7 +6307,7 @@ _022E0858:
 	ldrh r0, [r1, #6]
 	cmp r0, #0
 	ldmeqia sp!, {r3, pc}
-	bl Wcm_GetPhase
+	bl WCM_GetPhase
 	cmp r0, #9
 	ldmeqia sp!, {r3, pc}
 	ldr r0, _022E0898 ; =ov00_02326D7C
@@ -6576,10 +6576,10 @@ _022E0BE8: .word ov00_02326D7C
 
 	arm_func_start Dwc_GetLinkLevel
 Dwc_GetLinkLevel: ; 0x022E0BEC
-	ldr ip, _022E0BF4 ; =Wcm_GetLinkLevel
+	ldr ip, _022E0BF4 ; =WCM_GetLinkLevel
 	bx ip
 	.align 2, 0
-_022E0BF4: .word Wcm_GetLinkLevel
+_022E0BF4: .word WCM_GetLinkLevel
 	arm_func_end Dwc_GetLinkLevel
 
 	arm_func_start Dwc_GetApInfo
@@ -6612,7 +6612,7 @@ _022E0C44:
 _022E0C58:
 	bl OS_DisableInterrupts
 	mov r6, r0
-	bl Wcm_GetApMacAddress
+	bl WCM_GetApMacAddress
 	mov r5, r0
 	mov r1, #6
 	bl DC_InvalidateRange
@@ -6634,7 +6634,7 @@ _022E0C8C:
 	cmp r0, #3
 	bge _022E0CF0
 	add r0, sp, #0
-	bl Wcm_GetApEssid
+	bl WCM_GetApEssid
 	mov r5, r0
 	mov r1, #0x20
 	bl DC_InvalidateRange
@@ -14348,7 +14348,7 @@ Dwci_NnStartupAsync: ; 0x022E7504
 	mov r5, r6
 	b _022E7648
 _022E75C0:
-	bl Soc_GetHostID
+	bl SOC_GetHostID
 	mov r0, r0, lsl #0x10
 	mov r2, r0, lsr #0x10
 	mov r0, r2, lsl #0x10
@@ -14398,7 +14398,7 @@ _022E7648:
 	str r8, [r0, #0x19c]
 	b _022E7700
 _022E7674:
-	bl Soc_GetHostID
+	bl SOC_GetHostID
 	str r0, [sp, #8]
 	bl Dwci_GetMatchCnt
 	ldr r0, [r0, #4]
@@ -27514,12 +27514,12 @@ Nhttpi_ResolveHostname: ; 0x022F2648
 	moveq r7, #7
 	add r1, sp, #0
 	add r0, r6, r7
-	bl Soc_InetAtoN
+	bl SOC_InetAtoN
 	cmp r0, #0
 	ldrne r0, [sp]
 	bne _022F26D0
 	add r0, r6, r7
-	bl Socl_Resolve
+	bl SOCL_Resolve
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
@@ -27786,7 +27786,7 @@ Nhttpi_SocOpen: ; 0x022F29B8
 	ldr r1, [r5, #0x20]
 	str r2, [r1, #0x810]
 	ldr r1, [r5, #0x20]
-	bl Socl_EnableSsl
+	bl SOCL_EnableSsl
 	cmp r0, #0
 	bge _022F2A2C
 	mov r0, r4
@@ -27920,7 +27920,7 @@ Nhttpi_SocCancel: ; 0x022F2B98
 	ldmltia sp!, {r3, pc}
 	mov r0, r1
 	mov r1, #2
-	bl Soc_Shutdown
+	bl SOC_Shutdown
 	ldmia sp!, {r3, pc}
 	arm_func_end Nhttpi_SocCancel
 
@@ -28270,7 +28270,7 @@ _022F2FE4:
 	mov r1, #1
 	mov r3, #0
 	str r6, [sp, #0x28]
-	bl Soc_Poll
+	bl SOC_Poll
 	cmp r0, #0
 	movle r0, #0
 	strle r0, [sp, #8]
@@ -30576,14 +30576,14 @@ MD5Digest_Gsi: ; 0x022F4F3C
 	add r0, sp, #0x10
 	mov r5, r1
 	mov r4, r2
-	bl MD5Init_Ghi
+	bl MD5Init
 	add r0, sp, #0x10
 	mov r1, r6
 	mov r2, r5
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, sp, #0
 	add r1, sp, #0x10
-	bl MD5Final_Ghi
+	bl MD5Final
 	add r0, sp, #0
 	mov r1, r4
 	bl MD5Print_Gsi
@@ -30623,7 +30623,7 @@ SocketClose: ; 0x022F4FB4
 	arm_func_start shutdown_gsi
 shutdown_gsi: ; 0x022F4FC8
 	stmdb sp!, {r3, lr}
-	bl Soc_Shutdown
+	bl SOC_Shutdown
 	mvn r1, #0
 	bl SocketCastError
 	ldmia sp!, {r3, pc}
@@ -30760,7 +30760,7 @@ getsockname_gsi: ; 0x022F514C
 	ldr r2, [r4]
 	mov r5, r1
 	strb r2, [r5]
-	bl Soc_GetSockName
+	bl SOC_GetSockName
 	ldrb r2, [r5]
 	mvn r1, #0
 	str r2, [r4]
@@ -30772,7 +30772,7 @@ getsockname_gsi: ; 0x022F514C
 inet_addr_gsi: ; 0x022F5178
 	stmdb sp!, {r3, lr}
 	add r1, sp, #0
-	bl Soc_InetAtoN
+	bl SOC_InetAtoN
 	cmp r0, #0
 	mvneq r0, #0
 	ldrne r0, [sp]
@@ -30810,7 +30810,7 @@ GsiSocketSelect: ; 0x022F51A4
 	add r0, sp, #0
 	mov r1, #1
 	strh r2, [sp, #6]
-	bl Soc_Poll
+	bl SOC_Poll
 	cmp r0, #0
 	addlt sp, sp, #8
 	mvnlt r0, #0
@@ -30866,13 +30866,13 @@ SocketSetBlocking: ; 0x022F529C
 	mov r1, #3
 	mov r2, #0
 	mov r5, r0
-	bl fcntl
+	bl SOC_Fcntl
 	cmp r4, #0
 	bicne r2, r0, #4
 	orreq r2, r0, #4
 	mov r0, r5
 	mov r1, #4
-	bl fcntl
+	bl SOC_Fcntl
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
@@ -30944,9 +30944,9 @@ getlocalhost_gsi: ; 0x022F5370
 	strh r2, [r0, #0x22]
 	str r1, [r0, #0x24]
 	str r2, [r0, #0x28]
-	bl Socl_GetHostID
+	bl SOCL_GetHostID
 	ldr r1, _022F53F4 ; =ov00_023287B0
-	bl Soc_U32to4U8
+	bl SOC_U32to4U8
 	ldr r1, _022F53E8 ; =ov00_02328788
 	ldr r0, [r1, #0x28]
 	cmp r0, #0
@@ -31027,7 +31027,7 @@ _022F54A8: .word 0x01FF6210
 GsiStartResolvingHostname: ; 0x022F54AC
 	stmdb sp!, {r3, r4, r5, lr}
 	mov r5, r1
-	bl Soc_GetHostByName
+	bl SOC_GetHostByName
 	movs r4, r0
 	mvneq r0, #0
 	ldmeqia sp!, {r3, r4, r5, pc}
@@ -31603,7 +31603,7 @@ get_sockaddrin__022F6348: ; 0x022F5B34
 	cmp r0, r1
 	bne _022F5BA0
 	mov r0, r5
-	bl Soc_GetHostByName
+	bl SOC_GetHostByName
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqia sp!, {r3, r4, r5, pc}
@@ -36787,20 +36787,20 @@ GhttpEncryptorGenerateEncryptionKeys: ; 0x022FA168
 	add r1, sp, #0x40
 	bl Sha1Result_Gsi
 	add r0, sp, #0x54
-	bl MD5Init_Ghi
+	bl MD5Init
 	add r1, r4, #0x2a4
 	add r0, sp, #0x54
 	add r1, r1, #0x400
 	mov r2, #0x30
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, sp, #0x54
 	add r1, sp, #0x40
 	mov r2, #0x14
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, r4, #0x2d4
 	add r0, r0, #0x400
 	add r1, sp, #0x54
-	bl MD5Final_Ghi
+	bl MD5Final
 	add r0, sp, #0xac
 	bl Sha1Reset_Gsi
 	ldr r1, _022FA69C ; =ov00_0231A814
@@ -36826,20 +36826,20 @@ GhttpEncryptorGenerateEncryptionKeys: ; 0x022FA168
 	add r1, sp, #0x40
 	bl Sha1Result_Gsi
 	add r0, sp, #0x54
-	bl MD5Init_Ghi
+	bl MD5Init
 	add r1, r4, #0x2a4
 	add r0, sp, #0x54
 	add r1, r1, #0x400
 	mov r2, #0x30
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, sp, #0x54
 	add r1, sp, #0x40
 	mov r2, #0x14
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, r4, #0x2e4
 	add r0, r0, #0x400
 	add r1, sp, #0x54
-	bl MD5Final_Ghi
+	bl MD5Final
 	add r0, sp, #0xac
 	bl Sha1Reset_Gsi
 	ldr r1, _022FA6A0 ; =ov00_0231A818
@@ -36865,20 +36865,20 @@ GhttpEncryptorGenerateEncryptionKeys: ; 0x022FA168
 	add r1, sp, #0x40
 	bl Sha1Result_Gsi
 	add r0, sp, #0x54
-	bl MD5Init_Ghi
+	bl MD5Init
 	add r1, r4, #0x2a4
 	add r0, sp, #0x54
 	add r1, r1, #0x400
 	mov r2, #0x30
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, sp, #0x54
 	add r1, sp, #0x40
 	mov r2, #0x14
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, r4, #0x2f4
 	add r0, r0, #0x400
 	add r1, sp, #0x54
-	bl MD5Final_Ghi
+	bl MD5Final
 	add r0, sp, #0xac
 	bl Sha1Reset_Gsi
 	ldr r1, _022FA698 ; =ov00_0231A810
@@ -36904,19 +36904,19 @@ GhttpEncryptorGenerateEncryptionKeys: ; 0x022FA168
 	add r1, sp, #0x40
 	bl Sha1Result_Gsi
 	add r0, sp, #0x54
-	bl MD5Init_Ghi
+	bl MD5Init
 	add r1, r4, #0x2d4
 	add r0, sp, #0x54
 	add r1, r1, #0x400
 	mov r2, #0x30
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, sp, #0x54
 	add r1, sp, #0x40
 	mov r2, #0x14
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, sp, #0
 	add r1, sp, #0x54
-	bl MD5Final_Ghi
+	bl MD5Final
 	add r0, sp, #0xac
 	bl Sha1Reset_Gsi
 	ldr r1, _022FA69C ; =ov00_0231A814
@@ -36942,19 +36942,19 @@ GhttpEncryptorGenerateEncryptionKeys: ; 0x022FA168
 	add r1, sp, #0x40
 	bl Sha1Result_Gsi
 	add r0, sp, #0x54
-	bl MD5Init_Ghi
+	bl MD5Init
 	add r1, r4, #0x2d4
 	add r0, sp, #0x54
 	add r1, r1, #0x400
 	mov r2, #0x30
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, sp, #0x54
 	add r1, sp, #0x40
 	mov r2, #0x14
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, sp, #0x10
 	add r1, sp, #0x54
-	bl MD5Final_Ghi
+	bl MD5Final
 	add r0, sp, #0xac
 	bl Sha1Reset_Gsi
 	ldr r1, _022FA6A0 ; =ov00_0231A818
@@ -36980,19 +36980,19 @@ GhttpEncryptorGenerateEncryptionKeys: ; 0x022FA168
 	add r1, sp, #0x40
 	bl Sha1Result_Gsi
 	add r0, sp, #0x54
-	bl MD5Init_Ghi
+	bl MD5Init
 	add r1, r4, #0x2d4
 	add r0, sp, #0x54
 	add r1, r1, #0x400
 	mov r2, #0x30
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, sp, #0x54
 	add r1, sp, #0x40
 	mov r2, #0x14
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, sp, #0x20
 	add r1, sp, #0x54
-	bl MD5Final_Ghi
+	bl MD5Final
 	add r0, sp, #0xac
 	bl Sha1Reset_Gsi
 	ldr r1, _022FA6A4 ; =ov00_0231A81C
@@ -37018,19 +37018,19 @@ GhttpEncryptorGenerateEncryptionKeys: ; 0x022FA168
 	add r1, sp, #0x40
 	bl Sha1Result_Gsi
 	add r0, sp, #0x54
-	bl MD5Init_Ghi
+	bl MD5Init
 	add r1, r4, #0x2d4
 	add r0, sp, #0x54
 	add r1, r1, #0x400
 	mov r2, #0x30
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, sp, #0x54
 	add r1, sp, #0x40
 	mov r2, #0x14
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, sp, #0x30
 	add r1, sp, #0x54
-	bl MD5Final_Ghi
+	bl MD5Final
 	add ip, r4, #0x320
 	add r3, sp, #0
 	mov r2, #8
@@ -37132,7 +37132,7 @@ GhttpEncryptorSslInitFunc: ; 0x022FA6A8
 	mov r1, #0
 	add r0, r0, #0x400
 	str r1, [r5, #0xc]
-	bl MD5Init_Ghi
+	bl MD5Init
 	add r0, r4, #0x1fc
 	add r0, r0, #0x400
 	bl Sha1Reset_Gsi
@@ -37218,7 +37218,7 @@ _022FA7F0:
 	strh lr, [sp, #0x2e]
 	strb r5, [sp, #0x30]
 	strb ip, [sp, #0x31]
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r1, sp, #0
 	add r0, r4, #0x1fc
 	add r0, r0, #0x400
@@ -37310,51 +37310,51 @@ _022FA950:
 	add r0, sp, #0x14
 	strb r1, [r7, #2]
 	add r5, r1, #5
-	bl MD5Init_Ghi
+	bl MD5Init
 	ldr r2, [r4, #0x388]
 	add r0, sp, #0x14
 	add r1, r4, #0x320
-	bl MD5Update_Ghi
+	bl MD5Update
 	ldr r1, _022FAAEC ; =ov00_0231A824
 	add r0, sp, #0x14
 	mov r2, #0x30
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, sp, #0x14
 	add r1, r4, #0x310
 	mov r2, #8
-	bl MD5Update_Ghi
+	bl MD5Update
 	ldr r1, _022FAAF0 ; =ov00_0231A858
 	add r0, sp, #0x14
 	mov r2, #1
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, sp, #0x14
 	add r1, sp, #0
 	mov r2, #2
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, sp, #0x14
 	mov r1, sb
 	mov r2, r8
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, sp, #2
 	add r1, sp, #0x14
-	bl MD5Final_Ghi
+	bl MD5Final
 	add r0, sp, #0x14
-	bl MD5Init_Ghi
+	bl MD5Init
 	ldr r2, [r4, #0x388]
 	add r0, sp, #0x14
 	add r1, r4, #0x320
-	bl MD5Update_Ghi
+	bl MD5Update
 	ldr r1, _022FAAF4 ; =ov00_0231A85C
 	add r0, sp, #0x14
 	mov r2, #0x30
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, sp, #0x14
 	add r1, sp, #2
 	mov r2, #0x10
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, sp, #2
 	add r1, sp, #0x14
-	bl MD5Final_Ghi
+	bl MD5Final
 	mov r1, sb
 	add r0, r4, #0x3a0
 	add r2, r7, r5
@@ -37675,7 +37675,7 @@ _022FAD58:
 	mov r2, r6
 	add r0, r0, #0x400
 	add r1, r3, r1
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, r7, #0x1fc
 	ldr r3, [r4, #4]
 	ldr r1, [sp]
@@ -38170,7 +38170,7 @@ _022FB630:
 	mov r2, r6
 	add r0, r0, #0x400
 	add r1, r3, r1
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, r7, #0x1fc
 	ldr r3, [r4, #4]
 	ldr r1, [sp]
@@ -38205,7 +38205,7 @@ _022FB6A0:
 	add r0, r7, #0x1a4
 	add r0, r0, #0x400
 	sub r2, r3, r2
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, r7, #0x1fc
 	ldr r2, [r4, #4]
 	ldr r1, [sp]
@@ -38299,7 +38299,7 @@ _022FB7A0:
 	add r1, r6, #5
 	mov r2, r2, lsl #2
 	add r2, r2, #4
-	bl MD5Update_Ghi
+	bl MD5Update
 	ldr r2, [r7, #0x108]
 	add r0, r7, #0x1fc
 	mov r2, r2, lsl #2
@@ -38358,22 +38358,22 @@ _022FB7A0:
 	add r0, r0, #0x400
 	mov r2, #4
 	str r3, [r5, #0x60]
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, r7, #0x1a4
 	add r1, r7, #0x2d4
 	add r0, r0, #0x400
 	add r1, r1, #0x400
 	mov r2, #0x30
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, r7, #0x1a4
 	ldr r1, _022FBD1C ; =ov00_0231A824
 	add r0, r0, #0x400
 	mov r2, #0x30
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r1, r7, #0x1a4
 	add r0, sp, #0x40
 	add r1, r1, #0x400
-	bl MD5Final_Ghi
+	bl MD5Final
 	add r0, r7, #0x1fc
 	ldr r1, _022FBD18 ; =ov00_0231A890
 	add r0, r0, #0x400
@@ -38396,27 +38396,27 @@ _022FB7A0:
 	bl Sha1Result_Gsi
 	add r0, r7, #0x1a4
 	add r0, r0, #0x400
-	bl MD5Init_Ghi
+	bl MD5Init
 	add r0, r7, #0x1a4
 	add r1, r7, #0x2d4
 	add r0, r0, #0x400
 	add r1, r1, #0x400
 	mov r2, #0x30
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, r7, #0x1a4
 	ldr r1, _022FBD20 ; =ov00_0231A85C
 	add r0, r0, #0x400
 	mov r2, #0x30
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, r7, #0x1a4
 	add r0, r0, #0x400
 	add r1, sp, #0x40
 	mov r2, #0x10
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r1, r7, #0x1a4
 	add r0, sp, #0x40
 	add r1, r1, #0x400
-	bl MD5Final_Ghi
+	bl MD5Final
 	add r0, r7, #0x1fc
 	add r0, r0, #0x400
 	bl Sha1Reset_Gsi
@@ -38479,22 +38479,22 @@ _022FBAF4:
 	add r1, r1, #0x14
 	add r0, r0, #0x400
 	str r1, [r5, #0x60]
-	bl MD5Init_Ghi
+	bl MD5Init
 	add r0, r7, #0x1a4
 	add r0, r0, #0x400
 	add r1, r7, #0x320
 	mov r2, #0x10
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, r7, #0x1a4
 	ldr r1, _022FBD1C ; =ov00_0231A824
 	add r0, r0, #0x400
 	mov r2, #0x30
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, r7, #0x1a4
 	add r0, r0, #0x400
 	add r1, r7, #0x310
 	mov r2, #8
-	bl MD5Update_Ghi
+	bl MD5Update
 	mov r0, #0x16
 	strb r0, [sp, #0xc]
 	mov r0, #0
@@ -38511,43 +38511,43 @@ _022FBAF4:
 	add r0, r0, #0x400
 	add r1, sp, #0xc
 	mov r2, #7
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, r7, #0x1a4
 	add r0, r0, #0x400
 	add r1, sp, #0x40
 	mov r2, #0x10
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, r7, #0x1a4
 	add r0, r0, #0x400
 	add r1, sp, #0x2c
 	mov r2, #0x14
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r1, r7, #0x1a4
 	add r0, sp, #0x40
 	add r1, r1, #0x400
-	bl MD5Final_Ghi
+	bl MD5Final
 	add r0, r7, #0x1a4
 	add r0, r0, #0x400
-	bl MD5Init_Ghi
+	bl MD5Init
 	add r0, r7, #0x1a4
 	add r0, r0, #0x400
 	add r1, r7, #0x320
 	mov r2, #0x10
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, r7, #0x1a4
 	ldr r1, _022FBD20 ; =ov00_0231A85C
 	add r0, r0, #0x400
 	mov r2, #0x30
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r0, r7, #0x1a4
 	add r0, r0, #0x400
 	add r1, sp, #0x40
 	mov r2, #0x10
-	bl MD5Update_Ghi
+	bl MD5Update
 	add r1, r7, #0x1a4
 	add r0, sp, #0x40
 	add r1, r1, #0x400
-	bl MD5Final_Ghi
+	bl MD5Final
 	ldr r1, [r5, #0x58]
 	ldr r0, [r5, #0x60]
 	add r3, sp, #0x40
@@ -47216,7 +47216,7 @@ _02303518:
 	cmp r0, r1
 	bne _02303594
 	ldr r0, _02303654 ; =ov00_0231B03C
-	bl Soc_GetHostByName
+	bl SOC_GetHostByName
 	cmp r0, #0
 	bne _02303580
 	ldr r2, _02303658 ; =ov00_0231B178
@@ -53660,7 +53660,7 @@ _02308ED4:
 	ldmia sp!, {r4, r5, r6, pc}
 _02308F10:
 	ldr r0, _0230900C ; =ov00_0231B91C
-	bl Soc_GetHostByName
+	bl SOC_GetHostByName
 	cmp r0, #0
 	bne _02308F4C
 	ldr r2, _02309010 ; =ov00_0231B9C8

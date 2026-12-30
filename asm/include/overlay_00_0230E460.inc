@@ -125,8 +125,8 @@
 .public ov00_02329500
 .public rand
 .public sendto
-.public Soc_GetHostByName
-.public Soc_InetNtoA
+.public SOC_GetHostByName
+.public SOC_InetNtoA
 .public SocketClose
 .public SocketConnect
 .public SocketCreate

@@ -2967,7 +2967,7 @@ _02310C20:
 	str r0, [sp]
 	cmp r5, #0
 	beq _02310C50
-	bl Soc_InetNtoA
+	bl SOC_InetNtoA
 	mov r2, r0
 	ldr r1, _02310C98 ; =ov00_0231BF04
 	mov r0, r4
@@ -2975,7 +2975,7 @@ _02310C20:
 	bl OS_SPrintf
 	b _02310C88
 _02310C50:
-	bl Soc_InetNtoA
+	bl SOC_InetNtoA
 	mov r2, r0
 	ldr r1, _02310C9C ; =ov00_0231BF0C
 	mov r0, r4
@@ -3082,7 +3082,7 @@ _02310D98:
 	cmp r4, r0
 	bne _02310DDC
 	mov r0, r8
-	bl Soc_GetHostByName
+	bl SOC_GetHostByName
 	cmp r0, #0
 	addeq sp, sp, #0x104
 	moveq r0, #0
@@ -4261,7 +4261,7 @@ NameToIp_NN: ; 0x02311DC0
 	cmp r0, r1
 	ldmneia sp!, {r4, pc}
 	mov r0, r4
-	bl Soc_GetHostByName
+	bl SOC_GetHostByName
 	cmp r0, #0
 	moveq r0, #0
 	ldrne r0, [r0, #0xc]
@@ -5506,7 +5506,7 @@ _02312E70:
 	cmp r0, #0
 	beq _02312EB8
 	mov r0, r7
-	bl Soc_GetHostByName
+	bl SOC_GetHostByName
 	movs r4, r0
 	moveq r0, #0
 	ldmeqia sp!, {r3, r4, r5, r6, r7, pc}
@@ -6905,7 +6905,7 @@ _02314208:
 	mov r1, r7
 	bl Qr2_Buffer_AddA
 	ldr r0, [r5, r8, lsl #2]
-	bl Soc_InetNtoA
+	bl SOC_InetNtoA
 	mov r1, r0
 	mov r0, r6
 	bl Qr2_Buffer_AddA
@@ -9402,7 +9402,7 @@ _023161D4:
 	cmp r0, r1
 	bne _02316240
 	add r0, sp, #8
-	bl Soc_GetHostByName
+	bl SOC_GetHostByName
 	cmp r0, #0
 	addeq sp, sp, #0x88
 	moveq r0, #2

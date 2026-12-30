@@ -1,9 +1,0 @@
-#pragma once
-.public current_dir_pos
-.public FS_FindArchive
-.public FS_InitFile
-.public FSi_ExecuteSyncCommand
-.public FSi_SendCommand
-.public OS_DisableInterrupts
-.public OS_RestoreInterrupts
-.public OS_SleepThread
